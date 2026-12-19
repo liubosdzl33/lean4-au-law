@@ -1,0 +1,27 @@
+{
+  "evidence_sha256": "3930fe11dfefcf8f990cb8d948ae863712f0f87dbfc09c5167b6aadc822df7a2",
+  "specs_sha256": {
+    "acl_court_orders_212.json": "33384cc3558b2f3f72440d595d90dde85d9ec3a5bedc36096cb56c1a06ff26c1",
+    "acl_court_orders_213.json": "7193a3fe5997707431d69a8a88170a399c992af4d5118545854d6dd92c8e63ff",
+    "acl_court_orders_214.json": "b6f817120abb3a921bcf161244ac16485fe4adbe7d660d81fa451670911a7c5a",
+    "acl_court_orders_215.json": "84f284d470c6ca2de994b0b67e0eabae13f9cbf1f8a65c7e1e5c639a6038d637",
+    "acl_court_orders_216.json": "b7d6b88e0b4bff5c6d08ab2c0efe718bd506bcf73b41a75a2481b83a19c0abb5",
+    "acl_court_orders_217.json": "ec8a84d54b3c038317f73e68671b8dd05c865b84ccfc024a1a51ad6b32396b82"
+  },
+  "model_sha256": "8e043e61b8e046e5b96c729324c46e4068feea0e501f32103d453b102d30318b",
+  "generated_sha256": "3e73fd3066f8c2eb740838f5b66cc4e0537249b93d9fe3467a1b5e8ca77ccd0b",
+  "cases": {
+    "prosecution_time": 4,
+    "qualifying_conduct": 64,
+    "compensation_preference": 32,
+    "aggregate_cap": 16,
+    "prior_qualifies": 16,
+    "remaining_cap_applies": 4,
+    "injunction_power": 8,
+    "order_power": 8,
+    "conduct": 64,
+    "criminal_bar": 8
+  },
+  "assignments": 224,
+  "limits": "Selected ACL sections 212–217. Court findings and legal dates are supplied."
+}

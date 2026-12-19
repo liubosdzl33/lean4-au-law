@@ -1,0 +1,93 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "213",
+  "provision_key": "v3:44a00c75415634bb859cee0bc682dac21a73c22faec324db32f1bcc23da8f399",
+  "provision_sha256": "fc8f4ff0f887a7d3e915581e9e2bdafb468488271f62a62ce9afdbf5fd9f592f",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "213": {
+      "start": 0,
+      "end": 1048,
+      "sha256": "fc8f4ff0f887a7d3e915581e9e2bdafb468488271f62a62ce9afdbf5fd9f592f"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_court_orders_qualifying_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contravention",
+        "attempt",
+        "aidAbetCounselProcure",
+        "induceOrAttempt",
+        "knowinglyConcerned",
+        "conspiracy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "contravention"
+          },
+          {
+            "var": "attempt"
+          },
+          {
+            "var": "aidAbetCounselProcure"
+          },
+          {
+            "var": "induceOrAttempt"
+          },
+          {
+            "var": "knowinglyConcerned"
+          },
+          {
+            "var": "conspiracy"
+          }
+        ]
+      },
+      "review_note": "The listed conduct includes contravention, attempt, assistance, inducement, knowing involvement and conspiracy.",
+      "passage_ids": [
+        "213"
+      ]
+    },
+    {
+      "id": "acl_court_orders_compensation_preference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "fineAppropriate",
+        "qualifyingConduct",
+        "compensationAppropriate",
+        "lossFromConduct",
+        "insufficientForBoth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fineAppropriate"
+          },
+          {
+            "var": "qualifyingConduct"
+          },
+          {
+            "var": "compensationAppropriate"
+          },
+          {
+            "var": "lossFromConduct"
+          },
+          {
+            "var": "insufficientForBoth"
+          }
+        ]
+      },
+      "review_note": "When a fine and compensation for resulting loss are appropriate but resources cannot cover both, the court must prefer compensation.",
+      "passage_ids": [
+        "213"
+      ]
+    }
+  ]
+}

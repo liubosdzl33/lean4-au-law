@@ -1,0 +1,78 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "215",
+  "provision_key": "v3:e449a0556af1563cadaee827c925603a48743aa317be12cbd4f9e2e032cd4498",
+  "provision_sha256": "6b60f2987a5236e0745da367d1a052040bd2f193f50ccbc93990d7cb99c9c02e",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "215": {
+      "start": 0,
+      "end": 1333,
+      "sha256": "6b60f2987a5236e0745da367d1a052040bd2f193f50ccbc93990d7cb99c9c02e"
+    },
+    "215(1)": {
+      "start": 66,
+      "end": 1047,
+      "sha256": "6bca5dea300481eaa83544c225daef0f91c86d591c009d8b33cff7b5fa5a0435"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_court_orders_prior_qualifies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "priorFineByCourt",
+        "sameProvision",
+        "similarNature",
+        "aboutSameTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "priorFineByCourt"
+          },
+          {
+            "var": "sameProvision"
+          },
+          {
+            "var": "similarNature"
+          },
+          {
+            "var": "aboutSameTime"
+          }
+        ]
+      },
+      "review_note": "A prior fine must concern a contravention of the same provision of similar nature at about the same time.",
+      "passage_ids": [
+        "215(1)"
+      ]
+    },
+    {
+      "id": "acl_court_orders_remaining_cap_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "currentConviction",
+        "qualifyingPriorFine"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "currentConviction"
+          },
+          {
+            "var": "qualifyingPriorFine"
+          }
+        ]
+      },
+      "review_note": "For a current conviction and qualifying prior fines, the new fine is capped by the positive difference from the maximum. Other fines may coexist under subsection 2.",
+      "passage_ids": [
+        "215(1)"
+      ]
+    }
+  ]
+}

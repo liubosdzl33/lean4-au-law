@@ -1,0 +1,85 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "217",
+  "provision_key": "v3:79759ab46e42832bfa6976a29c4fbeba1aadd65d4a76312cea9d479fcca6db26",
+  "provision_sha256": "30b92066bbdbe44f4c8c9072b87a06082bc10546651bf02d56f4a700825bf9e5",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "217": {
+      "start": 0,
+      "end": 684,
+      "sha256": "30b92066bbdbe44f4c8c9072b87a06082bc10546651bf02d56f4a700825bf9e5"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_court_orders_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contravention",
+        "attempt",
+        "aidAbetCounselProcure",
+        "induceOrAttempt",
+        "knowinglyConcerned",
+        "conspiracy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "contravention"
+          },
+          {
+            "var": "attempt"
+          },
+          {
+            "var": "aidAbetCounselProcure"
+          },
+          {
+            "var": "induceOrAttempt"
+          },
+          {
+            "var": "knowinglyConcerned"
+          },
+          {
+            "var": "conspiracy"
+          }
+        ]
+      },
+      "review_note": "The listed grounds cover direct, attempted and participating contraventions.",
+      "passage_ids": [
+        "217"
+      ]
+    },
+    {
+      "id": "acl_court_orders_criminal_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "chapter2Or3",
+        "solelyBecause",
+        "listedConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chapter2Or3"
+          },
+          {
+            "var": "solelyBecause"
+          },
+          {
+            "var": "listedConduct"
+          }
+        ]
+      },
+      "review_note": "Criminal proceedings do not lie only because of one of the listed Chapter 2 or 3 grounds. Independent grounds are not barred by this screen.",
+      "passage_ids": [
+        "217"
+      ]
+    }
+  ]
+}

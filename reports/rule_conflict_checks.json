@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "003d3b04c8bb7a0702d3c2222193d3feb4cc971629b86f0acf88ed2939933098",
+  "scenarios_sha256": "226a675fad65b85edbe1c8a248368f7f4f4537e433155f09ea7045df28da9ada",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -36989,6 +36989,179 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "209",
           "sha256": "6cb704d195f91197ccad4cd23069d0b6381435aba9a55334c27ed54493849096"
+        }
+      ]
+    },
+    {
+      "id": "acl-court-orders-time",
+      "interpretation": "The section 212 time screen requires commencement within the legal deadline.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_prosecution_time",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "212",
+          "sha256": "c3d85d05c836413bc181c12303f319b34c6955c5fac0252f2e0446a3313f539a"
+        }
+      ]
+    },
+    {
+      "id": "acl-court-orders-compensation",
+      "interpretation": "Compensation preference requires insufficient resources for both payments.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_compensation_preference",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "213",
+          "sha256": "e8fb13e70cf4c8a269faede5352df43b4cb87f3e9c532b078eb344f6a82d7da7"
+        }
+      ]
+    },
+    {
+      "id": "acl-court-orders-aggregate",
+      "interpretation": "The aggregate cap requires convictions relating to the same provision.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_aggregate_cap",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "214",
+          "sha256": "429d1788411968b782a4987fbee7b3522e53203b8e55c82a19328b62c3a84f8a"
+        }
+      ]
+    },
+    {
+      "id": "acl-court-orders-prior",
+      "interpretation": "A qualifying prior fine must relate to a contravention at about the same time.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_prior_qualifies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "215",
+          "sha256": "dc2e0c07e0e0e3aed1338754d9bddd18371a7bcff3521147d3352c8292bb9b8c"
+        },
+        {
+          "id": "acl_court_orders_remaining_cap_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "215",
+          "sha256": "1598c51d40946bb68a61f4b2ea8eba93071bbbdd18356dfaca686bf16ba57487"
+        }
+      ]
+    },
+    {
+      "id": "acl-court-orders-distinct-caps",
+      "interpretation": "Current aggregate and prior-fine screens may both apply. Their monetary constraints require separate calculation.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 4,
+      "barred": 16,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "twoOrMoreConvictions": true,
+          "sameProvision": true,
+          "similarNature": true,
+          "aboutSameTime": true,
+          "currentConviction": true,
+          "qualifyingPriorFine": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_aggregate_cap",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "214",
+          "sha256": "429d1788411968b782a4987fbee7b3522e53203b8e55c82a19328b62c3a84f8a"
+        },
+        {
+          "id": "acl_court_orders_remaining_cap_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "215",
+          "sha256": "1598c51d40946bb68a61f4b2ea8eba93071bbbdd18356dfaca686bf16ba57487"
+        }
+      ]
+    },
+    {
+      "id": "acl-court-orders-injunction",
+      "interpretation": "Section 216 requires a proceeding for a Chapter contravention.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_injunction_power",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "216",
+          "sha256": "429874ef68fc864af405b77fa8ea867f30693a56e5f2dc9b0be86bcc3ffa0408"
+        }
+      ]
+    },
+    {
+      "id": "acl-court-orders-criminal-solely",
+      "interpretation": "Section 217 does not bar independent grounds.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_criminal_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "217",
+          "sha256": "6ae6a9ec1a6710534c0cf0920290bf4e1a15fea84ec13bca408c23e5f28b80b1"
+        }
+      ]
+    },
+    {
+      "id": "acl-court-orders-criminal-chapter",
+      "interpretation": "Section 217 is limited to Chapters 2 and 3.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_criminal_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "217",
+          "sha256": "6ae6a9ec1a6710534c0cf0920290bf4e1a15fea84ec13bca408c23e5f28b80b1"
         }
       ]
     }

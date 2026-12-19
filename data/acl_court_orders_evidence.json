@@ -1,0 +1,31 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "212": {
+      "provision_key": "v3:c8a5f837bf02b54173faa7507b03e1d18ac0e2a3b35aae8857f8c3929adeda14",
+      "text": "212 Prosecutions to be commenced within 3 years\nA prosecution for an offence against a provision of this Chapter may be commenced at any time within 3 years after the commission of the offence."
+    },
+    "213": {
+      "provision_key": "v3:44a00c75415634bb859cee0bc682dac21a73c22faec324db32f1bcc23da8f399",
+      "text": "213 Preference must be given to compensation for victims\nIf a court considers that:\n(a) it is appropriate to impose a fine on a person (the defendant ) under this Chapter in relation to:\n(i) a contravention of a provision of this Schedule; or\n(ii) an attempt to contravene such a provision; or\n(iii) aiding, abetting, counselling or procuring a person to contravene such a provision; or\n(iv) inducing, or attempting to induce, a person, whether by threats or promises or otherwise, to contravene such a provision; or\n(v) being in any way, directly or indirectly, knowingly concerned in, or party to, the contravention by a person of such a provision; or\n(vi) conspiring with others to contravene such a provision; and\n(b) it is appropriate to order the defendant to pay compensation to a person who has suffered loss or damage as result of that contravention or conduct; and\n(c) the defendant does not have sufficient financial resources to pay both the fine and the compensation;\nthe court must give preference to making an order for compensation."
+    },
+    "214": {
+      "provision_key": "v3:96a8e37cdbf6fb2070ab285792f7ea750fd862337bd91780d84d9815676f73cf",
+      "text": "214 Penalties for contraventions of the same nature etc.\n(1) If:\n(a) a person is convicted of 2 or more offences constituted by, or relating to, contraventions of the same provision of this Chapter; and\n(b) the contraventions appear to the court:\n(i) to have been of the same nature or a substantially similar nature; and\n(ii) to have occurred at or about the same time;\nthe court must not, in respect of the offences, impose on the person fines that, in the aggregate, exceed the maximum fine that would be applicable in respect of one offence by that person against that provision.\n(2) This section applies whether or not the person is also convicted of an offence or offences constituted by, or relating to, another contravention or other contraventions of that provision that were of a different nature or occurred at a different time."
+    },
+    "215": {
+      "provision_key": "v3:e449a0556af1563cadaee827c925603a48743aa317be12cbd4f9e2e032cd4498",
+      "text": "215 Penalties for previous contraventions of the same nature etc.\n(1) If:\n(a) a person is convicted of an offence constituted by, or relating to, a contravention of a provision of this Chapter; and\n(b) a fine has, or fines have, previously been imposed on the person by the court for an offence or offences constituted by, or relating to, another contravention or other contraventions of the same provision; and\n(c) the contravention, or each of the contraventions, mentioned in paragraph (b) appear to the court:\n(i) to have been of the same nature as, or a substantially similar nature to, the contravention mentioned in paragraph (a); and\n(ii) to have occurred at or about the same time as the contravention mentioned in paragraph (a);\nthe court must not, in respect of the offence mentioned in paragraph (a), impose on the person a fine that exceeds the amount (if any) by which the maximum fine applicable in respect of that offence is greater than the amount of the fine, or the sum of the amounts of the fines, referred to in paragraph (b).\n(2) This section applies whether or not a fine has, or fines have, also previously been imposed on the person for an offence or offences constituted by, or relating to, a contravention or contraventions of that provision that were of a different nature or occurred at a different time."
+    },
+    "216": {
+      "provision_key": "v3:474732d22ab60ab83edffebb7bd43e88ec035f9f786d94aef28c5fca95f72887",
+      "text": "216 Granting of injunctions etc.\nIn proceedings against a person for a contravention of a provision of this Chapter, the court may:\n(a) grant an injunction under Division 2 of Part 5 ‑ 2 against the person in relation to:\n(i) the conduct that constitutes, or is alleged to constitute, the contravention; or\n(ii) other conduct of that kind; or\n(b) make an order under section 246, 247 or 248 in relation to the contravention."
+    },
+    "217": {
+      "provision_key": "v3:79759ab46e42832bfa6976a29c4fbeba1aadd65d4a76312cea9d479fcca6db26",
+      "text": "217 Criminal proceedings not to be brought for contraventions of Chapter 2 or 3\nCriminal proceedings do not lie against a person only because the person:\n(a) has contravened a provision of Chapter 2 or 3; or\n(b) has attempted to contravene such a provision; or\n(c) has aided, abetted, counselled or procured a person to contravene such a provision; or\n(d) has induced, or attempted to induce, a person, whether by threats or promises or otherwise, to contravene such a provision; or\n(e) has been in any way, directly or indirectly, knowingly concerned in, or party to, the contravention by a person of such a provision; or\n(f) has conspired with others to contravene such a provision."
+    }
+  }
+}

@@ -7,7 +7,7 @@
     "acl_standard_108.json": "c1198a3ee7c5a57e6fddc9901dd7bcd1e2c431e83513c350f2db77df73127c3c"
   },
   "model_sha256": "672347efaff331c3be66c57c02de0c2007134f8bc9bf658d7c375b15a4d57b53",
-  "generated_sha256": "257fee8f2a8104a85005bdd638c6f3f173ec0ebe5630de0f1fbfe010c83f1b3d",
+  "generated_sha256": "3e73fd3066f8c2eb740838f5b66cc4e0537249b93d9fe3467a1b5e8ca77ccd0b",
   "cases": {
     "make": 32,
     "goods_matter": 8,

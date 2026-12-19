@@ -60727,6 +60727,291 @@
       },
       "expect": "disjoint",
       "interpretation": "A reason to suspect defeats the section 209 publisher defence."
+    },
+    {
+      "id": "acl-court-orders-time",
+      "variables": [
+        "chapterOffence",
+        "withinThreeYearsAfter"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_court_orders_prosecution_time",
+          "inputs": {
+            "chapterOffence": {
+              "var": "chapterOffence"
+            },
+            "withinThreeYearsAfter": {
+              "var": "withinThreeYearsAfter"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "withinThreeYearsAfter"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 212 time screen requires commencement within the legal deadline."
+    },
+    {
+      "id": "acl-court-orders-compensation",
+      "variables": [
+        "fineAppropriate",
+        "qualifyingConduct",
+        "compensationAppropriate",
+        "lossFromConduct",
+        "insufficientForBoth"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_court_orders_compensation_preference",
+          "inputs": {
+            "fineAppropriate": {
+              "var": "fineAppropriate"
+            },
+            "qualifyingConduct": {
+              "var": "qualifyingConduct"
+            },
+            "compensationAppropriate": {
+              "var": "compensationAppropriate"
+            },
+            "lossFromConduct": {
+              "var": "lossFromConduct"
+            },
+            "insufficientForBoth": {
+              "var": "insufficientForBoth"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "insufficientForBoth"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Compensation preference requires insufficient resources for both payments."
+    },
+    {
+      "id": "acl-court-orders-aggregate",
+      "variables": [
+        "twoOrMoreConvictions",
+        "sameProvision",
+        "similarNature",
+        "aboutSameTime"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_court_orders_aggregate_cap",
+          "inputs": {
+            "twoOrMoreConvictions": {
+              "var": "twoOrMoreConvictions"
+            },
+            "sameProvision": {
+              "var": "sameProvision"
+            },
+            "similarNature": {
+              "var": "similarNature"
+            },
+            "aboutSameTime": {
+              "var": "aboutSameTime"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "sameProvision"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The aggregate cap requires convictions relating to the same provision."
+    },
+    {
+      "id": "acl-court-orders-prior",
+      "variables": [
+        "currentConviction",
+        "priorFineByCourt",
+        "sameProvision",
+        "similarNature",
+        "aboutSameTime"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_court_orders_remaining_cap_applies",
+          "inputs": {
+            "currentConviction": {
+              "var": "currentConviction"
+            },
+            "qualifyingPriorFine": {
+              "rule": {
+                "id": "acl_court_orders_prior_qualifies",
+                "inputs": {
+                  "priorFineByCourt": {
+                    "var": "priorFineByCourt"
+                  },
+                  "sameProvision": {
+                    "var": "sameProvision"
+                  },
+                  "similarNature": {
+                    "var": "similarNature"
+                  },
+                  "aboutSameTime": {
+                    "var": "aboutSameTime"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "aboutSameTime"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying prior fine must relate to a contravention at about the same time."
+    },
+    {
+      "id": "acl-court-orders-distinct-caps",
+      "variables": [
+        "twoOrMoreConvictions",
+        "sameProvision",
+        "similarNature",
+        "aboutSameTime",
+        "currentConviction",
+        "qualifyingPriorFine"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_court_orders_aggregate_cap",
+          "inputs": {
+            "twoOrMoreConvictions": {
+              "var": "twoOrMoreConvictions"
+            },
+            "sameProvision": {
+              "var": "sameProvision"
+            },
+            "similarNature": {
+              "var": "similarNature"
+            },
+            "aboutSameTime": {
+              "var": "aboutSameTime"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_court_orders_remaining_cap_applies",
+          "inputs": {
+            "currentConviction": {
+              "var": "currentConviction"
+            },
+            "qualifyingPriorFine": {
+              "var": "qualifyingPriorFine"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Current aggregate and prior-fine screens may both apply. Their monetary constraints require separate calculation."
+    },
+    {
+      "id": "acl-court-orders-injunction",
+      "variables": [
+        "chapterProceeding",
+        "contraventionOrAllegation",
+        "otherConductOfKind"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_court_orders_injunction_power",
+          "inputs": {
+            "chapterProceeding": {
+              "var": "chapterProceeding"
+            },
+            "contraventionOrAllegation": {
+              "var": "contraventionOrAllegation"
+            },
+            "otherConductOfKind": {
+              "var": "otherConductOfKind"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "chapterProceeding"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 216 requires a proceeding for a Chapter contravention."
+    },
+    {
+      "id": "acl-court-orders-criminal-solely",
+      "variables": [
+        "chapter2Or3",
+        "solelyBecause",
+        "listedConduct"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_court_orders_criminal_bar",
+          "inputs": {
+            "chapter2Or3": {
+              "var": "chapter2Or3"
+            },
+            "solelyBecause": {
+              "var": "solelyBecause"
+            },
+            "listedConduct": {
+              "var": "listedConduct"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "solelyBecause"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 217 does not bar independent grounds."
+    },
+    {
+      "id": "acl-court-orders-criminal-chapter",
+      "variables": [
+        "chapter2Or3",
+        "solelyBecause",
+        "listedConduct"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_court_orders_criminal_bar",
+          "inputs": {
+            "chapter2Or3": {
+              "var": "chapter2Or3"
+            },
+            "solelyBecause": {
+              "var": "solelyBecause"
+            },
+            "listedConduct": {
+              "var": "listedConduct"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "chapter2Or3"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 217 is limited to Chapters 2 and 3."
     }
   ]
 }

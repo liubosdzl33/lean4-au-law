@@ -236423,6 +236423,342 @@
       "excerpt_sha256": "9f6765a3ab241ec19fe3f6024499873aac25b3781f99ae18e44801fefdb17c8a",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 6 — Defences / section 209 Publication of advertisements in the ordinary course of business"
+    },
+    {
+      "id": "acl_court_orders_prosecution_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prosecution for a Chapter offence may commence within three years after commission. The legal deadline is supplied.",
+      "boolean_inputs": [
+        "chapterOffence",
+        "withinThreeYearsAfter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chapterOffence"
+          },
+          {
+            "var": "withinThreeYearsAfter"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "212",
+      "provision_key": "v3:c8a5f837bf02b54173faa7507b03e1d18ac0e2a3b35aae8857f8c3929adeda14",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1662e99754760b60a4a7aedb8a91b616462e1ecb1d0fbd12085bfdcc3f42469",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 212 Prosecutions to be commenced within 3 years"
+    },
+    {
+      "id": "acl_court_orders_qualifying_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed conduct includes contravention, attempt, assistance, inducement, knowing involvement and conspiracy.",
+      "boolean_inputs": [
+        "contravention",
+        "attempt",
+        "aidAbetCounselProcure",
+        "induceOrAttempt",
+        "knowinglyConcerned",
+        "conspiracy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "contravention"
+          },
+          {
+            "var": "attempt"
+          },
+          {
+            "var": "aidAbetCounselProcure"
+          },
+          {
+            "var": "induceOrAttempt"
+          },
+          {
+            "var": "knowinglyConcerned"
+          },
+          {
+            "var": "conspiracy"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "213",
+      "provision_key": "v3:44a00c75415634bb859cee0bc682dac21a73c22faec324db32f1bcc23da8f399",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc8f4ff0f887a7d3e915581e9e2bdafb468488271f62a62ce9afdbf5fd9f592f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 213 Preference must be given to compensation for victims"
+    },
+    {
+      "id": "acl_court_orders_compensation_preference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When a fine and compensation for resulting loss are appropriate but resources cannot cover both, the court must prefer compensation.",
+      "boolean_inputs": [
+        "fineAppropriate",
+        "qualifyingConduct",
+        "compensationAppropriate",
+        "lossFromConduct",
+        "insufficientForBoth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fineAppropriate"
+          },
+          {
+            "var": "qualifyingConduct"
+          },
+          {
+            "var": "compensationAppropriate"
+          },
+          {
+            "var": "lossFromConduct"
+          },
+          {
+            "var": "insufficientForBoth"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "213",
+      "provision_key": "v3:44a00c75415634bb859cee0bc682dac21a73c22faec324db32f1bcc23da8f399",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc8f4ff0f887a7d3e915581e9e2bdafb468488271f62a62ce9afdbf5fd9f592f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 213 Preference must be given to compensation for victims"
+    },
+    {
+      "id": "acl_court_orders_aggregate_cap",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For qualifying convictions the aggregate fines must not exceed the maximum applicable to one offence. Subsection 2 allows other convictions.",
+      "boolean_inputs": [
+        "twoOrMoreConvictions",
+        "sameProvision",
+        "similarNature",
+        "aboutSameTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twoOrMoreConvictions"
+          },
+          {
+            "var": "sameProvision"
+          },
+          {
+            "var": "similarNature"
+          },
+          {
+            "var": "aboutSameTime"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "214",
+      "provision_key": "v3:96a8e37cdbf6fb2070ab285792f7ea750fd862337bd91780d84d9815676f73cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "fbe297c35d2df74825618f3c2c7e5fecc18b0d7311929487cfe02041a07b3d11",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 214 Penalties for contraventions of the same nature etc. / subsection (1)"
+    },
+    {
+      "id": "acl_court_orders_prior_qualifies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prior fine must concern a contravention of the same provision of similar nature at about the same time.",
+      "boolean_inputs": [
+        "priorFineByCourt",
+        "sameProvision",
+        "similarNature",
+        "aboutSameTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "priorFineByCourt"
+          },
+          {
+            "var": "sameProvision"
+          },
+          {
+            "var": "similarNature"
+          },
+          {
+            "var": "aboutSameTime"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "215",
+      "provision_key": "v3:e449a0556af1563cadaee827c925603a48743aa317be12cbd4f9e2e032cd4498",
+      "extractor_version": 5,
+      "excerpt_sha256": "6b60f2987a5236e0745da367d1a052040bd2f193f50ccbc93990d7cb99c9c02e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 215 Penalties for previous contraventions of the same nature etc. / subsection (1)"
+    },
+    {
+      "id": "acl_court_orders_remaining_cap_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a current conviction and qualifying prior fines, the new fine is capped by the positive difference from the maximum. Other fines may coexist under subsection 2.",
+      "boolean_inputs": [
+        "currentConviction",
+        "qualifyingPriorFine"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "currentConviction"
+          },
+          {
+            "var": "qualifyingPriorFine"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "215",
+      "provision_key": "v3:e449a0556af1563cadaee827c925603a48743aa317be12cbd4f9e2e032cd4498",
+      "extractor_version": 5,
+      "excerpt_sha256": "6b60f2987a5236e0745da367d1a052040bd2f193f50ccbc93990d7cb99c9c02e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 215 Penalties for previous contraventions of the same nature etc. / subsection (1)"
+    },
+    {
+      "id": "acl_court_orders_injunction_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In a Chapter proceeding the court may grant an injunction under Division 2 of Part 5-2 for the contravening or alleged conduct or other conduct of that kind.",
+      "boolean_inputs": [
+        "chapterProceeding",
+        "contraventionOrAllegation",
+        "otherConductOfKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chapterProceeding"
+          },
+          {
+            "or": [
+              {
+                "var": "contraventionOrAllegation"
+              },
+              {
+                "var": "otherConductOfKind"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "216",
+      "provision_key": "v3:474732d22ab60ab83edffebb7bd43e88ec035f9f786d94aef28c5fca95f72887",
+      "extractor_version": 5,
+      "excerpt_sha256": "63ed88347dad6b6f732665136003da14272f16720f000748f0f536c2b8c6a9a3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 216 Granting of injunctions etc."
+    },
+    {
+      "id": "acl_court_orders_order_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may make an order under section 246, 247 or 248 in relation to the contravention.",
+      "boolean_inputs": [
+        "chapterProceeding",
+        "order246to248",
+        "relationToContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chapterProceeding"
+          },
+          {
+            "var": "order246to248"
+          },
+          {
+            "var": "relationToContravention"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "216",
+      "provision_key": "v3:474732d22ab60ab83edffebb7bd43e88ec035f9f786d94aef28c5fca95f72887",
+      "extractor_version": 5,
+      "excerpt_sha256": "63ed88347dad6b6f732665136003da14272f16720f000748f0f536c2b8c6a9a3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 216 Granting of injunctions etc."
+    },
+    {
+      "id": "acl_court_orders_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed grounds cover direct, attempted and participating contraventions.",
+      "boolean_inputs": [
+        "contravention",
+        "attempt",
+        "aidAbetCounselProcure",
+        "induceOrAttempt",
+        "knowinglyConcerned",
+        "conspiracy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "contravention"
+          },
+          {
+            "var": "attempt"
+          },
+          {
+            "var": "aidAbetCounselProcure"
+          },
+          {
+            "var": "induceOrAttempt"
+          },
+          {
+            "var": "knowinglyConcerned"
+          },
+          {
+            "var": "conspiracy"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "217",
+      "provision_key": "v3:79759ab46e42832bfa6976a29c4fbeba1aadd65d4a76312cea9d479fcca6db26",
+      "extractor_version": 5,
+      "excerpt_sha256": "30b92066bbdbe44f4c8c9072b87a06082bc10546651bf02d56f4a700825bf9e5",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 217 Criminal proceedings not to be brought for contraventions of Chapter 2 or 3"
+    },
+    {
+      "id": "acl_court_orders_criminal_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Criminal proceedings do not lie only because of one of the listed Chapter 2 or 3 grounds. Independent grounds are not barred by this screen.",
+      "boolean_inputs": [
+        "chapter2Or3",
+        "solelyBecause",
+        "listedConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chapter2Or3"
+          },
+          {
+            "var": "solelyBecause"
+          },
+          {
+            "var": "listedConduct"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "217",
+      "provision_key": "v3:79759ab46e42832bfa6976a29c4fbeba1aadd65d4a76312cea9d479fcca6db26",
+      "extractor_version": 5,
+      "excerpt_sha256": "30b92066bbdbe44f4c8c9072b87a06082bc10546651bf02d56f4a700825bf9e5",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 217 Criminal proceedings not to be brought for contraventions of Chapter 2 or 3"
     }
   ]
 }

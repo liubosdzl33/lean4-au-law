@@ -33716,6 +33716,82 @@
               "sha256": "9f6765a3ab241ec19fe3f6024499873aac25b3781f99ae18e44801fefdb17c8a"
             }
           }
+        },
+        "212": {
+          "provision_key": "v3:c8a5f837bf02b54173faa7507b03e1d18ac0e2a3b35aae8857f8c3929adeda14",
+          "text_sha256": "d1662e99754760b60a4a7aedb8a91b616462e1ecb1d0fbd12085bfdcc3f42469",
+          "passages": {
+            "212": {
+              "start": 0,
+              "end": 193,
+              "sha256": "d1662e99754760b60a4a7aedb8a91b616462e1ecb1d0fbd12085bfdcc3f42469"
+            }
+          }
+        },
+        "213": {
+          "provision_key": "v3:44a00c75415634bb859cee0bc682dac21a73c22faec324db32f1bcc23da8f399",
+          "text_sha256": "fc8f4ff0f887a7d3e915581e9e2bdafb468488271f62a62ce9afdbf5fd9f592f",
+          "passages": {
+            "213": {
+              "start": 0,
+              "end": 1048,
+              "sha256": "fc8f4ff0f887a7d3e915581e9e2bdafb468488271f62a62ce9afdbf5fd9f592f"
+            }
+          }
+        },
+        "214": {
+          "provision_key": "v3:96a8e37cdbf6fb2070ab285792f7ea750fd862337bd91780d84d9815676f73cf",
+          "text_sha256": "fbe297c35d2df74825618f3c2c7e5fecc18b0d7311929487cfe02041a07b3d11",
+          "passages": {
+            "214": {
+              "start": 0,
+              "end": 839,
+              "sha256": "fbe297c35d2df74825618f3c2c7e5fecc18b0d7311929487cfe02041a07b3d11"
+            },
+            "214(1)": {
+              "start": 57,
+              "end": 583,
+              "sha256": "49ef79e7dcc489adfc89adfab00ef2fbbeff2fc72115eba79c560ec4dca1a1cc"
+            }
+          }
+        },
+        "215": {
+          "provision_key": "v3:e449a0556af1563cadaee827c925603a48743aa317be12cbd4f9e2e032cd4498",
+          "text_sha256": "6b60f2987a5236e0745da367d1a052040bd2f193f50ccbc93990d7cb99c9c02e",
+          "passages": {
+            "215": {
+              "start": 0,
+              "end": 1333,
+              "sha256": "6b60f2987a5236e0745da367d1a052040bd2f193f50ccbc93990d7cb99c9c02e"
+            },
+            "215(1)": {
+              "start": 66,
+              "end": 1047,
+              "sha256": "6bca5dea300481eaa83544c225daef0f91c86d591c009d8b33cff7b5fa5a0435"
+            }
+          }
+        },
+        "216": {
+          "provision_key": "v3:474732d22ab60ab83edffebb7bd43e88ec035f9f786d94aef28c5fca95f72887",
+          "text_sha256": "63ed88347dad6b6f732665136003da14272f16720f000748f0f536c2b8c6a9a3",
+          "passages": {
+            "216": {
+              "start": 0,
+              "end": 424,
+              "sha256": "63ed88347dad6b6f732665136003da14272f16720f000748f0f536c2b8c6a9a3"
+            }
+          }
+        },
+        "217": {
+          "provision_key": "v3:79759ab46e42832bfa6976a29c4fbeba1aadd65d4a76312cea9d479fcca6db26",
+          "text_sha256": "30b92066bbdbe44f4c8c9072b87a06082bc10546651bf02d56f4a700825bf9e5",
+          "passages": {
+            "217": {
+              "start": 0,
+              "end": 684,
+              "sha256": "30b92066bbdbe44f4c8c9072b87a06082bc10546651bf02d56f4a700825bf9e5"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -36780,6 +36856,36 @@
         ],
         "acl_notice_defences_publisher_defence": [
           "209"
+        ],
+        "acl_court_orders_prosecution_time": [
+          "212"
+        ],
+        "acl_court_orders_qualifying_conduct": [
+          "213"
+        ],
+        "acl_court_orders_compensation_preference": [
+          "213"
+        ],
+        "acl_court_orders_aggregate_cap": [
+          "214(1)"
+        ],
+        "acl_court_orders_prior_qualifies": [
+          "215(1)"
+        ],
+        "acl_court_orders_remaining_cap_applies": [
+          "215(1)"
+        ],
+        "acl_court_orders_injunction_power": [
+          "216"
+        ],
+        "acl_court_orders_order_power": [
+          "216"
+        ],
+        "acl_court_orders_conduct": [
+          "217"
+        ],
+        "acl_court_orders_criminal_bar": [
+          "217"
         ]
       }
     },

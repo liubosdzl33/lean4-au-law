@@ -1,0 +1,96 @@
+{
+  "rules": [
+    {
+      "id": "acl_court_orders_aggregate_cap",
+      "rule_sha256": "429d1788411968b782a4987fbee7b3522e53203b8e55c82a19328b62c3a84f8a",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "214",
+      "provision_key": "v3:96a8e37cdbf6fb2070ab285792f7ea750fd862337bd91780d84d9815676f73cf",
+      "inputs": [
+        "twoOrMoreConvictions",
+        "sameProvision",
+        "similarNature",
+        "aboutSameTime"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "twoOrMoreConvictions"
+          },
+          {
+            "var": "sameProvision"
+          },
+          {
+            "var": "similarNature"
+          },
+          {
+            "var": "aboutSameTime"
+          }
+        ]
+      },
+      "assignments": 16
+    },
+    {
+      "id": "acl_court_orders_compensation_preference",
+      "rule_sha256": "e8fb13e70cf4c8a269faede5352df43b4cb87f3e9c532b078eb344f6a82d7da7",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "213",
+      "provision_key": "v3:44a00c75415634bb859cee0bc682dac21a73c22faec324db32f1bcc23da8f399",
+      "inputs": [
+        "fineAppropriate",
+        "qualifyingConduct",
+        "compensationAppropriate",
+        "lossFromConduct",
+        "insufficientForBoth"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "fineAppropriate"
+          },
+          {
+            "var": "qualifyingConduct"
+          },
+          {
+            "var": "compensationAppropriate"
+          },
+          {
+            "var": "lossFromConduct"
+          },
+          {
+            "var": "insufficientForBoth"
+          }
+        ]
+      },
+      "assignments": 32
+    },
+    {
+      "id": "acl_court_orders_criminal_bar",
+      "rule_sha256": "6ae6a9ec1a6710534c0cf0920290bf4e1a15fea84ec13bca408c23e5f28b80b1",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "217",
+      "provision_key": "v3:79759ab46e42832bfa6976a29c4fbeba1aadd65d4a76312cea9d479fcca6db26",
+      "inputs": [
+        "chapter2Or3",
+        "solelyBecause",
+        "listedConduct"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "chapter2Or3"
+          },
+          {
+            "var": "solelyBecause"
+          },
+          {
+            "var": "listedConduct"
+          }
+        ]
+      },
+      "assignments": 8
+    }
+  ],
+  "lean_sha256": "53d24dc096a85dbe337dd46a37e607deb5ff0b68dac7df60ba5365b2163a2447",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

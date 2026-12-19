@@ -20710,6 +20710,240 @@ theorem acl_notice_defences_publisher_defence_depends_on_reasonToSuspect :
 theorem acl_notice_defences_publisher_defence_rejecting_assignment :
     acl_notice_defences_publisher_defence false false false false false = false := rfl
 
+/- Reviewed on 2026-12-19. A prosecution for a Chapter offence may commence within three years after commission. The legal deadline is supplied.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 212 Prosecutions to be commenced within 3 years.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d1662e99754760b60a4a7aedb8a91b616462e1ecb1d0fbd12085bfdcc3f42469. -/
+def acl_court_orders_prosecution_time (chapterOffence withinThreeYearsAfter : Bool) : Bool :=
+  (chapterOffence && withinThreeYearsAfter)
+theorem acl_court_orders_prosecution_time_satisfying_assignment :
+    acl_court_orders_prosecution_time true true = true := rfl
+theorem acl_court_orders_prosecution_time_depends_on_chapterOffence :
+    (acl_court_orders_prosecution_time false true = false) ∧
+      acl_court_orders_prosecution_time true true = true := by constructor <;> rfl
+theorem acl_court_orders_prosecution_time_depends_on_withinThreeYearsAfter :
+    (acl_court_orders_prosecution_time true false = false) ∧
+      acl_court_orders_prosecution_time true true = true := by constructor <;> rfl
+theorem acl_court_orders_prosecution_time_rejecting_assignment :
+    acl_court_orders_prosecution_time false false = false := rfl
+
+/- Reviewed on 2026-12-19. The listed conduct includes contravention, attempt, assistance, inducement, knowing involvement and conspiracy.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 213 Preference must be given to compensation for victims.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc8f4ff0f887a7d3e915581e9e2bdafb468488271f62a62ce9afdbf5fd9f592f. -/
+def acl_court_orders_qualifying_conduct (contravention attempt aidAbetCounselProcure induceOrAttempt knowinglyConcerned conspiracy : Bool) : Bool :=
+  (contravention || attempt || aidAbetCounselProcure || induceOrAttempt || knowinglyConcerned || conspiracy)
+theorem acl_court_orders_qualifying_conduct_satisfying_assignment :
+    acl_court_orders_qualifying_conduct false false false false false true = true := rfl
+theorem acl_court_orders_qualifying_conduct_depends_on_contravention :
+    (acl_court_orders_qualifying_conduct false false false false false false = false) ∧
+      acl_court_orders_qualifying_conduct true false false false false false = true := by constructor <;> rfl
+theorem acl_court_orders_qualifying_conduct_depends_on_attempt :
+    (acl_court_orders_qualifying_conduct false false false false false false = false) ∧
+      acl_court_orders_qualifying_conduct false true false false false false = true := by constructor <;> rfl
+theorem acl_court_orders_qualifying_conduct_depends_on_aidAbetCounselProcure :
+    (acl_court_orders_qualifying_conduct false false false false false false = false) ∧
+      acl_court_orders_qualifying_conduct false false true false false false = true := by constructor <;> rfl
+theorem acl_court_orders_qualifying_conduct_depends_on_induceOrAttempt :
+    (acl_court_orders_qualifying_conduct false false false false false false = false) ∧
+      acl_court_orders_qualifying_conduct false false false true false false = true := by constructor <;> rfl
+theorem acl_court_orders_qualifying_conduct_depends_on_knowinglyConcerned :
+    (acl_court_orders_qualifying_conduct false false false false false false = false) ∧
+      acl_court_orders_qualifying_conduct false false false false true false = true := by constructor <;> rfl
+theorem acl_court_orders_qualifying_conduct_depends_on_conspiracy :
+    (acl_court_orders_qualifying_conduct false false false false false false = false) ∧
+      acl_court_orders_qualifying_conduct false false false false false true = true := by constructor <;> rfl
+theorem acl_court_orders_qualifying_conduct_rejecting_assignment :
+    acl_court_orders_qualifying_conduct false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. When a fine and compensation for resulting loss are appropriate but resources cannot cover both, the court must prefer compensation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 213 Preference must be given to compensation for victims.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc8f4ff0f887a7d3e915581e9e2bdafb468488271f62a62ce9afdbf5fd9f592f. -/
+def acl_court_orders_compensation_preference (fineAppropriate qualifyingConduct compensationAppropriate lossFromConduct insufficientForBoth : Bool) : Bool :=
+  (fineAppropriate && qualifyingConduct && compensationAppropriate && lossFromConduct && insufficientForBoth)
+theorem acl_court_orders_compensation_preference_satisfying_assignment :
+    acl_court_orders_compensation_preference true true true true true = true := rfl
+theorem acl_court_orders_compensation_preference_depends_on_fineAppropriate :
+    (acl_court_orders_compensation_preference false true true true true = false) ∧
+      acl_court_orders_compensation_preference true true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_compensation_preference_depends_on_qualifyingConduct :
+    (acl_court_orders_compensation_preference true false true true true = false) ∧
+      acl_court_orders_compensation_preference true true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_compensation_preference_depends_on_compensationAppropriate :
+    (acl_court_orders_compensation_preference true true false true true = false) ∧
+      acl_court_orders_compensation_preference true true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_compensation_preference_depends_on_lossFromConduct :
+    (acl_court_orders_compensation_preference true true true false true = false) ∧
+      acl_court_orders_compensation_preference true true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_compensation_preference_depends_on_insufficientForBoth :
+    (acl_court_orders_compensation_preference true true true true false = false) ∧
+      acl_court_orders_compensation_preference true true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_compensation_preference_rejecting_assignment :
+    acl_court_orders_compensation_preference false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For qualifying convictions the aggregate fines must not exceed the maximum applicable to one offence. Subsection 2 allows other convictions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 214 Penalties for contraventions of the same nature etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fbe297c35d2df74825618f3c2c7e5fecc18b0d7311929487cfe02041a07b3d11. -/
+def acl_court_orders_aggregate_cap (twoOrMoreConvictions sameProvision similarNature aboutSameTime : Bool) : Bool :=
+  (twoOrMoreConvictions && sameProvision && similarNature && aboutSameTime)
+theorem acl_court_orders_aggregate_cap_satisfying_assignment :
+    acl_court_orders_aggregate_cap true true true true = true := rfl
+theorem acl_court_orders_aggregate_cap_depends_on_twoOrMoreConvictions :
+    (acl_court_orders_aggregate_cap false true true true = false) ∧
+      acl_court_orders_aggregate_cap true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_aggregate_cap_depends_on_sameProvision :
+    (acl_court_orders_aggregate_cap true false true true = false) ∧
+      acl_court_orders_aggregate_cap true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_aggregate_cap_depends_on_similarNature :
+    (acl_court_orders_aggregate_cap true true false true = false) ∧
+      acl_court_orders_aggregate_cap true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_aggregate_cap_depends_on_aboutSameTime :
+    (acl_court_orders_aggregate_cap true true true false = false) ∧
+      acl_court_orders_aggregate_cap true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_aggregate_cap_rejecting_assignment :
+    acl_court_orders_aggregate_cap false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A prior fine must concern a contravention of the same provision of similar nature at about the same time.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 215 Penalties for previous contraventions of the same nature etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6b60f2987a5236e0745da367d1a052040bd2f193f50ccbc93990d7cb99c9c02e. -/
+def acl_court_orders_prior_qualifies (priorFineByCourt sameProvision similarNature aboutSameTime : Bool) : Bool :=
+  (priorFineByCourt && sameProvision && similarNature && aboutSameTime)
+theorem acl_court_orders_prior_qualifies_satisfying_assignment :
+    acl_court_orders_prior_qualifies true true true true = true := rfl
+theorem acl_court_orders_prior_qualifies_depends_on_priorFineByCourt :
+    (acl_court_orders_prior_qualifies false true true true = false) ∧
+      acl_court_orders_prior_qualifies true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_prior_qualifies_depends_on_sameProvision :
+    (acl_court_orders_prior_qualifies true false true true = false) ∧
+      acl_court_orders_prior_qualifies true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_prior_qualifies_depends_on_similarNature :
+    (acl_court_orders_prior_qualifies true true false true = false) ∧
+      acl_court_orders_prior_qualifies true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_prior_qualifies_depends_on_aboutSameTime :
+    (acl_court_orders_prior_qualifies true true true false = false) ∧
+      acl_court_orders_prior_qualifies true true true true = true := by constructor <;> rfl
+theorem acl_court_orders_prior_qualifies_rejecting_assignment :
+    acl_court_orders_prior_qualifies false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a current conviction and qualifying prior fines, the new fine is capped by the positive difference from the maximum. Other fines may coexist under subsection 2.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 215 Penalties for previous contraventions of the same nature etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6b60f2987a5236e0745da367d1a052040bd2f193f50ccbc93990d7cb99c9c02e. -/
+def acl_court_orders_remaining_cap_applies (currentConviction qualifyingPriorFine : Bool) : Bool :=
+  (currentConviction && qualifyingPriorFine)
+theorem acl_court_orders_remaining_cap_applies_satisfying_assignment :
+    acl_court_orders_remaining_cap_applies true true = true := rfl
+theorem acl_court_orders_remaining_cap_applies_depends_on_currentConviction :
+    (acl_court_orders_remaining_cap_applies false true = false) ∧
+      acl_court_orders_remaining_cap_applies true true = true := by constructor <;> rfl
+theorem acl_court_orders_remaining_cap_applies_depends_on_qualifyingPriorFine :
+    (acl_court_orders_remaining_cap_applies true false = false) ∧
+      acl_court_orders_remaining_cap_applies true true = true := by constructor <;> rfl
+theorem acl_court_orders_remaining_cap_applies_rejecting_assignment :
+    acl_court_orders_remaining_cap_applies false false = false := rfl
+
+/- Reviewed on 2026-12-19. In a Chapter proceeding the court may grant an injunction under Division 2 of Part 5-2 for the contravening or alleged conduct or other conduct of that kind.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 216 Granting of injunctions etc..
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 63ed88347dad6b6f732665136003da14272f16720f000748f0f536c2b8c6a9a3. -/
+def acl_court_orders_injunction_power (chapterProceeding contraventionOrAllegation otherConductOfKind : Bool) : Bool :=
+  (chapterProceeding && (contraventionOrAllegation || otherConductOfKind))
+theorem acl_court_orders_injunction_power_satisfying_assignment :
+    acl_court_orders_injunction_power true false true = true := rfl
+theorem acl_court_orders_injunction_power_depends_on_chapterProceeding :
+    (acl_court_orders_injunction_power false false true = false) ∧
+      acl_court_orders_injunction_power true false true = true := by constructor <;> rfl
+theorem acl_court_orders_injunction_power_depends_on_contraventionOrAllegation :
+    (acl_court_orders_injunction_power true false false = false) ∧
+      acl_court_orders_injunction_power true true false = true := by constructor <;> rfl
+theorem acl_court_orders_injunction_power_depends_on_otherConductOfKind :
+    (acl_court_orders_injunction_power true false false = false) ∧
+      acl_court_orders_injunction_power true false true = true := by constructor <;> rfl
+theorem acl_court_orders_injunction_power_rejecting_assignment :
+    acl_court_orders_injunction_power false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court may make an order under section 246, 247 or 248 in relation to the contravention.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 216 Granting of injunctions etc..
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 63ed88347dad6b6f732665136003da14272f16720f000748f0f536c2b8c6a9a3. -/
+def acl_court_orders_order_power (chapterProceeding order246to248 relationToContravention : Bool) : Bool :=
+  (chapterProceeding && order246to248 && relationToContravention)
+theorem acl_court_orders_order_power_satisfying_assignment :
+    acl_court_orders_order_power true true true = true := rfl
+theorem acl_court_orders_order_power_depends_on_chapterProceeding :
+    (acl_court_orders_order_power false true true = false) ∧
+      acl_court_orders_order_power true true true = true := by constructor <;> rfl
+theorem acl_court_orders_order_power_depends_on_order246to248 :
+    (acl_court_orders_order_power true false true = false) ∧
+      acl_court_orders_order_power true true true = true := by constructor <;> rfl
+theorem acl_court_orders_order_power_depends_on_relationToContravention :
+    (acl_court_orders_order_power true true false = false) ∧
+      acl_court_orders_order_power true true true = true := by constructor <;> rfl
+theorem acl_court_orders_order_power_rejecting_assignment :
+    acl_court_orders_order_power false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The listed grounds cover direct, attempted and participating contraventions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 217 Criminal proceedings not to be brought for contraventions of Chapter 2 or 3.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 30b92066bbdbe44f4c8c9072b87a06082bc10546651bf02d56f4a700825bf9e5. -/
+def acl_court_orders_conduct (contravention attempt aidAbetCounselProcure induceOrAttempt knowinglyConcerned conspiracy : Bool) : Bool :=
+  (contravention || attempt || aidAbetCounselProcure || induceOrAttempt || knowinglyConcerned || conspiracy)
+theorem acl_court_orders_conduct_satisfying_assignment :
+    acl_court_orders_conduct false false false false false true = true := rfl
+theorem acl_court_orders_conduct_depends_on_contravention :
+    (acl_court_orders_conduct false false false false false false = false) ∧
+      acl_court_orders_conduct true false false false false false = true := by constructor <;> rfl
+theorem acl_court_orders_conduct_depends_on_attempt :
+    (acl_court_orders_conduct false false false false false false = false) ∧
+      acl_court_orders_conduct false true false false false false = true := by constructor <;> rfl
+theorem acl_court_orders_conduct_depends_on_aidAbetCounselProcure :
+    (acl_court_orders_conduct false false false false false false = false) ∧
+      acl_court_orders_conduct false false true false false false = true := by constructor <;> rfl
+theorem acl_court_orders_conduct_depends_on_induceOrAttempt :
+    (acl_court_orders_conduct false false false false false false = false) ∧
+      acl_court_orders_conduct false false false true false false = true := by constructor <;> rfl
+theorem acl_court_orders_conduct_depends_on_knowinglyConcerned :
+    (acl_court_orders_conduct false false false false false false = false) ∧
+      acl_court_orders_conduct false false false false true false = true := by constructor <;> rfl
+theorem acl_court_orders_conduct_depends_on_conspiracy :
+    (acl_court_orders_conduct false false false false false false = false) ∧
+      acl_court_orders_conduct false false false false false true = true := by constructor <;> rfl
+theorem acl_court_orders_conduct_rejecting_assignment :
+    acl_court_orders_conduct false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Criminal proceedings do not lie only because of one of the listed Chapter 2 or 3 grounds. Independent grounds are not barred by this screen.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 217 Criminal proceedings not to be brought for contraventions of Chapter 2 or 3.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 30b92066bbdbe44f4c8c9072b87a06082bc10546651bf02d56f4a700825bf9e5. -/
+def acl_court_orders_criminal_bar (chapter2Or3 solelyBecause listedConduct : Bool) : Bool :=
+  (chapter2Or3 && solelyBecause && listedConduct)
+theorem acl_court_orders_criminal_bar_satisfying_assignment :
+    acl_court_orders_criminal_bar true true true = true := rfl
+theorem acl_court_orders_criminal_bar_depends_on_chapter2Or3 :
+    (acl_court_orders_criminal_bar false true true = false) ∧
+      acl_court_orders_criminal_bar true true true = true := by constructor <;> rfl
+theorem acl_court_orders_criminal_bar_depends_on_solelyBecause :
+    (acl_court_orders_criminal_bar true false true = false) ∧
+      acl_court_orders_criminal_bar true true true = true := by constructor <;> rfl
+theorem acl_court_orders_criminal_bar_depends_on_listedConduct :
+    (acl_court_orders_criminal_bar true true false = false) ∧
+      acl_court_orders_criminal_bar true true true = true := by constructor <;> rfl
+theorem acl_court_orders_criminal_bar_rejecting_assignment :
+    acl_court_orders_criminal_bar false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -32721,5 +32955,125 @@ theorem acl_notice_defences_publisher_defence_input_assignments_are_distinct : (
 theorem acl_notice_defences_publisher_defence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem acl_notice_defences_publisher_defence_truth_table_true_count : booleanTrueCount acl_notice_defences_publisher_defence_truth_table = 1 := by decide
 theorem acl_notice_defences_publisher_defence_truth_table_false_count : booleanFalseCount acl_notice_defences_publisher_defence_truth_table = 31 := by decide
+
+def acl_court_orders_prosecution_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [chapterOffence, withinThreeYearsAfter] =>
+        acl_court_orders_prosecution_time chapterOffence withinThreeYearsAfter
+    | _ => false)
+theorem acl_court_orders_prosecution_time_truth_table_row_count : acl_court_orders_prosecution_time_truth_table.length = 4 := by simp [acl_court_orders_prosecution_time_truth_table, booleanAssignments_length]
+theorem acl_court_orders_prosecution_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_court_orders_prosecution_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_court_orders_prosecution_time_truth_table_true_count : booleanTrueCount acl_court_orders_prosecution_time_truth_table = 1 := by decide
+theorem acl_court_orders_prosecution_time_truth_table_false_count : booleanFalseCount acl_court_orders_prosecution_time_truth_table = 3 := by decide
+
+def acl_court_orders_qualifying_conduct_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [contravention, attempt, aidAbetCounselProcure, induceOrAttempt, knowinglyConcerned, conspiracy] =>
+        acl_court_orders_qualifying_conduct contravention attempt aidAbetCounselProcure induceOrAttempt knowinglyConcerned conspiracy
+    | _ => false)
+theorem acl_court_orders_qualifying_conduct_truth_table_row_count : acl_court_orders_qualifying_conduct_truth_table.length = 64 := by simp [acl_court_orders_qualifying_conduct_truth_table, booleanAssignments_length]
+theorem acl_court_orders_qualifying_conduct_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_court_orders_qualifying_conduct_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_court_orders_qualifying_conduct_truth_table_true_count : booleanTrueCount acl_court_orders_qualifying_conduct_truth_table = 63 := by decide
+theorem acl_court_orders_qualifying_conduct_truth_table_false_count : booleanFalseCount acl_court_orders_qualifying_conduct_truth_table = 1 := by decide
+
+def acl_court_orders_compensation_preference_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [fineAppropriate, qualifyingConduct, compensationAppropriate, lossFromConduct, insufficientForBoth] =>
+        acl_court_orders_compensation_preference fineAppropriate qualifyingConduct compensationAppropriate lossFromConduct insufficientForBoth
+    | _ => false)
+theorem acl_court_orders_compensation_preference_truth_table_row_count : acl_court_orders_compensation_preference_truth_table.length = 32 := by simp [acl_court_orders_compensation_preference_truth_table, booleanAssignments_length]
+theorem acl_court_orders_compensation_preference_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_court_orders_compensation_preference_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_court_orders_compensation_preference_truth_table_true_count : booleanTrueCount acl_court_orders_compensation_preference_truth_table = 1 := by decide
+theorem acl_court_orders_compensation_preference_truth_table_false_count : booleanFalseCount acl_court_orders_compensation_preference_truth_table = 31 := by decide
+
+def acl_court_orders_aggregate_cap_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [twoOrMoreConvictions, sameProvision, similarNature, aboutSameTime] =>
+        acl_court_orders_aggregate_cap twoOrMoreConvictions sameProvision similarNature aboutSameTime
+    | _ => false)
+theorem acl_court_orders_aggregate_cap_truth_table_row_count : acl_court_orders_aggregate_cap_truth_table.length = 16 := by simp [acl_court_orders_aggregate_cap_truth_table, booleanAssignments_length]
+theorem acl_court_orders_aggregate_cap_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_court_orders_aggregate_cap_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_court_orders_aggregate_cap_truth_table_true_count : booleanTrueCount acl_court_orders_aggregate_cap_truth_table = 1 := by decide
+theorem acl_court_orders_aggregate_cap_truth_table_false_count : booleanFalseCount acl_court_orders_aggregate_cap_truth_table = 15 := by decide
+
+def acl_court_orders_prior_qualifies_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [priorFineByCourt, sameProvision, similarNature, aboutSameTime] =>
+        acl_court_orders_prior_qualifies priorFineByCourt sameProvision similarNature aboutSameTime
+    | _ => false)
+theorem acl_court_orders_prior_qualifies_truth_table_row_count : acl_court_orders_prior_qualifies_truth_table.length = 16 := by simp [acl_court_orders_prior_qualifies_truth_table, booleanAssignments_length]
+theorem acl_court_orders_prior_qualifies_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_court_orders_prior_qualifies_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_court_orders_prior_qualifies_truth_table_true_count : booleanTrueCount acl_court_orders_prior_qualifies_truth_table = 1 := by decide
+theorem acl_court_orders_prior_qualifies_truth_table_false_count : booleanFalseCount acl_court_orders_prior_qualifies_truth_table = 15 := by decide
+
+def acl_court_orders_remaining_cap_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [currentConviction, qualifyingPriorFine] =>
+        acl_court_orders_remaining_cap_applies currentConviction qualifyingPriorFine
+    | _ => false)
+theorem acl_court_orders_remaining_cap_applies_truth_table_row_count : acl_court_orders_remaining_cap_applies_truth_table.length = 4 := by simp [acl_court_orders_remaining_cap_applies_truth_table, booleanAssignments_length]
+theorem acl_court_orders_remaining_cap_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_court_orders_remaining_cap_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_court_orders_remaining_cap_applies_truth_table_true_count : booleanTrueCount acl_court_orders_remaining_cap_applies_truth_table = 1 := by decide
+theorem acl_court_orders_remaining_cap_applies_truth_table_false_count : booleanFalseCount acl_court_orders_remaining_cap_applies_truth_table = 3 := by decide
+
+def acl_court_orders_injunction_power_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chapterProceeding, contraventionOrAllegation, otherConductOfKind] =>
+        acl_court_orders_injunction_power chapterProceeding contraventionOrAllegation otherConductOfKind
+    | _ => false)
+theorem acl_court_orders_injunction_power_truth_table_row_count : acl_court_orders_injunction_power_truth_table.length = 8 := by simp [acl_court_orders_injunction_power_truth_table, booleanAssignments_length]
+theorem acl_court_orders_injunction_power_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_court_orders_injunction_power_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_court_orders_injunction_power_truth_table_true_count : booleanTrueCount acl_court_orders_injunction_power_truth_table = 3 := by decide
+theorem acl_court_orders_injunction_power_truth_table_false_count : booleanFalseCount acl_court_orders_injunction_power_truth_table = 5 := by decide
+
+def acl_court_orders_order_power_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chapterProceeding, order246to248, relationToContravention] =>
+        acl_court_orders_order_power chapterProceeding order246to248 relationToContravention
+    | _ => false)
+theorem acl_court_orders_order_power_truth_table_row_count : acl_court_orders_order_power_truth_table.length = 8 := by simp [acl_court_orders_order_power_truth_table, booleanAssignments_length]
+theorem acl_court_orders_order_power_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_court_orders_order_power_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_court_orders_order_power_truth_table_true_count : booleanTrueCount acl_court_orders_order_power_truth_table = 1 := by decide
+theorem acl_court_orders_order_power_truth_table_false_count : booleanFalseCount acl_court_orders_order_power_truth_table = 7 := by decide
+
+def acl_court_orders_conduct_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [contravention, attempt, aidAbetCounselProcure, induceOrAttempt, knowinglyConcerned, conspiracy] =>
+        acl_court_orders_conduct contravention attempt aidAbetCounselProcure induceOrAttempt knowinglyConcerned conspiracy
+    | _ => false)
+theorem acl_court_orders_conduct_truth_table_row_count : acl_court_orders_conduct_truth_table.length = 64 := by simp [acl_court_orders_conduct_truth_table, booleanAssignments_length]
+theorem acl_court_orders_conduct_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_court_orders_conduct_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_court_orders_conduct_truth_table_true_count : booleanTrueCount acl_court_orders_conduct_truth_table = 63 := by decide
+theorem acl_court_orders_conduct_truth_table_false_count : booleanFalseCount acl_court_orders_conduct_truth_table = 1 := by decide
+
+def acl_court_orders_criminal_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chapter2Or3, solelyBecause, listedConduct] =>
+        acl_court_orders_criminal_bar chapter2Or3 solelyBecause listedConduct
+    | _ => false)
+theorem acl_court_orders_criminal_bar_truth_table_row_count : acl_court_orders_criminal_bar_truth_table.length = 8 := by simp [acl_court_orders_criminal_bar_truth_table, booleanAssignments_length]
+theorem acl_court_orders_criminal_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_court_orders_criminal_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_court_orders_criminal_bar_truth_table_true_count : booleanTrueCount acl_court_orders_criminal_bar_truth_table = 1 := by decide
+theorem acl_court_orders_criminal_bar_truth_table_false_count : booleanFalseCount acl_court_orders_criminal_bar_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

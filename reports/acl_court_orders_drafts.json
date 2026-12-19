@@ -1,0 +1,420 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "212_all": {
+        "task": "Screen the prosecution time limit. Name prosecution_time.",
+        "inputs": [
+          "chapter_offence",
+          "within_three_years_after"
+        ]
+      },
+      "214_1": {
+        "task": "Screen the aggregate cap. Name aggregate_cap.",
+        "inputs": [
+          "two_or_more_convictions",
+          "same_provision",
+          "similar_nature",
+          "about_same_time"
+        ]
+      },
+      "215_1": {
+        "task": "Screen a qualifying prior fine. Name prior_qualifies.",
+        "inputs": [
+          "prior_fine_by_court",
+          "same_provision",
+          "similar_nature",
+          "about_same_time"
+        ]
+      },
+      "216_all": {
+        "task": "Screen the injunction power. Name injunction_power.",
+        "inputs": [
+          "chapter_proceeding",
+          "contravention_or_allegation",
+          "other_conduct_of_kind"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "212_all": {
+      "binding": {
+        "section": "212",
+        "focus": "",
+        "start": 0,
+        "end": 193,
+        "sha256": "d1662e99754760b60a4a7aedb8a91b616462e1ecb1d0fbd12085bfdcc3f42469"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1799.9,
+            "prompt_sha256": "9f20d7fdc5d9b5972889ffc6dfc27c378bf3b9ba0e912a7ad4ee83873db63b5c",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 334,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 135523705,
+            "input_vocabulary": [
+              "chapter_offence",
+              "within_three_years_after"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prosecution_time",
+        "meaning": "true means the prosecution may be commenced within 3 years after the commission of the offence",
+        "inputs": [
+          "chapter_offence",
+          "within_three_years_after"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "chapter_offence",
+              "value": true
+            },
+            {
+              "input": "within_three_years_after",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "does not model the specific timing of the offence's commission",
+          "does not model the exact legal definition of 'offence against a provision of this Chapter'",
+          "does not model the commencement of the prosecution as a separate event"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "chapter_offence"
+          },
+          {
+            "var": "within_three_years_after"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 48,
+        "end": 193,
+        "sha256": "6afb53e72e3085e899fbabbbe6ec776ffd1e5ef0444f53618ed93b36f04918b8",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prosecution_time (arg_chapter_offence arg_within_three_years_after : Bool) : Bool :=\n  (arg_chapter_offence && arg_within_three_years_after)\ntheorem candidate_prosecution_time_has_true_case : candidate_prosecution_time true true = true := by decide\ntheorem candidate_prosecution_time_has_false_case : candidate_prosecution_time false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "214_1": {
+      "binding": {
+        "section": "214",
+        "focus": "1",
+        "start": 57,
+        "end": 584,
+        "sha256": "150111e34c537fdc6a370b1e243afd28a13c35741a6d3436e425df298d3f614e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2192.7,
+            "prompt_sha256": "f2fbc82617923693bbd2e6c1bc3e63ad3066f9777802f62aed74ebd2fb07a5c8",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 435,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 133686774,
+            "input_vocabulary": [
+              "two_or_more_convictions",
+              "same_provision",
+              "similar_nature",
+              "about_same_time"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "aggregate_cap",
+        "meaning": "true means the court must not impose aggregate fines exceeding the maximum fine for one offence",
+        "inputs": [
+          "two_or_more_convictions",
+          "same_provision",
+          "similar_nature",
+          "about_same_time"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "two_or_more_convictions",
+              "value": true
+            },
+            {
+              "input": "same_provision",
+              "value": true
+            },
+            {
+              "input": "similar_nature",
+              "value": true
+            },
+            {
+              "input": "about_same_time",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the court's discretion in determining 'substantially similar nature' or 'at or about the same time'",
+          "does not model the definition of 'contraventions' or 'maximum fine'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "two_or_more_convictions"
+          },
+          {
+            "var": "same_provision"
+          },
+          {
+            "var": "similar_nature"
+          },
+          {
+            "var": "about_same_time"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 189,
+        "sha256": "d0f3360ecc423623c247f140b11e5e3c6b62150d39d9f10f1e4e0d5709ecf6f7",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_aggregate_cap (arg_two_or_more_convictions arg_same_provision arg_similar_nature arg_about_same_time : Bool) : Bool :=\n  (arg_two_or_more_convictions && arg_same_provision && arg_similar_nature && arg_about_same_time)\ntheorem candidate_aggregate_cap_has_true_case : candidate_aggregate_cap true true true true = true := by decide\ntheorem candidate_aggregate_cap_has_false_case : candidate_aggregate_cap false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "215_1": {
+      "binding": {
+        "section": "215",
+        "focus": "1",
+        "start": 66,
+        "end": 1048,
+        "sha256": "9222d4122cd331b6528f9f56fc1cdf17092f43702e19841a238f539b853746cb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2353.22,
+            "prompt_sha256": "0cd5c456fc3119cc1ca492355c6ceb2b3f377382c24efa3a2fe9659accd70268",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 549,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 132077098,
+            "input_vocabulary": [
+              "prior_fine_by_court",
+              "same_provision",
+              "similar_nature",
+              "about_same_time"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prior_qualifies",
+        "meaning": "A prior fine is considered qualifying if it meets the conditions for the court to disqualify a subsequent fine.",
+        "inputs": [
+          "prior_fine_by_court",
+          "same_provision",
+          "similar_nature",
+          "about_same_time"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "prior_fine_by_court",
+              "value": true
+            },
+            {
+              "input": "same_provision",
+              "value": true
+            },
+            {
+              "input": "similar_nature",
+              "value": true
+            },
+            {
+              "input": "about_same_time",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "Does not model the court's discretion in determining 'substantially similar nature' or 'at or about the same time'.",
+          "Does not model the calculation of maximum fine exceeding prior fine amounts."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "prior_fine_by_court"
+          },
+          {
+            "var": "same_provision"
+          },
+          {
+            "var": "similar_nature"
+          },
+          {
+            "var": "about_same_time"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 8,
+        "end": 447,
+        "sha256": "2b9cadd44697ff1e2a39992f348a3da58732c6f8d6381ce87599781a2a20a1bb",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prior_qualifies (arg_prior_fine_by_court arg_same_provision arg_similar_nature arg_about_same_time : Bool) : Bool :=\n  (arg_prior_fine_by_court && arg_same_provision && arg_similar_nature && arg_about_same_time)\ntheorem candidate_prior_qualifies_has_true_case : candidate_prior_qualifies true true true true = true := by decide\ntheorem candidate_prior_qualifies_has_false_case : candidate_prior_qualifies false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "216_all": {
+      "binding": {
+        "section": "216",
+        "focus": "",
+        "start": 0,
+        "end": 424,
+        "sha256": "63ed88347dad6b6f732665136003da14272f16720f000748f0f536c2b8c6a9a3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2430.94,
+            "prompt_sha256": "6fb7a522b44e9b05fa7f8a99e86b8fc056a33317d48b7444f71dc64222c8c933",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 431,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 226,
+            "load_duration_ns": 131885241,
+            "input_vocabulary": [
+              "chapter_proceeding",
+              "contravention_or_allegation",
+              "other_conduct_of_kind"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "injunction_power",
+        "meaning": "true means the court may grant an injunction under Division 2 of Part 5 ‑ 2",
+        "inputs": [
+          "chapter_proceeding",
+          "contravention_or_allegation",
+          "other_conduct_of_kind"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "chapter_proceeding",
+              "value": true
+            },
+            {
+              "input": "contravention_or_allegation",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "chapter_proceeding",
+              "value": true
+            },
+            {
+              "input": "other_conduct_of_kind",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "does not model the specific type of injunction or its conditions",
+          "does not model the court's discretion or the nature of the conduct",
+          "does not model the application of sections 246, 247 or 248"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "chapter_proceeding"
+              },
+              {
+                "var": "contravention_or_allegation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "chapter_proceeding"
+              },
+              {
+                "var": "other_conduct_of_kind"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 33,
+        "end": 306,
+        "sha256": "55468a77d0102e1c5d047088bf3126104387c1fb6475ee5a3253da192d908c06",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_injunction_power (arg_chapter_proceeding arg_contravention_or_allegation arg_other_conduct_of_kind : Bool) : Bool :=\n  ((arg_chapter_proceeding && arg_contravention_or_allegation) || (arg_chapter_proceeding && arg_other_conduct_of_kind))\ntheorem candidate_injunction_power_has_true_case : candidate_injunction_power true false true = true := by decide\ntheorem candidate_injunction_power_has_false_case : candidate_injunction_power false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

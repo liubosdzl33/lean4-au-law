@@ -1,0 +1,55 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "214",
+  "provision_key": "v3:96a8e37cdbf6fb2070ab285792f7ea750fd862337bd91780d84d9815676f73cf",
+  "provision_sha256": "fbe297c35d2df74825618f3c2c7e5fecc18b0d7311929487cfe02041a07b3d11",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "214": {
+      "start": 0,
+      "end": 839,
+      "sha256": "fbe297c35d2df74825618f3c2c7e5fecc18b0d7311929487cfe02041a07b3d11"
+    },
+    "214(1)": {
+      "start": 57,
+      "end": 583,
+      "sha256": "49ef79e7dcc489adfc89adfab00ef2fbbeff2fc72115eba79c560ec4dca1a1cc"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_court_orders_aggregate_cap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "twoOrMoreConvictions",
+        "sameProvision",
+        "similarNature",
+        "aboutSameTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twoOrMoreConvictions"
+          },
+          {
+            "var": "sameProvision"
+          },
+          {
+            "var": "similarNature"
+          },
+          {
+            "var": "aboutSameTime"
+          }
+        ]
+      },
+      "review_note": "For qualifying convictions the aggregate fines must not exceed the maximum applicable to one offence. Subsection 2 allows other convictions.",
+      "passage_ids": [
+        "214(1)"
+      ]
+    }
+  ]
+}

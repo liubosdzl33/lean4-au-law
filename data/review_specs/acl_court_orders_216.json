@@ -1,0 +1,77 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "216",
+  "provision_key": "v3:474732d22ab60ab83edffebb7bd43e88ec035f9f786d94aef28c5fca95f72887",
+  "provision_sha256": "63ed88347dad6b6f732665136003da14272f16720f000748f0f536c2b8c6a9a3",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "216": {
+      "start": 0,
+      "end": 424,
+      "sha256": "63ed88347dad6b6f732665136003da14272f16720f000748f0f536c2b8c6a9a3"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_court_orders_injunction_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "chapterProceeding",
+        "contraventionOrAllegation",
+        "otherConductOfKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chapterProceeding"
+          },
+          {
+            "or": [
+              {
+                "var": "contraventionOrAllegation"
+              },
+              {
+                "var": "otherConductOfKind"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "In a Chapter proceeding the court may grant an injunction under Division 2 of Part 5-2 for the contravening or alleged conduct or other conduct of that kind.",
+      "passage_ids": [
+        "216"
+      ]
+    },
+    {
+      "id": "acl_court_orders_order_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "chapterProceeding",
+        "order246to248",
+        "relationToContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chapterProceeding"
+          },
+          {
+            "var": "order246to248"
+          },
+          {
+            "var": "relationToContravention"
+          }
+        ]
+      },
+      "review_note": "The court may make an order under section 246, 247 or 248 in relation to the contravention.",
+      "passage_ids": [
+        "216"
+      ]
+    }
+  ]
+}

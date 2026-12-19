@@ -16978,6 +16978,411 @@ theorem acl_supply_offence_individual_159_depends_on_bodyCorporate :
 theorem acl_supply_offence_individual_159_rejecting_assignment :
     acl_supply_offence_individual_159 true = false := rfl
 
+/- Reviewed on 2026-12-19. An information provider publishes in the course of its information business, or a specified broadcaster or licensee publishes by radio or television.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 160 Application of provisions of this Division to information providers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 419ba4be9a6e45c922fd6eb9cfd7bd9a4631bc67ea9bbc05d7c9d09e9489982f. -/
+def acl_provider_cards_provider_base (informationProvider informationBusiness designatedBroadcaster broadcast : Bool) : Bool :=
+  (informationProvider && (informationBusiness || (designatedBroadcaster && broadcast)))
+theorem acl_provider_cards_provider_base_satisfying_assignment :
+    acl_provider_cards_provider_base true false true true = true := rfl
+theorem acl_provider_cards_provider_base_depends_on_informationProvider :
+    (acl_provider_cards_provider_base false false true true = false) ∧
+      acl_provider_cards_provider_base true false true true = true := by constructor <;> rfl
+theorem acl_provider_cards_provider_base_depends_on_informationBusiness :
+    (acl_provider_cards_provider_base true false false false = false) ∧
+      acl_provider_cards_provider_base true true false false = true := by constructor <;> rfl
+theorem acl_provider_cards_provider_base_depends_on_designatedBroadcaster :
+    (acl_provider_cards_provider_base true false false true = false) ∧
+      acl_provider_cards_provider_base true false true true = true := by constructor <;> rfl
+theorem acl_provider_cards_provider_base_depends_on_broadcast :
+    (acl_provider_cards_provider_base true false true false = false) ∧
+      acl_provider_cards_provider_base true false true true = true := by constructor <;> rfl
+theorem acl_provider_cards_provider_base_rejecting_assignment :
+    acl_provider_cards_provider_base false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The goods or services publication involves the provider or related supplier, or an applicable publication on behalf of or arrangement with a supplier or related body.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 160 Application of provisions of this Division to information providers / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 419ba4be9a6e45c922fd6eb9cfd7bd9a4631bc67ea9bbc05d7c9d09e9489982f. -/
+def acl_provider_cards_goods_exclusion (providerOrRelatedSupplier onBehalfSupplier onBehalfRelatedSupplier : Bool) : Bool :=
+  (providerOrRelatedSupplier || onBehalfSupplier || onBehalfRelatedSupplier)
+theorem acl_provider_cards_goods_exclusion_satisfying_assignment :
+    acl_provider_cards_goods_exclusion false false true = true := rfl
+theorem acl_provider_cards_goods_exclusion_depends_on_providerOrRelatedSupplier :
+    (acl_provider_cards_goods_exclusion false false false = false) ∧
+      acl_provider_cards_goods_exclusion true false false = true := by constructor <;> rfl
+theorem acl_provider_cards_goods_exclusion_depends_on_onBehalfSupplier :
+    (acl_provider_cards_goods_exclusion false false false = false) ∧
+      acl_provider_cards_goods_exclusion false true false = true := by constructor <;> rfl
+theorem acl_provider_cards_goods_exclusion_depends_on_onBehalfRelatedSupplier :
+    (acl_provider_cards_goods_exclusion false false false = false) ∧
+      acl_provider_cards_goods_exclusion false false true = true := by constructor <;> rfl
+theorem acl_provider_cards_goods_exclusion_rejecting_assignment :
+    acl_provider_cards_goods_exclusion false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The land publication involves the provider or related grantor, or an applicable publication on behalf of or arrangement with a grantor or related body.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 160 Application of provisions of this Division to information providers / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 419ba4be9a6e45c922fd6eb9cfd7bd9a4631bc67ea9bbc05d7c9d09e9489982f. -/
+def acl_provider_cards_land_exclusion (providerOrRelatedGrantor onBehalfGrantor onBehalfRelatedGrantor : Bool) : Bool :=
+  (providerOrRelatedGrantor || onBehalfGrantor || onBehalfRelatedGrantor)
+theorem acl_provider_cards_land_exclusion_satisfying_assignment :
+    acl_provider_cards_land_exclusion false false true = true := rfl
+theorem acl_provider_cards_land_exclusion_depends_on_providerOrRelatedGrantor :
+    (acl_provider_cards_land_exclusion false false false = false) ∧
+      acl_provider_cards_land_exclusion true false false = true := by constructor <;> rfl
+theorem acl_provider_cards_land_exclusion_depends_on_onBehalfGrantor :
+    (acl_provider_cards_land_exclusion false false false = false) ∧
+      acl_provider_cards_land_exclusion false true false = true := by constructor <;> rfl
+theorem acl_provider_cards_land_exclusion_depends_on_onBehalfRelatedGrantor :
+    (acl_provider_cards_land_exclusion false false false = false) ∧
+      acl_provider_cards_land_exclusion false false true = true := by constructor <;> rfl
+theorem acl_provider_cards_land_exclusion_rejecting_assignment :
+    acl_provider_cards_land_exclusion false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The exemption from sections 151, 152, 155, 156 and 159 excludes advertisements and the specified goods, services and land publications.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 160 Application of provisions of this Division to information providers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 419ba4be9a6e45c922fd6eb9cfd7bd9a4631bc67ea9bbc05d7c9d09e9489982f. -/
+def acl_provider_cards_provider_exemption (base advertisement goodsConnection goodsExclusion landConnection landExclusion : Bool) : Bool :=
+  (base && (!advertisement) && (!(goodsConnection && goodsExclusion)) && (!(landConnection && landExclusion)))
+theorem acl_provider_cards_provider_exemption_satisfying_assignment :
+    acl_provider_cards_provider_exemption true false false false false false = true := rfl
+theorem acl_provider_cards_provider_exemption_depends_on_base :
+    (acl_provider_cards_provider_exemption false false false false false false = false) ∧
+      acl_provider_cards_provider_exemption true false false false false false = true := by constructor <;> rfl
+theorem acl_provider_cards_provider_exemption_depends_on_advertisement :
+    (acl_provider_cards_provider_exemption true false false false false false = true) ∧
+      acl_provider_cards_provider_exemption true true false false false false = false := by constructor <;> rfl
+theorem acl_provider_cards_provider_exemption_depends_on_goodsConnection :
+    (acl_provider_cards_provider_exemption true false false true false false = true) ∧
+      acl_provider_cards_provider_exemption true false true true false false = false := by constructor <;> rfl
+theorem acl_provider_cards_provider_exemption_depends_on_goodsExclusion :
+    (acl_provider_cards_provider_exemption true false true false false false = true) ∧
+      acl_provider_cards_provider_exemption true false true true false false = false := by constructor <;> rfl
+theorem acl_provider_cards_provider_exemption_depends_on_landConnection :
+    (acl_provider_cards_provider_exemption true false false false false true = true) ∧
+      acl_provider_cards_provider_exemption true false false false true true = false := by constructor <;> rfl
+theorem acl_provider_cards_provider_exemption_depends_on_landExclusion :
+    (acl_provider_cards_provider_exemption true false false false true false = true) ∧
+      acl_provider_cards_provider_exemption true false false false true true = false := by constructor <;> rfl
+theorem acl_provider_cards_provider_exemption_rejecting_assignment :
+    acl_provider_cards_provider_exemption false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A qualifying credit or debit card or dual-use article is sent to another person by its issuer or on the issuer’s behalf.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb. -/
+def acl_provider_cards_card_send (cardSent issuer sentOnBehalf : Bool) : Bool :=
+  (cardSent && (issuer || sentOnBehalf))
+theorem acl_provider_cards_card_send_satisfying_assignment :
+    acl_provider_cards_card_send true false true = true := rfl
+theorem acl_provider_cards_card_send_depends_on_cardSent :
+    (acl_provider_cards_card_send false false true = false) ∧
+      acl_provider_cards_card_send true false true = true := by constructor <;> rfl
+theorem acl_provider_cards_card_send_depends_on_issuer :
+    (acl_provider_cards_card_send true false false = false) ∧
+      acl_provider_cards_card_send true true false = true := by constructor <;> rfl
+theorem acl_provider_cards_card_send_depends_on_sentOnBehalf :
+    (acl_provider_cards_card_send true false false = false) ∧
+      acl_provider_cards_card_send true false true = true := by constructor <;> rfl
+theorem acl_provider_cards_card_send_rejecting_assignment :
+    acl_provider_cards_card_send false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Renewal, replacement or substitution for a same-kind card previously sent on a qualifying written request or used for its intended purpose is excluded.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb. -/
+def acl_provider_cards_card_renewal (renewalOrReplacement sameKind previousWrittenRequest previousIntendedUse : Bool) : Bool :=
+  (renewalOrReplacement && sameKind && (previousWrittenRequest || previousIntendedUse))
+theorem acl_provider_cards_card_renewal_satisfying_assignment :
+    acl_provider_cards_card_renewal true true false true = true := rfl
+theorem acl_provider_cards_card_renewal_depends_on_renewalOrReplacement :
+    (acl_provider_cards_card_renewal false true false true = false) ∧
+      acl_provider_cards_card_renewal true true false true = true := by constructor <;> rfl
+theorem acl_provider_cards_card_renewal_depends_on_sameKind :
+    (acl_provider_cards_card_renewal true false false true = false) ∧
+      acl_provider_cards_card_renewal true true false true = true := by constructor <;> rfl
+theorem acl_provider_cards_card_renewal_depends_on_previousWrittenRequest :
+    (acl_provider_cards_card_renewal true true false false = false) ∧
+      acl_provider_cards_card_renewal true true true false = true := by constructor <;> rfl
+theorem acl_provider_cards_card_renewal_depends_on_previousIntendedUse :
+    (acl_provider_cards_card_renewal true true false false = false) ∧
+      acl_provider_cards_card_renewal true true false true = true := by constructor <;> rfl
+theorem acl_provider_cards_card_renewal_rejecting_assignment :
+    acl_provider_cards_card_renewal false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A written request by the person who will be liable, or a qualifying renewal or replacement, excludes subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb. -/
+def acl_provider_cards_card_exception (writtenLiableRequest qualifyingRenewal : Bool) : Bool :=
+  (writtenLiableRequest || qualifyingRenewal)
+theorem acl_provider_cards_card_exception_satisfying_assignment :
+    acl_provider_cards_card_exception false true = true := rfl
+theorem acl_provider_cards_card_exception_depends_on_writtenLiableRequest :
+    (acl_provider_cards_card_exception false false = false) ∧
+      acl_provider_cards_card_exception true false = true := by constructor <;> rfl
+theorem acl_provider_cards_card_exception_depends_on_qualifyingRenewal :
+    (acl_provider_cards_card_exception false false = false) ∧
+      acl_provider_cards_card_exception false true = true := by constructor <;> rfl
+theorem acl_provider_cards_card_exception_rejecting_assignment :
+    acl_provider_cards_card_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. The sending offence screen excludes the subsection (2) cases.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb. -/
+def acl_provider_cards_card_send_applies (rawSend exception : Bool) : Bool :=
+  (rawSend && (!exception))
+theorem acl_provider_cards_card_send_applies_satisfying_assignment :
+    acl_provider_cards_card_send_applies true false = true := rfl
+theorem acl_provider_cards_card_send_applies_depends_on_rawSend :
+    (acl_provider_cards_card_send_applies false false = false) ∧
+      acl_provider_cards_card_send_applies true false = true := by constructor <;> rfl
+theorem acl_provider_cards_card_send_applies_depends_on_exception :
+    (acl_provider_cards_card_send_applies true false = true) ∧
+      acl_provider_cards_card_send_applies true true = false := by constructor <;> rfl
+theorem acl_provider_cards_card_send_applies_rejecting_assignment :
+    acl_provider_cards_card_send_applies false false = false := rfl
+
+/- Reviewed on 2026-12-19. An action enabling a credit card holder to use it as a debit card is screened unless taken in accordance with the holder’s written request.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb. -/
+def acl_provider_cards_credit_as_debit (enablingAction hasCreditCard writtenRequest : Bool) : Bool :=
+  (enablingAction && hasCreditCard && (!writtenRequest))
+theorem acl_provider_cards_credit_as_debit_satisfying_assignment :
+    acl_provider_cards_credit_as_debit true true false = true := rfl
+theorem acl_provider_cards_credit_as_debit_depends_on_enablingAction :
+    (acl_provider_cards_credit_as_debit false true false = false) ∧
+      acl_provider_cards_credit_as_debit true true false = true := by constructor <;> rfl
+theorem acl_provider_cards_credit_as_debit_depends_on_hasCreditCard :
+    (acl_provider_cards_credit_as_debit true false false = false) ∧
+      acl_provider_cards_credit_as_debit true true false = true := by constructor <;> rfl
+theorem acl_provider_cards_credit_as_debit_depends_on_writtenRequest :
+    (acl_provider_cards_credit_as_debit true true false = true) ∧
+      acl_provider_cards_credit_as_debit true true true = false := by constructor <;> rfl
+theorem acl_provider_cards_credit_as_debit_rejecting_assignment :
+    acl_provider_cards_credit_as_debit false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An action enabling a debit card holder to use it as a credit card is screened unless taken in accordance with the holder’s written request.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb. -/
+def acl_provider_cards_debit_as_credit (enablingAction hasDebitCard writtenRequest : Bool) : Bool :=
+  (enablingAction && hasDebitCard && (!writtenRequest))
+theorem acl_provider_cards_debit_as_credit_satisfying_assignment :
+    acl_provider_cards_debit_as_credit true true false = true := rfl
+theorem acl_provider_cards_debit_as_credit_depends_on_enablingAction :
+    (acl_provider_cards_debit_as_credit false true false = false) ∧
+      acl_provider_cards_debit_as_credit true true false = true := by constructor <;> rfl
+theorem acl_provider_cards_debit_as_credit_depends_on_hasDebitCard :
+    (acl_provider_cards_debit_as_credit true false false = false) ∧
+      acl_provider_cards_debit_as_credit true true false = true := by constructor <;> rfl
+theorem acl_provider_cards_debit_as_credit_depends_on_writtenRequest :
+    (acl_provider_cards_debit_as_credit true true false = true) ∧
+      acl_provider_cards_debit_as_credit true true true = false := by constructor <;> rfl
+theorem acl_provider_cards_debit_as_credit_rejecting_assignment :
+    acl_provider_cards_debit_as_credit false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb. -/
+def acl_provider_cards_benefit_161 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_provider_cards_benefit_161_satisfying_assignment :
+    acl_provider_cards_benefit_161 true true = true := rfl
+theorem acl_provider_cards_benefit_161_depends_on_bodyCorporate :
+    (acl_provider_cards_benefit_161 false true = false) ∧
+      acl_provider_cards_benefit_161 true true = true := by constructor <;> rfl
+theorem acl_provider_cards_benefit_161_depends_on_benefitDetermined :
+    (acl_provider_cards_benefit_161 true false = false) ∧
+      acl_provider_cards_benefit_161 true true = true := by constructor <;> rfl
+theorem acl_provider_cards_benefit_161_rejecting_assignment :
+    acl_provider_cards_benefit_161 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb. -/
+def acl_provider_cards_turnover_161 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_provider_cards_turnover_161_satisfying_assignment :
+    acl_provider_cards_turnover_161 true false = true := rfl
+theorem acl_provider_cards_turnover_161_depends_on_bodyCorporate :
+    (acl_provider_cards_turnover_161 false false = false) ∧
+      acl_provider_cards_turnover_161 true false = true := by constructor <;> rfl
+theorem acl_provider_cards_turnover_161_depends_on_benefitDetermined :
+    (acl_provider_cards_turnover_161 true false = true) ∧
+      acl_provider_cards_turnover_161 true true = false := by constructor <;> rfl
+theorem acl_provider_cards_turnover_161_rejecting_assignment :
+    acl_provider_cards_turnover_161 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for a convicted person other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb. -/
+def acl_provider_cards_individual_161 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_provider_cards_individual_161_satisfying_assignment :
+    acl_provider_cards_individual_161 false = true := rfl
+theorem acl_provider_cards_individual_161_depends_on_bodyCorporate :
+    (acl_provider_cards_individual_161 false = true) ∧
+      acl_provider_cards_individual_161 true = false := by constructor <;> rfl
+theorem acl_provider_cards_individual_161_rejecting_assignment :
+    acl_provider_cards_individual_161 true = false := rfl
+
+/- Reviewed on 2026-12-19. In trade or commerce a person asserts a right to payment from another person for unsolicited goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8. -/
+def acl_provider_cards_assert_goods (trade assertsRight unsolicitedGoods : Bool) : Bool :=
+  (trade && assertsRight && unsolicitedGoods)
+theorem acl_provider_cards_assert_goods_satisfying_assignment :
+    acl_provider_cards_assert_goods true true true = true := rfl
+theorem acl_provider_cards_assert_goods_depends_on_trade :
+    (acl_provider_cards_assert_goods false true true = false) ∧
+      acl_provider_cards_assert_goods true true true = true := by constructor <;> rfl
+theorem acl_provider_cards_assert_goods_depends_on_assertsRight :
+    (acl_provider_cards_assert_goods true false true = false) ∧
+      acl_provider_cards_assert_goods true true true = true := by constructor <;> rfl
+theorem acl_provider_cards_assert_goods_depends_on_unsolicitedGoods :
+    (acl_provider_cards_assert_goods true true false = false) ∧
+      acl_provider_cards_assert_goods true true true = true := by constructor <;> rfl
+theorem acl_provider_cards_assert_goods_rejecting_assignment :
+    acl_provider_cards_assert_goods false false false = false := rfl
+
+/- Reviewed on 2026-12-19. In trade or commerce a person asserts a right to payment from another person for unsolicited services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8. -/
+def acl_provider_cards_assert_services (trade assertsRight unsolicitedServices : Bool) : Bool :=
+  (trade && assertsRight && unsolicitedServices)
+theorem acl_provider_cards_assert_services_satisfying_assignment :
+    acl_provider_cards_assert_services true true true = true := rfl
+theorem acl_provider_cards_assert_services_depends_on_trade :
+    (acl_provider_cards_assert_services false true true = false) ∧
+      acl_provider_cards_assert_services true true true = true := by constructor <;> rfl
+theorem acl_provider_cards_assert_services_depends_on_assertsRight :
+    (acl_provider_cards_assert_services true false true = false) ∧
+      acl_provider_cards_assert_services true true true = true := by constructor <;> rfl
+theorem acl_provider_cards_assert_services_depends_on_unsolicitedServices :
+    (acl_provider_cards_assert_services true true false = false) ∧
+      acl_provider_cards_assert_services true true true = true := by constructor <;> rfl
+theorem acl_provider_cards_assert_services_rejecting_assignment :
+    acl_provider_cards_assert_services false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A sent invoice or other document states a payment or charge for unsolicited goods or services without the compliant warning.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8. -/
+def acl_provider_cards_invoice (trade sendsDocument unsolicitedCharge compliantWarning : Bool) : Bool :=
+  (trade && sendsDocument && unsolicitedCharge && (!compliantWarning))
+theorem acl_provider_cards_invoice_satisfying_assignment :
+    acl_provider_cards_invoice true true true false = true := rfl
+theorem acl_provider_cards_invoice_depends_on_trade :
+    (acl_provider_cards_invoice false true true false = false) ∧
+      acl_provider_cards_invoice true true true false = true := by constructor <;> rfl
+theorem acl_provider_cards_invoice_depends_on_sendsDocument :
+    (acl_provider_cards_invoice true false true false = false) ∧
+      acl_provider_cards_invoice true true true false = true := by constructor <;> rfl
+theorem acl_provider_cards_invoice_depends_on_unsolicitedCharge :
+    (acl_provider_cards_invoice true true false false = false) ∧
+      acl_provider_cards_invoice true true true false = true := by constructor <;> rfl
+theorem acl_provider_cards_invoice_depends_on_compliantWarning :
+    (acl_provider_cards_invoice true true true false = true) ∧
+      acl_provider_cards_invoice true true true true = false := by constructor <;> rfl
+theorem acl_provider_cards_invoice_rejecting_assignment :
+    acl_provider_cards_invoice false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The person may establish reasonable cause to believe there was a right to the payment or charge.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8. -/
+def acl_provider_cards_assert_applies (rawOffence reasonableCauseProved : Bool) : Bool :=
+  (rawOffence && (!reasonableCauseProved))
+theorem acl_provider_cards_assert_applies_satisfying_assignment :
+    acl_provider_cards_assert_applies true false = true := rfl
+theorem acl_provider_cards_assert_applies_depends_on_rawOffence :
+    (acl_provider_cards_assert_applies false false = false) ∧
+      acl_provider_cards_assert_applies true false = true := by constructor <;> rfl
+theorem acl_provider_cards_assert_applies_depends_on_reasonableCauseProved :
+    (acl_provider_cards_assert_applies true false = true) ∧
+      acl_provider_cards_assert_applies true true = false := by constructor <;> rfl
+theorem acl_provider_cards_assert_applies_rejecting_assignment :
+    acl_provider_cards_assert_applies false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8. -/
+def acl_provider_cards_benefit_162 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_provider_cards_benefit_162_satisfying_assignment :
+    acl_provider_cards_benefit_162 true true = true := rfl
+theorem acl_provider_cards_benefit_162_depends_on_bodyCorporate :
+    (acl_provider_cards_benefit_162 false true = false) ∧
+      acl_provider_cards_benefit_162 true true = true := by constructor <;> rfl
+theorem acl_provider_cards_benefit_162_depends_on_benefitDetermined :
+    (acl_provider_cards_benefit_162 true false = false) ∧
+      acl_provider_cards_benefit_162 true true = true := by constructor <;> rfl
+theorem acl_provider_cards_benefit_162_rejecting_assignment :
+    acl_provider_cards_benefit_162 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8. -/
+def acl_provider_cards_turnover_162 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_provider_cards_turnover_162_satisfying_assignment :
+    acl_provider_cards_turnover_162 true false = true := rfl
+theorem acl_provider_cards_turnover_162_depends_on_bodyCorporate :
+    (acl_provider_cards_turnover_162 false false = false) ∧
+      acl_provider_cards_turnover_162 true false = true := by constructor <;> rfl
+theorem acl_provider_cards_turnover_162_depends_on_benefitDetermined :
+    (acl_provider_cards_turnover_162 true false = true) ∧
+      acl_provider_cards_turnover_162 true true = false := by constructor <;> rfl
+theorem acl_provider_cards_turnover_162_rejecting_assignment :
+    acl_provider_cards_turnover_162 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for a convicted person other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8. -/
+def acl_provider_cards_individual_162 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_provider_cards_individual_162_satisfying_assignment :
+    acl_provider_cards_individual_162 false = true := rfl
+theorem acl_provider_cards_individual_162_depends_on_bodyCorporate :
+    (acl_provider_cards_individual_162 false = true) ∧
+      acl_provider_cards_individual_162 true = false := by constructor <;> rfl
+theorem acl_provider_cards_individual_162_rejecting_assignment :
+    acl_provider_cards_individual_162 true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -26709,5 +27114,245 @@ theorem acl_supply_offence_individual_159_input_assignments_are_distinct : (bool
 theorem acl_supply_offence_individual_159_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_supply_offence_individual_159_truth_table_true_count : booleanTrueCount acl_supply_offence_individual_159_truth_table = 1 := by decide
 theorem acl_supply_offence_individual_159_truth_table_false_count : booleanFalseCount acl_supply_offence_individual_159_truth_table = 1 := by decide
+
+def acl_provider_cards_provider_base_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [informationProvider, informationBusiness, designatedBroadcaster, broadcast] =>
+        acl_provider_cards_provider_base informationProvider informationBusiness designatedBroadcaster broadcast
+    | _ => false)
+theorem acl_provider_cards_provider_base_truth_table_row_count : acl_provider_cards_provider_base_truth_table.length = 16 := by simp [acl_provider_cards_provider_base_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_provider_base_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_provider_cards_provider_base_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_provider_cards_provider_base_truth_table_true_count : booleanTrueCount acl_provider_cards_provider_base_truth_table = 5 := by decide
+theorem acl_provider_cards_provider_base_truth_table_false_count : booleanFalseCount acl_provider_cards_provider_base_truth_table = 11 := by decide
+
+def acl_provider_cards_goods_exclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [providerOrRelatedSupplier, onBehalfSupplier, onBehalfRelatedSupplier] =>
+        acl_provider_cards_goods_exclusion providerOrRelatedSupplier onBehalfSupplier onBehalfRelatedSupplier
+    | _ => false)
+theorem acl_provider_cards_goods_exclusion_truth_table_row_count : acl_provider_cards_goods_exclusion_truth_table.length = 8 := by simp [acl_provider_cards_goods_exclusion_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_goods_exclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_provider_cards_goods_exclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_provider_cards_goods_exclusion_truth_table_true_count : booleanTrueCount acl_provider_cards_goods_exclusion_truth_table = 7 := by decide
+theorem acl_provider_cards_goods_exclusion_truth_table_false_count : booleanFalseCount acl_provider_cards_goods_exclusion_truth_table = 1 := by decide
+
+def acl_provider_cards_land_exclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [providerOrRelatedGrantor, onBehalfGrantor, onBehalfRelatedGrantor] =>
+        acl_provider_cards_land_exclusion providerOrRelatedGrantor onBehalfGrantor onBehalfRelatedGrantor
+    | _ => false)
+theorem acl_provider_cards_land_exclusion_truth_table_row_count : acl_provider_cards_land_exclusion_truth_table.length = 8 := by simp [acl_provider_cards_land_exclusion_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_land_exclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_provider_cards_land_exclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_provider_cards_land_exclusion_truth_table_true_count : booleanTrueCount acl_provider_cards_land_exclusion_truth_table = 7 := by decide
+theorem acl_provider_cards_land_exclusion_truth_table_false_count : booleanFalseCount acl_provider_cards_land_exclusion_truth_table = 1 := by decide
+
+def acl_provider_cards_provider_exemption_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [base, advertisement, goodsConnection, goodsExclusion, landConnection, landExclusion] =>
+        acl_provider_cards_provider_exemption base advertisement goodsConnection goodsExclusion landConnection landExclusion
+    | _ => false)
+theorem acl_provider_cards_provider_exemption_truth_table_row_count : acl_provider_cards_provider_exemption_truth_table.length = 64 := by simp [acl_provider_cards_provider_exemption_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_provider_exemption_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_provider_cards_provider_exemption_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_provider_cards_provider_exemption_truth_table_true_count : booleanTrueCount acl_provider_cards_provider_exemption_truth_table = 9 := by decide
+theorem acl_provider_cards_provider_exemption_truth_table_false_count : booleanFalseCount acl_provider_cards_provider_exemption_truth_table = 55 := by decide
+
+def acl_provider_cards_card_send_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [cardSent, issuer, sentOnBehalf] =>
+        acl_provider_cards_card_send cardSent issuer sentOnBehalf
+    | _ => false)
+theorem acl_provider_cards_card_send_truth_table_row_count : acl_provider_cards_card_send_truth_table.length = 8 := by simp [acl_provider_cards_card_send_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_card_send_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_provider_cards_card_send_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_provider_cards_card_send_truth_table_true_count : booleanTrueCount acl_provider_cards_card_send_truth_table = 3 := by decide
+theorem acl_provider_cards_card_send_truth_table_false_count : booleanFalseCount acl_provider_cards_card_send_truth_table = 5 := by decide
+
+def acl_provider_cards_card_renewal_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [renewalOrReplacement, sameKind, previousWrittenRequest, previousIntendedUse] =>
+        acl_provider_cards_card_renewal renewalOrReplacement sameKind previousWrittenRequest previousIntendedUse
+    | _ => false)
+theorem acl_provider_cards_card_renewal_truth_table_row_count : acl_provider_cards_card_renewal_truth_table.length = 16 := by simp [acl_provider_cards_card_renewal_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_card_renewal_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_provider_cards_card_renewal_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_provider_cards_card_renewal_truth_table_true_count : booleanTrueCount acl_provider_cards_card_renewal_truth_table = 3 := by decide
+theorem acl_provider_cards_card_renewal_truth_table_false_count : booleanFalseCount acl_provider_cards_card_renewal_truth_table = 13 := by decide
+
+def acl_provider_cards_card_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writtenLiableRequest, qualifyingRenewal] =>
+        acl_provider_cards_card_exception writtenLiableRequest qualifyingRenewal
+    | _ => false)
+theorem acl_provider_cards_card_exception_truth_table_row_count : acl_provider_cards_card_exception_truth_table.length = 4 := by simp [acl_provider_cards_card_exception_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_card_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_provider_cards_card_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_provider_cards_card_exception_truth_table_true_count : booleanTrueCount acl_provider_cards_card_exception_truth_table = 3 := by decide
+theorem acl_provider_cards_card_exception_truth_table_false_count : booleanFalseCount acl_provider_cards_card_exception_truth_table = 1 := by decide
+
+def acl_provider_cards_card_send_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [rawSend, exception] =>
+        acl_provider_cards_card_send_applies rawSend exception
+    | _ => false)
+theorem acl_provider_cards_card_send_applies_truth_table_row_count : acl_provider_cards_card_send_applies_truth_table.length = 4 := by simp [acl_provider_cards_card_send_applies_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_card_send_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_provider_cards_card_send_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_provider_cards_card_send_applies_truth_table_true_count : booleanTrueCount acl_provider_cards_card_send_applies_truth_table = 1 := by decide
+theorem acl_provider_cards_card_send_applies_truth_table_false_count : booleanFalseCount acl_provider_cards_card_send_applies_truth_table = 3 := by decide
+
+def acl_provider_cards_credit_as_debit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [enablingAction, hasCreditCard, writtenRequest] =>
+        acl_provider_cards_credit_as_debit enablingAction hasCreditCard writtenRequest
+    | _ => false)
+theorem acl_provider_cards_credit_as_debit_truth_table_row_count : acl_provider_cards_credit_as_debit_truth_table.length = 8 := by simp [acl_provider_cards_credit_as_debit_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_credit_as_debit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_provider_cards_credit_as_debit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_provider_cards_credit_as_debit_truth_table_true_count : booleanTrueCount acl_provider_cards_credit_as_debit_truth_table = 1 := by decide
+theorem acl_provider_cards_credit_as_debit_truth_table_false_count : booleanFalseCount acl_provider_cards_credit_as_debit_truth_table = 7 := by decide
+
+def acl_provider_cards_debit_as_credit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [enablingAction, hasDebitCard, writtenRequest] =>
+        acl_provider_cards_debit_as_credit enablingAction hasDebitCard writtenRequest
+    | _ => false)
+theorem acl_provider_cards_debit_as_credit_truth_table_row_count : acl_provider_cards_debit_as_credit_truth_table.length = 8 := by simp [acl_provider_cards_debit_as_credit_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_debit_as_credit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_provider_cards_debit_as_credit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_provider_cards_debit_as_credit_truth_table_true_count : booleanTrueCount acl_provider_cards_debit_as_credit_truth_table = 1 := by decide
+theorem acl_provider_cards_debit_as_credit_truth_table_false_count : booleanFalseCount acl_provider_cards_debit_as_credit_truth_table = 7 := by decide
+
+def acl_provider_cards_benefit_161_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_provider_cards_benefit_161 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_provider_cards_benefit_161_truth_table_row_count : acl_provider_cards_benefit_161_truth_table.length = 4 := by simp [acl_provider_cards_benefit_161_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_benefit_161_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_provider_cards_benefit_161_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_provider_cards_benefit_161_truth_table_true_count : booleanTrueCount acl_provider_cards_benefit_161_truth_table = 1 := by decide
+theorem acl_provider_cards_benefit_161_truth_table_false_count : booleanFalseCount acl_provider_cards_benefit_161_truth_table = 3 := by decide
+
+def acl_provider_cards_turnover_161_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_provider_cards_turnover_161 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_provider_cards_turnover_161_truth_table_row_count : acl_provider_cards_turnover_161_truth_table.length = 4 := by simp [acl_provider_cards_turnover_161_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_turnover_161_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_provider_cards_turnover_161_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_provider_cards_turnover_161_truth_table_true_count : booleanTrueCount acl_provider_cards_turnover_161_truth_table = 1 := by decide
+theorem acl_provider_cards_turnover_161_truth_table_false_count : booleanFalseCount acl_provider_cards_turnover_161_truth_table = 3 := by decide
+
+def acl_provider_cards_individual_161_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_provider_cards_individual_161 bodyCorporate
+    | _ => false)
+theorem acl_provider_cards_individual_161_truth_table_row_count : acl_provider_cards_individual_161_truth_table.length = 2 := by simp [acl_provider_cards_individual_161_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_individual_161_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_provider_cards_individual_161_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_provider_cards_individual_161_truth_table_true_count : booleanTrueCount acl_provider_cards_individual_161_truth_table = 1 := by decide
+theorem acl_provider_cards_individual_161_truth_table_false_count : booleanFalseCount acl_provider_cards_individual_161_truth_table = 1 := by decide
+
+def acl_provider_cards_assert_goods_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [trade, assertsRight, unsolicitedGoods] =>
+        acl_provider_cards_assert_goods trade assertsRight unsolicitedGoods
+    | _ => false)
+theorem acl_provider_cards_assert_goods_truth_table_row_count : acl_provider_cards_assert_goods_truth_table.length = 8 := by simp [acl_provider_cards_assert_goods_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_assert_goods_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_provider_cards_assert_goods_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_provider_cards_assert_goods_truth_table_true_count : booleanTrueCount acl_provider_cards_assert_goods_truth_table = 1 := by decide
+theorem acl_provider_cards_assert_goods_truth_table_false_count : booleanFalseCount acl_provider_cards_assert_goods_truth_table = 7 := by decide
+
+def acl_provider_cards_assert_services_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [trade, assertsRight, unsolicitedServices] =>
+        acl_provider_cards_assert_services trade assertsRight unsolicitedServices
+    | _ => false)
+theorem acl_provider_cards_assert_services_truth_table_row_count : acl_provider_cards_assert_services_truth_table.length = 8 := by simp [acl_provider_cards_assert_services_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_assert_services_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_provider_cards_assert_services_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_provider_cards_assert_services_truth_table_true_count : booleanTrueCount acl_provider_cards_assert_services_truth_table = 1 := by decide
+theorem acl_provider_cards_assert_services_truth_table_false_count : booleanFalseCount acl_provider_cards_assert_services_truth_table = 7 := by decide
+
+def acl_provider_cards_invoice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, sendsDocument, unsolicitedCharge, compliantWarning] =>
+        acl_provider_cards_invoice trade sendsDocument unsolicitedCharge compliantWarning
+    | _ => false)
+theorem acl_provider_cards_invoice_truth_table_row_count : acl_provider_cards_invoice_truth_table.length = 16 := by simp [acl_provider_cards_invoice_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_invoice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_provider_cards_invoice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_provider_cards_invoice_truth_table_true_count : booleanTrueCount acl_provider_cards_invoice_truth_table = 1 := by decide
+theorem acl_provider_cards_invoice_truth_table_false_count : booleanFalseCount acl_provider_cards_invoice_truth_table = 15 := by decide
+
+def acl_provider_cards_assert_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [rawOffence, reasonableCauseProved] =>
+        acl_provider_cards_assert_applies rawOffence reasonableCauseProved
+    | _ => false)
+theorem acl_provider_cards_assert_applies_truth_table_row_count : acl_provider_cards_assert_applies_truth_table.length = 4 := by simp [acl_provider_cards_assert_applies_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_assert_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_provider_cards_assert_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_provider_cards_assert_applies_truth_table_true_count : booleanTrueCount acl_provider_cards_assert_applies_truth_table = 1 := by decide
+theorem acl_provider_cards_assert_applies_truth_table_false_count : booleanFalseCount acl_provider_cards_assert_applies_truth_table = 3 := by decide
+
+def acl_provider_cards_benefit_162_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_provider_cards_benefit_162 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_provider_cards_benefit_162_truth_table_row_count : acl_provider_cards_benefit_162_truth_table.length = 4 := by simp [acl_provider_cards_benefit_162_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_benefit_162_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_provider_cards_benefit_162_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_provider_cards_benefit_162_truth_table_true_count : booleanTrueCount acl_provider_cards_benefit_162_truth_table = 1 := by decide
+theorem acl_provider_cards_benefit_162_truth_table_false_count : booleanFalseCount acl_provider_cards_benefit_162_truth_table = 3 := by decide
+
+def acl_provider_cards_turnover_162_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_provider_cards_turnover_162 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_provider_cards_turnover_162_truth_table_row_count : acl_provider_cards_turnover_162_truth_table.length = 4 := by simp [acl_provider_cards_turnover_162_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_turnover_162_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_provider_cards_turnover_162_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_provider_cards_turnover_162_truth_table_true_count : booleanTrueCount acl_provider_cards_turnover_162_truth_table = 1 := by decide
+theorem acl_provider_cards_turnover_162_truth_table_false_count : booleanFalseCount acl_provider_cards_turnover_162_truth_table = 3 := by decide
+
+def acl_provider_cards_individual_162_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_provider_cards_individual_162 bodyCorporate
+    | _ => false)
+theorem acl_provider_cards_individual_162_truth_table_row_count : acl_provider_cards_individual_162_truth_table.length = 2 := by simp [acl_provider_cards_individual_162_truth_table, booleanAssignments_length]
+theorem acl_provider_cards_individual_162_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_provider_cards_individual_162_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_provider_cards_individual_162_truth_table_true_count : booleanTrueCount acl_provider_cards_individual_162_truth_table = 1 := by decide
+theorem acl_provider_cards_individual_162_truth_table_false_count : booleanFalseCount acl_provider_cards_individual_162_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

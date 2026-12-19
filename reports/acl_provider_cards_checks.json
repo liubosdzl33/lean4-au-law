@@ -1,0 +1,34 @@
+{
+  "evidence_sha256": "f7691530520f4cd739909dd205d327e415be3af6b33077e56c3ac595ef390d61",
+  "specs_sha256": {
+    "acl_provider_cards_160.json": "e7094c3576562389c81f0ba58c4bff7e294cd44601d79f72af25bb05aa90df01",
+    "acl_provider_cards_161.json": "c9adf54980f86776e6f3857267a67b857c53b4ec98d1326f2871334d5b213c3b",
+    "acl_provider_cards_162.json": "8edd670603a4d0aad4ce446685e363e965a5dada0d2103dcc825b06b1ab655c7"
+  },
+  "model_sha256": "b7bf0665a466fb740ba0507fbb1a372fc5bf0c58e9fd115002f5d236bb6ea799",
+  "generated_sha256": "3dd6ca8439c0330ccddf512b7e5d9192ad899af6cc56fd7e8b90ad18e428f784",
+  "cases": {
+    "provider_base": 16,
+    "goods_exclusion": 8,
+    "land_exclusion": 8,
+    "provider_exemption": 64,
+    "card_send": 8,
+    "card_renewal": 16,
+    "card_exception": 4,
+    "card_send_applies": 4,
+    "credit_as_debit": 8,
+    "debit_as_credit": 8,
+    "assert_goods": 8,
+    "assert_services": 8,
+    "invoice": 16,
+    "assert_applies": 4,
+    "benefit_161": 4,
+    "turnover_161": 4,
+    "individual_161": 2,
+    "benefit_162": 4,
+    "turnover_162": 4,
+    "individual_162": 2
+  },
+  "assignments": 200,
+  "limits": "Selected ACL sections 160–162. Classifications, offence findings and penalty inputs are supplied."
+}

@@ -462,5 +462,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerSupplyOffences.lean",
     "label": "Consumer supply and business offences",
     "short_label": "Supply offences"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_provider_cards_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerProviderAndSupply.lean",
+    "label": "Consumer information providers and supply",
+    "short_label": "Providers"
   }
 ]

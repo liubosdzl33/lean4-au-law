@@ -1,0 +1,185 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "160",
+  "provision_key": "v3:dfc73db1979bde1c6bc05d92eb0f8d4244b8150ba2d317ef40cdd8da74d96918",
+  "provision_sha256": "419ba4be9a6e45c922fd6eb9cfd7bd9a4631bc67ea9bbc05d7c9d09e9489982f",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "160": {
+      "start": 0,
+      "end": 2491,
+      "sha256": "419ba4be9a6e45c922fd6eb9cfd7bd9a4631bc67ea9bbc05d7c9d09e9489982f"
+    },
+    "160(1)": {
+      "start": 72,
+      "end": 602,
+      "sha256": "b08a653dd51304a094061bc96e67a80a97357208e0d428683535a1bf251b7307"
+    },
+    "160(2)": {
+      "start": 603,
+      "end": 674,
+      "sha256": "a2c31272210e505cf68b824e6f5ad4a936bba2664f2b6cecde93c976d9d90525"
+    },
+    "160(3)": {
+      "start": 675,
+      "end": 1576,
+      "sha256": "93540c1fb30a670e1397d63be84dfae1fe26d7b9f5dd66dce3836cb3e7059e29"
+    },
+    "160(4)": {
+      "start": 1577,
+      "end": 2491,
+      "sha256": "657cf35fd0d9d5d75df3a53c771ebc739835fd437411cc6b42e9ce4e740c4784"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_provider_cards_provider_base",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "informationProvider",
+        "informationBusiness",
+        "designatedBroadcaster",
+        "broadcast"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationProvider"
+          },
+          {
+            "or": [
+              {
+                "var": "informationBusiness"
+              },
+              {
+                "and": [
+                  {
+                    "var": "designatedBroadcaster"
+                  },
+                  {
+                    "var": "broadcast"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An information provider publishes in the course of its information business, or a specified broadcaster or licensee publishes by radio or television.",
+      "passage_ids": [
+        "160(1)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_goods_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "providerOrRelatedSupplier",
+        "onBehalfSupplier",
+        "onBehalfRelatedSupplier"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "providerOrRelatedSupplier"
+          },
+          {
+            "var": "onBehalfSupplier"
+          },
+          {
+            "var": "onBehalfRelatedSupplier"
+          }
+        ]
+      },
+      "review_note": "The goods or services publication involves the provider or related supplier, or an applicable publication on behalf of or arrangement with a supplier or related body.",
+      "passage_ids": [
+        "160(3)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_land_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "providerOrRelatedGrantor",
+        "onBehalfGrantor",
+        "onBehalfRelatedGrantor"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "providerOrRelatedGrantor"
+          },
+          {
+            "var": "onBehalfGrantor"
+          },
+          {
+            "var": "onBehalfRelatedGrantor"
+          }
+        ]
+      },
+      "review_note": "The land publication involves the provider or related grantor, or an applicable publication on behalf of or arrangement with a grantor or related body.",
+      "passage_ids": [
+        "160(4)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_provider_exemption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "base",
+        "advertisement",
+        "goodsConnection",
+        "goodsExclusion",
+        "landConnection",
+        "landExclusion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "base"
+          },
+          {
+            "not": {
+              "var": "advertisement"
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "goodsConnection"
+                },
+                {
+                  "var": "goodsExclusion"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "landConnection"
+                },
+                {
+                  "var": "landExclusion"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The exemption from sections 151, 152, 155, 156 and 159 excludes advertisements and the specified goods, services and land publications.",
+      "passage_ids": [
+        "160(1)"
+      ]
+    }
+  ]
+}

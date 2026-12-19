@@ -6,7 +6,7 @@
     "acl_promotion_156.json": "97da6b096430af8a5313eb19b82094a059b5a660ab8c73c0ba3c11118a9e0d72"
   },
   "model_sha256": "5a97ecb68bb762fde8bbab48e416f3a2fdd4831b9cc998710e0229446c4250f4",
-  "generated_sha256": "8b48b80692d5aee41b8963baf78b029120dc4dd21d1bcfb69378021dfb7abd9c",
+  "generated_sha256": "3dd6ca8439c0330ccddf512b7e5d9192ad899af6cc56fd7e8b90ad18e428f784",
   "cases": {
     "offer_connection": 16,
     "intent": 32,

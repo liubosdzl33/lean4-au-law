@@ -230890,6 +230890,626 @@
       "excerpt_sha256": "ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (5)"
+    },
+    {
+      "id": "acl_provider_cards_provider_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An information provider publishes in the course of its information business, or a specified broadcaster or licensee publishes by radio or television.",
+      "boolean_inputs": [
+        "informationProvider",
+        "informationBusiness",
+        "designatedBroadcaster",
+        "broadcast"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationProvider"
+          },
+          {
+            "or": [
+              {
+                "var": "informationBusiness"
+              },
+              {
+                "and": [
+                  {
+                    "var": "designatedBroadcaster"
+                  },
+                  {
+                    "var": "broadcast"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "160",
+      "provision_key": "v3:dfc73db1979bde1c6bc05d92eb0f8d4244b8150ba2d317ef40cdd8da74d96918",
+      "extractor_version": 5,
+      "excerpt_sha256": "419ba4be9a6e45c922fd6eb9cfd7bd9a4631bc67ea9bbc05d7c9d09e9489982f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 160 Application of provisions of this Division to information providers / subsection (1)"
+    },
+    {
+      "id": "acl_provider_cards_goods_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The goods or services publication involves the provider or related supplier, or an applicable publication on behalf of or arrangement with a supplier or related body.",
+      "boolean_inputs": [
+        "providerOrRelatedSupplier",
+        "onBehalfSupplier",
+        "onBehalfRelatedSupplier"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "providerOrRelatedSupplier"
+          },
+          {
+            "var": "onBehalfSupplier"
+          },
+          {
+            "var": "onBehalfRelatedSupplier"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "160",
+      "provision_key": "v3:dfc73db1979bde1c6bc05d92eb0f8d4244b8150ba2d317ef40cdd8da74d96918",
+      "extractor_version": 5,
+      "excerpt_sha256": "419ba4be9a6e45c922fd6eb9cfd7bd9a4631bc67ea9bbc05d7c9d09e9489982f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 160 Application of provisions of this Division to information providers / subsection (3)"
+    },
+    {
+      "id": "acl_provider_cards_land_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The land publication involves the provider or related grantor, or an applicable publication on behalf of or arrangement with a grantor or related body.",
+      "boolean_inputs": [
+        "providerOrRelatedGrantor",
+        "onBehalfGrantor",
+        "onBehalfRelatedGrantor"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "providerOrRelatedGrantor"
+          },
+          {
+            "var": "onBehalfGrantor"
+          },
+          {
+            "var": "onBehalfRelatedGrantor"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "160",
+      "provision_key": "v3:dfc73db1979bde1c6bc05d92eb0f8d4244b8150ba2d317ef40cdd8da74d96918",
+      "extractor_version": 5,
+      "excerpt_sha256": "419ba4be9a6e45c922fd6eb9cfd7bd9a4631bc67ea9bbc05d7c9d09e9489982f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 160 Application of provisions of this Division to information providers / subsection (4)"
+    },
+    {
+      "id": "acl_provider_cards_provider_exemption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exemption from sections 151, 152, 155, 156 and 159 excludes advertisements and the specified goods, services and land publications.",
+      "boolean_inputs": [
+        "base",
+        "advertisement",
+        "goodsConnection",
+        "goodsExclusion",
+        "landConnection",
+        "landExclusion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "base"
+          },
+          {
+            "not": {
+              "var": "advertisement"
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "goodsConnection"
+                },
+                {
+                  "var": "goodsExclusion"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "landConnection"
+                },
+                {
+                  "var": "landExclusion"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "160",
+      "provision_key": "v3:dfc73db1979bde1c6bc05d92eb0f8d4244b8150ba2d317ef40cdd8da74d96918",
+      "extractor_version": 5,
+      "excerpt_sha256": "419ba4be9a6e45c922fd6eb9cfd7bd9a4631bc67ea9bbc05d7c9d09e9489982f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 160 Application of provisions of this Division to information providers / subsection (1)"
+    },
+    {
+      "id": "acl_provider_cards_card_send",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying credit or debit card or dual-use article is sent to another person by its issuer or on the issuer’s behalf.",
+      "boolean_inputs": [
+        "cardSent",
+        "issuer",
+        "sentOnBehalf"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cardSent"
+          },
+          {
+            "or": [
+              {
+                "var": "issuer"
+              },
+              {
+                "var": "sentOnBehalf"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "161",
+      "provision_key": "v3:9fbc1a57e735ce9581c4e7b710dc45accfda5b34ded75f152ef0046cf832c793",
+      "extractor_version": 5,
+      "excerpt_sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (1)"
+    },
+    {
+      "id": "acl_provider_cards_card_renewal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Renewal, replacement or substitution for a same-kind card previously sent on a qualifying written request or used for its intended purpose is excluded.",
+      "boolean_inputs": [
+        "renewalOrReplacement",
+        "sameKind",
+        "previousWrittenRequest",
+        "previousIntendedUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "renewalOrReplacement"
+          },
+          {
+            "var": "sameKind"
+          },
+          {
+            "or": [
+              {
+                "var": "previousWrittenRequest"
+              },
+              {
+                "var": "previousIntendedUse"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "161",
+      "provision_key": "v3:9fbc1a57e735ce9581c4e7b710dc45accfda5b34ded75f152ef0046cf832c793",
+      "extractor_version": 5,
+      "excerpt_sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (2)"
+    },
+    {
+      "id": "acl_provider_cards_card_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written request by the person who will be liable, or a qualifying renewal or replacement, excludes subsection (1).",
+      "boolean_inputs": [
+        "writtenLiableRequest",
+        "qualifyingRenewal"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "writtenLiableRequest"
+          },
+          {
+            "var": "qualifyingRenewal"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "161",
+      "provision_key": "v3:9fbc1a57e735ce9581c4e7b710dc45accfda5b34ded75f152ef0046cf832c793",
+      "extractor_version": 5,
+      "excerpt_sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (2)"
+    },
+    {
+      "id": "acl_provider_cards_card_send_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The sending offence screen excludes the subsection (2) cases.",
+      "boolean_inputs": [
+        "rawSend",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawSend"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "161",
+      "provision_key": "v3:9fbc1a57e735ce9581c4e7b710dc45accfda5b34ded75f152ef0046cf832c793",
+      "extractor_version": 5,
+      "excerpt_sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (1)"
+    },
+    {
+      "id": "acl_provider_cards_credit_as_debit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An action enabling a credit card holder to use it as a debit card is screened unless taken in accordance with the holder’s written request.",
+      "boolean_inputs": [
+        "enablingAction",
+        "hasCreditCard",
+        "writtenRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enablingAction"
+          },
+          {
+            "var": "hasCreditCard"
+          },
+          {
+            "not": {
+              "var": "writtenRequest"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "161",
+      "provision_key": "v3:9fbc1a57e735ce9581c4e7b710dc45accfda5b34ded75f152ef0046cf832c793",
+      "extractor_version": 5,
+      "excerpt_sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (3)"
+    },
+    {
+      "id": "acl_provider_cards_debit_as_credit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An action enabling a debit card holder to use it as a credit card is screened unless taken in accordance with the holder’s written request.",
+      "boolean_inputs": [
+        "enablingAction",
+        "hasDebitCard",
+        "writtenRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enablingAction"
+          },
+          {
+            "var": "hasDebitCard"
+          },
+          {
+            "not": {
+              "var": "writtenRequest"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "161",
+      "provision_key": "v3:9fbc1a57e735ce9581c4e7b710dc45accfda5b34ded75f152ef0046cf832c793",
+      "extractor_version": 5,
+      "excerpt_sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (4)"
+    },
+    {
+      "id": "acl_provider_cards_benefit_161",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "161",
+      "provision_key": "v3:9fbc1a57e735ce9581c4e7b710dc45accfda5b34ded75f152ef0046cf832c793",
+      "extractor_version": 5,
+      "excerpt_sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (7)"
+    },
+    {
+      "id": "acl_provider_cards_turnover_161",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "161",
+      "provision_key": "v3:9fbc1a57e735ce9581c4e7b710dc45accfda5b34ded75f152ef0046cf832c793",
+      "extractor_version": 5,
+      "excerpt_sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (7)"
+    },
+    {
+      "id": "acl_provider_cards_individual_161",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "161",
+      "provision_key": "v3:9fbc1a57e735ce9581c4e7b710dc45accfda5b34ded75f152ef0046cf832c793",
+      "extractor_version": 5,
+      "excerpt_sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 161 Unsolicited cards etc. / subsection (8)"
+    },
+    {
+      "id": "acl_provider_cards_assert_goods",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In trade or commerce a person asserts a right to payment from another person for unsolicited goods.",
+      "boolean_inputs": [
+        "trade",
+        "assertsRight",
+        "unsolicitedGoods"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "assertsRight"
+          },
+          {
+            "var": "unsolicitedGoods"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "162",
+      "provision_key": "v3:c1de87dcf2db91a732c235822d10deecefe81a7f7978cc124ba80ca2598fcf0b",
+      "extractor_version": 5,
+      "excerpt_sha256": "938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_provider_cards_assert_services",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In trade or commerce a person asserts a right to payment from another person for unsolicited services.",
+      "boolean_inputs": [
+        "trade",
+        "assertsRight",
+        "unsolicitedServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "assertsRight"
+          },
+          {
+            "var": "unsolicitedServices"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "162",
+      "provision_key": "v3:c1de87dcf2db91a732c235822d10deecefe81a7f7978cc124ba80ca2598fcf0b",
+      "extractor_version": 5,
+      "excerpt_sha256": "938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (2)"
+    },
+    {
+      "id": "acl_provider_cards_invoice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A sent invoice or other document states a payment or charge for unsolicited goods or services without the compliant warning.",
+      "boolean_inputs": [
+        "trade",
+        "sendsDocument",
+        "unsolicitedCharge",
+        "compliantWarning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "sendsDocument"
+          },
+          {
+            "var": "unsolicitedCharge"
+          },
+          {
+            "not": {
+              "var": "compliantWarning"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "162",
+      "provision_key": "v3:c1de87dcf2db91a732c235822d10deecefe81a7f7978cc124ba80ca2598fcf0b",
+      "extractor_version": 5,
+      "excerpt_sha256": "938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (3)"
+    },
+    {
+      "id": "acl_provider_cards_assert_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person may establish reasonable cause to believe there was a right to the payment or charge.",
+      "boolean_inputs": [
+        "rawOffence",
+        "reasonableCauseProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawOffence"
+          },
+          {
+            "not": {
+              "var": "reasonableCauseProved"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "162",
+      "provision_key": "v3:c1de87dcf2db91a732c235822d10deecefe81a7f7978cc124ba80ca2598fcf0b",
+      "extractor_version": 5,
+      "excerpt_sha256": "938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (4)"
+    },
+    {
+      "id": "acl_provider_cards_benefit_162",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "162",
+      "provision_key": "v3:c1de87dcf2db91a732c235822d10deecefe81a7f7978cc124ba80ca2598fcf0b",
+      "extractor_version": 5,
+      "excerpt_sha256": "938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (6)"
+    },
+    {
+      "id": "acl_provider_cards_turnover_162",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "162",
+      "provision_key": "v3:c1de87dcf2db91a732c235822d10deecefe81a7f7978cc124ba80ca2598fcf0b",
+      "extractor_version": 5,
+      "excerpt_sha256": "938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (6)"
+    },
+    {
+      "id": "acl_provider_cards_individual_162",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "162",
+      "provision_key": "v3:c1de87dcf2db91a732c235822d10deecefe81a7f7978cc124ba80ca2598fcf0b",
+      "extractor_version": 5,
+      "excerpt_sha256": "938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 162 Assertion of right to payment for unsolicited goods or services / subsection (7)"
     }
   ]
 }

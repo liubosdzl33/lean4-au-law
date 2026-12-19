@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 185 reports, 1387 rows provide numeric counts. 144 reports record disagreements. 29 rows are explicitly unbound. 260 rows lack supported counts and 0 reports use an unsupported container.
+Across 186 reports, 1391 rows provide numeric counts. 145 reports record disagreements. 29 rows are explicitly unbound. 260 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 
@@ -16,6 +16,7 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [acl_notice_comparisons.json](acl_notice_comparisons.json) | 2 | 12 |
 | [acl_offences_comparisons.json](acl_offences_comparisons.json) | 1 | 6 |
 | [acl_promotion_comparisons.json](acl_promotion_comparisons.json) | 3 | 13 |
+| [acl_provider_cards_comparisons.json](acl_provider_cards_comparisons.json) | 2 | 4 |
 | [acl_recall_comparisons.json](acl_recall_comparisons.json) | 1 | 6 |
 | [acl_receipt_comparisons.json](acl_receipt_comparisons.json) | 1 | 2 |
 | [acl_reporting_comparisons.json](acl_reporting_comparisons.json) | 2 | 28 |

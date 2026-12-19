@@ -1,0 +1,102 @@
+{
+  "drafts_sha256": "1024d82f10904eb52aa56074b5deb28cb7d49281be09adc35188165fe9bd2c99",
+  "model_sha256": "b7bf0665a466fb740ba0507fbb1a372fc5bf0c58e9fd115002f5d236bb6ea799",
+  "checks_sha256": "ad9d38aff3834f5d299a17a44058c6d89deb0a6dcb0b5e0b67b3390b4aa9665d",
+  "comparisons": [
+    {
+      "section": "160_1",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "information_provider": false,
+            "information_business": false,
+            "designated_broadcaster": true,
+            "radio_tv_broadcast": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "information_provider": false,
+            "information_business": true,
+            "designated_broadcaster": true,
+            "radio_tv_broadcast": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 422,
+        "generated_tokens": 226,
+        "elapsed_ms": 3286.84,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "161_2",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 470,
+        "generated_tokens": 247,
+        "elapsed_ms": 3467.62,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "162_3",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 391,
+        "generated_tokens": 226,
+        "elapsed_ms": 2359.05,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "162_4",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "raw_offence": false,
+            "reasonable_cause_proved": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "raw_offence": true,
+            "reasonable_cause_proved": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 337,
+        "generated_tokens": 137,
+        "elapsed_ms": 1992.46,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

@@ -1,0 +1,452 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "160_1": {
+        "task": "Evaluate the information provider publication base. Name provider_base.",
+        "inputs": [
+          "information_provider",
+          "information_business",
+          "designated_broadcaster",
+          "radio_tv_broadcast"
+        ]
+      },
+      "161_2": {
+        "task": "Evaluate a qualifying renewal or replacement. Name card_renewal.",
+        "inputs": [
+          "renewal_replacement",
+          "same_kind",
+          "previous_written_request",
+          "previous_intended_use"
+        ]
+      },
+      "162_3": {
+        "task": "Evaluate the invoice offence without a compliant warning. Name invoice.",
+        "inputs": [
+          "trade_commerce",
+          "sends_document",
+          "unsolicited_charge",
+          "compliant_warning"
+        ]
+      },
+      "162_4": {
+        "task": "Evaluate whether the proved reasonable cause excludes the offence. Name assert_applies.",
+        "inputs": [
+          "raw_offence",
+          "reasonable_cause_proved"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "160_1": {
+      "binding": {
+        "section": "160",
+        "focus": "1",
+        "start": 72,
+        "end": 603,
+        "sha256": "c5d89669492d1bf085c22861911e20b5295a152b61243028586acb2722a35edc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3286.84,
+            "prompt_sha256": "fce636b4a0dd06a872a9ccf604282edfeb4da69ccc0d83e8de5e0308f0d94b2c",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 422,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 226,
+            "load_duration_ns": 135030302,
+            "input_vocabulary": [
+              "information_provider",
+              "information_business",
+              "designated_broadcaster",
+              "radio_tv_broadcast"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provider_base",
+        "meaning": "true means the information provider's publication is exempt from sections 151, 152, 155, 156 and 159",
+        "inputs": [
+          "information_provider",
+          "information_business",
+          "designated_broadcaster",
+          "radio_tv_broadcast"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "information_provider",
+              "value": true
+            },
+            {
+              "input": "information_business",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "designated_broadcaster",
+              "value": true
+            },
+            {
+              "input": "radio_tv_broadcast",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "excludes cases where the information provider is not carrying on a business of providing information",
+          "excludes cases where the publication is not by way of a radio or television broadcast",
+          "excludes non-designated broadcasters"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "information_provider"
+              },
+              {
+                "var": "information_business"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "designated_broadcaster"
+              },
+              {
+                "var": "radio_tv_broadcast"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 530,
+        "sha256": "b08a653dd51304a094061bc96e67a80a97357208e0d428683535a1bf251b7307",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provider_base (arg_information_provider arg_information_business arg_designated_broadcaster arg_radio_tv_broadcast : Bool) : Bool :=\n  ((arg_information_provider && arg_information_business) || (arg_designated_broadcaster && arg_radio_tv_broadcast))\ntheorem candidate_provider_base_has_true_case : candidate_provider_base false false true true = true := by decide\ntheorem candidate_provider_base_has_false_case : candidate_provider_base false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "161_2": {
+      "binding": {
+        "section": "161",
+        "focus": "2",
+        "start": 327,
+        "end": 1017,
+        "sha256": "5a471aa1243e667d6692d754fe263b804993633d700434ef1fb739727b245e9b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3467.62,
+            "prompt_sha256": "ea5173d1621b8da97a0e2c26b834f8487b2294a7c35c8ac21148c1acadcf3eeb",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 470,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 247,
+            "load_duration_ns": 129905813,
+            "input_vocabulary": [
+              "renewal_replacement",
+              "same_kind",
+              "previous_written_request",
+              "previous_intended_use"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "card_renewal",
+        "meaning": "true means the card is being renewed or replaced under the conditions specified in the subsection.",
+        "inputs": [
+          "renewal_replacement",
+          "same_kind",
+          "previous_written_request",
+          "previous_intended_use"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renewal_replacement",
+              "value": true
+            },
+            {
+              "input": "same_kind",
+              "value": true
+            },
+            {
+              "input": "previous_written_request",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "renewal_replacement",
+              "value": true
+            },
+            {
+              "input": "same_kind",
+              "value": true
+            },
+            {
+              "input": "previous_intended_use",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "Does not model the liability of the person who issued the card.",
+          "Does not model the specific use of the card or article.",
+          "Does not model the relationship between the person who issued the card and the person who will be under liability."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "renewal_replacement"
+              },
+              {
+                "var": "same_kind"
+              },
+              {
+                "var": "previous_written_request"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "renewal_replacement"
+              },
+              {
+                "var": "same_kind"
+              },
+              {
+                "var": "previous_intended_use"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 256,
+        "end": 689,
+        "sha256": "4039b3198335e8a41710195f51a1cf39e5bbad5d5d2625b372571031096cc3a4",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_card_renewal (arg_renewal_replacement arg_same_kind arg_previous_written_request arg_previous_intended_use : Bool) : Bool :=\n  ((arg_renewal_replacement && arg_same_kind && arg_previous_written_request) || (arg_renewal_replacement && arg_same_kind && arg_previous_intended_use))\ntheorem candidate_card_renewal_has_true_case : candidate_card_renewal true true false true = true := by decide\ntheorem candidate_card_renewal_has_false_case : candidate_card_renewal false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "162_3": {
+      "binding": {
+        "section": "162",
+        "focus": "3",
+        "start": 349,
+        "end": 735,
+        "sha256": "7fbfeee00b77178472bce9386edf9c7f8bf374ad91dca1e0dee7b209595c2b33"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2359.05,
+            "prompt_sha256": "993cd436f1221eb7762a9ddb8f20da0f284ed14391f2c1d961b0dd2348b79773",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 391,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 226,
+            "load_duration_ns": 127572938,
+            "input_vocabulary": [
+              "trade_commerce",
+              "sends_document",
+              "unsolicited_charge",
+              "compliant_warning"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "invoice",
+        "meaning": "true means the invoice or document is sent in trade or commerce, states the amount of a payment or sets out the charge for unsolicited goods or services, and does not contain a compliant warning statement.",
+        "inputs": [
+          "trade_commerce",
+          "sends_document",
+          "unsolicited_charge",
+          "compliant_warning"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_commerce",
+              "value": true
+            },
+            {
+              "input": "sends_document",
+              "value": true
+            },
+            {
+              "input": "unsolicited_charge",
+              "value": true
+            },
+            {
+              "input": "compliant_warning",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the specific content of the warning statement or the regulatory requirements for compliance.",
+          "Does not model the intent or knowledge of the sender.",
+          "Does not model the nature of the goods or services being unsolicited."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_commerce"
+          },
+          {
+            "var": "sends_document"
+          },
+          {
+            "var": "unsolicited_charge"
+          },
+          {
+            "not": {
+              "var": "compliant_warning"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 385,
+        "sha256": "415cb9ced5b77e1e0d8a0dbe6e5ce8c128d3156e59761794315ef7516f8ebd44",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_invoice (arg_trade_commerce arg_sends_document arg_unsolicited_charge arg_compliant_warning : Bool) : Bool :=\n  (arg_trade_commerce && arg_sends_document && arg_unsolicited_charge && (!arg_compliant_warning))\ntheorem candidate_invoice_has_true_case : candidate_invoice true true true false = true := by decide\ntheorem candidate_invoice_has_false_case : candidate_invoice false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "162_4": {
+      "binding": {
+        "section": "162",
+        "focus": "4",
+        "start": 735,
+        "end": 898,
+        "sha256": "4c3e374571f84d961734be8d07521a565640b2a1e68e0ed61d282f09cc097b04"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1992.46,
+            "prompt_sha256": "f1a1da337b1f1b9e20c7ccae59f90bd3c42a87c092a1c447bd89756e7d5587d5",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 337,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 137,
+            "load_duration_ns": 128689756,
+            "input_vocabulary": [
+              "raw_offence",
+              "reasonable_cause_proved"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "assert_applies",
+        "meaning": "true means the proved reasonable cause excludes the offence",
+        "inputs": [
+          "reasonable_cause_proved",
+          "raw_offence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonable_cause_proved",
+              "value": true
+            },
+            {
+              "input": "raw_offence",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the absence of explicit mention of other exclusions",
+          "the interpretation of 'reasonable cause' is not quantified in the text"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reasonable_cause_proved"
+          },
+          {
+            "not": {
+              "var": "raw_offence"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 162,
+        "sha256": "02406723fdad6bd8a1e649bda4c1ea9350e7cf8ee277a4ea4bff0098145ab183",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_assert_applies (arg_reasonable_cause_proved arg_raw_offence : Bool) : Bool :=\n  (arg_reasonable_cause_proved && (!arg_raw_offence))\ntheorem candidate_assert_applies_has_true_case : candidate_assert_applies true false = true := by decide\ntheorem candidate_assert_applies_has_false_case : candidate_assert_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

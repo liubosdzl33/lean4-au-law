@@ -6,7 +6,7 @@
     "acl_supply_offence_159.json": "0f602cc9a3dd126a159c4e2855b5f755044f314646390e96982675fcd790a5f0"
   },
   "model_sha256": "ccbbe87086b2178e08e67fbf48aba8ebb396c3cb7379fee22b11e283b2827ca0",
-  "generated_sha256": "8b48b80692d5aee41b8963baf78b029120dc4dd21d1bcfb69378021dfb7abd9c",
+  "generated_sha256": "3dd6ca8439c0330ccddf512b7e5d9192ad899af6cc56fd7e8b90ad18e428f784",
   "cases": {
     "bait_grounds": 8,
     "bait_failure": 8,

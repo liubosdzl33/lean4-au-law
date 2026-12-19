@@ -778,3 +778,5 @@ import LeanAuLaw.Commonwealth.ConsumerRepresentationOffences
 import LeanAuLaw.Commonwealth.ConsumerPromotionOffences
 
 import LeanAuLaw.Commonwealth.ConsumerSupplyOffences
+
+import LeanAuLaw.Commonwealth.ConsumerProviderAndSupply

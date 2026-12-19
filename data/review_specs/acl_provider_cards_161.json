@@ -1,0 +1,296 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "161",
+  "provision_key": "v3:9fbc1a57e735ce9581c4e7b710dc45accfda5b34ded75f152ef0046cf832c793",
+  "provision_sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "161": {
+      "start": 0,
+      "end": 2295,
+      "sha256": "1323f02b51c8c6f431f773193137a781f3667c94d5097597dc40cddba4100edb"
+    },
+    "161(1)": {
+      "start": 27,
+      "end": 326,
+      "sha256": "3468acd7faa7952ab9c24942e7ec7be739f4ab9cdbf9aa30925f2fa8b753f0ea"
+    },
+    "161(2)": {
+      "start": 327,
+      "end": 1016,
+      "sha256": "afb64410609b80e124b5a7763bb49d2953d35d244a85b0971e14903088cb417d"
+    },
+    "161(3)": {
+      "start": 1017,
+      "end": 1162,
+      "sha256": "53b85d2a24cef351df6567a03be86f1786cfe41fac49bd4fc12a7b4ce559c8a2"
+    },
+    "161(4)": {
+      "start": 1163,
+      "end": 1308,
+      "sha256": "ae75dd853f08828b4b209d7086dbabc2e1dcbe81f0d9ff538ecc7424894e8334"
+    },
+    "161(5)": {
+      "start": 1309,
+      "end": 1435,
+      "sha256": "d5cc3e5df651f8a846e2b4553d3a3b53547a378a159b310273512377fde103df"
+    },
+    "161(6)": {
+      "start": 1436,
+      "end": 1510,
+      "sha256": "401fab0a481601e167f356a4c29efc34a3cac5e43cff762f838c8c859c815e9f"
+    },
+    "161(7)": {
+      "start": 1511,
+      "end": 2126,
+      "sha256": "d553e9e1052785a128e4eaf48475c8cb661a6256ddfaeb3567f4fa8f12ca943f"
+    },
+    "161(8)": {
+      "start": 2127,
+      "end": 2295,
+      "sha256": "ee82269cdf3563dddb22b16580fa22769676b0eb03bdcafc668874842e6cfafa"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_provider_cards_card_send",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "cardSent",
+        "issuer",
+        "sentOnBehalf"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cardSent"
+          },
+          {
+            "or": [
+              {
+                "var": "issuer"
+              },
+              {
+                "var": "sentOnBehalf"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A qualifying credit or debit card or dual-use article is sent to another person by its issuer or on the issuer’s behalf.",
+      "passage_ids": [
+        "161(1)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_card_renewal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "renewalOrReplacement",
+        "sameKind",
+        "previousWrittenRequest",
+        "previousIntendedUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "renewalOrReplacement"
+          },
+          {
+            "var": "sameKind"
+          },
+          {
+            "or": [
+              {
+                "var": "previousWrittenRequest"
+              },
+              {
+                "var": "previousIntendedUse"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Renewal, replacement or substitution for a same-kind card previously sent on a qualifying written request or used for its intended purpose is excluded.",
+      "passage_ids": [
+        "161(2)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_card_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "writtenLiableRequest",
+        "qualifyingRenewal"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "writtenLiableRequest"
+          },
+          {
+            "var": "qualifyingRenewal"
+          }
+        ]
+      },
+      "review_note": "A written request by the person who will be liable, or a qualifying renewal or replacement, excludes subsection (1).",
+      "passage_ids": [
+        "161(2)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_card_send_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "rawSend",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawSend"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "The sending offence screen excludes the subsection (2) cases.",
+      "passage_ids": [
+        "161(1)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_credit_as_debit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "enablingAction",
+        "hasCreditCard",
+        "writtenRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enablingAction"
+          },
+          {
+            "var": "hasCreditCard"
+          },
+          {
+            "not": {
+              "var": "writtenRequest"
+            }
+          }
+        ]
+      },
+      "review_note": "An action enabling a credit card holder to use it as a debit card is screened unless taken in accordance with the holder’s written request.",
+      "passage_ids": [
+        "161(3)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_debit_as_credit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "enablingAction",
+        "hasDebitCard",
+        "writtenRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enablingAction"
+          },
+          {
+            "var": "hasDebitCard"
+          },
+          {
+            "not": {
+              "var": "writtenRequest"
+            }
+          }
+        ]
+      },
+      "review_note": "An action enabling a debit card holder to use it as a credit card is screened unless taken in accordance with the holder’s written request.",
+      "passage_ids": [
+        "161(4)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_benefit_161",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "passage_ids": [
+        "161(7)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_turnover_161",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "passage_ids": [
+        "161(7)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_individual_161",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "161(8)"
+      ]
+    }
+  ]
+}

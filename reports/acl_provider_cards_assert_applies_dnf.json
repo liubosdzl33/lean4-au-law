@@ -1,0 +1,30 @@
+{
+  "rules": [
+    {
+      "id": "acl_provider_cards_assert_applies",
+      "rule_sha256": "21fcb510ad6cec3210a904abaf6e5b369b18c4ab51efb6219681dcda501bb24b",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "162",
+      "provision_key": "v3:c1de87dcf2db91a732c235822d10deecefe81a7f7978cc124ba80ca2598fcf0b",
+      "inputs": [
+        "rawOffence",
+        "reasonableCauseProved"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "rawOffence"
+          },
+          {
+            "not": {
+              "var": "reasonableCauseProved"
+            }
+          }
+        ]
+      },
+      "assignments": 4
+    }
+  ],
+  "lean_sha256": "26e1456ac7d896548ffc3fe65cd0b75c41bc01f45bcfe7a31e759ccf936a00ec",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

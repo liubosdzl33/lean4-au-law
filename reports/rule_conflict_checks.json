@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "0149b98ef8e38fb203f7f4af390b792dee8657df53c93cc890747961a548f259",
+  "scenarios_sha256": "830c8183a5f946c8b445760603e317a4e996b4e814e593e719479f8fb5697f98",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -34173,6 +34173,461 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "159",
           "sha256": "9e9123a86b96d159216a9633811fd62532e248bf2fdfc7aec5aa60a2a45160c0"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-advertisement",
+      "interpretation": "An advertisement cannot receive the information-provider exemption.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 9,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_provider_cards_provider_exemption",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "160",
+          "sha256": "9b59c9ac9b0e4b53130ff223f7f186e9966f82a4fbd89450100398279793a04a"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-goods-exclusion",
+      "interpretation": "A specified goods or services connection and exclusion remove the exemption.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 27,
+      "barred": 112,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_provider_cards_goods_exclusion",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "160",
+          "sha256": "b1fa7adcbe03f6562a7d74d6c71816f17d8315d8532d73e441ee5f9f6bf4bda9"
+        },
+        {
+          "id": "acl_provider_cards_provider_exemption",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "160",
+          "sha256": "9b59c9ac9b0e4b53130ff223f7f186e9966f82a4fbd89450100398279793a04a"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-land-exclusion",
+      "interpretation": "A specified land connection and exclusion remove the exemption.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 27,
+      "barred": 112,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_provider_cards_land_exclusion",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "160",
+          "sha256": "d96fb845441f911104aced53a2dc34af87315f7e94416a72c31bd9dab02eddaa"
+        },
+        {
+          "id": "acl_provider_cards_provider_exemption",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "160",
+          "sha256": "9b59c9ac9b0e4b53130ff223f7f186e9966f82a4fbd89450100398279793a04a"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-renewal-request",
+      "interpretation": "A qualifying renewal excludes the sending route.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 39,
+      "barred": 24,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_provider_cards_card_renewal",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "161",
+          "sha256": "a43cc13424f0bf1e0be9d742938bde5d043ff36750497457ba831d074309d850"
+        },
+        {
+          "id": "acl_provider_cards_card_send",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "161",
+          "sha256": "17a8b0bd616b81295f47036601f8cebd4d794c1b94a65fcae1cc7bdcd9eba800"
+        },
+        {
+          "id": "acl_provider_cards_card_send_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "161",
+          "sha256": "c6b5b59f4702c3ed87a91977c8e56e6d3ee232940677ef2a8c385f7a955f8295"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-written-request",
+      "interpretation": "An action in accordance with the written request is excluded.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_provider_cards_credit_as_debit",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "161",
+          "sha256": "af97a53a01dcf9634a77b60d4ef51c81883f2d78750392ebf6f902dd5185c94a"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-invoice-warning",
+      "interpretation": "A compliant warning excludes the invoice route.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_provider_cards_invoice",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "162",
+          "sha256": "28776d95d3cb4fdadb54331a39b8d9d80787d2d36d0babfe691114870cb52988"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-reasonable-cause",
+      "interpretation": "Proved reasonable cause excludes the assertion or invoice offence.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_provider_cards_assert_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "162",
+          "sha256": "21fcb510ad6cec3210a904abaf6e5b369b18c4ab51efb6219681dcda501bb24b"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-section151-raw",
+      "interpretation": "The section 151 representation elements and section 160 publication exemption can both hold. The exemption removes the application of section 151 to the publication.",
+      "expect": "overlap",
+      "assignments": 1024,
+      "enabled": 64,
+      "barred": 144,
+      "overlap": 9,
+      "witnesses": [
+        {
+          "trade": true,
+          "connected": true,
+          "misleading": true,
+          "category": true,
+          "base": true,
+          "advertisement": false,
+          "goodsConnection": false,
+          "goodsExclusion": false,
+          "landConnection": false,
+          "landExclusion": false
+        },
+        {
+          "trade": true,
+          "connected": true,
+          "misleading": true,
+          "category": true,
+          "base": true,
+          "advertisement": false,
+          "goodsConnection": false,
+          "goodsExclusion": false,
+          "landConnection": false,
+          "landExclusion": true
+        },
+        {
+          "trade": true,
+          "connected": true,
+          "misleading": true,
+          "category": true,
+          "base": true,
+          "advertisement": false,
+          "goodsConnection": false,
+          "goodsExclusion": false,
+          "landConnection": true,
+          "landExclusion": false
+        },
+        {
+          "trade": true,
+          "connected": true,
+          "misleading": true,
+          "category": true,
+          "base": true,
+          "advertisement": false,
+          "goodsConnection": false,
+          "goodsExclusion": true,
+          "landConnection": false,
+          "landExclusion": false
+        },
+        {
+          "trade": true,
+          "connected": true,
+          "misleading": true,
+          "category": true,
+          "base": true,
+          "advertisement": false,
+          "goodsConnection": false,
+          "goodsExclusion": true,
+          "landConnection": false,
+          "landExclusion": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_offences_goods_quality_history",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "151",
+          "sha256": "d3d53a66bb90ebb439e298cf88c5b7aed330900fd8924ee9f2398cebd81c74d5"
+        },
+        {
+          "id": "acl_provider_cards_provider_exemption",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "160",
+          "sha256": "9b59c9ac9b0e4b53130ff223f7f186e9966f82a4fbd89450100398279793a04a"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-section151-applied",
+      "interpretation": "Applying the section 160 exemption to the selected section 151 screen excludes an exempt publication.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 55,
+      "barred": 144,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_offences_goods_quality_history",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "151",
+          "sha256": "d3d53a66bb90ebb439e298cf88c5b7aed330900fd8924ee9f2398cebd81c74d5"
+        },
+        {
+          "id": "acl_provider_cards_provider_exemption",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "160",
+          "sha256": "9b59c9ac9b0e4b53130ff223f7f186e9966f82a4fbd89450100398279793a04a"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-section155-raw",
+      "interpretation": "The selected section 155 screen can hold alongside the section 160 exemption for a qualifying publication.",
+      "expect": "overlap",
+      "assignments": 1024,
+      "enabled": 64,
+      "barred": 144,
+      "overlap": 9,
+      "witnesses": [
+        {
+          "trade": true,
+          "conduct": true,
+          "liable": true,
+          "matter": true,
+          "base": true,
+          "ad": false,
+          "gc": false,
+          "ge": false,
+          "lc": false,
+          "le": false
+        },
+        {
+          "trade": true,
+          "conduct": true,
+          "liable": true,
+          "matter": true,
+          "base": true,
+          "ad": false,
+          "gc": false,
+          "ge": false,
+          "lc": false,
+          "le": true
+        },
+        {
+          "trade": true,
+          "conduct": true,
+          "liable": true,
+          "matter": true,
+          "base": true,
+          "ad": false,
+          "gc": false,
+          "ge": false,
+          "lc": true,
+          "le": false
+        },
+        {
+          "trade": true,
+          "conduct": true,
+          "liable": true,
+          "matter": true,
+          "base": true,
+          "ad": false,
+          "gc": false,
+          "ge": true,
+          "lc": false,
+          "le": false
+        },
+        {
+          "trade": true,
+          "conduct": true,
+          "liable": true,
+          "matter": true,
+          "base": true,
+          "ad": false,
+          "gc": false,
+          "ge": true,
+          "lc": false,
+          "le": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_promotion_goods_screen",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "155",
+          "sha256": "8f47a4eb4f0e00d8f45285d91f1cfc3176fbe288fa67258624afac6caf739f76"
+        },
+        {
+          "id": "acl_provider_cards_provider_exemption",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "160",
+          "sha256": "9b59c9ac9b0e4b53130ff223f7f186e9966f82a4fbd89450100398279793a04a"
+        }
+      ]
+    },
+    {
+      "id": "acl-provider-section159-raw",
+      "interpretation": "The selected section 159 screen can hold alongside the section 160 exemption for a qualifying publication.",
+      "expect": "overlap",
+      "assignments": 8192,
+      "enabled": 192,
+      "barred": 1152,
+      "overlap": 27,
+      "witnesses": [
+        {
+          "trade": true,
+          "representation": true,
+          "misleading": true,
+          "aspect": true,
+          "invitation": true,
+          "work": false,
+          "investment": true,
+          "base": true,
+          "ad": false,
+          "gc": false,
+          "ge": false,
+          "lc": false,
+          "le": false
+        },
+        {
+          "trade": true,
+          "representation": true,
+          "misleading": true,
+          "aspect": true,
+          "invitation": true,
+          "work": false,
+          "investment": true,
+          "base": true,
+          "ad": false,
+          "gc": false,
+          "ge": false,
+          "lc": false,
+          "le": true
+        },
+        {
+          "trade": true,
+          "representation": true,
+          "misleading": true,
+          "aspect": true,
+          "invitation": true,
+          "work": false,
+          "investment": true,
+          "base": true,
+          "ad": false,
+          "gc": false,
+          "ge": false,
+          "lc": true,
+          "le": false
+        },
+        {
+          "trade": true,
+          "representation": true,
+          "misleading": true,
+          "aspect": true,
+          "invitation": true,
+          "work": false,
+          "investment": true,
+          "base": true,
+          "ad": false,
+          "gc": false,
+          "ge": true,
+          "lc": false,
+          "le": false
+        },
+        {
+          "trade": true,
+          "representation": true,
+          "misleading": true,
+          "aspect": true,
+          "invitation": true,
+          "work": false,
+          "investment": true,
+          "base": true,
+          "ad": false,
+          "gc": false,
+          "ge": true,
+          "lc": false,
+          "le": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_provider_cards_provider_exemption",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "160",
+          "sha256": "9b59c9ac9b0e4b53130ff223f7f186e9966f82a4fbd89450100398279793a04a"
+        },
+        {
+          "id": "acl_supply_offence_invited_business",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "159",
+          "sha256": "551b20d7e288cf3aeaa6aef059b3775b8e429b8bf0ba312b10a1f98961d8adcd"
         }
       ]
     }

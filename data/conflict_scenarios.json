@@ -56237,6 +56237,648 @@
       },
       "expect": "overlap",
       "interpretation": "The supplied residence and invitation findings can both hold for a business representation."
+    },
+    {
+      "id": "acl-provider-advertisement",
+      "variables": [
+        "base",
+        "ad",
+        "gc",
+        "ge",
+        "lc",
+        "le"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_provider_cards_provider_exemption",
+          "inputs": {
+            "base": {
+              "var": "base"
+            },
+            "advertisement": {
+              "var": "ad"
+            },
+            "goodsConnection": {
+              "var": "gc"
+            },
+            "goodsExclusion": {
+              "var": "ge"
+            },
+            "landConnection": {
+              "var": "lc"
+            },
+            "landExclusion": {
+              "var": "le"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "ad"
+      },
+      "expect": "disjoint",
+      "interpretation": "An advertisement cannot receive the information-provider exemption."
+    },
+    {
+      "id": "acl-provider-goods-exclusion",
+      "variables": [
+        "base",
+        "ad",
+        "connected",
+        "supplier",
+        "behalf",
+        "related",
+        "lc",
+        "le"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_provider_cards_provider_exemption",
+          "inputs": {
+            "base": {
+              "var": "base"
+            },
+            "advertisement": {
+              "var": "ad"
+            },
+            "goodsConnection": {
+              "var": "connected"
+            },
+            "goodsExclusion": {
+              "rule": {
+                "id": "acl_provider_cards_goods_exclusion",
+                "inputs": {
+                  "providerOrRelatedSupplier": {
+                    "var": "supplier"
+                  },
+                  "onBehalfSupplier": {
+                    "var": "behalf"
+                  },
+                  "onBehalfRelatedSupplier": {
+                    "var": "related"
+                  }
+                }
+              }
+            },
+            "landConnection": {
+              "var": "lc"
+            },
+            "landExclusion": {
+              "var": "le"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "connected"
+          },
+          {
+            "rule": {
+              "id": "acl_provider_cards_goods_exclusion",
+              "inputs": {
+                "providerOrRelatedSupplier": {
+                  "var": "supplier"
+                },
+                "onBehalfSupplier": {
+                  "var": "behalf"
+                },
+                "onBehalfRelatedSupplier": {
+                  "var": "related"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A specified goods or services connection and exclusion remove the exemption."
+    },
+    {
+      "id": "acl-provider-land-exclusion",
+      "variables": [
+        "base",
+        "ad",
+        "gc",
+        "ge",
+        "connected",
+        "grantor",
+        "behalf",
+        "related"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_provider_cards_provider_exemption",
+          "inputs": {
+            "base": {
+              "var": "base"
+            },
+            "advertisement": {
+              "var": "ad"
+            },
+            "goodsConnection": {
+              "var": "gc"
+            },
+            "goodsExclusion": {
+              "var": "ge"
+            },
+            "landConnection": {
+              "var": "connected"
+            },
+            "landExclusion": {
+              "rule": {
+                "id": "acl_provider_cards_land_exclusion",
+                "inputs": {
+                  "providerOrRelatedGrantor": {
+                    "var": "grantor"
+                  },
+                  "onBehalfGrantor": {
+                    "var": "behalf"
+                  },
+                  "onBehalfRelatedGrantor": {
+                    "var": "related"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "connected"
+          },
+          {
+            "rule": {
+              "id": "acl_provider_cards_land_exclusion",
+              "inputs": {
+                "providerOrRelatedGrantor": {
+                  "var": "grantor"
+                },
+                "onBehalfGrantor": {
+                  "var": "behalf"
+                },
+                "onBehalfRelatedGrantor": {
+                  "var": "related"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A specified land connection and exclusion remove the exemption."
+    },
+    {
+      "id": "acl-provider-renewal-request",
+      "variables": [
+        "sent",
+        "issuer",
+        "behalf",
+        "renewal",
+        "same",
+        "request",
+        "used"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_provider_cards_card_send_applies",
+          "inputs": {
+            "rawSend": {
+              "rule": {
+                "id": "acl_provider_cards_card_send",
+                "inputs": {
+                  "cardSent": {
+                    "var": "sent"
+                  },
+                  "issuer": {
+                    "var": "issuer"
+                  },
+                  "sentOnBehalf": {
+                    "var": "behalf"
+                  }
+                }
+              }
+            },
+            "exception": {
+              "rule": {
+                "id": "acl_provider_cards_card_renewal",
+                "inputs": {
+                  "renewalOrReplacement": {
+                    "var": "renewal"
+                  },
+                  "sameKind": {
+                    "var": "same"
+                  },
+                  "previousWrittenRequest": {
+                    "var": "request"
+                  },
+                  "previousIntendedUse": {
+                    "var": "used"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_provider_cards_card_renewal",
+          "inputs": {
+            "renewalOrReplacement": {
+              "var": "renewal"
+            },
+            "sameKind": {
+              "var": "same"
+            },
+            "previousWrittenRequest": {
+              "var": "request"
+            },
+            "previousIntendedUse": {
+              "var": "used"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying renewal excludes the sending route."
+    },
+    {
+      "id": "acl-provider-written-request",
+      "variables": [
+        "action",
+        "credit",
+        "request"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_provider_cards_credit_as_debit",
+          "inputs": {
+            "enablingAction": {
+              "var": "action"
+            },
+            "hasCreditCard": {
+              "var": "credit"
+            },
+            "writtenRequest": {
+              "var": "request"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "request"
+      },
+      "expect": "disjoint",
+      "interpretation": "An action in accordance with the written request is excluded."
+    },
+    {
+      "id": "acl-provider-invoice-warning",
+      "variables": [
+        "trade",
+        "sent",
+        "charge",
+        "warning"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_provider_cards_invoice",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "sendsDocument": {
+              "var": "sent"
+            },
+            "unsolicitedCharge": {
+              "var": "charge"
+            },
+            "compliantWarning": {
+              "var": "warning"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "warning"
+      },
+      "expect": "disjoint",
+      "interpretation": "A compliant warning excludes the invoice route."
+    },
+    {
+      "id": "acl-provider-reasonable-cause",
+      "variables": [
+        "raw",
+        "cause"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_provider_cards_assert_applies",
+          "inputs": {
+            "rawOffence": {
+              "var": "raw"
+            },
+            "reasonableCauseProved": {
+              "var": "cause"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "cause"
+      },
+      "expect": "disjoint",
+      "interpretation": "Proved reasonable cause excludes the assertion or invoice offence."
+    },
+    {
+      "id": "acl-provider-section151-raw",
+      "variables": [
+        "trade",
+        "connected",
+        "misleading",
+        "category",
+        "base",
+        "advertisement",
+        "goodsConnection",
+        "goodsExclusion",
+        "landConnection",
+        "landExclusion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_offences_goods_quality_history",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "connection": {
+              "var": "connected"
+            },
+            "falseOrMisleading": {
+              "var": "misleading"
+            },
+            "category": {
+              "var": "category"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_provider_cards_provider_exemption",
+          "inputs": {
+            "base": {
+              "var": "base"
+            },
+            "advertisement": {
+              "var": "advertisement"
+            },
+            "goodsConnection": {
+              "var": "goodsConnection"
+            },
+            "goodsExclusion": {
+              "var": "goodsExclusion"
+            },
+            "landConnection": {
+              "var": "landConnection"
+            },
+            "landExclusion": {
+              "var": "landExclusion"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The section 151 representation elements and section 160 publication exemption can both hold. The exemption removes the application of section 151 to the publication."
+    },
+    {
+      "id": "acl-provider-section151-applied",
+      "variables": [
+        "trade",
+        "connected",
+        "misleading",
+        "category",
+        "base",
+        "advertisement",
+        "goodsConnection",
+        "goodsExclusion",
+        "landConnection",
+        "landExclusion"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_offences_goods_quality_history",
+              "inputs": {
+                "trade": {
+                  "var": "trade"
+                },
+                "connection": {
+                  "var": "connected"
+                },
+                "falseOrMisleading": {
+                  "var": "misleading"
+                },
+                "category": {
+                  "var": "category"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "acl_provider_cards_provider_exemption",
+                "inputs": {
+                  "base": {
+                    "var": "base"
+                  },
+                  "advertisement": {
+                    "var": "advertisement"
+                  },
+                  "goodsConnection": {
+                    "var": "goodsConnection"
+                  },
+                  "goodsExclusion": {
+                    "var": "goodsExclusion"
+                  },
+                  "landConnection": {
+                    "var": "landConnection"
+                  },
+                  "landExclusion": {
+                    "var": "landExclusion"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_provider_cards_provider_exemption",
+          "inputs": {
+            "base": {
+              "var": "base"
+            },
+            "advertisement": {
+              "var": "advertisement"
+            },
+            "goodsConnection": {
+              "var": "goodsConnection"
+            },
+            "goodsExclusion": {
+              "var": "goodsExclusion"
+            },
+            "landConnection": {
+              "var": "landConnection"
+            },
+            "landExclusion": {
+              "var": "landExclusion"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Applying the section 160 exemption to the selected section 151 screen excludes an exempt publication."
+    },
+    {
+      "id": "acl-provider-section155-raw",
+      "variables": [
+        "trade",
+        "conduct",
+        "liable",
+        "matter",
+        "base",
+        "ad",
+        "gc",
+        "ge",
+        "lc",
+        "le"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_promotion_goods_screen",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "conduct": {
+              "var": "conduct"
+            },
+            "liableToMisleadPublic": {
+              "var": "liable"
+            },
+            "listedMatter": {
+              "var": "matter"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_provider_cards_provider_exemption",
+          "inputs": {
+            "base": {
+              "var": "base"
+            },
+            "advertisement": {
+              "var": "ad"
+            },
+            "goodsConnection": {
+              "var": "gc"
+            },
+            "goodsExclusion": {
+              "var": "ge"
+            },
+            "landConnection": {
+              "var": "lc"
+            },
+            "landExclusion": {
+              "var": "le"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The selected section 155 screen can hold alongside the section 160 exemption for a qualifying publication."
+    },
+    {
+      "id": "acl-provider-section159-raw",
+      "variables": [
+        "trade",
+        "representation",
+        "misleading",
+        "aspect",
+        "invitation",
+        "work",
+        "investment",
+        "base",
+        "ad",
+        "gc",
+        "ge",
+        "lc",
+        "le"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_supply_offence_invited_business",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "representation": {
+              "var": "representation"
+            },
+            "materiallyMisleading": {
+              "var": "misleading"
+            },
+            "materialBusinessAspect": {
+              "var": "aspect"
+            },
+            "invitation": {
+              "var": "invitation"
+            },
+            "workRequired": {
+              "var": "work"
+            },
+            "investmentAndWork": {
+              "var": "investment"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_provider_cards_provider_exemption",
+          "inputs": {
+            "base": {
+              "var": "base"
+            },
+            "advertisement": {
+              "var": "ad"
+            },
+            "goodsConnection": {
+              "var": "gc"
+            },
+            "goodsExclusion": {
+              "var": "ge"
+            },
+            "landConnection": {
+              "var": "lc"
+            },
+            "landExclusion": {
+              "var": "le"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The selected section 159 screen can hold alongside the section 160 exemption for a qualifying publication."
     }
   ]
 }

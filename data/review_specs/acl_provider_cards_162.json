@@ -1,0 +1,231 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "162",
+  "provision_key": "v3:c1de87dcf2db91a732c235822d10deecefe81a7f7978cc124ba80ca2598fcf0b",
+  "provision_sha256": "938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "162": {
+      "start": 0,
+      "end": 1755,
+      "sha256": "938515e583f88039c2ab8bcb171fd367f8c9b0d956752b64c364aa6fde57adc8"
+    },
+    "162(1)": {
+      "start": 68,
+      "end": 206,
+      "sha256": "0267f3e3243e409bfa7e980762511c2a1401e5956161855dfc83c16c1c4aa722"
+    },
+    "162(2)": {
+      "start": 207,
+      "end": 348,
+      "sha256": "98f7e6e49c0468c9ecbfc544eefdaa19800425fabfbc33a04c04097199340d5a"
+    },
+    "162(3)": {
+      "start": 349,
+      "end": 734,
+      "sha256": "415cb9ced5b77e1e0d8a0dbe6e5ce8c128d3156e59761794315ef7516f8ebd44"
+    },
+    "162(4)": {
+      "start": 735,
+      "end": 897,
+      "sha256": "02406723fdad6bd8a1e649bda4c1ea9350e7cf8ee277a4ea4bff0098145ab183"
+    },
+    "162(5)": {
+      "start": 898,
+      "end": 972,
+      "sha256": "cacac9a9a6f04995b5ae16ccf0490919c5df4fe0625a263c077d99ddafff00d0"
+    },
+    "162(6)": {
+      "start": 973,
+      "end": 1588,
+      "sha256": "b317e81d0dee46c23ae6542691e7fb2474dc957ae6bf90fe5fc184d9c756422b"
+    },
+    "162(7)": {
+      "start": 1589,
+      "end": 1755,
+      "sha256": "6bc321b6f1458d8c4bd315be3d4259d2647568508db4df2ebd1fefb93d89305a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_provider_cards_assert_goods",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "assertsRight",
+        "unsolicitedGoods"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "assertsRight"
+          },
+          {
+            "var": "unsolicitedGoods"
+          }
+        ]
+      },
+      "review_note": "In trade or commerce a person asserts a right to payment from another person for unsolicited goods.",
+      "passage_ids": [
+        "162(1)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_assert_services",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "trade",
+        "assertsRight",
+        "unsolicitedServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "assertsRight"
+          },
+          {
+            "var": "unsolicitedServices"
+          }
+        ]
+      },
+      "review_note": "In trade or commerce a person asserts a right to payment from another person for unsolicited services.",
+      "passage_ids": [
+        "162(2)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_invoice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "trade",
+        "sendsDocument",
+        "unsolicitedCharge",
+        "compliantWarning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "sendsDocument"
+          },
+          {
+            "var": "unsolicitedCharge"
+          },
+          {
+            "not": {
+              "var": "compliantWarning"
+            }
+          }
+        ]
+      },
+      "review_note": "A sent invoice or other document states a payment or charge for unsolicited goods or services without the compliant warning.",
+      "passage_ids": [
+        "162(3)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_assert_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "rawOffence",
+        "reasonableCauseProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawOffence"
+          },
+          {
+            "not": {
+              "var": "reasonableCauseProved"
+            }
+          }
+        ]
+      },
+      "review_note": "The person may establish reasonable cause to believe there was a right to the payment or charge.",
+      "passage_ids": [
+        "162(4)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_benefit_162",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "passage_ids": [
+        "162(6)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_turnover_162",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "passage_ids": [
+        "162(6)"
+      ]
+    },
+    {
+      "id": "acl_provider_cards_individual_162",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "162(7)"
+      ]
+    }
+  ]
+}

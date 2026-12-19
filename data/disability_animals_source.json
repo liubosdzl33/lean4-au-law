@@ -1,0 +1,22 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/DisabilityAssistanceAnimals.lean",
+  "extractor_version": 5,
+  "provisions": {
+    "30": {
+      "provision_key": "v3:5a2fcb98bc7de0a2c193b3d9dbdbe3a26b5c66abb1b89aba4cac31140a61aed7",
+      "text_sha256": "4641c5ba949816c6e8f9eec5d6f487e4365d3192819688656a903eda0d9afd41"
+    },
+    "48": {
+      "provision_key": "v3:1fafeaf00d343accc617a04585a2650c2896c5ba9bb7061991407ec4ecf1e6f2",
+      "text_sha256": "aa08f55cb2280b26e61d10f84e5fa8f9428beaac24dceb241f4aee9401075b4d"
+    },
+    "54A": {
+      "provision_key": "v3:88fbd8677e7a5853a4158008322f402d15c2c57aa5d4f89d82f6054d754a2823",
+      "text_sha256": "3859cd3241e2f53b1e198022304f68977d02ca29a8e667e0afffb237793a2a8a"
+    }
+  }
+}

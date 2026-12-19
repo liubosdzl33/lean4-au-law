@@ -1,0 +1,16 @@
+{
+  "model_sha256": "9486db99520f3d80bf36008c36dd56e39938273a813f9e3d4efcbe12dee024df",
+  "pins_sha256": "32eb78be73291660b90a5619c74896d96258ea393f549d2e9ab61bbd711b282c",
+  "cases_sha256": "c6a0298f3a49dfbd0fe02ec12e10474b9c71fb19f8ee7d556c14605bfd957bb2",
+  "counts": {
+    "control_request_54A2": 12,
+    "control_54A3": 4,
+    "property_54A7": 4,
+    "person_infectious_48": 8,
+    "animal_health_54A4": 32,
+    "non_production_54A6": 32,
+    "information_30_with_54A5": 256
+  },
+  "total": 348,
+  "limits": "Selected Part screens use supplied findings. Property liability is preserved, not established. No determination of actual control, suspicion or necessity is made."
+}

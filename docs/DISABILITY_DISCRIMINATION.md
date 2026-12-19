@@ -359,3 +359,38 @@ animal draft omitted a declared input, and the aid draft disagreed on two
 assignments. Separate accreditation and training drafts matched. Recorded
 inference used 4,134 prompt tokens and 1,448 generated tokens over 18.028
 seconds. Cached-token counts were unavailable.
+
+## Assistance animals and infectious disease
+
+The [assistance-animal model](../LeanAuLaw/Commonwealth/DisabilityAssistanceAnimals.lean)
+screens section 54A's control requests, health exception, evidence
+non-production and preservation of property liability. Direct physical
+control is not necessary under subsection (3). Section 54A(4) requires
+reasonable suspicion about the animal and reasonable necessity for public
+health or the health of other animals. Section 48 separately concerns the
+person's disability and public health.
+
+The section 30 information-request screen is subject to section 54A(5).
+The section 54A(6) screen requires the specified evidence request and
+neither kind of evidence being produced. These screens take factual and
+legal findings as inputs. They do not determine whether a particular
+person is liable for damage or whether discrimination is lawful under
+every applicable law.
+
+The [finite checks](../reports/disability_animals_checks.json) cover 348
+assignments, including the interaction with section 30. The
+[source pins](../data/disability_animals_source.json) identify the
+official compilation and extracted provisions.
+
+```sh
+python3 -m tools.verify_disability_animals
+python3 -m tools.check_disability_animals --check --verify-lean
+python3 -m tools.draft_disability_animals --check --verify-lean
+python3 -m tools.report_disability_formal_scope --check --verify-lean
+```
+
+The [local draft evidence](../reports/disability_animals_local_drafts.json)
+records four Qwen3 8B proposals. All four matched their reference tables
+and passed Lean checking. Recorded inference used 1,738 prompt tokens
+and 770 generated tokens over 10.423 seconds. Cached-token counts
+were unavailable. These proposals remain unreviewed.

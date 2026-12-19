@@ -1,0 +1,401 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "control_request": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:88fbd8677e7a5853a4158008322f402d15c2c57aa5d4f89d82f6054d754a2823",
+        "section": "54A",
+        "focus": "2",
+        "start": 219,
+        "end": 458,
+        "excerpt_sha256": "1a20d48e474fbba26e2d861d3ad7128a1981c179d766e18f653375ef3cef055f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "control_maintained",
+            "meaning": "true means the assistance animal remains under the control of the person with disability or another person acting on their behalf",
+            "inputs": [
+              "request_or_require",
+              "person_controls",
+              "on_behalf_controls"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "request_or_require",
+                  "value": true
+                },
+                {
+                  "input": "person_controls",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "request_or_require",
+                  "value": true
+                },
+                {
+                  "input": "on_behalf_controls",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the legal status of the request or requirement is not modeled",
+              "the nature of the disability is not modeled",
+              "the definition of 'assistance animal' is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1967.84,
+            "prompt_sha256": "603771eee9f0387228f7b20c3202027cbaca2fa6caa0bc94c372de8c3a3f5cc7",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 131674889,
+            "input_vocabulary": [
+              "request_or_require",
+              "person_controls",
+              "on_behalf_controls"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "request_or_require"
+                    },
+                    {
+                      "var": "person_controls"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "request_or_require"
+                    },
+                    {
+                      "var": "on_behalf_controls"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 238,
+              "sha256": "97d9486fcb3a5af0aad5046e295c5bc404430af201fec9f78bf11b2efe4e7dce",
+              "truth_table_rows": 8,
+              "true_rows": 3,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "animal_health": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:88fbd8677e7a5853a4158008322f402d15c2c57aa5d4f89d82f6054d754a2823",
+        "section": "54A",
+        "focus": "4",
+        "start": 618,
+        "end": 990,
+        "excerpt_sha256": "8d1a76bfe138f99780b9e40ce6528a65408d8d8cc54bd78b05a805c6e1f9a066"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "any_of",
+            "meaning": "the gate evaluates whether the discrimination is permissible under the condition that the discriminator reasonably suspects the animal has an infectious disease and the discrimination is reasonably necessary to protect public health or the health of other animals",
+            "inputs": [
+              "reasonable_suspicion",
+              "public_health_necessary",
+              "other_animals_necessary"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reasonable_suspicion",
+                  "value": true
+                },
+                {
+                  "input": "public_health_necessary",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "reasonable_suspicion",
+                  "value": true
+                },
+                {
+                  "input": "other_animals_necessary",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "the gate does not model the legal application of section 54A in its entirety",
+              "the gate does not model the requirement that the discrimination must be 'reasonably necessary'",
+              "the gate does not model the requirement that the discrimination must be 'on the disability ground'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3119.7,
+            "prompt_sha256": "9f49959282505222e1ab04e9473f655a2b81c8b5f064c8f629d9fc34f3d64af8",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 430,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 261,
+            "load_duration_ns": 136264565,
+            "input_vocabulary": [
+              "reasonable_suspicion",
+              "public_health_necessary",
+              "other_animals_necessary"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "reasonable_suspicion"
+                    },
+                    {
+                      "var": "public_health_necessary"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "reasonable_suspicion"
+                    },
+                    {
+                      "var": "other_animals_necessary"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 168,
+              "end": 371,
+              "sha256": "142a02f012d74dd9500d310d66a526e95cc3c4beb9f3df072b374b4a713645ef",
+              "truth_table_rows": 8,
+              "true_rows": 3,
+              "line_ids": [
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "non_production": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:88fbd8677e7a5853a4158008322f402d15c2c57aa5d4f89d82f6054d754a2823",
+        "section": "54A",
+        "focus": "6",
+        "start": 1279,
+        "end": 1878,
+        "excerpt_sha256": "a2a0d00e589f83d8cd7c22783db2076e43f5c82be127b21df52576d26ad6c211"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "assistance_animal_evidence_required",
+            "meaning": "true means the discriminator requests or requires evidence under subsection (5)",
+            "inputs": [
+              "requested_evidence",
+              "animal_evidence",
+              "training_evidence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "requested_evidence",
+                  "value": true
+                },
+                {
+                  "input": "animal_evidence",
+                  "value": false
+                },
+                {
+                  "input": "training_evidence",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "does not model the definition of 'assistance animal' or 'appropriate training'",
+              "does not model the context of 'public place' or 'hygiene standards'",
+              "does not model the legal consequences of failing to produce evidence"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3373.14,
+            "prompt_sha256": "6b3f041d632d89b72ea0cc66fb9e0152f02aaba4f291111d5132107096f7a465",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 482,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 128646405,
+            "input_vocabulary": [
+              "requested_evidence",
+              "animal_evidence",
+              "training_evidence"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "requested_evidence"
+                },
+                {
+                  "not": {
+                    "var": "animal_evidence"
+                  }
+                },
+                {
+                  "not": {
+                    "var": "training_evidence"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 212,
+              "end": 451,
+              "sha256": "ae135196e8db261e1a88c675f659328002402c88b49b228a9fdca87e0d2cd53e",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "person_infectious": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:1fafeaf00d343accc617a04585a2650c2896c5ba9bb7061991407ec4ecf1e6f2",
+        "section": "48",
+        "focus": "",
+        "start": 0,
+        "end": 410,
+        "excerpt_sha256": "aa08f55cb2280b26e61d10f84e5fa8f9428beaac24dceb241f4aee9401075b4d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "infectious_disability",
+            "meaning": "true means the person's disability is an infectious disease",
+            "inputs": [
+              "infectious_disability",
+              "public_health_necessary"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "infectious_disability",
+                  "value": true
+                },
+                {
+                  "input": "public_health_necessary",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4",
+            "limitations": [
+              "reasonableness of necessity is not modeled",
+              "definition of 'public health' is not modeled",
+              "context of discrimination is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1962.56,
+            "prompt_sha256": "d62c9f431f6b410cc1a09f0b3728c7bee9f56a12965790dc61102392ce13febf",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 426,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 128560252,
+            "input_vocabulary": [
+              "infectious_disability",
+              "public_health_necessary"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "infectious_disability"
+                },
+                {
+                  "var": "public_health_necessary"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 164,
+              "end": 294,
+              "sha256": "517816c2f8974adc6a9d3900e5c4ba079671dabb89673e3bd92b9588d6fb0234",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

@@ -95,7 +95,12 @@
     "54A": [
       "LeanAuLaw.Commonwealth.DisabilityInformationRequests:animalEvidenceRequest54AFive",
       "LeanAuLaw.Commonwealth.DisabilityInformationRequests:selectedDiscriminationScreen54ASix",
-      "LeanAuLaw.Commonwealth.DisabilityDefinitions:animalScope54A"
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:animalScope54A",
+      "LeanAuLaw.Commonwealth.DisabilityAssistanceAnimals:controlRequest54ATwo",
+      "LeanAuLaw.Commonwealth.DisabilityAssistanceAnimals:control54AThree",
+      "LeanAuLaw.Commonwealth.DisabilityAssistanceAnimals:animalHealth54AFour",
+      "LeanAuLaw.Commonwealth.DisabilityAssistanceAnimals:animalNonProduction54ASix",
+      "LeanAuLaw.Commonwealth.DisabilityAssistanceAnimals:propertyLiabilityPreserved54ASeven"
     ],
     "31": [
       "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:standardPower31",
@@ -121,7 +126,8 @@
       "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:insuranceException46"
     ],
     "48": [
-      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:infectiousDisease48"
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:infectiousDisease48",
+      "LeanAuLaw.Commonwealth.DisabilityAssistanceAnimals:personInfectious48"
     ],
     "49": [
       "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:charityProvision49",

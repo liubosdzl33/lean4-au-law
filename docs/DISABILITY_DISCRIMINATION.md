@@ -156,3 +156,33 @@ python3 -m tools.verify_disability_standards
 python3 -m tools.check_disability_standards --check --verify-lean
 python3 -m tools.draft_disability_standards --check --verify-lean
 ```
+
+## Harassment, victimisation and express offences
+
+The [harassment model](../LeanAuLaw/Commonwealth/DisabilityHarassment.lean)
+covers selected conditions in sections 35, 37, 39 and 41–44. The
+[source pins](../data/disability_harassment_source.json) identify seven
+sections of the official compilation.
+
+Employment relationships are distinguished from the education and supply
+relationships. Section 42 distinguishes actual protected grounds from a
+causally relevant belief, and includes threatened detriment. An allegation
+under paragraph 42(2)(g) has its own conditions. Section 41 describes the
+default effect of this Act. Sections 43 and 44 separately address incitement
+or assistance and advertisements indicating the publisher's intention.
+The screens require supplied findings about harassment, causation, statutory
+scope and the content of an advertisement. They do not determine liability.
+
+The [finite checks](../reports/disability_harassment_checks.json) cover 776
+assignments, including the connection between victimisation and the express
+offence. The [local draft evidence](../reports/disability_harassment_local_drafts.json)
+records Qwen3 8B proposals. Four of six tasks matched their reference tables.
+The combined victimisation rule and the detriment-only draft disagreed with
+their references. Recorded inference used 5,443 prompt tokens and 1,722
+generated tokens over 20.911 seconds. Cached-token counts were unavailable.
+
+```sh
+python3 -m tools.verify_disability_harassment
+python3 -m tools.check_disability_harassment --check --verify-lean
+python3 -m tools.draft_disability_harassment --check --verify-lean
+```

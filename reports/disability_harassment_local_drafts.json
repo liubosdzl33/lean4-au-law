@@ -1,0 +1,951 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "education": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:65828791cb63a36f9cbeca6e12d2c397738f190c083d7a3ba5dfe71acfbd60e3",
+        "section": "37",
+        "focus": "",
+        "start": 0,
+        "end": 319,
+        "excerpt_sha256": "906f3d122f3f04153ad52f364fee4101aa7da925b062f590ae979d550988748d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "harassment_related",
+            "meaning": "harassment is in relation to the disability",
+            "inputs": [
+              "institution_staff",
+              "student_or_applicant",
+              "has_disability",
+              "harassment_related"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "institution_staff",
+                  "value": true
+                },
+                {
+                  "input": "student_or_applicant",
+                  "value": true
+                },
+                {
+                  "input": "has_disability",
+                  "value": true
+                },
+                {
+                  "input": "harassment_related",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the intent or nature of harassment",
+              "does not model the legal definition of disability",
+              "does not model the legal definition of harassment"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2136.9,
+            "prompt_sha256": "ffca94fab2d87b720253c01ed6c0855cc4bb7cfbfd9fe740d23e7789daeea98a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 432,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 189,
+            "load_duration_ns": 129937311,
+            "input_vocabulary": [
+              "institution_staff",
+              "student_or_applicant",
+              "has_disability",
+              "harassment_related"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "institution_staff"
+                },
+                {
+                  "var": "student_or_applicant"
+                },
+                {
+                  "var": "has_disability"
+                },
+                {
+                  "var": "harassment_related"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 266,
+              "sha256": "4d3b2386cac964793cf294243502ed2f782213296c3f2b73aa103dd1f78fe6a7",
+              "truth_table_rows": 16,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "victimisation": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:f279e2edbe7ede1f7e298dae597692aab15dfbcae37f29838f2f1bf1f748ac3b",
+        "section": "42",
+        "focus": "2",
+        "start": 145,
+        "end": 1643,
+        "excerpt_sha256": "de43a5885ce1ffe2f4c9594fdd46867fa21eb4aab31eb152f185ee2993a5d362"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_42_2_detriment_causal_test",
+            "meaning": "true means the actor subjects or threatens the person to detriment because of an actual protected ground or a belief in a listed act or proposal",
+            "inputs": [
+              "subjects_detriment",
+              "threatens_detriment",
+              "actual_ground",
+              "belief_ground"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "subjects_detriment",
+                  "value": true
+                },
+                {
+                  "input": "actual_ground",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "threatens_detriment",
+                  "value": true
+                },
+                {
+                  "input": "belief_ground",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the specific protected grounds are not modeled",
+              "the definition of 'detriment' is not modeled",
+              "the causal link between the act and the detriment is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3007.52,
+            "prompt_sha256": "777a164ada62876943e7b38441b2406fbb7f8c4ef1288551aac391a8cb34701b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 728,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 132651218,
+            "input_vocabulary": [
+              "subjects_detriment",
+              "threatens_detriment",
+              "actual_ground",
+              "belief_ground"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "subjects_detriment"
+                    },
+                    {
+                      "var": "actual_ground"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "threatens_detriment"
+                    },
+                    {
+                      "var": "belief_ground"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 510,
+              "sha256": "02b630fbda13fa2febfbd59a5bca13c60848ba5584d51928838893c669046f6d",
+              "truth_table_rows": 16,
+              "true_rows": 7,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "subjects_detriment": false,
+                  "threatens_detriment": true,
+                  "actual_ground": true,
+                  "belief_ground": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "subjects_detriment": true,
+                  "threatens_detriment": false,
+                  "actual_ground": false,
+                  "belief_ground": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "screen_section_42_2_detriment_causal_test",
+            "meaning": "true means the actor subjects or threatens the person to detriment because of an actual protected ground or a belief in a listed act or proposal",
+            "inputs": [
+              "subjects_detriment",
+              "threatens_detriment",
+              "actual_ground",
+              "belief_ground"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "subjects_detriment",
+                  "value": true
+                },
+                {
+                  "input": "actual_ground",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "threatens_detriment",
+                  "value": true
+                },
+                {
+                  "input": "belief_ground",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the specific protected grounds are not modeled",
+              "the definition of 'detriment' is not modeled",
+              "the causal link between the act and the detriment is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2070.05,
+            "prompt_sha256": "bcb50f5fda1d8ebd9440d1e7e5412cc08216b93e661f6696a76b191851a5d175",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1018,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 133253457,
+            "input_vocabulary": [
+              "subjects_detriment",
+              "threatens_detriment",
+              "actual_ground",
+              "belief_ground"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "subjects_detriment"
+                    },
+                    {
+                      "var": "actual_ground"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "threatens_detriment"
+                    },
+                    {
+                      "var": "belief_ground"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 510,
+              "sha256": "02b630fbda13fa2febfbd59a5bca13c60848ba5584d51928838893c669046f6d",
+              "truth_table_rows": 16,
+              "true_rows": 7,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "subjects_detriment": false,
+                  "threatens_detriment": true,
+                  "actual_ground": true,
+                  "belief_ground": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "subjects_detriment": true,
+                  "threatens_detriment": false,
+                  "actual_ground": false,
+                  "belief_ground": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "incitement": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:27d10623fdcdbe74d5703652057527a9ce64268f77335c5240f9289b20fa8fbb",
+        "section": "43",
+        "focus": "",
+        "start": 0,
+        "end": 317,
+        "excerpt_sha256": "7248ac1ed04b720d1dc4568a999e30ce498a4657ad0b672395130512237a114b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "any_of",
+            "meaning": "the act is unlawful under one of the specified Divisions and the person incites its doing or assists or promotes its doing",
+            "inputs": [
+              "specified_unlawful_act",
+              "incites",
+              "assists_or_promotes"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "specified_unlawful_act",
+                  "value": true
+                },
+                {
+                  "input": "incites",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "specified_unlawful_act",
+                  "value": true
+                },
+                {
+                  "input": "assists_or_promotes",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4",
+            "limitations": [
+              "the specific unlawful act must be under Division 1, 2, 2A or 3",
+              "the incitement or assistance must be direct and not merely incidental"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1953.74,
+            "prompt_sha256": "046324b6378b4b4d4d88a2f6736908cabe552014ec095ed21188f0e19e2ea4de",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 447,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 134431635,
+            "input_vocabulary": [
+              "specified_unlawful_act",
+              "incites",
+              "assists_or_promotes"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "specified_unlawful_act"
+                    },
+                    {
+                      "var": "incites"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "specified_unlawful_act"
+                    },
+                    {
+                      "var": "assists_or_promotes"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 87,
+              "end": 281,
+              "sha256": "ec8b775a9f0cb10f18120c9166f72509de80d1a72c9133737ff8153b9da93633",
+              "truth_table_rows": 8,
+              "true_rows": 3,
+              "line_ids": [
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "advertisement": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:1fcd0346ca3350eb974b7beda3bb2ec31a82203c4e4628aad759f7523da815a8",
+        "section": "44",
+        "focus": "1",
+        "start": 18,
+        "end": 346,
+        "excerpt_sha256": "7f7f4355d690925abfa21890b77fb986a05a3e6fd96f1f627c06a84f387d6bec"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_44_1",
+            "meaning": "true means the advertisement or notice indicates or could reasonably be understood to indicate the person's intention to do an act unlawful under a specified Division.",
+            "inputs": [
+              "publication_or_permission",
+              "advertisement_or_notice",
+              "indicates_intention",
+              "intention_of_publisher"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "publication_or_permission",
+                  "value": true
+                },
+                {
+                  "input": "advertisement_or_notice",
+                  "value": true
+                },
+                {
+                  "input": "indicates_intention",
+                  "value": true
+                },
+                {
+                  "input": "intention_of_publisher",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "The reasonableness of understanding the advertisement or notice is not modeled.",
+              "The specific unlawful act under a specified Division is not modeled."
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2377.33,
+            "prompt_sha256": "3f72bbe95e24b485ce390809698b0128e65678a3cb7ed0216f173ccede6fbaf9",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 440,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 136352763,
+            "input_vocabulary": [
+              "publication_or_permission",
+              "advertisement_or_notice",
+              "indicates_intention",
+              "intention_of_publisher"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "publication_or_permission"
+                },
+                {
+                  "var": "advertisement_or_notice"
+                },
+                {
+                  "var": "indicates_intention"
+                },
+                {
+                  "var": "intention_of_publisher"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 300,
+              "sha256": "ecfda2840caee89a1c3f9b8611082222214ee4af0b217f11977f6fb8f15e28e0",
+              "truth_table_rows": 16,
+              "true_rows": 1
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "victim_detriment": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:f279e2edbe7ede1f7e298dae597692aab15dfbcae37f29838f2f1bf1f748ac3b",
+        "section": "42",
+        "focus": "2",
+        "start": 145,
+        "end": 1643,
+        "excerpt_sha256": "de43a5885ce1ffe2f4c9594fdd46867fa21eb4aab31eb152f185ee2993a5d362"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "detriment_limb",
+            "meaning": "true means the person is subjected to, or threatens to subject, the other person to detriment on the ground that the other person has made, or proposes to make, a complaint, brought proceedings, given information, attended a conference, appeared as a witness, asserted rights, or made an allegation under the Act.",
+            "inputs": [
+              "subjects_detriment",
+              "threatens_detriment"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "subjects_detriment",
+                  "value": true
+                },
+                {
+                  "input": "threatens_detriment",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the specific ground for detriment is not modeled",
+              "the definition of 'detriment' is not explicitly modeled",
+              "the legal context of 'victimisation' is not fully captured"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2420.06,
+            "prompt_sha256": "e9e619f39e40f17aa1d00bf3219049d0bc6ef74a0cf603a8d6362ec1b95aff48",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 701,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 136959971,
+            "input_vocabulary": [
+              "subjects_detriment",
+              "threatens_detriment"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "subjects_detriment"
+                },
+                {
+                  "var": "threatens_detriment"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 510,
+              "sha256": "02b630fbda13fa2febfbd59a5bca13c60848ba5584d51928838893c669046f6d",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "subjects_detriment": false,
+                  "threatens_detriment": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "subjects_detriment": true,
+                  "threatens_detriment": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "detriment_limb",
+            "meaning": "true means the actor subjects, or threatens to subject, the person to detriment on the ground that the person has made, or proposes to make, a complaint, brought proceedings, given information, attended a conference, appeared as a witness, asserted rights, or made an allegation under the Act.",
+            "inputs": [
+              "subjects_detriment",
+              "threatens_detriment"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "subjects_detriment",
+                  "value": true
+                },
+                {
+                  "input": "threatens_detriment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "subjects_detriment",
+                  "value": true
+                },
+                {
+                  "input": "threatens_detriment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "subjects_detriment",
+                  "value": true
+                },
+                {
+                  "input": "threatens_detriment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "subjects_detriment",
+                  "value": true
+                },
+                {
+                  "input": "threatens_detriment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "subjects_detriment",
+                  "value": true
+                },
+                {
+                  "input": "threatens_detriment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "subjects_detriment",
+                  "value": true
+                },
+                {
+                  "input": "threatens_detriment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "subjects_detriment",
+                  "value": true
+                },
+                {
+                  "input": "threatens_detriment",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the specific ground for detriment is not modeled",
+              "the definition of 'detriment' is not explicitly modeled",
+              "the legal context of 'victimisation' is not fully captured"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 4900.74,
+            "prompt_sha256": "9c4555dde538c699f7e30d7ca2fd4a0713a1c4e1141b5bae022a2528cf27452f",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 964,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 354,
+            "load_duration_ns": 140317230,
+            "input_vocabulary": [
+              "subjects_detriment",
+              "threatens_detriment"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "subjects_detriment"
+                    },
+                    {
+                      "var": "threatens_detriment"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "subjects_detriment"
+                    },
+                    {
+                      "var": "threatens_detriment"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "subjects_detriment"
+                    },
+                    {
+                      "var": "threatens_detriment"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "subjects_detriment"
+                    },
+                    {
+                      "var": "threatens_detriment"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "subjects_detriment"
+                    },
+                    {
+                      "var": "threatens_detriment"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "subjects_detriment"
+                    },
+                    {
+                      "var": "threatens_detriment"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "subjects_detriment"
+                    },
+                    {
+                      "var": "threatens_detriment"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 510,
+              "sha256": "02b630fbda13fa2febfbd59a5bca13c60848ba5584d51928838893c669046f6d",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "subjects_detriment": false,
+                  "threatens_detriment": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "subjects_detriment": true,
+                  "threatens_detriment": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "victim_cause": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:f279e2edbe7ede1f7e298dae597692aab15dfbcae37f29838f2f1bf1f748ac3b",
+        "section": "42",
+        "focus": "2",
+        "start": 145,
+        "end": 1643,
+        "excerpt_sha256": "de43a5885ce1ffe2f4c9594fdd46867fa21eb4aab31eb152f185ee2993a5d362"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "actual_ground",
+            "meaning": "true means the detriment is based on an actual protected act",
+            "inputs": [
+              "actual_ground",
+              "belief_ground"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "actual_ground",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "belief_ground",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the distinction between actual and belief grounds is not explicitly modeled in the gate",
+              "the legal consequences of each ground are not modeled",
+              "the definition of 'detriment' is not modeled",
+              "the context of 'victimisation' is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2044.21,
+            "prompt_sha256": "fb4d9be7c815ff94b4a1c7a4cb0e192ee5fd828d7eb9743249da81045872ce7f",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 713,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 140695612,
+            "input_vocabulary": [
+              "actual_ground",
+              "belief_ground"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "var": "actual_ground"
+                },
+                {
+                  "var": "belief_ground"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 510,
+              "sha256": "02b630fbda13fa2febfbd59a5bca13c60848ba5584d51928838893c669046f6d",
+              "truth_table_rows": 4,
+              "true_rows": 3,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

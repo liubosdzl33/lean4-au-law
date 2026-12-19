@@ -238,6 +238,7 @@ import LeanAuLaw.Commonwealth.DisabilityDiscrimination
 import LeanAuLaw.Commonwealth.DisabilityInformationRequests
 import LeanAuLaw.Commonwealth.DisabilityParticipation
 import LeanAuLaw.Commonwealth.DisabilityStandardsExceptions
+import LeanAuLaw.Commonwealth.DisabilityHarassment
 import LeanAuLaw.Commonwealth.DisabilityFairWorkInteraction
 import LeanAuLaw.Commonwealth.PrivacyPrinciples
 import LeanAuLaw.Commonwealth.PrivacyFoiInteraction

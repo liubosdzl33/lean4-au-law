@@ -1,0 +1,21 @@
+{
+  "model_sha256": "bb34d0d19ddf2f446223af53052dae507b18285238e3fb67e8f15a17bee0890d",
+  "pins_sha256": "4d7e8aef368af16396150cb458d15119508a1d71c20a58cfefc505c8bd4fb770",
+  "cases_sha256": "2bf2f08fc58cdcc2a90a5e58d6c91e3da03ef8efd0e08c356aa8a3939d2ba331",
+  "counts": {
+    "nexus_35": 384,
+    "employment_35": 8,
+    "education_37": 16,
+    "supply_39": 16,
+    "victimisation_42": 16,
+    "advertisement_44": 16,
+    "default_41": 4,
+    "specified_act": 4,
+    "offence_43": 8,
+    "protected_42": 224,
+    "victimisation_offence_interaction": 64,
+    "incitement_scope_interaction": 16
+  },
+  "total": 776,
+  "limits": "Harassment, causation, protected acts and statutory scope are supplied findings. These screens do not determine criminal liability."
+}

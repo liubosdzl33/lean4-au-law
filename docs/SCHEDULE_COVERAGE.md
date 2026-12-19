@@ -69,6 +69,30 @@ The [NDIS draft review](NDIS_SCHEDULE_DRAFT_REVIEW.md) records concrete
 source mismatches found despite successful compilation.
 The [education interaction report](EDUCATION_FUNDING_INTERACTION.md) checks
 selected NDIS and disability discrimination screens together.
+
+For EPUB schedules with recognised numbered clause headings, use
+`--segmentation epub-clause`. This retains the source text and splits at
+clause headings before applying the size cap. It rejects ambiguous or missing
+headings. Each segment records its clause, source offsets and hash. Use a new
+checkpoint for this mode. It can produce many more drafts than fixed-size
+segmentation and still requests only one condition per segment.
+
+```sh
+python3 -m tools.run_schedule_campaign \
+  --source fair-work-act-2009 --version C2026C00355 --schedule 3 \
+  --segmentation epub-clause --output reports/fair_work_schedule_3_clause_strata_campaign.jsonl \
+  --backend strata --api-base http://127.0.0.1:18382/v1 \
+  --model qwen3.8-flash-next-gyro-gyro-s --max-new 6 --retry-failed
+```
+
+Use `report_schedule_coverage` to distinguish pending, failed and unreviewed
+segments and their character counts. The report validates checkpoint bindings
+against the pinned source. A clause whose segments all have drafts still needs
+legal review and may contain additional unmodelled conditions.
+
+```sh
+python3 -m tools.report_schedule_coverage reports/fair_work_schedule_3_clause_strata_campaign.jsonl
+```
 The [work and housing report](NDIS_WORK_HOUSING.md) covers paragraphs 7.17–7.20
 and the interaction with disability discrimination in employment.
 The [transport and justice report](NDIS_TRANSPORT_JUSTICE.md) covers selected
@@ -119,8 +143,8 @@ The [Schedule 1 checkpoint](../reports/fair_work_schedule_strata_campaign.jsonl)
 contains 18 unreviewed drafts. The [usage summary](../reports/fair_work_schedule_strata_summary.json)
 records 59,518 prompt tokens, 3,978 generated tokens and about 563 seconds
 of model calls. The worker did not expose a weight digest. Compilation
-checks do not establish legal fidelity. Schedule 3 is a separate drafting
-assignment and its live checkpoint is not included in the pilot.
+checks do not establish legal fidelity. The separate [Schedule 3 checkpoint](../reports/fair_work_schedule_3_strata_campaign.jsonl)
+contains four unreviewed drafts with its own [usage summary](../reports/fair_work_schedule_3_strata_summary.json).
 The [draft review](FAIR_WORK_SCHEDULE_DRAFT_REVIEW.md) records examples of
 ambiguous names and missing legal context.
 

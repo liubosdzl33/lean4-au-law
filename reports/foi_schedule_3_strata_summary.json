@@ -1,0 +1,20 @@
+{
+  "attempts": 1,
+  "attempts_with_incomplete_usage": 0,
+  "checkpoint": "foi_schedule_3_strata_campaign.jsonl",
+  "elapsed_ms": 32529.93,
+  "failed": 0,
+  "generated_tokens": 208,
+  "limits": "Elapsed time sums recorded model calls. Drafts remain unreviewed.",
+  "model": "qwen3.8-flash-next-gyro-gyro-s",
+  "model_digest": null,
+  "processed_segments": 1,
+  "prompt_tokens": 2534,
+  "schedule": "3",
+  "segmentation": "fixed",
+  "sha256": "7ab89577d07e6ad614668643d4eaffff388e2457443e819118317aa139498c09",
+  "source_key": "freedom-of-information-act-1982",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "source_version": "C2026C00433",
+  "unreviewed": 1
+}

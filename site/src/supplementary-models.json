@@ -902,5 +902,13 @@
     "model_path": "LeanAuLaw/Commonwealth/FairWorkEnterpriseTransitions.lean",
     "label": "Fair Work enterprise transitions",
     "short_label": "Enterprise transitions"
+  },
+  {
+    "source_key": "freedom-of-information-act-1982",
+    "version_id": "C2026C00433",
+    "source_pins": "data/foi_schedule_scope_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FreedomOfInformationScheduleScope.lean",
+    "label": "FOI Schedule 2 scope",
+    "short_label": "FOI schedule scope"
   }
 ]

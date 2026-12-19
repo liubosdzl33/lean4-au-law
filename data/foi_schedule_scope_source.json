@@ -1,0 +1,12 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "source_url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/FreedomOfInformationScheduleScope.lean",
+  "section7_key": "v3:5139d530210f0ece5adf3410077f84256a30e4d624fbf3e91221e2f79721ef9f",
+  "section7_sha256": "79732eb44cf19a287cedd93f361b298fea87764fb0092c3b3d207b79b0562648",
+  "schedule": "2",
+  "candidate_sha256": "f226cba191ab26512f137a613ccdc2754d7de1796bfe807e9d7588d8d629a261",
+  "schedule_text_sha256": "32088b35c51b115f414a047cacbb6ceed1de45581fca2593d1d20e5403e2c5c8"
+}

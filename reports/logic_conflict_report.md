@@ -10,6 +10,16 @@ The [Fair Work schedule draft review](../docs/FAIR_WORK_SCHEDULE_DRAFT_REVIEW.md
 identifies naming and context risks in the PC proposals. These are draft
 quality findings and do not establish conflicts in the Act.
 
+## FOI Schedule 2 scope review
+
+The [scope checks](foi_schedule_scope_checks.json) cover 697 selected cases.
+Section 7(1) and 7(1A) describe different effects for Schedule 2 Part I
+Divisions 1 and 2. The [model](../LeanAuLaw/Commonwealth/FreedomOfInformationScheduleScope.lean)
+also checks selected document-specific Part II routes and the commercial
+corporate route in section 7(2AA). It checks that a selected exemption can
+bar the agency-document access screen. Other exemptions and the ministerial
+route remain separate. No statutory contradiction is established.
+
 ## NDIS transport and justice review
 
 The [transport and justice checks](ndis_transport_justice_checks.json) cover

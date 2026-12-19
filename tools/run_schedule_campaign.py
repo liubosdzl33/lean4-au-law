@@ -47,6 +47,42 @@ def numbered_pdf_segments(source, candidate, max_chars):
     return result
 
 
+def clause_epub_segments(source, candidate, max_chars):
+    """Partition EPUB schedules at numbered clause headings, retaining all text."""
+    if source["format"] != "epub":
+        raise ValueError("clause segmentation requires EPUB layout")
+    paragraphs = candidate["paragraphs"]
+    text = "\n".join([candidate["heading"], *(p["text"] for p in paragraphs)])
+    offsets, offset = [], len(candidate["heading"]) + 1
+    for paragraph in paragraphs:
+        offsets.append(offset)
+        offset += len(paragraph["text"]) + 1
+    headings = []
+    for i, paragraph in enumerate(paragraphs):
+        match = re.match(r"^(\d+[A-Z]?)\s+\S", paragraph["text"]) if paragraph["role"] == "ActHead5" else None
+        if match:
+            start_index = i
+            while start_index and paragraphs[start_index - 1]["role"] in ("ActHead2", "ActHead3", "ActHead4"):
+                start_index -= 1
+            headings.append((match[1], offsets[start_index]))
+    if not headings or len({label for label, _ in headings}) != len(headings):
+        raise ValueError("missing or repeated numbered EPUB clause heading")
+    headings[0] = (headings[0][0], 0)
+    candidate_hash = canonical_digest(candidate)
+    result = []
+    for i, (label, start) in enumerate(headings):
+        end = headings[i + 1][1] if i + 1 < len(headings) else len(text)
+        for a, b in segment_text(text[start:end], max_chars):
+            a, b = start + a, start + b
+            excerpt = text[a:b]
+            digest = sha256(excerpt.encode()).hexdigest()
+            identity = ["schedule-epub-clause-v1", source["sha256"], candidate_hash,
+                        max_chars, label, a, b, digest]
+            result.append(dict(id=canonical_digest(identity), clause=label, start=a, end=b,
+                               sha256=digest, text=excerpt))
+    return result
+
+
 def plan(key, version, label, max_chars, segmentation="fixed"):
     sources = [s for _, s in discover([DEFAULT_MANIFEST, *sorted(DEFAULT_INBOX.glob("*.json"))])
                if (s["key"], s["version_id"]) == (key, version)]
@@ -70,8 +106,11 @@ def plan(key, version, label, max_chars, segmentation="fixed"):
     text = "\n".join([candidate["heading"], *(p["text"] for p in candidate["paragraphs"])])
     provision = dict(label="Schedule " + label.upper(), locator=candidate["heading"],
                      provision_key="schedule-candidate-v1:" + digest, text=text)
-    segments = (numbered_pdf_segments(source, candidate, max_chars) if segmentation == "pdf-numbered"
-                else schedule_segments(source, candidate, max_chars))
+    segmenters = {"fixed": schedule_segments, "pdf-numbered": numbered_pdf_segments,
+                  "epub-clause": clause_epub_segments}
+    if segmentation not in segmenters:
+        raise ValueError("unknown schedule segmentation")
+    segments = segmenters[segmentation](source, candidate, max_chars)
     return source, provision, segments, digest
 
 
@@ -159,7 +198,7 @@ def main():
     p.add_argument("--backend", choices=("ollama", "strata", "splash"), default="ollama")
     p.add_argument("--api-base")
     p.add_argument("--idle-worker-config", type=Path)
-    p.add_argument("--segmentation", choices=("fixed", "pdf-numbered"), default="fixed")
+    p.add_argument("--segmentation", choices=("fixed", "pdf-numbered", "epub-clause"), default="fixed")
     p.add_argument("--max-new", type=int, default=1)
     p.add_argument("--start-index", type=int, default=0)
     p.add_argument("--retry-failed", action="store_true")

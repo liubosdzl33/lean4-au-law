@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
-  "supplementary_sha256": "4b460270fb3a48bfd51aab307bd91de2e1f18df479c4ecee3e90740dca3c5951",
+  "supplementary_sha256": "a55bb75696e69b6497883afca1d919c074f46f659cb1ccdd043cc3db1fdf6347",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "indexed_versions": 71,
-  "supplementary_models": 113,
+  "supplementary_models": 114,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -456,7 +456,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceFreedomOfInformationAct1982.lean",
-      "supplementary_models": 0
+      "supplementary_models": 1
     },
     {
       "key": "governor-general-act-1974",

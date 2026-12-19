@@ -8,6 +8,7 @@ from tools import run_schedule_campaign as campaign
 from tools.propose_boolean_rule import lean_candidate, validate_candidate
 from tools.run_splash_schedule_worker import choose_model, validate_config, ASSIGNMENTS
 from tools.summarize_schedule_campaign import summarize
+from tools.report_schedule_coverage import coverage
 
 
 class ScheduleCampaignTests(unittest.TestCase):
@@ -34,6 +35,36 @@ class ScheduleCampaignTests(unittest.TestCase):
         duplicate = {**self.candidate, "paragraphs": self.candidate["paragraphs"] * 2}
         with self.assertRaises(ValueError):
             campaign.numbered_pdf_segments(self.source, duplicate, 100)
+
+    def test_epub_clause_segments_preserve_headings_and_offsets(self):
+        source = {**self.source, "format": "epub"}
+        candidate = dict(heading="Schedule 1", paragraphs=[
+            dict(role="ActHead2", text="Part 1 — Preliminary"),
+            dict(role="ActHead5", text="1 Definitions"),
+            dict(role="subsection", text="(1) A definition."),
+            dict(role="ActHead2", text="Part 2 — Rules"),
+            dict(role="ActHead5", text="2A Timing"),
+            dict(role="subsection", text="A rule. " * 30)])
+        text = "\n".join([candidate["heading"], *(p["text"] for p in candidate["paragraphs"])])
+        segments = campaign.clause_epub_segments(source, candidate, 100)
+        self.assertEqual("".join(s["text"] for s in segments), text)
+        self.assertEqual({s["clause"] for s in segments}, {"1", "2A"})
+        self.assertTrue(any(s["text"].startswith("Part 2") for s in segments))
+        for segment in segments:
+            self.assertEqual(text[segment["start"]:segment["end"]], segment["text"])
+            self.assertLessEqual(len(segment["text"]), 100)
+        changed = campaign.clause_epub_segments({**source, "sha256": "b" * 64}, candidate, 100)
+        self.assertNotEqual(segments[0]["id"], changed[0]["id"])
+
+    def test_epub_clause_segments_reject_ambiguous_or_unsupported_layouts(self):
+        candidate = dict(heading="Schedule 1", paragraphs=[dict(role="ActHead5", text="1 Rule")])
+        with self.assertRaises(ValueError):
+            campaign.clause_epub_segments(self.source, candidate, 100)
+        with self.assertRaises(ValueError):
+            campaign.clause_epub_segments({**self.source, "format": "epub"},
+                                          {**candidate, "paragraphs": candidate["paragraphs"] * 2}, 100)
+        with self.assertRaises(ValueError):
+            campaign.clause_epub_segments({**self.source, "format": "epub"}, self.candidate, 100)
 
     def test_checkpoint_binds_config_and_rechecks_formula(self):
         segment = self.segments[0]
@@ -111,6 +142,17 @@ class ScheduleCampaignTests(unittest.TestCase):
             self.assertEqual((result["processed_segments"], result["unreviewed"], result["attempts"]), (1, 1, 2))
             self.assertEqual(result["attempts_with_incomplete_usage"], 1)
             self.assertEqual(result["generated_tokens"], 4)
+
+    def test_coverage_counts_segments_without_claiming_clause_verification(self):
+        segments = [dict(id="a", start=0, end=10, clause="1"),
+                    dict(id="b", start=10, end=20, clause="1"),
+                    dict(id="c", start=20, end=25, clause="2")]
+        result = coverage(segments, {"a": "unreviewed", "c": "failed"})
+        self.assertEqual(result["segment_status"], {"failed": 1, "pending": 1, "unreviewed": 1})
+        self.assertEqual(result["characters_by_status"], {"failed": 5, "pending": 10, "unreviewed": 10})
+        self.assertEqual(result["clauses_with_all_segments_unreviewed"], 0)
+        with self.assertRaises(ValueError):
+            coverage(segments, {"unknown": "unreviewed"})
 
 
 if __name__ == "__main__":

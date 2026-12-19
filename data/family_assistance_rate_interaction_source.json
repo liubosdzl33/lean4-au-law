@@ -1,0 +1,10 @@
+{
+  "source_key": "a-new-tax-system-family-assistance-act-1999",
+  "version_id": "C2026C00559",
+  "model_path": "LeanAuLaw/Commonwealth/FamilyAssistanceRateInteraction.lean",
+  "source_pins_sha256": {
+    "data/family_tax_benefit_rates_source.json": "ea99bf0ba5acc6d04ddae8680114a1c502eb8c94fb07a98a31bd7df63c429662",
+    "data/family_tax_benefit_income_tests_source.json": "1a3bf53541e929b833c6742efb94b8fa30ecba22ff66338272ed239cb0c25103",
+    "data/family_assistance_adjusted_income_source.json": "b35003b95ea3e197d3320ea71662fbcbbf2079c78ad8e853c95f2c154aec5498"
+  }
+}

@@ -26,3 +26,16 @@ exercise the calculations and separation conditions.
 export PATH="$HOME/.elan/bin:$PATH"
 python3 -m tools.check_family_assistance_adjusted_income --check --verify-lean
 ```
+
+## Rate interaction
+
+The [interaction model](../LeanAuLaw/Commonwealth/FamilyAssistanceRateInteraction.lean)
+applies the Schedule 3 separation finding before the Schedule 1 rate tests.
+It checks the shared listed-payment finding against Part A selection,
+the Part B income bar and the income reduction. A payment exception does
+not establish overall entitlement. [412 checks](../reports/family_assistance_rate_interaction_checks.json)
+exercise threshold and separation cases.
+
+```sh
+python3 -m tools.check_family_assistance_rate_interaction --check --verify-lean
+```

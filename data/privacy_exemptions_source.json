@@ -1,0 +1,17 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "source_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+  "schedule": "2",
+  "model_path": "LeanAuLaw/Commonwealth/PrivacyExemptions.lean",
+  "candidate_sha256": "14667e86237d9100947cd7123bf6eaeef2b865742e4a1456f672e999d226a97d",
+  "clause_sha256": {
+    "15": "d55e750c670a39f4067835926d7da32e9244764822db43d85647000b268161e2",
+    "16": "f2f2f7cb6114b2b8e37919ccf05fc0935b3a65100640d80b166183f6256f8bc6",
+    "16A": "001fcff9e24faf8506a511539d190a4c20ace637bd278ccb08c8b67b887f7ab5",
+    "16B": "cae620b3368c8e83d4f0e03b16bb0d1301715ee04bc4d3f7e488de75f2e7fb7d",
+    "17": "c7fc39dc3e2e50455931e8b3cc655102f9542f3ddb32d09c7aa9f023148366ae",
+    "18": "64a6d12c1aaa5fc9fe3ee38613b03f7594fd1279384c205c5b3f3821fcbb7eb0"
+  }
+}

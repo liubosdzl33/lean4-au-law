@@ -1,0 +1,20 @@
+{
+  "attempts": 19,
+  "attempts_with_incomplete_usage": 0,
+  "checkpoint": "family_tax_benefit_schedule_2_strata_campaign.jsonl",
+  "elapsed_ms": 728401.76,
+  "failed": 0,
+  "generated_tokens": 4850,
+  "limits": "Elapsed time sums recorded model calls. Drafts remain unreviewed.",
+  "model": "qwen3.8-flash-next-gyro-gyro-s",
+  "model_digest": null,
+  "processed_segments": 19,
+  "prompt_tokens": 27516,
+  "schedule": "2",
+  "segmentation": "epub-clause",
+  "sha256": "6fa7fcab5fd5f7c92767960b87eacdb27d2febaa58779e6845a612003e64b967",
+  "source_key": "a-new-tax-system-family-assistance-act-1999",
+  "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+  "source_version": "C2026C00559",
+  "unreviewed": 19
+}

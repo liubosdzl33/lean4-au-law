@@ -48,6 +48,14 @@
     "short_label": "Adjusted income"
   },
   {
+    "source_key": "a-new-tax-system-family-assistance-act-1999",
+    "version_id": "C2026C00559",
+    "source_pins": "data/family_assistance_rate_interaction_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FamilyAssistanceRateInteraction.lean",
+    "label": "Family Assistance rate interaction",
+    "short_label": "Rate interaction"
+  },
+  {
     "source_key": "competition-consumer-act-2010",
     "version_id": "C2026C00486",
     "source_pins": "data/acl_neg_source.json",
@@ -1030,5 +1038,29 @@
     "model_path": "LeanAuLaw/Commonwealth/SocialSecurityStartDays.lean",
     "label": "Social Security start-day rules",
     "short_label": "Start days"
+  },
+  {
+    "source_key": "privacy-act-1988",
+    "version_id": "C2026C00555",
+    "source_pins": "data/privacy_tort_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/PrivacyTort.lean",
+    "label": "Privacy statutory tort",
+    "short_label": "Privacy tort"
+  },
+  {
+    "source_key": "privacy-act-1988",
+    "version_id": "C2026C00555",
+    "source_pins": "data/privacy_exemptions_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/PrivacyExemptions.lean",
+    "label": "Privacy tort exemptions",
+    "short_label": "Privacy exemptions"
+  },
+  {
+    "source_key": "privacy-act-1988",
+    "version_id": "C2026C00555",
+    "source_pins": "data/privacy_limitation_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/PrivacyLimitation.lean",
+    "label": "Privacy tort limitation",
+    "short_label": "Privacy limitation"
   }
 ]

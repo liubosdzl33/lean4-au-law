@@ -40,8 +40,19 @@ with 12 unreviewed drafts, using 9,674 prompt and 2,863 generated tokens
 in 404.2 seconds of model calls. The [local Schedule 1 pass](family_tax_benefit_schedule_1_local_summary.json)
 finished with 96 unreviewed drafts and one failed segment after a retry.
 Its 116 attempts used 81,779 prompt and 25,715 generated tokens in 356.1
-seconds of model calls. The PC is drafting Schedule 2 and the local model
-is drafting Schedule 3. Their live checkpoints are unpublished.
+seconds of model calls. The [PC Schedule 2 pass](family_tax_benefit_schedule_2_strata_summary.json)
+finished with 19 unreviewed drafts, using 27,516 prompt and 4,850 generated
+tokens in 728.4 seconds of model calls. The local model completed
+[Schedule 3](family_tax_benefit_schedule_3_local_summary.json) and
+[Schedule 4](family_tax_benefit_schedule_4_local_summary.json) with 8 and
+7 unreviewed drafts respectively. The latest work formalises selected
+Schedule 3 income rules and their interaction with rate selection.
+
+The [Fair Work Schedule 5 pass](fair_work_schedule_5_local_summary.json)
+also completed with five unreviewed drafts. The PC is drafting the Privacy
+Act Schedule 2 and the local worker is drafting the Australian Consumer
+Law in batches. The [conflict report](logic_conflict_report.md) records
+selected Privacy Act screens and their limits.
 
 Both Mac Splash endpoints returned HTTP 401 during the latest probe. Their
 idle gates are not eligible from this workstation. Authenticated access

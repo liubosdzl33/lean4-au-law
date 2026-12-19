@@ -5872,3 +5872,30 @@ cover the death-year formula, couple income selection and the separation
 override. The formula is pinned to the EPUB image and its alternative text.
 The entitlement comparison and component definitions remain supplied
 findings. No contradiction is established in the checked cases.
+
+## Family Assistance rate interaction
+
+The [interaction checks](family_assistance_rate_interaction_checks.json)
+apply the Schedule 3 separation finding before the Schedule 1 rate tests.
+They check the shared listed-payment exception and income thresholds.
+The selected rules give consistent intermediate results in the checked
+cases. Entitlement and the underlying payment classifications remain
+separate findings.
+
+## Privacy statutory tort
+
+The [privacy checks](privacy_tort_checks.json) examine the clause 7 elements,
+clause 8 defences, the under-18 exemption and clause 11 damages limits.
+They confirm the encoded exclusions and cap boundaries in the tested cases.
+The public-interest balance, other exemptions and constitutional application
+remain supplied findings. No statutory contradiction is established.
+
+The [exemption checks](privacy_exemption_checks.json) distinguish the
+journalism, agency, law enforcement and intelligence routes by assessed
+portion. They preserve the separate good-faith and publication conditions.
+The model uses supplied findings for roles and functions.
+
+The [limitation checks](privacy_limitation_checks.json) compare strict
+deadlines, the single-publication date and the six-year limit for a court
+order. Calendar dates and judicial findings are supplied. The deceased-person
+bar leaves the separate costs power available in the specified circumstances.

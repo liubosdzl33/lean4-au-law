@@ -1193,6 +1193,16 @@ jobs:
           python3 -m tools.check_family_tax_benefit_supplements --check --verify-lean
           python3 -m tools.check_fair_work_schedule4_transitions --check --verify-lean
           python3 -m tools.check_family_assistance_adjusted_income --check --verify-lean
+          python3 -m tools.check_family_assistance_rate_interaction --check --verify-lean
+          python3 -m tools.check_privacy_tort --check --verify-lean
+          python3 -m tools.check_privacy_exemptions --check --verify-lean
+          python3 -m tools.check_privacy_limitation --check --verify-lean
+          python3 -m tools.run_schedule_campaign --source fair-work-act-2009 --version C2026C00355 --schedule 5 --segmentation epub-clause --output reports/fair_work_schedule_5_local_campaign.jsonl --model qwen3:8b --check --verify-lean
+          python3 -m tools.summarize_schedule_campaign reports/fair_work_schedule_5_local_campaign.jsonl --output reports/fair_work_schedule_5_local_summary.json --check
+          python3 -m tools.report_schedule_coverage reports/fair_work_schedule_5_local_campaign.jsonl --output reports/fair_work_schedule_5_local_coverage.json --check
+          python3 -m tools.run_schedule_campaign --source a-new-tax-system-family-assistance-act-1999 --version C2026C00559 --schedule 2 --segmentation epub-clause --output reports/family_tax_benefit_schedule_2_strata_campaign.jsonl --backend strata --api-base http://127.0.0.1:18382/v1 --model qwen3.8-flash-next-gyro-gyro-s --check --verify-lean
+          python3 -m tools.summarize_schedule_campaign reports/family_tax_benefit_schedule_2_strata_campaign.jsonl --output reports/family_tax_benefit_schedule_2_strata_summary.json --check
+          python3 -m tools.report_schedule_coverage reports/family_tax_benefit_schedule_2_strata_campaign.jsonl --output reports/family_tax_benefit_schedule_2_strata_coverage.json --check
           python3 -m tools.run_schedule_campaign --source a-new-tax-system-family-assistance-act-1999 --version C2026C00559 --schedule 3 --segmentation epub-clause --output reports/family_tax_benefit_schedule_3_local_campaign.jsonl --model qwen3:8b --check --verify-lean
           python3 -m tools.summarize_schedule_campaign reports/family_tax_benefit_schedule_3_local_campaign.jsonl --output reports/family_tax_benefit_schedule_3_local_summary.json --check
           python3 -m tools.report_schedule_coverage reports/family_tax_benefit_schedule_3_local_campaign.jsonl --output reports/family_tax_benefit_schedule_3_local_coverage.json --check

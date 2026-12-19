@@ -1,0 +1,18 @@
+{
+  "characters": 24418,
+  "characters_by_status": {
+    "unreviewed": 24418
+  },
+  "checkpoint": "ss_admin_schedule_2_clause_local_campaign.jsonl",
+  "clauses_with_all_segments_unreviewed": 28,
+  "limits": "Coverage measures extracted text segments with a draft status. Each draft proposes one condition. It does not establish clause or legal coverage.",
+  "recognized_clauses": 28,
+  "schedule": "2",
+  "segment_status": {
+    "unreviewed": 28
+  },
+  "segmentation": "epub-clause",
+  "segments": 28,
+  "source_key": "social-security-administration-act-1999",
+  "source_version": "C2026C00442"
+}

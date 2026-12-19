@@ -93,6 +93,19 @@ legal review and may contain additional unmodelled conditions.
 ```sh
 python3 -m tools.report_schedule_coverage reports/fair_work_schedule_3_clause_strata_campaign.jsonl
 ```
+
+The [Fair Work Schedule 3 clause pilot](../reports/fair_work_schedule_3_clause_strata_campaign.jsonl)
+has six unreviewed drafts out of 34 extracted clause segments. Its
+[usage](../reports/fair_work_schedule_3_clause_strata_summary.json) is
+4,425 prompt tokens and 1,299 generated tokens. A separate continuation
+uses the same checkpoint records. Its progress is reported when it finishes.
+
+The [Social Security Administration Schedule 2 local run](../reports/ss_admin_schedule_2_clause_local_campaign.jsonl)
+has 28 unreviewed drafts for 28 extracted segments. The
+[usage summary](../reports/ss_admin_schedule_2_clause_local_summary.json)
+records 16,438 prompt tokens and 6,697 generated tokens across 30 attempts.
+The [coverage report](../reports/ss_admin_schedule_2_clause_local_coverage.json)
+does not establish that all rules in those clauses were captured.
 The [work and housing report](NDIS_WORK_HOUSING.md) covers paragraphs 7.17–7.20
 and the interaction with disability discrimination in employment.
 The [transport and justice report](NDIS_TRANSPORT_JUSTICE.md) covers selected

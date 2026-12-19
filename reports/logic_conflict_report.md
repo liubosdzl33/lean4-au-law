@@ -10,6 +10,15 @@ The [Fair Work schedule draft review](../docs/FAIR_WORK_SCHEDULE_DRAFT_REVIEW.md
 identifies naming and context risks in the PC proposals. These are draft
 quality findings and do not establish conflicts in the Act.
 
+## Social Security start-day ordering
+
+The [start-day checks](ss_admin_start_day_checks.json) cover selected
+Schedule 2 clauses 2–5. A Part 3 day earlier than the Part 2 day can override
+it for the same subject. Equal days and different subjects do not trigger
+that route. The model distinguishes 13-week and three-week early-claim
+windows, interview timing and supplied exclusion periods. Other start-day rules remain separate.
+The checks do not establish a conflict between the provisions.
+
 ## FOI secrecy and requester access
 
 The [section 38 checks](foi_secrecy_schedule_checks.json) cover the indexed

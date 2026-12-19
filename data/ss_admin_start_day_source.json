@@ -1,0 +1,26 @@
+{
+  "source_key": "social-security-administration-act-1999",
+  "version_id": "C2026C00442",
+  "source_sha256": "1fa501502e5277e287c711c46c509eee9a1e4c8be610438b5b9d7ff3426d83c1",
+  "source_url": "https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub",
+  "schedule": "2",
+  "candidate_sha256": "e99efeb79831863e3335d808e0a69121f147355ee48130101d48b2a7d8eb5713",
+  "model_path": "LeanAuLaw/Commonwealth/SocialSecurityStartDays.lean",
+  "clauses": {
+    "2": {
+      "text_sha256": "58ebb82e5cd3828ceba42c3bb4d2da8a8670ae482ccd8eca65bee0c7a712d57a"
+    },
+    "3": {
+      "text_sha256": "b8099902df590e5bdf899ebf73f081c6e447268a6e8086bc115f4786a1d8cb25"
+    },
+    "4": {
+      "text_sha256": "ed87ead4c6c8be377f5c3aa3c0096f5a9dbe018369bb9f23c06420a22c110de4"
+    },
+    "4A": {
+      "text_sha256": "86139454e77c5687c83fb25a1a600a4ffd8804610373b21d716f9e4ca5bc5c7c"
+    },
+    "5": {
+      "text_sha256": "eb3462abe6c8a37de997aaa61acb0c05a8725a8e86710af9fa6d25b6b24f256e"
+    }
+  }
+}

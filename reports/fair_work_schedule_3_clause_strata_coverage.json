@@ -1,0 +1,20 @@
+{
+  "characters": 20224,
+  "characters_by_status": {
+    "pending": 18575,
+    "unreviewed": 1649
+  },
+  "checkpoint": "fair_work_schedule_3_clause_strata_campaign.jsonl",
+  "clauses_with_all_segments_unreviewed": 6,
+  "limits": "Coverage measures extracted text segments with a draft status. Each draft proposes one condition. It does not establish clause or legal coverage.",
+  "recognized_clauses": 34,
+  "schedule": "3",
+  "segment_status": {
+    "pending": 28,
+    "unreviewed": 6
+  },
+  "segmentation": "epub-clause",
+  "segments": 34,
+  "source_key": "fair-work-act-2009",
+  "source_version": "C2026C00355"
+}

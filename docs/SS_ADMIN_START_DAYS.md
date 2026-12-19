@@ -1,0 +1,35 @@
+# Social Security start days
+
+The [Lean model](../LeanAuLaw/Commonwealth/SocialSecurityStartDays.lean)
+covers selected clauses 2–5 of Schedule 2 to the
+[Social Security (Administration) Act](https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub).
+The [source pins](../data/ss_admin_start_day_source.json) identify the
+compilation and clause hashes.
+
+Clause 2 resolves specified competing start days for the same payment or
+card. Clause 3(1) provides the general claim-day route, subject to the
+supplied clause 4A override. Clause 4(1) addresses certain non-detained
+early claims, and 4(3) addresses detained claimants with different exclusions
+and a three-week window. Clause 4(6) separately addresses the liquid assets
+test waiting period for jobseeker payment or youth allowance.
+
+Clause 4A covers interview notices, the business-day table, failure-related
+cessation and later qualification. It treats revocation before the specified
+day and the Secretary's exception as separate applicability conditions.
+Clause 5 selects the day after all applicable exclusion periods end. The
+parenting-couple exception and participation-payment restrictions must be
+assessed. The model includes the listed participation exclusion categories.
+
+The early-claim functions return the deemed claim day. They do not by
+themselves determine the final start day. Dates are supplied as day indices
+in a common calendar. Qualification, detention, payment classification,
+forecast and other overriding rules require separate assessment.
+
+The [3,150 checks](../reports/ss_admin_start_day_checks.json) cover selected
+date boundaries and supplied fact combinations.
+
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+python3 -m tools.verify_ss_admin_start_days
+python3 -m tools.check_ss_admin_start_days --check --verify-lean
+```

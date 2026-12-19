@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Pin Social Security Administration Schedule 2 start-day clauses."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from tools.run_schedule_campaign import plan
+
+ROOT = Path(__file__).resolve().parents[1]
+PINS = ROOT / "data/ss_admin_start_day_source.json"
+MODEL = "LeanAuLaw/Commonwealth/SocialSecurityStartDays.lean"
+
+
+def build():
+    source, schedule, _, digest = plan("social-security-administration-act-1999", "C2026C00442", "2", 6000)
+    text = schedule["text"]
+    headings = ("2 Different start days under Parts 2 and 3", "3 Start day—general rule",
+                "4 Start day—early claim", "4A Start day for jobseeker payment",
+                "5 Effect of exclusion period", "5A Start day for parenting payment")
+    starts = []
+    for heading in headings:
+        hits = [i for i in range(len(text)) if (i == 0 or text[i - 1] == "\n") and text.startswith(heading, i)]
+        if len(hits) != 1:
+            raise ValueError("ambiguous start-day heading: " + heading)
+        starts.append(hits[0])
+    if starts != sorted(starts):
+        raise ValueError("start-day headings out of order")
+    clauses = {}
+    for label, start, end in zip(("2", "3", "4", "4A", "5"), starts, starts[1:]):
+        clauses[label] = dict(text_sha256=sha256(text[start:end].rstrip().encode()).hexdigest())
+    return dict(source_key=source["key"], version_id=source["version_id"], source_sha256=source["sha256"],
+                source_url=source["url"], schedule="2", candidate_sha256=digest,
+                model_path=MODEL, clauses=clauses)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--write-pins", action="store_true")
+    args = p.parse_args()
+    result = build()
+    if args.write_pins:
+        PINS.write_text(json.dumps(result, indent=2) + "\n")
+    elif json.loads(PINS.read_text()) != result:
+        raise ValueError("start-day source pins differ")
+    print("PASS: Social Security start-day source pins")
+
+
+if __name__ == "__main__":
+    main()

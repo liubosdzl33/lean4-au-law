@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
-  "supplementary_sha256": "443d9806bf971c6db6b0bf3e4552b393916d4482e57de2133ea14a29f77052ec",
+  "supplementary_sha256": "4db2af17670b033f9c2f75ff8af9b680b61502640c28f2a091d8543e2556dd04",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "indexed_versions": 71,
-  "supplementary_models": 115,
+  "supplementary_models": 116,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -643,7 +643,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub",
       "manifest": "data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json",
       "model_path": "LeanAuLaw/Commonwealth/SocialSecurityAdministrationCommencement.lean",
-      "supplementary_models": 0
+      "supplementary_models": 1
     },
     {
       "key": "social-security-act-1991",

@@ -873,6 +873,7 @@ try {
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText('def objectionScreen', { exact: false }).waitFor();
   for (const [record, topic, namespace] of [
+    ['social-security-administration-act-1999%3AC2026C00442', 'Start days', 'SocialSecurityStartDays'],
     ['freedom-of-information-act-1982%3AC2026C00433', 'FOI schedule scope', 'FreedomOfInformationScheduleScope'],
     ['freedom-of-information-act-1982%3AC2026C00433', 'FOI secrecy schedule', 'FreedomOfInformationSecrecySchedule'],
     ['fair-work-act-2009%3AC2026C00355', 'Schedule transitions', 'FairWorkScheduleTransitions'],

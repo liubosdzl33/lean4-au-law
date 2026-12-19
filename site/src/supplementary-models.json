@@ -918,5 +918,13 @@
     "model_path": "LeanAuLaw/Commonwealth/FreedomOfInformationSecrecySchedule.lean",
     "label": "FOI secrecy schedule and access",
     "short_label": "FOI secrecy schedule"
+  },
+  {
+    "source_key": "social-security-administration-act-1999",
+    "version_id": "C2026C00442",
+    "source_pins": "data/ss_admin_start_day_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/SocialSecurityStartDays.lean",
+    "label": "Social Security start-day rules",
+    "short_label": "Start days"
   }
 ]

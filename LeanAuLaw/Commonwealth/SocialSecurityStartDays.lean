@@ -1,0 +1,119 @@
+/-! Selected Social Security (Administration) Act Schedule 2 clauses 2–4.
+Dates are supplied as day indices in a common calendar. Qualification,
+claim type and the applicability of overriding clauses are supplied findings. -/
+namespace LeanAuLaw.Commonwealth.SocialSecurityStartDays
+
+/-- Clause 2(1) and (4), for the same payment or the same card. -/
+def earlierPart3Override (sameSubject : Bool) (part2 part3 : Nat) : Option Nat :=
+  if sameSubject && decide (part3 < part2) then some part3 else none
+
+def earlierPart3Days (samePayment : Bool) (first second : Nat) : Option Nat :=
+  if samePayment && decide (first != second) then some (min first second) else none
+
+def samePart3Day (twoOrMoreClauses : Bool) (daysAgree : Bool) (day : Nat) : Option Nat :=
+  if twoOrMoreClauses && daysAgree then some day else none
+
+/-- Clause 3(1), subject to the supplied clause 4A override. -/
+def generalPaymentStart (claimMade qualifiedOnClaimDay clause4AOverride : Bool)
+    (claimDay : Nat) : Option Nat :=
+  if claimMade && qualifiedOnClaimDay && !clause4AOverride then some claimDay else none
+
+def withinDaysAfter (claim qualification days : Nat) : Bool :=
+  decide (claim < qualification) && decide (qualification ≤ claim + days)
+
+structure EarlyClaimFacts where
+  claimMade : Bool
+  detained : Bool
+  qualifiedOnClaimDay : Bool
+  specialBenefit : Bool
+  parentingBecauseOfBirth : Bool
+  forecastWithin13WeeksByTimeOrEvent : Bool
+  crisisPayment : Bool
+  pensionOrBenefit : Bool
+  deriving DecidableEq, Repr
+
+def earlyClaim4One (f : EarlyClaimFacts) (claim qualification : Nat) : Option Nat :=
+  if f.claimMade && !f.detained && !f.qualifiedOnClaimDay && !f.specialBenefit &&
+      !f.parentingBecauseOfBirth && f.forecastWithin13WeeksByTimeOrEvent &&
+      withinDaysAfter claim qualification 91 then some qualification else none
+
+def detainedClaim4Three (f : EarlyClaimFacts) (claim qualification : Nat) : Option Nat :=
+  if f.claimMade && f.detained && !f.qualifiedOnClaimDay && !f.crisisPayment &&
+      !f.pensionOrBenefit && withinDaysAfter claim qualification 21
+  then some qualification else none
+
+def liquidAssetsClaim4Six (claimMade jobseekerOrYouthAllowance servingLiquidAssetsPeriod : Bool)
+    (firstQualifiedDay : Nat) : Option Nat :=
+  if claimMade && jobseekerOrYouthAllowance && servingLiquidAssetsPeriod
+  then some firstQualifiedDay else none
+
+structure InterviewFacts where
+  jobseekerClaim : Bool
+  youthAllowanceClaim : Bool
+  youthBasedOnApprenticeshipOrFullTimeStudy : Bool
+  section63InterviewNotice : Bool
+  secretaryDecidedNotApplicable : Bool
+  requirementRevokedBeforeSpecifiedDay : Bool
+  failedToComply : Bool
+  section547AAOr615AppliesBecauseOfFailure : Bool
+  longerPeriodAtPersonRequest : Bool
+  deriving DecidableEq, Repr
+
+def interviewApplies4A (f : InterviewFacts) : Bool :=
+  (f.jobseekerClaim || (f.youthAllowanceClaim && !f.youthBasedOnApprenticeshipOrFullTimeStudy)) &&
+  f.section63InterviewNotice && !f.secretaryDecidedNotApplicable && !f.requirementRevokedBeforeSpecifiedDay
+
+def interviewTable4A (businessDays : Nat) (atPersonRequest : Bool)
+    (requirementDay specifiedDay : Nat) : Nat :=
+  if businessDays ≤ 2 || atPersonRequest then specifiedDay else requirementDay
+
+def interviewProvisional4A (f : InterviewFacts) (businessDays requirementDay specifiedDay cessationDay : Nat) : Nat :=
+  if f.failedToComply && f.section547AAOr615AppliesBecauseOfFailure then cessationDay
+  else interviewTable4A businessDays f.longerPeriodAtPersonRequest requirementDay specifiedDay
+
+/-- A later first qualified day is supplied and must follow the provisional day. -/
+def qualifiedInterviewDay4A (qualifiedOnProvisional : Bool) (provisional : Nat)
+    (firstLaterQualified : Option Nat) : Option Nat :=
+  if qualifiedOnProvisional then some provisional else
+    firstLaterQualified.filter (fun day => provisional < day)
+
+def interviewStart4A (f : InterviewFacts) (businessDays requirementDay specifiedDay cessationDay : Nat)
+    (qualifiedOnProvisional : Bool) (firstLaterQualified : Option Nat) : Option Nat :=
+  if interviewApplies4A f then
+    qualifiedInterviewDay4A qualifiedOnProvisional
+      (interviewProvisional4A f businessDays requirementDay specifiedDay cessationDay) firstLaterQualified
+  else none
+
+inductive ExclusionKind where
+  | paymentSuspension | unemploymentPreclusion | postCancellationNonPayment
+  | seriousFailure | unemploymentNonPayment | other
+  deriving DecidableEq, Repr
+
+def participationExclusion5 (declaredProgramParticipant : Bool) : ExclusionKind → Bool
+  | .paymentSuspension | .unemploymentPreclusion | .postCancellationNonPayment => !declaredProgramParticipant
+  | .seriousFailure | .unemploymentNonPayment => declaredProgramParticipant
+  | .other => false
+
+/-- The supplied end days are for applicable exclusion periods on the provisional day.
+Clause 5(1A) and the participation-payment restriction are supplied findings. -/
+def exclusionStart5 (parentingCoupleException participationRestrictionSatisfied : Bool)
+    (periodEndDays : List Nat) : Option Nat :=
+  if parentingCoupleException || !participationRestrictionSatisfied then none else
+    match periodEndDays with
+    | [] => none
+    | first :: rest => some ((rest.foldl max first) + 1)
+
+theorem interviewTableBoundary : interviewTable4A 2 false 10 20 = 20 ∧
+    interviewTable4A 3 false 10 20 = 10 ∧ interviewTable4A 3 true 10 20 = 20 := by decide
+
+theorem exclusionAfterAll : exclusionStart5 false true [10, 15, 12] = some 16 := by decide
+
+theorem earlyClaimBoundary : withinDaysAfter 100 191 91 = true ∧
+    withinDaysAfter 100 192 91 = false ∧ withinDaysAfter 100 100 91 = false := by decide
+
+theorem detainedBoundary : withinDaysAfter 100 121 21 = true ∧
+    withinDaysAfter 100 122 21 = false := by decide
+
+theorem overrideRequiresEarlier : earlierPart3Override true 100 100 = none := rfl
+
+end LeanAuLaw.Commonwealth.SocialSecurityStartDays

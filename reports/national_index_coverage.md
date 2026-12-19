@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-71 indexed versions and 115 supplementary Lean files.
+71 indexed versions and 116 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -85,7 +85,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Privacy Act 1988](https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub) | Commonwealth | C2026C00555 | source-linked | 1 |
 | [Public Governance, Performance and Accountability Act 2013](https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | C2026C00499 | selected model | 0 |
 | [Public Governance, Performance and Accountability Rule 2014](https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | F2026C01353 | selected model | 0 |
-| [Social Security (Administration) Act 1999](https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub) | Commonwealth | C2026C00442 | selected model | 0 |
+| [Social Security (Administration) Act 1999](https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub) | Commonwealth | C2026C00442 | selected model | 1 |
 | [Social Security Act 1991](https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00519 | source-linked | 1 |
 | [Superannuation Guarantee (Administration) Act 1992](https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf) | Commonwealth | C2026C00272 | selected model | 1 |
 | [Taxation Administration Act 1953](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00516 | source-linked | 1 |

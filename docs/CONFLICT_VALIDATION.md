@@ -38,7 +38,7 @@ the legislation is free of conflicts. Reproduce after building Lean with
 
 ## Northern Territory evidence
 
-The [NT Evidence Act report](../reports/nt_evidence_checks.json) records 418
+The [NT Evidence Act report](../reports/nt_evidence_checks.json) records 1,298
 finite comparisons. Its 256 combined admission cases distinguish an available
 discretion from a decision to refuse and from mandatory bars under sections
 137 and 138(1). Lean proves that either modeled mandatory bar excludes the
@@ -50,6 +50,13 @@ non-hearsay-purpose exceptions, competency limits and personal knowledge.
 The selected interactions include 32 combinations of sections 59 and 60 and
 32 combinations of sections 60 and 61. Sections 140–142 use separately supplied
 findings for their proof standards.
+
+Sections 63–64 distinguish unavailable and available makers, the separate
+called-maker route and document timing. Section 67 requires notice for the
+specified routes, with a possible court direction when notice was not given.
+Section 68 covers written objections and discretionary costs. The 512 cases
+for section 64(2) vary the hardship and notice conditions independently.
+Availability, hardship, deadlines and court directions are supplied findings.
 
 The checks found no unexpected overlap in these selected conditions. Other
 admissibility routes, statutory exceptions and judicial balancing require

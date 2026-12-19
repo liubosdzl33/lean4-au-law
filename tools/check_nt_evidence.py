@@ -29,7 +29,10 @@ def cases():
                   "excludedUnder59, section60Disapplies, section61BarsPartUse, competencePresumedUnder61, "
                   "personalKnowledgeUnder62, personalKnowledgeFor66A, section60FactUseUnder61, "
                   "hearsayObstacleAfter60, mayFindRelevantUnder57, mayUseActEvidenceUnder57, "
-                  "mayExamineUnder58, mayInferFromItemUnder58]")
+                  "mayExamineUnder58, mayInferFromItemUnder58, noticeCompliantUnder67, "
+                  "noticeOrDirectionUnder67, civilRepresentationForm, civilUnavailableException63, "
+                  "civilAvailableException64Two, civilCalledException64Three, documentTenderTiming64, "
+                  "validObjection68, mayOrderCosts68]")
         lines.append(f"example : {'' if expected else '¬ '}({expression}) := {tactic}")
     for relevant, otherwise in product((False, True), repeat=2):
         add("default_admission", f"admissibleUnder56 {b(relevant)} {b(otherwise)}", relevant and not otherwise)
@@ -71,6 +74,37 @@ def cases():
                       f"{b(purpose)} {b(criminal)}")
         add("selected_59_60_interactions", expression,
             previous and asserted and not regulated and not (previous and purpose and not criminal))
+    for reasonable, written, each, form, provisions, relies, grounds in product((False, True), repeat=7):
+        expression = (f"noticeCompliantUnder67 {b(reasonable)} {b(written)} {b(each)} {b(form)} "
+                      f"{b(provisions)} {b(relies)} {b(grounds)}")
+        add("notice_67", expression, reasonable and written and each and form and provisions and (not relies or grounds))
+    for compliant, absent, applied, covers, terms in product((False, True), repeat=5):
+        expression = f"noticeOrDirectionUnder67 {b(compliant)} {b(absent)} {b(applied)} {b(covers)} {b(terms)}"
+        add("direction_67", expression, compliant or (absent and applied and covers and terms))
+    for perceived, document in product((False, True), repeat=2):
+        add("civil_form", f"civilRepresentationForm {b(perceived)} {b(document)}", perceived or document)
+    for civil, previous, first, unavailable, form, notice in product((False, True), repeat=6):
+        expression = (f"civilUnavailableException63 {b(civil)} {b(previous)} {b(first)} "
+                      f"{b(unavailable)} {b(form)} {b(notice)}")
+        add("civil_unavailable_63", expression, civil and previous and first and unavailable and form and notice)
+    for civil, previous, first, available, form, expense, delay, impracticable, notice in product((False, True), repeat=9):
+        expression = (f"civilAvailableException64Two {b(civil)} {b(previous)} {b(first)} {b(available)} "
+                      f"{b(form)} {b(expense)} {b(delay)} {b(impracticable)} {b(notice)}")
+        add("civil_available_64_2", expression,
+            civil and previous and first and available and form and (expense or delay or impracticable) and notice)
+    for civil, previous, first, available, called, form in product((False, True), repeat=6):
+        expression = (f"civilCalledException64Three {b(civil)} {b(previous)} {b(first)} {b(available)} "
+                      f"{b(called)} {b(form)}")
+        add("civil_called_64_3", expression, civil and previous and first and available and called and form)
+    for document, chief, leave in product((False, True), repeat=3):
+        add("document_timing_64_4", f"documentTenderTiming64 {b(document)} {b(chief)} {b(leave)}",
+            not document or chief or leave)
+    for civil, reason, timely, written, each, grounds in product((False, True), repeat=6):
+        expression = (f"validObjection68 {b(civil)} {b(reason)} {b(timely)} "
+                      f"{b(written)} {b(each)} {b(grounds)}")
+        add("objection_68", expression, civil and reason and timely and written and each and grounds)
+    for objection, unreasonable in product((False, True), repeat=2):
+        add("costs_68", f"mayOrderCosts68 {b(objection)} {b(unreasonable)}", objection and unreasonable)
     for criminal, prosecutor, danger in product((False, True), repeat=3):
         add("mandatory_137", f"mustRefuseUnder137 {b(criminal)} {b(prosecutor)} {b(danger)}",
             criminal and prosecutor and danger)

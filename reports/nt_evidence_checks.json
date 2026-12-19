@@ -1,7 +1,7 @@
 {
-  "model_sha256": "7722aaed8d1726d52db5fd60987e03575ef2e77138e612602fe9c4ecd1b9ca39",
-  "pins_sha256": "ae3231406f668f7af4466c9db48fd5c48fdb416609c84e05d7648948f195aa7d",
-  "cases_sha256": "8500eaf3da69a314cce46f9a670b469a01af1b9a92d76eb991a8866336828440",
+  "model_sha256": "3482218c653f8d9daae33062969629fc74a9b5dcd244b074b84f21f166d04b3f",
+  "pins_sha256": "5e0811710bf9b391284cbec6c21ba1296b9937dde27359ad0d3a16433bf7c78b",
+  "cases_sha256": "0f8739ad41974ce5f35e4a6e514d2bd3556399fee8cbebb1627912775225c4df",
   "counts": {
     "default_admission": 4,
     "admissibility_proof": 4,
@@ -17,6 +17,15 @@
     "personal_knowledge_66A": 2,
     "selected_hearsay_interactions": 32,
     "selected_59_60_interactions": 32,
+    "notice_67": 128,
+    "direction_67": 32,
+    "civil_form": 4,
+    "civil_unavailable_63": 64,
+    "civil_available_64_2": 512,
+    "civil_called_64_3": 64,
+    "document_timing_64_4": 8,
+    "objection_68": 64,
+    "costs_68": 4,
     "mandatory_137": 8,
     "mandatory_138": 4,
     "discretion_135": 2,
@@ -24,6 +33,6 @@
     "proof_standards": 6,
     "selected_admission_interactions": 256
   },
-  "total": 418,
+  "total": 1298,
   "limits": "Finite comparisons use supplied relevance, balancing and discretionary decisions. Other admissibility routes and exclusions remain external."
 }

@@ -1,5 +1,5 @@
 /-! Northern Territory Evidence (National Uniform Legislation) Act 2011,
-REPE033, as in force at 1 July 2026. Sections 55–62, 135–138 and 140–142.
+REPE033, as in force at 1 July 2026. Sections 55–64, 67–68, 135–138 and 140–142.
 Source SHA-256 838c9119f357c46d3140e10b1756d7d240a81a1cfc2b11a3054ba07617725383.
 Judicial findings, balancing and other statutory exceptions are supplied.
 Section 138 is represented only by subsection (1), with its factual and
@@ -86,6 +86,60 @@ def hearsayObstacleAfter60 (previous asserted regulated otherPurpose criminalAdm
   excludedUnder59 previous asserted regulated ∧
   ¬ section60Disapplies previous otherPurpose criminalAdmission
 
+/-- Section 67(1)–(3). The provisions relied on must be stated, and the
+specified grounds must be stated if section 64(2) is relied on. -/
+def noticeCompliantUnder67 (reasonable written eachOtherParty prescribedForm
+    provisionsStated reliesOn64Two groundsStated : Prop) : Prop :=
+  reasonable ∧ written ∧ eachOtherParty ∧ prescribedForm ∧ provisionsStated ∧
+  (¬ reliesOn64Two ∨ groundsStated)
+
+/-- Section 67(4)–(5) allows a direction on a party's application when notice
+has not been given. The direction must cover this subsection and evidence,
+and its conditions and any modifications must be satisfied. -/
+def noticeOrDirectionUnder67 (compliantNotice noNotice partyApplied
+    directionCoversThisUse directionTermsSatisfied : Prop) : Prop :=
+  compliantNotice ∨ (noNotice ∧ partyApplied ∧ directionCoversThisUse ∧ directionTermsSatisfied)
+
+/-- Sections 63(2) and 64(2) distinguish evidence by a person who perceived
+the making from a document containing the representation or necessary context. -/
+def civilRepresentationForm (perceivedMaking qualifyingDocument : Prop) : Prop :=
+  perceivedMaking ∨ qualifyingDocument
+
+/-- Section 63, including the first-hand restriction and section 67 notice.
+Section 61 and other admissibility requirements remain separate. -/
+def civilUnavailableException63 (civil previous firstHand unavailable
+    qualifyingForm noticeOrDirection : Prop) : Prop :=
+  civil ∧ previous ∧ firstHand ∧ unavailable ∧ qualifyingForm ∧ noticeOrDirection
+
+/-- Section 64(2) permits the specified evidence where calling the available
+maker would cause undue expense or delay, or is not reasonably practicable. -/
+def civilAvailableException64Two (civil previous firstHand available qualifyingForm
+    undueExpense undueDelay impracticable noticeOrDirection : Prop) : Prop :=
+  civil ∧ previous ∧ firstHand ∧ available ∧ qualifyingForm ∧
+  (undueExpense ∨ undueDelay ∨ impracticable) ∧ noticeOrDirection
+
+/-- Section 64(3) is a separate route for evidence given by the called maker
+or a person who perceived the representation being made. -/
+def civilCalledException64Three (civil previous firstHand available calledOrToBeCalled
+    givenByMakerOrPerceiver : Prop) : Prop :=
+  civil ∧ previous ∧ firstHand ∧ available ∧ calledOrToBeCalled ∧ givenByMakerOrPerceiver
+
+/-- Section 64(4) restricts tender of a document to which subsection (3)
+applies until examination in chief concludes, unless leave is given. -/
+def documentTenderTiming64 (documentUnderThree chiefConcluded leave : Prop) : Prop :=
+  ¬ documentUnderThree ∨ chiefConcluded ∨ leave
+
+/-- Section 68(1)–(2) requires a timely written objection stating grounds to
+each other party after a notice disclosing the specified reason. -/
+def validObjection68 (civil noticeDisclosesSpecifiedReason within21Days
+    written eachOtherParty groundsStated : Prop) : Prop :=
+  civil ∧ noticeDisclosesSpecifiedReason ∧ within21Days ∧ written ∧ eachOtherParty ∧ groundsStated
+
+/-- Section 68(4) permits a costs order for an unreasonable objection. The
+finding does not itself make an order or exclude the evidence. -/
+def mayOrderCosts68 (objectionUnderSection unreasonable : Prop) : Prop :=
+  objectionUnderSection ∧ unreasonable
+
 /-- Section 135 permits refusal when the specified danger substantially outweighs value. -/
 def mayRefuseUnder135 (substantiallyOutweighedByUnfairPrejudiceMisleadingConfusingOrWaste : Prop) : Prop :=
   substantiallyOutweighedByUnfairPrejudiceMisleadingConfusingOrWaste
@@ -158,5 +212,22 @@ theorem inferenceRequiresReasonableness (item question : Prop) :
 theorem permissionAloneDoesNotEstablishAdmission (otherwise : Prop) :
     mayFindRelevantUnder57 True True False True ∧ ¬ admissibleUnder56 False otherwise := by
   exact ⟨⟨True.intro, True.intro, Or.inr True.intro⟩, fun h => h.1⟩
+
+theorem noNoticeNeedsDirection (applied covers terms : Prop) :
+    noticeOrDirectionUnder67 False True applied covers terms → terms := by
+  simp [noticeOrDirectionUnder67]
+
+theorem section64TwoNeedsNotice (c p f a form expense delay impracticable : Prop) :
+    ¬ civilAvailableException64Two c p f a form expense delay impracticable False := by
+  simp [civilAvailableException64Two]
+
+theorem section64ThreeHasSeparateRoute :
+    civilCalledException64Three True True True True True True ∧
+    ¬ civilAvailableException64Two True True True True True True False False False := by
+  simp [civilCalledException64Three, civilAvailableException64Two]
+
+theorem earlyDocumentNeedsLeave (applies : Prop) (h : applies) :
+    ¬ documentTenderTiming64 applies False False := by
+  simp [documentTenderTiming64, h]
 
 end LeanAuLaw.NorthernTerritory.EvidenceAct2011

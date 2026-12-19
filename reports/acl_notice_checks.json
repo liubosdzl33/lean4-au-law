@@ -1,0 +1,36 @@
+{
+  "evidence_sha256": "7f46d219be4fd8db4547fc669484a861fa41d280ebd956dacfba30b4b1bf88ce",
+  "specs_sha256": {
+    "acl_notice_124.json": "14fb7a2b32da3166e33e371d596a080207a27f0b370ee859b03bea1b267c6c2f",
+    "acl_notice_125.json": "28be99ebf4fa671e979b2e57a50d4c5272d8f2bb10225233395f8c98291a5158",
+    "acl_notice_126.json": "99269fae0a25037397c00ad7d942988a83ddf3163d9bbd8d17a02a973cf1484f",
+    "acl_notice_127.json": "b85041f77798021233fd2b3cbd33e3d9b948a973c1d1dec204a8f44613742169",
+    "acl_notice_128.json": "7dc6946950e403cb08001a8d56b51e87f948ad89ff796bb639b06038ce4aa736"
+  },
+  "model_sha256": "8f2f60b3e80e9803aed52d5715a920591c18f20acc8529f2747d1ee3d8084034",
+  "generated_sha256": "ee19760417ac50630ab527e60143e38a6ad72e9186a5b084982ca26a669c9210",
+  "cases": {
+    "applies": 4,
+    "repair_complies": 8,
+    "replacement_complies": 32,
+    "costs_compliant": 16,
+    "cost_duty": 2,
+    "overseas_duty": 4,
+    "notice_contents": 512,
+    "asap": 4,
+    "copy": 16,
+    "replacement": 16,
+    "compliance_duty": 8,
+    "supply_bar": 32,
+    "causation": 32,
+    "voluntary_applies": 128,
+    "voluntary_minister_notice": 16,
+    "voluntary_publish": 4,
+    "voluntary_overseas_duty": 4,
+    "voluntary_asap": 4,
+    "voluntary_copy": 8,
+    "voluntary_notice_contents": 512
+  },
+  "assignments": 1362,
+  "limits": "Selected ACL sections 124–128. Notice terms, legal findings, dates and costs are supplied."
+}

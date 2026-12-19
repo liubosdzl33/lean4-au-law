@@ -1,0 +1,143 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "127",
+  "provision_key": "v3:cf5c0eab6e39f89a2f1721e884197c9f242f43f9c1a5c08cc5ded0ce8a018d7e",
+  "provision_sha256": "1a4a51082a6411baf00108890b5000b21ab3d14ccefcbf995d8bc866b5cbae95",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "127": {
+      "start": 0,
+      "end": 1336,
+      "sha256": "1a4a51082a6411baf00108890b5000b21ab3d14ccefcbf995d8bc866b5cbae95"
+    },
+    "127(1)": {
+      "start": 35,
+      "end": 305,
+      "sha256": "09f6fa06f55558fc820fbcf2db7c9ad14fb9de59f5e3375dcf21b7ca28078fb6"
+    },
+    "127(2)": {
+      "start": 306,
+      "end": 782,
+      "sha256": "ce7e5d98aab1d8b5cde9e469c001c0a2c84851d520aac85830787a28e22ab7bf"
+    },
+    "127(3)": {
+      "start": 783,
+      "end": 1336,
+      "sha256": "f7acae2cc85166aa306b0dff89cf6a5c490201f12a99ede52317cfa5527a60f6"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_notice_compliance_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeInForce",
+        "requiresPerson",
+        "personIsRegulator"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeInForce"
+          },
+          {
+            "var": "requiresPerson"
+          },
+          {
+            "not": {
+              "var": "personIsRegulator"
+            }
+          }
+        ]
+      },
+      "review_note": "A person other than the regulator required to act under an in-force recall notice must comply.",
+      "passage_ids": [
+        "127(1)"
+      ]
+    },
+    {
+      "id": "acl_notice_supply_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tradeSupply",
+        "noticeInForce",
+        "sameKind",
+        "identifiesDefectOrDanger",
+        "goodsContainIt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "noticeInForce"
+          },
+          {
+            "var": "sameKind"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "identifiesDefectOrDanger"
+                }
+              },
+              {
+                "var": "goodsContainIt"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Trade supply is prohibited for the relevant kind, limited to goods containing the identified defect or characteristic if one is identified.",
+      "passage_ids": [
+        "127(2)"
+      ]
+    },
+    {
+      "id": "acl_notice_causation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "contravenesOneOrTwo",
+        "otherPersonLoss",
+        "defectOrDanger",
+        "foreseeableUse",
+        "informationContraryNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contravenesOneOrTwo"
+          },
+          {
+            "var": "otherPersonLoss"
+          },
+          {
+            "or": [
+              {
+                "var": "defectOrDanger"
+              },
+              {
+                "var": "foreseeableUse"
+              },
+              {
+                "var": "informationContraryNotice"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The other person’s loss from a specified cause is deemed caused by the contravention.",
+      "passage_ids": [
+        "127(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "125",
+  "provision_key": "v3:cc35f44ac85170a635da2d2fad3675926efc45d4a2107fb26362265e19c03c2b",
+  "provision_sha256": "24e7f00fbcd321a68789ac20273d3cec62a27eb1f79b7ebd43d3587a9cad213c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "125": {
+      "start": 0,
+      "end": 1407,
+      "sha256": "24e7f00fbcd321a68789ac20273d3cec62a27eb1f79b7ebd43d3587a9cad213c"
+    },
+    "125(1)": {
+      "start": 102,
+      "end": 369,
+      "sha256": "908601794e1d35bfc8cb115e0e74e6b97fdef4b8c4f7d15edac619d42cc38299"
+    },
+    "125(2)": {
+      "start": 370,
+      "end": 984,
+      "sha256": "371b5997a010883d2c4b877c7f9f5b5ca405300d915e43a6a6f93429ac08cc58"
+    },
+    "125(3)": {
+      "start": 985,
+      "end": 1129,
+      "sha256": "8f141d62d5a9cdda0ed745667521f9ea5abdf8adb72e5fd2e1d74c4610e2c8ee"
+    },
+    "125(4)": {
+      "start": 1130,
+      "end": 1407,
+      "sha256": "4cbd0762c690391b84ce1ffc008d2c4bf94bf70e4f745b8e71e53f3f8dc33675"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_notice_overseas_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "recalledAsRequired",
+        "suppliedOutsideAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recalledAsRequired"
+          },
+          {
+            "var": "suppliedOutsideAustralia"
+          }
+        ]
+      },
+      "review_note": "A past or present supplier to a person outside Australia must give that person written notice when the goods are recalled as required.",
+      "passage_ids": [
+        "125(1)"
+      ]
+    },
+    {
+      "id": "acl_notice_notice_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "statesRecall",
+        "hasDefectOrDanger",
+        "describesDefectOrDanger",
+        "dangerousForeseeableUse",
+        "describesCircumstances",
+        "standardNoncompliance",
+        "describesNoncompliance",
+        "banInForce",
+        "statesBan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statesRecall"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasDefectOrDanger"
+                }
+              },
+              {
+                "var": "describesDefectOrDanger"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "dangerousForeseeableUse"
+                }
+              },
+              {
+                "var": "describesCircumstances"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "standardNoncompliance"
+                }
+              },
+              {
+                "var": "describesNoncompliance"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "banInForce"
+                }
+              },
+              {
+                "var": "statesBan"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The overseas notice states recall and includes each applicable category of information.",
+      "passage_ids": [
+        "125(2)"
+      ]
+    },
+    {
+      "id": "acl_notice_asap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "noticeDuty",
+        "asSoonPracticableAfterSupply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "noticeDuty"
+            }
+          },
+          {
+            "var": "asSoonPracticableAfterSupply"
+          }
+        ]
+      },
+      "review_note": "The notice must be given as soon as practicable after the overseas supply.",
+      "passage_ids": [
+        "125(3)"
+      ]
+    },
+    {
+      "id": "acl_notice_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "noticeDuty",
+        "copyGiven",
+        "toIssuingMinister",
+        "withinTenDays"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "noticeDuty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "copyGiven"
+              },
+              {
+                "var": "toIssuingMinister"
+              },
+              {
+                "var": "withinTenDays"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A required notice must be copied to the responsible Minister who issued the recall within ten days after giving it.",
+      "passage_ids": [
+        "125(4)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "pins": {
+    "base_sha256": "ea7ea6851d2e5e29667aeb062ee61e128502a4bfd349f40b23b2fe35c431a8aa",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "phi4:latest",
+    "spec_sha256": {
+      "124": "14fb7a2b32da3166e33e371d596a080207a27f0b370ee859b03bea1b267c6c2f",
+      "127": "b85041f77798021233fd2b3cbd33e3d9b948a973c1d1dec204a8f44613742169"
+    }
+  },
+  "attempts": {
+    "124_3": [
+      {
+        "candidate": {
+          "name": "replacement_complies",
+          "meaning": "true means the replacement complies with subsection 3",
+          "inputs": [
+            "similar_goods",
+            "identified_defect_or_danger",
+            "defect_or_danger_absent",
+            "standard_in_force",
+            "standard_compliant"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "similar_goods",
+                "value": true
+              },
+              {
+                "input": "identified_defect_or_danger",
+                "value": false
+              },
+              {
+                "input": "identified_defect_or_danger",
+                "value": true
+              },
+              {
+                "input": "defect_or_danger_absent",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "standard_in_force",
+                "value": false
+              },
+              {
+                "input": "standard_in_force",
+                "value": true
+              },
+              {
+                "input": "standard_compliant",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "Does not model the requirement that the supplier must undertake to replace the goods",
+            "Does not model the recall notice as a separate input"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 23834.35,
+          "prompt_sha256": "14b40de90bdc0adfd2dd1bbc55430510a142d8c1b65c37251300afb354d607c0",
+          "prompt_variant": "boolean-line-enum-v1",
+          "prompt_tokens": 636,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 211,
+          "load_duration_ns": 8464867098,
+          "input_vocabulary": [
+            "similar_goods",
+            "identified_defect_or_danger",
+            "defect_or_danger_absent",
+            "standard_in_force",
+            "standard_compliant"
+          ]
+        },
+        "error": "unknown or repeated input, or non-Boolean literal"
+      },
+      {
+        "candidate": {
+          "name": "replacement_complies",
+          "meaning": "true means the replacement complies with subsection 3",
+          "inputs": [
+            "similar_goods",
+            "identified_defect_or_danger",
+            "defect_or_danger_absent",
+            "standard_in_force",
+            "standard_compliant"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "similar_goods",
+                "value": true
+              },
+              {
+                "input": "identified_defect_or_danger",
+                "value": false
+              },
+              {
+                "input": "defect_or_danger_absent",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "similar_goods",
+                "value": true
+              },
+              {
+                "input": "identified_defect_or_danger",
+                "value": true
+              },
+              {
+                "input": "defect_or_danger_absent",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "similar_goods",
+                "value": true
+              },
+              {
+                "input": "standard_in_force",
+                "value": false
+              },
+              {
+                "input": "standard_compliant",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "similar_goods",
+                "value": true
+              },
+              {
+                "input": "standard_in_force",
+                "value": true
+              },
+              {
+                "input": "standard_compliant",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "Does not model the requirement that the supplier must undertake to replace the goods",
+            "Does not model the recall notice as a separate input"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 24127.11,
+          "prompt_sha256": "5d29defbea49f6ffd33aa718bae577e111ec185f802c4b0723ad94ad983c1c32",
+          "prompt_variant": "boolean-line-enum-v1",
+          "prompt_tokens": 658,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 277,
+          "load_duration_ns": 4085328105,
+          "input_vocabulary": [
+            "similar_goods",
+            "identified_defect_or_danger",
+            "defect_or_danger_absent",
+            "standard_in_force",
+            "standard_compliant"
+          ]
+        },
+        "error": "input does not affect the predicate: identified_defect_or_danger"
+      }
+    ],
+    "127_2": [
+      {
+        "candidate": {
+          "name": "supply_bar",
+          "meaning": "true means supply is prohibited",
+          "inputs": [
+            "in_trade_commerce",
+            "notice_in_force",
+            "same_kind"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "in_trade_commerce",
+                "value": true
+              },
+              {
+                "input": "notice_in_force",
+                "value": true
+              },
+              {
+                "input": "same_kind",
+                "value": true
+              },
+              {
+                "input": "identifies_defect_or_danger",
+                "value": true
+              },
+              {
+                "input": "goods_contain_it",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "in_trade_commerce",
+                "value": true
+              },
+              {
+                "input": "notice_in_force",
+                "value": true
+              },
+              {
+                "input": "same_kind",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "does not model the pecuniary penalty",
+            "does not model the note about contravention"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 21123.18,
+          "prompt_sha256": "792860e81ddccca680b94d3b473134991790e96f472dbb83f33b30abab187d90",
+          "prompt_variant": "boolean-line-enum-v1",
+          "prompt_tokens": 648,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 235,
+          "load_duration_ns": 4083438553,
+          "input_vocabulary": [
+            "in_trade_commerce",
+            "notice_in_force",
+            "same_kind",
+            "identifies_defect_or_danger",
+            "goods_contain_it"
+          ]
+        },
+        "error": "unknown or repeated input, or non-Boolean literal"
+      },
+      {
+        "candidate": {
+          "name": "supply_bar",
+          "meaning": "true means supply is prohibited",
+          "inputs": [
+            "in_trade_commerce",
+            "notice_in_force",
+            "same_kind",
+            "identifies_defect_or_danger",
+            "goods_contain_it"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "in_trade_commerce",
+                "value": true
+              },
+              {
+                "input": "notice_in_force",
+                "value": true
+              },
+              {
+                "input": "same_kind",
+                "value": true
+              },
+              {
+                "input": "identifies_defect_or_danger",
+                "value": true
+              },
+              {
+                "input": "goods_contain_it",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "in_trade_commerce",
+                "value": true
+              },
+              {
+                "input": "notice_in_force",
+                "value": true
+              },
+              {
+                "input": "same_kind",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "does not model the pecuniary penalty",
+            "does not model the note about contravention"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 21627.85,
+          "prompt_sha256": "5b4d35a7601d021956bfe8fd327e3f6ff5d36c195f4baf9a9812738b17c4fdc0",
+          "prompt_variant": "boolean-line-enum-v1",
+          "prompt_tokens": 665,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 242,
+          "load_duration_ns": 4069725011,
+          "input_vocabulary": [
+            "in_trade_commerce",
+            "notice_in_force",
+            "same_kind",
+            "identifies_defect_or_danger",
+            "goods_contain_it"
+          ]
+        },
+        "error": "input does not affect the predicate: identifies_defect_or_danger"
+      }
+    ]
+  },
+  "limits": "Unreviewed proposals. Original disagreements remain recorded."
+}

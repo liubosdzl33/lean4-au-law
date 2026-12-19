@@ -13108,6 +13108,480 @@ theorem acl_recall_refund_reduction_depends_on_attributableToUse :
 theorem acl_recall_refund_reduction_rejecting_assignment :
     acl_recall_refund_reduction false false false false false = false := rfl
 
+/- Reviewed on 2026-12-19. Section 124 applies to a recall notice requiring a supplier action of the kind in section 123(1)(c).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 124 Obligations of a supplier in relation to a recall notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5fdccdce49efc050c7ca09a5732ed61d656bcb249a4603a4a59946d9e33a2b71. -/
+def acl_notice_applies (recallNotice requiresSupplierAction : Bool) : Bool :=
+  (recallNotice && requiresSupplierAction)
+theorem acl_notice_applies_satisfying_assignment :
+    acl_notice_applies true true = true := rfl
+theorem acl_notice_applies_depends_on_recallNotice :
+    (acl_notice_applies false true = false) ∧
+      acl_notice_applies true true = true := by constructor <;> rfl
+theorem acl_notice_applies_depends_on_requiresSupplierAction :
+    (acl_notice_applies true false = false) ∧
+      acl_notice_applies true true = true := by constructor <;> rfl
+theorem acl_notice_applies_rejecting_assignment :
+    acl_notice_applies false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a repair undertaking, identified defects must be remedied and any in-force safety standard met.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 124 Obligations of a supplier in relation to a recall notice / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5fdccdce49efc050c7ca09a5732ed61d656bcb249a4603a4a59946d9e33a2b71. -/
+def acl_notice_repair_complies (identifiedDefectsRemedied standardInForce standardCompliant : Bool) : Bool :=
+  (identifiedDefectsRemedied && ((!standardInForce) || standardCompliant))
+theorem acl_notice_repair_complies_satisfying_assignment :
+    acl_notice_repair_complies true false false = true := rfl
+theorem acl_notice_repair_complies_depends_on_identifiedDefectsRemedied :
+    (acl_notice_repair_complies false false false = false) ∧
+      acl_notice_repair_complies true false false = true := by constructor <;> rfl
+theorem acl_notice_repair_complies_depends_on_standardInForce :
+    (acl_notice_repair_complies true false false = true) ∧
+      acl_notice_repair_complies true true false = false := by constructor <;> rfl
+theorem acl_notice_repair_complies_depends_on_standardCompliant :
+    (acl_notice_repair_complies true true false = false) ∧
+      acl_notice_repair_complies true true true = true := by constructor <;> rfl
+theorem acl_notice_repair_complies_rejecting_assignment :
+    acl_notice_repair_complies false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A replacement must be similar, lack the identified defect or characteristic where applicable, and comply with an in-force standard.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 124 Obligations of a supplier in relation to a recall notice / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5fdccdce49efc050c7ca09a5732ed61d656bcb249a4603a4a59946d9e33a2b71. -/
+def acl_notice_replacement_complies (similarGoods identifiedDefectOrDanger defectOrDangerAbsent standardInForce standardCompliant : Bool) : Bool :=
+  (similarGoods && ((!identifiedDefectOrDanger) || defectOrDangerAbsent) && ((!standardInForce) || standardCompliant))
+theorem acl_notice_replacement_complies_satisfying_assignment :
+    acl_notice_replacement_complies true false false false false = true := rfl
+theorem acl_notice_replacement_complies_depends_on_similarGoods :
+    (acl_notice_replacement_complies false false false false false = false) ∧
+      acl_notice_replacement_complies true false false false false = true := by constructor <;> rfl
+theorem acl_notice_replacement_complies_depends_on_identifiedDefectOrDanger :
+    (acl_notice_replacement_complies true false false false false = true) ∧
+      acl_notice_replacement_complies true true false false false = false := by constructor <;> rfl
+theorem acl_notice_replacement_complies_depends_on_defectOrDangerAbsent :
+    (acl_notice_replacement_complies true true false false false = false) ∧
+      acl_notice_replacement_complies true true true false false = true := by constructor <;> rfl
+theorem acl_notice_replacement_complies_depends_on_standardInForce :
+    (acl_notice_replacement_complies true false false false false = true) ∧
+      acl_notice_replacement_complies true false false true false = false := by constructor <;> rfl
+theorem acl_notice_replacement_complies_depends_on_standardCompliant :
+    (acl_notice_replacement_complies true false false true false = false) ∧
+      acl_notice_replacement_complies true false false true true = true := by constructor <;> rfl
+theorem acl_notice_replacement_complies_rejecting_assignment :
+    acl_notice_replacement_complies false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a repair or replacement undertaking the supplier pays the costs, including any necessary transport.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 124 Obligations of a supplier in relation to a recall notice / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5fdccdce49efc050c7ca09a5732ed61d656bcb249a4603a4a59946d9e33a2b71. -/
+def acl_notice_costs_compliant (supplierUndertakesRepairOrReplacement supplierPaysCosts necessaryTransportRequired necessaryTransportPaid : Bool) : Bool :=
+  ((!supplierUndertakesRepairOrReplacement) || (supplierPaysCosts && ((!necessaryTransportRequired) || necessaryTransportPaid)))
+theorem acl_notice_costs_compliant_satisfying_assignment :
+    acl_notice_costs_compliant false false false false = true := rfl
+theorem acl_notice_costs_compliant_depends_on_supplierUndertakesRepairOrReplacement :
+    (acl_notice_costs_compliant false false false false = true) ∧
+      acl_notice_costs_compliant true false false false = false := by constructor <;> rfl
+theorem acl_notice_costs_compliant_depends_on_supplierPaysCosts :
+    (acl_notice_costs_compliant true false false false = false) ∧
+      acl_notice_costs_compliant true true false false = true := by constructor <;> rfl
+theorem acl_notice_costs_compliant_depends_on_necessaryTransportRequired :
+    (acl_notice_costs_compliant true true false false = true) ∧
+      acl_notice_costs_compliant true true true false = false := by constructor <;> rfl
+theorem acl_notice_costs_compliant_depends_on_necessaryTransportPaid :
+    (acl_notice_costs_compliant true true true false = false) ∧
+      acl_notice_costs_compliant true true true true = true := by constructor <;> rfl
+theorem acl_notice_costs_compliant_rejecting_assignment :
+    acl_notice_costs_compliant true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A repair or replacement undertaking triggers the supplier cost duty.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 124 Obligations of a supplier in relation to a recall notice / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5fdccdce49efc050c7ca09a5732ed61d656bcb249a4603a4a59946d9e33a2b71. -/
+def acl_notice_cost_duty (supplierUndertakesRepairOrReplacement : Bool) : Bool :=
+  supplierUndertakesRepairOrReplacement
+theorem acl_notice_cost_duty_satisfying_assignment :
+    acl_notice_cost_duty true = true := rfl
+theorem acl_notice_cost_duty_depends_on_supplierUndertakesRepairOrReplacement :
+    (acl_notice_cost_duty false = false) ∧
+      acl_notice_cost_duty true = true := by constructor <;> rfl
+theorem acl_notice_cost_duty_rejecting_assignment :
+    acl_notice_cost_duty false = false := rfl
+
+/- Reviewed on 2026-12-19. A past or present supplier to a person outside Australia must give that person written notice when the goods are recalled as required.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 125 Notification by persons who supply consumer goods outside Australia if there is compulsory recall / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 24e7f00fbcd321a68789ac20273d3cec62a27eb1f79b7ebd43d3587a9cad213c. -/
+def acl_notice_overseas_duty (recalledAsRequired suppliedOutsideAustralia : Bool) : Bool :=
+  (recalledAsRequired && suppliedOutsideAustralia)
+theorem acl_notice_overseas_duty_satisfying_assignment :
+    acl_notice_overseas_duty true true = true := rfl
+theorem acl_notice_overseas_duty_depends_on_recalledAsRequired :
+    (acl_notice_overseas_duty false true = false) ∧
+      acl_notice_overseas_duty true true = true := by constructor <;> rfl
+theorem acl_notice_overseas_duty_depends_on_suppliedOutsideAustralia :
+    (acl_notice_overseas_duty true false = false) ∧
+      acl_notice_overseas_duty true true = true := by constructor <;> rfl
+theorem acl_notice_overseas_duty_rejecting_assignment :
+    acl_notice_overseas_duty false false = false := rfl
+
+/- Reviewed on 2026-12-19. The overseas notice states recall and includes each applicable category of information.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 125 Notification by persons who supply consumer goods outside Australia if there is compulsory recall / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 24e7f00fbcd321a68789ac20273d3cec62a27eb1f79b7ebd43d3587a9cad213c. -/
+def acl_notice_notice_contents (statesRecall hasDefectOrDanger describesDefectOrDanger dangerousForeseeableUse describesCircumstances standardNoncompliance describesNoncompliance banInForce statesBan : Bool) : Bool :=
+  (statesRecall && ((!hasDefectOrDanger) || describesDefectOrDanger) && ((!dangerousForeseeableUse) || describesCircumstances) && ((!standardNoncompliance) || describesNoncompliance) && ((!banInForce) || statesBan))
+theorem acl_notice_notice_contents_satisfying_assignment :
+    acl_notice_notice_contents true false false false false false false false false = true := rfl
+theorem acl_notice_notice_contents_depends_on_statesRecall :
+    (acl_notice_notice_contents false false false false false false false false false = false) ∧
+      acl_notice_notice_contents true false false false false false false false false = true := by constructor <;> rfl
+theorem acl_notice_notice_contents_depends_on_hasDefectOrDanger :
+    (acl_notice_notice_contents true false false false false false false false false = true) ∧
+      acl_notice_notice_contents true true false false false false false false false = false := by constructor <;> rfl
+theorem acl_notice_notice_contents_depends_on_describesDefectOrDanger :
+    (acl_notice_notice_contents true true false false false false false false false = false) ∧
+      acl_notice_notice_contents true true true false false false false false false = true := by constructor <;> rfl
+theorem acl_notice_notice_contents_depends_on_dangerousForeseeableUse :
+    (acl_notice_notice_contents true false false false false false false false false = true) ∧
+      acl_notice_notice_contents true false false true false false false false false = false := by constructor <;> rfl
+theorem acl_notice_notice_contents_depends_on_describesCircumstances :
+    (acl_notice_notice_contents true false false true false false false false false = false) ∧
+      acl_notice_notice_contents true false false true true false false false false = true := by constructor <;> rfl
+theorem acl_notice_notice_contents_depends_on_standardNoncompliance :
+    (acl_notice_notice_contents true false false false false false false false false = true) ∧
+      acl_notice_notice_contents true false false false false true false false false = false := by constructor <;> rfl
+theorem acl_notice_notice_contents_depends_on_describesNoncompliance :
+    (acl_notice_notice_contents true false false false false true false false false = false) ∧
+      acl_notice_notice_contents true false false false false true true false false = true := by constructor <;> rfl
+theorem acl_notice_notice_contents_depends_on_banInForce :
+    (acl_notice_notice_contents true false false false false false false false false = true) ∧
+      acl_notice_notice_contents true false false false false false false true false = false := by constructor <;> rfl
+theorem acl_notice_notice_contents_depends_on_statesBan :
+    (acl_notice_notice_contents true false false false false false false true false = false) ∧
+      acl_notice_notice_contents true false false false false false false true true = true := by constructor <;> rfl
+theorem acl_notice_notice_contents_rejecting_assignment :
+    acl_notice_notice_contents false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice must be given as soon as practicable after the overseas supply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 125 Notification by persons who supply consumer goods outside Australia if there is compulsory recall / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 24e7f00fbcd321a68789ac20273d3cec62a27eb1f79b7ebd43d3587a9cad213c. -/
+def acl_notice_asap (noticeDuty asSoonPracticableAfterSupply : Bool) : Bool :=
+  ((!noticeDuty) || asSoonPracticableAfterSupply)
+theorem acl_notice_asap_satisfying_assignment :
+    acl_notice_asap false false = true := rfl
+theorem acl_notice_asap_depends_on_noticeDuty :
+    (acl_notice_asap false false = true) ∧
+      acl_notice_asap true false = false := by constructor <;> rfl
+theorem acl_notice_asap_depends_on_asSoonPracticableAfterSupply :
+    (acl_notice_asap true false = false) ∧
+      acl_notice_asap true true = true := by constructor <;> rfl
+theorem acl_notice_asap_rejecting_assignment :
+    acl_notice_asap true false = false := rfl
+
+/- Reviewed on 2026-12-19. A required notice must be copied to the responsible Minister who issued the recall within ten days after giving it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 125 Notification by persons who supply consumer goods outside Australia if there is compulsory recall / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 24e7f00fbcd321a68789ac20273d3cec62a27eb1f79b7ebd43d3587a9cad213c. -/
+def acl_notice_copy (noticeDuty copyGiven toIssuingMinister withinTenDays : Bool) : Bool :=
+  ((!noticeDuty) || (copyGiven && toIssuingMinister && withinTenDays))
+theorem acl_notice_copy_satisfying_assignment :
+    acl_notice_copy false false false false = true := rfl
+theorem acl_notice_copy_depends_on_noticeDuty :
+    (acl_notice_copy false false false false = true) ∧
+      acl_notice_copy true false false false = false := by constructor <;> rfl
+theorem acl_notice_copy_depends_on_copyGiven :
+    (acl_notice_copy true false true true = false) ∧
+      acl_notice_copy true true true true = true := by constructor <;> rfl
+theorem acl_notice_copy_depends_on_toIssuingMinister :
+    (acl_notice_copy true true false true = false) ∧
+      acl_notice_copy true true true true = true := by constructor <;> rfl
+theorem acl_notice_copy_depends_on_withinTenDays :
+    (acl_notice_copy true true true false = false) ∧
+      acl_notice_copy true true true true = true := by constructor <;> rfl
+theorem acl_notice_copy_rejecting_assignment :
+    acl_notice_copy true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The original notice ceases to the extent of the overlapping goods immediately before the Commonwealth notice is issued.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 126 Interaction of multiple recall notices.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3b667350748731538926262aa5019b98a9dc559207fe54327780851a52be0b76. -/
+def acl_notice_replacement (originalNonCommonwealth originalInForce commonwealthIssues sameOrIncluding : Bool) : Bool :=
+  (originalNonCommonwealth && originalInForce && commonwealthIssues && sameOrIncluding)
+theorem acl_notice_replacement_satisfying_assignment :
+    acl_notice_replacement true true true true = true := rfl
+theorem acl_notice_replacement_depends_on_originalNonCommonwealth :
+    (acl_notice_replacement false true true true = false) ∧
+      acl_notice_replacement true true true true = true := by constructor <;> rfl
+theorem acl_notice_replacement_depends_on_originalInForce :
+    (acl_notice_replacement true false true true = false) ∧
+      acl_notice_replacement true true true true = true := by constructor <;> rfl
+theorem acl_notice_replacement_depends_on_commonwealthIssues :
+    (acl_notice_replacement true true false true = false) ∧
+      acl_notice_replacement true true true true = true := by constructor <;> rfl
+theorem acl_notice_replacement_depends_on_sameOrIncluding :
+    (acl_notice_replacement true true true false = false) ∧
+      acl_notice_replacement true true true true = true := by constructor <;> rfl
+theorem acl_notice_replacement_rejecting_assignment :
+    acl_notice_replacement false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A person other than the regulator required to act under an in-force recall notice must comply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 127 Compliance with recall notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a4a51082a6411baf00108890b5000b21ab3d14ccefcbf995d8bc866b5cbae95. -/
+def acl_notice_compliance_duty (noticeInForce requiresPerson personIsRegulator : Bool) : Bool :=
+  (noticeInForce && requiresPerson && (!personIsRegulator))
+theorem acl_notice_compliance_duty_satisfying_assignment :
+    acl_notice_compliance_duty true true false = true := rfl
+theorem acl_notice_compliance_duty_depends_on_noticeInForce :
+    (acl_notice_compliance_duty false true false = false) ∧
+      acl_notice_compliance_duty true true false = true := by constructor <;> rfl
+theorem acl_notice_compliance_duty_depends_on_requiresPerson :
+    (acl_notice_compliance_duty true false false = false) ∧
+      acl_notice_compliance_duty true true false = true := by constructor <;> rfl
+theorem acl_notice_compliance_duty_depends_on_personIsRegulator :
+    (acl_notice_compliance_duty true true false = true) ∧
+      acl_notice_compliance_duty true true true = false := by constructor <;> rfl
+theorem acl_notice_compliance_duty_rejecting_assignment :
+    acl_notice_compliance_duty false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Trade supply is prohibited for the relevant kind, limited to goods containing the identified defect or characteristic if one is identified.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 127 Compliance with recall notices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a4a51082a6411baf00108890b5000b21ab3d14ccefcbf995d8bc866b5cbae95. -/
+def acl_notice_supply_bar (tradeSupply noticeInForce sameKind identifiesDefectOrDanger goodsContainIt : Bool) : Bool :=
+  (tradeSupply && noticeInForce && sameKind && ((!identifiesDefectOrDanger) || goodsContainIt))
+theorem acl_notice_supply_bar_satisfying_assignment :
+    acl_notice_supply_bar true true true false false = true := rfl
+theorem acl_notice_supply_bar_depends_on_tradeSupply :
+    (acl_notice_supply_bar false true true false false = false) ∧
+      acl_notice_supply_bar true true true false false = true := by constructor <;> rfl
+theorem acl_notice_supply_bar_depends_on_noticeInForce :
+    (acl_notice_supply_bar true false true false false = false) ∧
+      acl_notice_supply_bar true true true false false = true := by constructor <;> rfl
+theorem acl_notice_supply_bar_depends_on_sameKind :
+    (acl_notice_supply_bar true true false false false = false) ∧
+      acl_notice_supply_bar true true true false false = true := by constructor <;> rfl
+theorem acl_notice_supply_bar_depends_on_identifiesDefectOrDanger :
+    (acl_notice_supply_bar true true true false false = true) ∧
+      acl_notice_supply_bar true true true true false = false := by constructor <;> rfl
+theorem acl_notice_supply_bar_depends_on_goodsContainIt :
+    (acl_notice_supply_bar true true true true false = false) ∧
+      acl_notice_supply_bar true true true true true = true := by constructor <;> rfl
+theorem acl_notice_supply_bar_rejecting_assignment :
+    acl_notice_supply_bar false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The other person’s loss from a specified cause is deemed caused by the contravention.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 127 Compliance with recall notices / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a4a51082a6411baf00108890b5000b21ab3d14ccefcbf995d8bc866b5cbae95. -/
+def acl_notice_causation (contravenesOneOrTwo otherPersonLoss defectOrDanger foreseeableUse informationContraryNotice : Bool) : Bool :=
+  (contravenesOneOrTwo && otherPersonLoss && (defectOrDanger || foreseeableUse || informationContraryNotice))
+theorem acl_notice_causation_satisfying_assignment :
+    acl_notice_causation true true false false true = true := rfl
+theorem acl_notice_causation_depends_on_contravenesOneOrTwo :
+    (acl_notice_causation false true false false true = false) ∧
+      acl_notice_causation true true false false true = true := by constructor <;> rfl
+theorem acl_notice_causation_depends_on_otherPersonLoss :
+    (acl_notice_causation true false false false true = false) ∧
+      acl_notice_causation true true false false true = true := by constructor <;> rfl
+theorem acl_notice_causation_depends_on_defectOrDanger :
+    (acl_notice_causation true true false false false = false) ∧
+      acl_notice_causation true true true false false = true := by constructor <;> rfl
+theorem acl_notice_causation_depends_on_foreseeableUse :
+    (acl_notice_causation true true false false false = false) ∧
+      acl_notice_causation true true false true false = true := by constructor <;> rfl
+theorem acl_notice_causation_depends_on_informationContraryNotice :
+    (acl_notice_causation true true false false false = false) ∧
+      acl_notice_causation true true false false true = true := by constructor <;> rfl
+theorem acl_notice_causation_rejecting_assignment :
+    acl_notice_causation false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Voluntary recall action for any listed ground triggers the section, including likely noncompliance with an in-force standard.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Voluntary recall of consumer goods / section 128 Notification requirements for a voluntary recall of consumer goods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7eca53208d26bd4255be2c73030e56433c76027e9de67c9af135df02d4252302. -/
+def acl_notice_voluntary_applies (voluntaryRecall injuryRisk foreseeableUseRisk standardInForce noncompliant likelyNoncompliant banInForce : Bool) : Bool :=
+  (voluntaryRecall && (injuryRisk || foreseeableUseRisk || (standardInForce && (noncompliant || likelyNoncompliant)) || banInForce))
+theorem acl_notice_voluntary_applies_satisfying_assignment :
+    acl_notice_voluntary_applies true false false false false false true = true := rfl
+theorem acl_notice_voluntary_applies_depends_on_voluntaryRecall :
+    (acl_notice_voluntary_applies false false false false false false true = false) ∧
+      acl_notice_voluntary_applies true false false false false false true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_applies_depends_on_injuryRisk :
+    (acl_notice_voluntary_applies true false false false false false false = false) ∧
+      acl_notice_voluntary_applies true true false false false false false = true := by constructor <;> rfl
+theorem acl_notice_voluntary_applies_depends_on_foreseeableUseRisk :
+    (acl_notice_voluntary_applies true false false false false false false = false) ∧
+      acl_notice_voluntary_applies true false true false false false false = true := by constructor <;> rfl
+theorem acl_notice_voluntary_applies_depends_on_standardInForce :
+    (acl_notice_voluntary_applies true false false false false true false = false) ∧
+      acl_notice_voluntary_applies true false false true false true false = true := by constructor <;> rfl
+theorem acl_notice_voluntary_applies_depends_on_noncompliant :
+    (acl_notice_voluntary_applies true false false true false false false = false) ∧
+      acl_notice_voluntary_applies true false false true true false false = true := by constructor <;> rfl
+theorem acl_notice_voluntary_applies_depends_on_likelyNoncompliant :
+    (acl_notice_voluntary_applies true false false true false false false = false) ∧
+      acl_notice_voluntary_applies true false false true false true false = true := by constructor <;> rfl
+theorem acl_notice_voluntary_applies_depends_on_banInForce :
+    (acl_notice_voluntary_applies true false false false false false false = false) ∧
+      acl_notice_voluntary_applies true false false false false false true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_applies_rejecting_assignment :
+    acl_notice_voluntary_applies false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A person to whom the section applies must give the Commonwealth Minister a compliant written notice within two days after action.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Voluntary recall of consumer goods / section 128 Notification requirements for a voluntary recall of consumer goods / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7eca53208d26bd4255be2c73030e56433c76027e9de67c9af135df02d4252302. -/
+def acl_notice_voluntary_minister_notice (sectionApplies writtenNotice compliantNotice withinTwoDays : Bool) : Bool :=
+  (sectionApplies && writtenNotice && compliantNotice && withinTwoDays)
+theorem acl_notice_voluntary_minister_notice_satisfying_assignment :
+    acl_notice_voluntary_minister_notice true true true true = true := rfl
+theorem acl_notice_voluntary_minister_notice_depends_on_sectionApplies :
+    (acl_notice_voluntary_minister_notice false true true true = false) ∧
+      acl_notice_voluntary_minister_notice true true true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_minister_notice_depends_on_writtenNotice :
+    (acl_notice_voluntary_minister_notice true false true true = false) ∧
+      acl_notice_voluntary_minister_notice true true true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_minister_notice_depends_on_compliantNotice :
+    (acl_notice_voluntary_minister_notice true true false true = false) ∧
+      acl_notice_voluntary_minister_notice true true true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_minister_notice_depends_on_withinTwoDays :
+    (acl_notice_voluntary_minister_notice true true true false = false) ∧
+      acl_notice_voluntary_minister_notice true true true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_minister_notice_rejecting_assignment :
+    acl_notice_voluntary_minister_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Commonwealth Minister may publish a copy of the notice on the internet.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Voluntary recall of consumer goods / section 128 Notification requirements for a voluntary recall of consumer goods / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7eca53208d26bd4255be2c73030e56433c76027e9de67c9af135df02d4252302. -/
+def acl_notice_voluntary_publish (commonwealthMinister noticeUnderTwo : Bool) : Bool :=
+  (commonwealthMinister && noticeUnderTwo)
+theorem acl_notice_voluntary_publish_satisfying_assignment :
+    acl_notice_voluntary_publish true true = true := rfl
+theorem acl_notice_voluntary_publish_depends_on_commonwealthMinister :
+    (acl_notice_voluntary_publish false true = false) ∧
+      acl_notice_voluntary_publish true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_publish_depends_on_noticeUnderTwo :
+    (acl_notice_voluntary_publish true false = false) ∧
+      acl_notice_voluntary_publish true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_publish_rejecting_assignment :
+    acl_notice_voluntary_publish false false = false := rfl
+
+/- Reviewed on 2026-12-19. A past or present supplier to another person outside Australia must give that person a compliant written notice.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Voluntary recall of consumer goods / section 128 Notification requirements for a voluntary recall of consumer goods / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7eca53208d26bd4255be2c73030e56433c76027e9de67c9af135df02d4252302. -/
+def acl_notice_voluntary_overseas_duty (sectionApplies suppliedOutsideAustralia : Bool) : Bool :=
+  (sectionApplies && suppliedOutsideAustralia)
+theorem acl_notice_voluntary_overseas_duty_satisfying_assignment :
+    acl_notice_voluntary_overseas_duty true true = true := rfl
+theorem acl_notice_voluntary_overseas_duty_depends_on_sectionApplies :
+    (acl_notice_voluntary_overseas_duty false true = false) ∧
+      acl_notice_voluntary_overseas_duty true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_overseas_duty_depends_on_suppliedOutsideAustralia :
+    (acl_notice_voluntary_overseas_duty true false = false) ∧
+      acl_notice_voluntary_overseas_duty true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_overseas_duty_rejecting_assignment :
+    acl_notice_voluntary_overseas_duty false false = false := rfl
+
+/- Reviewed on 2026-12-19. The overseas notice is due as soon as practicable after supply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Voluntary recall of consumer goods / section 128 Notification requirements for a voluntary recall of consumer goods / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7eca53208d26bd4255be2c73030e56433c76027e9de67c9af135df02d4252302. -/
+def acl_notice_voluntary_asap (noticeDuty asSoonPracticableAfterSupply : Bool) : Bool :=
+  ((!noticeDuty) || asSoonPracticableAfterSupply)
+theorem acl_notice_voluntary_asap_satisfying_assignment :
+    acl_notice_voluntary_asap false false = true := rfl
+theorem acl_notice_voluntary_asap_depends_on_noticeDuty :
+    (acl_notice_voluntary_asap false false = true) ∧
+      acl_notice_voluntary_asap true false = false := by constructor <;> rfl
+theorem acl_notice_voluntary_asap_depends_on_asSoonPracticableAfterSupply :
+    (acl_notice_voluntary_asap true false = false) ∧
+      acl_notice_voluntary_asap true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_asap_rejecting_assignment :
+    acl_notice_voluntary_asap true false = false := rfl
+
+/- Reviewed on 2026-12-19. A copy of the required overseas notice must be given to the Commonwealth Minister within ten days after giving it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Voluntary recall of consumer goods / section 128 Notification requirements for a voluntary recall of consumer goods / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7eca53208d26bd4255be2c73030e56433c76027e9de67c9af135df02d4252302. -/
+def acl_notice_voluntary_copy (noticeDuty copyToCommonwealthMinister withinTenDays : Bool) : Bool :=
+  ((!noticeDuty) || (copyToCommonwealthMinister && withinTenDays))
+theorem acl_notice_voluntary_copy_satisfying_assignment :
+    acl_notice_voluntary_copy false false false = true := rfl
+theorem acl_notice_voluntary_copy_depends_on_noticeDuty :
+    (acl_notice_voluntary_copy false false false = true) ∧
+      acl_notice_voluntary_copy true false false = false := by constructor <;> rfl
+theorem acl_notice_voluntary_copy_depends_on_copyToCommonwealthMinister :
+    (acl_notice_voluntary_copy true false true = false) ∧
+      acl_notice_voluntary_copy true true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_copy_depends_on_withinTenDays :
+    (acl_notice_voluntary_copy true true false = false) ∧
+      acl_notice_voluntary_copy true true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_copy_rejecting_assignment :
+    acl_notice_voluntary_copy true false false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice states recall and includes the applicable information, including likely noncompliance.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Voluntary recall of consumer goods / section 128 Notification requirements for a voluntary recall of consumer goods / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7eca53208d26bd4255be2c73030e56433c76027e9de67c9af135df02d4252302. -/
+def acl_notice_voluntary_notice_contents (statesRecall hasDefectOrDanger describesDefectOrDanger dangerousForeseeableUse describesCircumstances standardNoncompliantOrLikely describesNoncomplianceOrLikely banInForce statesBan : Bool) : Bool :=
+  (statesRecall && ((!hasDefectOrDanger) || describesDefectOrDanger) && ((!dangerousForeseeableUse) || describesCircumstances) && ((!standardNoncompliantOrLikely) || describesNoncomplianceOrLikely) && ((!banInForce) || statesBan))
+theorem acl_notice_voluntary_notice_contents_satisfying_assignment :
+    acl_notice_voluntary_notice_contents true false false false false false false false false = true := rfl
+theorem acl_notice_voluntary_notice_contents_depends_on_statesRecall :
+    (acl_notice_voluntary_notice_contents false false false false false false false false false = false) ∧
+      acl_notice_voluntary_notice_contents true false false false false false false false false = true := by constructor <;> rfl
+theorem acl_notice_voluntary_notice_contents_depends_on_hasDefectOrDanger :
+    (acl_notice_voluntary_notice_contents true false false false false false false false false = true) ∧
+      acl_notice_voluntary_notice_contents true true false false false false false false false = false := by constructor <;> rfl
+theorem acl_notice_voluntary_notice_contents_depends_on_describesDefectOrDanger :
+    (acl_notice_voluntary_notice_contents true true false false false false false false false = false) ∧
+      acl_notice_voluntary_notice_contents true true true false false false false false false = true := by constructor <;> rfl
+theorem acl_notice_voluntary_notice_contents_depends_on_dangerousForeseeableUse :
+    (acl_notice_voluntary_notice_contents true false false false false false false false false = true) ∧
+      acl_notice_voluntary_notice_contents true false false true false false false false false = false := by constructor <;> rfl
+theorem acl_notice_voluntary_notice_contents_depends_on_describesCircumstances :
+    (acl_notice_voluntary_notice_contents true false false true false false false false false = false) ∧
+      acl_notice_voluntary_notice_contents true false false true true false false false false = true := by constructor <;> rfl
+theorem acl_notice_voluntary_notice_contents_depends_on_standardNoncompliantOrLikely :
+    (acl_notice_voluntary_notice_contents true false false false false false false false false = true) ∧
+      acl_notice_voluntary_notice_contents true false false false false true false false false = false := by constructor <;> rfl
+theorem acl_notice_voluntary_notice_contents_depends_on_describesNoncomplianceOrLikely :
+    (acl_notice_voluntary_notice_contents true false false false false true false false false = false) ∧
+      acl_notice_voluntary_notice_contents true false false false false true true false false = true := by constructor <;> rfl
+theorem acl_notice_voluntary_notice_contents_depends_on_banInForce :
+    (acl_notice_voluntary_notice_contents true false false false false false false false false = true) ∧
+      acl_notice_voluntary_notice_contents true false false false false false false true false = false := by constructor <;> rfl
+theorem acl_notice_voluntary_notice_contents_depends_on_statesBan :
+    (acl_notice_voluntary_notice_contents true false false false false false false true false = false) ∧
+      acl_notice_voluntary_notice_contents true false false false false false false true true = true := by constructor <;> rfl
+theorem acl_notice_voluntary_notice_contents_rejecting_assignment :
+    acl_notice_voluntary_notice_contents false false false false false false false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -20715,5 +21189,245 @@ theorem acl_recall_refund_reduction_input_assignments_are_distinct : (booleanAss
 theorem acl_recall_refund_reduction_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem acl_recall_refund_reduction_truth_table_true_count : booleanTrueCount acl_recall_refund_reduction_truth_table = 1 := by decide
 theorem acl_recall_refund_reduction_truth_table_false_count : booleanFalseCount acl_recall_refund_reduction_truth_table = 31 := by decide
+
+def acl_notice_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recallNotice, requiresSupplierAction] =>
+        acl_notice_applies recallNotice requiresSupplierAction
+    | _ => false)
+theorem acl_notice_applies_truth_table_row_count : acl_notice_applies_truth_table.length = 4 := by simp [acl_notice_applies_truth_table, booleanAssignments_length]
+theorem acl_notice_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_notice_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_notice_applies_truth_table_true_count : booleanTrueCount acl_notice_applies_truth_table = 1 := by decide
+theorem acl_notice_applies_truth_table_false_count : booleanFalseCount acl_notice_applies_truth_table = 3 := by decide
+
+def acl_notice_repair_complies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [identifiedDefectsRemedied, standardInForce, standardCompliant] =>
+        acl_notice_repair_complies identifiedDefectsRemedied standardInForce standardCompliant
+    | _ => false)
+theorem acl_notice_repair_complies_truth_table_row_count : acl_notice_repair_complies_truth_table.length = 8 := by simp [acl_notice_repair_complies_truth_table, booleanAssignments_length]
+theorem acl_notice_repair_complies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_notice_repair_complies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_notice_repair_complies_truth_table_true_count : booleanTrueCount acl_notice_repair_complies_truth_table = 3 := by decide
+theorem acl_notice_repair_complies_truth_table_false_count : booleanFalseCount acl_notice_repair_complies_truth_table = 5 := by decide
+
+def acl_notice_replacement_complies_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [similarGoods, identifiedDefectOrDanger, defectOrDangerAbsent, standardInForce, standardCompliant] =>
+        acl_notice_replacement_complies similarGoods identifiedDefectOrDanger defectOrDangerAbsent standardInForce standardCompliant
+    | _ => false)
+theorem acl_notice_replacement_complies_truth_table_row_count : acl_notice_replacement_complies_truth_table.length = 32 := by simp [acl_notice_replacement_complies_truth_table, booleanAssignments_length]
+theorem acl_notice_replacement_complies_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_notice_replacement_complies_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_notice_replacement_complies_truth_table_true_count : booleanTrueCount acl_notice_replacement_complies_truth_table = 9 := by decide
+theorem acl_notice_replacement_complies_truth_table_false_count : booleanFalseCount acl_notice_replacement_complies_truth_table = 23 := by decide
+
+def acl_notice_costs_compliant_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supplierUndertakesRepairOrReplacement, supplierPaysCosts, necessaryTransportRequired, necessaryTransportPaid] =>
+        acl_notice_costs_compliant supplierUndertakesRepairOrReplacement supplierPaysCosts necessaryTransportRequired necessaryTransportPaid
+    | _ => false)
+theorem acl_notice_costs_compliant_truth_table_row_count : acl_notice_costs_compliant_truth_table.length = 16 := by simp [acl_notice_costs_compliant_truth_table, booleanAssignments_length]
+theorem acl_notice_costs_compliant_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_notice_costs_compliant_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_notice_costs_compliant_truth_table_true_count : booleanTrueCount acl_notice_costs_compliant_truth_table = 11 := by decide
+theorem acl_notice_costs_compliant_truth_table_false_count : booleanFalseCount acl_notice_costs_compliant_truth_table = 5 := by decide
+
+def acl_notice_cost_duty_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [supplierUndertakesRepairOrReplacement] =>
+        acl_notice_cost_duty supplierUndertakesRepairOrReplacement
+    | _ => false)
+theorem acl_notice_cost_duty_truth_table_row_count : acl_notice_cost_duty_truth_table.length = 2 := by simp [acl_notice_cost_duty_truth_table, booleanAssignments_length]
+theorem acl_notice_cost_duty_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_notice_cost_duty_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_notice_cost_duty_truth_table_true_count : booleanTrueCount acl_notice_cost_duty_truth_table = 1 := by decide
+theorem acl_notice_cost_duty_truth_table_false_count : booleanFalseCount acl_notice_cost_duty_truth_table = 1 := by decide
+
+def acl_notice_overseas_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recalledAsRequired, suppliedOutsideAustralia] =>
+        acl_notice_overseas_duty recalledAsRequired suppliedOutsideAustralia
+    | _ => false)
+theorem acl_notice_overseas_duty_truth_table_row_count : acl_notice_overseas_duty_truth_table.length = 4 := by simp [acl_notice_overseas_duty_truth_table, booleanAssignments_length]
+theorem acl_notice_overseas_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_notice_overseas_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_notice_overseas_duty_truth_table_true_count : booleanTrueCount acl_notice_overseas_duty_truth_table = 1 := by decide
+theorem acl_notice_overseas_duty_truth_table_false_count : booleanFalseCount acl_notice_overseas_duty_truth_table = 3 := by decide
+
+def acl_notice_notice_contents_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [statesRecall, hasDefectOrDanger, describesDefectOrDanger, dangerousForeseeableUse, describesCircumstances, standardNoncompliance, describesNoncompliance, banInForce, statesBan] =>
+        acl_notice_notice_contents statesRecall hasDefectOrDanger describesDefectOrDanger dangerousForeseeableUse describesCircumstances standardNoncompliance describesNoncompliance banInForce statesBan
+    | _ => false)
+theorem acl_notice_notice_contents_truth_table_row_count : acl_notice_notice_contents_truth_table.length = 512 := by simp [acl_notice_notice_contents_truth_table, booleanAssignments_length]
+theorem acl_notice_notice_contents_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem acl_notice_notice_contents_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem acl_notice_notice_contents_truth_table_true_count : booleanTrueCount acl_notice_notice_contents_truth_table = 81 := by decide
+theorem acl_notice_notice_contents_truth_table_false_count : booleanFalseCount acl_notice_notice_contents_truth_table = 431 := by decide
+
+def acl_notice_asap_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeDuty, asSoonPracticableAfterSupply] =>
+        acl_notice_asap noticeDuty asSoonPracticableAfterSupply
+    | _ => false)
+theorem acl_notice_asap_truth_table_row_count : acl_notice_asap_truth_table.length = 4 := by simp [acl_notice_asap_truth_table, booleanAssignments_length]
+theorem acl_notice_asap_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_notice_asap_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_notice_asap_truth_table_true_count : booleanTrueCount acl_notice_asap_truth_table = 3 := by decide
+theorem acl_notice_asap_truth_table_false_count : booleanFalseCount acl_notice_asap_truth_table = 1 := by decide
+
+def acl_notice_copy_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [noticeDuty, copyGiven, toIssuingMinister, withinTenDays] =>
+        acl_notice_copy noticeDuty copyGiven toIssuingMinister withinTenDays
+    | _ => false)
+theorem acl_notice_copy_truth_table_row_count : acl_notice_copy_truth_table.length = 16 := by simp [acl_notice_copy_truth_table, booleanAssignments_length]
+theorem acl_notice_copy_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_notice_copy_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_notice_copy_truth_table_true_count : booleanTrueCount acl_notice_copy_truth_table = 9 := by decide
+theorem acl_notice_copy_truth_table_false_count : booleanFalseCount acl_notice_copy_truth_table = 7 := by decide
+
+def acl_notice_replacement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [originalNonCommonwealth, originalInForce, commonwealthIssues, sameOrIncluding] =>
+        acl_notice_replacement originalNonCommonwealth originalInForce commonwealthIssues sameOrIncluding
+    | _ => false)
+theorem acl_notice_replacement_truth_table_row_count : acl_notice_replacement_truth_table.length = 16 := by simp [acl_notice_replacement_truth_table, booleanAssignments_length]
+theorem acl_notice_replacement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_notice_replacement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_notice_replacement_truth_table_true_count : booleanTrueCount acl_notice_replacement_truth_table = 1 := by decide
+theorem acl_notice_replacement_truth_table_false_count : booleanFalseCount acl_notice_replacement_truth_table = 15 := by decide
+
+def acl_notice_compliance_duty_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeInForce, requiresPerson, personIsRegulator] =>
+        acl_notice_compliance_duty noticeInForce requiresPerson personIsRegulator
+    | _ => false)
+theorem acl_notice_compliance_duty_truth_table_row_count : acl_notice_compliance_duty_truth_table.length = 8 := by simp [acl_notice_compliance_duty_truth_table, booleanAssignments_length]
+theorem acl_notice_compliance_duty_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_notice_compliance_duty_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_notice_compliance_duty_truth_table_true_count : booleanTrueCount acl_notice_compliance_duty_truth_table = 1 := by decide
+theorem acl_notice_compliance_duty_truth_table_false_count : booleanFalseCount acl_notice_compliance_duty_truth_table = 7 := by decide
+
+def acl_notice_supply_bar_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, noticeInForce, sameKind, identifiesDefectOrDanger, goodsContainIt] =>
+        acl_notice_supply_bar tradeSupply noticeInForce sameKind identifiesDefectOrDanger goodsContainIt
+    | _ => false)
+theorem acl_notice_supply_bar_truth_table_row_count : acl_notice_supply_bar_truth_table.length = 32 := by simp [acl_notice_supply_bar_truth_table, booleanAssignments_length]
+theorem acl_notice_supply_bar_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_notice_supply_bar_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_notice_supply_bar_truth_table_true_count : booleanTrueCount acl_notice_supply_bar_truth_table = 3 := by decide
+theorem acl_notice_supply_bar_truth_table_false_count : booleanFalseCount acl_notice_supply_bar_truth_table = 29 := by decide
+
+def acl_notice_causation_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [contravenesOneOrTwo, otherPersonLoss, defectOrDanger, foreseeableUse, informationContraryNotice] =>
+        acl_notice_causation contravenesOneOrTwo otherPersonLoss defectOrDanger foreseeableUse informationContraryNotice
+    | _ => false)
+theorem acl_notice_causation_truth_table_row_count : acl_notice_causation_truth_table.length = 32 := by simp [acl_notice_causation_truth_table, booleanAssignments_length]
+theorem acl_notice_causation_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_notice_causation_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_notice_causation_truth_table_true_count : booleanTrueCount acl_notice_causation_truth_table = 7 := by decide
+theorem acl_notice_causation_truth_table_false_count : booleanFalseCount acl_notice_causation_truth_table = 25 := by decide
+
+def acl_notice_voluntary_applies_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [voluntaryRecall, injuryRisk, foreseeableUseRisk, standardInForce, noncompliant, likelyNoncompliant, banInForce] =>
+        acl_notice_voluntary_applies voluntaryRecall injuryRisk foreseeableUseRisk standardInForce noncompliant likelyNoncompliant banInForce
+    | _ => false)
+theorem acl_notice_voluntary_applies_truth_table_row_count : acl_notice_voluntary_applies_truth_table.length = 128 := by simp [acl_notice_voluntary_applies_truth_table, booleanAssignments_length]
+theorem acl_notice_voluntary_applies_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_notice_voluntary_applies_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_notice_voluntary_applies_truth_table_true_count : booleanTrueCount acl_notice_voluntary_applies_truth_table = 59 := by decide
+theorem acl_notice_voluntary_applies_truth_table_false_count : booleanFalseCount acl_notice_voluntary_applies_truth_table = 69 := by decide
+
+def acl_notice_voluntary_minister_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, writtenNotice, compliantNotice, withinTwoDays] =>
+        acl_notice_voluntary_minister_notice sectionApplies writtenNotice compliantNotice withinTwoDays
+    | _ => false)
+theorem acl_notice_voluntary_minister_notice_truth_table_row_count : acl_notice_voluntary_minister_notice_truth_table.length = 16 := by simp [acl_notice_voluntary_minister_notice_truth_table, booleanAssignments_length]
+theorem acl_notice_voluntary_minister_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_notice_voluntary_minister_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_notice_voluntary_minister_notice_truth_table_true_count : booleanTrueCount acl_notice_voluntary_minister_notice_truth_table = 1 := by decide
+theorem acl_notice_voluntary_minister_notice_truth_table_false_count : booleanFalseCount acl_notice_voluntary_minister_notice_truth_table = 15 := by decide
+
+def acl_notice_voluntary_publish_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commonwealthMinister, noticeUnderTwo] =>
+        acl_notice_voluntary_publish commonwealthMinister noticeUnderTwo
+    | _ => false)
+theorem acl_notice_voluntary_publish_truth_table_row_count : acl_notice_voluntary_publish_truth_table.length = 4 := by simp [acl_notice_voluntary_publish_truth_table, booleanAssignments_length]
+theorem acl_notice_voluntary_publish_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_notice_voluntary_publish_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_notice_voluntary_publish_truth_table_true_count : booleanTrueCount acl_notice_voluntary_publish_truth_table = 1 := by decide
+theorem acl_notice_voluntary_publish_truth_table_false_count : booleanFalseCount acl_notice_voluntary_publish_truth_table = 3 := by decide
+
+def acl_notice_voluntary_overseas_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, suppliedOutsideAustralia] =>
+        acl_notice_voluntary_overseas_duty sectionApplies suppliedOutsideAustralia
+    | _ => false)
+theorem acl_notice_voluntary_overseas_duty_truth_table_row_count : acl_notice_voluntary_overseas_duty_truth_table.length = 4 := by simp [acl_notice_voluntary_overseas_duty_truth_table, booleanAssignments_length]
+theorem acl_notice_voluntary_overseas_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_notice_voluntary_overseas_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_notice_voluntary_overseas_duty_truth_table_true_count : booleanTrueCount acl_notice_voluntary_overseas_duty_truth_table = 1 := by decide
+theorem acl_notice_voluntary_overseas_duty_truth_table_false_count : booleanFalseCount acl_notice_voluntary_overseas_duty_truth_table = 3 := by decide
+
+def acl_notice_voluntary_asap_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeDuty, asSoonPracticableAfterSupply] =>
+        acl_notice_voluntary_asap noticeDuty asSoonPracticableAfterSupply
+    | _ => false)
+theorem acl_notice_voluntary_asap_truth_table_row_count : acl_notice_voluntary_asap_truth_table.length = 4 := by simp [acl_notice_voluntary_asap_truth_table, booleanAssignments_length]
+theorem acl_notice_voluntary_asap_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_notice_voluntary_asap_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_notice_voluntary_asap_truth_table_true_count : booleanTrueCount acl_notice_voluntary_asap_truth_table = 3 := by decide
+theorem acl_notice_voluntary_asap_truth_table_false_count : booleanFalseCount acl_notice_voluntary_asap_truth_table = 1 := by decide
+
+def acl_notice_voluntary_copy_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeDuty, copyToCommonwealthMinister, withinTenDays] =>
+        acl_notice_voluntary_copy noticeDuty copyToCommonwealthMinister withinTenDays
+    | _ => false)
+theorem acl_notice_voluntary_copy_truth_table_row_count : acl_notice_voluntary_copy_truth_table.length = 8 := by simp [acl_notice_voluntary_copy_truth_table, booleanAssignments_length]
+theorem acl_notice_voluntary_copy_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_notice_voluntary_copy_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_notice_voluntary_copy_truth_table_true_count : booleanTrueCount acl_notice_voluntary_copy_truth_table = 5 := by decide
+theorem acl_notice_voluntary_copy_truth_table_false_count : booleanFalseCount acl_notice_voluntary_copy_truth_table = 3 := by decide
+
+def acl_notice_voluntary_notice_contents_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [statesRecall, hasDefectOrDanger, describesDefectOrDanger, dangerousForeseeableUse, describesCircumstances, standardNoncompliantOrLikely, describesNoncomplianceOrLikely, banInForce, statesBan] =>
+        acl_notice_voluntary_notice_contents statesRecall hasDefectOrDanger describesDefectOrDanger dangerousForeseeableUse describesCircumstances standardNoncompliantOrLikely describesNoncomplianceOrLikely banInForce statesBan
+    | _ => false)
+theorem acl_notice_voluntary_notice_contents_truth_table_row_count : acl_notice_voluntary_notice_contents_truth_table.length = 512 := by simp [acl_notice_voluntary_notice_contents_truth_table, booleanAssignments_length]
+theorem acl_notice_voluntary_notice_contents_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem acl_notice_voluntary_notice_contents_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem acl_notice_voluntary_notice_contents_truth_table_true_count : booleanTrueCount acl_notice_voluntary_notice_contents_truth_table = 81 := by decide
+theorem acl_notice_voluntary_notice_contents_truth_table_false_count : booleanFalseCount acl_notice_voluntary_notice_contents_truth_table = 431 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

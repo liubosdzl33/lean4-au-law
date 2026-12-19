@@ -1,0 +1,584 @@
+{
+  "pins": {
+    "base_sha256": "ea7ea6851d2e5e29667aeb062ee61e128502a4bfd349f40b23b2fe35c431a8aa",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "spec_sha256": {
+      "124": "14fb7a2b32da3166e33e371d596a080207a27f0b370ee859b03bea1b267c6c2f",
+      "127": "b85041f77798021233fd2b3cbd33e3d9b948a973c1d1dec204a8f44613742169"
+    }
+  },
+  "attempts": {
+    "124_3": [
+      {
+        "candidate": {
+          "name": "replacement_complies",
+          "meaning": "true means the replacement complies with subsection 3",
+          "inputs": [
+            "similar_goods",
+            "identified_defect_or_danger",
+            "defect_or_danger_absent",
+            "standard_in_force",
+            "standard_compliant"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "similar_goods",
+                "value": true
+              },
+              {
+                "input": "identified_defect_or_danger",
+                "value": true
+              },
+              {
+                "input": "defect_or_danger_absent",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "standard_in_force",
+                "value": true
+              },
+              {
+                "input": "standard_compliant",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "Does not model the requirement that the replacement must be similar consumer goods in all cases",
+            "Does not model the requirement that the supplier must undertake to replace the goods",
+            "Does not model the recall notice as a separate input"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2593.44,
+          "prompt_sha256": "14b40de90bdc0adfd2dd1bbc55430510a142d8c1b65c37251300afb354d607c0",
+          "prompt_variant": "boolean-line-enum-v1",
+          "prompt_tokens": 652,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 226,
+          "load_duration_ns": 136999174,
+          "input_vocabulary": [
+            "similar_goods",
+            "identified_defect_or_danger",
+            "defect_or_danger_absent",
+            "standard_in_force",
+            "standard_compliant"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "similar_goods"
+                  },
+                  {
+                    "var": "identified_defect_or_danger"
+                  },
+                  {
+                    "var": "defect_or_danger_absent"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "standard_in_force"
+                  },
+                  {
+                    "var": "standard_compliant"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 400,
+            "sha256": "76252522f76b6e54f0a8ecd0c8d2b0f5ffefed3af657bda753769e1ec0e8a440",
+            "truth_table_rows": 32,
+            "true_rows": 11,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_replacement_complies (arg_similar_goods arg_identified_defect_or_danger arg_defect_or_danger_absent arg_standard_in_force arg_standard_compliant : Bool) : Bool :=\n  ((arg_similar_goods && arg_identified_defect_or_danger && arg_defect_or_danger_absent) || (arg_standard_in_force && arg_standard_compliant))\ntheorem candidate_replacement_complies_has_true_case : candidate_replacement_complies false false false true true = true := by decide\ntheorem candidate_replacement_complies_has_false_case : candidate_replacement_complies false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "cases": 32,
+          "disagreements": 10,
+          "witnesses": [
+            {
+              "inputs": {
+                "similar_goods": false,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": false,
+                "standard_in_force": true,
+                "standard_compliant": true
+              },
+              "draft": true,
+              "model": false
+            },
+            {
+              "inputs": {
+                "similar_goods": false,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": true,
+                "standard_in_force": true,
+                "standard_compliant": true
+              },
+              "draft": true,
+              "model": false
+            },
+            {
+              "inputs": {
+                "similar_goods": false,
+                "identified_defect_or_danger": true,
+                "defect_or_danger_absent": false,
+                "standard_in_force": true,
+                "standard_compliant": true
+              },
+              "draft": true,
+              "model": false
+            },
+            {
+              "inputs": {
+                "similar_goods": false,
+                "identified_defect_or_danger": true,
+                "defect_or_danger_absent": true,
+                "standard_in_force": true,
+                "standard_compliant": true
+              },
+              "draft": true,
+              "model": false
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": false,
+                "standard_in_force": false,
+                "standard_compliant": false
+              },
+              "draft": false,
+              "model": true
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": false,
+                "standard_in_force": false,
+                "standard_compliant": true
+              },
+              "draft": false,
+              "model": true
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": true,
+                "standard_in_force": false,
+                "standard_compliant": false
+              },
+              "draft": false,
+              "model": true
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": true,
+                "standard_in_force": false,
+                "standard_compliant": true
+              },
+              "draft": false,
+              "model": true
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": true,
+                "defect_or_danger_absent": false,
+                "standard_in_force": true,
+                "standard_compliant": true
+              },
+              "draft": true,
+              "model": false
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": true,
+                "defect_or_danger_absent": true,
+                "standard_in_force": true,
+                "standard_compliant": false
+              },
+              "draft": true,
+              "model": false
+            }
+          ]
+        }
+      },
+      {
+        "candidate": {
+          "name": "replacement_complies",
+          "meaning": "true means the replacement complies with subsection 3",
+          "inputs": [
+            "similar_goods",
+            "identified_defect_or_danger",
+            "defect_or_danger_absent",
+            "standard_in_force",
+            "standard_compliant"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "similar_goods",
+                "value": true
+              },
+              {
+                "input": "identified_defect_or_danger",
+                "value": true
+              },
+              {
+                "input": "defect_or_danger_absent",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "standard_in_force",
+                "value": true
+              },
+              {
+                "input": "standard_compliant",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "Does not model the requirement that the replacement must be similar consumer goods in all cases",
+            "Does not model the requirement that the supplier must undertake to replace the goods",
+            "Does not model the recall notice as a separate input"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 3385.45,
+          "prompt_sha256": "9c285aa5ff0fc95415bf247355494209e9823f597c8d95bcda24ab465fd27489",
+          "prompt_variant": "boolean-line-enum-v1",
+          "prompt_tokens": 662,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 226,
+          "load_duration_ns": 140675759,
+          "input_vocabulary": [
+            "similar_goods",
+            "identified_defect_or_danger",
+            "defect_or_danger_absent",
+            "standard_in_force",
+            "standard_compliant"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "similar_goods"
+                  },
+                  {
+                    "var": "identified_defect_or_danger"
+                  },
+                  {
+                    "var": "defect_or_danger_absent"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "standard_in_force"
+                  },
+                  {
+                    "var": "standard_compliant"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 400,
+            "sha256": "76252522f76b6e54f0a8ecd0c8d2b0f5ffefed3af657bda753769e1ec0e8a440",
+            "truth_table_rows": 32,
+            "true_rows": 11,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_replacement_complies (arg_similar_goods arg_identified_defect_or_danger arg_defect_or_danger_absent arg_standard_in_force arg_standard_compliant : Bool) : Bool :=\n  ((arg_similar_goods && arg_identified_defect_or_danger && arg_defect_or_danger_absent) || (arg_standard_in_force && arg_standard_compliant))\ntheorem candidate_replacement_complies_has_true_case : candidate_replacement_complies false false false true true = true := by decide\ntheorem candidate_replacement_complies_has_false_case : candidate_replacement_complies false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "cases": 32,
+          "disagreements": 10,
+          "witnesses": [
+            {
+              "inputs": {
+                "similar_goods": false,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": false,
+                "standard_in_force": true,
+                "standard_compliant": true
+              },
+              "draft": true,
+              "model": false
+            },
+            {
+              "inputs": {
+                "similar_goods": false,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": true,
+                "standard_in_force": true,
+                "standard_compliant": true
+              },
+              "draft": true,
+              "model": false
+            },
+            {
+              "inputs": {
+                "similar_goods": false,
+                "identified_defect_or_danger": true,
+                "defect_or_danger_absent": false,
+                "standard_in_force": true,
+                "standard_compliant": true
+              },
+              "draft": true,
+              "model": false
+            },
+            {
+              "inputs": {
+                "similar_goods": false,
+                "identified_defect_or_danger": true,
+                "defect_or_danger_absent": true,
+                "standard_in_force": true,
+                "standard_compliant": true
+              },
+              "draft": true,
+              "model": false
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": false,
+                "standard_in_force": false,
+                "standard_compliant": false
+              },
+              "draft": false,
+              "model": true
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": false,
+                "standard_in_force": false,
+                "standard_compliant": true
+              },
+              "draft": false,
+              "model": true
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": true,
+                "standard_in_force": false,
+                "standard_compliant": false
+              },
+              "draft": false,
+              "model": true
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": false,
+                "defect_or_danger_absent": true,
+                "standard_in_force": false,
+                "standard_compliant": true
+              },
+              "draft": false,
+              "model": true
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": true,
+                "defect_or_danger_absent": false,
+                "standard_in_force": true,
+                "standard_compliant": true
+              },
+              "draft": true,
+              "model": false
+            },
+            {
+              "inputs": {
+                "similar_goods": true,
+                "identified_defect_or_danger": true,
+                "defect_or_danger_absent": true,
+                "standard_in_force": true,
+                "standard_compliant": false
+              },
+              "draft": true,
+              "model": false
+            }
+          ]
+        }
+      }
+    ],
+    "127_2": [
+      {
+        "candidate": {
+          "name": "supply_bar",
+          "meaning": "true means supply is prohibited",
+          "inputs": [
+            "in_trade_commerce",
+            "notice_in_force",
+            "same_kind",
+            "identifies_defect_or_danger",
+            "goods_contain_it"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "notice_in_force",
+                "value": true
+              },
+              {
+                "input": "same_kind",
+                "value": true
+              },
+              {
+                "input": "identifies_defect_or_danger",
+                "value": true
+              },
+              {
+                "input": "goods_contain_it",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "notice_in_force",
+                "value": true
+              },
+              {
+                "input": "same_kind",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "does not model the pecuniary penalty",
+            "does not model the note about contravention",
+            "does not model the distinction between (a) and (b) in the subsection"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2569.87,
+          "prompt_sha256": "792860e81ddccca680b94d3b473134991790e96f472dbb83f33b30abab187d90",
+          "prompt_variant": "boolean-line-enum-v1",
+          "prompt_tokens": 664,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 194,
+          "load_duration_ns": 137658349,
+          "input_vocabulary": [
+            "in_trade_commerce",
+            "notice_in_force",
+            "same_kind",
+            "identifies_defect_or_danger",
+            "goods_contain_it"
+          ]
+        },
+        "error": "formula must reference every declared input; unused inputs: ['in_trade_commerce']"
+      },
+      {
+        "candidate": {
+          "name": "supply_bar",
+          "meaning": "true means supply is prohibited",
+          "inputs": [
+            "in_trade_commerce",
+            "notice_in_force",
+            "same_kind",
+            "identifies_defect_or_danger",
+            "goods_contain_it"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "notice_in_force",
+                "value": true
+              },
+              {
+                "input": "same_kind",
+                "value": true
+              },
+              {
+                "input": "identifies_defect_or_danger",
+                "value": true
+              },
+              {
+                "input": "goods_contain_it",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "notice_in_force",
+                "value": true
+              },
+              {
+                "input": "same_kind",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "does not model the pecuniary penalty",
+            "does not model the note about contravention",
+            "does not model the distinction between (a) and (b) in the subsection"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2325.12,
+          "prompt_sha256": "b5c6647a8460ca7209443f3ceadb27ed7cb4d13671ad5e292c636d76ac1f734a",
+          "prompt_variant": "boolean-line-enum-v1",
+          "prompt_tokens": 691,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 194,
+          "load_duration_ns": 135191909,
+          "input_vocabulary": [
+            "in_trade_commerce",
+            "notice_in_force",
+            "same_kind",
+            "identifies_defect_or_danger",
+            "goods_contain_it"
+          ]
+        },
+        "error": "formula must reference every declared input; unused inputs: ['in_trade_commerce']"
+      }
+    ]
+  },
+  "limits": "Unreviewed proposals. Original disagreements remain recorded."
+}

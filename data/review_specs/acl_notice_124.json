@@ -1,0 +1,200 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "124",
+  "provision_key": "v3:90ad013d35f19b5780cab04b8f7c4f2eebf86a9784eb3df82d776a966cffdcd1",
+  "provision_sha256": "5fdccdce49efc050c7ca09a5732ed61d656bcb249a4603a4a59946d9e33a2b71",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "124": {
+      "start": 0,
+      "end": 1106,
+      "sha256": "5fdccdce49efc050c7ca09a5732ed61d656bcb249a4603a4a59946d9e33a2b71"
+    },
+    "124(1)": {
+      "start": 61,
+      "end": 202,
+      "sha256": "409513d3bc7360697692cfad8137b4026b74f9d9f27f3fce02538c58e38e774e"
+    },
+    "124(2)": {
+      "start": 203,
+      "end": 486,
+      "sha256": "ca83dd6654548e9242a8b113a8d59a28314fcd3a4114b3c44102e978e9226778"
+    },
+    "124(3)": {
+      "start": 487,
+      "end": 887,
+      "sha256": "76252522f76b6e54f0a8ecd0c8d2b0f5ffefed3af657bda753769e1ec0e8a440"
+    },
+    "124(4)": {
+      "start": 888,
+      "end": 1106,
+      "sha256": "62d1dbdcf2a865924f33e9f2240a6610e42c41797185acadda7843d00cfedbd5"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_notice_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "recallNotice",
+        "requiresSupplierAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recallNotice"
+          },
+          {
+            "var": "requiresSupplierAction"
+          }
+        ]
+      },
+      "review_note": "Section 124 applies to a recall notice requiring a supplier action of the kind in section 123(1)(c).",
+      "passage_ids": [
+        "124(1)"
+      ]
+    },
+    {
+      "id": "acl_notice_repair_complies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "identifiedDefectsRemedied",
+        "standardInForce",
+        "standardCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifiedDefectsRemedied"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "standardInForce"
+                }
+              },
+              {
+                "var": "standardCompliant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a repair undertaking, identified defects must be remedied and any in-force safety standard met.",
+      "passage_ids": [
+        "124(2)"
+      ]
+    },
+    {
+      "id": "acl_notice_replacement_complies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "similarGoods",
+        "identifiedDefectOrDanger",
+        "defectOrDangerAbsent",
+        "standardInForce",
+        "standardCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "similarGoods"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "identifiedDefectOrDanger"
+                }
+              },
+              {
+                "var": "defectOrDangerAbsent"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "standardInForce"
+                }
+              },
+              {
+                "var": "standardCompliant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A replacement must be similar, lack the identified defect or characteristic where applicable, and comply with an in-force standard.",
+      "passage_ids": [
+        "124(3)"
+      ]
+    },
+    {
+      "id": "acl_notice_costs_compliant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "supplierUndertakesRepairOrReplacement",
+        "supplierPaysCosts",
+        "necessaryTransportRequired",
+        "necessaryTransportPaid"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "supplierUndertakesRepairOrReplacement"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "supplierPaysCosts"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "necessaryTransportRequired"
+                    }
+                  },
+                  {
+                    "var": "necessaryTransportPaid"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a repair or replacement undertaking the supplier pays the costs, including any necessary transport.",
+      "passage_ids": [
+        "124(4)"
+      ]
+    },
+    {
+      "id": "acl_notice_cost_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "supplierUndertakesRepairOrReplacement"
+      ],
+      "formula": {
+        "var": "supplierUndertakesRepairOrReplacement"
+      },
+      "review_note": "A repair or replacement undertaking triggers the supplier cost duty.",
+      "passage_ids": [
+        "124(4)"
+      ]
+    }
+  ]
+}

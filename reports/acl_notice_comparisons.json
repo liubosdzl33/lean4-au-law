@@ -1,0 +1,198 @@
+{
+  "drafts_sha256": "ea7ea6851d2e5e29667aeb062ee61e128502a4bfd349f40b23b2fe35c431a8aa",
+  "model_sha256": "8f2f60b3e80e9803aed52d5715a920591c18f20acc8529f2747d1ee3d8084034",
+  "checks_sha256": "91f0978495f2e0ad7973f575b7ae83f7f843ab6f7f6faf73b67a5ec956930beb",
+  "comparisons": [
+    {
+      "section": "124_3",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 10,
+      "witnesses": [
+        {
+          "inputs": {
+            "similar_goods": false,
+            "identified_defect_or_danger": false,
+            "defect_or_danger_absent": false,
+            "standard_in_force": true,
+            "standard_compliant": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "similar_goods": false,
+            "identified_defect_or_danger": false,
+            "defect_or_danger_absent": true,
+            "standard_in_force": true,
+            "standard_compliant": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "similar_goods": false,
+            "identified_defect_or_danger": true,
+            "defect_or_danger_absent": false,
+            "standard_in_force": true,
+            "standard_compliant": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "similar_goods": false,
+            "identified_defect_or_danger": true,
+            "defect_or_danger_absent": true,
+            "standard_in_force": true,
+            "standard_compliant": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "similar_goods": true,
+            "identified_defect_or_danger": false,
+            "defect_or_danger_absent": false,
+            "standard_in_force": false,
+            "standard_compliant": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "similar_goods": true,
+            "identified_defect_or_danger": false,
+            "defect_or_danger_absent": false,
+            "standard_in_force": false,
+            "standard_compliant": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "similar_goods": true,
+            "identified_defect_or_danger": false,
+            "defect_or_danger_absent": true,
+            "standard_in_force": false,
+            "standard_compliant": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "similar_goods": true,
+            "identified_defect_or_danger": false,
+            "defect_or_danger_absent": true,
+            "standard_in_force": false,
+            "standard_compliant": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "similar_goods": true,
+            "identified_defect_or_danger": true,
+            "defect_or_danger_absent": false,
+            "standard_in_force": true,
+            "standard_compliant": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "similar_goods": true,
+            "identified_defect_or_danger": true,
+            "defect_or_danger_absent": true,
+            "standard_in_force": true,
+            "standard_compliant": false
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1459,
+        "generated_tokens": 703,
+        "elapsed_ms": 8864.72,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "125_1",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 762,
+        "generated_tokens": 218,
+        "elapsed_ms": 3174.99,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "127_2",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "in_trade_commerce": true,
+            "notice_in_force": true,
+            "same_kind": true,
+            "identifies_defect_or_danger": false,
+            "goods_contain_it": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "in_trade_commerce": true,
+            "notice_in_force": true,
+            "same_kind": true,
+            "identifies_defect_or_danger": false,
+            "goods_contain_it": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 5,
+        "prompt_tokens": 2663,
+        "generated_tokens": 1196,
+        "elapsed_ms": 17290.15,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "128_1",
+      "status": "compared",
+      "cases": 128,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1685,
+        "generated_tokens": 922,
+        "elapsed_ms": 13104.79,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

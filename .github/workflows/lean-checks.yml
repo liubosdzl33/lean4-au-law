@@ -574,6 +574,15 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/tax_loss_calc.json --output reports/tax_loss_calculation_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/tax_loss_calc_checkpoint.json,reports/candidates/tax_loss_calc --batch reports/tax_loss_calc_retry_checkpoint.json,reports/candidates/tax_loss_calc_retry --output reports/tax_loss_calculation_usage.json --check
           for candidate in reports/candidates/tax_loss_calc/*.lean reports/candidates/tax_loss_calc_retry/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
+      - name: Check consumer recall duties
+        run: |
+          python3 -m tools.check_acl_notice --check --verify-lean
+          python3 -m tools.draft_acl_notice --check --verify-lean
+          python3 -m tools.compare_acl_notice_drafts --check --verify-lean
+          python3 -m tools.refine_acl_notice_drafts --check --verify-lean
+          python3 -m tools.refine_acl_notice_drafts --model phi4:latest --output reports/acl_notice_refinement_phi4.json --check --verify-lean
+          python3 -m tools.compile_reviewed_dnf --rule acl_notice_replacement_complies --rule acl_notice_supply_bar --output reports/acl_notice_compiled_dnf.json --lean-output examples/GeneratedRecallDnf.lean --check --verify-lean
+          lake env lean examples/ConsumerRecallDuties.lean
       - name: Check consumer recalls and recognition
         run: |
           python3 -m tools.check_acl_recall --check --verify-lean

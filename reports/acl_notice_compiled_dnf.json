@@ -1,0 +1,138 @@
+{
+  "rules": [
+    {
+      "id": "acl_notice_replacement_complies",
+      "rule_sha256": "c88d068fcd67debb3d6a124339c1639cfed50f6602a4a6e6eed0d86e4ee07f00",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "124",
+      "provision_key": "v3:90ad013d35f19b5780cab04b8f7c4f2eebf86a9784eb3df82d776a966cffdcd1",
+      "inputs": [
+        "similarGoods",
+        "identifiedDefectOrDanger",
+        "defectOrDangerAbsent",
+        "standardInForce",
+        "standardCompliant"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "similarGoods"
+              },
+              {
+                "var": "defectOrDangerAbsent"
+              },
+              {
+                "var": "standardCompliant"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "similarGoods"
+              },
+              {
+                "not": {
+                  "var": "identifiedDefectOrDanger"
+                }
+              },
+              {
+                "not": {
+                  "var": "standardInForce"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "similarGoods"
+              },
+              {
+                "var": "defectOrDangerAbsent"
+              },
+              {
+                "not": {
+                  "var": "standardInForce"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "similarGoods"
+              },
+              {
+                "not": {
+                  "var": "identifiedDefectOrDanger"
+                }
+              },
+              {
+                "var": "standardCompliant"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 32
+    },
+    {
+      "id": "acl_notice_supply_bar",
+      "rule_sha256": "707d420efbf3997b41bad71f60cfcaca116b2de1bdac6435dfe3b0298bfe8c0f",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "127",
+      "provision_key": "v3:cf5c0eab6e39f89a2f1721e884197c9f242f43f9c1a5c08cc5ded0ce8a018d7e",
+      "inputs": [
+        "tradeSupply",
+        "noticeInForce",
+        "sameKind",
+        "identifiesDefectOrDanger",
+        "goodsContainIt"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "tradeSupply"
+              },
+              {
+                "var": "noticeInForce"
+              },
+              {
+                "var": "sameKind"
+              },
+              {
+                "var": "goodsContainIt"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "tradeSupply"
+              },
+              {
+                "var": "noticeInForce"
+              },
+              {
+                "var": "sameKind"
+              },
+              {
+                "not": {
+                  "var": "identifiesDefectOrDanger"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 32
+    }
+  ],
+  "lean_sha256": "4973024c76ed593d724420e2fe72ce34a9878683547827f7c0e8e744528ad88a",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

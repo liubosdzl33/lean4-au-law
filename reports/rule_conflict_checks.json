@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ce51b03a6ebd0704910b00c252bebb02e5a6f9c1f6d29abdce261d2e0570e1cc",
+  "scenarios_sha256": "0e92a3c8f965dfc59489b6c43cb7a54793f2d986a32e2d687b11518119604417",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -32773,6 +32773,111 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "123",
           "sha256": "27b3da867dbd2ea34ebbe57f5b3694f08548bddb82524083ade191812edcf479"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-regulator-duty",
+      "interpretation": "Section 127(1) excludes the regulator from this compliance duty.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_compliance_duty",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "127",
+          "sha256": "66498d3756261188b036d3b9a38b0758d5b14f0229524b55a30b09d6200330fa"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-identified-mismatch",
+      "interpretation": "Where the notice identifies a defect or characteristic, the supply bar requires that match.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_supply_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "127",
+          "sha256": "707d420efbf3997b41bad71f60cfcaca116b2de1bdac6435dfe3b0298bfe8c0f"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-voluntary-likely-standard",
+      "interpretation": "Likely noncompliance with an in-force standard can trigger voluntary recall notification.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 59,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "action": true,
+          "injury": false,
+          "use": false,
+          "standard": true,
+          "actual": false,
+          "likely": true,
+          "ban": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_voluntary_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "128",
+          "sha256": "0c4b5ced274ab5d031eac5673b2e9e7af571c79f91bc90608bb8dc140a7930cd"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-replacement-no-overlap",
+      "interpretation": "Only overlapping goods are affected by section 126 replacement.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_replacement",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "126",
+          "sha256": "469bc9753995a3910e5ee6100ffffa8f0addfe81d474656dc33d3111822050b3"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-unpaid-transport",
+      "interpretation": "A supplier undertaking cannot satisfy the cost duty while necessary transport remains unpaid.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 11,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_costs_compliant",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "124",
+          "sha256": "65fc295bf76604ee0c891a633ae1ab3ad509336dc0db775e02e3f962f58f4272"
         }
       ]
     }

@@ -53733,6 +53733,233 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 123(4) requires more than twelve months for the specified reduction."
+    },
+    {
+      "id": "acl-notice-regulator-duty",
+      "variables": [
+        "active",
+        "required",
+        "regulator"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_compliance_duty",
+          "inputs": {
+            "noticeInForce": {
+              "var": "active"
+            },
+            "requiresPerson": {
+              "var": "required"
+            },
+            "personIsRegulator": {
+              "var": "regulator"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "regulator"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 127(1) excludes the regulator from this compliance duty."
+    },
+    {
+      "id": "acl-notice-identified-mismatch",
+      "variables": [
+        "trade",
+        "active",
+        "kind",
+        "identified",
+        "contains"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_supply_bar",
+          "inputs": {
+            "tradeSupply": {
+              "var": "trade"
+            },
+            "noticeInForce": {
+              "var": "active"
+            },
+            "sameKind": {
+              "var": "kind"
+            },
+            "identifiesDefectOrDanger": {
+              "var": "identified"
+            },
+            "goodsContainIt": {
+              "var": "contains"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "identified"
+          },
+          {
+            "not": {
+              "var": "contains"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Where the notice identifies a defect or characteristic, the supply bar requires that match."
+    },
+    {
+      "id": "acl-notice-voluntary-likely-standard",
+      "variables": [
+        "action",
+        "injury",
+        "use",
+        "standard",
+        "actual",
+        "likely",
+        "ban"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_voluntary_applies",
+          "inputs": {
+            "voluntaryRecall": {
+              "var": "action"
+            },
+            "injuryRisk": {
+              "var": "injury"
+            },
+            "foreseeableUseRisk": {
+              "var": "use"
+            },
+            "standardInForce": {
+              "var": "standard"
+            },
+            "noncompliant": {
+              "var": "actual"
+            },
+            "likelyNoncompliant": {
+              "var": "likely"
+            },
+            "banInForce": {
+              "var": "ban"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "standard"
+          },
+          {
+            "not": {
+              "var": "actual"
+            }
+          },
+          {
+            "var": "likely"
+          },
+          {
+            "not": {
+              "var": "injury"
+            }
+          },
+          {
+            "not": {
+              "var": "use"
+            }
+          },
+          {
+            "not": {
+              "var": "ban"
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "Likely noncompliance with an in-force standard can trigger voluntary recall notification."
+    },
+    {
+      "id": "acl-notice-replacement-no-overlap",
+      "variables": [
+        "original",
+        "active",
+        "commonwealth",
+        "same"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_replacement",
+          "inputs": {
+            "originalNonCommonwealth": {
+              "var": "original"
+            },
+            "originalInForce": {
+              "var": "active"
+            },
+            "commonwealthIssues": {
+              "var": "commonwealth"
+            },
+            "sameOrIncluding": {
+              "var": "same"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "same"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Only overlapping goods are affected by section 126 replacement."
+    },
+    {
+      "id": "acl-notice-unpaid-transport",
+      "variables": [
+        "undertakes",
+        "pays",
+        "required",
+        "transportPaid"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_costs_compliant",
+          "inputs": {
+            "supplierUndertakesRepairOrReplacement": {
+              "var": "undertakes"
+            },
+            "supplierPaysCosts": {
+              "var": "pays"
+            },
+            "necessaryTransportRequired": {
+              "var": "required"
+            },
+            "necessaryTransportPaid": {
+              "var": "transportPaid"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "undertakes"
+          },
+          {
+            "var": "required"
+          },
+          {
+            "not": {
+              "var": "transportPaid"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A supplier undertaking cannot satisfy the cost duty while necessary transport remains unpaid."
     }
   ]
 }

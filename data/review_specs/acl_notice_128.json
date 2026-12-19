@@ -1,0 +1,319 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "128",
+  "provision_key": "v3:0be9ec715e24f19c701d9e4924cf8f5fe08e60637daba2329eef6f8184a266ef",
+  "provision_sha256": "7eca53208d26bd4255be2c73030e56433c76027e9de67c9af135df02d4252302",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "128": {
+      "start": 0,
+      "end": 2235,
+      "sha256": "7eca53208d26bd4255be2c73030e56433c76027e9de67c9af135df02d4252302"
+    },
+    "128(1)": {
+      "start": 71,
+      "end": 670,
+      "sha256": "f4fc07bc7171596619bb538c665bd646f57fd93db2d3f7fa37bdb9a098b34a0c"
+    },
+    "128(2)": {
+      "start": 671,
+      "end": 894,
+      "sha256": "b0720b025d45da02ab60c87929779e60bc0dc333f1d33724122203b5a2cb1cb6"
+    },
+    "128(3)": {
+      "start": 895,
+      "end": 974,
+      "sha256": "942c28e03ba9efa4d9f1c26dd0dc161872ef81d10c2625034f3cc2e265585ee3"
+    },
+    "128(4)": {
+      "start": 975,
+      "end": 1159,
+      "sha256": "8cce1c8f41adfebc17c1742427eca3e87a16e8586d760b3d2e1aee0b0909da14"
+    },
+    "128(5)": {
+      "start": 1160,
+      "end": 1304,
+      "sha256": "078d7cf621510708e2828efe2d241feeb33c0d374d3eba17de01fae0ef38a04d"
+    },
+    "128(6)": {
+      "start": 1305,
+      "end": 1554,
+      "sha256": "5af371ffc93ee94c9843baa3d2d9305b090f8d3dc05ac1f022906a0bbbbac8b7"
+    },
+    "128(7)": {
+      "start": 1555,
+      "end": 2235,
+      "sha256": "a9ee1c62667107b9672cf861ac619a9f50f9b662c2706cb8148a8cdc93b45375"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_notice_voluntary_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "voluntaryRecall",
+        "injuryRisk",
+        "foreseeableUseRisk",
+        "standardInForce",
+        "noncompliant",
+        "likelyNoncompliant",
+        "banInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "voluntaryRecall"
+          },
+          {
+            "or": [
+              {
+                "var": "injuryRisk"
+              },
+              {
+                "var": "foreseeableUseRisk"
+              },
+              {
+                "and": [
+                  {
+                    "var": "standardInForce"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "noncompliant"
+                      },
+                      {
+                        "var": "likelyNoncompliant"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "banInForce"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Voluntary recall action for any listed ground triggers the section, including likely noncompliance with an in-force standard.",
+      "passage_ids": [
+        "128(1)"
+      ]
+    },
+    {
+      "id": "acl_notice_voluntary_minister_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "writtenNotice",
+        "compliantNotice",
+        "withinTwoDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "compliantNotice"
+          },
+          {
+            "var": "withinTwoDays"
+          }
+        ]
+      },
+      "review_note": "A person to whom the section applies must give the Commonwealth Minister a compliant written notice within two days after action.",
+      "passage_ids": [
+        "128(2)"
+      ]
+    },
+    {
+      "id": "acl_notice_voluntary_publish",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "commonwealthMinister",
+        "noticeUnderTwo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "noticeUnderTwo"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth Minister may publish a copy of the notice on the internet.",
+      "passage_ids": [
+        "128(3)"
+      ]
+    },
+    {
+      "id": "acl_notice_voluntary_overseas_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "sectionApplies",
+        "suppliedOutsideAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "suppliedOutsideAustralia"
+          }
+        ]
+      },
+      "review_note": "A past or present supplier to another person outside Australia must give that person a compliant written notice.",
+      "passage_ids": [
+        "128(4)"
+      ]
+    },
+    {
+      "id": "acl_notice_voluntary_asap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "noticeDuty",
+        "asSoonPracticableAfterSupply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "noticeDuty"
+            }
+          },
+          {
+            "var": "asSoonPracticableAfterSupply"
+          }
+        ]
+      },
+      "review_note": "The overseas notice is due as soon as practicable after supply.",
+      "passage_ids": [
+        "128(5)"
+      ]
+    },
+    {
+      "id": "acl_notice_voluntary_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "noticeDuty",
+        "copyToCommonwealthMinister",
+        "withinTenDays"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "noticeDuty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "copyToCommonwealthMinister"
+              },
+              {
+                "var": "withinTenDays"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A copy of the required overseas notice must be given to the Commonwealth Minister within ten days after giving it.",
+      "passage_ids": [
+        "128(6)"
+      ]
+    },
+    {
+      "id": "acl_notice_voluntary_notice_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "statesRecall",
+        "hasDefectOrDanger",
+        "describesDefectOrDanger",
+        "dangerousForeseeableUse",
+        "describesCircumstances",
+        "standardNoncompliantOrLikely",
+        "describesNoncomplianceOrLikely",
+        "banInForce",
+        "statesBan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statesRecall"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasDefectOrDanger"
+                }
+              },
+              {
+                "var": "describesDefectOrDanger"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "dangerousForeseeableUse"
+                }
+              },
+              {
+                "var": "describesCircumstances"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "standardNoncompliantOrLikely"
+                }
+              },
+              {
+                "var": "describesNoncomplianceOrLikely"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "banInForce"
+                }
+              },
+              {
+                "var": "statesBan"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The notice states recall and includes the applicable information, including likely noncompliance.",
+      "passage_ids": [
+        "128(7)"
+      ]
+    }
+  ]
+}

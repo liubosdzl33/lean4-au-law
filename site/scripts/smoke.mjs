@@ -535,6 +535,14 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem noRepairUndertakingForIdentifiedDanger');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem noRepairUndertakingForIdentifiedDanger/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  const dutiesLink = page.locator('.supplementary-models .text-link').filter({ hasText: 'Recall duties' });
+  assert.equal(await dutiesLink.innerText(), 'Recall duties →');
+  await dutiesLink.click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer recall duties/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem twoDayBoundary');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem twoDayBoundary/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

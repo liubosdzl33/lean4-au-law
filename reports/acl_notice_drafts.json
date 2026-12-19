@@ -1,0 +1,1117 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "124_3": {
+        "task": "When does a replacement comply with subsection 3? Include conditional requirements. Name the rule replacement_complies.",
+        "inputs": [
+          "similar_goods",
+          "identified_defect_or_danger",
+          "defect_or_danger_absent",
+          "standard_in_force",
+          "standard_compliant"
+        ]
+      },
+      "125_1": {
+        "task": "When must an overseas recipient be given written notice? Name the rule overseas_duty.",
+        "inputs": [
+          "recalled_as_required",
+          "supplied_to_person_abroad"
+        ]
+      },
+      "127_2": {
+        "task": "A person supplies goods. State all conditions for prohibition, including whether supply is in trade or commerce and the conditional limit. Name the rule supply_bar.",
+        "inputs": [
+          "in_trade_commerce",
+          "notice_in_force",
+          "same_kind",
+          "identifies_defect_or_danger",
+          "goods_contain_it"
+        ]
+      },
+      "128_1": {
+        "task": "When does this section apply to voluntary recall action? Include the alternative grounds and the condition on the standard. Name the rule voluntary_applies.",
+        "inputs": [
+          "voluntary_recall",
+          "injury_risk",
+          "foreseeable_use_risk",
+          "standard_in_force",
+          "noncompliant",
+          "likely_noncompliant",
+          "ban_in_force"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "124_3": {
+      "binding": {
+        "section": "124",
+        "focus": "3",
+        "start": 487,
+        "end": 888,
+        "sha256": "3717ea78cb30b805e4ccaee7e98d353500400baeb9ca16d00063f2ccbc77e7f9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3295.71,
+            "prompt_sha256": "73806f3760c249cc1ae4f156a3059c55c30254fee3901c0dba359e0868c269c6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 395,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 238,
+            "load_duration_ns": 136996120,
+            "input_vocabulary": [
+              "similar_goods",
+              "identified_defect_or_danger",
+              "defect_or_danger_absent",
+              "standard_in_force",
+              "standard_compliant"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal",
+          "candidate": {
+            "name": "replacement_complies",
+            "meaning": "true means the replacement complies with the conditions in subsection 3",
+            "inputs": [
+              "similar_goods",
+              "identified_defect_or_danger",
+              "standard_in_force",
+              "standard_compliant"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "similar_goods",
+                  "value": true
+                },
+                {
+                  "input": "identified_defect_or_danger",
+                  "value": true
+                },
+                {
+                  "input": "defect_or_danger_absent",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "standard_compliant",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the requirement that the replacement must be 'similar consumer goods' in all cases.",
+              "Does not model the requirement that the supplier must 'undertake to replace' the goods.",
+              "Does not model the relationship between the recall notice and the replacement conditions."
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2619.1,
+            "prompt_sha256": "c4de7ac795ac044b19fb7eff66fca3ef92676ff1c413f700ef5a81536b97184c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 621,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 132136931,
+            "input_vocabulary": [
+              "similar_goods",
+              "identified_defect_or_danger",
+              "defect_or_danger_absent",
+              "standard_in_force",
+              "standard_compliant"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal",
+          "candidate": {
+            "name": "replacement_complies",
+            "meaning": "true means the replacement complies with the conditions in subsection 3",
+            "inputs": [
+              "similar_goods",
+              "identified_defect_or_danger",
+              "standard_in_force",
+              "standard_compliant"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "similar_goods",
+                  "value": true
+                },
+                {
+                  "input": "identified_defect_or_danger",
+                  "value": true
+                },
+                {
+                  "input": "defect_or_danger_absent",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "standard_compliant",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the requirement that the replacement must be 'similar consumer goods' in all cases.",
+              "Does not model the requirement that the supplier must 'undertake to replace' the goods.",
+              "Does not model the relationship between the recall notice and the replacement conditions."
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2949.91,
+            "prompt_sha256": "468c7bea3ceb8ed65ad0cfb4bda48898247c426cf91b336588e60ae1f9e8ad61",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 443,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 236,
+            "load_duration_ns": 278115835,
+            "input_vocabulary": [
+              "similar_goods",
+              "identified_defect_or_danger",
+              "defect_or_danger_absent",
+              "standard_in_force",
+              "standard_compliant"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "replacement_complies",
+        "meaning": "true means the replacement complies with subsection 3",
+        "inputs": [
+          "similar_goods",
+          "identified_defect_or_danger",
+          "defect_or_danger_absent",
+          "standard_in_force",
+          "standard_compliant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "similar_goods",
+              "value": true
+            },
+            {
+              "input": "identified_defect_or_danger",
+              "value": true
+            },
+            {
+              "input": "defect_or_danger_absent",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "standard_in_force",
+              "value": true
+            },
+            {
+              "input": "standard_compliant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the requirement that the replacement must be similar consumer goods in all cases",
+          "Does not model the requirement that the supplier must undertake to replace the goods",
+          "Does not model the recall notice as a separate input"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "similar_goods"
+              },
+              {
+                "var": "identified_defect_or_danger"
+              },
+              {
+                "var": "defect_or_danger_absent"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "standard_in_force"
+              },
+              {
+                "var": "standard_compliant"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 400,
+        "sha256": "76252522f76b6e54f0a8ecd0c8d2b0f5ffefed3af657bda753769e1ec0e8a440",
+        "truth_table_rows": 32,
+        "true_rows": 11,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_replacement_complies (arg_similar_goods arg_identified_defect_or_danger arg_defect_or_danger_absent arg_standard_in_force arg_standard_compliant : Bool) : Bool :=\n  ((arg_similar_goods && arg_identified_defect_or_danger && arg_defect_or_danger_absent) || (arg_standard_in_force && arg_standard_compliant))\ntheorem candidate_replacement_complies_has_true_case : candidate_replacement_complies false false false true true = true := by decide\ntheorem candidate_replacement_complies_has_false_case : candidate_replacement_complies false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "125_1": {
+      "binding": {
+        "section": "125",
+        "focus": "1",
+        "start": 102,
+        "end": 370,
+        "sha256": "d0b8829bb99b11ab42590bcb30faafb91cfed578486c6efd81c6c6e4f11cc101"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1582.04,
+            "prompt_sha256": "517a6d18e1573d4477a8e84fd677f77c4dd59fcae7b9eb25a353908420fede20",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 334,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 104,
+            "load_duration_ns": 142193370,
+            "input_vocabulary": [
+              "recalled_as_required",
+              "supplied_to_person_abroad"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "overseas_duty",
+            "meaning": "true means the person outside Australia must be given written notice",
+            "inputs": [
+              "recalled_as_required"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "recalled_as_required",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "supplied_to_person_abroad"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1592.95,
+            "prompt_sha256": "4b07923f2860657cb5d0dcc4ec8477814a3e5b1d9066956943833eaf83a711c5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 428,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 114,
+            "load_duration_ns": 133961270,
+            "input_vocabulary": [
+              "recalled_as_required",
+              "supplied_to_person_abroad"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "overseas_duty",
+        "meaning": "true means the person outside Australia must be given written notice",
+        "inputs": [
+          "recalled_as_required",
+          "supplied_to_person_abroad"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "recalled_as_required",
+              "value": true
+            },
+            {
+              "input": "supplied_to_person_abroad",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "supplied_to_person_abroad"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "recalled_as_required"
+          },
+          {
+            "var": "supplied_to_person_abroad"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 267,
+        "sha256": "908601794e1d35bfc8cb115e0e74e6b97fdef4b8c4f7d15edac619d42cc38299",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_overseas_duty (arg_recalled_as_required arg_supplied_to_person_abroad : Bool) : Bool :=\n  (arg_recalled_as_required && arg_supplied_to_person_abroad)\ntheorem candidate_overseas_duty_has_true_case : candidate_overseas_duty true true = true := by decide\ntheorem candidate_overseas_duty_has_false_case : candidate_overseas_duty false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "127_2": {
+      "binding": {
+        "section": "127",
+        "focus": "2",
+        "start": 306,
+        "end": 783,
+        "sha256": "33e01d1a2e2d8bd8f23ebfd3109d9b781229a21a07083afc3c5301451c396fd5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3058.29,
+            "prompt_sha256": "c2ebb02ce1b7a3f02a29ab35bfef0a6a01e6102417c3745f51e1356532da115f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 414,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 135854802,
+            "input_vocabulary": [
+              "trade_supply",
+              "notice_in_force",
+              "same_kind",
+              "identifies_defect_or_danger",
+              "goods_contain_it"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "supply_bar",
+            "meaning": "true means the trade supply is prohibited under the recall notice",
+            "inputs": [
+              "notice_in_force",
+              "same_kind",
+              "identifies_defect_or_danger",
+              "goods_contain_it"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_in_force",
+                  "value": true
+                },
+                {
+                  "input": "same_kind",
+                  "value": true
+                },
+                {
+                  "input": "identifies_defect_or_danger",
+                  "value": true
+                },
+                {
+                  "input": "goods_contain_it",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the definition of 'consumer goods' or 'recall notice'.",
+              "Does not model the definition of 'dangerous characteristic' or 'defect'.",
+              "Does not model the definition of 'in trade or commerce'."
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2305.73,
+            "prompt_sha256": "166fb5eb629d1888666d0e64584a750475f8c84b46ad51c5426e02880d399b4a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 613,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 137972746,
+            "input_vocabulary": [
+              "trade_supply",
+              "notice_in_force",
+              "same_kind",
+              "identifies_defect_or_danger",
+              "goods_contain_it"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "supply_bar",
+            "meaning": "true means the trade supply is prohibited under the recall notice",
+            "inputs": [
+              "notice_in_force",
+              "same_kind",
+              "identifies_defect_or_danger",
+              "goods_contain_it"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_in_force",
+                  "value": true
+                },
+                {
+                  "input": "same_kind",
+                  "value": true
+                },
+                {
+                  "input": "identifies_defect_or_danger",
+                  "value": true
+                },
+                {
+                  "input": "goods_contain_it",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the definition of 'consumer goods' or 'recall notice'.",
+              "Does not model the definition of 'dangerous characteristic' or 'defect'.",
+              "Does not model the definition of 'in trade or commerce'."
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4673.5,
+            "prompt_sha256": "7ed75bca4ec295e0c30ea5f352fb3514455b2b41d1003553ac99f131e44078ed",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 459,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 303,
+            "load_duration_ns": 134447231,
+            "input_vocabulary": [
+              "trade_supply",
+              "notice_in_force",
+              "same_kind",
+              "identifies_defect_or_danger",
+              "goods_contain_it"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['trade_supply']",
+          "candidate": {
+            "name": "supply_bar",
+            "meaning": "trade_supply is prohibited when notice_in_force and same_kind and (identifies_defect_or_danger and goods_contain_it) or (not notice_in_force and same_kind and not identifies_defect_or_danger and goods_contain_it)",
+            "inputs": [
+              "trade_supply",
+              "notice_in_force",
+              "same_kind",
+              "identifies_defect_or_danger",
+              "goods_contain_it"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_in_force",
+                  "value": true
+                },
+                {
+                  "input": "same_kind",
+                  "value": true
+                },
+                {
+                  "input": "identifies_defect_or_danger",
+                  "value": true
+                },
+                {
+                  "input": "goods_contain_it",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "notice_in_force",
+                  "value": false
+                },
+                {
+                  "input": "same_kind",
+                  "value": true
+                },
+                {
+                  "input": "identifies_defect_or_danger",
+                  "value": false
+                },
+                {
+                  "input": "goods_contain_it",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the penalty for contravention",
+              "Does not model the 'note' in the source text",
+              "Does not model the 'in trade or commerce' phrase"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3620.24,
+            "prompt_sha256": "ffbc8d35cb40a59deb1da7f6f05965a43eaa7d456d225089c68a7a1cc3b68204",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 705,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 265,
+            "load_duration_ns": 143528834,
+            "input_vocabulary": [
+              "trade_supply",
+              "notice_in_force",
+              "same_kind",
+              "identifies_defect_or_danger",
+              "goods_contain_it"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['trade_supply']",
+          "candidate": {
+            "name": "supply_bar",
+            "meaning": "trade_supply is prohibited when notice_in_force and same_kind and (identifies_defect_or_danger and goods_contain_it) or (notice_in_force is false and same_kind and not identifies_defect_or_danger and goods_contain_it)",
+            "inputs": [
+              "trade_supply",
+              "notice_in_force",
+              "same_kind",
+              "identifies_defect_or_danger",
+              "goods_contain_it"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_in_force",
+                  "value": true
+                },
+                {
+                  "input": "same_kind",
+                  "value": true
+                },
+                {
+                  "input": "identifies_defect_or_danger",
+                  "value": true
+                },
+                {
+                  "input": "goods_contain_it",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "notice_in_force",
+                  "value": false
+                },
+                {
+                  "input": "same_kind",
+                  "value": true
+                },
+                {
+                  "input": "identifies_defect_or_danger",
+                  "value": false
+                },
+                {
+                  "input": "goods_contain_it",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the penalty for contravention",
+              "Does not model the 'note' in the source text",
+              "Does not model the 'in trade or commerce' phrase"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3632.39,
+            "prompt_sha256": "9b28d19ef164b221ea8a3ab1a62492547622969987487579a032a7334a9d6f67",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 472,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 131029179,
+            "input_vocabulary": [
+              "in_trade_commerce",
+              "notice_in_force",
+              "same_kind",
+              "identifies_defect_or_danger",
+              "goods_contain_it"
+            ]
+          }
+        }
+      ],
+      "prior_configuration": {
+        "task": "When is trade supply prohibited under the recall notice? Include the conditional limit. Name the rule supply_bar.",
+        "inputs": [
+          "trade_supply",
+          "notice_in_force",
+          "same_kind",
+          "identifies_defect_or_danger",
+          "goods_contain_it"
+        ]
+      },
+      "candidate": {
+        "name": "supply_bar",
+        "meaning": "true means supply is prohibited",
+        "inputs": [
+          "in_trade_commerce",
+          "notice_in_force",
+          "same_kind",
+          "identifies_defect_or_danger",
+          "goods_contain_it"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "in_trade_commerce",
+              "value": true
+            },
+            {
+              "input": "notice_in_force",
+              "value": true
+            },
+            {
+              "input": "same_kind",
+              "value": true
+            },
+            {
+              "input": "identifies_defect_or_danger",
+              "value": true
+            },
+            {
+              "input": "goods_contain_it",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the pecuniary penalty",
+          "does not model the note about contravention",
+          "does not model the distinction between (a) and (b) in the subsection"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade_commerce"
+          },
+          {
+            "var": "notice_in_force"
+          },
+          {
+            "var": "same_kind"
+          },
+          {
+            "var": "identifies_defect_or_danger"
+          },
+          {
+            "var": "goods_contain_it"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 395,
+        "sha256": "f407970ec24360772aee48f8d3e63a37f2f14782b5fd4a3683d8ca6750aa6c27",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_supply_bar (arg_in_trade_commerce arg_notice_in_force arg_same_kind arg_identifies_defect_or_danger arg_goods_contain_it : Bool) : Bool :=\n  (arg_in_trade_commerce && arg_notice_in_force && arg_same_kind && arg_identifies_defect_or_danger && arg_goods_contain_it)\ntheorem candidate_supply_bar_has_true_case : candidate_supply_bar true true true true true = true := by decide\ntheorem candidate_supply_bar_has_false_case : candidate_supply_bar false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "128_1": {
+      "binding": {
+        "section": "128",
+        "focus": "1",
+        "start": 71,
+        "end": 671,
+        "sha256": "7686aaa2d200f211d96dfb7571605900ee6ddf01abb6bf397ad5d97cf7912fe5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3923.27,
+            "prompt_sha256": "b782fa2978e872d92e3863c101ef26079f00e1d5bc66160acb352578d3b726e0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 459,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 289,
+            "load_duration_ns": 139297966,
+            "input_vocabulary": [
+              "voluntary_recall",
+              "injury_risk",
+              "foreseeable_use_risk",
+              "standard_in_force",
+              "noncompliant",
+              "likely_noncompliant",
+              "ban_in_force"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "voluntary_applies",
+            "meaning": "true means the voluntary recall action is required under this section",
+            "inputs": [
+              "injury_risk",
+              "foreseeable_use_risk",
+              "standard_in_force",
+              "noncompliant",
+              "likely_noncompliant",
+              "ban_in_force"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "injury_risk",
+                  "value": true
+                },
+                {
+                  "input": "foreseeable_use_risk",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "noncompliant",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "likely_noncompliant",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "ban_in_force",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the distinction between 'will or may cause injury' and 'reasonably foreseeable use'",
+              "does not model the inclusion of consumer goods that have become fixtures since being supplied",
+              "does not model the inclusion of 'misuse' in foreseeable use risk"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3475.49,
+            "prompt_sha256": "341a89c4b2950e3230d0f1cd094983dc069ed90fa534185b9f356073194c4b1f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 715,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 257,
+            "load_duration_ns": 143131833,
+            "input_vocabulary": [
+              "voluntary_recall",
+              "injury_risk",
+              "foreseeable_use_risk",
+              "standard_in_force",
+              "noncompliant",
+              "likely_noncompliant",
+              "ban_in_force"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "voluntary_applies",
+            "meaning": "true means the voluntary recall action is required under this section",
+            "inputs": [
+              "injury_risk",
+              "foreseeable_use_risk",
+              "standard_in_force",
+              "noncompliant",
+              "likely_noncompliant",
+              "ban_in_force"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "injury_risk",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "foreseeable_use_risk",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "noncompliant",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "likely_noncompliant",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "ban_in_force",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the distinction between 'will or may cause injury' and 'reasonably foreseeable use'",
+              "does not model the inclusion of consumer goods that have become fixtures since being supplied",
+              "does not model the inclusion of 'misuse' in foreseeable use risk"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5706.03,
+            "prompt_sha256": "9fb5972a1047fc85840b35fa752f6d50b535393499080e4ec80cbff113216448",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 511,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 376,
+            "load_duration_ns": 143679049,
+            "input_vocabulary": [
+              "voluntary_recall",
+              "injury_risk",
+              "foreseeable_use_risk",
+              "standard_in_force",
+              "noncompliant",
+              "likely_noncompliant",
+              "ban_in_force"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "voluntary_applies",
+        "meaning": "true means the voluntary recall action is required under this section",
+        "inputs": [
+          "voluntary_recall",
+          "injury_risk",
+          "foreseeable_use_risk",
+          "standard_in_force",
+          "noncompliant",
+          "likely_noncompliant",
+          "ban_in_force"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "voluntary_recall",
+              "value": true
+            },
+            {
+              "input": "injury_risk",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "voluntary_recall",
+              "value": true
+            },
+            {
+              "input": "foreseeable_use_risk",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "voluntary_recall",
+              "value": true
+            },
+            {
+              "input": "standard_in_force",
+              "value": true
+            },
+            {
+              "input": "noncompliant",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "voluntary_recall",
+              "value": true
+            },
+            {
+              "input": "standard_in_force",
+              "value": true
+            },
+            {
+              "input": "likely_noncompliant",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "voluntary_recall",
+              "value": true
+            },
+            {
+              "input": "ban_in_force",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the requirement for the recall to be 'voluntary' as per the text",
+          "Does not model the distinction between 'safety standard in force' and 'interim ban' vs 'permanent ban'",
+          "Does not model the legal obligation to recall even if the recall is not 'voluntary'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "voluntary_recall"
+              },
+              {
+                "var": "injury_risk"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "voluntary_recall"
+              },
+              {
+                "var": "foreseeable_use_risk"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "voluntary_recall"
+              },
+              {
+                "var": "standard_in_force"
+              },
+              {
+                "var": "noncompliant"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "voluntary_recall"
+              },
+              {
+                "var": "standard_in_force"
+              },
+              {
+                "var": "likely_noncompliant"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "voluntary_recall"
+              },
+              {
+                "var": "ban_in_force"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 387,
+        "sha256": "f0aa6fcc7630c9c7012d1adf2c428fe6f0bfb8cb4dde7e129444d2f948c376b7",
+        "truth_table_rows": 128,
+        "true_rows": 59,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_voluntary_applies (arg_voluntary_recall arg_injury_risk arg_foreseeable_use_risk arg_standard_in_force arg_noncompliant arg_likely_noncompliant arg_ban_in_force : Bool) : Bool :=\n  ((arg_voluntary_recall && arg_injury_risk) || (arg_voluntary_recall && arg_foreseeable_use_risk) || (arg_voluntary_recall && arg_standard_in_force && arg_noncompliant) || (arg_voluntary_recall && arg_standard_in_force && arg_likely_noncompliant) || (arg_voluntary_recall && arg_ban_in_force))\ntheorem candidate_voluntary_applies_has_true_case : candidate_voluntary_applies true false false false false false true = true := by decide\ntheorem candidate_voluntary_applies_has_false_case : candidate_voluntary_applies false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

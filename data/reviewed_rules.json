@@ -221684,6 +221684,382 @@
       "excerpt_sha256": "c9d82ca98552829fbc7f08feebeb5e5fa795a7db24d6a75f46eac39586bfeabf",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 91 Application of this Division to persons to whom rights of consumers and suppliers are assigned etc. / subsection (2)"
+    },
+    {
+      "id": "acl_lay_third_party",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division also treats the ordering person as a consumer for a supply to the original consumer.",
+      "boolean_inputs": [
+        "consumerSupply",
+        "orderedByOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerSupply"
+          },
+          {
+            "var": "orderedByOther"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "92",
+      "provision_key": "v3:e4363cf0127c277ba0206d311b89178cbd152eeddb116f6cace4603d9392dd4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2edd0d0053752ccd6d1c7aa7cab46c1cc8f2b57baeb92c18c675d47ba8c16d2d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 92 Application of this Division to supplies to third parties"
+    },
+    {
+      "id": "acl_lay_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A breach of the Division other than section 85 prevents supplier enforcement against the consumer.",
+      "boolean_inputs": [
+        "unsolicited",
+        "divisionBreach",
+        "onlySection85"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "divisionBreach"
+          },
+          {
+            "not": {
+              "var": "onlySection85"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "93",
+      "provision_key": "v3:594717c14d4f42734c5e16c7ae7231acf0056f41899f89b81b8fae583e91f68f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d17b8d2e87315ca0b8dc9efeb166ae89d09a2427c07e566ea2ea4a7683b49a2a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 93 Effect of contravening this Division / subsection (1)"
+    },
+    {
+      "id": "acl_lay_other_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 93 does not prevent other action under the Schedule in relation to the contravention.",
+      "boolean_inputs": [
+        "actionUnderSchedule",
+        "contraventionRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actionUnderSchedule"
+          },
+          {
+            "var": "contraventionRelated"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "93",
+      "provision_key": "v3:594717c14d4f42734c5e16c7ae7231acf0056f41899f89b81b8fae583e91f68f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d17b8d2e87315ca0b8dc9efeb166ae89d09a2427c07e566ea2ea4a7683b49a2a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 93 Effect of contravening this Division / subsection (2)"
+    },
+    {
+      "id": "acl_lay_reg_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A regulation must exclude the relevant provision in the relevant specified case. Section 73 cannot be excluded under this section.",
+      "boolean_inputs": [
+        "section73",
+        "provisionExcludedByReg"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "section73"
+            }
+          },
+          {
+            "var": "provisionExcludedByReg"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "94",
+      "provision_key": "v3:f561cf176c7dd1ea222c8726f2983038f15c2795362f76bb24ba9d61e088b7ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "30c8654430d3a19ef4127f23c2aa8d8424da264ea9ac990e4a0763b129c4b7b7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 94 Regulations may limit the application of this Division"
+    },
+    {
+      "id": "acl_lay_corporate_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not apply to conduct covered by Corporations Act section 992A.",
+      "boolean_inputs": [
+        "section992AApplies"
+      ],
+      "formula": {
+        "var": "section992AApplies"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "95",
+      "provision_key": "v3:7c89d9b0bcb0dde595d677ffae935b6b324487743768a15e1d1ae72414342835",
+      "extractor_version": 5,
+      "excerpt_sha256": "197035ada615c6e26e7504fa23772a8f501e292ab166488f088aa3b28416a6ef",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 95 Application of this Division to certain conduct covered by the Corporations Act"
+    },
+    {
+      "id": "acl_lay_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A lay-by requires the supply and deferred delivery terms and either three instalments or two when specified as lay-by.",
+      "boolean_inputs": [
+        "supplierGoods",
+        "consumer",
+        "tradeSupply",
+        "noDeliveryUntilPaid",
+        "threeOrMore",
+        "specifiedLayby",
+        "twoOrMore"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierGoods"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "noDeliveryUntilPaid"
+          },
+          {
+            "or": [
+              {
+                "var": "threeOrMore"
+              },
+              {
+                "and": [
+                  {
+                    "var": "specifiedLayby"
+                  },
+                  {
+                    "var": "twoOrMore"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "96",
+      "provision_key": "v3:6861a51a71f6d95744eb00826ed23942a727f43b75c929ee69ef721b9daeb5cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 96 Lay ‑ by agreements must be in writing etc. / subsection (3)"
+    },
+    {
+      "id": "acl_lay_deposit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A deposit paid for the goods counts as an instalment.",
+      "boolean_inputs": [
+        "depositPaid"
+      ],
+      "formula": {
+        "var": "depositPaid"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "96",
+      "provision_key": "v3:6861a51a71f6d95744eb00826ed23942a727f43b75c929ee69ef721b9daeb5cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 96 Lay ‑ by agreements must be in writing etc. / subsection (4)"
+    },
+    {
+      "id": "acl_lay_writing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A supplier party must ensure a written agreement and a copy to the consumer.",
+      "boolean_inputs": [
+        "supplierParty",
+        "writing",
+        "copyGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "supplierParty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "writing"
+              },
+              {
+                "var": "copyGiven"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "96",
+      "provision_key": "v3:6861a51a71f6d95744eb00826ed23942a727f43b75c929ee69ef721b9daeb5cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 96 Lay ‑ by agreements must be in writing etc. / subsection (1)"
+    },
+    {
+      "id": "acl_lay_transparency",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier party must ensure the agreement is transparent.",
+      "boolean_inputs": [
+        "supplierParty",
+        "transparent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "supplierParty"
+            }
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "96",
+      "provision_key": "v3:6861a51a71f6d95744eb00826ed23942a727f43b75c929ee69ef721b9daeb5cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 96 Lay ‑ by agreements must be in writing etc. / subsection (2)"
+    },
+    {
+      "id": "acl_lay_consumer_termination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A consumer party may terminate before delivery of the goods.",
+      "boolean_inputs": [
+        "consumerParty",
+        "beforeDelivery"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerParty"
+          },
+          {
+            "var": "beforeDelivery"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "97",
+      "provision_key": "v3:5c0fa2806cabf9fe774060b7fca766a777c52a7f7c168a1effafb609ecf18b47",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e14d5bc7147d2c338077235b8d4fb0f747df049c823f80b3fbcb24688876cce",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 97 Termination of lay ‑ by agreements by consumers / subsection (1)"
+    },
+    {
+      "id": "acl_lay_charge_allowed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A termination charge may be required only for consumer termination without supplier breach.",
+      "boolean_inputs": [
+        "consumerTerminates",
+        "supplierNotBreached"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerTerminates"
+          },
+          {
+            "var": "supplierNotBreached"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "97",
+      "provision_key": "v3:5c0fa2806cabf9fe774060b7fca766a777c52a7f7c168a1effafb609ecf18b47",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e14d5bc7147d2c338077235b8d4fb0f747df049c823f80b3fbcb24688876cce",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 97 Termination of lay ‑ by agreements by consumers / subsection (2)"
+    },
+    {
+      "id": "acl_lay_charge_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A provided termination charge cannot exceed the supplier’s reasonable costs in relation to the agreement.",
+      "boolean_inputs": [
+        "chargeProvided",
+        "withinReasonableCosts"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "chargeProvided"
+            }
+          },
+          {
+            "var": "withinReasonableCosts"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "97",
+      "provision_key": "v3:5c0fa2806cabf9fe774060b7fca766a777c52a7f7c168a1effafb609ecf18b47",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e14d5bc7147d2c338077235b8d4fb0f747df049c823f80b3fbcb24688876cce",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 97 Termination of lay ‑ by agreements by consumers / subsection (3)"
+    },
+    {
+      "id": "acl_lay_supplier_termination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A supplier may terminate only on one of the three specified grounds.",
+      "boolean_inputs": [
+        "consumerBreach",
+        "noLongerInTrade",
+        "goodsUnavailable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consumerBreach"
+          },
+          {
+            "var": "noLongerInTrade"
+          },
+          {
+            "var": "goodsUnavailable"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "98",
+      "provision_key": "v3:699814c7b1f8c5cecdaa4ea58ce6897723e021ce42f46abcb117a90ac2443e6e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c772b39343d3b9335c1e7e5847ab3c99a01fa6f36426b6cdb8634f638a11be02",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 98 Termination of lay ‑ by agreements by suppliers"
     }
   ]
 }

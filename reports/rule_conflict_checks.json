@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "226c58cec89dfbe944f6f49fd5cbc5001cec1f70ed1b30683c2d5157f5e69f22",
+  "scenarios_sha256": "0654bd7143e5c6747915a2124a86a1ab1be7b7b676d516f9d1fe666bf25c4ccd",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -32215,6 +32215,82 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "89",
           "sha256": "41b4967ec0972e85fe009d0617fdd141505b5e2567b3fbfc3f74cecede25948c"
+        }
+      ]
+    },
+    {
+      "id": "acl-lay-section85-exception",
+      "interpretation": "A breach confined to section 85 does not trigger the section 93 enforcement bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_lay_enforcement",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "93",
+          "sha256": "4c2a99b7ce74d54b7938c739f406ef4e4377cb5564998f0ec043197a231186d1"
+        }
+      ]
+    },
+    {
+      "id": "acl-lay-reg-section73",
+      "interpretation": "Section 94 cannot exclude section 73.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_lay_reg_exclusion",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "94",
+          "sha256": "1f11e0c7d9c5cdeaffd0d741436a9a7866cd9fe3ea1076738cfb68e694f36c08"
+        }
+      ]
+    },
+    {
+      "id": "acl-lay-charge-breach",
+      "interpretation": "Supplier breach excludes a termination charge under section 97(2).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_lay_charge_allowed",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "97",
+          "sha256": "f91dfeaf7814b631976a805982f7dbf4110462a62aa7c4c9fb8af8dcc1d24c00"
+        }
+      ]
+    },
+    {
+      "id": "acl-lay-two-instalments",
+      "interpretation": "Two instalments alone do not satisfy the definition without the lay-by designation.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 5,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_lay_definition",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "96",
+          "sha256": "bd285af3c6b85a333bb85feb315c8973d788da885b72dfe63842ec86aca8c9a4"
         }
       ]
     }

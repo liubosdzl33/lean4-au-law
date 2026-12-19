@@ -1,0 +1,44 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "94",
+  "provision_key": "v3:f561cf176c7dd1ea222c8726f2983038f15c2795362f76bb24ba9d61e088b7ce",
+  "provision_sha256": "30c8654430d3a19ef4127f23c2aa8d8424da264ea9ac990e4a0763b129c4b7b7",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "94": {
+      "start": 0,
+      "end": 429,
+      "sha256": "30c8654430d3a19ef4127f23c2aa8d8424da264ea9ac990e4a0763b129c4b7b7"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_lay_reg_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section73",
+        "provisionExcludedByReg"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "section73"
+            }
+          },
+          {
+            "var": "provisionExcludedByReg"
+          }
+        ]
+      },
+      "review_note": "A regulation must exclude the relevant provision in the relevant specified case. Section 73 cannot be excluded under this section.",
+      "passage_ids": [
+        "94"
+      ]
+    }
+  ]
+}

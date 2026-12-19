@@ -1,0 +1,105 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "97",
+  "provision_key": "v3:5c0fa2806cabf9fe774060b7fca766a777c52a7f7c168a1effafb609ecf18b47",
+  "provision_sha256": "8e14d5bc7147d2c338077235b8d4fb0f747df049c823f80b3fbcb24688876cce",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "97": {
+      "start": 0,
+      "end": 963,
+      "sha256": "8e14d5bc7147d2c338077235b8d4fb0f747df049c823f80b3fbcb24688876cce"
+    },
+    "97(1)": {
+      "start": 51,
+      "end": 241,
+      "sha256": "304c4cef12b004f1b429520ede867891a55526b973556845887e296014cb33f9"
+    },
+    "97(2)": {
+      "start": 242,
+      "end": 633,
+      "sha256": "87ee26c9713b420952e46bd6519a5429a88edf717a2335e292e7ecf0c9bcf5b9"
+    },
+    "97(3)": {
+      "start": 634,
+      "end": 963,
+      "sha256": "84a11e2078c347cf6b490d9111648d12c874e3861e9d9098b07eb490c021a416"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_lay_consumer_termination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "consumerParty",
+        "beforeDelivery"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerParty"
+          },
+          {
+            "var": "beforeDelivery"
+          }
+        ]
+      },
+      "review_note": "A consumer party may terminate before delivery of the goods.",
+      "passage_ids": [
+        "97(1)"
+      ]
+    },
+    {
+      "id": "acl_lay_charge_allowed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consumerTerminates",
+        "supplierNotBreached"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerTerminates"
+          },
+          {
+            "var": "supplierNotBreached"
+          }
+        ]
+      },
+      "review_note": "A termination charge may be required only for consumer termination without supplier breach.",
+      "passage_ids": [
+        "97(2)"
+      ]
+    },
+    {
+      "id": "acl_lay_charge_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "chargeProvided",
+        "withinReasonableCosts"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "chargeProvided"
+            }
+          },
+          {
+            "var": "withinReasonableCosts"
+          }
+        ]
+      },
+      "review_note": "A provided termination charge cannot exceed the supplier’s reasonable costs in relation to the agreement.",
+      "passage_ids": [
+        "97(3)"
+      ]
+    }
+  ]
+}

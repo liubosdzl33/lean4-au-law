@@ -1,0 +1,35 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "92": {
+      "provision_key": "v3:e4363cf0127c277ba0206d311b89178cbd152eeddb116f6cace4603d9392dd4a",
+      "text": "92 Application of this Division to supplies to third parties\nThis Division applies in relation to a contract for the supply of goods or services to a consumer (the original consumer ) on the order of another person as if the other person were also the consumer."
+    },
+    "93": {
+      "provision_key": "v3:594717c14d4f42734c5e16c7ae7231acf0056f41899f89b81b8fae583e91f68f",
+      "text": "93 Effect of contravening this Division\n(1) The supplier under an unsolicited consumer agreement cannot enforce the agreement against the consumer under the agreement if a provision of this Division (other than section 85) has been contravened in relation to the agreement.\n(2) This section does not prevent any action being taken under this Schedule in relation to the contravention."
+    },
+    "95": {
+      "provision_key": "v3:7c89d9b0bcb0dde595d677ffae935b6b324487743768a15e1d1ae72414342835",
+      "text": "95 Application of this Division to certain conduct covered by the Corporations Act\nThis Division does not apply in relation to conduct to which section 992A of the Corporations Act 2001 applies.\nNote: Section 992A of the Corporations Act 2001 prohibits hawking of financial products."
+    },
+    "96": {
+      "provision_key": "v3:6861a51a71f6d95744eb00826ed23942a727f43b75c929ee69ef721b9daeb5cf",
+      "text": "96 Lay ‑ by agreements must be in writing etc.\n(1) A supplier of goods who is a party to a lay ‑ by agreement must ensure that:\n(a) the agreement is in writing; and\n(b) a copy of the agreement is given to the consumer to whom the goods are, or are to be, supplied.\nNote: A pecuniary penalty may be imposed for a contravention of this subsection.\n(2) A supplier of goods who is a party to a lay ‑ by agreement must ensure that the agreement is transparent.\n(3) A lay ‑ by agreement is an agreement between a supplier of goods and a consumer for the supply, in trade or commerce, of the goods on terms (whether express or implied) which provide that:\n(a) the goods will not be delivered to the consumer until the total price of the goods has been paid; and\n(b) the price of the goods is to be paid by:\n(i) 3 or more instalments; or\n(ii) if the agreement specifies that it is a lay ‑ by agreement—2 or more instalments.\n(4) For the purposes of subsection (3)(b), any deposit paid by the consumer for the goods is taken to be an instalment."
+    },
+    "97": {
+      "provision_key": "v3:5c0fa2806cabf9fe774060b7fca766a777c52a7f7c168a1effafb609ecf18b47",
+      "text": "97 Termination of lay ‑ by agreements by consumers\n(1) A consumer who is party to a lay ‑ by agreement may terminate the agreement at any time before the goods to which the agreement relates are delivered to the consumer under the agreement.\n(2) A supplier of goods who is a party to a lay ‑ by agreement must ensure that the agreement does not require the consumer to pay a charge (a termination charge ) for the termination of the agreement unless:\n(a) the agreement is terminated by the consumer; and\n(b) the supplier has not breached the agreement.\nNote: A pecuniary penalty may be imposed for a contravention of this subsection.\n(3) A supplier of goods who is a party to a lay ‑ by agreement must ensure that, if the agreement provides that a termination charge is payable, the amount of the charge is not more than the supplier’s reasonable costs in relation to the agreement.\nNote: A pecuniary penalty may be imposed for a contravention of this subsection."
+    },
+    "98": {
+      "provision_key": "v3:699814c7b1f8c5cecdaa4ea58ce6897723e021ce42f46abcb117a90ac2443e6e",
+      "text": "98 Termination of lay ‑ by agreements by suppliers\nA supplier of goods who is a party to a lay ‑ by agreement must not terminate the agreement unless:\n(a) the consumer who is a party to the agreement breached a term of the agreement; or\n(b) the supplier is no longer engaged in trade or commerce; or\n(c) the goods to which the agreement relates are no longer available.\nNote: A pecuniary penalty may be imposed for a contravention of this section."
+    },
+    "94": {
+      "provision_key": "v3:f561cf176c7dd1ea222c8726f2983038f15c2795362f76bb24ba9d61e088b7ce",
+      "text": "94 Regulations may limit the application of this Division\nThis Division (other than section 73) does not apply, or provisions of this Division (other than section 73) that are specified in the regulations do not apply, to or in relation to:\n(a) circumstances of a kind specified in the regulations; or\n(b) agreements of a kind specified in the regulations; or\n(c) the conduct of businesses of a kind specified in the regulations."
+    }
+  }
+}

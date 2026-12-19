@@ -52612,6 +52612,146 @@
       },
       "expect": "overlap",
       "interpretation": "A void term can be the subject of a prohibited enforcement attempt. The void finding is supplied to the enforcement screen."
+    },
+    {
+      "id": "acl-lay-section85-exception",
+      "variables": [
+        "unsolicited",
+        "breach",
+        "only85"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_lay_enforcement",
+          "inputs": {
+            "unsolicited": {
+              "var": "unsolicited"
+            },
+            "divisionBreach": {
+              "var": "breach"
+            },
+            "onlySection85": {
+              "var": "only85"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "only85"
+      },
+      "expect": "disjoint",
+      "interpretation": "A breach confined to section 85 does not trigger the section 93 enforcement bar."
+    },
+    {
+      "id": "acl-lay-reg-section73",
+      "variables": [
+        "section73",
+        "excluded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_lay_reg_exclusion",
+          "inputs": {
+            "section73": {
+              "var": "section73"
+            },
+            "provisionExcludedByReg": {
+              "var": "excluded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "section73"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 94 cannot exclude section 73."
+    },
+    {
+      "id": "acl-lay-charge-breach",
+      "variables": [
+        "consumerEnds",
+        "breach"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_lay_charge_allowed",
+          "inputs": {
+            "consumerTerminates": {
+              "var": "consumerEnds"
+            },
+            "supplierNotBreached": {
+              "not": {
+                "var": "breach"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "breach"
+      },
+      "expect": "disjoint",
+      "interpretation": "Supplier breach excludes a termination charge under section 97(2)."
+    },
+    {
+      "id": "acl-lay-two-instalments",
+      "variables": [
+        "supplier",
+        "consumer",
+        "trade",
+        "deferred",
+        "three",
+        "specified",
+        "two"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_lay_definition",
+          "inputs": {
+            "supplierGoods": {
+              "var": "supplier"
+            },
+            "consumer": {
+              "var": "consumer"
+            },
+            "tradeSupply": {
+              "var": "trade"
+            },
+            "noDeliveryUntilPaid": {
+              "var": "deferred"
+            },
+            "threeOrMore": {
+              "var": "three"
+            },
+            "specifiedLayby": {
+              "var": "specified"
+            },
+            "twoOrMore": {
+              "var": "two"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "two"
+          },
+          {
+            "not": {
+              "var": "three"
+            }
+          },
+          {
+            "not": {
+              "var": "specified"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Two instalments alone do not satisfy the definition without the lay-by designation."
     }
   ]
 }

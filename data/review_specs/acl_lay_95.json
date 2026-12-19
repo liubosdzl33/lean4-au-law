@@ -1,0 +1,34 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "95",
+  "provision_key": "v3:7c89d9b0bcb0dde595d677ffae935b6b324487743768a15e1d1ae72414342835",
+  "provision_sha256": "197035ada615c6e26e7504fa23772a8f501e292ab166488f088aa3b28416a6ef",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "95": {
+      "start": 0,
+      "end": 283,
+      "sha256": "197035ada615c6e26e7504fa23772a8f501e292ab166488f088aa3b28416a6ef"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_lay_corporate_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section992AApplies"
+      ],
+      "formula": {
+        "var": "section992AApplies"
+      },
+      "review_note": "The Division does not apply to conduct covered by Corporations Act section 992A.",
+      "passage_ids": [
+        "95"
+      ]
+    }
+  ]
+}

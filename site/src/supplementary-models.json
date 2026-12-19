@@ -342,5 +342,13 @@
     "model_path": "LeanAuLaw/Commonwealth/UnsolicitedRecovery.lean",
     "label": "Unsolicited supply and recovery",
     "short_label": "Recovery"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_lay_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerLayBy.lean",
+    "label": "Consumer lay-by agreements",
+    "short_label": "Lay-by"
   }
 ]

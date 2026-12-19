@@ -1,0 +1,81 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "93",
+  "provision_key": "v3:594717c14d4f42734c5e16c7ae7231acf0056f41899f89b81b8fae583e91f68f",
+  "provision_sha256": "d17b8d2e87315ca0b8dc9efeb166ae89d09a2427c07e566ea2ea4a7683b49a2a",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "93": {
+      "start": 0,
+      "end": 384,
+      "sha256": "d17b8d2e87315ca0b8dc9efeb166ae89d09a2427c07e566ea2ea4a7683b49a2a"
+    },
+    "93(1)": {
+      "start": 40,
+      "end": 273,
+      "sha256": "f26ea15e9a6202d235d8ad779efb3c3d241e7898d5ed8ca3c33e154aa7ea09e8"
+    },
+    "93(2)": {
+      "start": 274,
+      "end": 384,
+      "sha256": "dae192d8df2fc83e383dec636ed692c5f301e29c617861e94b7f079926e08c4b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_lay_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unsolicited",
+        "divisionBreach",
+        "onlySection85"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "divisionBreach"
+          },
+          {
+            "not": {
+              "var": "onlySection85"
+            }
+          }
+        ]
+      },
+      "review_note": "A breach of the Division other than section 85 prevents supplier enforcement against the consumer.",
+      "passage_ids": [
+        "93(1)"
+      ]
+    },
+    {
+      "id": "acl_lay_other_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "actionUnderSchedule",
+        "contraventionRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actionUnderSchedule"
+          },
+          {
+            "var": "contraventionRelated"
+          }
+        ]
+      },
+      "review_note": "Section 93 does not prevent other action under the Schedule in relation to the contravention.",
+      "passage_ids": [
+        "93(2)"
+      ]
+    }
+  ]
+}

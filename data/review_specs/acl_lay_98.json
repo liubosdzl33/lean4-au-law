@@ -1,0 +1,46 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "98",
+  "provision_key": "v3:699814c7b1f8c5cecdaa4ea58ce6897723e021ce42f46abcb117a90ac2443e6e",
+  "provision_sha256": "c772b39343d3b9335c1e7e5847ab3c99a01fa6f36426b6cdb8634f638a11be02",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "98": {
+      "start": 0,
+      "end": 447,
+      "sha256": "c772b39343d3b9335c1e7e5847ab3c99a01fa6f36426b6cdb8634f638a11be02"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_lay_supplier_termination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "consumerBreach",
+        "noLongerInTrade",
+        "goodsUnavailable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consumerBreach"
+          },
+          {
+            "var": "noLongerInTrade"
+          },
+          {
+            "var": "goodsUnavailable"
+          }
+        ]
+      },
+      "review_note": "A supplier may terminate only on one of the three specified grounds.",
+      "passage_ids": [
+        "98"
+      ]
+    }
+  ]
+}

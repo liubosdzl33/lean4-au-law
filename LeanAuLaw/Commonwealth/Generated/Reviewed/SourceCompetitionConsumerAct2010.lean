@@ -10933,6 +10933,258 @@ theorem acl_end_supplier_depends_on_rightsTransferredOrPassed :
 theorem acl_end_supplier_rejecting_assignment :
     acl_end_supplier false false = false := rfl
 
+/- Reviewed on 2026-12-19. The Division also treats the ordering person as a consumer for a supply to the original consumer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 92 Application of this Division to supplies to third parties.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2edd0d0053752ccd6d1c7aa7cab46c1cc8f2b57baeb92c18c675d47ba8c16d2d. -/
+def acl_lay_third_party (consumerSupply orderedByOther : Bool) : Bool :=
+  (consumerSupply && orderedByOther)
+theorem acl_lay_third_party_satisfying_assignment :
+    acl_lay_third_party true true = true := rfl
+theorem acl_lay_third_party_depends_on_consumerSupply :
+    (acl_lay_third_party false true = false) ∧
+      acl_lay_third_party true true = true := by constructor <;> rfl
+theorem acl_lay_third_party_depends_on_orderedByOther :
+    (acl_lay_third_party true false = false) ∧
+      acl_lay_third_party true true = true := by constructor <;> rfl
+theorem acl_lay_third_party_rejecting_assignment :
+    acl_lay_third_party false false = false := rfl
+
+/- Reviewed on 2026-12-19. A breach of the Division other than section 85 prevents supplier enforcement against the consumer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 93 Effect of contravening this Division / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d17b8d2e87315ca0b8dc9efeb166ae89d09a2427c07e566ea2ea4a7683b49a2a. -/
+def acl_lay_enforcement (unsolicited divisionBreach onlySection85 : Bool) : Bool :=
+  (unsolicited && divisionBreach && (!onlySection85))
+theorem acl_lay_enforcement_satisfying_assignment :
+    acl_lay_enforcement true true false = true := rfl
+theorem acl_lay_enforcement_depends_on_unsolicited :
+    (acl_lay_enforcement false true false = false) ∧
+      acl_lay_enforcement true true false = true := by constructor <;> rfl
+theorem acl_lay_enforcement_depends_on_divisionBreach :
+    (acl_lay_enforcement true false false = false) ∧
+      acl_lay_enforcement true true false = true := by constructor <;> rfl
+theorem acl_lay_enforcement_depends_on_onlySection85 :
+    (acl_lay_enforcement true true false = true) ∧
+      acl_lay_enforcement true true true = false := by constructor <;> rfl
+theorem acl_lay_enforcement_rejecting_assignment :
+    acl_lay_enforcement false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Section 93 does not prevent other action under the Schedule in relation to the contravention.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 93 Effect of contravening this Division / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d17b8d2e87315ca0b8dc9efeb166ae89d09a2427c07e566ea2ea4a7683b49a2a. -/
+def acl_lay_other_action (actionUnderSchedule contraventionRelated : Bool) : Bool :=
+  (actionUnderSchedule && contraventionRelated)
+theorem acl_lay_other_action_satisfying_assignment :
+    acl_lay_other_action true true = true := rfl
+theorem acl_lay_other_action_depends_on_actionUnderSchedule :
+    (acl_lay_other_action false true = false) ∧
+      acl_lay_other_action true true = true := by constructor <;> rfl
+theorem acl_lay_other_action_depends_on_contraventionRelated :
+    (acl_lay_other_action true false = false) ∧
+      acl_lay_other_action true true = true := by constructor <;> rfl
+theorem acl_lay_other_action_rejecting_assignment :
+    acl_lay_other_action false false = false := rfl
+
+/- Reviewed on 2026-12-19. A regulation must exclude the relevant provision in the relevant specified case. Section 73 cannot be excluded under this section.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 94 Regulations may limit the application of this Division.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 30c8654430d3a19ef4127f23c2aa8d8424da264ea9ac990e4a0763b129c4b7b7. -/
+def acl_lay_reg_exclusion (section73 provisionExcludedByReg : Bool) : Bool :=
+  ((!section73) && provisionExcludedByReg)
+theorem acl_lay_reg_exclusion_satisfying_assignment :
+    acl_lay_reg_exclusion false true = true := rfl
+theorem acl_lay_reg_exclusion_depends_on_section73 :
+    (acl_lay_reg_exclusion false true = true) ∧
+      acl_lay_reg_exclusion true true = false := by constructor <;> rfl
+theorem acl_lay_reg_exclusion_depends_on_provisionExcludedByReg :
+    (acl_lay_reg_exclusion false false = false) ∧
+      acl_lay_reg_exclusion false true = true := by constructor <;> rfl
+theorem acl_lay_reg_exclusion_rejecting_assignment :
+    acl_lay_reg_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division does not apply to conduct covered by Corporations Act section 992A.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 95 Application of this Division to certain conduct covered by the Corporations Act.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 197035ada615c6e26e7504fa23772a8f501e292ab166488f088aa3b28416a6ef. -/
+def acl_lay_corporate_exclusion (section992AApplies : Bool) : Bool :=
+  section992AApplies
+theorem acl_lay_corporate_exclusion_satisfying_assignment :
+    acl_lay_corporate_exclusion true = true := rfl
+theorem acl_lay_corporate_exclusion_depends_on_section992AApplies :
+    (acl_lay_corporate_exclusion false = false) ∧
+      acl_lay_corporate_exclusion true = true := by constructor <;> rfl
+theorem acl_lay_corporate_exclusion_rejecting_assignment :
+    acl_lay_corporate_exclusion false = false := rfl
+
+/- Reviewed on 2026-12-19. A lay-by requires the supply and deferred delivery terms and either three instalments or two when specified as lay-by.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 96 Lay ‑ by agreements must be in writing etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f. -/
+def acl_lay_definition (supplierGoods consumer tradeSupply noDeliveryUntilPaid threeOrMore specifiedLayby twoOrMore : Bool) : Bool :=
+  (supplierGoods && consumer && tradeSupply && noDeliveryUntilPaid && (threeOrMore || (specifiedLayby && twoOrMore)))
+theorem acl_lay_definition_satisfying_assignment :
+    acl_lay_definition true true true true false true true = true := rfl
+theorem acl_lay_definition_depends_on_supplierGoods :
+    (acl_lay_definition false true true true false true true = false) ∧
+      acl_lay_definition true true true true false true true = true := by constructor <;> rfl
+theorem acl_lay_definition_depends_on_consumer :
+    (acl_lay_definition true false true true false true true = false) ∧
+      acl_lay_definition true true true true false true true = true := by constructor <;> rfl
+theorem acl_lay_definition_depends_on_tradeSupply :
+    (acl_lay_definition true true false true false true true = false) ∧
+      acl_lay_definition true true true true false true true = true := by constructor <;> rfl
+theorem acl_lay_definition_depends_on_noDeliveryUntilPaid :
+    (acl_lay_definition true true true false false true true = false) ∧
+      acl_lay_definition true true true true false true true = true := by constructor <;> rfl
+theorem acl_lay_definition_depends_on_threeOrMore :
+    (acl_lay_definition true true true true false false false = false) ∧
+      acl_lay_definition true true true true true false false = true := by constructor <;> rfl
+theorem acl_lay_definition_depends_on_specifiedLayby :
+    (acl_lay_definition true true true true false false true = false) ∧
+      acl_lay_definition true true true true false true true = true := by constructor <;> rfl
+theorem acl_lay_definition_depends_on_twoOrMore :
+    (acl_lay_definition true true true true false true false = false) ∧
+      acl_lay_definition true true true true false true true = true := by constructor <;> rfl
+theorem acl_lay_definition_rejecting_assignment :
+    acl_lay_definition false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A deposit paid for the goods counts as an instalment.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 96 Lay ‑ by agreements must be in writing etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f. -/
+def acl_lay_deposit (depositPaid : Bool) : Bool :=
+  depositPaid
+theorem acl_lay_deposit_satisfying_assignment :
+    acl_lay_deposit true = true := rfl
+theorem acl_lay_deposit_depends_on_depositPaid :
+    (acl_lay_deposit false = false) ∧
+      acl_lay_deposit true = true := by constructor <;> rfl
+theorem acl_lay_deposit_rejecting_assignment :
+    acl_lay_deposit false = false := rfl
+
+/- Reviewed on 2026-12-19. A supplier party must ensure a written agreement and a copy to the consumer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 96 Lay ‑ by agreements must be in writing etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f. -/
+def acl_lay_writing (supplierParty writing copyGiven : Bool) : Bool :=
+  ((!supplierParty) || (writing && copyGiven))
+theorem acl_lay_writing_satisfying_assignment :
+    acl_lay_writing false false false = true := rfl
+theorem acl_lay_writing_depends_on_supplierParty :
+    (acl_lay_writing false false false = true) ∧
+      acl_lay_writing true false false = false := by constructor <;> rfl
+theorem acl_lay_writing_depends_on_writing :
+    (acl_lay_writing true false true = false) ∧
+      acl_lay_writing true true true = true := by constructor <;> rfl
+theorem acl_lay_writing_depends_on_copyGiven :
+    (acl_lay_writing true true false = false) ∧
+      acl_lay_writing true true true = true := by constructor <;> rfl
+theorem acl_lay_writing_rejecting_assignment :
+    acl_lay_writing true false false = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier party must ensure the agreement is transparent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 96 Lay ‑ by agreements must be in writing etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f. -/
+def acl_lay_transparency (supplierParty transparent : Bool) : Bool :=
+  ((!supplierParty) || transparent)
+theorem acl_lay_transparency_satisfying_assignment :
+    acl_lay_transparency false false = true := rfl
+theorem acl_lay_transparency_depends_on_supplierParty :
+    (acl_lay_transparency false false = true) ∧
+      acl_lay_transparency true false = false := by constructor <;> rfl
+theorem acl_lay_transparency_depends_on_transparent :
+    (acl_lay_transparency true false = false) ∧
+      acl_lay_transparency true true = true := by constructor <;> rfl
+theorem acl_lay_transparency_rejecting_assignment :
+    acl_lay_transparency true false = false := rfl
+
+/- Reviewed on 2026-12-19. A consumer party may terminate before delivery of the goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 97 Termination of lay ‑ by agreements by consumers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e14d5bc7147d2c338077235b8d4fb0f747df049c823f80b3fbcb24688876cce. -/
+def acl_lay_consumer_termination (consumerParty beforeDelivery : Bool) : Bool :=
+  (consumerParty && beforeDelivery)
+theorem acl_lay_consumer_termination_satisfying_assignment :
+    acl_lay_consumer_termination true true = true := rfl
+theorem acl_lay_consumer_termination_depends_on_consumerParty :
+    (acl_lay_consumer_termination false true = false) ∧
+      acl_lay_consumer_termination true true = true := by constructor <;> rfl
+theorem acl_lay_consumer_termination_depends_on_beforeDelivery :
+    (acl_lay_consumer_termination true false = false) ∧
+      acl_lay_consumer_termination true true = true := by constructor <;> rfl
+theorem acl_lay_consumer_termination_rejecting_assignment :
+    acl_lay_consumer_termination false false = false := rfl
+
+/- Reviewed on 2026-12-19. A termination charge may be required only for consumer termination without supplier breach.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 97 Termination of lay ‑ by agreements by consumers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e14d5bc7147d2c338077235b8d4fb0f747df049c823f80b3fbcb24688876cce. -/
+def acl_lay_charge_allowed (consumerTerminates supplierNotBreached : Bool) : Bool :=
+  (consumerTerminates && supplierNotBreached)
+theorem acl_lay_charge_allowed_satisfying_assignment :
+    acl_lay_charge_allowed true true = true := rfl
+theorem acl_lay_charge_allowed_depends_on_consumerTerminates :
+    (acl_lay_charge_allowed false true = false) ∧
+      acl_lay_charge_allowed true true = true := by constructor <;> rfl
+theorem acl_lay_charge_allowed_depends_on_supplierNotBreached :
+    (acl_lay_charge_allowed true false = false) ∧
+      acl_lay_charge_allowed true true = true := by constructor <;> rfl
+theorem acl_lay_charge_allowed_rejecting_assignment :
+    acl_lay_charge_allowed false false = false := rfl
+
+/- Reviewed on 2026-12-19. A provided termination charge cannot exceed the supplier’s reasonable costs in relation to the agreement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 97 Termination of lay ‑ by agreements by consumers / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e14d5bc7147d2c338077235b8d4fb0f747df049c823f80b3fbcb24688876cce. -/
+def acl_lay_charge_limit (chargeProvided withinReasonableCosts : Bool) : Bool :=
+  ((!chargeProvided) || withinReasonableCosts)
+theorem acl_lay_charge_limit_satisfying_assignment :
+    acl_lay_charge_limit false false = true := rfl
+theorem acl_lay_charge_limit_depends_on_chargeProvided :
+    (acl_lay_charge_limit false false = true) ∧
+      acl_lay_charge_limit true false = false := by constructor <;> rfl
+theorem acl_lay_charge_limit_depends_on_withinReasonableCosts :
+    (acl_lay_charge_limit true false = false) ∧
+      acl_lay_charge_limit true true = true := by constructor <;> rfl
+theorem acl_lay_charge_limit_rejecting_assignment :
+    acl_lay_charge_limit true false = false := rfl
+
+/- Reviewed on 2026-12-19. A supplier may terminate only on one of the three specified grounds.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 98 Termination of lay ‑ by agreements by suppliers.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c772b39343d3b9335c1e7e5847ab3c99a01fa6f36426b6cdb8634f638a11be02. -/
+def acl_lay_supplier_termination (consumerBreach noLongerInTrade goodsUnavailable : Bool) : Bool :=
+  (consumerBreach || noLongerInTrade || goodsUnavailable)
+theorem acl_lay_supplier_termination_satisfying_assignment :
+    acl_lay_supplier_termination false false true = true := rfl
+theorem acl_lay_supplier_termination_depends_on_consumerBreach :
+    (acl_lay_supplier_termination false false false = false) ∧
+      acl_lay_supplier_termination true false false = true := by constructor <;> rfl
+theorem acl_lay_supplier_termination_depends_on_noLongerInTrade :
+    (acl_lay_supplier_termination false false false = false) ∧
+      acl_lay_supplier_termination false true false = true := by constructor <;> rfl
+theorem acl_lay_supplier_termination_depends_on_goodsUnavailable :
+    (acl_lay_supplier_termination false false false = false) ∧
+      acl_lay_supplier_termination false false true = true := by constructor <;> rfl
+theorem acl_lay_supplier_termination_rejecting_assignment :
+    acl_lay_supplier_termination false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -17328,5 +17580,161 @@ theorem acl_end_supplier_input_assignments_are_distinct : (booleanAssignments 2)
 theorem acl_end_supplier_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem acl_end_supplier_truth_table_true_count : booleanTrueCount acl_end_supplier_truth_table = 1 := by decide
 theorem acl_end_supplier_truth_table_false_count : booleanFalseCount acl_end_supplier_truth_table = 3 := by decide
+
+def acl_lay_third_party_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consumerSupply, orderedByOther] =>
+        acl_lay_third_party consumerSupply orderedByOther
+    | _ => false)
+theorem acl_lay_third_party_truth_table_row_count : acl_lay_third_party_truth_table.length = 4 := by simp [acl_lay_third_party_truth_table, booleanAssignments_length]
+theorem acl_lay_third_party_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_lay_third_party_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_lay_third_party_truth_table_true_count : booleanTrueCount acl_lay_third_party_truth_table = 1 := by decide
+theorem acl_lay_third_party_truth_table_false_count : booleanFalseCount acl_lay_third_party_truth_table = 3 := by decide
+
+def acl_lay_enforcement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [unsolicited, divisionBreach, onlySection85] =>
+        acl_lay_enforcement unsolicited divisionBreach onlySection85
+    | _ => false)
+theorem acl_lay_enforcement_truth_table_row_count : acl_lay_enforcement_truth_table.length = 8 := by simp [acl_lay_enforcement_truth_table, booleanAssignments_length]
+theorem acl_lay_enforcement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_lay_enforcement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_lay_enforcement_truth_table_true_count : booleanTrueCount acl_lay_enforcement_truth_table = 1 := by decide
+theorem acl_lay_enforcement_truth_table_false_count : booleanFalseCount acl_lay_enforcement_truth_table = 7 := by decide
+
+def acl_lay_other_action_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actionUnderSchedule, contraventionRelated] =>
+        acl_lay_other_action actionUnderSchedule contraventionRelated
+    | _ => false)
+theorem acl_lay_other_action_truth_table_row_count : acl_lay_other_action_truth_table.length = 4 := by simp [acl_lay_other_action_truth_table, booleanAssignments_length]
+theorem acl_lay_other_action_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_lay_other_action_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_lay_other_action_truth_table_true_count : booleanTrueCount acl_lay_other_action_truth_table = 1 := by decide
+theorem acl_lay_other_action_truth_table_false_count : booleanFalseCount acl_lay_other_action_truth_table = 3 := by decide
+
+def acl_lay_reg_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section73, provisionExcludedByReg] =>
+        acl_lay_reg_exclusion section73 provisionExcludedByReg
+    | _ => false)
+theorem acl_lay_reg_exclusion_truth_table_row_count : acl_lay_reg_exclusion_truth_table.length = 4 := by simp [acl_lay_reg_exclusion_truth_table, booleanAssignments_length]
+theorem acl_lay_reg_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_lay_reg_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_lay_reg_exclusion_truth_table_true_count : booleanTrueCount acl_lay_reg_exclusion_truth_table = 1 := by decide
+theorem acl_lay_reg_exclusion_truth_table_false_count : booleanFalseCount acl_lay_reg_exclusion_truth_table = 3 := by decide
+
+def acl_lay_corporate_exclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section992AApplies] =>
+        acl_lay_corporate_exclusion section992AApplies
+    | _ => false)
+theorem acl_lay_corporate_exclusion_truth_table_row_count : acl_lay_corporate_exclusion_truth_table.length = 2 := by simp [acl_lay_corporate_exclusion_truth_table, booleanAssignments_length]
+theorem acl_lay_corporate_exclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_lay_corporate_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_lay_corporate_exclusion_truth_table_true_count : booleanTrueCount acl_lay_corporate_exclusion_truth_table = 1 := by decide
+theorem acl_lay_corporate_exclusion_truth_table_false_count : booleanFalseCount acl_lay_corporate_exclusion_truth_table = 1 := by decide
+
+def acl_lay_definition_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [supplierGoods, consumer, tradeSupply, noDeliveryUntilPaid, threeOrMore, specifiedLayby, twoOrMore] =>
+        acl_lay_definition supplierGoods consumer tradeSupply noDeliveryUntilPaid threeOrMore specifiedLayby twoOrMore
+    | _ => false)
+theorem acl_lay_definition_truth_table_row_count : acl_lay_definition_truth_table.length = 128 := by simp [acl_lay_definition_truth_table, booleanAssignments_length]
+theorem acl_lay_definition_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_lay_definition_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_lay_definition_truth_table_true_count : booleanTrueCount acl_lay_definition_truth_table = 5 := by decide
+theorem acl_lay_definition_truth_table_false_count : booleanFalseCount acl_lay_definition_truth_table = 123 := by decide
+
+def acl_lay_deposit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [depositPaid] =>
+        acl_lay_deposit depositPaid
+    | _ => false)
+theorem acl_lay_deposit_truth_table_row_count : acl_lay_deposit_truth_table.length = 2 := by simp [acl_lay_deposit_truth_table, booleanAssignments_length]
+theorem acl_lay_deposit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_lay_deposit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_lay_deposit_truth_table_true_count : booleanTrueCount acl_lay_deposit_truth_table = 1 := by decide
+theorem acl_lay_deposit_truth_table_false_count : booleanFalseCount acl_lay_deposit_truth_table = 1 := by decide
+
+def acl_lay_writing_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierParty, writing, copyGiven] =>
+        acl_lay_writing supplierParty writing copyGiven
+    | _ => false)
+theorem acl_lay_writing_truth_table_row_count : acl_lay_writing_truth_table.length = 8 := by simp [acl_lay_writing_truth_table, booleanAssignments_length]
+theorem acl_lay_writing_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_lay_writing_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_lay_writing_truth_table_true_count : booleanTrueCount acl_lay_writing_truth_table = 5 := by decide
+theorem acl_lay_writing_truth_table_false_count : booleanFalseCount acl_lay_writing_truth_table = 3 := by decide
+
+def acl_lay_transparency_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [supplierParty, transparent] =>
+        acl_lay_transparency supplierParty transparent
+    | _ => false)
+theorem acl_lay_transparency_truth_table_row_count : acl_lay_transparency_truth_table.length = 4 := by simp [acl_lay_transparency_truth_table, booleanAssignments_length]
+theorem acl_lay_transparency_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_lay_transparency_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_lay_transparency_truth_table_true_count : booleanTrueCount acl_lay_transparency_truth_table = 3 := by decide
+theorem acl_lay_transparency_truth_table_false_count : booleanFalseCount acl_lay_transparency_truth_table = 1 := by decide
+
+def acl_lay_consumer_termination_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consumerParty, beforeDelivery] =>
+        acl_lay_consumer_termination consumerParty beforeDelivery
+    | _ => false)
+theorem acl_lay_consumer_termination_truth_table_row_count : acl_lay_consumer_termination_truth_table.length = 4 := by simp [acl_lay_consumer_termination_truth_table, booleanAssignments_length]
+theorem acl_lay_consumer_termination_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_lay_consumer_termination_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_lay_consumer_termination_truth_table_true_count : booleanTrueCount acl_lay_consumer_termination_truth_table = 1 := by decide
+theorem acl_lay_consumer_termination_truth_table_false_count : booleanFalseCount acl_lay_consumer_termination_truth_table = 3 := by decide
+
+def acl_lay_charge_allowed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consumerTerminates, supplierNotBreached] =>
+        acl_lay_charge_allowed consumerTerminates supplierNotBreached
+    | _ => false)
+theorem acl_lay_charge_allowed_truth_table_row_count : acl_lay_charge_allowed_truth_table.length = 4 := by simp [acl_lay_charge_allowed_truth_table, booleanAssignments_length]
+theorem acl_lay_charge_allowed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_lay_charge_allowed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_lay_charge_allowed_truth_table_true_count : booleanTrueCount acl_lay_charge_allowed_truth_table = 1 := by decide
+theorem acl_lay_charge_allowed_truth_table_false_count : booleanFalseCount acl_lay_charge_allowed_truth_table = 3 := by decide
+
+def acl_lay_charge_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [chargeProvided, withinReasonableCosts] =>
+        acl_lay_charge_limit chargeProvided withinReasonableCosts
+    | _ => false)
+theorem acl_lay_charge_limit_truth_table_row_count : acl_lay_charge_limit_truth_table.length = 4 := by simp [acl_lay_charge_limit_truth_table, booleanAssignments_length]
+theorem acl_lay_charge_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_lay_charge_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_lay_charge_limit_truth_table_true_count : booleanTrueCount acl_lay_charge_limit_truth_table = 3 := by decide
+theorem acl_lay_charge_limit_truth_table_false_count : booleanFalseCount acl_lay_charge_limit_truth_table = 1 := by decide
+
+def acl_lay_supplier_termination_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consumerBreach, noLongerInTrade, goodsUnavailable] =>
+        acl_lay_supplier_termination consumerBreach noLongerInTrade goodsUnavailable
+    | _ => false)
+theorem acl_lay_supplier_termination_truth_table_row_count : acl_lay_supplier_termination_truth_table.length = 8 := by simp [acl_lay_supplier_termination_truth_table, booleanAssignments_length]
+theorem acl_lay_supplier_termination_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_lay_supplier_termination_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_lay_supplier_termination_truth_table_true_count : booleanTrueCount acl_lay_supplier_termination_truth_table = 7 := by decide
+theorem acl_lay_supplier_termination_truth_table_false_count : booleanFalseCount acl_lay_supplier_termination_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

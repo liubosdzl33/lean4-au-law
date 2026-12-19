@@ -1,0 +1,31 @@
+{
+  "evidence_sha256": "c2c2fbddebae1f5c4543820f71370f28e5095041166cdbb17e5036d3fea4d455",
+  "specs_sha256": {
+    "acl_lay_92.json": "734b63f47ddfa4aadd2d9684787631046db431a8fd783a11227fb1b90834742c",
+    "acl_lay_93.json": "4510ae00cb5b475dc4fe180a21f0622260cc3bee9f102117f6543a77ea07a765",
+    "acl_lay_94.json": "9a432847bab13ba2d543dc1d91d3b95e36dde84b28eac37f31f956033924d49f",
+    "acl_lay_95.json": "db52e661847f10a36d4a7320b5d990b1b4a75f719864307797f762973f3bb382",
+    "acl_lay_96.json": "6dc305ee814ea15961505e49afe1870f6d68215ab56f6150338d245eba2a2492",
+    "acl_lay_97.json": "f7f3c5f5a7f15deaf14d18d0474d33e674975160bd0683d612a23e7e99d72dae",
+    "acl_lay_98.json": "6b06436464bbadb0de79ab195667cbab95a1bdfd58e37af538ad4742ca764ec5"
+  },
+  "model_sha256": "b5aeae7ed6a280ca5f8aea499fe3f659a1d11809785dd8ffc99a3c2e094bfd3c",
+  "generated_sha256": "a30a964eb45ccb83fa6f8569b5564cf10aba5b886ff86504e63474d215c0987b",
+  "cases": {
+    "third_party": 4,
+    "enforcement": 8,
+    "other_action": 4,
+    "reg_exclusion": 4,
+    "corporate_exclusion": 2,
+    "definition": 128,
+    "deposit": 2,
+    "writing": 8,
+    "transparency": 4,
+    "consumer_termination": 4,
+    "charge_allowed": 4,
+    "charge_limit": 4,
+    "supplier_termination": 8
+  },
+  "assignments": 184,
+  "limits": "Selected ACL sections 92–98. Legal findings, regulatory exclusions and costs are supplied."
+}

@@ -1,0 +1,565 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "93_1": {
+        "task": "When does a Division breach block supplier enforcement? Name the rule enforcement_bar.",
+        "inputs": [
+          "unsolicited",
+          "division_breach",
+          "only_section_85"
+        ]
+      },
+      "96_3": {
+        "task": "When is an agreement a lay-by under the definition? Consider both parties, trade supply, delivery and both instalment routes. Name the rule layby_definition.",
+        "inputs": [
+          "supplier_goods",
+          "consumer",
+          "trade_supply",
+          "deferred_delivery",
+          "three_instalments",
+          "specified_layby",
+          "two_instalments"
+        ]
+      },
+      "97_2": {
+        "task": "When may the agreement require a termination charge? Name the rule charge_allowed.",
+        "inputs": [
+          "consumer_terminates",
+          "supplier_not_breached"
+        ]
+      },
+      "98_all": {
+        "task": "When may the supplier terminate a lay-by agreement? Name the rule supplier_termination.",
+        "inputs": [
+          "consumer_breach",
+          "no_longer_trade",
+          "goods_unavailable"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "93_1": {
+      "binding": {
+        "section": "93",
+        "focus": "1",
+        "start": 40,
+        "end": 274,
+        "sha256": "c085591ea489c2857dad7d01eea5c8cb9de22aff1e09ce3001824001132c896a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2108.65,
+            "prompt_sha256": "30ed0131b64708cbe65ec3125a4bff5201a3fa27885b23bd6ba3f038c22e82bd",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 329,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 136258665,
+            "input_vocabulary": [
+              "unsolicited",
+              "division_breach",
+              "only_section_85"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "enforcement_bar",
+        "meaning": "true means the supplier cannot enforce the agreement against the consumer",
+        "inputs": [
+          "unsolicited",
+          "division_breach",
+          "only_section_85"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "unsolicited",
+              "value": true
+            },
+            {
+              "input": "division_breach",
+              "value": true
+            },
+            {
+              "input": "only_section_85",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the specific provision of the Division that was contravened",
+          "Does not model the nature of the consumer agreement",
+          "Does not model the jurisdiction or regulatory context"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "division_breach"
+          },
+          {
+            "not": {
+              "var": "only_section_85"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 233,
+        "sha256": "f26ea15e9a6202d235d8ad779efb3c3d241e7898d5ed8ca3c33e154aa7ea09e8",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_enforcement_bar (arg_unsolicited arg_division_breach arg_only_section_85 : Bool) : Bool :=\n  (arg_unsolicited && arg_division_breach && (!arg_only_section_85))\ntheorem candidate_enforcement_bar_has_true_case : candidate_enforcement_bar true true false = true := by decide\ntheorem candidate_enforcement_bar_has_false_case : candidate_enforcement_bar false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "96_3": {
+      "binding": {
+        "section": "96",
+        "focus": "3",
+        "start": 456,
+        "end": 917,
+        "sha256": "3810371f480d823f19edfbc456c06161561b2453161f738446d0804986c7d53d"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3469.49,
+            "prompt_sha256": "93383c7633e81d1ec0f1b5fa8b1022070c8313caec734458c727a638c8dd8140",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 429,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 233,
+            "load_duration_ns": 133959504,
+            "input_vocabulary": [
+              "supplier_goods",
+              "consumer",
+              "trade_supply",
+              "deferred_delivery",
+              "three_instalments",
+              "specified_layby",
+              "two_instalments"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['consumer', 'supplier_goods', 'trade_supply']",
+          "candidate": {
+            "name": "layby_definition",
+            "meaning": "true means the agreement meets the conditions of a lay-by under the definition",
+            "inputs": [
+              "supplier_goods",
+              "consumer",
+              "trade_supply",
+              "deferred_delivery",
+              "three_instalments",
+              "specified_layby",
+              "two_instalments"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "deferred_delivery",
+                  "value": true
+                },
+                {
+                  "input": "three_instalments",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "specified_layby",
+                  "value": true
+                },
+                {
+                  "input": "two_instalments",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the requirement that the agreement must be between a supplier of goods and a consumer",
+              "does not model the requirement that the supply must be in trade or commerce",
+              "does not model the requirement that the terms must provide for deferred delivery"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2402.5,
+            "prompt_sha256": "4b08f96ebb85aea7ce4520e4d7d1a8eb9c8d3bd7efad2da165aaa4563825bf29",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 657,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 133620827,
+            "input_vocabulary": [
+              "supplier_goods",
+              "consumer",
+              "trade_supply",
+              "deferred_delivery",
+              "three_instalments",
+              "specified_layby",
+              "two_instalments"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "layby_definition",
+            "meaning": "true means the agreement meets the conditions of a lay-by under the definition",
+            "inputs": [
+              "three_instalments",
+              "two_instalments",
+              "specified_layby",
+              "deferred_delivery"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "deferred_delivery",
+                  "value": true
+                },
+                {
+                  "input": "three_instalments",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "specified_layby",
+                  "value": true
+                },
+                {
+                  "input": "two_instalments",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the requirement that the agreement must be between a supplier of goods and a consumer",
+              "does not model the requirement that the supply must be in trade or commerce",
+              "does not model the requirement that the goods will not be delivered until the total price has been paid"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3445.9,
+            "prompt_sha256": "92449c077a85f3fa457911c4c9ccb948270743bf07aa57f399ebae2a8bc56e9b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 492,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 252,
+            "load_duration_ns": 135290826,
+            "input_vocabulary": [
+              "supplier_goods",
+              "consumer",
+              "trade_supply",
+              "deferred_delivery",
+              "three_instalments",
+              "specified_layby",
+              "two_instalments"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['consumer', 'supplier_goods']",
+          "candidate": {
+            "name": "layby_definition",
+            "meaning": "true means the agreement meets the legal definition of a lay-by under subsection (3) of section 96",
+            "inputs": [
+              "supplier_goods",
+              "consumer",
+              "trade_supply",
+              "three_instalments",
+              "specified_layby",
+              "two_instalments"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "trade_supply",
+                  "value": true
+                },
+                {
+                  "input": "three_instalments",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "trade_supply",
+                  "value": true
+                },
+                {
+                  "input": "specified_layby",
+                  "value": true
+                },
+                {
+                  "input": "two_instalments",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the requirement that the goods will not be delivered until the total price is paid",
+              "does not model the requirement that the agreement must be between a supplier of goods and a consumer",
+              "does not model the requirement that the terms must be in trade or commerce"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2474.22,
+            "prompt_sha256": "b4636ccebebcec086e0b416711051273f55032b5e172d7e6441387bb0e814b9c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 686,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 230,
+            "load_duration_ns": 137859728,
+            "input_vocabulary": [
+              "supplier_goods",
+              "consumer",
+              "trade_supply",
+              "deferred_delivery",
+              "three_instalments",
+              "specified_layby",
+              "two_instalments"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['consumer', 'supplier_goods']",
+          "candidate": {
+            "name": "layby_definition",
+            "meaning": "true means the agreement meets the legal definition of a lay-by under subsection (3) of section 96",
+            "inputs": [
+              "supplier_goods",
+              "consumer",
+              "trade_supply",
+              "three_instalments",
+              "specified_layby",
+              "two_instalments"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "trade_supply",
+                  "value": true
+                },
+                {
+                  "input": "three_instalments",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "trade_supply",
+                  "value": true
+                },
+                {
+                  "input": "specified_layby",
+                  "value": true
+                },
+                {
+                  "input": "two_instalments",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the requirement that the goods will not be delivered until the total price is paid",
+              "does not model the requirement that the agreement must be between a supplier of goods and a consumer",
+              "does not model the requirement that the terms must be in trade or commerce"
+            ]
+          }
+        }
+      ]
+    },
+    "97_2": {
+      "binding": {
+        "section": "97",
+        "focus": "2",
+        "start": 242,
+        "end": 634,
+        "sha256": "c4302e42e8b53bd7d991829834cf046b5166d2db726aa5b832e893c9e814b5e3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2336.12,
+            "prompt_sha256": "e786c143c3514c974aaf636245dbde963200d7ccdb4017efe32c695cfa4ed203",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 378,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 138288865,
+            "input_vocabulary": [
+              "consumer_terminates",
+              "supplier_not_breached"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "charge_allowed",
+        "meaning": "true means the agreement may require a termination charge",
+        "inputs": [
+          "consumer_terminates",
+          "supplier_not_breached"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consumer_terminates",
+              "value": true
+            },
+            {
+              "input": "supplier_not_breached",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the definition of 'termination charge' or 'breach' in the agreement",
+          "Does not model the legal consequences of contravention",
+          "Does not model the 'pecuniary penalty' referenced in L4"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consumer_terminates"
+          },
+          {
+            "var": "supplier_not_breached"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 310,
+        "sha256": "e2b98e91d75a57a5d48fc166ecd5808694a0dc8aa2a2472faf6809c9ad50143d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_charge_allowed (arg_consumer_terminates arg_supplier_not_breached : Bool) : Bool :=\n  (arg_consumer_terminates && arg_supplier_not_breached)\ntheorem candidate_charge_allowed_has_true_case : candidate_charge_allowed true true = true := by decide\ntheorem candidate_charge_allowed_has_false_case : candidate_charge_allowed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "98_all": {
+      "binding": {
+        "section": "98",
+        "focus": "",
+        "start": 0,
+        "end": 447,
+        "sha256": "c772b39343d3b9335c1e7e5847ab3c99a01fa6f36426b6cdb8634f638a11be02"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2461.67,
+            "prompt_sha256": "4364096bdf0261096bd98671cf6dadad75afdad6588abdeeefbebe4f2a4f17c8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 407,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 137084964,
+            "input_vocabulary": [
+              "consumer_breach",
+              "no_longer_trade",
+              "goods_unavailable"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "supplier_termination",
+        "meaning": "true means the supplier may terminate the lay-by agreement",
+        "inputs": [
+          "consumer_breach",
+          "no_longer_trade",
+          "goods_unavailable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consumer_breach",
+              "value": true
+            },
+            {
+              "input": "no_longer_trade",
+              "value": true
+            },
+            {
+              "input": "goods_unavailable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "the condition of a breach by the consumer is not explicitly defined in the source text",
+          "the condition of 'no longer engaged in trade or commerce' is not explicitly defined in the source text",
+          "the condition of 'goods no longer available' is not explicitly defined in the source text"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consumer_breach"
+          },
+          {
+            "var": "no_longer_trade"
+          },
+          {
+            "var": "goods_unavailable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 151,
+        "end": 369,
+        "sha256": "5db2447a200a8f67d6e9c1ae4e6e8cbcf4c7d09afedd6c527d367bd28d399480",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_supplier_termination (arg_consumer_breach arg_no_longer_trade arg_goods_unavailable : Bool) : Bool :=\n  (arg_consumer_breach && arg_no_longer_trade && arg_goods_unavailable)\ntheorem candidate_supplier_termination_has_true_case : candidate_supplier_termination true true true = true := by decide\ntheorem candidate_supplier_termination_has_false_case : candidate_supplier_termination false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

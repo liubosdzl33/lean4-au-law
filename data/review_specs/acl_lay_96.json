@@ -1,0 +1,163 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "96",
+  "provision_key": "v3:6861a51a71f6d95744eb00826ed23942a727f43b75c929ee69ef721b9daeb5cf",
+  "provision_sha256": "6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "96": {
+      "start": 0,
+      "end": 1036,
+      "sha256": "6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f"
+    },
+    "96(1)": {
+      "start": 47,
+      "end": 345,
+      "sha256": "bb4f68f23e3fc1f8178059bfe670f04a662fc5bf6f476cb85078f6f03213ac64"
+    },
+    "96(2)": {
+      "start": 346,
+      "end": 455,
+      "sha256": "d583ce9f435338c637f6a16f1b3d6528a87cf75293fa3ec367466876886a57bd"
+    },
+    "96(3)": {
+      "start": 456,
+      "end": 916,
+      "sha256": "a411e1a2d6539e1db56fa7ab8c00e6b189e34fde4fa3e1c8569003ee87b5a7be"
+    },
+    "96(4)": {
+      "start": 917,
+      "end": 1036,
+      "sha256": "1c23b608206626f51eb1318e3c6e5e2af087a3e56378874ec237c2b16c975273"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_lay_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "supplierGoods",
+        "consumer",
+        "tradeSupply",
+        "noDeliveryUntilPaid",
+        "threeOrMore",
+        "specifiedLayby",
+        "twoOrMore"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierGoods"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "noDeliveryUntilPaid"
+          },
+          {
+            "or": [
+              {
+                "var": "threeOrMore"
+              },
+              {
+                "and": [
+                  {
+                    "var": "specifiedLayby"
+                  },
+                  {
+                    "var": "twoOrMore"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A lay-by requires the supply and deferred delivery terms and either three instalments or two when specified as lay-by.",
+      "passage_ids": [
+        "96(3)"
+      ]
+    },
+    {
+      "id": "acl_lay_deposit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "depositPaid"
+      ],
+      "formula": {
+        "var": "depositPaid"
+      },
+      "review_note": "A deposit paid for the goods counts as an instalment.",
+      "passage_ids": [
+        "96(4)"
+      ]
+    },
+    {
+      "id": "acl_lay_writing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierParty",
+        "writing",
+        "copyGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "supplierParty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "writing"
+              },
+              {
+                "var": "copyGiven"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A supplier party must ensure a written agreement and a copy to the consumer.",
+      "passage_ids": [
+        "96(1)"
+      ]
+    },
+    {
+      "id": "acl_lay_transparency",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "supplierParty",
+        "transparent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "supplierParty"
+            }
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "review_note": "The supplier party must ensure the agreement is transparent.",
+      "passage_ids": [
+        "96(2)"
+      ]
+    }
+  ]
+}

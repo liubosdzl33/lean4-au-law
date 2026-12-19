@@ -482,6 +482,14 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem recoveryException');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem recoveryException/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  const layByLink = page.locator('.supplementary-models .text-link').filter({ hasText: 'Lay-by' });
+  assert.equal(await layByLink.innerText(), 'Lay-by →');
+  await layByLink.click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer lay-by agreements/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem depositCanMakeTwo');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem depositCanMakeTwo/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

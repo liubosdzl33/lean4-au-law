@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
-  "supplementary_sha256": "9c4d21b84e8abb243eecf48bd327e61f70ddad907462136c98e72d4da726f560",
+  "supplementary_sha256": "42a1820e5507eaec27886e82f7aa80c25f1e4898c84c6228d6ccb9f54bf3c652",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "indexed_versions": 71,
-  "supplementary_models": 107,
+  "supplementary_models": 109,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -390,7 +390,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
       "manifest": "data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json",
       "model_path": "LeanAuLaw/Commonwealth/DisabilityDiscrimination.lean",
-      "supplementary_models": 2
+      "supplementary_models": 3
     },
     {
       "key": "environment-protection-and-biodiversity-conservation-act-1999",
@@ -566,7 +566,7 @@
       "official_url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceNdisSupportsForParticipantsRules2013.lean",
-      "supplementary_models": 4
+      "supplementary_models": 5
     },
     {
       "key": "national-disability-insurance-scheme-act-2013",

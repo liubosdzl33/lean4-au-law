@@ -1147,6 +1147,10 @@ jobs:
           python3 -m tools.check_ndis_schedule_family --check --verify-lean
           python3 -m tools.verify_ndis_schedule_education_source
           python3 -m tools.check_ndis_schedule_education --check --verify-lean
+          python3 -m tools.verify_ndis_work_housing_source
+          python3 -m tools.check_ndis_work_housing --check --verify-lean
+          python3 -m tools.check_work_support_discrimination --check --verify-lean
+          python3 -m tools.draft_ndis_work_housing --check --verify-lean
           python3 -m tools.verify_disability_education_source
           python3 -m tools.check_education_funding_interaction --check --verify-lean
           python3 -m tools.draft_disability_education --check --verify-lean

@@ -1,0 +1,30 @@
+{
+  "source_key": "ndis-supports-for-participants-rules-2013",
+  "version_id": "F2025C00323",
+  "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+  "source_url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
+  "model_path": "LeanAuLaw/Commonwealth/NDISScheduleWorkHousing.lean",
+  "extractor": "pdf-layout-v1",
+  "provisions": {
+    "7.17": {
+      "text_sha256": "d35f8c81c05b21d9fa52c28e1d0b11f7928345f06fc7008bdb7e4123335e2526",
+      "start_page": 17,
+      "end_page": 17
+    },
+    "7.18": {
+      "text_sha256": "3198796826a9410589f06d12001449c935260cc5b4e46152101a7ed65da5b15e",
+      "start_page": 17,
+      "end_page": 18
+    },
+    "7.19": {
+      "text_sha256": "ea2e0fcb3ee1f3d453919799a736002afe06d26155b2f571126ed13ad28014ca",
+      "start_page": 18,
+      "end_page": 18
+    },
+    "7.20": {
+      "text_sha256": "96cb0805e9334f32a14a2619d8728b36ac03aaca30eeab9e6f63894b4f1d92b3",
+      "start_page": 18,
+      "end_page": 18
+    }
+  }
+}

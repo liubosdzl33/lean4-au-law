@@ -69,6 +69,8 @@ The [NDIS draft review](NDIS_SCHEDULE_DRAFT_REVIEW.md) records concrete
 source mismatches found despite successful compilation.
 The [education interaction report](EDUCATION_FUNDING_INTERACTION.md) checks
 selected NDIS and disability discrimination screens together.
+The [work and housing report](NDIS_WORK_HOUSING.md) covers paragraphs 7.17–7.20
+and the interaction with disability discrimination in employment.
 
 ## Parallel Mac assignments
 

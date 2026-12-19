@@ -6,6 +6,17 @@ Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
 
+## NDIS work and housing review
+
+The [NDIS work and housing checks](ndis_work_housing_checks.json) cover
+20,480 supplied fact combinations for Schedule 1 paragraphs 7.17–7.20.
+The [work support interaction](work_support_discrimination_checks.json) checks
+256 combinations alongside the Disability Discrimination Act employment screen.
+An NDIS exclusion and unlawful employer conduct can both hold because the
+screens address different responsibilities. Overlapping NDIS descriptions are
+flagged for review. No statutory contradiction is established by these checks.
+See the [scope and reproduction guide](../docs/NDIS_WORK_HOUSING.md).
+
 ## December 20 draft signature comparison
 
 The [combined draft comparison](all_draft_signature_conflicts.json) covers 45

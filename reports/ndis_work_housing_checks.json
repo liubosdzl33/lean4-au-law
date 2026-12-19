@@ -1,0 +1,11 @@
+{
+  "model_sha256": "094b30ebfc3c488aa8c2a5ca676dcf5c687c1202f1a057ec728d1b323ff1b03f",
+  "pins_sha256": "a5860a9e24561501c868e02cb62c30f33bae3b6e1657eb2801440a2c64c56183",
+  "cases_sha256": "4b4163ae6e6ac1222f42b1e2f9610c88a90dc77468d95aef664341b75f5c6452",
+  "counts": {
+    "workCombinations": 4096,
+    "housingCombinations": 16384
+  },
+  "total": 20480,
+  "limits": "Supplied classifications may overlap. Capital and service responsibilities require case-specific findings. These tables do not determine NDIS funding eligibility."
+}

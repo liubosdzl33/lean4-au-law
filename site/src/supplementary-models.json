@@ -854,5 +854,21 @@
     "model_path": "LeanAuLaw/Commonwealth/EducationFundingInteraction.lean",
     "label": "Education funding and discrimination interaction",
     "short_label": "Funding interaction"
+  },
+  {
+    "source_key": "ndis-supports-for-participants-rules-2013",
+    "version_id": "F2025C00323",
+    "source_pins": "data/ndis_work_housing_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/NDISScheduleWorkHousing.lean",
+    "label": "NDIS work and housing responsibilities",
+    "short_label": "NDIS work and housing"
+  },
+  {
+    "source_key": "disability-discrimination-act-1992",
+    "version_id": "C2026C00456",
+    "source_pins": "data/work_support_discrimination_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/WorkSupportDiscriminationInteraction.lean",
+    "label": "Work support and disability discrimination interaction",
+    "short_label": "Work support interaction"
   }
 ]

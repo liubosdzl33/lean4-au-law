@@ -1,0 +1,9 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "model_path": "LeanAuLaw/Commonwealth/WorkSupportDiscriminationInteraction.lean",
+  "related_sources": {
+    "data/ndis_work_housing_source.json": "a5860a9e24561501c868e02cb62c30f33bae3b6e1657eb2801440a2c64c56183",
+    "data/disability_work_source.json": "27440a2ad67c0f91d15e53863d8a7a1a1dca76de137db7213994134b7f0ad8bf"
+  }
+}

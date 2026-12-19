@@ -876,6 +876,8 @@ try {
     ['ndis-supports-for-participants-rules-2013%3AF2025C00323', 'NDIS education', 'NDISScheduleEducation'],
     ['disability-discrimination-act-1992%3AC2026C00456', 'Education', 'DisabilityEducation'],
     ['disability-discrimination-act-1992%3AC2026C00456', 'Funding interaction', 'EducationFundingInteraction'],
+    ['ndis-supports-for-participants-rules-2013%3AF2025C00323', 'NDIS work and housing', 'NDISScheduleWorkHousing'],
+    ['disability-discrimination-act-1992%3AC2026C00456', 'Work support interaction', 'WorkSupportDiscriminationInteraction'],
   ]) {
     await page.goto(base + '#/laws/' + record);
     await modelLink(page, topic).click();

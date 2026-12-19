@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-71 indexed versions and 107 supplementary Lean files.
+71 indexed versions and 109 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -62,7 +62,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Criminal Code Act 1995](https://www.legislation.gov.au/C2004A04868/2026-11-26/2026-11-26/text/original/epub) | Commonwealth | C2026C00538 | structure only | 0 |
 | [Criminal Code Act 1995](https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub) | Commonwealth | C2026C00550 | source-linked | 0 |
 | [Defence Act 1903](https://www.legislation.gov.au/C1903A00020/2026-09-29/2026-09-29/text/original/epub) | Commonwealth | C2026C00436 | structure only | 0 |
-| [Disability Discrimination Act 1992](https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub) | Commonwealth | C2026C00456 | selected model | 2 |
+| [Disability Discrimination Act 1992](https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub) | Commonwealth | C2026C00456 | selected model | 3 |
 | [Environment Protection and Biodiversity Conservation Act 1999](https://www.legislation.gov.au/C2004A00485/2026-08-24/2026-08-24/text/original/epub) | Commonwealth | C2026C00369 | historical | 4 |
 | [Evidence Act 1995](https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub) | Commonwealth | C2025C00340 | source-linked | 2 |
 | [Fair Work Act 2009](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub) | Commonwealth | C2026C00355 | source-linked | 2 |
@@ -78,7 +78,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Marriage Act 1961](https://www.legislation.gov.au/C1961A00012/2026-03-28/2026-03-28/text/original/epub) | Commonwealth | C2026C00129 | selected model | 0 |
 | [Migration Act 1958](https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00522 | source-linked | 0 |
 | [Migration Regulations 1994](https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub) | Commonwealth | F2026C01289 | source-linked | 0 |
-| [National Disability Insurance Scheme (Supports for Participants) Rules 2013](https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf) | Commonwealth | F2025C00323 | source-linked | 4 |
+| [National Disability Insurance Scheme (Supports for Participants) Rules 2013](https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf) | Commonwealth | F2025C00323 | source-linked | 5 |
 | [National Disability Insurance Scheme Act 2013](https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub) | Commonwealth | C2026C00517 | source-linked | 0 |
 | [National Health Act 1953](https://www.legislation.gov.au/C1953A00095/2026-12-03/2026-12-03/text/original/epub) | Commonwealth | C2026C00540 | selected model | 0 |
 | [Ombudsman Act 1976](https://www.legislation.gov.au/C2004A01611/2026-10-17/2026-10-17/text/original/epub) | Commonwealth | C2026C00475 | selected model | 0 |

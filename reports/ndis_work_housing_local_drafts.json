@@ -1,0 +1,240 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "daily_living": {
+      "binding": {
+        "source_key": "ndis-supports-for-participants-rules-2013",
+        "version_id": "F2025C00323",
+        "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+        "provision_key": "pdf-layout-v1:7.17:d35f8c81c05b21d9fa52c28e1d0b11f7928345f06fc7008bdb7e4123335e2526",
+        "section": "7.17",
+        "focus": "",
+        "start": 0,
+        "end": 1048,
+        "excerpt_sha256": "d35f8c81c05b21d9fa52c28e1d0b11f7928345f06fc7008bdb7e4123335e2526"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "daily_living_support",
+            "meaning": "true means the support is for daily living and required irrespective of working or looking for work",
+            "inputs": [
+              "daily_living_support",
+              "required_regardless_of_work"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "daily_living_support",
+                  "value": true
+                },
+                {
+                  "input": "required_regardless_of_work",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "does not model the distinction between daily living and other types of support",
+              "does not model the inclusion of personal care and transport to and from work",
+              "does not model the requirement for the support to be irrespective of working or looking for work"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2474.47,
+            "prompt_sha256": "ebe895bbbccb50bddfb0ca2f588a77426e75fa57af352a5d9263c190bcace275",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 558,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 131840355,
+            "input_vocabulary": [
+              "daily_living_support",
+              "required_regardless_of_work"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "daily_living_support"
+                },
+                {
+                  "var": "required_regardless_of_work"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 39,
+              "end": 221,
+              "sha256": "b4110ff139a976c16e61c512aad66ce086b08b7c538ac9a225b2453e0176850e",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "legacy_modification": {
+      "binding": {
+        "source_key": "ndis-supports-for-participants-rules-2013",
+        "version_id": "F2025C00323",
+        "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+        "provision_key": "pdf-layout-v1:7.19:ea2e0fcb3ee1f3d453919799a736002afe06d26155b2f571126ed13ad28014ca",
+        "section": "7.19",
+        "focus": "",
+        "start": 0,
+        "end": 994,
+        "excerpt_sha256": "ea2e0fcb3ee1f3d453919799a736002afe06d26155b2f571126ed13ad28014ca"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "accessibility_modification",
+            "meaning": "true means the support is for accessibility home modification in legacy public or community housing",
+            "inputs": [
+              "legacy_public_or_community",
+              "case_by_case",
+              "compromises_stock_responsibilities",
+              "accessibility_modification"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "legacy_public_or_community",
+                  "value": true
+                },
+                {
+                  "input": "case_by_case",
+                  "value": true
+                },
+                {
+                  "input": "compromises_stock_responsibilities",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "accessibility_modification",
+                  "value": true
+                },
+                {
+                  "input": "legacy_public_or_community",
+                  "value": true
+                },
+                {
+                  "input": "case_by_case",
+                  "value": true
+                },
+                {
+                  "input": "compromises_stock_responsibilities",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L6, L7, L8",
+            "limitations": [
+              "does not model the full context of 'private dwellings' vs 'legacy public and community housing dwellings'",
+              "does not model the 'user costs of capital' referenced in L10",
+              "does not model the 'reasonable contribution from individuals' referenced in L12"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3909.7,
+            "prompt_sha256": "18813f1939a6b3c4819bfaa1ee23c071a0ac6cb50b6651b63f4e850e61ac1482",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 564,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 280,
+            "load_duration_ns": 139581837,
+            "input_vocabulary": [
+              "accessibility_modification",
+              "legacy_public_or_community",
+              "case_by_case",
+              "compromises_stock_responsibilities"
+            ]
+          },
+          "error": "input does not affect the predicate: accessibility_modification"
+        },
+        {
+          "candidate": {
+            "name": "accessibility_modification",
+            "meaning": "true means the support is for accessibility home modification in legacy public or community housing",
+            "inputs": [
+              "legacy_public_or_community",
+              "case_by_case",
+              "compromises_stock_responsibilities",
+              "accessibility_modification"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "legacy_public_or_community",
+                  "value": true
+                },
+                {
+                  "input": "case_by_case",
+                  "value": true
+                },
+                {
+                  "input": "compromises_stock_responsibilities",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "accessibility_modification",
+                  "value": true
+                },
+                {
+                  "input": "legacy_public_or_community",
+                  "value": true
+                },
+                {
+                  "input": "case_by_case",
+                  "value": true
+                },
+                {
+                  "input": "compromises_stock_responsibilities",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L6, L7, L8",
+            "limitations": [
+              "does not model the full context of 'private dwellings' vs 'legacy public and community housing dwellings'",
+              "does not model the 'user costs of capital' referenced in L10",
+              "does not model the 'reasonable contribution from individuals' referenced in L12"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2646.85,
+            "prompt_sha256": "c9b0d214139118d386506f8ee5adc06e3a128bce321a15326c6c66a407c3036e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 829,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 241,
+            "load_duration_ns": 132711111,
+            "input_vocabulary": [
+              "accessibility_modification",
+              "legacy_public_or_community",
+              "case_by_case",
+              "compromises_stock_responsibilities"
+            ]
+          },
+          "error": "input does not affect the predicate: accessibility_modification"
+        }
+      ]
+    }
+  }
+}

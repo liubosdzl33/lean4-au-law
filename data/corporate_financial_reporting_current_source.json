@@ -1,0 +1,114 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00553",
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/CorporateFinancialReporting.lean",
+  "extractor_version": 5,
+  "previous_version_id": "C2026C00545",
+  "previous_source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "sections": {
+    "286": {
+      "previous_provision_key": "v3:1d80a162fe51d994db76f21481ac7f23b0dbd329b7ec38e91d8f91730bfbe341",
+      "current_provision_key": "v3:b0a3a8188252ef10d44d3197101031cf9d50011d7a77396ff4f58f768819f7ff",
+      "text_sha256": "d12fd476fe2bd1b934908664eb4f005433e4d4ced734e7d3a061d774b1d1a407",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.2 — Financial and sustainability records / section 286 Obligation to keep financial records"
+    },
+    "287": {
+      "previous_provision_key": "v3:ec738343900aa821d9e3769e2055e482eb6c6b6ddeac06e424b75affd4bcf8c0",
+      "current_provision_key": "v3:8fe6adf9ebb8f8f776828f3a483a1521941a9caec6b882bb398e03d0d89c4dea",
+      "text_sha256": "5879d3ddda8478ef39e0c2a1c9cb07c9d442826e841d42d711d2067c46c3299e",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.2 — Financial and sustainability records / section 287 Language requirements"
+    },
+    "288": {
+      "previous_provision_key": "v3:bd14856769e71265c1a8a94aa3b81242d39ddd1d3aba3b70e2ce2992f12e9ba2",
+      "current_provision_key": "v3:0f5a26a742300a1d01a60767d3d5c47aa6539fb7c8d042e8d58a5b3646b8b3e3",
+      "text_sha256": "cdd1b16e5e80fbc61e493f838810bcc583d269b8af53cfdccd440f075de7add5",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.2 — Financial and sustainability records / section 288 Physical format"
+    },
+    "289": {
+      "previous_provision_key": "v3:b388c300c63669074d583fd62a02bf26e7756ca00aec86d2a1a69d951299354f",
+      "current_provision_key": "v3:3877609000ace672abab07a0d6180feb26797be2809f856f5cdc9727f17069db",
+      "text_sha256": "f6f0a658afe3b54ee0631ea314754bb5c2b2cea80ec0a5e5b3fb45ebebaf7851",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.2 — Financial and sustainability records / section 289 Place where financial records are kept"
+    },
+    "290": {
+      "previous_provision_key": "v3:c9fb712bd67e503693408f608fbe9847115dc5b43c1abc96358f71ef76e561e2",
+      "current_provision_key": "v3:bc25ef452333edd40516a7fad20095ead6fa86f411549f43e8a7a85a90b93e8f",
+      "text_sha256": "3cd9455ab90069ba8139c5320d5a96844918c049aff4ffb75a6aa5c7e67f559e",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.2 — Financial and sustainability records / section 290 Director access"
+    },
+    "292": {
+      "previous_provision_key": "v3:b486694f97a511d3af6dc28e48a9652e603982a21287cf4139674f0fbbcd6421",
+      "current_provision_key": "v3:a931bbce970bd1d0c9709f9a252009969c27fc85e43ef2d4cdfe60910e854ba1",
+      "text_sha256": "30fc2369f638ef08c5f8af2d04b422c1443c01be4923c78166d44c0110f76a67",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 292 Who has to prepare annual financial reports and directors’ reports"
+    },
+    "293": {
+      "previous_provision_key": "v3:70594443be734f9e0061e4e46cdaa7f77928473b609ecf179b7753181aa5da79",
+      "current_provision_key": "v3:c06adf93e46e7fb694670f8129d44c96b70e960f6e2b97dcf828c98d69ea99b0",
+      "text_sha256": "9079f6d4dc0a7bbeae4e00f043c676c4c22c23545021a8e0cb6baf86244b10c6",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 293 Small proprietary company—shareholder direction"
+    },
+    "294": {
+      "previous_provision_key": "v3:30e940bb09d205cab6af433c2440b00f801c2022c952da98eb2fc6c8bf5e9217",
+      "current_provision_key": "v3:406fca582c9cb52a60fbd3319fdfe61104761405dc402440b80f8791dc3aaea3",
+      "text_sha256": "adad1442fa31593f7f5a4711e469ca8e6230d96ca4666dc694fd092252154b51",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 294 Small proprietary company—ASIC direction"
+    },
+    "295": {
+      "previous_provision_key": "v3:f85973379f35e4e93f0cc5099d89c4f26570d6ed7b7891c87df6a3495da9d60b",
+      "current_provision_key": "v3:f34c9cfcc2f986265537b1223fd43dabee881b6afd7840c9b701f176833e1da6",
+      "text_sha256": "9fa9beabc2436aac97db9e0fb1db156f5f91a5433110c8af99cd7c78ce058932",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 295 Contents of annual financial report"
+    },
+    "296": {
+      "previous_provision_key": "v3:92bb24db2360918b26db3a9480d19b206748fa596dcfddde74cd2de8177c8d37",
+      "current_provision_key": "v3:8e612590ba93bf35aa7af2b672cca687d3f192e310b6d8a2b7002bdbad9b5de7",
+      "text_sha256": "d89c59d26a4bd205ecbaa72c35f96b3b2677c9bf996d1dab2421265e45b97845",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 296 Compliance with accounting standards and regulations"
+    },
+    "297": {
+      "previous_provision_key": "v3:da680ce9307fff5be3b6d728b0cc4ce391203b363503d2ad0246e37b7fdaae96",
+      "current_provision_key": "v3:152d50268534d1ca9e289689cdac973877c31fe663cd752ee3afb2ab3640913a",
+      "text_sha256": "c81a91c71847812293062676b1bd2e055b72d6e6bb1d204df16c90df9de9a7f3",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 297 True and fair view"
+    },
+    "301": {
+      "previous_provision_key": "v3:3a698fe790d6a0e886f95312f56fb6e98496a990a6da5eab938f99f97e2d9649",
+      "current_provision_key": "v3:be4fa43bd08bbc2c4d98798dd01e5f078ed2024b6344e2b5cfaa8da5b728a52c",
+      "text_sha256": "1933e30712d230f348e62b72adb99e57fd8f2411898b8c76689c2876b2f9c917",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 301 Audit of annual financial report"
+    },
+    "302": {
+      "previous_provision_key": "v3:18e809a57d0f7e817e287fd229af843967afb131f3b12c497cf1da1a39692d96",
+      "current_provision_key": "v3:19c3cbf369c820a6cc5bc5ac4750a05938ce9c738cf13ff2e6f911103f455da8",
+      "text_sha256": "f5ec107cd8ff1013efe38f57178de40989ca5f0952024a245b3d897253d84bae",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 2 — Half ‑ year financial report and directors’ report / section 302 Disclosing entity must prepare half ‑ year financial report and directors’ report"
+    },
+    "303": {
+      "previous_provision_key": "v3:181c162f3fed4ddfc5dd7c0d74954080d39f4761f44b65e50516d1fd59a6a924",
+      "current_provision_key": "v3:dd3b4e390fb017737d8ed59252b545c0c95f91ff617a415ac22b426263c4ea17",
+      "text_sha256": "04c9f52b6326d22d34ca6a22c45c95503ec176466684a7d10f039a5f31bf9ae1",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 2 — Half ‑ year financial report and directors’ report / section 303 Contents of half ‑ year financial report"
+    },
+    "314": {
+      "previous_provision_key": "v3:9c67d70840e81664521d1b5807f440c0f5a7b99326843fb58c7eb88d2f6e2d40",
+      "current_provision_key": "v3:b6daa2fc685440802534c70b2edc19ee110bbd00ebb5b487a4da31f2479b3599",
+      "text_sha256": "6627b02f77ea04380a6571f44ae1ccd5b4e92d11f773a3b4fcbde84eace50203",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 4 — Annual financial and sustainability reporting to members / section 314 Annual financial and sustainability reporting by companies, registered schemes and disclosing entities to members"
+    },
+    "315": {
+      "previous_provision_key": "v3:4d67d8d5370f874d442dbb8c24f49bf50859e68ac79e4eb180cd93f2ef3380da",
+      "current_provision_key": "v3:0064971b812218d23570f79d198eb0a75958652dc0677ecff7b2dc96e7ace7ac",
+      "text_sha256": "c63b342cbe98df06a666ac7a072fa2db795a01c60ea093233f625a3f3c3a9aad",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 4 — Annual financial and sustainability reporting to members / section 315 Deadline for reporting to members"
+    },
+    "319": {
+      "previous_provision_key": "v3:11ff4ade33ad8841e4407bceb0688f020fad6dd9127263ab6869d2ff226f9b25",
+      "current_provision_key": "v3:3d3c476dd47e439152efeea24e11718620f590d38665589f93020b2cee4fc114",
+      "text_sha256": "01123519b53677f9e6f7d4b904cb3e6fe264a8e28b9e54fbcea32eca3f2c0f23",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 5 — Lodging reports with ASIC / section 319 Lodgment of annual reports with ASIC"
+    }
+  }
+}

@@ -6,6 +6,11 @@ compilation C2026C00545 is pinned in the
 [section bindings](../data/corporate_financial_reporting_source.json) identify
 17 selected Chapter 2M sections and their source fingerprints.
 
+The [version bridge](../data/corporate_financial_reporting_current_source.json)
+also binds those 17 sections to compilation C2026C00553 of 4 December 2026.
+Their extracted text is identical in both pinned compilations. Changes to
+definitions or other provisions can still affect interpretation.
+
 ## Scope
 
 The [Lean model](../LeanAuLaw/Commonwealth/CorporateFinancialReporting.lean)
@@ -52,6 +57,7 @@ With Python and the repository's Lean toolchain installed, run
 
 ```sh
 python3 -m tools.verify_corporate_financial_reporting_source
+python3 -m tools.verify_corporate_reporting_version_bridge
 python3 -m tools.check_corporate_financial_reporting --check --verify-lean
 python3 -m tools.draft_corporate_financial_reporting --check --verify-lean
 python3 -m tools.compare_corporate_financial_reporting_drafts --check --verify-lean

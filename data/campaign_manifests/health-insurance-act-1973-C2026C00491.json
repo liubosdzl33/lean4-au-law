@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-19",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-19. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "health-insurance-act-1973",
+      "title": "Health Insurance Act 1973",
+      "series_id": "C2004A00101",
+      "version_id": "C2026C00491",
+      "version_date": "2026-11-04",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A00101/2026-11-04/2026-11-04/text/original/epub",
+      "sha256": "7d4f873d3036b24284aecab5fe2cef058073994dd601faaa48f2a93731c884be"
+    }
+  ],
+  "purpose": "One current in-force Commonwealth law pinned for gradual local extraction and proposal; not legal interpretation or verified Lean."
+}

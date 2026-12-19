@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "8b331b7ca0ed415cb9777dba031a18c1952f5aa8cf6de2d25d366eab0d2e51c6",
+  "manifest_sha256": "ecd3aa3c63bbf8582f279f087ff9d6399fd4d0fa0a4d6217b6d9a495e8139df0",
   "extractor_version": 5,
   "sources": [
     {
@@ -5025,6 +5025,141 @@
       }
     },
     {
+      "source_key": "health-insurance-act-1973",
+      "version_id": "C2026C00491",
+      "source_sha256": "7d4f873d3036b24284aecab5fe2cef058073994dd601faaa48f2a93731c884be",
+      "counts": {
+        "no_local_label": 24,
+        "one_local_label": 553,
+        "qualified_unresolved": 92,
+        "relative_plural_or_subdivision": 706
+      },
+      "examples": {
+        "no_local_label": [
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 10829,
+            "citation": "section 121",
+            "label": "121",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 23526,
+            "citation": "section 11.1",
+            "label": "11.1",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 23678,
+            "citation": "section 134.1",
+            "label": "134.1",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "one_local_label": [
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 350,
+            "citation": "section 23DN",
+            "label": "23dn",
+            "local_label_matches": [
+              "v3:ecaccef01897443a74f5e43f416d250d45144c7f019016e7103d75f854644fac"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 456,
+            "citation": "section 3AAA",
+            "label": "3aaa",
+            "local_label_matches": [
+              "v3:231d4d3ec67cfe04e5efb87229c6b780606c83e978a4ab0842d74501ddfd0ac0"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 690,
+            "citation": "section 20AB",
+            "label": "20ab",
+            "local_label_matches": [
+              "v3:0cccf44028d89ebaab5859c823cf5a61fd757464ff2c5b00c257b7f070cdd3e6"
+            ],
+            "match_count": 1
+          }
+        ],
+        "qualified_unresolved": [
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 102,
+            "citation": "section 41",
+            "label": "41",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 23483,
+            "citation": "section 6",
+            "label": "6",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 26204,
+            "citation": "section 1",
+            "label": "1",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "relative_plural_or_subdivision": [
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 517,
+            "citation": "subsection 22R(2)",
+            "label": "22r",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 581,
+            "citation": "paragraph 23DZZ",
+            "label": "23dzz",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:00a84638d95e922f35d5e8078bbfb22319d998b7d8103460278741e8dc627143",
+            "origin_label": "3",
+            "offset": 1272,
+            "citation": "subsection 19AD(4)",
+            "label": "19ad",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ]
+      }
+    },
+    {
       "source_key": "income-tax-assessment-act-1997",
       "version_id": "C2026C00558",
       "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
@@ -5780,10 +5915,10 @@
   ],
   "counts": {
     "multiple_local_labels": 1571,
-    "no_local_label": 16768,
-    "one_local_label": 27556,
-    "qualified_unresolved": 6947,
-    "relative_plural_or_subdivision": 45540
+    "no_local_label": 16792,
+    "one_local_label": 28109,
+    "qualified_unresolved": 7039,
+    "relative_plural_or_subdivision": 46246
   },
   "limits": "Lexical candidates only. A local label match does not establish instrument identity, subdivision, or legal correctness. Qualified and relative references require further resolution."
 }

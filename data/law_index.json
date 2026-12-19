@@ -377,6 +377,19 @@
     "manifest": "data/manifest_reviewed_rules.json"
   },
   {
+    "key": "health-insurance-act-1973",
+    "title": "Health Insurance Act 1973",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00491",
+    "date": "2026-11-04",
+    "official_url": "https://www.legislation.gov.au/C2004A00101/2026-11-04/2026-11-04/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A00101/2026-11-04/2026-11-04/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/HealthInsurance.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceHealthInsuranceAct1973.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/health-insurance-act-1973-C2026C00491.json"
+  },
+  {
     "key": "income-tax-assessment-act-1997",
     "title": "Income Tax Assessment Act 1997",
     "jurisdiction": "Commonwealth",

@@ -1,0 +1,35 @@
+{
+  "source_key": "health-insurance-act-1973",
+  "version_id": "C2026C00491",
+  "source_sha256": "7d4f873d3036b24284aecab5fe2cef058073994dd601faaa48f2a93731c884be",
+  "source_url": "https://www.legislation.gov.au/C2004A00101/2026-11-04/2026-11-04/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/HealthInsurance.lean",
+  "extractor_version": 5,
+  "sections": {
+    "7": {
+      "provision_key": "v3:2a8287fd5f121ef883e2278ac3c332b4dbd725e93a30f4f45e40c3383d2c9264",
+      "locator": "Part I — Preliminary / section 7 Agreement for reciprocal treatment of visitors to Australia and other countries",
+      "sha256": "480f1c800830e7e8f299df26f33a8c80c7d213101d880ee7000abe3ac59dba15"
+    },
+    "10": {
+      "provision_key": "v3:59309b9c2ad6d09ea92cae594ce79ea77db747e3325355089ecc24657c71fde6",
+      "locator": "Part II — Medicare benefits / section 10 Entitlement to Medicare benefit",
+      "sha256": "f4a06096d60dd130bdc3f6d549b8cfa8755133ede0ee729f7a85f22998ddfe11"
+    },
+    "10AA": {
+      "provision_key": "v3:838570efa64d3aca82f7b6634a16a4d19faedf86527190107e3d2409fa10bb8a",
+      "locator": "Part II — Medicare benefits / section 10AA Registered families",
+      "sha256": "0a95c667de9c000a8a274aba124a1c63f03a559c9bac0af97e7c425f1b06937a"
+    },
+    "20": {
+      "provision_key": "v3:5cfba72149c1663451c3e8c62e9ee813471b9f672a6f5bc9deb6b67082980cec",
+      "locator": "Part II — Medicare benefits / section 20 Persons entitled to medicare benefit",
+      "sha256": "2f7921d3b81f1c3ba0f73060e50ce9670c4d1586d0e966bb32332a0572a206be"
+    },
+    "20A": {
+      "provision_key": "v3:d6863e46636127008fe35f5c0859e7ae08fb17c541197c191b8361df6b8ce509",
+      "locator": "Part II — Medicare benefits / section 20A Assignment of Medicare benefit",
+      "sha256": "8c90f2d9355deda0f43c9d53576956f67b89a0fd4205f647f678c8e9c8b039c1"
+    }
+  }
+}

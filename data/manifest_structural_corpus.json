@@ -22,6 +22,7 @@
     "data/campaign_manifests/family-law-act-1975-C2025C00341.json": "63473497524e63f6f91377d670b7c109376fbeec63b462122f86c79728a7d079",
     "data/campaign_manifests/freedom-of-information-act-1982-C2026C00433.json": "1445de2044f645fe78100d8f2dbf551733a977465d6a7ca697115b59eb18ac9e",
     "data/campaign_manifests/gst-act-1999-C2026C00081.json": "aef696f802adfadd6277645ee68934960e800ec50b137175c76b79288bba6db4",
+    "data/campaign_manifests/health-insurance-act-1973-C2026C00491.json": "b3e0227e6eaca7c1f17e9a6339db8c3aaaac6012fd1123b667bc7b21b0e4f95a",
     "data/campaign_manifests/income-tax-assessment-act-1997-C2026C00558.json": "cd8a0081e06cda944df0dff3767583b33dfd6b6cf9771c59798b67ce65b01b31",
     "data/campaign_manifests/judiciary-act-1903-C2024C00864.json": "a3e3eac86c00f082925c4a3accf8e90b4fd2469c84b1308ada9f59af0bdb22cd",
     "data/campaign_manifests/legislation-act-2003-C2019C00084.json": "a9f2d5f00d20c5a35c521e0b2724589622f33878fdf40369e08484dab6ea1a85",
@@ -552,6 +553,20 @@
       "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
       "origin_manifest": "data/campaign_manifests/gst-act-1999-C2026C00081.json",
       "module_name": "SourceGoodsAndServicesTaxAct1999"
+    },
+    {
+      "key": "health-insurance-act-1973",
+      "title": "Health Insurance Act 1973",
+      "series_id": "C2004A00101",
+      "version_id": "C2026C00491",
+      "version_date": "2026-11-04",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A00101/2026-11-04/2026-11-04/text/original/epub",
+      "sha256": "7d4f873d3036b24284aecab5fe2cef058073994dd601faaa48f2a93731c884be",
+      "origin_manifest": "data/campaign_manifests/health-insurance-act-1973-C2026C00491.json",
+      "module_name": "SourceHealthInsuranceAct1973"
     },
     {
       "key": "income-tax-assessment-act-1997",

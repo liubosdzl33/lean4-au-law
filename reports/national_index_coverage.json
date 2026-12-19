@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "index_sha256": "77c08e93a3eab85e6cada03fcc869801e403efffbe59f3750c3beea2994f7716",
+  "index_sha256": "d373d0fc72a5a64e1eef06f38fe9eb7f9932db3e4e45048aa6115995eaf7a700",
   "supplementary_sha256": "0077588ff4b99af678359f223a980788f5ab56f544ad53597fc8cd77d74932ec",
-  "indexed_versions": 60,
+  "indexed_versions": 61,
   "supplementary_models": 87,
   "jurisdictions": [
     {
       "name": "Commonwealth",
-      "indexed_versions": 44,
+      "indexed_versions": 45,
       "stages": {
         "historical": 1,
         "no model": 1,
-        "selected model": 13,
+        "selected model": 14,
         "source-linked": 25,
         "structure only": 3,
         "version-bridged": 1
@@ -393,6 +393,17 @@
       "supplementary_models": 0
     },
     {
+      "key": "health-insurance-act-1973",
+      "version": "C2026C00491",
+      "title": "Health Insurance Act 1973",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C2004A00101/2026-11-04/2026-11-04/text/original/epub",
+      "manifest": "data/campaign_manifests/health-insurance-act-1973-C2026C00491.json",
+      "model_path": "LeanAuLaw/Commonwealth/HealthInsurance.lean",
+      "supplementary_models": 0
+    },
+    {
       "key": "income-tax-assessment-act-1997",
       "version": "C2026C00471",
       "title": "Income Tax Assessment Act 1997",
@@ -737,8 +748,8 @@
   "federal_metadata": {
     "snapshot_date": "2026-12-17",
     "inventory_records": 51724,
-    "indexed_versions": 44,
-    "exact_register_id_matches": 32,
+    "indexed_versions": 45,
+    "exact_register_id_matches": 33,
     "versions": [
       {
         "key": "a-new-tax-system-family-assistance-administration-act-1999",
@@ -884,6 +895,11 @@
         "key": "governor-general-act-1974",
         "version": "C2026C00257",
         "title_id": "C2004A00075"
+      },
+      {
+        "key": "health-insurance-act-1973",
+        "version": "C2026C00491",
+        "title_id": "C2004A00101"
       },
       {
         "key": "income-tax-assessment-act-1997",

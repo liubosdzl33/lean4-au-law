@@ -2,11 +2,11 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-60 indexed versions and 87 supplementary Lean files.
+61 indexed versions and 87 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
-| Commonwealth | 44 | historical: 1, no model: 1, selected model: 13, source-linked: 25, structure only: 3, version-bridged: 1 |
+| Commonwealth | 45 | historical: 1, no model: 1, selected model: 14, source-linked: 25, structure only: 3, version-bridged: 1 |
 | Australian Capital Territory | 0 | No indexed versions |
 | New South Wales | 1 | provisional: 1 |
 | Northern Territory | 1 | selected model: 1 |
@@ -18,7 +18,7 @@ Counts describe indexed versions and recorded status labels only. Selected model
 
 ## Federal snapshot comparison
 
-The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 32 of 44 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
+The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 33 of 45 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
 
 This comparison uses version IDs only. The snapshot includes instruments beyond Acts and does not contain law text or establish formalisation coverage.
 
@@ -58,6 +58,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Family Law Act 1975](https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub) | Commonwealth | C2025C00341 | source-linked | 2 |
 | [Freedom of Information Act 1982](https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub) | Commonwealth | C2026C00433 | source-linked | 0 |
 | [Governor-General Act 1974](https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf) | Commonwealth | C2026C00257 | source-linked | 0 |
+| [Health Insurance Act 1973](https://www.legislation.gov.au/C2004A00101/2026-11-04/2026-11-04/text/original/epub) | Commonwealth | C2026C00491 | selected model | 0 |
 | [Income Tax Assessment Act 1997](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub) | Commonwealth | C2026C00471 | source-linked | 6 |
 | [Income Tax Assessment Act 1997](https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub) | Commonwealth | C2026C00558 | selected model | 3 |
 | [Judiciary Act 1903](https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub) | Commonwealth | C2024C00864 | source-linked | 0 |

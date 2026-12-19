@@ -38,6 +38,7 @@
     "data/campaign_manifests/family-law-act-1975-C2025C00341.json": "63473497524e63f6f91377d670b7c109376fbeec63b462122f86c79728a7d079",
     "data/campaign_manifests/freedom-of-information-act-1982-C2026C00433.json": "1445de2044f645fe78100d8f2dbf551733a977465d6a7ca697115b59eb18ac9e",
     "data/campaign_manifests/gst-act-1999-C2026C00081.json": "aef696f802adfadd6277645ee68934960e800ec50b137175c76b79288bba6db4",
+    "data/campaign_manifests/health-insurance-act-1973-C2026C00491.json": "b3e0227e6eaca7c1f17e9a6339db8c3aaaac6012fd1123b667bc7b21b0e4f95a",
     "data/campaign_manifests/income-tax-assessment-act-1997-C2026C00558.json": "cd8a0081e06cda944df0dff3767583b33dfd6b6cf9771c59798b67ce65b01b31",
     "data/campaign_manifests/judiciary-act-1903-C2024C00864.json": "a3e3eac86c00f082925c4a3accf8e90b4fd2469c84b1308ada9f59af0bdb22cd",
     "data/campaign_manifests/legislation-act-2003-C2019C00084.json": "a9f2d5f00d20c5a35c521e0b2724589622f33878fdf40369e08484dab6ea1a85",
@@ -64,17 +65,17 @@
   "stage_counts": {
     "current_version_missing": 27,
     "has_reviewed_rules": 18,
-    "pinned_needs_review": 13,
+    "pinned_needs_review": 14,
     "registered_version_missing": 269,
-    "source_pin_missing": 51370,
+    "source_pin_missing": 51369,
     "title_metadata_missing": 54
   },
   "collection_stage_counts": {
     "Act": {
       "has_reviewed_rules": 15,
-      "pinned_needs_review": 13,
+      "pinned_needs_review": 14,
       "registered_version_missing": 141,
-      "source_pin_missing": 4630
+      "source_pin_missing": 4629
     },
     "AdministrativeArrangementsOrder": {
       "source_pin_missing": 1
@@ -109,9 +110,9 @@
   },
   "principal_act_stage_counts": {
     "has_reviewed_rules": 15,
-    "pinned_needs_review": 13,
+    "pinned_needs_review": 14,
     "registered_version_missing": 17,
-    "source_pin_missing": 1219
+    "source_pin_missing": 1218
   },
   "first_queue_rows": [
     {
@@ -182,6 +183,30 @@
           "key": "national-health-act-1953",
           "version_id": "C2026C00540",
           "sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C2004A00101",
+      "titles": [
+        "Health Insurance Act 1973"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00491",
+          "start": "2026-11-04T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "health-insurance-act-1973",
+          "version_id": "C2026C00491",
+          "sha256": "7d4f873d3036b24284aecab5fe2cef058073994dd601faaa48f2a93731c884be"
         }
       ],
       "reviewed_rule_count": 0
@@ -569,30 +594,6 @@
         }
       ],
       "reviewed_rule_count": 98
-    },
-    {
-      "title_id": "C2004A00075",
-      "titles": [
-        "Governor-General Act 1974"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00257",
-          "start": "2026-07-01T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "governor-general-act-1974",
-          "version_id": "C2026C00257",
-          "sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f"
-        }
-      ],
-      "reviewed_rule_count": 7
     }
   ],
   "limits": [

@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "8b331b7ca0ed415cb9777dba031a18c1952f5aa8cf6de2d25d366eab0d2e51c6",
+  "manifest_sha256": "ecd3aa3c63bbf8582f279f087ff9d6399fd4d0fa0a4d6217b6d9a495e8139df0",
   "extractor_version": 5,
   "sources": [
     {
@@ -410,6 +410,17 @@
       "lean_sha256": "e5489764afdfa1fe5737bf4b990aea2eb3a2a6376720ed78b1c66af16a8d73e9"
     },
     {
+      "source_key": "health-insurance-act-1973",
+      "version_id": "C2026C00491",
+      "source_sha256": "7d4f873d3036b24284aecab5fe2cef058073994dd601faaa48f2a93731c884be",
+      "extractor_version": 5,
+      "heading_candidates": 480,
+      "local_label_candidates": 553,
+      "reference_candidates": 1375,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceHealthInsuranceAct1973.lean",
+      "lean_sha256": "755da50d7a3f099d4beb16eea15829d0590c1bb207bc4800ed07ac5874bbbff0"
+    },
+    {
       "source_key": "income-tax-assessment-act-1997",
       "version_id": "C2026C00558",
       "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
@@ -476,8 +487,8 @@
       "lean_sha256": "ee28f221b31b7177bd1aa89d7319d8c257414bf3321639394bc96ef71531851f"
     }
   ],
-  "heading_candidates": 41654,
-  "local_label_candidates": 27556,
-  "reference_candidates": 98382,
+  "heading_candidates": 42134,
+  "local_label_candidates": 28109,
+  "reference_candidates": 99757,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

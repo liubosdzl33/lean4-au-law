@@ -1,0 +1,28 @@
+{
+  "model_sha256": "fc7c196736e9438b0194c5938a1916ecb6c2b4d5f6e9b253983b4d16296da35b",
+  "pins_sha256": "191be880ac7e6fa707fd0876d322c0a1c3cc189e2d4bb6497546671d6044f78f",
+  "checks": {
+    "reciprocalEligible": 8,
+    "domesticJourney": 8,
+    "entitlementScreen": 128,
+    "benefitPercent": 16,
+    "benefitCents": 240,
+    "studentChild": 10,
+    "child": 10,
+    "dependentChild": 160,
+    "spouse": 8,
+    "familyMember": 4,
+    "registrationApplication": 8,
+    "variationApplication": 16,
+    "multipleRegistrationsAllowed": 4,
+    "directPayment": 192,
+    "chequeOnRequest": 192,
+    "providerPaymentAvailable": 64,
+    "furtherChequeRequestAllowed": 2,
+    "bulkAssignment": 128,
+    "simplifiedAssignment": 64,
+    "allocation": 864
+  },
+  "total": 2126,
+  "limits": "Selected statutory screens. Eligibility, other restrictions and external findings are supplied."
+}

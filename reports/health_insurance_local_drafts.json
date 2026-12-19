@@ -1,0 +1,234 @@
+{
+  "model": "qwen3:8b",
+  "drafts": {
+    "multiple_families": {
+      "binding": {
+        "source_key": "health-insurance-act-1973",
+        "version_id": "C2026C00491",
+        "source_sha256": "7d4f873d3036b24284aecab5fe2cef058073994dd601faaa48f2a93731c884be",
+        "provision_key": "v3:838570efa64d3aca82f7b6634a16a4d19faedf86527190107e3d2409fa10bb8a",
+        "section": "10AA",
+        "focus": "6",
+        "start": 1364,
+        "end": 1603,
+        "sha256": "9374c13f995d7ee8bebcbb3154c633bfa8fa59d34916c423eb36600596996b20"
+      },
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_exception",
+            "meaning": "true means the person is exempt from the prohibition on simultaneous membership of multiple registered families",
+            "inputs": [
+              "is_child",
+              "dependent_in_multiple_families"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "is_child",
+                  "value": true
+                },
+                {
+                  "input": "dependent_in_multiple_families",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "is_child",
+                  "value": true
+                },
+                {
+                  "input": "dependent_in_multiple_families",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "The legal interpretation of 'child' and 'dependent child' is not modeled",
+              "The interaction with other provisions of the Act is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1696.95,
+            "prompt_sha256": "3f61be8fcae340d06106f6b28aab4fc459065e3c61c47d847f83b3ac6f8d8764",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 364,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 133860759,
+            "input_vocabulary": [
+              "is_child",
+              "dependent_in_multiple_families"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "is_child"
+                    },
+                    {
+                      "var": "dependent_in_multiple_families"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "is_child"
+                    },
+                    {
+                      "var": "dependent_in_multiple_families"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 238,
+              "sha256": "fae00c40a3e39870d35abcdcfcb020ee8d4b7da34fb1507ba58f47c04e499701",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ],
+      "status": "unreviewed"
+    },
+    "bulk_assignment": {
+      "binding": {
+        "source_key": "health-insurance-act-1973",
+        "version_id": "C2026C00491",
+        "source_sha256": "7d4f873d3036b24284aecab5fe2cef058073994dd601faaa48f2a93731c884be",
+        "provision_key": "v3:d6863e46636127008fe35f5c0859e7ae08fb17c541197c191b8361df6b8ce509",
+        "section": "20A",
+        "focus": "1",
+        "start": 60,
+        "end": 1488,
+        "sha256": "f1226ac179ec6c594fd24995357956d27638eb2d7f85dc33f4619d98f9adeefa"
+      },
+      "attempts": [
+        {
+          "candidate": {
+            "name": "eligible_person_assignment",
+            "meaning": "true means the assignor is an eligible person to whom a medicare benefit is or will be payable",
+            "inputs": [
+              "eligible_assignor",
+              "benefit_payable_or_19ad_disregarded",
+              "service_to_eligible_person",
+              "professional_counterparty",
+              "assignment_at_later_time",
+              "accepted_in_full_payment",
+              "regulations_met"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "eligible_assignor",
+                  "value": true
+                },
+                {
+                  "input": "benefit_payable_or_19ad_disregarded",
+                  "value": true
+                },
+                {
+                  "input": "service_to_eligible_person",
+                  "value": true
+                },
+                {
+                  "input": "professional_counterparty",
+                  "value": true
+                },
+                {
+                  "input": "assignment_at_later_time",
+                  "value": true
+                },
+                {
+                  "input": "accepted_in_full_payment",
+                  "value": true
+                },
+                {
+                  "input": "regulations_met",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the timing of the assignment relative to the benefit becoming payable is not modeled",
+              "the exact nature of the professional service is not modeled",
+              "the legal effect of the assignment is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3765.65,
+            "prompt_sha256": "919718b715e575cec0b8a3332a84ea4aa139f9c3edba4eb0fcc07684ac658fc4",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 699,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 287,
+            "load_duration_ns": 133419427,
+            "input_vocabulary": [
+              "eligible_assignor",
+              "benefit_payable_or_19ad_disregarded",
+              "service_to_eligible_person",
+              "professional_counterparty",
+              "assignment_at_later_time",
+              "accepted_in_full_payment",
+              "regulations_met"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "eligible_assignor"
+                },
+                {
+                  "var": "benefit_payable_or_19ad_disregarded"
+                },
+                {
+                  "var": "service_to_eligible_person"
+                },
+                {
+                  "var": "professional_counterparty"
+                },
+                {
+                  "var": "assignment_at_later_time"
+                },
+                {
+                  "var": "accepted_in_full_payment"
+                },
+                {
+                  "var": "regulations_met"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 281,
+              "sha256": "2910682fd71633ca4240b082962d482091138e8eef0f6a2d1648162c5ca5ee94",
+              "truth_table_rows": 128,
+              "true_rows": 1
+            },
+            "assignments": 128,
+            "disagreements": []
+          }
+        }
+      ],
+      "status": "unreviewed"
+    }
+  }
+}

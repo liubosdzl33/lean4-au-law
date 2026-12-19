@@ -409,3 +409,26 @@ in the [matched comparison](../reports/matched_ollama_luna_comparison.json).
 python3 -m tools.review_benchmark_fidelity --check
 python3 -m tools.review_benchmark_fidelity --check --verify-sources
 ```
+
+## Matched installed-model matrix
+
+The [matrix runner](../tools/benchmark_installed_matched.py) uses the same
+ten prompts as Luna for each installed Ollama tag. It holds the shared
+inference lock across a model's ten samples to reuse loaded weights,
+then releases it for campaign work. The matching Qwen3 8B run is reused
+when its model digest, prompt and settings match. No weights are downloaded.
+
+The checkpoint records each response, timing, token usage, format validity
+and the observed model digest. A failed transport attempt is retained.
+Resume the same command to continue missing samples. Use `--retry-failed`
+to explicitly retry failed requests. The model set is pinned at start.
+
+```sh
+python3 -m tools.benchmark_installed_matched --output reports/matched_installed_ollama_matrix.json
+python3 -m tools.benchmark_installed_matched --output reports/matched_installed_ollama_matrix.json --check
+```
+
+Use `--check --require-complete` to require all ten completed responses
+per model and a final identity observation. Format validity alone does
+not measure legal fidelity. The [feature review](../reports/benchmark_fidelity_review.json)
+covers the three earlier matched runs only.

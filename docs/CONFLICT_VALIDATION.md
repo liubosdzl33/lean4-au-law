@@ -120,3 +120,22 @@ The [notice and confidentiality interaction report](../reports/qld_notice_confid
 checks the two notice routes, reporting exceptions and permitted disclosure.
 The [draft comparisons](../reports/qld_notice_confidentiality_comparisons.json)
 record disagreements separately from statutory interactions.
+
+## Disability confidentiality and privacy disclosure
+
+The [interaction model](../LeanAuLaw/Commonwealth/DisabilityPrivacyInteraction.lean)
+checks a communication by the Disability Discrimination Commissioner to the
+Commission that performs the section 129 information duty. For the same
+information, section 127(3A) removes the selected section 127(1) prohibition.
+For an APP agency, the required disclosure supplies the APP 6.2(b)
+Australian-law ground. APP consent alone does not remove the separate
+section 127 prohibition.
+
+The [report](../reports/disability_privacy_interaction.json) records 2,066
+finite checks and pins both source compilations. The actual duty, agency
+status and information scope remain supplied findings. Other APP
+requirements and exceptions require separate assessment.
+
+```sh
+python3 -m tools.check_disability_privacy_interaction --check --verify-lean
+```

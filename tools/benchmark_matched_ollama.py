@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run the Luna/Strata prompt cohort on a resident local Ollama model."""
 import argparse
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -18,15 +19,15 @@ from tools.parse_commonwealth import validate_manifest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def call(model, prompt, *, output_format="json"):
+def call(model, prompt, *, output_format="json", acquire_lock=True, timeout=900):
     body = {"model": model, "messages": [{"role": "user", "content": prompt}],
             "format": output_format, "stream": False, "think": False, "keep_alive": -1,
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 700}}
     request = Request(OLLAMA_URL + "/api/chat", data=json.dumps(body).encode(),
                       headers={"Content-Type": "application/json"}, method="POST")
-    with acquire_model_workload_lock():
+    with (acquire_model_workload_lock() if acquire_lock else nullcontext()):
         start = time.perf_counter()
-        with urlopen(request, timeout=900) as response:
+        with urlopen(request, timeout=timeout) as response:
             result = json.load(response)
         elapsed = round((time.perf_counter() - start) * 1000, 2)
     content = (result.get("message") or {}).get("content") or ""

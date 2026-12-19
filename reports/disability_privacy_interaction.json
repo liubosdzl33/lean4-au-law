@@ -1,0 +1,31 @@
+{
+  "disability_version": "C2026C00456",
+  "disability_source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "disability_provisions": {
+    "127": {
+      "provision_key": "v3:7bd0c5d5a86be49245a4330d6b742e36ac8741d467acd1e09d0fc6d9ad5e065b",
+      "text_sha256": "c4e93e837445cc9bf198ce64c3764a8bc5f8eaaa48e0d33a579e37b0d53466d5"
+    },
+    "129": {
+      "provision_key": "v3:4b1e3352613cb5a190352a68cb49f6bcd295d4b5a84d03faa18ef36c2cabad54",
+      "text_sha256": "7c5cc3dab613b25fa3c319fe4e3b374497248423c8d70bda3a8b1bdefee6f1bd"
+    }
+  },
+  "privacy_version": "C2026C00555",
+  "privacy_source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "app6_provision_key": "v3:7f3ab67ad38ffb46e742477f2a556fa8d344eace5f7b3b062bed2b897f5aba1e",
+  "app6_sha256": "3c9a294e39add2c4c3d01e6e7cb7c517d9b69f8958a8babf5eaa22eebd21f338",
+  "model_sha256": {
+    "LeanAuLaw/Commonwealth/DisabilityPrivacyInteraction.lean": "2e8349420faf79ed135c9448917c5b5a737a7d697c96b3b7879673d4f03958f6",
+    "LeanAuLaw/Commonwealth/DisabilityConfidentiality.lean": "c7d0cf556d7f44a0bdd942224a8fc33d9e74ae503b45784e5a719d81f525ed1b",
+    "LeanAuLaw/Commonwealth/PrivacyCollectionUse.lean": "adbc94a0c28708ed3473216c8ca60f9f3a76669d3c78c3fbedca9391e3d32dfb"
+  },
+  "cases_sha256": "9437bb539bda09385206c6d95e95b3cb1847e6e51d2e9c0567a12040bee4f933",
+  "cases": 2066,
+  "findings": [
+    "A communication performing section 129 is within the section 127(3A) duty exception.",
+    "For an APP agency, the same required disclosure supplies the APP 6.2(b) ground.",
+    "APP consent alone does not remove a section 127 prohibition."
+  ],
+  "limits": "Selected same-information disclosure only. Other exceptions, APP obligations, agency status and the actual duty are separately assessed. No general conflict-free claim."
+}

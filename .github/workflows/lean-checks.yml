@@ -1130,6 +1130,9 @@ jobs:
           python3 -m tools.check_disability_interpretation --check --verify-lean
           python3 -m tools.draft_disability_interpretation --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+      - name: Check disability and privacy disclosure interaction
+        run: |
+          python3 -m tools.check_disability_privacy_interaction --check --verify-lean
       - name: Check Privacy Act principles and interactions
         run: |
           python3 -m tools.verify_privacy_principles

@@ -23,6 +23,21 @@ class GpuWorkerToolsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             endpoint("http://example.com/v1")
 
+    def test_strata_candidate_transport_records_usage(self):
+        from tools.propose_boolean_rule import request_candidate
+        candidate = {"name": "gate", "meaning": "test", "inputs": ["notice_given"],
+                     "any_of": [[{"input": "notice_given", "value": True}]],
+                     "evidence": "L1", "limitations": []}
+        reply = {"model": "test", "choices": [{"message": {"content": json.dumps(candidate)}}],
+                 "usage": {"prompt_tokens": 42, "completion_tokens": 17}}
+        with patch("tools.strata_api.chat", return_value=(reply, 123.0)) as call:
+            result, usage = request_candidate("test", {"title": "Act", "version_id": "v1"},
+                {"label": "1"}, "", "A notice must be given.", "When is notice given?", backend="strata")
+        self.assertEqual(result, candidate)
+        self.assertEqual(usage["generated_tokens"], 17)
+        self.assertEqual(usage["backend"], "strata")
+        call.assert_called_once()
+
     def test_response_schema(self):
         response = dict(citation=[], conditions=[], consequence=[], exceptions_or_limits=[],
                         unresolved_terms=[], lean_model_sketch="def f : Bool := true")

@@ -196,3 +196,11 @@ before each inference request. A request already running may finish after
 you start typing. Unreachable Macs wait without sending work. Sleep and
 power settings are left unchanged. Verify the idle check and benchmark on
 each Mac before assigning a long queue. No Mac is connected by this guide.
+
+## Worker inventory
+
+Run `python3 -m tools.list_compute_workers` on the primary to list configured
+remote endpoints and their reported model IDs. Add `--check-idle` to query
+the Mac input-idle gates as well. A reachable API alone does not establish
+that the worker is idle or fast enough for a particular job. Each worker
+requires a distinct local port and separately assigned output files.

@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-12-19T11:44:57.744045+00:00",
+  "checkout_revision": "5a834da7bcd25923e23262d22040f27cf25ff21a",
+  "toolchain": "Lean 4.36.0",
+  "full_build": "passed",
+  "source_validation": "python3 -m tools.verify_qld_long_leases --download",
+  "long_lease_lean_checks": "python3 -m tools.check_qld_long_leases_conflicts --check --verify-lean",
+  "miscellaneous_lean_checks": "python3 -m tools.check_qld_miscellaneous_conflicts --check --verify-lean",
+  "validation_exit_code": 0,
+  "validation_stdout": [
+    "PASS: 4 Queensland long lease section pins",
+    "PASS: long lease boundary checks",
+    "PASS: 6 miscellaneous interactions"
+  ],
+  "validation_stdout_sha256": "12aad2802633c45046e6a11823682fd92ce5c96b00cda7d22648aef1077de456",
+  "limits": "One remote checkout and selected checks. This does not validate all Australian law."
+}

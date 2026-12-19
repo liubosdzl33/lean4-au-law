@@ -16,7 +16,11 @@ def reference(section, x):
     functions = {"521": "hamilton521", "522": "hayman522", "523": "pacific523", "524": "prescribed524"}
     if section not in functions:
         return None
-    if section == "522" and set(x) == {"location", "lease_term"}:
+    if section == "521" and set(x) == {"premises_on_hamilton_island", "lease_is_long_term",
+                                       "lease_entered_in_relation_to_premises"}:
+        land = x["premises_on_hamilton_island"] and x["lease_entered_in_relation_to_premises"]
+        long = x["lease_is_long_term"]
+    elif section == "522" and set(x) == {"location", "lease_term"}:
         land, long = x["location"], x["lease_term"]
     elif section == "523" and set(x) == {"lease_is_long_term", "premises_within_pacific_mirage",
                                         "lease_for_residential_purposes"}:

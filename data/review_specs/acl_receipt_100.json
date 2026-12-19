@@ -1,0 +1,218 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "100",
+  "provision_key": "v3:e39600b06063b97f9eca2fffe30fbd3942eb49fa67f59453066bc1f998fe6200",
+  "provision_sha256": "434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "100": {
+      "start": 0,
+      "end": 1907,
+      "sha256": "434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87"
+    },
+    "100(1)": {
+      "start": 52,
+      "end": 442,
+      "sha256": "046b822e9716d46ff8fb1401dd280441686442248f54ed241849f7093d68f88b"
+    },
+    "100(2)": {
+      "start": 443,
+      "end": 761,
+      "sha256": "5901d5a76cb684a5176b9f109f5f6190e42f51513433b1b12e207d1da3bd7043"
+    },
+    "100(3)": {
+      "start": 762,
+      "end": 978,
+      "sha256": "5235ac7b7b649a2ddeff34ef184e3b0f4c6d02ab7939e9c7ced9aa9b4176aa49"
+    },
+    "100(4)": {
+      "start": 979,
+      "end": 1798,
+      "sha256": "9bf9a5b452824046bcee788acfba882fabb946a5787d93e0d207a576e775add4"
+    },
+    "100(5)": {
+      "start": 1799,
+      "end": 1907,
+      "sha256": "8451fa16e129cd616493c04ebc6ec182bc38bc33d3b10c960999692b1774f28b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_receipt_automatic",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeSupply",
+        "consumer",
+        "atLeast75"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "atLeast75"
+          }
+        ]
+      },
+      "review_note": "A trade supply to a consumer priced at least $75 excluding GST triggers proof as soon as practicable.",
+      "passage_ids": [
+        "100(1)"
+      ]
+    },
+    {
+      "id": "acl_receipt_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tradeSupply",
+        "consumer",
+        "below75",
+        "asSoonPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "below75"
+          },
+          {
+            "var": "asSoonPracticable"
+          }
+        ]
+      },
+      "review_note": "Below $75 excluding GST the consumer may request proof as soon as practicable after supply.",
+      "passage_ids": [
+        "100(2)"
+      ]
+    },
+    {
+      "id": "acl_receipt_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "validRequest",
+        "withinSevenDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRequest"
+          },
+          {
+            "var": "withinSevenDays"
+          }
+        ]
+      },
+      "review_note": "Proof must be given within seven days of a request under subsection (2).",
+      "passage_ids": [
+        "100(3)"
+      ]
+    },
+    {
+      "id": "acl_receipt_proof",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "identifies",
+        "hasAbn",
+        "statesAbn",
+        "hasAcn",
+        "statesAcn",
+        "date",
+        "items",
+        "price"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifies"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasAbn"
+                }
+              },
+              {
+                "var": "statesAbn"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "not": {
+                        "var": "hasAbn"
+                      }
+                    },
+                    {
+                      "var": "hasAcn"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "statesAcn"
+              }
+            ]
+          },
+          {
+            "var": "date"
+          },
+          {
+            "var": "items"
+          },
+          {
+            "var": "price"
+          }
+        ]
+      },
+      "review_note": "Proof identifies the supplier, states the applicable identifier, date, items and price.",
+      "passage_ids": [
+        "100(4)"
+      ]
+    },
+    {
+      "id": "acl_receipt_transparent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "givenUnderOneOrThree",
+        "transparent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "givenUnderOneOrThree"
+            }
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "review_note": "Proof given under subsection (1) or (3) must be transparent.",
+      "passage_ids": [
+        "100(5)"
+      ]
+    }
+  ]
+}

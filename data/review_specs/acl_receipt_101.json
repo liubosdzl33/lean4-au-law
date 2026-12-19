@@ -1,0 +1,224 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "101",
+  "provision_key": "v3:08672f8ef95e3565adc248c144bc02b7104ea2ffff4f011d0a3e7957fcf9f7ca",
+  "provision_sha256": "221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "101": {
+      "start": 0,
+      "end": 1167,
+      "sha256": "221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864"
+    },
+    "101(1)": {
+      "start": 42,
+      "end": 545,
+      "sha256": "9308e8b7a9cb54d3fbbad693d336be02329fe94a2c51f0639ce25eb1c9986f1b"
+    },
+    "101(2)": {
+      "start": 546,
+      "end": 769,
+      "sha256": "287d265edfc31cb107eda6811495ffce07b52628c876ebe8477d154b2423c412"
+    },
+    "101(3)": {
+      "start": 770,
+      "end": 949,
+      "sha256": "73cb5e553b9100fce91d35830b10ff5979946fd3353558a1e36462ec4ae84ae3"
+    },
+    "101(4)": {
+      "start": 950,
+      "end": 1099,
+      "sha256": "7cc99ba3c6600d4895775f954093b0a0f16acf2e167afe039e3ffb434f82cea6"
+    },
+    "101(5)": {
+      "start": 1100,
+      "end": 1167,
+      "sha256": "77d312e1b745983e9d5f978197b572898203313545a8b5dfc25a91ca21bc305e"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_receipt_bill_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeServices",
+        "consumer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeServices"
+          },
+          {
+            "var": "consumer"
+          }
+        ]
+      },
+      "review_note": "A consumer receiving services supplied in trade or commerce may request an itemised bill.",
+      "passage_ids": [
+        "101(1)"
+      ]
+    },
+    {
+      "id": "acl_receipt_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "calculation",
+        "labourApplicable",
+        "hours",
+        "rate",
+        "materialsApplicable",
+        "list",
+        "amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "calculation"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "labourApplicable"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "hours"
+                  },
+                  {
+                    "var": "rate"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "materialsApplicable"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "list"
+                  },
+                  {
+                    "var": "amount"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The bill states the calculation and includes applicable labour and materials details.",
+      "passage_ids": [
+        "101(1)"
+      ]
+    },
+    {
+      "id": "acl_receipt_timely_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "afterSupply",
+        "withinThirtyDaysOfLater"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterSupply"
+          },
+          {
+            "var": "withinThirtyDaysOfLater"
+          }
+        ]
+      },
+      "review_note": "The request is within 30 days after supply or receipt of the bill, whichever is later.",
+      "passage_ids": [
+        "101(2)"
+      ]
+    },
+    {
+      "id": "acl_receipt_bill",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "validRequest",
+        "withinSevenDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRequest"
+          },
+          {
+            "var": "withinSevenDays"
+          }
+        ]
+      },
+      "review_note": "The supplier must give the itemised bill within seven days of the request.",
+      "passage_ids": [
+        "101(3)"
+      ]
+    },
+    {
+      "id": "acl_receipt_no_charge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "itemisedBill",
+        "charged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "itemisedBill"
+          },
+          {
+            "var": "charged"
+          }
+        ]
+      },
+      "review_note": "Charging the consumer for the itemised bill is prohibited.",
+      "passage_ids": [
+        "101(4)"
+      ]
+    },
+    {
+      "id": "acl_receipt_bill_transparent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "itemisedBill",
+        "transparent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "itemisedBill"
+            }
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "review_note": "The itemised bill must be transparent.",
+      "passage_ids": [
+        "101(5)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "drafts_sha256": "40c1c401711d3641ad10a5d0f981920dacfd5a193d1f6fa5394dc2f02eea4d85",
+  "model_sha256": "16a7cc80368bd3d5c88898f3926d9dd7b20d61c1067dd4e3664fc461688595fb",
+  "checks_sha256": "db4cc5734bb1a87ce9148f397015fa1e2b284d215b5451d5c3fd418566ba7c09",
+  "comparisons": [
+    {
+      "section": "99_2",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "terminated": false,
+            "charge_payable": true,
+            "payments_insufficient": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "terminated": true,
+            "charge_payable": false,
+            "payments_insufficient": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 750,
+        "generated_tokens": 225,
+        "elapsed_ms": 2546.0,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "100_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 390,
+        "generated_tokens": 172,
+        "elapsed_ms": 2033.33,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "101_2",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 352,
+        "generated_tokens": 154,
+        "elapsed_ms": 2592.81,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "103_2",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 391,
+        "generated_tokens": 194,
+        "elapsed_ms": 2092.76,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs are mapped positionally to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

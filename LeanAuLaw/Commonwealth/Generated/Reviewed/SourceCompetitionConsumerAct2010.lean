@@ -11185,6 +11185,438 @@ theorem acl_lay_supplier_termination_depends_on_goodsUnavailable :
 theorem acl_lay_supplier_termination_rejecting_assignment :
     acl_lay_supplier_termination false false false = false := rfl
 
+/- Reviewed on 2026-12-19. On termination, refund amounts paid except a charge payable under the agreement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 99 Effect of termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 33684535f7ec751ef37a14d9a0e14186e1475396e04e3ac0d9ffbfdd6d33b538. -/
+def acl_receipt_refund (terminated refundableBalancePositive : Bool) : Bool :=
+  (terminated && refundableBalancePositive)
+theorem acl_receipt_refund_satisfying_assignment :
+    acl_receipt_refund true true = true := rfl
+theorem acl_receipt_refund_depends_on_terminated :
+    (acl_receipt_refund false true = false) ∧
+      acl_receipt_refund true true = true := by constructor <;> rfl
+theorem acl_receipt_refund_depends_on_refundableBalancePositive :
+    (acl_receipt_refund true false = false) ∧
+      acl_receipt_refund true true = true := by constructor <;> rfl
+theorem acl_receipt_refund_rejecting_assignment :
+    acl_receipt_refund false false = false := rfl
+
+/- Reviewed on 2026-12-19. An unpaid payable termination charge is recoverable as a debt if payments do not cover it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 99 Effect of termination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 33684535f7ec751ef37a14d9a0e14186e1475396e04e3ac0d9ffbfdd6d33b538. -/
+def acl_receipt_debt (terminated chargePayable paymentsInsufficient : Bool) : Bool :=
+  (terminated && chargePayable && paymentsInsufficient)
+theorem acl_receipt_debt_satisfying_assignment :
+    acl_receipt_debt true true true = true := rfl
+theorem acl_receipt_debt_depends_on_terminated :
+    (acl_receipt_debt false true true = false) ∧
+      acl_receipt_debt true true true = true := by constructor <;> rfl
+theorem acl_receipt_debt_depends_on_chargePayable :
+    (acl_receipt_debt true false true = false) ∧
+      acl_receipt_debt true true true = true := by constructor <;> rfl
+theorem acl_receipt_debt_depends_on_paymentsInsufficient :
+    (acl_receipt_debt true true false = false) ∧
+      acl_receipt_debt true true true = true := by constructor <;> rfl
+theorem acl_receipt_debt_rejecting_assignment :
+    acl_receipt_debt false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Other damages or remedies in relation to termination are unavailable to the supplier except as provided by section 99.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 99 Effect of termination / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 33684535f7ec751ef37a14d9a0e14186e1475396e04e3ac0d9ffbfdd6d33b538. -/
+def acl_receipt_other_remedy_bar (terminated remedyUnderThisSection : Bool) : Bool :=
+  (terminated && (!remedyUnderThisSection))
+theorem acl_receipt_other_remedy_bar_satisfying_assignment :
+    acl_receipt_other_remedy_bar true false = true := rfl
+theorem acl_receipt_other_remedy_bar_depends_on_terminated :
+    (acl_receipt_other_remedy_bar false false = false) ∧
+      acl_receipt_other_remedy_bar true false = true := by constructor <;> rfl
+theorem acl_receipt_other_remedy_bar_depends_on_remedyUnderThisSection :
+    (acl_receipt_other_remedy_bar true false = true) ∧
+      acl_receipt_other_remedy_bar true true = false := by constructor <;> rfl
+theorem acl_receipt_other_remedy_bar_rejecting_assignment :
+    acl_receipt_other_remedy_bar false false = false := rfl
+
+/- Reviewed on 2026-12-19. A trade supply to a consumer priced at least $75 excluding GST triggers proof as soon as practicable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87. -/
+def acl_receipt_automatic (tradeSupply consumer atLeast75 : Bool) : Bool :=
+  (tradeSupply && consumer && atLeast75)
+theorem acl_receipt_automatic_satisfying_assignment :
+    acl_receipt_automatic true true true = true := rfl
+theorem acl_receipt_automatic_depends_on_tradeSupply :
+    (acl_receipt_automatic false true true = false) ∧
+      acl_receipt_automatic true true true = true := by constructor <;> rfl
+theorem acl_receipt_automatic_depends_on_consumer :
+    (acl_receipt_automatic true false true = false) ∧
+      acl_receipt_automatic true true true = true := by constructor <;> rfl
+theorem acl_receipt_automatic_depends_on_atLeast75 :
+    (acl_receipt_automatic true true false = false) ∧
+      acl_receipt_automatic true true true = true := by constructor <;> rfl
+theorem acl_receipt_automatic_rejecting_assignment :
+    acl_receipt_automatic false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Below $75 excluding GST the consumer may request proof as soon as practicable after supply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87. -/
+def acl_receipt_request (tradeSupply consumer below75 asSoonPracticable : Bool) : Bool :=
+  (tradeSupply && consumer && below75 && asSoonPracticable)
+theorem acl_receipt_request_satisfying_assignment :
+    acl_receipt_request true true true true = true := rfl
+theorem acl_receipt_request_depends_on_tradeSupply :
+    (acl_receipt_request false true true true = false) ∧
+      acl_receipt_request true true true true = true := by constructor <;> rfl
+theorem acl_receipt_request_depends_on_consumer :
+    (acl_receipt_request true false true true = false) ∧
+      acl_receipt_request true true true true = true := by constructor <;> rfl
+theorem acl_receipt_request_depends_on_below75 :
+    (acl_receipt_request true true false true = false) ∧
+      acl_receipt_request true true true true = true := by constructor <;> rfl
+theorem acl_receipt_request_depends_on_asSoonPracticable :
+    (acl_receipt_request true true true false = false) ∧
+      acl_receipt_request true true true true = true := by constructor <;> rfl
+theorem acl_receipt_request_rejecting_assignment :
+    acl_receipt_request false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Proof must be given within seven days of a request under subsection (2).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87. -/
+def acl_receipt_response (validRequest withinSevenDays : Bool) : Bool :=
+  (validRequest && withinSevenDays)
+theorem acl_receipt_response_satisfying_assignment :
+    acl_receipt_response true true = true := rfl
+theorem acl_receipt_response_depends_on_validRequest :
+    (acl_receipt_response false true = false) ∧
+      acl_receipt_response true true = true := by constructor <;> rfl
+theorem acl_receipt_response_depends_on_withinSevenDays :
+    (acl_receipt_response true false = false) ∧
+      acl_receipt_response true true = true := by constructor <;> rfl
+theorem acl_receipt_response_rejecting_assignment :
+    acl_receipt_response false false = false := rfl
+
+/- Reviewed on 2026-12-19. Proof identifies the supplier, states the applicable identifier, date, items and price.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87. -/
+def acl_receipt_proof (identifies hasAbn statesAbn hasAcn statesAcn date items price : Bool) : Bool :=
+  (identifies && ((!hasAbn) || statesAbn) && ((!((!hasAbn) && hasAcn)) || statesAcn) && date && items && price)
+theorem acl_receipt_proof_satisfying_assignment :
+    acl_receipt_proof true false false false false true true true = true := rfl
+theorem acl_receipt_proof_depends_on_identifies :
+    (acl_receipt_proof false false false false false true true true = false) ∧
+      acl_receipt_proof true false false false false true true true = true := by constructor <;> rfl
+theorem acl_receipt_proof_depends_on_hasAbn :
+    (acl_receipt_proof true false false false false true true true = true) ∧
+      acl_receipt_proof true true false false false true true true = false := by constructor <;> rfl
+theorem acl_receipt_proof_depends_on_statesAbn :
+    (acl_receipt_proof true true false false false true true true = false) ∧
+      acl_receipt_proof true true true false false true true true = true := by constructor <;> rfl
+theorem acl_receipt_proof_depends_on_hasAcn :
+    (acl_receipt_proof true false false false false true true true = true) ∧
+      acl_receipt_proof true false false true false true true true = false := by constructor <;> rfl
+theorem acl_receipt_proof_depends_on_statesAcn :
+    (acl_receipt_proof true false false true false true true true = false) ∧
+      acl_receipt_proof true false false true true true true true = true := by constructor <;> rfl
+theorem acl_receipt_proof_depends_on_date :
+    (acl_receipt_proof true false false false false false true true = false) ∧
+      acl_receipt_proof true false false false false true true true = true := by constructor <;> rfl
+theorem acl_receipt_proof_depends_on_items :
+    (acl_receipt_proof true false false false false true false true = false) ∧
+      acl_receipt_proof true false false false false true true true = true := by constructor <;> rfl
+theorem acl_receipt_proof_depends_on_price :
+    (acl_receipt_proof true false false false false true true false = false) ∧
+      acl_receipt_proof true false false false false true true true = true := by constructor <;> rfl
+theorem acl_receipt_proof_rejecting_assignment :
+    acl_receipt_proof false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Proof given under subsection (1) or (3) must be transparent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc. / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87. -/
+def acl_receipt_transparent (givenUnderOneOrThree transparent : Bool) : Bool :=
+  ((!givenUnderOneOrThree) || transparent)
+theorem acl_receipt_transparent_satisfying_assignment :
+    acl_receipt_transparent false false = true := rfl
+theorem acl_receipt_transparent_depends_on_givenUnderOneOrThree :
+    (acl_receipt_transparent false false = true) ∧
+      acl_receipt_transparent true false = false := by constructor <;> rfl
+theorem acl_receipt_transparent_depends_on_transparent :
+    (acl_receipt_transparent true false = false) ∧
+      acl_receipt_transparent true true = true := by constructor <;> rfl
+theorem acl_receipt_transparent_rejecting_assignment :
+    acl_receipt_transparent true false = false := rfl
+
+/- Reviewed on 2026-12-19. A consumer receiving services supplied in trade or commerce may request an itemised bill.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864. -/
+def acl_receipt_bill_request (tradeServices consumer : Bool) : Bool :=
+  (tradeServices && consumer)
+theorem acl_receipt_bill_request_satisfying_assignment :
+    acl_receipt_bill_request true true = true := rfl
+theorem acl_receipt_bill_request_depends_on_tradeServices :
+    (acl_receipt_bill_request false true = false) ∧
+      acl_receipt_bill_request true true = true := by constructor <;> rfl
+theorem acl_receipt_bill_request_depends_on_consumer :
+    (acl_receipt_bill_request true false = false) ∧
+      acl_receipt_bill_request true true = true := by constructor <;> rfl
+theorem acl_receipt_bill_request_rejecting_assignment :
+    acl_receipt_bill_request false false = false := rfl
+
+/- Reviewed on 2026-12-19. The bill states the calculation and includes applicable labour and materials details.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864. -/
+def acl_receipt_contents (calculation labourApplicable hours rate materialsApplicable list amount : Bool) : Bool :=
+  (calculation && ((!labourApplicable) || (hours && rate)) && ((!materialsApplicable) || (list && amount)))
+theorem acl_receipt_contents_satisfying_assignment :
+    acl_receipt_contents true false false false false false false = true := rfl
+theorem acl_receipt_contents_depends_on_calculation :
+    (acl_receipt_contents false false false false false false false = false) ∧
+      acl_receipt_contents true false false false false false false = true := by constructor <;> rfl
+theorem acl_receipt_contents_depends_on_labourApplicable :
+    (acl_receipt_contents true false false false false false false = true) ∧
+      acl_receipt_contents true true false false false false false = false := by constructor <;> rfl
+theorem acl_receipt_contents_depends_on_hours :
+    (acl_receipt_contents true true false true false false false = false) ∧
+      acl_receipt_contents true true true true false false false = true := by constructor <;> rfl
+theorem acl_receipt_contents_depends_on_rate :
+    (acl_receipt_contents true true true false false false false = false) ∧
+      acl_receipt_contents true true true true false false false = true := by constructor <;> rfl
+theorem acl_receipt_contents_depends_on_materialsApplicable :
+    (acl_receipt_contents true false false false false false false = true) ∧
+      acl_receipt_contents true false false false true false false = false := by constructor <;> rfl
+theorem acl_receipt_contents_depends_on_list :
+    (acl_receipt_contents true false false false true false true = false) ∧
+      acl_receipt_contents true false false false true true true = true := by constructor <;> rfl
+theorem acl_receipt_contents_depends_on_amount :
+    (acl_receipt_contents true false false false true true false = false) ∧
+      acl_receipt_contents true false false false true true true = true := by constructor <;> rfl
+theorem acl_receipt_contents_rejecting_assignment :
+    acl_receipt_contents false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The request is within 30 days after supply or receipt of the bill, whichever is later.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864. -/
+def acl_receipt_timely_request (afterSupply withinThirtyDaysOfLater : Bool) : Bool :=
+  (afterSupply && withinThirtyDaysOfLater)
+theorem acl_receipt_timely_request_satisfying_assignment :
+    acl_receipt_timely_request true true = true := rfl
+theorem acl_receipt_timely_request_depends_on_afterSupply :
+    (acl_receipt_timely_request false true = false) ∧
+      acl_receipt_timely_request true true = true := by constructor <;> rfl
+theorem acl_receipt_timely_request_depends_on_withinThirtyDaysOfLater :
+    (acl_receipt_timely_request true false = false) ∧
+      acl_receipt_timely_request true true = true := by constructor <;> rfl
+theorem acl_receipt_timely_request_rejecting_assignment :
+    acl_receipt_timely_request false false = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier must give the itemised bill within seven days of the request.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864. -/
+def acl_receipt_bill (validRequest withinSevenDays : Bool) : Bool :=
+  (validRequest && withinSevenDays)
+theorem acl_receipt_bill_satisfying_assignment :
+    acl_receipt_bill true true = true := rfl
+theorem acl_receipt_bill_depends_on_validRequest :
+    (acl_receipt_bill false true = false) ∧
+      acl_receipt_bill true true = true := by constructor <;> rfl
+theorem acl_receipt_bill_depends_on_withinSevenDays :
+    (acl_receipt_bill true false = false) ∧
+      acl_receipt_bill true true = true := by constructor <;> rfl
+theorem acl_receipt_bill_rejecting_assignment :
+    acl_receipt_bill false false = false := rfl
+
+/- Reviewed on 2026-12-19. Charging the consumer for the itemised bill is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864. -/
+def acl_receipt_no_charge (itemisedBill charged : Bool) : Bool :=
+  (itemisedBill && charged)
+theorem acl_receipt_no_charge_satisfying_assignment :
+    acl_receipt_no_charge true true = true := rfl
+theorem acl_receipt_no_charge_depends_on_itemisedBill :
+    (acl_receipt_no_charge false true = false) ∧
+      acl_receipt_no_charge true true = true := by constructor <;> rfl
+theorem acl_receipt_no_charge_depends_on_charged :
+    (acl_receipt_no_charge true false = false) ∧
+      acl_receipt_no_charge true true = true := by constructor <;> rfl
+theorem acl_receipt_no_charge_rejecting_assignment :
+    acl_receipt_no_charge false false = false := rfl
+
+/- Reviewed on 2026-12-19. The itemised bill must be transparent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864. -/
+def acl_receipt_bill_transparent (itemisedBill transparent : Bool) : Bool :=
+  ((!itemisedBill) || transparent)
+theorem acl_receipt_bill_transparent_satisfying_assignment :
+    acl_receipt_bill_transparent false false = true := rfl
+theorem acl_receipt_bill_transparent_depends_on_itemisedBill :
+    (acl_receipt_bill_transparent false false = true) ∧
+      acl_receipt_bill_transparent true false = false := by constructor <;> rfl
+theorem acl_receipt_bill_transparent_depends_on_transparent :
+    (acl_receipt_bill_transparent true false = false) ∧
+      acl_receipt_bill_transparent true true = true := by constructor <;> rfl
+theorem acl_receipt_bill_transparent_rejecting_assignment :
+    acl_receipt_bill_transparent true false = false := rfl
+
+/- Reviewed on 2026-12-19. A warranty against defects is a qualifying representation at or about supply, promising a specified response to defects.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 102 Prescribed requirements for warranties against defects / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4. -/
+def acl_receipt_warranty (communicatedToConsumer supplyConnection aboutSupply defectPromise repairOrReplace rectifyServices recompense : Bool) : Bool :=
+  (communicatedToConsumer && supplyConnection && aboutSupply && defectPromise && (repairOrReplace || rectifyServices || recompense))
+theorem acl_receipt_warranty_satisfying_assignment :
+    acl_receipt_warranty true true true true false false true = true := rfl
+theorem acl_receipt_warranty_depends_on_communicatedToConsumer :
+    (acl_receipt_warranty false true true true false false true = false) ∧
+      acl_receipt_warranty true true true true false false true = true := by constructor <;> rfl
+theorem acl_receipt_warranty_depends_on_supplyConnection :
+    (acl_receipt_warranty true false true true false false true = false) ∧
+      acl_receipt_warranty true true true true false false true = true := by constructor <;> rfl
+theorem acl_receipt_warranty_depends_on_aboutSupply :
+    (acl_receipt_warranty true true false true false false true = false) ∧
+      acl_receipt_warranty true true true true false false true = true := by constructor <;> rfl
+theorem acl_receipt_warranty_depends_on_defectPromise :
+    (acl_receipt_warranty true true true false false false true = false) ∧
+      acl_receipt_warranty true true true true false false true = true := by constructor <;> rfl
+theorem acl_receipt_warranty_depends_on_repairOrReplace :
+    (acl_receipt_warranty true true true true false false false = false) ∧
+      acl_receipt_warranty true true true true true false false = true := by constructor <;> rfl
+theorem acl_receipt_warranty_depends_on_rectifyServices :
+    (acl_receipt_warranty true true true true false false false = false) ∧
+      acl_receipt_warranty true true true true false true false = true := by constructor <;> rfl
+theorem acl_receipt_warranty_depends_on_recompense :
+    (acl_receipt_warranty true true true true false false false = false) ∧
+      acl_receipt_warranty true true true true false false true = true := by constructor <;> rfl
+theorem acl_receipt_warranty_rejecting_assignment :
+    acl_receipt_warranty false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Giving a noncompliant warranty document in the specified supply context is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 102 Prescribed requirements for warranties against defects / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4. -/
+def acl_receipt_document (tradeConsumerSupply documentGiven warrantyNoncompliant : Bool) : Bool :=
+  (tradeConsumerSupply && documentGiven && warrantyNoncompliant)
+theorem acl_receipt_document_satisfying_assignment :
+    acl_receipt_document true true true = true := rfl
+theorem acl_receipt_document_depends_on_tradeConsumerSupply :
+    (acl_receipt_document false true true = false) ∧
+      acl_receipt_document true true true = true := by constructor <;> rfl
+theorem acl_receipt_document_depends_on_documentGiven :
+    (acl_receipt_document true false true = false) ∧
+      acl_receipt_document true true true = true := by constructor <;> rfl
+theorem acl_receipt_document_depends_on_warrantyNoncompliant :
+    (acl_receipt_document true true false = false) ∧
+      acl_receipt_document true true true = true := by constructor <;> rfl
+theorem acl_receipt_document_rejecting_assignment :
+    acl_receipt_document false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Directly representing that goods or services are covered by such a noncompliant warranty is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 102 Prescribed requirements for warranties against defects / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4. -/
+def acl_receipt_representation (tradeConsumerSupply directRepresentation warrantyNoncompliant : Bool) : Bool :=
+  (tradeConsumerSupply && directRepresentation && warrantyNoncompliant)
+theorem acl_receipt_representation_satisfying_assignment :
+    acl_receipt_representation true true true = true := rfl
+theorem acl_receipt_representation_depends_on_tradeConsumerSupply :
+    (acl_receipt_representation false true true = false) ∧
+      acl_receipt_representation true true true = true := by constructor <;> rfl
+theorem acl_receipt_representation_depends_on_directRepresentation :
+    (acl_receipt_representation true false true = false) ∧
+      acl_receipt_representation true true true = true := by constructor <;> rfl
+theorem acl_receipt_representation_depends_on_warrantyNoncompliant :
+    (acl_receipt_representation true true false = false) ∧
+      acl_receipt_representation true true true = true := by constructor <;> rfl
+theorem acl_receipt_representation_rejecting_assignment :
+    acl_receipt_representation false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A repairer must not accept consumer-acquired goods for repair in trade without the prescribed compliant notice.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 103 Repairers must comply with prescribed requirements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a327e9a498aa1c882c99072979dbad3dcda324ce3665907b2d21af5d2b4d2573. -/
+def acl_receipt_repair_notice (tradeAcceptance acquiredAsConsumer repairPurpose compliantNotice : Bool) : Bool :=
+  (tradeAcceptance && acquiredAsConsumer && repairPurpose && (!compliantNotice))
+theorem acl_receipt_repair_notice_satisfying_assignment :
+    acl_receipt_repair_notice true true true false = true := rfl
+theorem acl_receipt_repair_notice_depends_on_tradeAcceptance :
+    (acl_receipt_repair_notice false true true false = false) ∧
+      acl_receipt_repair_notice true true true false = true := by constructor <;> rfl
+theorem acl_receipt_repair_notice_depends_on_acquiredAsConsumer :
+    (acl_receipt_repair_notice true false true false = false) ∧
+      acl_receipt_repair_notice true true true false = true := by constructor <;> rfl
+theorem acl_receipt_repair_notice_depends_on_repairPurpose :
+    (acl_receipt_repair_notice true true false false = false) ∧
+      acl_receipt_repair_notice true true true false = true := by constructor <;> rfl
+theorem acl_receipt_repair_notice_depends_on_compliantNotice :
+    (acl_receipt_repair_notice true true true false = true) ∧
+      acl_receipt_repair_notice true true true true = false := by constructor <;> rfl
+theorem acl_receipt_repair_notice_rejecting_assignment :
+    acl_receipt_repair_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Regulations may prescribe requirements about the form and content of warranties against defects.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 102 Prescribed requirements for warranties against defects / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4. -/
+def acl_receipt_warranty_power (formOrContent warrantyAgainstDefects : Bool) : Bool :=
+  (formOrContent && warrantyAgainstDefects)
+theorem acl_receipt_warranty_power_satisfying_assignment :
+    acl_receipt_warranty_power true true = true := rfl
+theorem acl_receipt_warranty_power_depends_on_formOrContent :
+    (acl_receipt_warranty_power false true = false) ∧
+      acl_receipt_warranty_power true true = true := by constructor <;> rfl
+theorem acl_receipt_warranty_power_depends_on_warrantyAgainstDefects :
+    (acl_receipt_warranty_power true false = false) ∧
+      acl_receipt_warranty_power true true = true := by constructor <;> rfl
+theorem acl_receipt_warranty_power_rejecting_assignment :
+    acl_receipt_warranty_power false false = false := rfl
+
+/- Reviewed on 2026-12-19. Regulations may prescribe form and content of notices relating to repairs of goods supplied to a consumer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 103 Repairers must comply with prescribed requirements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a327e9a498aa1c882c99072979dbad3dcda324ce3665907b2d21af5d2b4d2573. -/
+def acl_receipt_repair_power (formOrContent noticeAboutConsumerRepair : Bool) : Bool :=
+  (formOrContent && noticeAboutConsumerRepair)
+theorem acl_receipt_repair_power_satisfying_assignment :
+    acl_receipt_repair_power true true = true := rfl
+theorem acl_receipt_repair_power_depends_on_formOrContent :
+    (acl_receipt_repair_power false true = false) ∧
+      acl_receipt_repair_power true true = true := by constructor <;> rfl
+theorem acl_receipt_repair_power_depends_on_noticeAboutConsumerRepair :
+    (acl_receipt_repair_power true false = false) ∧
+      acl_receipt_repair_power true true = true := by constructor <;> rfl
+theorem acl_receipt_repair_power_rejecting_assignment :
+    acl_receipt_repair_power false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -17736,5 +18168,245 @@ theorem acl_lay_supplier_termination_input_assignments_are_distinct : (booleanAs
 theorem acl_lay_supplier_termination_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem acl_lay_supplier_termination_truth_table_true_count : booleanTrueCount acl_lay_supplier_termination_truth_table = 7 := by decide
 theorem acl_lay_supplier_termination_truth_table_false_count : booleanFalseCount acl_lay_supplier_termination_truth_table = 1 := by decide
+
+def acl_receipt_refund_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [terminated, refundableBalancePositive] =>
+        acl_receipt_refund terminated refundableBalancePositive
+    | _ => false)
+theorem acl_receipt_refund_truth_table_row_count : acl_receipt_refund_truth_table.length = 4 := by simp [acl_receipt_refund_truth_table, booleanAssignments_length]
+theorem acl_receipt_refund_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_refund_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_refund_truth_table_true_count : booleanTrueCount acl_receipt_refund_truth_table = 1 := by decide
+theorem acl_receipt_refund_truth_table_false_count : booleanFalseCount acl_receipt_refund_truth_table = 3 := by decide
+
+def acl_receipt_debt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [terminated, chargePayable, paymentsInsufficient] =>
+        acl_receipt_debt terminated chargePayable paymentsInsufficient
+    | _ => false)
+theorem acl_receipt_debt_truth_table_row_count : acl_receipt_debt_truth_table.length = 8 := by simp [acl_receipt_debt_truth_table, booleanAssignments_length]
+theorem acl_receipt_debt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_receipt_debt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_receipt_debt_truth_table_true_count : booleanTrueCount acl_receipt_debt_truth_table = 1 := by decide
+theorem acl_receipt_debt_truth_table_false_count : booleanFalseCount acl_receipt_debt_truth_table = 7 := by decide
+
+def acl_receipt_other_remedy_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [terminated, remedyUnderThisSection] =>
+        acl_receipt_other_remedy_bar terminated remedyUnderThisSection
+    | _ => false)
+theorem acl_receipt_other_remedy_bar_truth_table_row_count : acl_receipt_other_remedy_bar_truth_table.length = 4 := by simp [acl_receipt_other_remedy_bar_truth_table, booleanAssignments_length]
+theorem acl_receipt_other_remedy_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_other_remedy_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_other_remedy_bar_truth_table_true_count : booleanTrueCount acl_receipt_other_remedy_bar_truth_table = 1 := by decide
+theorem acl_receipt_other_remedy_bar_truth_table_false_count : booleanFalseCount acl_receipt_other_remedy_bar_truth_table = 3 := by decide
+
+def acl_receipt_automatic_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, consumer, atLeast75] =>
+        acl_receipt_automatic tradeSupply consumer atLeast75
+    | _ => false)
+theorem acl_receipt_automatic_truth_table_row_count : acl_receipt_automatic_truth_table.length = 8 := by simp [acl_receipt_automatic_truth_table, booleanAssignments_length]
+theorem acl_receipt_automatic_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_receipt_automatic_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_receipt_automatic_truth_table_true_count : booleanTrueCount acl_receipt_automatic_truth_table = 1 := by decide
+theorem acl_receipt_automatic_truth_table_false_count : booleanFalseCount acl_receipt_automatic_truth_table = 7 := by decide
+
+def acl_receipt_request_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, consumer, below75, asSoonPracticable] =>
+        acl_receipt_request tradeSupply consumer below75 asSoonPracticable
+    | _ => false)
+theorem acl_receipt_request_truth_table_row_count : acl_receipt_request_truth_table.length = 16 := by simp [acl_receipt_request_truth_table, booleanAssignments_length]
+theorem acl_receipt_request_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_receipt_request_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_receipt_request_truth_table_true_count : booleanTrueCount acl_receipt_request_truth_table = 1 := by decide
+theorem acl_receipt_request_truth_table_false_count : booleanFalseCount acl_receipt_request_truth_table = 15 := by decide
+
+def acl_receipt_response_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validRequest, withinSevenDays] =>
+        acl_receipt_response validRequest withinSevenDays
+    | _ => false)
+theorem acl_receipt_response_truth_table_row_count : acl_receipt_response_truth_table.length = 4 := by simp [acl_receipt_response_truth_table, booleanAssignments_length]
+theorem acl_receipt_response_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_response_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_response_truth_table_true_count : booleanTrueCount acl_receipt_response_truth_table = 1 := by decide
+theorem acl_receipt_response_truth_table_false_count : booleanFalseCount acl_receipt_response_truth_table = 3 := by decide
+
+def acl_receipt_proof_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [identifies, hasAbn, statesAbn, hasAcn, statesAcn, date, items, price] =>
+        acl_receipt_proof identifies hasAbn statesAbn hasAcn statesAcn date items price
+    | _ => false)
+theorem acl_receipt_proof_truth_table_row_count : acl_receipt_proof_truth_table.length = 256 := by simp [acl_receipt_proof_truth_table, booleanAssignments_length]
+theorem acl_receipt_proof_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem acl_receipt_proof_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem acl_receipt_proof_truth_table_true_count : booleanTrueCount acl_receipt_proof_truth_table = 10 := by decide
+theorem acl_receipt_proof_truth_table_false_count : booleanFalseCount acl_receipt_proof_truth_table = 246 := by decide
+
+def acl_receipt_transparent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [givenUnderOneOrThree, transparent] =>
+        acl_receipt_transparent givenUnderOneOrThree transparent
+    | _ => false)
+theorem acl_receipt_transparent_truth_table_row_count : acl_receipt_transparent_truth_table.length = 4 := by simp [acl_receipt_transparent_truth_table, booleanAssignments_length]
+theorem acl_receipt_transparent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_transparent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_transparent_truth_table_true_count : booleanTrueCount acl_receipt_transparent_truth_table = 3 := by decide
+theorem acl_receipt_transparent_truth_table_false_count : booleanFalseCount acl_receipt_transparent_truth_table = 1 := by decide
+
+def acl_receipt_bill_request_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [tradeServices, consumer] =>
+        acl_receipt_bill_request tradeServices consumer
+    | _ => false)
+theorem acl_receipt_bill_request_truth_table_row_count : acl_receipt_bill_request_truth_table.length = 4 := by simp [acl_receipt_bill_request_truth_table, booleanAssignments_length]
+theorem acl_receipt_bill_request_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_bill_request_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_bill_request_truth_table_true_count : booleanTrueCount acl_receipt_bill_request_truth_table = 1 := by decide
+theorem acl_receipt_bill_request_truth_table_false_count : booleanFalseCount acl_receipt_bill_request_truth_table = 3 := by decide
+
+def acl_receipt_contents_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [calculation, labourApplicable, hours, rate, materialsApplicable, list, amount] =>
+        acl_receipt_contents calculation labourApplicable hours rate materialsApplicable list amount
+    | _ => false)
+theorem acl_receipt_contents_truth_table_row_count : acl_receipt_contents_truth_table.length = 128 := by simp [acl_receipt_contents_truth_table, booleanAssignments_length]
+theorem acl_receipt_contents_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_receipt_contents_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_receipt_contents_truth_table_true_count : booleanTrueCount acl_receipt_contents_truth_table = 25 := by decide
+theorem acl_receipt_contents_truth_table_false_count : booleanFalseCount acl_receipt_contents_truth_table = 103 := by decide
+
+def acl_receipt_timely_request_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [afterSupply, withinThirtyDaysOfLater] =>
+        acl_receipt_timely_request afterSupply withinThirtyDaysOfLater
+    | _ => false)
+theorem acl_receipt_timely_request_truth_table_row_count : acl_receipt_timely_request_truth_table.length = 4 := by simp [acl_receipt_timely_request_truth_table, booleanAssignments_length]
+theorem acl_receipt_timely_request_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_timely_request_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_timely_request_truth_table_true_count : booleanTrueCount acl_receipt_timely_request_truth_table = 1 := by decide
+theorem acl_receipt_timely_request_truth_table_false_count : booleanFalseCount acl_receipt_timely_request_truth_table = 3 := by decide
+
+def acl_receipt_bill_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validRequest, withinSevenDays] =>
+        acl_receipt_bill validRequest withinSevenDays
+    | _ => false)
+theorem acl_receipt_bill_truth_table_row_count : acl_receipt_bill_truth_table.length = 4 := by simp [acl_receipt_bill_truth_table, booleanAssignments_length]
+theorem acl_receipt_bill_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_bill_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_bill_truth_table_true_count : booleanTrueCount acl_receipt_bill_truth_table = 1 := by decide
+theorem acl_receipt_bill_truth_table_false_count : booleanFalseCount acl_receipt_bill_truth_table = 3 := by decide
+
+def acl_receipt_no_charge_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [itemisedBill, charged] =>
+        acl_receipt_no_charge itemisedBill charged
+    | _ => false)
+theorem acl_receipt_no_charge_truth_table_row_count : acl_receipt_no_charge_truth_table.length = 4 := by simp [acl_receipt_no_charge_truth_table, booleanAssignments_length]
+theorem acl_receipt_no_charge_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_no_charge_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_no_charge_truth_table_true_count : booleanTrueCount acl_receipt_no_charge_truth_table = 1 := by decide
+theorem acl_receipt_no_charge_truth_table_false_count : booleanFalseCount acl_receipt_no_charge_truth_table = 3 := by decide
+
+def acl_receipt_bill_transparent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [itemisedBill, transparent] =>
+        acl_receipt_bill_transparent itemisedBill transparent
+    | _ => false)
+theorem acl_receipt_bill_transparent_truth_table_row_count : acl_receipt_bill_transparent_truth_table.length = 4 := by simp [acl_receipt_bill_transparent_truth_table, booleanAssignments_length]
+theorem acl_receipt_bill_transparent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_bill_transparent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_bill_transparent_truth_table_true_count : booleanTrueCount acl_receipt_bill_transparent_truth_table = 3 := by decide
+theorem acl_receipt_bill_transparent_truth_table_false_count : booleanFalseCount acl_receipt_bill_transparent_truth_table = 1 := by decide
+
+def acl_receipt_warranty_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [communicatedToConsumer, supplyConnection, aboutSupply, defectPromise, repairOrReplace, rectifyServices, recompense] =>
+        acl_receipt_warranty communicatedToConsumer supplyConnection aboutSupply defectPromise repairOrReplace rectifyServices recompense
+    | _ => false)
+theorem acl_receipt_warranty_truth_table_row_count : acl_receipt_warranty_truth_table.length = 128 := by simp [acl_receipt_warranty_truth_table, booleanAssignments_length]
+theorem acl_receipt_warranty_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_receipt_warranty_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_receipt_warranty_truth_table_true_count : booleanTrueCount acl_receipt_warranty_truth_table = 7 := by decide
+theorem acl_receipt_warranty_truth_table_false_count : booleanFalseCount acl_receipt_warranty_truth_table = 121 := by decide
+
+def acl_receipt_document_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeConsumerSupply, documentGiven, warrantyNoncompliant] =>
+        acl_receipt_document tradeConsumerSupply documentGiven warrantyNoncompliant
+    | _ => false)
+theorem acl_receipt_document_truth_table_row_count : acl_receipt_document_truth_table.length = 8 := by simp [acl_receipt_document_truth_table, booleanAssignments_length]
+theorem acl_receipt_document_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_receipt_document_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_receipt_document_truth_table_true_count : booleanTrueCount acl_receipt_document_truth_table = 1 := by decide
+theorem acl_receipt_document_truth_table_false_count : booleanFalseCount acl_receipt_document_truth_table = 7 := by decide
+
+def acl_receipt_representation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeConsumerSupply, directRepresentation, warrantyNoncompliant] =>
+        acl_receipt_representation tradeConsumerSupply directRepresentation warrantyNoncompliant
+    | _ => false)
+theorem acl_receipt_representation_truth_table_row_count : acl_receipt_representation_truth_table.length = 8 := by simp [acl_receipt_representation_truth_table, booleanAssignments_length]
+theorem acl_receipt_representation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_receipt_representation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_receipt_representation_truth_table_true_count : booleanTrueCount acl_receipt_representation_truth_table = 1 := by decide
+theorem acl_receipt_representation_truth_table_false_count : booleanFalseCount acl_receipt_representation_truth_table = 7 := by decide
+
+def acl_receipt_repair_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [tradeAcceptance, acquiredAsConsumer, repairPurpose, compliantNotice] =>
+        acl_receipt_repair_notice tradeAcceptance acquiredAsConsumer repairPurpose compliantNotice
+    | _ => false)
+theorem acl_receipt_repair_notice_truth_table_row_count : acl_receipt_repair_notice_truth_table.length = 16 := by simp [acl_receipt_repair_notice_truth_table, booleanAssignments_length]
+theorem acl_receipt_repair_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_receipt_repair_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_receipt_repair_notice_truth_table_true_count : booleanTrueCount acl_receipt_repair_notice_truth_table = 1 := by decide
+theorem acl_receipt_repair_notice_truth_table_false_count : booleanFalseCount acl_receipt_repair_notice_truth_table = 15 := by decide
+
+def acl_receipt_warranty_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [formOrContent, warrantyAgainstDefects] =>
+        acl_receipt_warranty_power formOrContent warrantyAgainstDefects
+    | _ => false)
+theorem acl_receipt_warranty_power_truth_table_row_count : acl_receipt_warranty_power_truth_table.length = 4 := by simp [acl_receipt_warranty_power_truth_table, booleanAssignments_length]
+theorem acl_receipt_warranty_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_warranty_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_warranty_power_truth_table_true_count : booleanTrueCount acl_receipt_warranty_power_truth_table = 1 := by decide
+theorem acl_receipt_warranty_power_truth_table_false_count : booleanFalseCount acl_receipt_warranty_power_truth_table = 3 := by decide
+
+def acl_receipt_repair_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [formOrContent, noticeAboutConsumerRepair] =>
+        acl_receipt_repair_power formOrContent noticeAboutConsumerRepair
+    | _ => false)
+theorem acl_receipt_repair_power_truth_table_row_count : acl_receipt_repair_power_truth_table.length = 4 := by simp [acl_receipt_repair_power_truth_table, booleanAssignments_length]
+theorem acl_receipt_repair_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_receipt_repair_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_receipt_repair_power_truth_table_true_count : booleanTrueCount acl_receipt_repair_power_truth_table = 1 := by decide
+theorem acl_receipt_repair_power_truth_table_false_count : booleanFalseCount acl_receipt_repair_power_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -37,6 +37,25 @@ new JSON output path. The tool rejects constant predicates, unused or
 ineffective inputs, malformed formulas and invalid evidence line IDs. A
 passing check establishes the encoded formula and source binding only.
 
+## Reusing the bound draft runner
+
+The [shared runner](../tools/run_bound_drafts.py) loads jobs from pinned
+evidence and reviewed specifications. The ACL adapters provide a source
+prefix, output path and job map. Each job contains the section, focused
+subsection, task and ordered input vocabulary. An empty focus selects the
+whole provision. The [receipt adapter](../tools/draft_acl_receipt.py)
+shows the interface.
+
+The runner checks source identity and provision hashes before requesting a
+draft. It checkpoints attempts, records usage, checks Lean and reuses valid
+existing drafts. Use `--check --verify-lean` to validate without calling
+Ollama. Use `--retry-failed` to retry failed jobs while retaining attempts.
+Keep each batch's comparison and legal review separate from the draft runner.
+The [smoke adapter](../tools/smoke_bound_drafts.py) and its
+[recorded output](../reports/bound_runner_smoke.json) exercise one local
+generation and subsequent validation. CI uses `--check --verify-lean` and
+requires a valid unreviewed candidate.
+
 ## Import a reviewed specification
 
 The [section 62 specification](../data/review_specs/fair_work_62.json)

@@ -52752,6 +52752,176 @@
       },
       "expect": "disjoint",
       "interpretation": "Two instalments alone do not satisfy the definition without the lay-by designation."
+    },
+    {
+      "id": "acl-receipt-abn-required",
+      "variables": [
+        "identifies",
+        "abn",
+        "statesAbn",
+        "acn",
+        "statesAcn",
+        "date",
+        "items",
+        "price"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_receipt_proof",
+          "inputs": {
+            "identifies": {
+              "var": "identifies"
+            },
+            "hasAbn": {
+              "var": "abn"
+            },
+            "statesAbn": {
+              "var": "statesAbn"
+            },
+            "hasAcn": {
+              "var": "acn"
+            },
+            "statesAcn": {
+              "var": "statesAcn"
+            },
+            "date": {
+              "var": "date"
+            },
+            "items": {
+              "var": "items"
+            },
+            "price": {
+              "var": "price"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "abn"
+          },
+          {
+            "not": {
+              "var": "statesAbn"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A proof omitting an available ABN does not satisfy section 100(4)."
+    },
+    {
+      "id": "acl-receipt-repair-notice",
+      "variables": [
+        "trade",
+        "consumer",
+        "repair",
+        "notice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_receipt_repair_notice",
+          "inputs": {
+            "tradeAcceptance": {
+              "var": "trade"
+            },
+            "acquiredAsConsumer": {
+              "var": "consumer"
+            },
+            "repairPurpose": {
+              "var": "repair"
+            },
+            "compliantNotice": {
+              "var": "notice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "notice"
+      },
+      "expect": "disjoint",
+      "interpretation": "A compliant prescribed notice excludes the section 103(2) prohibition."
+    },
+    {
+      "id": "acl-receipt-warranty-forms",
+      "variables": [
+        "trade",
+        "document",
+        "representation",
+        "noncompliant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_receipt_document",
+          "inputs": {
+            "tradeConsumerSupply": {
+              "var": "trade"
+            },
+            "documentGiven": {
+              "var": "document"
+            },
+            "warrantyNoncompliant": {
+              "var": "noncompliant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_receipt_representation",
+          "inputs": {
+            "tradeConsumerSupply": {
+              "var": "trade"
+            },
+            "directRepresentation": {
+              "var": "representation"
+            },
+            "warrantyNoncompliant": {
+              "var": "noncompliant"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Giving a noncompliant warranty document and making a direct representation can occur together."
+    },
+    {
+      "id": "acl-receipt-charge",
+      "variables": [
+        "itemised",
+        "charged",
+        "transparent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_receipt_no_charge",
+          "inputs": {
+            "itemisedBill": {
+              "var": "itemised"
+            },
+            "charged": {
+              "var": "charged"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_receipt_bill_transparent",
+          "inputs": {
+            "itemisedBill": {
+              "var": "itemised"
+            },
+            "transparent": {
+              "var": "transparent"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A transparent itemised bill can still be charged for in breach of section 101(4)."
     }
   ]
 }

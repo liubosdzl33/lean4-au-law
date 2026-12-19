@@ -1,0 +1,36 @@
+{
+  "evidence_sha256": "595565b878ee65a82ec2c44a6cb5c381793e8391f642e500d92bc59ed58c381a",
+  "specs_sha256": {
+    "acl_receipt_99.json": "ed8c813e67bda21a27ba35133e0566a475e32b8ede0f43e3d47e31500ef42e13",
+    "acl_receipt_100.json": "b584771a5d4d1a45858815d36ed214b8b74c8d505859733c6e0ac9d8a03ee879",
+    "acl_receipt_101.json": "866ae0fe7d0e348d7725cb487e3bf9bfd201d1a5683b81e4b533711b61b75ee0",
+    "acl_receipt_102.json": "e6599c754a972d98a9bac4d90f8193a1b7fa687db84a2b2f0855d9bf04914e38",
+    "acl_receipt_103.json": "907a6f4d87af7a83478bf83e4c7c951409e77b853922869139534b5ece6d9ed1"
+  },
+  "model_sha256": "16a7cc80368bd3d5c88898f3926d9dd7b20d61c1067dd4e3664fc461688595fb",
+  "generated_sha256": "c7eb860686bd301be3449a89a3f6465e8bc9fd759b27da9489a416ba8b561c86",
+  "cases": {
+    "refund": 4,
+    "debt": 8,
+    "other_remedy_bar": 4,
+    "automatic": 8,
+    "request": 16,
+    "response": 4,
+    "proof": 256,
+    "transparent": 4,
+    "bill_request": 4,
+    "contents": 128,
+    "timely_request": 4,
+    "bill": 4,
+    "no_charge": 4,
+    "bill_transparent": 4,
+    "warranty_power": 4,
+    "warranty": 128,
+    "document": 8,
+    "representation": 8,
+    "repair_power": 4,
+    "repair_notice": 16
+  },
+  "assignments": 620,
+  "limits": "Selected ACL sections 99–103. Legal findings, dates, amounts and prescribed requirements are supplied."
+}

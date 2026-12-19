@@ -1,0 +1,85 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "103",
+  "provision_key": "v3:6843059ca350c6ea98649d45f77af4fd1e916758b9fbe2e9b052c36c33b77998",
+  "provision_sha256": "a327e9a498aa1c882c99072979dbad3dcda324ce3665907b2d21af5d2b4d2573",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "103": {
+      "start": 0,
+      "end": 641,
+      "sha256": "a327e9a498aa1c882c99072979dbad3dcda324ce3665907b2d21af5d2b4d2573"
+    },
+    "103(1)": {
+      "start": 55,
+      "end": 213,
+      "sha256": "cbe8c02d46a7e827dcbccb5bb86df9a573b67885a2b32ca522c5bf4917de2e50"
+    },
+    "103(2)": {
+      "start": 214,
+      "end": 641,
+      "sha256": "433ffea68b1fb31fff4922451ad72d9aa0034953052f223af221d3c053c4e41e"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_receipt_repair_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "formOrContent",
+        "noticeAboutConsumerRepair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "formOrContent"
+          },
+          {
+            "var": "noticeAboutConsumerRepair"
+          }
+        ]
+      },
+      "review_note": "Regulations may prescribe form and content of notices relating to repairs of goods supplied to a consumer.",
+      "passage_ids": [
+        "103(1)"
+      ]
+    },
+    {
+      "id": "acl_receipt_repair_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tradeAcceptance",
+        "acquiredAsConsumer",
+        "repairPurpose",
+        "compliantNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeAcceptance"
+          },
+          {
+            "var": "acquiredAsConsumer"
+          },
+          {
+            "var": "repairPurpose"
+          },
+          {
+            "not": {
+              "var": "compliantNotice"
+            }
+          }
+        ]
+      },
+      "review_note": "A repairer must not accept consumer-acquired goods for repair in trade without the prescribed compliant notice.",
+      "passage_ids": [
+        "103(2)"
+      ]
+    }
+  ]
+}

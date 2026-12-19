@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "0654bd7143e5c6747915a2124a86a1ab1be7b7b676d516f9d1fe666bf25c4ccd",
+  "scenarios_sha256": "758c99e933e762fd654f8d29f6d9e9731c6b3d50e719e616607539ecf2ea88e1",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -32291,6 +32291,107 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "96",
           "sha256": "bd285af3c6b85a333bb85feb315c8973d788da885b72dfe63842ec86aca8c9a4"
+        }
+      ]
+    },
+    {
+      "id": "acl-receipt-abn-required",
+      "interpretation": "A proof omitting an available ABN does not satisfy section 100(4).",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 10,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_receipt_proof",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "100",
+          "sha256": "c0c23cb90394de85b9186be2b21a7a4d867aa1430bb97c4e588f37f083c735f3"
+        }
+      ]
+    },
+    {
+      "id": "acl-receipt-repair-notice",
+      "interpretation": "A compliant prescribed notice excludes the section 103(2) prohibition.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_receipt_repair_notice",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "103",
+          "sha256": "71a8b774c260f366935e1c687dba32c55835a76406a1ee372bea15ee22779003"
+        }
+      ]
+    },
+    {
+      "id": "acl-receipt-warranty-forms",
+      "interpretation": "Giving a noncompliant warranty document and making a direct representation can occur together.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "trade": true,
+          "document": true,
+          "representation": true,
+          "noncompliant": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_receipt_document",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "102",
+          "sha256": "0ca6612ef0889cc1d9c729c64c9b4dadce2448a6e8979e2310a1891534213a84"
+        },
+        {
+          "id": "acl_receipt_representation",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "102",
+          "sha256": "48d6bd155adc82979bfc80ffcb7fb08d3852c3ec3efe04072c9e04212dde4cac"
+        }
+      ]
+    },
+    {
+      "id": "acl-receipt-charge",
+      "interpretation": "A transparent itemised bill can still be charged for in breach of section 101(4).",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 6,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "itemised": true,
+          "charged": true,
+          "transparent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_receipt_bill_transparent",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "101",
+          "sha256": "c9862d38d15267be9304b081000088dd1452d28964124a9b3edce2e3d4edd487"
+        },
+        {
+          "id": "acl_receipt_no_charge",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "101",
+          "sha256": "974738e897cb10960f4c2bffdd99c6199e75ea58af32daeb1bb4ce25b875b38c"
         }
       ]
     }

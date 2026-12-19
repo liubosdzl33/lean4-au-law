@@ -1,0 +1,445 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "99_2": {
+        "task": "When may a supplier recover an unpaid lay-by termination charge as a debt? Name the rule charge_debt.",
+        "inputs": [
+          "terminated",
+          "charge_payable",
+          "payments_insufficient"
+        ]
+      },
+      "100_1": {
+        "task": "When is proof of a transaction required without a request? Name the rule proof_required.",
+        "inputs": [
+          "trade_supply",
+          "consumer",
+          "at_least_75"
+        ]
+      },
+      "101_2": {
+        "task": "When is an itemised bill request timely? Consider supply and the later bill receipt date. Name the rule request_timely.",
+        "inputs": [
+          "after_supply",
+          "within_thirty_days"
+        ]
+      },
+      "103_2": {
+        "task": "When is accepting goods for repair prohibited? Name the rule repair_bar.",
+        "inputs": [
+          "trade_acceptance",
+          "acquired_as_consumer",
+          "repair_purpose",
+          "compliant_notice"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "99_2": {
+      "binding": {
+        "section": "99",
+        "focus": "2",
+        "start": 346,
+        "end": 545,
+        "sha256": "c4bd20f925e10bc56786b6d7d052f982d3ab0b0e5831b6d0545ecac667bf7cd4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1226.45,
+            "prompt_sha256": "9da5c1cc4acc586bc779edfe7748cfaec2e8067e889918b41ec90c6148d9b7bb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 328,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 105,
+            "load_duration_ns": 134363181,
+            "input_vocabulary": [
+              "terminated",
+              "charge_payable",
+              "payments_insufficient"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "charge_debt",
+            "meaning": "true means the supplier may recover the unpaid lay-by termination charge as a debt",
+            "inputs": [
+              "payments_insufficient"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "payments_insufficient",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "terminated",
+              "charge_payable"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1319.55,
+            "prompt_sha256": "d67377da7ef23feaadd92b73f35bd343efcee3ad941c0557803c16b495f6e792",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 422,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 120,
+            "load_duration_ns": 137508263,
+            "input_vocabulary": [
+              "terminated",
+              "charge_payable",
+              "payments_insufficient"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "charge_debt",
+        "meaning": "true means the supplier may recover the unpaid lay-by termination charge as a debt",
+        "inputs": [
+          "payments_insufficient",
+          "charge_payable",
+          "terminated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "payments_insufficient",
+              "value": true
+            },
+            {
+              "input": "charge_payable",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "terminated",
+              "value": true
+            },
+            {
+              "input": "payments_insufficient",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "terminated",
+          "charge_payable"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "payments_insufficient"
+              },
+              {
+                "var": "charge_payable"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "terminated"
+              },
+              {
+                "var": "payments_insufficient"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 198,
+        "sha256": "8352fe9af6069da1ad5ef2902c5d2a1eeb3fbf2765110864c35299a31d8811a6",
+        "truth_table_rows": 8,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_charge_debt (arg_payments_insufficient arg_charge_payable arg_terminated : Bool) : Bool :=\n  ((arg_payments_insufficient && arg_charge_payable) || (arg_terminated && arg_payments_insufficient))\ntheorem candidate_charge_debt_has_true_case : candidate_charge_debt true false true = true := by decide\ntheorem candidate_charge_debt_has_false_case : candidate_charge_debt false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "100_1": {
+      "binding": {
+        "section": "100",
+        "focus": "1",
+        "start": 52,
+        "end": 443,
+        "sha256": "32dc3ebd4d15aea292ddc963c8800113f4f019dbaee401cf3e1e51f532061ed7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2033.33,
+            "prompt_sha256": "47aa9cbf4673fd86bdd8df10dc5f3a67490576f1ed92fa9211545c183842fa98",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 390,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 133029068,
+            "input_vocabulary": [
+              "trade_supply",
+              "consumer",
+              "at_least_75"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "proof_required",
+        "meaning": "true means the supplier must give the consumer a proof of transaction as soon as practicable",
+        "inputs": [
+          "trade_supply",
+          "consumer",
+          "at_least_75"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "consumer",
+              "value": true
+            },
+            {
+              "input": "at_least_75",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "Does not model the 'as soon as practicable' timing requirement",
+          "Does not model the penalty enforcement mechanism",
+          "Does not model the definition of 'consumer' or 'trade or commerce'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_supply"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "at_least_75"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 183,
+        "end": 309,
+        "sha256": "fab3431005d9b7ff34432c909dc3e85acd1f6b7555198671309821a417fe11e7",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_proof_required (arg_trade_supply arg_consumer arg_at_least_75 : Bool) : Bool :=\n  (arg_trade_supply && arg_consumer && arg_at_least_75)\ntheorem candidate_proof_required_has_true_case : candidate_proof_required true true true = true := by decide\ntheorem candidate_proof_required_has_false_case : candidate_proof_required false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "101_2": {
+      "binding": {
+        "section": "101",
+        "focus": "2",
+        "start": 546,
+        "end": 770,
+        "sha256": "e3ed3f138f4552b2847e3367d5607b35506c01bd72f8992b9cab39d36f9ee575"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2592.81,
+            "prompt_sha256": "5dc9a61d8c603a1b7b82e0a3578714f2646b5361542fb041a099e1d318473be2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 352,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 131304399,
+            "input_vocabulary": [
+              "after_supply",
+              "within_thirty_days"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "request_timely",
+        "meaning": "true means the request is made within 30 days after the later of supply or bill receipt",
+        "inputs": [
+          "after_supply",
+          "within_thirty_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "after_supply",
+              "value": true
+            },
+            {
+              "input": "within_thirty_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exact date of supply or bill receipt",
+          "does not model the calculation of days",
+          "does not model the comparison of dates"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "after_supply"
+          },
+          {
+            "var": "within_thirty_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 199,
+        "sha256": "7e37e56d68e29690245cb08d265c08701a4e9aaa41c6e9e747968166c5346f57",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_request_timely (arg_after_supply arg_within_thirty_days : Bool) : Bool :=\n  (arg_after_supply && arg_within_thirty_days)\ntheorem candidate_request_timely_has_true_case : candidate_request_timely true true = true := by decide\ntheorem candidate_request_timely_has_false_case : candidate_request_timely false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "103_2": {
+      "binding": {
+        "section": "103",
+        "focus": "2",
+        "start": 214,
+        "end": 641,
+        "sha256": "433ffea68b1fb31fff4922451ad72d9aa0034953052f223af221d3c053c4e41e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2092.76,
+            "prompt_sha256": "fa1ca12999a751816e7a83830395fc353410e30fc2e4ffd67e0f3d0f00a9c6b9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 391,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 134133716,
+            "input_vocabulary": [
+              "trade_acceptance",
+              "acquired_as_consumer",
+              "repair_purpose",
+              "compliant_notice"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "repair_bar",
+        "meaning": "true means accepting goods for repair is prohibited",
+        "inputs": [
+          "trade_acceptance",
+          "acquired_as_consumer",
+          "repair_purpose",
+          "compliant_notice"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_acceptance",
+              "value": true
+            },
+            {
+              "input": "acquired_as_consumer",
+              "value": true
+            },
+            {
+              "input": "repair_purpose",
+              "value": true
+            },
+            {
+              "input": "compliant_notice",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not address the definition of 'repair' or 'compliance' with subsection (1)",
+          "does not specify the penalties or requirements for compliance",
+          "does not clarify the scope of 'trade or commerce'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_acceptance"
+          },
+          {
+            "var": "acquired_as_consumer"
+          },
+          {
+            "var": "repair_purpose"
+          },
+          {
+            "not": {
+              "var": "compliant_notice"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 346,
+        "sha256": "ea242c765825ebf8a307343a1b1e33f399353f14c87bee1125759ca01763f7bc",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_repair_bar (arg_trade_acceptance arg_acquired_as_consumer arg_repair_purpose arg_compliant_notice : Bool) : Bool :=\n  (arg_trade_acceptance && arg_acquired_as_consumer && arg_repair_purpose && (!arg_compliant_notice))\ntheorem candidate_repair_bar_has_true_case : candidate_repair_bar true true true false = true := by decide\ntheorem candidate_repair_bar_has_false_case : candidate_repair_bar false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "102",
+  "provision_key": "v3:a137fec3bf57ebfbaff3bfc3b780fed9d9e0e22ac313fad53ffbf05c475ac940",
+  "provision_sha256": "e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "102": {
+      "start": 0,
+      "end": 1199,
+      "sha256": "e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4"
+    },
+    "102(1)": {
+      "start": 59,
+      "end": 169,
+      "sha256": "dde22529ec189994fbc487a7c3df2cab278d1b55b5698da221b14b10660d960c"
+    },
+    "102(2)": {
+      "start": 170,
+      "end": 671,
+      "sha256": "c1c54b343a6fc456f5d2bcde2022ff0fa67231650e9888ba9bae83184ede1a02"
+    },
+    "102(3)": {
+      "start": 672,
+      "end": 1199,
+      "sha256": "6e1e026a62830794653e3d0e323c1e9ac3443d7a0ccdc86d56b9ce1227cd771b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_receipt_warranty_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "formOrContent",
+        "warrantyAgainstDefects"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "formOrContent"
+          },
+          {
+            "var": "warrantyAgainstDefects"
+          }
+        ]
+      },
+      "review_note": "Regulations may prescribe requirements about the form and content of warranties against defects.",
+      "passage_ids": [
+        "102(1)"
+      ]
+    },
+    {
+      "id": "acl_receipt_warranty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "communicatedToConsumer",
+        "supplyConnection",
+        "aboutSupply",
+        "defectPromise",
+        "repairOrReplace",
+        "rectifyServices",
+        "recompense"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "communicatedToConsumer"
+          },
+          {
+            "var": "supplyConnection"
+          },
+          {
+            "var": "aboutSupply"
+          },
+          {
+            "var": "defectPromise"
+          },
+          {
+            "or": [
+              {
+                "var": "repairOrReplace"
+              },
+              {
+                "var": "rectifyServices"
+              },
+              {
+                "var": "recompense"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A warranty against defects is a qualifying representation at or about supply, promising a specified response to defects.",
+      "passage_ids": [
+        "102(3)"
+      ]
+    },
+    {
+      "id": "acl_receipt_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tradeConsumerSupply",
+        "documentGiven",
+        "warrantyNoncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeConsumerSupply"
+          },
+          {
+            "var": "documentGiven"
+          },
+          {
+            "var": "warrantyNoncompliant"
+          }
+        ]
+      },
+      "review_note": "Giving a noncompliant warranty document in the specified supply context is prohibited.",
+      "passage_ids": [
+        "102(2)"
+      ]
+    },
+    {
+      "id": "acl_receipt_representation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tradeConsumerSupply",
+        "directRepresentation",
+        "warrantyNoncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeConsumerSupply"
+          },
+          {
+            "var": "directRepresentation"
+          },
+          {
+            "var": "warrantyNoncompliant"
+          }
+        ]
+      },
+      "review_note": "Directly representing that goods or services are covered by such a noncompliant warranty is prohibited.",
+      "passage_ids": [
+        "102(2)"
+      ]
+    }
+  ]
+}

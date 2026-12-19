@@ -222060,6 +222060,675 @@
       "excerpt_sha256": "c772b39343d3b9335c1e7e5847ab3c99a01fa6f36426b6cdb8634f638a11be02",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 98 Termination of lay ‑ by agreements by suppliers"
+    },
+    {
+      "id": "acl_receipt_refund",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On termination, refund amounts paid except a charge payable under the agreement.",
+      "boolean_inputs": [
+        "terminated",
+        "refundableBalancePositive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminated"
+          },
+          {
+            "var": "refundableBalancePositive"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99",
+      "provision_key": "v3:bd350b662335fa2b09824449a9010c9b04a6233520a0b401d8a82db3cf5a45c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "33684535f7ec751ef37a14d9a0e14186e1475396e04e3ac0d9ffbfdd6d33b538",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 99 Effect of termination / subsection (1)"
+    },
+    {
+      "id": "acl_receipt_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An unpaid payable termination charge is recoverable as a debt if payments do not cover it.",
+      "boolean_inputs": [
+        "terminated",
+        "chargePayable",
+        "paymentsInsufficient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminated"
+          },
+          {
+            "var": "chargePayable"
+          },
+          {
+            "var": "paymentsInsufficient"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99",
+      "provision_key": "v3:bd350b662335fa2b09824449a9010c9b04a6233520a0b401d8a82db3cf5a45c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "33684535f7ec751ef37a14d9a0e14186e1475396e04e3ac0d9ffbfdd6d33b538",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 99 Effect of termination / subsection (2)"
+    },
+    {
+      "id": "acl_receipt_other_remedy_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other damages or remedies in relation to termination are unavailable to the supplier except as provided by section 99.",
+      "boolean_inputs": [
+        "terminated",
+        "remedyUnderThisSection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminated"
+          },
+          {
+            "not": {
+              "var": "remedyUnderThisSection"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "99",
+      "provision_key": "v3:bd350b662335fa2b09824449a9010c9b04a6233520a0b401d8a82db3cf5a45c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "33684535f7ec751ef37a14d9a0e14186e1475396e04e3ac0d9ffbfdd6d33b538",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 99 Effect of termination / subsection (3)"
+    },
+    {
+      "id": "acl_receipt_automatic",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A trade supply to a consumer priced at least $75 excluding GST triggers proof as soon as practicable.",
+      "boolean_inputs": [
+        "tradeSupply",
+        "consumer",
+        "atLeast75"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "atLeast75"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "100",
+      "provision_key": "v3:e39600b06063b97f9eca2fffe30fbd3942eb49fa67f59453066bc1f998fe6200",
+      "extractor_version": 5,
+      "excerpt_sha256": "434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc. / subsection (1)"
+    },
+    {
+      "id": "acl_receipt_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Below $75 excluding GST the consumer may request proof as soon as practicable after supply.",
+      "boolean_inputs": [
+        "tradeSupply",
+        "consumer",
+        "below75",
+        "asSoonPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "below75"
+          },
+          {
+            "var": "asSoonPracticable"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "100",
+      "provision_key": "v3:e39600b06063b97f9eca2fffe30fbd3942eb49fa67f59453066bc1f998fe6200",
+      "extractor_version": 5,
+      "excerpt_sha256": "434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc. / subsection (2)"
+    },
+    {
+      "id": "acl_receipt_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proof must be given within seven days of a request under subsection (2).",
+      "boolean_inputs": [
+        "validRequest",
+        "withinSevenDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRequest"
+          },
+          {
+            "var": "withinSevenDays"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "100",
+      "provision_key": "v3:e39600b06063b97f9eca2fffe30fbd3942eb49fa67f59453066bc1f998fe6200",
+      "extractor_version": 5,
+      "excerpt_sha256": "434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc. / subsection (3)"
+    },
+    {
+      "id": "acl_receipt_proof",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proof identifies the supplier, states the applicable identifier, date, items and price.",
+      "boolean_inputs": [
+        "identifies",
+        "hasAbn",
+        "statesAbn",
+        "hasAcn",
+        "statesAcn",
+        "date",
+        "items",
+        "price"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifies"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasAbn"
+                }
+              },
+              {
+                "var": "statesAbn"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "not": {
+                        "var": "hasAbn"
+                      }
+                    },
+                    {
+                      "var": "hasAcn"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "statesAcn"
+              }
+            ]
+          },
+          {
+            "var": "date"
+          },
+          {
+            "var": "items"
+          },
+          {
+            "var": "price"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "100",
+      "provision_key": "v3:e39600b06063b97f9eca2fffe30fbd3942eb49fa67f59453066bc1f998fe6200",
+      "extractor_version": 5,
+      "excerpt_sha256": "434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc. / subsection (4)"
+    },
+    {
+      "id": "acl_receipt_transparent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proof given under subsection (1) or (3) must be transparent.",
+      "boolean_inputs": [
+        "givenUnderOneOrThree",
+        "transparent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "givenUnderOneOrThree"
+            }
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "100",
+      "provision_key": "v3:e39600b06063b97f9eca2fffe30fbd3942eb49fa67f59453066bc1f998fe6200",
+      "extractor_version": 5,
+      "excerpt_sha256": "434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc. / subsection (5)"
+    },
+    {
+      "id": "acl_receipt_bill_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A consumer receiving services supplied in trade or commerce may request an itemised bill.",
+      "boolean_inputs": [
+        "tradeServices",
+        "consumer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeServices"
+          },
+          {
+            "var": "consumer"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "101",
+      "provision_key": "v3:08672f8ef95e3565adc248c144bc02b7104ea2ffff4f011d0a3e7957fcf9f7ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (1)"
+    },
+    {
+      "id": "acl_receipt_contents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The bill states the calculation and includes applicable labour and materials details.",
+      "boolean_inputs": [
+        "calculation",
+        "labourApplicable",
+        "hours",
+        "rate",
+        "materialsApplicable",
+        "list",
+        "amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "calculation"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "labourApplicable"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "hours"
+                  },
+                  {
+                    "var": "rate"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "materialsApplicable"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "list"
+                  },
+                  {
+                    "var": "amount"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "101",
+      "provision_key": "v3:08672f8ef95e3565adc248c144bc02b7104ea2ffff4f011d0a3e7957fcf9f7ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (1)"
+    },
+    {
+      "id": "acl_receipt_timely_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The request is within 30 days after supply or receipt of the bill, whichever is later.",
+      "boolean_inputs": [
+        "afterSupply",
+        "withinThirtyDaysOfLater"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterSupply"
+          },
+          {
+            "var": "withinThirtyDaysOfLater"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "101",
+      "provision_key": "v3:08672f8ef95e3565adc248c144bc02b7104ea2ffff4f011d0a3e7957fcf9f7ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (2)"
+    },
+    {
+      "id": "acl_receipt_bill",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier must give the itemised bill within seven days of the request.",
+      "boolean_inputs": [
+        "validRequest",
+        "withinSevenDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRequest"
+          },
+          {
+            "var": "withinSevenDays"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "101",
+      "provision_key": "v3:08672f8ef95e3565adc248c144bc02b7104ea2ffff4f011d0a3e7957fcf9f7ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (3)"
+    },
+    {
+      "id": "acl_receipt_no_charge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Charging the consumer for the itemised bill is prohibited.",
+      "boolean_inputs": [
+        "itemisedBill",
+        "charged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "itemisedBill"
+          },
+          {
+            "var": "charged"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "101",
+      "provision_key": "v3:08672f8ef95e3565adc248c144bc02b7104ea2ffff4f011d0a3e7957fcf9f7ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (4)"
+    },
+    {
+      "id": "acl_receipt_bill_transparent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The itemised bill must be transparent.",
+      "boolean_inputs": [
+        "itemisedBill",
+        "transparent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "itemisedBill"
+            }
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "101",
+      "provision_key": "v3:08672f8ef95e3565adc248c144bc02b7104ea2ffff4f011d0a3e7957fcf9f7ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "221c5745019973da834b30e57bcb4fa00a3a44c5faec62e773fc12447fa04864",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 101 Consumer may request an itemised bill / subsection (5)"
+    },
+    {
+      "id": "acl_receipt_warranty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A warranty against defects is a qualifying representation at or about supply, promising a specified response to defects.",
+      "boolean_inputs": [
+        "communicatedToConsumer",
+        "supplyConnection",
+        "aboutSupply",
+        "defectPromise",
+        "repairOrReplace",
+        "rectifyServices",
+        "recompense"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "communicatedToConsumer"
+          },
+          {
+            "var": "supplyConnection"
+          },
+          {
+            "var": "aboutSupply"
+          },
+          {
+            "var": "defectPromise"
+          },
+          {
+            "or": [
+              {
+                "var": "repairOrReplace"
+              },
+              {
+                "var": "rectifyServices"
+              },
+              {
+                "var": "recompense"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "102",
+      "provision_key": "v3:a137fec3bf57ebfbaff3bfc3b780fed9d9e0e22ac313fad53ffbf05c475ac940",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 102 Prescribed requirements for warranties against defects / subsection (3)"
+    },
+    {
+      "id": "acl_receipt_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Giving a noncompliant warranty document in the specified supply context is prohibited.",
+      "boolean_inputs": [
+        "tradeConsumerSupply",
+        "documentGiven",
+        "warrantyNoncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeConsumerSupply"
+          },
+          {
+            "var": "documentGiven"
+          },
+          {
+            "var": "warrantyNoncompliant"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "102",
+      "provision_key": "v3:a137fec3bf57ebfbaff3bfc3b780fed9d9e0e22ac313fad53ffbf05c475ac940",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 102 Prescribed requirements for warranties against defects / subsection (2)"
+    },
+    {
+      "id": "acl_receipt_representation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Directly representing that goods or services are covered by such a noncompliant warranty is prohibited.",
+      "boolean_inputs": [
+        "tradeConsumerSupply",
+        "directRepresentation",
+        "warrantyNoncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeConsumerSupply"
+          },
+          {
+            "var": "directRepresentation"
+          },
+          {
+            "var": "warrantyNoncompliant"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "102",
+      "provision_key": "v3:a137fec3bf57ebfbaff3bfc3b780fed9d9e0e22ac313fad53ffbf05c475ac940",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 102 Prescribed requirements for warranties against defects / subsection (2)"
+    },
+    {
+      "id": "acl_receipt_repair_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A repairer must not accept consumer-acquired goods for repair in trade without the prescribed compliant notice.",
+      "boolean_inputs": [
+        "tradeAcceptance",
+        "acquiredAsConsumer",
+        "repairPurpose",
+        "compliantNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeAcceptance"
+          },
+          {
+            "var": "acquiredAsConsumer"
+          },
+          {
+            "var": "repairPurpose"
+          },
+          {
+            "not": {
+              "var": "compliantNotice"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "103",
+      "provision_key": "v3:6843059ca350c6ea98649d45f77af4fd1e916758b9fbe2e9b052c36c33b77998",
+      "extractor_version": 5,
+      "excerpt_sha256": "a327e9a498aa1c882c99072979dbad3dcda324ce3665907b2d21af5d2b4d2573",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 103 Repairers must comply with prescribed requirements / subsection (2)"
+    },
+    {
+      "id": "acl_receipt_warranty_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may prescribe requirements about the form and content of warranties against defects.",
+      "boolean_inputs": [
+        "formOrContent",
+        "warrantyAgainstDefects"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "formOrContent"
+          },
+          {
+            "var": "warrantyAgainstDefects"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "102",
+      "provision_key": "v3:a137fec3bf57ebfbaff3bfc3b780fed9d9e0e22ac313fad53ffbf05c475ac940",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 102 Prescribed requirements for warranties against defects / subsection (1)"
+    },
+    {
+      "id": "acl_receipt_repair_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may prescribe form and content of notices relating to repairs of goods supplied to a consumer.",
+      "boolean_inputs": [
+        "formOrContent",
+        "noticeAboutConsumerRepair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "formOrContent"
+          },
+          {
+            "var": "noticeAboutConsumerRepair"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "103",
+      "provision_key": "v3:6843059ca350c6ea98649d45f77af4fd1e916758b9fbe2e9b052c36c33b77998",
+      "extractor_version": 5,
+      "excerpt_sha256": "a327e9a498aa1c882c99072979dbad3dcda324ce3665907b2d21af5d2b4d2573",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 103 Repairers must comply with prescribed requirements / subsection (1)"
     }
   ]
 }

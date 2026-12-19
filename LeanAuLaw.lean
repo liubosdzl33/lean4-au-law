@@ -750,3 +750,5 @@ import LeanAuLaw.Commonwealth.UnsolicitedTermination
 import LeanAuLaw.Commonwealth.UnsolicitedRecovery
 
 import LeanAuLaw.Commonwealth.ConsumerLayBy
+
+import LeanAuLaw.Commonwealth.ConsumerReceipts

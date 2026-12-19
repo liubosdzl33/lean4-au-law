@@ -1,0 +1,104 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "100_1": {
+        "task": "When is proof of a transaction required without a request? Name the rule proof_required.",
+        "inputs": [
+          "trade_supply",
+          "consumer",
+          "at_least_75"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "100_1": {
+      "binding": {
+        "section": "100",
+        "focus": "1",
+        "start": 52,
+        "end": 443,
+        "sha256": "32dc3ebd4d15aea292ddc963c8800113f4f019dbaee401cf3e1e51f532061ed7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2213.58,
+            "prompt_sha256": "47aa9cbf4673fd86bdd8df10dc5f3a67490576f1ed92fa9211545c183842fa98",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 390,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 136853217,
+            "input_vocabulary": [
+              "trade_supply",
+              "consumer",
+              "at_least_75"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "proof_required",
+        "meaning": "true means the supplier must give the consumer a proof of transaction as soon as practicable",
+        "inputs": [
+          "trade_supply",
+          "consumer",
+          "at_least_75"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "consumer",
+              "value": true
+            },
+            {
+              "input": "at_least_75",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "Does not model the 'as soon as practicable' timing requirement",
+          "Does not model the penalty enforcement mechanism",
+          "Does not model the definition of 'consumer' or 'trade or commerce'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_supply"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "at_least_75"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 183,
+        "end": 309,
+        "sha256": "fab3431005d9b7ff34432c909dc3e85acd1f6b7555198671309821a417fe11e7",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_proof_required (arg_trade_supply arg_consumer arg_at_least_75 : Bool) : Bool :=\n  (arg_trade_supply && arg_consumer && arg_at_least_75)\ntheorem candidate_proof_required_has_true_case : candidate_proof_required true true true = true := by decide\ntheorem candidate_proof_required_has_false_case : candidate_proof_required false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

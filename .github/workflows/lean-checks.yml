@@ -21,8 +21,10 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
-      - name: Cache pinned consumer legislation
-        run: python3 -m tools.cache_pinned_sources --key competition-consumer-act-2010
+      - name: Cache pinned Commonwealth legislation
+        run: |
+          python3 -m tools.cache_pinned_sources --key competition-consumer-act-2010
+          python3 -m tools.cache_pinned_sources --key acts-interpretation-act-1901
       - name: Check Corporations Act related-party classification
         run: |
           python3 -m tools.check_corporate_related_party --check --verify-lean

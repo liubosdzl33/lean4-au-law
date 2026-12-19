@@ -1,0 +1,132 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "66",
+  "provision_key": "v3:c7e4ad91503774e725465944df856c1fd56cd05b1e73cdaa7d54d46bad54668b",
+  "provision_sha256": "558ab0bfa7dc0e3eae1970cecf0a4bfa700571c5c082181501aa10e71189944c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "66": {
+      "start": 0,
+      "end": 1296,
+      "sha256": "558ab0bfa7dc0e3eae1970cecf0a4bfa700571c5c082181501aa10e71189944c"
+    },
+    "66(1)": {
+      "start": 19,
+      "end": 325,
+      "sha256": "a0814e585e81760076b1db9ab9d457585aa2b2d5b93a965857a580227a8385af"
+    },
+    "66(2)": {
+      "start": 326,
+      "end": 867,
+      "sha256": "679b94ff6dc90effefcfab3deb1c5f39bc296ebb9146822694198b8d5c5b05bb"
+    },
+    "66(3)": {
+      "start": 868,
+      "end": 1296,
+      "sha256": "1f33125e78df3433e00976a2e4c723d370d4038c1b63813a2698b9567910cc19"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_neg_notice_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consumerSupply",
+        "guaranteeApplies",
+        "determinationRelates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerSupply"
+          },
+          {
+            "var": "guaranteeApplies"
+          },
+          {
+            "var": "determinationRelates"
+          }
+        ]
+      },
+      "review_note": "A related determination and a guaranteed consumer supply trigger the notice duty.",
+      "passage_ids": [
+        "66(2)"
+      ]
+    },
+    {
+      "id": "acl_neg_notice_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "atPremises",
+        "displayed",
+        "drawnBeforeAgreement",
+        "meetsDetermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetsDetermination"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "atPremises"
+                  },
+                  {
+                    "var": "displayed"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "atPremises"
+                    }
+                  },
+                  {
+                    "var": "drawnBeforeAgreement"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Display at the supplier premises for delivery there, otherwise draw the notice to attention before agreement.",
+      "passage_ids": [
+        "66(2)"
+      ]
+    },
+    {
+      "id": "acl_neg_written_determination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "written",
+        "ministerDetermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "ministerDetermination"
+          }
+        ]
+      },
+      "review_note": "The Minister may make a written determination.",
+      "passage_ids": [
+        "66(1)"
+      ]
+    }
+  ]
+}

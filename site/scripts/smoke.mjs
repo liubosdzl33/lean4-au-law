@@ -459,6 +459,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem waDoesNotUseMaintenanceGround');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem waDoesNotUseMaintenanceGround/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  await page.getByRole('link', { name: /Unsolicited agreements/ }).click();
+  await page.locator('.source-line').getByText(/def unsolicited/).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem exclusionOverrides');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem exclusionOverrides/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

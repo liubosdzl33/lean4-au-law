@@ -9514,6 +9514,435 @@ theorem acl_remedy_250_other_powers_depends_on_declarationUnder1or2 :
 theorem acl_remedy_250_other_powers_rejecting_assignment :
     acl_remedy_250_other_powers false = false := rfl
 
+/- Reviewed on 2026-12-19. A related determination and a guaranteed consumer supply trigger the notice duty.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 66 Display notices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 558ab0bfa7dc0e3eae1970cecf0a4bfa700571c5c082181501aa10e71189944c. -/
+def acl_neg_notice_scope (consumerSupply guaranteeApplies determinationRelates : Bool) : Bool :=
+  (consumerSupply && guaranteeApplies && determinationRelates)
+theorem acl_neg_notice_scope_satisfying_assignment :
+    acl_neg_notice_scope true true true = true := rfl
+theorem acl_neg_notice_scope_depends_on_consumerSupply :
+    (acl_neg_notice_scope false true true = false) ∧
+      acl_neg_notice_scope true true true = true := by constructor <;> rfl
+theorem acl_neg_notice_scope_depends_on_guaranteeApplies :
+    (acl_neg_notice_scope true false true = false) ∧
+      acl_neg_notice_scope true true true = true := by constructor <;> rfl
+theorem acl_neg_notice_scope_depends_on_determinationRelates :
+    (acl_neg_notice_scope true true false = false) ∧
+      acl_neg_notice_scope true true true = true := by constructor <;> rfl
+theorem acl_neg_notice_scope_rejecting_assignment :
+    acl_neg_notice_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Display at the supplier premises for delivery there, otherwise draw the notice to attention before agreement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 66 Display notices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 558ab0bfa7dc0e3eae1970cecf0a4bfa700571c5c082181501aa10e71189944c. -/
+def acl_neg_notice_compliance (atPremises displayed drawnBeforeAgreement meetsDetermination : Bool) : Bool :=
+  (meetsDetermination && ((atPremises && displayed) || ((!atPremises) && drawnBeforeAgreement)))
+theorem acl_neg_notice_compliance_satisfying_assignment :
+    acl_neg_notice_compliance false false true true = true := rfl
+theorem acl_neg_notice_compliance_depends_on_atPremises :
+    (acl_neg_notice_compliance false false true true = true) ∧
+      acl_neg_notice_compliance true false true true = false := by constructor <;> rfl
+theorem acl_neg_notice_compliance_depends_on_displayed :
+    (acl_neg_notice_compliance true false false true = false) ∧
+      acl_neg_notice_compliance true true false true = true := by constructor <;> rfl
+theorem acl_neg_notice_compliance_depends_on_drawnBeforeAgreement :
+    (acl_neg_notice_compliance false false false true = false) ∧
+      acl_neg_notice_compliance false false true true = true := by constructor <;> rfl
+theorem acl_neg_notice_compliance_depends_on_meetsDetermination :
+    (acl_neg_notice_compliance false false true false = false) ∧
+      acl_neg_notice_compliance false false true true = true := by constructor <;> rfl
+theorem acl_neg_notice_compliance_rejecting_assignment :
+    acl_neg_notice_compliance false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Minister may make a written determination.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 66 Display notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 558ab0bfa7dc0e3eae1970cecf0a4bfa700571c5c082181501aa10e71189944c. -/
+def acl_neg_written_determination (written ministerDetermination : Bool) : Bool :=
+  (written && ministerDetermination)
+theorem acl_neg_written_determination_satisfying_assignment :
+    acl_neg_written_determination true true = true := rfl
+theorem acl_neg_written_determination_depends_on_written :
+    (acl_neg_written_determination false true = false) ∧
+      acl_neg_written_determination true true = true := by constructor <;> rfl
+theorem acl_neg_written_determination_depends_on_ministerDetermination :
+    (acl_neg_written_determination true false = false) ∧
+      acl_neg_written_determination true true = true := by constructor <;> rfl
+theorem acl_neg_written_determination_rejecting_assignment :
+    acl_neg_written_determination false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division applies despite the specified choice-of-law term.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 67 Conflict of laws.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 11aed3711f874411887ebc03340f1d65c4313be17f7eb13368e1f6242a4a1150. -/
+def acl_neg_choice_law (australianProperLawButForTerm substitutesForeignOrStateLaw : Bool) : Bool :=
+  (australianProperLawButForTerm || substitutesForeignOrStateLaw)
+theorem acl_neg_choice_law_satisfying_assignment :
+    acl_neg_choice_law false true = true := rfl
+theorem acl_neg_choice_law_depends_on_australianProperLawButForTerm :
+    (acl_neg_choice_law false false = false) ∧
+      acl_neg_choice_law true false = true := by constructor <;> rfl
+theorem acl_neg_choice_law_depends_on_substitutesForeignOrStateLaw :
+    (acl_neg_choice_law false false = false) ∧
+      acl_neg_choice_law false true = true := by constructor <;> rfl
+theorem acl_neg_choice_law_rejecting_assignment :
+    acl_neg_choice_law false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Convention prevails to the extent of inconsistency.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 68 Convention on Contracts for the International Sale of Goods.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: af052e7c8979ad05b9e3dfb137de0e182d9396134d07605e1f0b5d3089eaa6dc. -/
+def acl_neg_convention_priority (inForceForAustralia inconsistent : Bool) : Bool :=
+  (inForceForAustralia && inconsistent)
+theorem acl_neg_convention_priority_satisfying_assignment :
+    acl_neg_convention_priority true true = true := rfl
+theorem acl_neg_convention_priority_depends_on_inForceForAustralia :
+    (acl_neg_convention_priority false true = false) ∧
+      acl_neg_convention_priority true true = true := by constructor <;> rfl
+theorem acl_neg_convention_priority_depends_on_inconsistent :
+    (acl_neg_convention_priority true false = false) ∧
+      acl_neg_convention_priority true true = true := by constructor <;> rfl
+theorem acl_neg_convention_priority_rejecting_assignment :
+    acl_neg_convention_priority false false = false := rfl
+
+/- Reviewed on 2026-12-19. Negotiation may occur off the supplier premises or by telephone.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36. -/
+def acl_neg_channel (inPersonOffPremises telephone : Bool) : Bool :=
+  (inPersonOffPremises || telephone)
+theorem acl_neg_channel_satisfying_assignment :
+    acl_neg_channel false true = true := rfl
+theorem acl_neg_channel_depends_on_inPersonOffPremises :
+    (acl_neg_channel false false = false) ∧
+      acl_neg_channel true false = true := by constructor <;> rfl
+theorem acl_neg_channel_depends_on_telephone :
+    (acl_neg_channel false false = false) ∧
+      acl_neg_channel false true = true := by constructor <;> rfl
+theorem acl_neg_channel_rejecting_assignment :
+    acl_neg_channel false false = false := rfl
+
+/- Reviewed on 2026-12-19. Contact details for another predominant purpose, failed-contact response, or a quote alone do not constitute invitation. The quote rule is in subsection (2).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36. -/
+def acl_neg_invitation_exceptions (detailsOtherPurpose responseToFailedContact quoteOnly : Bool) : Bool :=
+  (detailsOtherPurpose || responseToFailedContact || quoteOnly)
+theorem acl_neg_invitation_exceptions_satisfying_assignment :
+    acl_neg_invitation_exceptions false false true = true := rfl
+theorem acl_neg_invitation_exceptions_depends_on_detailsOtherPurpose :
+    (acl_neg_invitation_exceptions false false false = false) ∧
+      acl_neg_invitation_exceptions true false false = true := by constructor <;> rfl
+theorem acl_neg_invitation_exceptions_depends_on_responseToFailedContact :
+    (acl_neg_invitation_exceptions false false false = false) ∧
+      acl_neg_invitation_exceptions false true false = true := by constructor <;> rfl
+theorem acl_neg_invitation_exceptions_depends_on_quoteOnly :
+    (acl_neg_invitation_exceptions false false false = false) ∧
+      acl_neg_invitation_exceptions false false true = true := by constructor <;> rfl
+theorem acl_neg_invitation_exceptions_rejecting_assignment :
+    acl_neg_invitation_exceptions false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The price is unascertainable or exceeds the applicable threshold.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36. -/
+def acl_neg_price (unascertainable aboveThreshold : Bool) : Bool :=
+  (unascertainable || aboveThreshold)
+theorem acl_neg_price_satisfying_assignment :
+    acl_neg_price false true = true := rfl
+theorem acl_neg_price_depends_on_unascertainable :
+    (acl_neg_price false false = false) ∧
+      acl_neg_price true false = true := by constructor <;> rfl
+theorem acl_neg_price_depends_on_aboveThreshold :
+    (acl_neg_price false false = false) ∧
+      acl_neg_price false true = true := by constructor <;> rfl
+theorem acl_neg_price_rejecting_assignment :
+    acl_neg_price false false = false := rfl
+
+/- Reviewed on 2026-12-19. The ordinary definition requires each condition in subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36. -/
+def acl_neg_agreement (tradeSupplyConsumer resultOfNegotiation qualifyingChannel notInvited priceTest : Bool) : Bool :=
+  (tradeSupplyConsumer && resultOfNegotiation && qualifyingChannel && notInvited && priceTest)
+theorem acl_neg_agreement_satisfying_assignment :
+    acl_neg_agreement true true true true true = true := rfl
+theorem acl_neg_agreement_depends_on_tradeSupplyConsumer :
+    (acl_neg_agreement false true true true true = false) ∧
+      acl_neg_agreement true true true true true = true := by constructor <;> rfl
+theorem acl_neg_agreement_depends_on_resultOfNegotiation :
+    (acl_neg_agreement true false true true true = false) ∧
+      acl_neg_agreement true true true true true = true := by constructor <;> rfl
+theorem acl_neg_agreement_depends_on_qualifyingChannel :
+    (acl_neg_agreement true true false true true = false) ∧
+      acl_neg_agreement true true true true true = true := by constructor <;> rfl
+theorem acl_neg_agreement_depends_on_notInvited :
+    (acl_neg_agreement true true true false true = false) ∧
+      acl_neg_agreement true true true true true = true := by constructor <;> rfl
+theorem acl_neg_agreement_depends_on_priceTest :
+    (acl_neg_agreement true true true true false = false) ∧
+      acl_neg_agreement true true true true true = true := by constructor <;> rfl
+theorem acl_neg_agreement_rejecting_assignment :
+    acl_neg_agreement false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Regulatory exclusion overrides the ordinary and prescribed inclusion routes in subsections (1) and (3).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36. -/
+def acl_neg_reg_override (prescribedIncluded ordinaryDefinition prescribedExcluded : Bool) : Bool :=
+  ((prescribedIncluded || ordinaryDefinition) && (!prescribedExcluded))
+theorem acl_neg_reg_override_satisfying_assignment :
+    acl_neg_reg_override false true false = true := rfl
+theorem acl_neg_reg_override_depends_on_prescribedIncluded :
+    (acl_neg_reg_override false false false = false) ∧
+      acl_neg_reg_override true false false = true := by constructor <;> rfl
+theorem acl_neg_reg_override_depends_on_ordinaryDefinition :
+    (acl_neg_reg_override false false false = false) ∧
+      acl_neg_reg_override false true false = true := by constructor <;> rfl
+theorem acl_neg_reg_override_depends_on_prescribedExcluded :
+    (acl_neg_reg_override false true false = true) ∧
+      acl_neg_reg_override false true true = false := by constructor <;> rfl
+theorem acl_neg_reg_override_rejecting_assignment :
+    acl_neg_reg_override false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The noncriminal presumption applies where alleged and not disproved by another party.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 70 Presumption that agreements are unsolicited consumer agreements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 05f61264f77b1d5930a78a36584740cb8f9b7e0174ddcd6c6eb6f055d7d0c4a7. -/
+def acl_neg_presumption (noncriminalProceeding alleged otherPartyProvedContrary : Bool) : Bool :=
+  (noncriminalProceeding && alleged && (!otherPartyProvedContrary))
+theorem acl_neg_presumption_satisfying_assignment :
+    acl_neg_presumption true true false = true := rfl
+theorem acl_neg_presumption_depends_on_noncriminalProceeding :
+    (acl_neg_presumption false true false = false) ∧
+      acl_neg_presumption true true false = true := by constructor <;> rfl
+theorem acl_neg_presumption_depends_on_alleged :
+    (acl_neg_presumption true false false = false) ∧
+      acl_neg_presumption true true false = true := by constructor <;> rfl
+theorem acl_neg_presumption_depends_on_otherPartyProvedContrary :
+    (acl_neg_presumption true true false = true) ∧
+      acl_neg_presumption true true true = false := by constructor <;> rfl
+theorem acl_neg_presumption_rejecting_assignment :
+    acl_neg_presumption false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The proposed-agreement presumption has the same conditions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 70 Presumption that agreements are unsolicited consumer agreements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 05f61264f77b1d5930a78a36584740cb8f9b7e0174ddcd6c6eb6f055d7d0c4a7. -/
+def acl_neg_proposed_presumption (noncriminalProceeding alleged otherPartyProvedContrary : Bool) : Bool :=
+  (noncriminalProceeding && alleged && (!otherPartyProvedContrary))
+theorem acl_neg_proposed_presumption_satisfying_assignment :
+    acl_neg_proposed_presumption true true false = true := rfl
+theorem acl_neg_proposed_presumption_depends_on_noncriminalProceeding :
+    (acl_neg_proposed_presumption false true false = false) ∧
+      acl_neg_proposed_presumption true true false = true := by constructor <;> rfl
+theorem acl_neg_proposed_presumption_depends_on_alleged :
+    (acl_neg_proposed_presumption true false false = false) ∧
+      acl_neg_proposed_presumption true true false = true := by constructor <;> rfl
+theorem acl_neg_proposed_presumption_depends_on_otherPartyProvedContrary :
+    (acl_neg_proposed_presumption true true false = true) ∧
+      acl_neg_proposed_presumption true true true = false := by constructor <;> rfl
+theorem acl_neg_proposed_presumption_rejecting_assignment :
+    acl_neg_proposed_presumption false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A dealer need not be the supplier.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 71 Meaning of dealer.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 984d1a1fdda74ef9225bca6febfe30aee2f6407442435a349bcee051fd422aab. -/
+def acl_neg_dealer (inTrade negotiates callsForNegotiations : Bool) : Bool :=
+  (inTrade && (negotiates || callsForNegotiations))
+theorem acl_neg_dealer_satisfying_assignment :
+    acl_neg_dealer true false true = true := rfl
+theorem acl_neg_dealer_depends_on_inTrade :
+    (acl_neg_dealer false false true = false) ∧
+      acl_neg_dealer true false true = true := by constructor <;> rfl
+theorem acl_neg_dealer_depends_on_negotiates :
+    (acl_neg_dealer true false false = false) ∧
+      acl_neg_dealer true true false = true := by constructor <;> rfl
+theorem acl_neg_dealer_depends_on_callsForNegotiations :
+    (acl_neg_dealer true false false = false) ∧
+      acl_neg_dealer true false true = true := by constructor <;> rfl
+theorem acl_neg_dealer_rejecting_assignment :
+    acl_neg_dealer false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Discussion or dealing directed to making the agreement is included regardless of negotiability of terms.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 72 Meaning of negotiation.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 45824f4c542c957fe341ea36a9037804c7b86742e90f6f824d17ff5b037bd705. -/
+def acl_neg_negotiation (directedToMakingAgreement : Bool) : Bool :=
+  directedToMakingAgreement
+theorem acl_neg_negotiation_satisfying_assignment :
+    acl_neg_negotiation true = true := rfl
+theorem acl_neg_negotiation_depends_on_directedToMakingAgreement :
+    (acl_neg_negotiation false = false) ∧
+      acl_neg_negotiation true = true := by constructor <;> rfl
+theorem acl_neg_negotiation_rejecting_assignment :
+    acl_neg_negotiation false = false := rfl
+
+/- Reviewed on 2026-12-19. Permitted hours exclude Sundays, public holidays, times before 9 am and times after the applicable closing time.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 73 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 53ce761f5237ebeb0f0a951d6b126700d50023cdba0783a622ab920bc4d30457. -/
+def acl_neg_hours (sundayOrHoliday beforeNine afterClosing : Bool) : Bool :=
+  (!(sundayOrHoliday || beforeNine || afterClosing))
+theorem acl_neg_hours_satisfying_assignment :
+    acl_neg_hours false false false = true := rfl
+theorem acl_neg_hours_depends_on_sundayOrHoliday :
+    (acl_neg_hours false false false = true) ∧
+      acl_neg_hours true false false = false := by constructor <;> rfl
+theorem acl_neg_hours_depends_on_beforeNine :
+    (acl_neg_hours false false false = true) ∧
+      acl_neg_hours false true false = false := by constructor <;> rfl
+theorem acl_neg_hours_depends_on_afterClosing :
+    (acl_neg_hours false false false = true) ∧
+      acl_neg_hours false false true = false := by constructor <;> rfl
+theorem acl_neg_hours_rejecting_assignment :
+    acl_neg_hours false false true = false := rfl
+
+/- Reviewed on 2026-12-19. Consent must be to the dealer or agent and given outside their presence.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 73 Permitted hours for negotiating an unsolicited consumer agreement / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 53ce761f5237ebeb0f0a951d6b126700d50023cdba0783a622ab920bc4d30457. -/
+def acl_neg_consent (consentGiven toDealerOrAgent notInPresence : Bool) : Bool :=
+  (consentGiven && toDealerOrAgent && notInPresence)
+theorem acl_neg_consent_satisfying_assignment :
+    acl_neg_consent true true true = true := rfl
+theorem acl_neg_consent_depends_on_consentGiven :
+    (acl_neg_consent false true true = false) ∧
+      acl_neg_consent true true true = true := by constructor <;> rfl
+theorem acl_neg_consent_depends_on_toDealerOrAgent :
+    (acl_neg_consent true false true = false) ∧
+      acl_neg_consent true true true = true := by constructor <;> rfl
+theorem acl_neg_consent_depends_on_notInPresence :
+    (acl_neg_consent true true false = false) ∧
+      acl_neg_consent true true true = true := by constructor <;> rfl
+theorem acl_neg_consent_rejecting_assignment :
+    acl_neg_consent false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The dealer must provide all three disclosures as soon as practicable and before negotiation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 74 Disclosing purpose and identity.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 33aa59401bf0b5da6933513c37ced628aed6255c7124e91b6e84eb81f04eb7a5. -/
+def acl_neg_disclosure (asSoonAsPracticable beforeNegotiation purposeAdvised leaveAdvised identityProvided : Bool) : Bool :=
+  (asSoonAsPracticable && beforeNegotiation && purposeAdvised && leaveAdvised && identityProvided)
+theorem acl_neg_disclosure_satisfying_assignment :
+    acl_neg_disclosure true true true true true = true := rfl
+theorem acl_neg_disclosure_depends_on_asSoonAsPracticable :
+    (acl_neg_disclosure false true true true true = false) ∧
+      acl_neg_disclosure true true true true true = true := by constructor <;> rfl
+theorem acl_neg_disclosure_depends_on_beforeNegotiation :
+    (acl_neg_disclosure true false true true true = false) ∧
+      acl_neg_disclosure true true true true true = true := by constructor <;> rfl
+theorem acl_neg_disclosure_depends_on_purposeAdvised :
+    (acl_neg_disclosure true true false true true = false) ∧
+      acl_neg_disclosure true true true true true = true := by constructor <;> rfl
+theorem acl_neg_disclosure_depends_on_leaveAdvised :
+    (acl_neg_disclosure true true true false true = false) ∧
+      acl_neg_disclosure true true true true true = true := by constructor <;> rfl
+theorem acl_neg_disclosure_depends_on_identityProvided :
+    (acl_neg_disclosure true true true true false = false) ∧
+      acl_neg_disclosure true true true true true = true := by constructor <;> rfl
+theorem acl_neg_disclosure_rejecting_assignment :
+    acl_neg_disclosure false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A request from the occupier, authorised person or prospective consumer requires immediate departure.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 75 Ceasing to negotiate on request / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173. -/
+def acl_neg_leave_request (occupierOrAuthority prospectiveConsumer : Bool) : Bool :=
+  (occupierOrAuthority || prospectiveConsumer)
+theorem acl_neg_leave_request_satisfying_assignment :
+    acl_neg_leave_request false true = true := rfl
+theorem acl_neg_leave_request_depends_on_occupierOrAuthority :
+    (acl_neg_leave_request false false = false) ∧
+      acl_neg_leave_request true false = true := by constructor <;> rfl
+theorem acl_neg_leave_request_depends_on_prospectiveConsumer :
+    (acl_neg_leave_request false false = false) ∧
+      acl_neg_leave_request false true = true := by constructor <;> rfl
+theorem acl_neg_leave_request_rejecting_assignment :
+    acl_neg_leave_request false false = false := rfl
+
+/- Reviewed on 2026-12-19. A prospective consumer request triggers the minimum 30-day contact restriction for the specified purposes.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 75 Ceasing to negotiate on request / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173. -/
+def acl_neg_contact_bar (consumerRequested withinThirtyDays negotiationPurpose : Bool) : Bool :=
+  (consumerRequested && withinThirtyDays && negotiationPurpose)
+theorem acl_neg_contact_bar_satisfying_assignment :
+    acl_neg_contact_bar true true true = true := rfl
+theorem acl_neg_contact_bar_depends_on_consumerRequested :
+    (acl_neg_contact_bar false true true = false) ∧
+      acl_neg_contact_bar true true true = true := by constructor <;> rfl
+theorem acl_neg_contact_bar_depends_on_withinThirtyDays :
+    (acl_neg_contact_bar true false true = false) ∧
+      acl_neg_contact_bar true true true = true := by constructor <;> rfl
+theorem acl_neg_contact_bar_depends_on_negotiationPurpose :
+    (acl_neg_contact_bar true true false = false) ∧
+      acl_neg_contact_bar true true true = true := by constructor <;> rfl
+theorem acl_neg_contact_bar_rejecting_assignment :
+    acl_neg_contact_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The restriction extends to the supplier and its agents if the dealer is not the supplier.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 75 Ceasing to negotiate on request / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173. -/
+def acl_neg_supplier_extension (dealerNotSupplier supplierOrAgent : Bool) : Bool :=
+  (dealerNotSupplier && supplierOrAgent)
+theorem acl_neg_supplier_extension_satisfying_assignment :
+    acl_neg_supplier_extension true true = true := rfl
+theorem acl_neg_supplier_extension_depends_on_dealerNotSupplier :
+    (acl_neg_supplier_extension false true = false) ∧
+      acl_neg_supplier_extension true true = true := by constructor <;> rfl
+theorem acl_neg_supplier_extension_depends_on_supplierOrAgent :
+    (acl_neg_supplier_extension true false = false) ∧
+      acl_neg_supplier_extension true true = true := by constructor <;> rfl
+theorem acl_neg_supplier_extension_rejecting_assignment :
+    acl_neg_supplier_extension false false = false := rfl
+
+/- Reviewed on 2026-12-19. The restriction does not apply to the dealer contacting the consumer about another supplier.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 75 Ceasing to negotiate on request / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173. -/
+def acl_neg_other_supplier (dealerNotSupplier differentSupplier dealerContact : Bool) : Bool :=
+  (dealerNotSupplier && differentSupplier && dealerContact)
+theorem acl_neg_other_supplier_satisfying_assignment :
+    acl_neg_other_supplier true true true = true := rfl
+theorem acl_neg_other_supplier_depends_on_dealerNotSupplier :
+    (acl_neg_other_supplier false true true = false) ∧
+      acl_neg_other_supplier true true true = true := by constructor <;> rfl
+theorem acl_neg_other_supplier_depends_on_differentSupplier :
+    (acl_neg_other_supplier true false true = false) ∧
+      acl_neg_other_supplier true true true = true := by constructor <;> rfl
+theorem acl_neg_other_supplier_depends_on_dealerContact :
+    (acl_neg_other_supplier true true false = false) ∧
+      acl_neg_other_supplier true true true = true := by constructor <;> rfl
+theorem acl_neg_other_supplier_rejecting_assignment :
+    acl_neg_other_supplier false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -15117,5 +15546,257 @@ theorem acl_remedy_250_other_powers_input_assignments_are_distinct : (booleanAss
 theorem acl_remedy_250_other_powers_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_remedy_250_other_powers_truth_table_true_count : booleanTrueCount acl_remedy_250_other_powers_truth_table = 1 := by decide
 theorem acl_remedy_250_other_powers_truth_table_false_count : booleanFalseCount acl_remedy_250_other_powers_truth_table = 1 := by decide
+
+def acl_neg_notice_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consumerSupply, guaranteeApplies, determinationRelates] =>
+        acl_neg_notice_scope consumerSupply guaranteeApplies determinationRelates
+    | _ => false)
+theorem acl_neg_notice_scope_truth_table_row_count : acl_neg_notice_scope_truth_table.length = 8 := by simp [acl_neg_notice_scope_truth_table, booleanAssignments_length]
+theorem acl_neg_notice_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_neg_notice_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_neg_notice_scope_truth_table_true_count : booleanTrueCount acl_neg_notice_scope_truth_table = 1 := by decide
+theorem acl_neg_notice_scope_truth_table_false_count : booleanFalseCount acl_neg_notice_scope_truth_table = 7 := by decide
+
+def acl_neg_notice_compliance_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [atPremises, displayed, drawnBeforeAgreement, meetsDetermination] =>
+        acl_neg_notice_compliance atPremises displayed drawnBeforeAgreement meetsDetermination
+    | _ => false)
+theorem acl_neg_notice_compliance_truth_table_row_count : acl_neg_notice_compliance_truth_table.length = 16 := by simp [acl_neg_notice_compliance_truth_table, booleanAssignments_length]
+theorem acl_neg_notice_compliance_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_neg_notice_compliance_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_neg_notice_compliance_truth_table_true_count : booleanTrueCount acl_neg_notice_compliance_truth_table = 4 := by decide
+theorem acl_neg_notice_compliance_truth_table_false_count : booleanFalseCount acl_neg_notice_compliance_truth_table = 12 := by decide
+
+def acl_neg_written_determination_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [written, ministerDetermination] =>
+        acl_neg_written_determination written ministerDetermination
+    | _ => false)
+theorem acl_neg_written_determination_truth_table_row_count : acl_neg_written_determination_truth_table.length = 4 := by simp [acl_neg_written_determination_truth_table, booleanAssignments_length]
+theorem acl_neg_written_determination_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_neg_written_determination_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_neg_written_determination_truth_table_true_count : booleanTrueCount acl_neg_written_determination_truth_table = 1 := by decide
+theorem acl_neg_written_determination_truth_table_false_count : booleanFalseCount acl_neg_written_determination_truth_table = 3 := by decide
+
+def acl_neg_choice_law_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [australianProperLawButForTerm, substitutesForeignOrStateLaw] =>
+        acl_neg_choice_law australianProperLawButForTerm substitutesForeignOrStateLaw
+    | _ => false)
+theorem acl_neg_choice_law_truth_table_row_count : acl_neg_choice_law_truth_table.length = 4 := by simp [acl_neg_choice_law_truth_table, booleanAssignments_length]
+theorem acl_neg_choice_law_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_neg_choice_law_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_neg_choice_law_truth_table_true_count : booleanTrueCount acl_neg_choice_law_truth_table = 3 := by decide
+theorem acl_neg_choice_law_truth_table_false_count : booleanFalseCount acl_neg_choice_law_truth_table = 1 := by decide
+
+def acl_neg_convention_priority_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inForceForAustralia, inconsistent] =>
+        acl_neg_convention_priority inForceForAustralia inconsistent
+    | _ => false)
+theorem acl_neg_convention_priority_truth_table_row_count : acl_neg_convention_priority_truth_table.length = 4 := by simp [acl_neg_convention_priority_truth_table, booleanAssignments_length]
+theorem acl_neg_convention_priority_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_neg_convention_priority_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_neg_convention_priority_truth_table_true_count : booleanTrueCount acl_neg_convention_priority_truth_table = 1 := by decide
+theorem acl_neg_convention_priority_truth_table_false_count : booleanFalseCount acl_neg_convention_priority_truth_table = 3 := by decide
+
+def acl_neg_channel_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inPersonOffPremises, telephone] =>
+        acl_neg_channel inPersonOffPremises telephone
+    | _ => false)
+theorem acl_neg_channel_truth_table_row_count : acl_neg_channel_truth_table.length = 4 := by simp [acl_neg_channel_truth_table, booleanAssignments_length]
+theorem acl_neg_channel_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_neg_channel_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_neg_channel_truth_table_true_count : booleanTrueCount acl_neg_channel_truth_table = 3 := by decide
+theorem acl_neg_channel_truth_table_false_count : booleanFalseCount acl_neg_channel_truth_table = 1 := by decide
+
+def acl_neg_invitation_exceptions_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [detailsOtherPurpose, responseToFailedContact, quoteOnly] =>
+        acl_neg_invitation_exceptions detailsOtherPurpose responseToFailedContact quoteOnly
+    | _ => false)
+theorem acl_neg_invitation_exceptions_truth_table_row_count : acl_neg_invitation_exceptions_truth_table.length = 8 := by simp [acl_neg_invitation_exceptions_truth_table, booleanAssignments_length]
+theorem acl_neg_invitation_exceptions_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_neg_invitation_exceptions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_neg_invitation_exceptions_truth_table_true_count : booleanTrueCount acl_neg_invitation_exceptions_truth_table = 7 := by decide
+theorem acl_neg_invitation_exceptions_truth_table_false_count : booleanFalseCount acl_neg_invitation_exceptions_truth_table = 1 := by decide
+
+def acl_neg_price_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unascertainable, aboveThreshold] =>
+        acl_neg_price unascertainable aboveThreshold
+    | _ => false)
+theorem acl_neg_price_truth_table_row_count : acl_neg_price_truth_table.length = 4 := by simp [acl_neg_price_truth_table, booleanAssignments_length]
+theorem acl_neg_price_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_neg_price_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_neg_price_truth_table_true_count : booleanTrueCount acl_neg_price_truth_table = 3 := by decide
+theorem acl_neg_price_truth_table_false_count : booleanFalseCount acl_neg_price_truth_table = 1 := by decide
+
+def acl_neg_agreement_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [tradeSupplyConsumer, resultOfNegotiation, qualifyingChannel, notInvited, priceTest] =>
+        acl_neg_agreement tradeSupplyConsumer resultOfNegotiation qualifyingChannel notInvited priceTest
+    | _ => false)
+theorem acl_neg_agreement_truth_table_row_count : acl_neg_agreement_truth_table.length = 32 := by simp [acl_neg_agreement_truth_table, booleanAssignments_length]
+theorem acl_neg_agreement_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_neg_agreement_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_neg_agreement_truth_table_true_count : booleanTrueCount acl_neg_agreement_truth_table = 1 := by decide
+theorem acl_neg_agreement_truth_table_false_count : booleanFalseCount acl_neg_agreement_truth_table = 31 := by decide
+
+def acl_neg_reg_override_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [prescribedIncluded, ordinaryDefinition, prescribedExcluded] =>
+        acl_neg_reg_override prescribedIncluded ordinaryDefinition prescribedExcluded
+    | _ => false)
+theorem acl_neg_reg_override_truth_table_row_count : acl_neg_reg_override_truth_table.length = 8 := by simp [acl_neg_reg_override_truth_table, booleanAssignments_length]
+theorem acl_neg_reg_override_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_neg_reg_override_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_neg_reg_override_truth_table_true_count : booleanTrueCount acl_neg_reg_override_truth_table = 3 := by decide
+theorem acl_neg_reg_override_truth_table_false_count : booleanFalseCount acl_neg_reg_override_truth_table = 5 := by decide
+
+def acl_neg_presumption_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noncriminalProceeding, alleged, otherPartyProvedContrary] =>
+        acl_neg_presumption noncriminalProceeding alleged otherPartyProvedContrary
+    | _ => false)
+theorem acl_neg_presumption_truth_table_row_count : acl_neg_presumption_truth_table.length = 8 := by simp [acl_neg_presumption_truth_table, booleanAssignments_length]
+theorem acl_neg_presumption_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_neg_presumption_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_neg_presumption_truth_table_true_count : booleanTrueCount acl_neg_presumption_truth_table = 1 := by decide
+theorem acl_neg_presumption_truth_table_false_count : booleanFalseCount acl_neg_presumption_truth_table = 7 := by decide
+
+def acl_neg_proposed_presumption_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noncriminalProceeding, alleged, otherPartyProvedContrary] =>
+        acl_neg_proposed_presumption noncriminalProceeding alleged otherPartyProvedContrary
+    | _ => false)
+theorem acl_neg_proposed_presumption_truth_table_row_count : acl_neg_proposed_presumption_truth_table.length = 8 := by simp [acl_neg_proposed_presumption_truth_table, booleanAssignments_length]
+theorem acl_neg_proposed_presumption_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_neg_proposed_presumption_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_neg_proposed_presumption_truth_table_true_count : booleanTrueCount acl_neg_proposed_presumption_truth_table = 1 := by decide
+theorem acl_neg_proposed_presumption_truth_table_false_count : booleanFalseCount acl_neg_proposed_presumption_truth_table = 7 := by decide
+
+def acl_neg_dealer_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [inTrade, negotiates, callsForNegotiations] =>
+        acl_neg_dealer inTrade negotiates callsForNegotiations
+    | _ => false)
+theorem acl_neg_dealer_truth_table_row_count : acl_neg_dealer_truth_table.length = 8 := by simp [acl_neg_dealer_truth_table, booleanAssignments_length]
+theorem acl_neg_dealer_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_neg_dealer_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_neg_dealer_truth_table_true_count : booleanTrueCount acl_neg_dealer_truth_table = 3 := by decide
+theorem acl_neg_dealer_truth_table_false_count : booleanFalseCount acl_neg_dealer_truth_table = 5 := by decide
+
+def acl_neg_negotiation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [directedToMakingAgreement] =>
+        acl_neg_negotiation directedToMakingAgreement
+    | _ => false)
+theorem acl_neg_negotiation_truth_table_row_count : acl_neg_negotiation_truth_table.length = 2 := by simp [acl_neg_negotiation_truth_table, booleanAssignments_length]
+theorem acl_neg_negotiation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_neg_negotiation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_neg_negotiation_truth_table_true_count : booleanTrueCount acl_neg_negotiation_truth_table = 1 := by decide
+theorem acl_neg_negotiation_truth_table_false_count : booleanFalseCount acl_neg_negotiation_truth_table = 1 := by decide
+
+def acl_neg_hours_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sundayOrHoliday, beforeNine, afterClosing] =>
+        acl_neg_hours sundayOrHoliday beforeNine afterClosing
+    | _ => false)
+theorem acl_neg_hours_truth_table_row_count : acl_neg_hours_truth_table.length = 8 := by simp [acl_neg_hours_truth_table, booleanAssignments_length]
+theorem acl_neg_hours_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_neg_hours_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_neg_hours_truth_table_true_count : booleanTrueCount acl_neg_hours_truth_table = 1 := by decide
+theorem acl_neg_hours_truth_table_false_count : booleanFalseCount acl_neg_hours_truth_table = 7 := by decide
+
+def acl_neg_consent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consentGiven, toDealerOrAgent, notInPresence] =>
+        acl_neg_consent consentGiven toDealerOrAgent notInPresence
+    | _ => false)
+theorem acl_neg_consent_truth_table_row_count : acl_neg_consent_truth_table.length = 8 := by simp [acl_neg_consent_truth_table, booleanAssignments_length]
+theorem acl_neg_consent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_neg_consent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_neg_consent_truth_table_true_count : booleanTrueCount acl_neg_consent_truth_table = 1 := by decide
+theorem acl_neg_consent_truth_table_false_count : booleanFalseCount acl_neg_consent_truth_table = 7 := by decide
+
+def acl_neg_disclosure_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [asSoonAsPracticable, beforeNegotiation, purposeAdvised, leaveAdvised, identityProvided] =>
+        acl_neg_disclosure asSoonAsPracticable beforeNegotiation purposeAdvised leaveAdvised identityProvided
+    | _ => false)
+theorem acl_neg_disclosure_truth_table_row_count : acl_neg_disclosure_truth_table.length = 32 := by simp [acl_neg_disclosure_truth_table, booleanAssignments_length]
+theorem acl_neg_disclosure_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_neg_disclosure_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_neg_disclosure_truth_table_true_count : booleanTrueCount acl_neg_disclosure_truth_table = 1 := by decide
+theorem acl_neg_disclosure_truth_table_false_count : booleanFalseCount acl_neg_disclosure_truth_table = 31 := by decide
+
+def acl_neg_leave_request_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [occupierOrAuthority, prospectiveConsumer] =>
+        acl_neg_leave_request occupierOrAuthority prospectiveConsumer
+    | _ => false)
+theorem acl_neg_leave_request_truth_table_row_count : acl_neg_leave_request_truth_table.length = 4 := by simp [acl_neg_leave_request_truth_table, booleanAssignments_length]
+theorem acl_neg_leave_request_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_neg_leave_request_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_neg_leave_request_truth_table_true_count : booleanTrueCount acl_neg_leave_request_truth_table = 3 := by decide
+theorem acl_neg_leave_request_truth_table_false_count : booleanFalseCount acl_neg_leave_request_truth_table = 1 := by decide
+
+def acl_neg_contact_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consumerRequested, withinThirtyDays, negotiationPurpose] =>
+        acl_neg_contact_bar consumerRequested withinThirtyDays negotiationPurpose
+    | _ => false)
+theorem acl_neg_contact_bar_truth_table_row_count : acl_neg_contact_bar_truth_table.length = 8 := by simp [acl_neg_contact_bar_truth_table, booleanAssignments_length]
+theorem acl_neg_contact_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_neg_contact_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_neg_contact_bar_truth_table_true_count : booleanTrueCount acl_neg_contact_bar_truth_table = 1 := by decide
+theorem acl_neg_contact_bar_truth_table_false_count : booleanFalseCount acl_neg_contact_bar_truth_table = 7 := by decide
+
+def acl_neg_supplier_extension_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dealerNotSupplier, supplierOrAgent] =>
+        acl_neg_supplier_extension dealerNotSupplier supplierOrAgent
+    | _ => false)
+theorem acl_neg_supplier_extension_truth_table_row_count : acl_neg_supplier_extension_truth_table.length = 4 := by simp [acl_neg_supplier_extension_truth_table, booleanAssignments_length]
+theorem acl_neg_supplier_extension_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_neg_supplier_extension_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_neg_supplier_extension_truth_table_true_count : booleanTrueCount acl_neg_supplier_extension_truth_table = 1 := by decide
+theorem acl_neg_supplier_extension_truth_table_false_count : booleanFalseCount acl_neg_supplier_extension_truth_table = 3 := by decide
+
+def acl_neg_other_supplier_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [dealerNotSupplier, differentSupplier, dealerContact] =>
+        acl_neg_other_supplier dealerNotSupplier differentSupplier dealerContact
+    | _ => false)
+theorem acl_neg_other_supplier_truth_table_row_count : acl_neg_other_supplier_truth_table.length = 8 := by simp [acl_neg_other_supplier_truth_table, booleanAssignments_length]
+theorem acl_neg_other_supplier_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_neg_other_supplier_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_neg_other_supplier_truth_table_true_count : booleanTrueCount acl_neg_other_supplier_truth_table = 1 := by decide
+theorem acl_neg_other_supplier_truth_table_false_count : booleanFalseCount acl_neg_other_supplier_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

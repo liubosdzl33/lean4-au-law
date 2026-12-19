@@ -1,0 +1,34 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "72",
+  "provision_key": "v3:bdee669860337c9aab1d446aedf4f767ab0680416b9fef8d797376b043cfa08a",
+  "provision_sha256": "45824f4c542c957fe341ea36a9037804c7b86742e90f6f824d17ff5b037bd705",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "72": {
+      "start": 0,
+      "end": 301,
+      "sha256": "45824f4c542c957fe341ea36a9037804c7b86742e90f6f824d17ff5b037bd705"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_neg_negotiation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directedToMakingAgreement"
+      ],
+      "formula": {
+        "var": "directedToMakingAgreement"
+      },
+      "review_note": "Discussion or dealing directed to making the agreement is included regardless of negotiability of terms.",
+      "passage_ids": [
+        "72"
+      ]
+    }
+  ]
+}

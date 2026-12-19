@@ -1,0 +1,134 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "75",
+  "provision_key": "v3:3d61c6f7de96c2b7d53069262073a4eb4ecfd211a434b63212d4cdd0eceecdc5",
+  "provision_sha256": "2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "75": {
+      "start": 0,
+      "end": 1288,
+      "sha256": "2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173"
+    },
+    "75(1)": {
+      "start": 35,
+      "end": 532,
+      "sha256": "da42f59b9717bc2507c1d9732ff662cee994f3c2d9975cdc8e6ba0491e5db4a1"
+    },
+    "75(2)": {
+      "start": 533,
+      "end": 898,
+      "sha256": "e08d907f9b62a2072c0d118b78586c087f4df7db4094b943840bb60bca0b1fa8"
+    },
+    "75(3)": {
+      "start": 899,
+      "end": 1288,
+      "sha256": "25fd174951a91b4cad421dc6119437f5af03961f8ad4d614f91548b6d76044b7"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_neg_leave_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "occupierOrAuthority",
+        "prospectiveConsumer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "occupierOrAuthority"
+          },
+          {
+            "var": "prospectiveConsumer"
+          }
+        ]
+      },
+      "review_note": "A request from the occupier, authorised person or prospective consumer requires immediate departure.",
+      "passage_ids": [
+        "75(1)"
+      ]
+    },
+    {
+      "id": "acl_neg_contact_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consumerRequested",
+        "withinThirtyDays",
+        "negotiationPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerRequested"
+          },
+          {
+            "var": "withinThirtyDays"
+          },
+          {
+            "var": "negotiationPurpose"
+          }
+        ]
+      },
+      "review_note": "A prospective consumer request triggers the minimum 30-day contact restriction for the specified purposes.",
+      "passage_ids": [
+        "75(2)"
+      ]
+    },
+    {
+      "id": "acl_neg_supplier_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "dealerNotSupplier",
+        "supplierOrAgent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerNotSupplier"
+          },
+          {
+            "var": "supplierOrAgent"
+          }
+        ]
+      },
+      "review_note": "The restriction extends to the supplier and its agents if the dealer is not the supplier.",
+      "passage_ids": [
+        "75(3)"
+      ]
+    },
+    {
+      "id": "acl_neg_other_supplier",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "dealerNotSupplier",
+        "differentSupplier",
+        "dealerContact"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerNotSupplier"
+          },
+          {
+            "var": "differentSupplier"
+          },
+          {
+            "var": "dealerContact"
+          }
+        ]
+      },
+      "review_note": "The restriction does not apply to the dealer contacting the consumer about another supplier.",
+      "passage_ids": [
+        "75(3)"
+      ]
+    }
+  ]
+}

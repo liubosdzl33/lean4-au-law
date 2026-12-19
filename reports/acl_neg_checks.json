@@ -1,0 +1,42 @@
+{
+  "evidence_sha256": "2cd3272bf3a179ef74f6df7d6381fd57a61184eced65eae32130dfb801a491b4",
+  "specs_sha256": {
+    "acl_neg_66.json": "f9b8a807150aa212d7f4a83456002864902c3f1994120be91313b878b7c89eac",
+    "acl_neg_67.json": "75551b4b33c1196666310d69c6fc55932335e3694b982aa7467349e0360a30c5",
+    "acl_neg_68.json": "0f15deeefbb5f6001241e990cc6f2cfd5ed962d371733c78137cf90998566c96",
+    "acl_neg_69.json": "53ccc37a4a98a01e4c2150f42a6334d0b384a8c639e6447e80d9a8638256b969",
+    "acl_neg_70.json": "7c18736f3b76c7f90dc22aeb5a739d71c5148cb551c50aa1e8add3f6e6cd3095",
+    "acl_neg_71.json": "96867d7561739ebaa608d78d6b0683fbd4c1f7e583fce477db300f61f152c459",
+    "acl_neg_72.json": "9b1f14657161a3dbf2ffb5d778861da240af058ae1241a51887b541a387fbc9d",
+    "acl_neg_73.json": "97e82ae4ab4cd18ecc65da26cec98c77e9292b924e928cd019d9e7800dc65ef9",
+    "acl_neg_74.json": "b0e8d75e816914d9c64b2b7c881a1a78a4360c51b5b7f79e48c57f0b2aacbe24",
+    "acl_neg_75.json": "ca08cddc3227ecb56b9eda923d08f89172b9a3ffcb40da216265474a4064cad0"
+  },
+  "model_sha256": "4e43c748887d8a016ebfde420d8bb07757ffd7b9f46d333f247437765e076ba0",
+  "generated_sha256": "3aaf218684540c38f659d8823875ea66c4dca4b96903c40917db8078c6de3829",
+  "cases": {
+    "notice_scope": 8,
+    "notice_compliance": 16,
+    "written_determination": 4,
+    "choice_law": 4,
+    "convention_priority": 4,
+    "channel": 4,
+    "invitation_exceptions": 8,
+    "price": 4,
+    "agreement": 32,
+    "reg_override": 8,
+    "presumption": 8,
+    "proposed_presumption": 8,
+    "dealer": 8,
+    "negotiation": 2,
+    "hours": 8,
+    "consent": 8,
+    "disclosure": 32,
+    "leave_request": 4,
+    "contact_bar": 8,
+    "supplier_extension": 4,
+    "other_supplier": 8
+  },
+  "assignments": 190,
+  "limits": "Selected ACL sections 66–75. Supply, invitation, consent and regulatory findings are supplied."
+}

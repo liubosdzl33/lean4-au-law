@@ -52110,6 +52110,155 @@
       },
       "expect": "overlap",
       "interpretation": "The ordinary maintenance-specific ground does not supply the Part VIIIC hardship ground."
+    },
+    {
+      "id": "acl-neg-regulatory-exclusion",
+      "variables": [
+        "included",
+        "ordinary",
+        "excluded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_neg_reg_override",
+          "inputs": {
+            "prescribedIncluded": {
+              "var": "included"
+            },
+            "ordinaryDefinition": {
+              "var": "ordinary"
+            },
+            "prescribedExcluded": {
+              "var": "excluded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "Regulatory exclusion overrides either inclusion route."
+    },
+    {
+      "id": "acl-neg-presumption-criminal",
+      "variables": [
+        "noncriminal",
+        "alleged",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_neg_presumption",
+          "inputs": {
+            "noncriminalProceeding": {
+              "var": "noncriminal"
+            },
+            "alleged": {
+              "var": "alleged"
+            },
+            "otherPartyProvedContrary": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noncriminal"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 70 presumption excludes criminal proceedings."
+    },
+    {
+      "id": "acl-neg-hours-consent",
+      "variables": [
+        "sunday",
+        "before",
+        "after",
+        "given",
+        "dealer",
+        "outside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_neg_consent",
+          "inputs": {
+            "consentGiven": {
+              "var": "given"
+            },
+            "toDealerOrAgent": {
+              "var": "dealer"
+            },
+            "notInPresence": {
+              "var": "outside"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_neg_hours",
+            "inputs": {
+              "sundayOrHoliday": {
+                "var": "sunday"
+              },
+              "beforeNine": {
+                "var": "before"
+              },
+              "afterClosing": {
+                "var": "after"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Valid consent can permit a call outside ordinary hours when the call accords with that consent."
+    },
+    {
+      "id": "acl-neg-occupier-contact-bar",
+      "variables": [
+        "occupier",
+        "consumer",
+        "days",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_neg_leave_request",
+          "inputs": {
+            "occupierOrAuthority": {
+              "var": "occupier"
+            },
+            "prospectiveConsumer": {
+              "var": "consumer"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_neg_contact_bar",
+            "inputs": {
+              "consumerRequested": {
+                "var": "consumer"
+              },
+              "withinThirtyDays": {
+                "var": "days"
+              },
+              "negotiationPurpose": {
+                "var": "purpose"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An occupier request requires departure but alone does not trigger the prospective-consumer contact bar."
     }
   ]
 }

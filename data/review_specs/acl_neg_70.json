@@ -1,0 +1,87 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "70",
+  "provision_key": "v3:47f632198c7feabd344a5115c874575a53c242de413a68dbac47c151bc55bf9c",
+  "provision_sha256": "05f61264f77b1d5930a78a36584740cb8f9b7e0174ddcd6c6eb6f055d7d0c4a7",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "70": {
+      "start": 0,
+      "end": 963,
+      "sha256": "05f61264f77b1d5930a78a36584740cb8f9b7e0174ddcd6c6eb6f055d7d0c4a7"
+    },
+    "70(1)": {
+      "start": 67,
+      "end": 466,
+      "sha256": "2c2b4b783b0cda7722fbac0839360f67ecd1fe88b948065fd69bef85ce5186f0"
+    },
+    "70(2)": {
+      "start": 467,
+      "end": 963,
+      "sha256": "33e21f5a8b0fb4f6e0314efd04ffee52cbde742dec901c69e0363a9d19fed2b2"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_neg_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noncriminalProceeding",
+        "alleged",
+        "otherPartyProvedContrary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncriminalProceeding"
+          },
+          {
+            "var": "alleged"
+          },
+          {
+            "not": {
+              "var": "otherPartyProvedContrary"
+            }
+          }
+        ]
+      },
+      "review_note": "The noncriminal presumption applies where alleged and not disproved by another party.",
+      "passage_ids": [
+        "70(1)"
+      ]
+    },
+    {
+      "id": "acl_neg_proposed_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noncriminalProceeding",
+        "alleged",
+        "otherPartyProvedContrary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncriminalProceeding"
+          },
+          {
+            "var": "alleged"
+          },
+          {
+            "not": {
+              "var": "otherPartyProvedContrary"
+            }
+          }
+        ]
+      },
+      "review_note": "The proposed-agreement presumption has the same conditions.",
+      "passage_ids": [
+        "70(2)"
+      ]
+    }
+  ]
+}

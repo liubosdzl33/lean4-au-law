@@ -219520,6 +219520,649 @@
       "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
       "reviewed_on": "2026-12-19",
       "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (9)"
+    },
+    {
+      "id": "acl_neg_notice_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A related determination and a guaranteed consumer supply trigger the notice duty.",
+      "boolean_inputs": [
+        "consumerSupply",
+        "guaranteeApplies",
+        "determinationRelates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerSupply"
+          },
+          {
+            "var": "guaranteeApplies"
+          },
+          {
+            "var": "determinationRelates"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "66",
+      "provision_key": "v3:c7e4ad91503774e725465944df856c1fd56cd05b1e73cdaa7d54d46bad54668b",
+      "extractor_version": 5,
+      "excerpt_sha256": "558ab0bfa7dc0e3eae1970cecf0a4bfa700571c5c082181501aa10e71189944c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 66 Display notices / subsection (2)"
+    },
+    {
+      "id": "acl_neg_notice_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Display at the supplier premises for delivery there, otherwise draw the notice to attention before agreement.",
+      "boolean_inputs": [
+        "atPremises",
+        "displayed",
+        "drawnBeforeAgreement",
+        "meetsDetermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetsDetermination"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "atPremises"
+                  },
+                  {
+                    "var": "displayed"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "atPremises"
+                    }
+                  },
+                  {
+                    "var": "drawnBeforeAgreement"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "66",
+      "provision_key": "v3:c7e4ad91503774e725465944df856c1fd56cd05b1e73cdaa7d54d46bad54668b",
+      "extractor_version": 5,
+      "excerpt_sha256": "558ab0bfa7dc0e3eae1970cecf0a4bfa700571c5c082181501aa10e71189944c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 66 Display notices / subsection (2)"
+    },
+    {
+      "id": "acl_neg_written_determination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may make a written determination.",
+      "boolean_inputs": [
+        "written",
+        "ministerDetermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "ministerDetermination"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "66",
+      "provision_key": "v3:c7e4ad91503774e725465944df856c1fd56cd05b1e73cdaa7d54d46bad54668b",
+      "extractor_version": 5,
+      "excerpt_sha256": "558ab0bfa7dc0e3eae1970cecf0a4bfa700571c5c082181501aa10e71189944c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 66 Display notices / subsection (1)"
+    },
+    {
+      "id": "acl_neg_choice_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division applies despite the specified choice-of-law term.",
+      "boolean_inputs": [
+        "australianProperLawButForTerm",
+        "substitutesForeignOrStateLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "australianProperLawButForTerm"
+          },
+          {
+            "var": "substitutesForeignOrStateLaw"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "67",
+      "provision_key": "v3:74fa5a4387640101f30ee24c591c4cbd24a2a3310abab19bf477b68986836d6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "11aed3711f874411887ebc03340f1d65c4313be17f7eb13368e1f6242a4a1150",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 67 Conflict of laws"
+    },
+    {
+      "id": "acl_neg_convention_priority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Convention prevails to the extent of inconsistency.",
+      "boolean_inputs": [
+        "inForceForAustralia",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inForceForAustralia"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "68",
+      "provision_key": "v3:302f7099a9a9241dd79dbed326770f5ad5830b5938997190f3a73398d85cde3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "af052e7c8979ad05b9e3dfb137de0e182d9396134d07605e1f0b5d3089eaa6dc",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 68 Convention on Contracts for the International Sale of Goods"
+    },
+    {
+      "id": "acl_neg_channel",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Negotiation may occur off the supplier premises or by telephone.",
+      "boolean_inputs": [
+        "inPersonOffPremises",
+        "telephone"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inPersonOffPremises"
+          },
+          {
+            "var": "telephone"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "69",
+      "provision_key": "v3:147975aeb2d811a3a94a3f1c1f20f81c445924f16829916fc6a2b1092f77f6c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement / subsection (1)"
+    },
+    {
+      "id": "acl_neg_invitation_exceptions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Contact details for another predominant purpose, failed-contact response, or a quote alone do not constitute invitation. The quote rule is in subsection (2).",
+      "boolean_inputs": [
+        "detailsOtherPurpose",
+        "responseToFailedContact",
+        "quoteOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "detailsOtherPurpose"
+          },
+          {
+            "var": "responseToFailedContact"
+          },
+          {
+            "var": "quoteOnly"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "69",
+      "provision_key": "v3:147975aeb2d811a3a94a3f1c1f20f81c445924f16829916fc6a2b1092f77f6c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement / subsection (1A)"
+    },
+    {
+      "id": "acl_neg_price",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The price is unascertainable or exceeds the applicable threshold.",
+      "boolean_inputs": [
+        "unascertainable",
+        "aboveThreshold"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unascertainable"
+          },
+          {
+            "var": "aboveThreshold"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "69",
+      "provision_key": "v3:147975aeb2d811a3a94a3f1c1f20f81c445924f16829916fc6a2b1092f77f6c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement / subsection (1)"
+    },
+    {
+      "id": "acl_neg_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ordinary definition requires each condition in subsection (1).",
+      "boolean_inputs": [
+        "tradeSupplyConsumer",
+        "resultOfNegotiation",
+        "qualifyingChannel",
+        "notInvited",
+        "priceTest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupplyConsumer"
+          },
+          {
+            "var": "resultOfNegotiation"
+          },
+          {
+            "var": "qualifyingChannel"
+          },
+          {
+            "var": "notInvited"
+          },
+          {
+            "var": "priceTest"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "69",
+      "provision_key": "v3:147975aeb2d811a3a94a3f1c1f20f81c445924f16829916fc6a2b1092f77f6c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement / subsection (1)"
+    },
+    {
+      "id": "acl_neg_reg_override",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulatory exclusion overrides the ordinary and prescribed inclusion routes in subsections (1) and (3).",
+      "boolean_inputs": [
+        "prescribedIncluded",
+        "ordinaryDefinition",
+        "prescribedExcluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "prescribedIncluded"
+              },
+              {
+                "var": "ordinaryDefinition"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "prescribedExcluded"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "69",
+      "provision_key": "v3:147975aeb2d811a3a94a3f1c1f20f81c445924f16829916fc6a2b1092f77f6c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement / subsection (4)"
+    },
+    {
+      "id": "acl_neg_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The noncriminal presumption applies where alleged and not disproved by another party.",
+      "boolean_inputs": [
+        "noncriminalProceeding",
+        "alleged",
+        "otherPartyProvedContrary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncriminalProceeding"
+          },
+          {
+            "var": "alleged"
+          },
+          {
+            "not": {
+              "var": "otherPartyProvedContrary"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "70",
+      "provision_key": "v3:47f632198c7feabd344a5115c874575a53c242de413a68dbac47c151bc55bf9c",
+      "extractor_version": 5,
+      "excerpt_sha256": "05f61264f77b1d5930a78a36584740cb8f9b7e0174ddcd6c6eb6f055d7d0c4a7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 70 Presumption that agreements are unsolicited consumer agreements / subsection (1)"
+    },
+    {
+      "id": "acl_neg_proposed_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The proposed-agreement presumption has the same conditions.",
+      "boolean_inputs": [
+        "noncriminalProceeding",
+        "alleged",
+        "otherPartyProvedContrary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncriminalProceeding"
+          },
+          {
+            "var": "alleged"
+          },
+          {
+            "not": {
+              "var": "otherPartyProvedContrary"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "70",
+      "provision_key": "v3:47f632198c7feabd344a5115c874575a53c242de413a68dbac47c151bc55bf9c",
+      "extractor_version": 5,
+      "excerpt_sha256": "05f61264f77b1d5930a78a36584740cb8f9b7e0174ddcd6c6eb6f055d7d0c4a7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 70 Presumption that agreements are unsolicited consumer agreements / subsection (2)"
+    },
+    {
+      "id": "acl_neg_dealer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A dealer need not be the supplier.",
+      "boolean_inputs": [
+        "inTrade",
+        "negotiates",
+        "callsForNegotiations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inTrade"
+          },
+          {
+            "or": [
+              {
+                "var": "negotiates"
+              },
+              {
+                "var": "callsForNegotiations"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "71",
+      "provision_key": "v3:72582e635c3a1dc27114f0bb00e200ba2a812004474bb7ba72e6af03d826e652",
+      "extractor_version": 5,
+      "excerpt_sha256": "984d1a1fdda74ef9225bca6febfe30aee2f6407442435a349bcee051fd422aab",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 71 Meaning of dealer"
+    },
+    {
+      "id": "acl_neg_negotiation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Discussion or dealing directed to making the agreement is included regardless of negotiability of terms.",
+      "boolean_inputs": [
+        "directedToMakingAgreement"
+      ],
+      "formula": {
+        "var": "directedToMakingAgreement"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "72",
+      "provision_key": "v3:bdee669860337c9aab1d446aedf4f767ab0680416b9fef8d797376b043cfa08a",
+      "extractor_version": 5,
+      "excerpt_sha256": "45824f4c542c957fe341ea36a9037804c7b86742e90f6f824d17ff5b037bd705",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 72 Meaning of negotiation"
+    },
+    {
+      "id": "acl_neg_hours",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Permitted hours exclude Sundays, public holidays, times before 9 am and times after the applicable closing time.",
+      "boolean_inputs": [
+        "sundayOrHoliday",
+        "beforeNine",
+        "afterClosing"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "sundayOrHoliday"
+            },
+            {
+              "var": "beforeNine"
+            },
+            {
+              "var": "afterClosing"
+            }
+          ]
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "73",
+      "provision_key": "v3:006cef89c3a1ac03a476f075a9ae61eaab70819d55ecc1129bcd54d6b8db66c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "53ce761f5237ebeb0f0a951d6b126700d50023cdba0783a622ab920bc4d30457",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 73 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1)"
+    },
+    {
+      "id": "acl_neg_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Consent must be to the dealer or agent and given outside their presence.",
+      "boolean_inputs": [
+        "consentGiven",
+        "toDealerOrAgent",
+        "notInPresence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consentGiven"
+          },
+          {
+            "var": "toDealerOrAgent"
+          },
+          {
+            "var": "notInPresence"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "73",
+      "provision_key": "v3:006cef89c3a1ac03a476f075a9ae61eaab70819d55ecc1129bcd54d6b8db66c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "53ce761f5237ebeb0f0a951d6b126700d50023cdba0783a622ab920bc4d30457",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 73 Permitted hours for negotiating an unsolicited consumer agreement / subsection (2)"
+    },
+    {
+      "id": "acl_neg_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The dealer must provide all three disclosures as soon as practicable and before negotiation.",
+      "boolean_inputs": [
+        "asSoonAsPracticable",
+        "beforeNegotiation",
+        "purposeAdvised",
+        "leaveAdvised",
+        "identityProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asSoonAsPracticable"
+          },
+          {
+            "var": "beforeNegotiation"
+          },
+          {
+            "var": "purposeAdvised"
+          },
+          {
+            "var": "leaveAdvised"
+          },
+          {
+            "var": "identityProvided"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "74",
+      "provision_key": "v3:5599011062ed63a094ace11f9e732c7754c8b156b5dda6413dac2ed89444d216",
+      "extractor_version": 5,
+      "excerpt_sha256": "33aa59401bf0b5da6933513c37ced628aed6255c7124e91b6e84eb81f04eb7a5",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 74 Disclosing purpose and identity"
+    },
+    {
+      "id": "acl_neg_leave_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A request from the occupier, authorised person or prospective consumer requires immediate departure.",
+      "boolean_inputs": [
+        "occupierOrAuthority",
+        "prospectiveConsumer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "occupierOrAuthority"
+          },
+          {
+            "var": "prospectiveConsumer"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "75",
+      "provision_key": "v3:3d61c6f7de96c2b7d53069262073a4eb4ecfd211a434b63212d4cdd0eceecdc5",
+      "extractor_version": 5,
+      "excerpt_sha256": "2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 75 Ceasing to negotiate on request / subsection (1)"
+    },
+    {
+      "id": "acl_neg_contact_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prospective consumer request triggers the minimum 30-day contact restriction for the specified purposes.",
+      "boolean_inputs": [
+        "consumerRequested",
+        "withinThirtyDays",
+        "negotiationPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerRequested"
+          },
+          {
+            "var": "withinThirtyDays"
+          },
+          {
+            "var": "negotiationPurpose"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "75",
+      "provision_key": "v3:3d61c6f7de96c2b7d53069262073a4eb4ecfd211a434b63212d4cdd0eceecdc5",
+      "extractor_version": 5,
+      "excerpt_sha256": "2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 75 Ceasing to negotiate on request / subsection (2)"
+    },
+    {
+      "id": "acl_neg_supplier_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The restriction extends to the supplier and its agents if the dealer is not the supplier.",
+      "boolean_inputs": [
+        "dealerNotSupplier",
+        "supplierOrAgent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerNotSupplier"
+          },
+          {
+            "var": "supplierOrAgent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "75",
+      "provision_key": "v3:3d61c6f7de96c2b7d53069262073a4eb4ecfd211a434b63212d4cdd0eceecdc5",
+      "extractor_version": 5,
+      "excerpt_sha256": "2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 75 Ceasing to negotiate on request / subsection (3)"
+    },
+    {
+      "id": "acl_neg_other_supplier",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The restriction does not apply to the dealer contacting the consumer about another supplier.",
+      "boolean_inputs": [
+        "dealerNotSupplier",
+        "differentSupplier",
+        "dealerContact"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerNotSupplier"
+          },
+          {
+            "var": "differentSupplier"
+          },
+          {
+            "var": "dealerContact"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "75",
+      "provision_key": "v3:3d61c6f7de96c2b7d53069262073a4eb4ecfd211a434b63212d4cdd0eceecdc5",
+      "extractor_version": 5,
+      "excerpt_sha256": "2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 75 Ceasing to negotiate on request / subsection (3)"
     }
   ]
 }

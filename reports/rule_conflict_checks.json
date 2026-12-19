@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "80e03202f2a5a06a154bfa5a6a012ed011d23948b9e28c83a9d5a9a193db895e",
+  "scenarios_sha256": "2b76712d142899fb14e3d17f96bc9f0577fe987473882cebcb1f5a7eabe030e4",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -31767,6 +31767,166 @@
           "source_key": "family-law-act-1975",
           "provision": "44",
           "sha256": "08383260a79cc52488d9c9b23526ad38e8ad7025f0daf26ae44103338497aec4"
+        }
+      ]
+    },
+    {
+      "id": "acl-neg-regulatory-exclusion",
+      "interpretation": "Regulatory exclusion overrides either inclusion route.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_neg_reg_override",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "69",
+          "sha256": "6e56ba8afaced87821314c7a979fe959827c09670352cb966d0872bfdc1aa6ce"
+        }
+      ]
+    },
+    {
+      "id": "acl-neg-presumption-criminal",
+      "interpretation": "The section 70 presumption excludes criminal proceedings.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_neg_presumption",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "70",
+          "sha256": "0efda16069b42ffb925e3e89159ea1d6363d98e3ec28ece9b8b5de85af41c16e"
+        }
+      ]
+    },
+    {
+      "id": "acl-neg-hours-consent",
+      "interpretation": "Valid consent can permit a call outside ordinary hours when the call accords with that consent.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 8,
+      "barred": 56,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "sunday": false,
+          "before": false,
+          "after": true,
+          "given": true,
+          "dealer": true,
+          "outside": true
+        },
+        {
+          "sunday": false,
+          "before": true,
+          "after": false,
+          "given": true,
+          "dealer": true,
+          "outside": true
+        },
+        {
+          "sunday": false,
+          "before": true,
+          "after": true,
+          "given": true,
+          "dealer": true,
+          "outside": true
+        },
+        {
+          "sunday": true,
+          "before": false,
+          "after": false,
+          "given": true,
+          "dealer": true,
+          "outside": true
+        },
+        {
+          "sunday": true,
+          "before": false,
+          "after": true,
+          "given": true,
+          "dealer": true,
+          "outside": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_neg_consent",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "73",
+          "sha256": "6c2066abe8fc15daa71c47d69688c1bbaa86997ab7bbe0d9f8e18b6662b6ecf3"
+        },
+        {
+          "id": "acl_neg_hours",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "73",
+          "sha256": "8dcc98c4ec74d4bcf8fabfdc1d6f3ec39d96fbb800301f60084cc1942a8feb2c"
+        }
+      ]
+    },
+    {
+      "id": "acl-neg-occupier-contact-bar",
+      "interpretation": "An occupier request requires departure but alone does not trigger the prospective-consumer contact bar.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 12,
+      "barred": 14,
+      "overlap": 10,
+      "witnesses": [
+        {
+          "occupier": false,
+          "consumer": true,
+          "days": false,
+          "purpose": false
+        },
+        {
+          "occupier": false,
+          "consumer": true,
+          "days": false,
+          "purpose": true
+        },
+        {
+          "occupier": false,
+          "consumer": true,
+          "days": true,
+          "purpose": false
+        },
+        {
+          "occupier": true,
+          "consumer": false,
+          "days": false,
+          "purpose": false
+        },
+        {
+          "occupier": true,
+          "consumer": false,
+          "days": false,
+          "purpose": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_neg_contact_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "75",
+          "sha256": "780020d8ed151829037a99f28dae202b0bc60115498f2140791a4a75e315e96a"
+        },
+        {
+          "id": "acl_neg_leave_request",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "75",
+          "sha256": "6c1ce51152ca2c9dc6dd8ad16d04cf992ffb0737318c8af772834dbacb027639"
         }
       ]
     }

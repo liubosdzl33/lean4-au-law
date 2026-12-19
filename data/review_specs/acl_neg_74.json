@@ -1,0 +1,54 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "74",
+  "provision_key": "v3:5599011062ed63a094ace11f9e732c7754c8b156b5dda6413dac2ed89444d216",
+  "provision_sha256": "33aa59401bf0b5da6933513c37ced628aed6255c7124e91b6e84eb81f04eb7a5",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "74": {
+      "start": 0,
+      "end": 689,
+      "sha256": "33aa59401bf0b5da6933513c37ced628aed6255c7124e91b6e84eb81f04eb7a5"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_neg_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "asSoonAsPracticable",
+        "beforeNegotiation",
+        "purposeAdvised",
+        "leaveAdvised",
+        "identityProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asSoonAsPracticable"
+          },
+          {
+            "var": "beforeNegotiation"
+          },
+          {
+            "var": "purposeAdvised"
+          },
+          {
+            "var": "leaveAdvised"
+          },
+          {
+            "var": "identityProvided"
+          }
+        ]
+      },
+      "review_note": "The dealer must provide all three disclosures as soon as practicable and before negotiation.",
+      "passage_ids": [
+        "74"
+      ]
+    }
+  ]
+}

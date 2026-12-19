@@ -574,6 +574,12 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/tax_loss_calc.json --output reports/tax_loss_calculation_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/tax_loss_calc_checkpoint.json,reports/candidates/tax_loss_calc --batch reports/tax_loss_calc_retry_checkpoint.json,reports/candidates/tax_loss_calc_retry --output reports/tax_loss_calculation_usage.json --check
           for candidate in reports/candidates/tax_loss_calc/*.lean reports/candidates/tax_loss_calc_retry/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
+      - name: Check unsolicited consumer agreements
+        run: |
+          python3 -m tools.check_acl_unsolicited --check --verify-lean
+          python3 -m tools.draft_acl_unsolicited --check --verify-lean
+          python3 -m tools.compare_acl_unsolicited_drafts --check --verify-lean
+          lake env lean examples/UnsolicitedAgreements.lean
       - name: Check family filing limits
         run: |
           python3 -m tools.check_family_filing --check --verify-lean

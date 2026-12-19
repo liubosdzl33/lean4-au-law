@@ -1,5 +1,12 @@
 [
   {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_neg_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/UnsolicitedAgreements.lean",
+    "label": "Unsolicited agreements"
+  },
+  {
     "source_key": "family-law-act-1975",
     "version_id": "C2025C00341",
     "source_pins": "data/family_filing_source.json",

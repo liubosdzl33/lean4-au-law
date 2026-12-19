@@ -1,0 +1,478 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "70_1": {
+        "task": "When is an agreement presumed unsolicited in a noncriminal proceeding?",
+        "inputs": [
+          "noncriminal_proceeding",
+          "alleged",
+          "other_party_proved_contrary"
+        ]
+      },
+      "73_2": {
+        "task": "What conditions must consent meet for the hours exception?",
+        "inputs": [
+          "consent_given",
+          "to_dealer_or_agent",
+          "not_in_presence"
+        ]
+      },
+      "75_2": {
+        "task": "When does the 30-day contact restriction apply?",
+        "inputs": [
+          "consumer_requested",
+          "within_thirty_days",
+          "negotiation_purpose"
+        ]
+      },
+      "69_4": {
+        "task": "How does regulatory exclusion affect the ordinary and prescribed routes?",
+        "inputs": [
+          "prescribed_included",
+          "ordinary_definition",
+          "prescribed_excluded"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "70_1": {
+      "binding": {
+        "section": "70",
+        "focus": "1",
+        "start": 67,
+        "end": 467,
+        "sha256": "c8288af587cbfe20d3d8126d90255811f9c0004210c4cc3e207ad35b1265ed02"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2169.69,
+            "prompt_sha256": "d6ab10558a25963f9282e523383106960e438795cbeb63ca1dfbf5378f436f86",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 371,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 130468169,
+            "input_vocabulary": [
+              "noncriminal_proceeding",
+              "alleged",
+              "other_party_proved_contrary"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "agreement_presumed_unsolicited",
+            "meaning": "true means the agreement is presumed unsolicited under the conditions stated",
+            "inputs": [
+              "alleged",
+              "other_party_proved_contrary"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "alleged",
+                  "value": true
+                },
+                {
+                  "input": "other_party_proved_contrary",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the nature of the agreement",
+              "does not model the definition of 'contravention'",
+              "does not model the definition of 'unsolicited consumer agreement'"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1595.17,
+            "prompt_sha256": "8717f75afeb8de32d001889c4c904212b637479f9ee5ebe1b4cd93d634f66a89",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 524,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 143,
+            "load_duration_ns": 147614245,
+            "input_vocabulary": [
+              "noncriminal_proceeding",
+              "alleged",
+              "other_party_proved_contrary"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "agreement_presumed_unsolicited",
+            "meaning": "true means the agreement is presumed unsolicited when a party alleges it and no other party proves it is not",
+            "inputs": [
+              "alleged",
+              "other_party_proved_contrary"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "alleged",
+                  "value": true
+                },
+                {
+                  "input": "other_party_proved_contrary",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the nature of the agreement",
+              "does not model the definition of 'contravention'",
+              "does not model the definition of 'unsolicited consumer agreement'"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2073.26,
+            "prompt_sha256": "4cc91d699fe8dd6353628abccfd62d09ea9fa585f3aa8f3fe6078c74beaaea4b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 409,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 133777896,
+            "input_vocabulary": [
+              "noncriminal_proceeding",
+              "alleged",
+              "other_party_proved_contrary"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "agreement_presumed_unsolicited",
+        "meaning": "true means the agreement is presumed unsolicited under the conditions stated",
+        "inputs": [
+          "noncriminal_proceeding",
+          "alleged",
+          "other_party_proved_contrary"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "noncriminal_proceeding",
+              "value": true
+            },
+            {
+              "input": "alleged",
+              "value": true
+            },
+            {
+              "input": "other_party_proved_contrary",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'contravention' or 'unsolicited consumer agreement'",
+          "does not model the nature of the agreement or the parties involved",
+          "does not model the legal consequences of the presumption"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "noncriminal_proceeding"
+          },
+          {
+            "var": "alleged"
+          },
+          {
+            "not": {
+              "var": "other_party_proved_contrary"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 399,
+        "sha256": "2c2b4b783b0cda7722fbac0839360f67ecd1fe88b948065fd69bef85ce5186f0",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_agreement_presumed_unsolicited (arg_noncriminal_proceeding arg_alleged arg_other_party_proved_contrary : Bool) : Bool :=\n  (arg_noncriminal_proceeding && arg_alleged && (!arg_other_party_proved_contrary))\ntheorem candidate_agreement_presumed_unsolicited_has_true_case : candidate_agreement_presumed_unsolicited true true false = true := by decide\ntheorem candidate_agreement_presumed_unsolicited_has_false_case : candidate_agreement_presumed_unsolicited false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "73_2": {
+      "binding": {
+        "section": "73",
+        "focus": "2",
+        "start": 465,
+        "end": 886,
+        "sha256": "e435dae10ce7466205b5d9c29d1576a2a4e94dfce17fc51f773310670c73d2d0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2277.27,
+            "prompt_sha256": "321de46d9b0db45a28d98d98473387351523c0d50d99439eca60179a19162428",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 387,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 189,
+            "load_duration_ns": 130897519,
+            "input_vocabulary": [
+              "consent_given",
+              "to_dealer_or_agent",
+              "not_in_presence"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "hours_exception",
+        "meaning": "consent meets the conditions for the hours exception",
+        "inputs": [
+          "consent_given",
+          "to_dealer_or_agent",
+          "not_in_presence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consent_given",
+              "value": true
+            },
+            {
+              "input": "to_dealer_or_agent",
+              "value": true
+            },
+            {
+              "input": "not_in_presence",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the application of the Do Not Call Register Act 2006",
+          "does not model the context of 'calling on the person' in subsection (1)",
+          "does not model the relationship between subsection (1) and subsection (2)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consent_given"
+          },
+          {
+            "var": "to_dealer_or_agent"
+          },
+          {
+            "var": "not_in_presence"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 280,
+        "sha256": "fad9e1f7a599d2d883745382df383525eb1807293f6764ff436134fe4fef8680",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_hours_exception (arg_consent_given arg_to_dealer_or_agent arg_not_in_presence : Bool) : Bool :=\n  (arg_consent_given && arg_to_dealer_or_agent && arg_not_in_presence)\ntheorem candidate_hours_exception_has_true_case : candidate_hours_exception true true true = true := by decide\ntheorem candidate_hours_exception_has_false_case : candidate_hours_exception false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "75_2": {
+      "binding": {
+        "section": "75",
+        "focus": "2",
+        "start": 533,
+        "end": 899,
+        "sha256": "7d370355aa1e6dd4919f5388d6dc10ad5d09f2ca08f87bd1af1bc7eb970601b9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1710.12,
+            "prompt_sha256": "99b0b09a773f28ac28d805dfe077c0a055707fb2c5460e7a12c56399e503fac2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 354,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 136,
+            "load_duration_ns": 134459195,
+            "input_vocabulary": [
+              "consumer_requested",
+              "within_thirty_days",
+              "negotiation_purpose"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "contact_restriction_applies",
+        "meaning": "true means the dealer must not contact the prospective consumer for negotiation purposes for 30 days after the request",
+        "inputs": [
+          "consumer_requested",
+          "within_thirty_days",
+          "negotiation_purpose"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consumer_requested",
+              "value": true
+            },
+            {
+              "input": "within_thirty_days",
+              "value": true
+            },
+            {
+              "input": "negotiation_purpose",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the subsection does not specify what constitutes 'negotiation' or 'unsolicited consumer agreement'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consumer_requested"
+          },
+          {
+            "var": "within_thirty_days"
+          },
+          {
+            "var": "negotiation_purpose"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 284,
+        "sha256": "4044ee7044ef1e01e13564d73805a12a79827785a6e2e735856f1ef2c8a26aec",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_contact_restriction_applies (arg_consumer_requested arg_within_thirty_days arg_negotiation_purpose : Bool) : Bool :=\n  (arg_consumer_requested && arg_within_thirty_days && arg_negotiation_purpose)\ntheorem candidate_contact_restriction_applies_has_true_case : candidate_contact_restriction_applies true true true = true := by decide\ntheorem candidate_contact_restriction_applies_has_false_case : candidate_contact_restriction_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "69_4": {
+      "binding": {
+        "section": "69",
+        "focus": "4",
+        "start": 2229,
+        "end": 2430,
+        "sha256": "27531397d422b696946141b170af18fa77af3df20fdc1a768a750f152e784803"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1824.08,
+            "prompt_sha256": "6a64c52682dc7ed949b4a232ab9ff0d3a225c0e8aa65fd5c049f5eb45ed33178",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 320,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 134631595,
+            "input_vocabulary": [
+              "prescribed_included",
+              "ordinary_definition",
+              "prescribed_excluded"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "regulatory_exclusion_affects_ordinary_prescribed",
+        "meaning": "true means regulatory exclusion applies to the ordinary and prescribed routes",
+        "inputs": [
+          "prescribed_included",
+          "ordinary_definition",
+          "prescribed_excluded"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "prescribed_included",
+              "value": false
+            },
+            {
+              "input": "ordinary_definition",
+              "value": true
+            },
+            {
+              "input": "prescribed_excluded",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific nature of the agreement",
+          "does not model the content of the regulations",
+          "does not model the definition of 'unsolicited consumer agreement'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "prescribed_included"
+            }
+          },
+          {
+            "var": "ordinary_definition"
+          },
+          {
+            "var": "prescribed_excluded"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 201,
+        "sha256": "27531397d422b696946141b170af18fa77af3df20fdc1a768a750f152e784803",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_regulatory_exclusion_affects_ordinary_prescribed (arg_prescribed_included arg_ordinary_definition arg_prescribed_excluded : Bool) : Bool :=\n  ((!arg_prescribed_included) && arg_ordinary_definition && arg_prescribed_excluded)\ntheorem candidate_regulatory_exclusion_affects_ordinary_prescribed_has_true_case : candidate_regulatory_exclusion_affects_ordinary_prescribed false true true = true := by decide\ntheorem candidate_regulatory_exclusion_affects_ordinary_prescribed_has_false_case : candidate_regulatory_exclusion_affects_ordinary_prescribed false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

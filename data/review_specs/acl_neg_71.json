@@ -1,0 +1,50 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "71",
+  "provision_key": "v3:72582e635c3a1dc27114f0bb00e200ba2a812004474bb7ba72e6af03d826e652",
+  "provision_sha256": "984d1a1fdda74ef9225bca6febfe30aee2f6407442435a349bcee051fd422aab",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "71": {
+      "start": 0,
+      "end": 379,
+      "sha256": "984d1a1fdda74ef9225bca6febfe30aee2f6407442435a349bcee051fd422aab"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_neg_dealer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "inTrade",
+        "negotiates",
+        "callsForNegotiations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inTrade"
+          },
+          {
+            "or": [
+              {
+                "var": "negotiates"
+              },
+              {
+                "var": "callsForNegotiations"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A dealer need not be the supplier.",
+      "passage_ids": [
+        "71"
+      ]
+    }
+  ]
+}

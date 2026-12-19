@@ -1,0 +1,85 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "73",
+  "provision_key": "v3:006cef89c3a1ac03a476f075a9ae61eaab70819d55ecc1129bcd54d6b8db66c3",
+  "provision_sha256": "53ce761f5237ebeb0f0a951d6b126700d50023cdba0783a622ab920bc4d30457",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "73": {
+      "start": 0,
+      "end": 886,
+      "sha256": "53ce761f5237ebeb0f0a951d6b126700d50023cdba0783a622ab920bc4d30457"
+    },
+    "73(1)": {
+      "start": 69,
+      "end": 464,
+      "sha256": "01638217acb18413ef773342fe910f011150573d4680fb4696154eca0a9adcf3"
+    },
+    "73(2)": {
+      "start": 465,
+      "end": 886,
+      "sha256": "e435dae10ce7466205b5d9c29d1576a2a4e94dfce17fc51f773310670c73d2d0"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_neg_hours",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "sundayOrHoliday",
+        "beforeNine",
+        "afterClosing"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "sundayOrHoliday"
+            },
+            {
+              "var": "beforeNine"
+            },
+            {
+              "var": "afterClosing"
+            }
+          ]
+        }
+      },
+      "review_note": "Permitted hours exclude Sundays, public holidays, times before 9 am and times after the applicable closing time.",
+      "passage_ids": [
+        "73(1)"
+      ]
+    },
+    {
+      "id": "acl_neg_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consentGiven",
+        "toDealerOrAgent",
+        "notInPresence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consentGiven"
+          },
+          {
+            "var": "toDealerOrAgent"
+          },
+          {
+            "var": "notInPresence"
+          }
+        ]
+      },
+      "review_note": "Consent must be to the dealer or agent and given outside their presence.",
+      "passage_ids": [
+        "73(2)"
+      ]
+    }
+  ]
+}

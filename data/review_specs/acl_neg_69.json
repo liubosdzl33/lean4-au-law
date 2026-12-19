@@ -1,0 +1,193 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "69",
+  "provision_key": "v3:147975aeb2d811a3a94a3f1c1f20f81c445924f16829916fc6a2b1092f77f6c4",
+  "provision_sha256": "f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "69": {
+      "start": 0,
+      "end": 2430,
+      "sha256": "f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36"
+    },
+    "69(1)": {
+      "start": 45,
+      "end": 1038,
+      "sha256": "4e85f0dccc91272c4ddce9f78579e82cfb04c81aafc8abf6704bedd5b6eb1f9f"
+    },
+    "69(1AA)": {
+      "start": 1039,
+      "end": 1413,
+      "sha256": "097ff4c4a11cbb463b6a7d6023d6b2746c38a01d424e4e5a8581feacc6e95597"
+    },
+    "69(1A)": {
+      "start": 1414,
+      "end": 1902,
+      "sha256": "c4bbca9366ba31d6abe633778fa74773fa76130a1796b8ea33f47bd05d2edcb8"
+    },
+    "69(2)": {
+      "start": 1903,
+      "end": 2071,
+      "sha256": "40ee99c22e4d956210b2ea701e7ad0ee21710a8e304ae5f72cf1c19887b3c6ba"
+    },
+    "69(3)": {
+      "start": 2072,
+      "end": 2228,
+      "sha256": "ec42895b2af82e83567ad5406c0358e9a1f2d250b7c5b63b15a3edf3739092de"
+    },
+    "69(4)": {
+      "start": 2229,
+      "end": 2430,
+      "sha256": "27531397d422b696946141b170af18fa77af3df20fdc1a768a750f152e784803"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_neg_channel",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "inPersonOffPremises",
+        "telephone"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inPersonOffPremises"
+          },
+          {
+            "var": "telephone"
+          }
+        ]
+      },
+      "review_note": "Negotiation may occur off the supplier premises or by telephone.",
+      "passage_ids": [
+        "69(1)"
+      ]
+    },
+    {
+      "id": "acl_neg_invitation_exceptions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "detailsOtherPurpose",
+        "responseToFailedContact",
+        "quoteOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "detailsOtherPurpose"
+          },
+          {
+            "var": "responseToFailedContact"
+          },
+          {
+            "var": "quoteOnly"
+          }
+        ]
+      },
+      "review_note": "Contact details for another predominant purpose, failed-contact response, or a quote alone do not constitute invitation. The quote rule is in subsection (2).",
+      "passage_ids": [
+        "69(1A)",
+        "69(2)"
+      ]
+    },
+    {
+      "id": "acl_neg_price",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unascertainable",
+        "aboveThreshold"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unascertainable"
+          },
+          {
+            "var": "aboveThreshold"
+          }
+        ]
+      },
+      "review_note": "The price is unascertainable or exceeds the applicable threshold.",
+      "passage_ids": [
+        "69(1)"
+      ]
+    },
+    {
+      "id": "acl_neg_agreement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeSupplyConsumer",
+        "resultOfNegotiation",
+        "qualifyingChannel",
+        "notInvited",
+        "priceTest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupplyConsumer"
+          },
+          {
+            "var": "resultOfNegotiation"
+          },
+          {
+            "var": "qualifyingChannel"
+          },
+          {
+            "var": "notInvited"
+          },
+          {
+            "var": "priceTest"
+          }
+        ]
+      },
+      "review_note": "The ordinary definition requires each condition in subsection (1).",
+      "passage_ids": [
+        "69(1)"
+      ]
+    },
+    {
+      "id": "acl_neg_reg_override",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "prescribedIncluded",
+        "ordinaryDefinition",
+        "prescribedExcluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "prescribedIncluded"
+              },
+              {
+                "var": "ordinaryDefinition"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "prescribedExcluded"
+            }
+          }
+        ]
+      },
+      "review_note": "Regulatory exclusion overrides the ordinary and prescribed inclusion routes in subsections (1) and (3).",
+      "passage_ids": [
+        "69(4)",
+        "69(1)",
+        "69(3)"
+      ]
+    }
+  ]
+}

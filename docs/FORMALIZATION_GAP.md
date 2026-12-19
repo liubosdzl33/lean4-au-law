@@ -6,11 +6,14 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 25 Commonwealth sources and 25,386 extracted
-heading candidates. **1,885** have at least one matching rule and **23,501**
-have none. All **6,944** ledger rules match a heading. These counts describe
+heading candidates. **1,895** have at least one matching rule and **23,491**
+have none. All **6,965** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
+
+The [unsolicited agreements model](ACL_UNSOLICITED_AGREEMENTS.md) adds
+21 source-bound rules across sections 66–75, with 190 assignments checked.
 
 The [family filing model](FAMILY_PROCEEDINGS.md) adds 18 source-bound rules
 for section 44, with 120 assignments checked.

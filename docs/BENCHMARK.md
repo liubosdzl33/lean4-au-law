@@ -465,3 +465,11 @@ establish a general legal accuracy ranking.
 ```sh
 python3 -m tools.review_coder14_fidelity --check
 ```
+
+## 20 December source and build recheck
+
+The [ten-source evidence report](../reports/ten_source_evidence.json) was
+regenerated after rechecking the pinned source files, matched comparisons,
+Lean build and axiom audit. Both build checks exited successfully. The report
+retains the original model observations and their limits. It does not
+certify the legal fidelity of the generated responses.

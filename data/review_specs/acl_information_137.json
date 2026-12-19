@@ -1,0 +1,177 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "137",
+  "provision_key": "v3:63a12b9f85c8de5f2c05d7d888e53dab7634df95008e473ce1044460d00d69da",
+  "provision_sha256": "06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "137": {
+      "start": 0,
+      "end": 1403,
+      "sha256": "06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773"
+    },
+    "137(1)": {
+      "start": 74,
+      "end": 363,
+      "sha256": "303bac3d725290c00a0103690b7153c42f195b386f4d424b12221c11b95edfd3"
+    },
+    "137(1A)": {
+      "start": 364,
+      "end": 551,
+      "sha256": "26282a9d56994b733a5fef1de1df95f2d15e748ef17039b8ae83646870d3b108"
+    },
+    "137(1B)": {
+      "start": 552,
+      "end": 673,
+      "sha256": "83806401bb76495eb56c955ebeb034fb4058d24f1f4e397de323f96584416362"
+    },
+    "137(2)": {
+      "start": 674,
+      "end": 878,
+      "sha256": "fb7d47dde40e3123c713c7a1709b6a64b988c0407d92ee87419f8ac76c760a5a"
+    },
+    "137(3)": {
+      "start": 879,
+      "end": 1403,
+      "sha256": "49a5940ee99259ec0b7fe5ec09e3a1d0c603a49851a76e31ebaa4c5a24cf9687"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_information_services_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "failedOnlySpecifiedProvision",
+        "specifiedFor137AA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failedOnlySpecifiedProvision"
+          },
+          {
+            "var": "specifiedFor137AA"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) does not apply where failure is only of a provision specified by the standard for section 137AA.",
+      "passage_ids": [
+        "137(1A)"
+      ]
+    },
+    {
+      "id": "acl_information_services_burden",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1B",
+      "boolean_inputs": [
+        "reliesOnException",
+        "inProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reliesOnException"
+          },
+          {
+            "var": "inProceedings"
+          }
+        ]
+      },
+      "review_note": "A person relying on subsection (1A) in proceedings bears an evidential burden.",
+      "passage_ids": [
+        "137(1B)"
+      ]
+    },
+    {
+      "id": "acl_information_services_supply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeSupply",
+        "standardInForce",
+        "noncompliance",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "noncompliance"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Trade supply is prohibited when the applicable information standard is in force and not complied with, subject to the statutory exception.",
+      "passage_ids": [
+        "137(1)"
+      ]
+    },
+    {
+      "id": "acl_information_services_offer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tradeOffer",
+        "supplyProhibitedUnderOne"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOffer"
+          },
+          {
+            "var": "supplyProhibitedUnderOne"
+          }
+        ]
+      },
+      "review_note": "An offer in trade or commerce is prohibited when supply is prohibited under subsection (1).",
+      "passage_ids": [
+        "137(2)"
+      ]
+    },
+    {
+      "id": "acl_information_services_deemed_cause",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "supplyContravenes",
+        "missingRequiredInformation",
+        "lossBecauseMissingInfo",
+        "noLossIfComplied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyContravenes"
+          },
+          {
+            "var": "missingRequiredInformation"
+          },
+          {
+            "var": "lossBecauseMissingInfo"
+          },
+          {
+            "var": "noLossIfComplied"
+          }
+        ]
+      },
+      "review_note": "Loss is taken to be caused by the supply when the specified contravention and both causal conditions hold.",
+      "passage_ids": [
+        "137(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "evidence_sha256": "3c9c3bce31389046a34668123482ef6fc479c7edd3d5fe0671e23226d00f69ff",
+  "specs_sha256": {
+    "acl_information_134.json": "cf5d61829b255e29598f15061245c2dec7e868a6de8278b9dde6fd0e407663f5",
+    "acl_information_136.json": "452843a8b7339a3b9b2ec31892861635ca4a6e68306d83aecd39f398aa4d896b",
+    "acl_information_137.json": "5b9fe23e269ea7ea2ca2ea172920dd6796f408a6ab843637adeeb37b98cb2685"
+  },
+  "model_sha256": "a896b756b548b02817e1867f20a2677ae2a1a95ad61ebf3218e078473d9f8de1",
+  "generated_sha256": "bae72b8b2a60412928b4a78925c27d01c4d886536917e99bb468e4415a6f95f2",
+  "cases": {
+    "standard_power": 8,
+    "content_options": 512,
+    "incidental": 4,
+    "incorporation": 16,
+    "extended_scope": 8,
+    "goods_exception": 4,
+    "goods_burden": 4,
+    "goods_supply": 32,
+    "goods_offer": 4,
+    "goods_control": 16,
+    "goods_defence": 4,
+    "export_presumption": 8,
+    "export_exclusion": 2,
+    "export_label": 4,
+    "goods_deemed_cause": 16,
+    "services_exception": 4,
+    "services_burden": 4,
+    "services_supply": 16,
+    "services_offer": 4,
+    "services_deemed_cause": 16
+  },
+  "assignments": 686,
+  "limits": "Selected ACL sections 134, 136 and 137. Legal classifications and causal findings are supplied."
+}

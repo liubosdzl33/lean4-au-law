@@ -1,0 +1,83 @@
+{
+  "drafts_sha256": "cd18f588a3337249b4d5c2b656122b5375671de4cf3836d76bfe525f1bfd27d9",
+  "model_sha256": "a896b756b548b02817e1867f20a2677ae2a1a95ad61ebf3218e078473d9f8de1",
+  "checks_sha256": "b63e10739012b788090eb96bce0b392aaaf0a8eaa95ce10b6526f0c9d9a13943",
+  "comparisons": [
+    {
+      "section": "134_4",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 363,
+        "generated_tokens": 181,
+        "elapsed_ms": 3510.62,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "136_1",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1317,
+        "generated_tokens": 497,
+        "elapsed_ms": 6225.52,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "136_6",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "export_label": false,
+            "authorised_label": false,
+            "contrary_established": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "export_label": true,
+            "authorised_label": true,
+            "contrary_established": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 377,
+        "generated_tokens": 174,
+        "elapsed_ms": 2257.38,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "137_1",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1302,
+        "generated_tokens": 522,
+        "elapsed_ms": 6478.950000000001,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

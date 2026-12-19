@@ -54259,6 +54259,258 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 133 preserves insurer liability against change solely from the specified information."
+    },
+    {
+      "id": "acl-information-goods-exception",
+      "variables": [
+        "trade",
+        "force",
+        "failure",
+        "exception",
+        "outside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_information_goods_supply",
+          "inputs": {
+            "tradeSupply": {
+              "var": "trade"
+            },
+            "standardInForce": {
+              "var": "force"
+            },
+            "noncompliance": {
+              "var": "failure"
+            },
+            "exception": {
+              "var": "exception"
+            },
+            "intendedOutsideAustralia": {
+              "var": "outside"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exception"
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified failure exception excludes the goods supply bar."
+    },
+    {
+      "id": "acl-information-services-exception",
+      "variables": [
+        "trade",
+        "force",
+        "failure",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_information_services_supply",
+          "inputs": {
+            "tradeSupply": {
+              "var": "trade"
+            },
+            "standardInForce": {
+              "var": "force"
+            },
+            "noncompliance": {
+              "var": "failure"
+            },
+            "exception": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exception"
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified failure exception excludes the services supply bar."
+    },
+    {
+      "id": "acl-information-goods-overseas",
+      "variables": [
+        "trade",
+        "force",
+        "failure",
+        "exception",
+        "outside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_information_goods_supply",
+          "inputs": {
+            "tradeSupply": {
+              "var": "trade"
+            },
+            "standardInForce": {
+              "var": "force"
+            },
+            "noncompliance": {
+              "var": "failure"
+            },
+            "exception": {
+              "var": "exception"
+            },
+            "intendedOutsideAustralia": {
+              "var": "outside"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "outside"
+      },
+      "expect": "disjoint",
+      "interpretation": "Goods intended for use outside Australia fall outside section 136(1)."
+    },
+    {
+      "id": "acl-information-services-overseas-distinction",
+      "variables": [
+        "trade",
+        "force",
+        "failure",
+        "exception",
+        "outside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_information_services_supply",
+          "inputs": {
+            "tradeSupply": {
+              "var": "trade"
+            },
+            "standardInForce": {
+              "var": "force"
+            },
+            "noncompliance": {
+              "var": "failure"
+            },
+            "exception": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "outside"
+      },
+      "expect": "overlap",
+      "interpretation": "Section 137 does not contain the goods overseas-use exclusion."
+    },
+    {
+      "id": "acl-information-goods-offer-exception",
+      "variables": [
+        "trade",
+        "force",
+        "failure",
+        "exception",
+        "outside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_information_goods_offer",
+          "inputs": {
+            "tradeOffer": {
+              "var": "trade"
+            },
+            "supplyProhibitedUnderOne": {
+              "rule": {
+                "id": "acl_information_goods_supply",
+                "inputs": {
+                  "tradeSupply": {
+                    "var": "trade"
+                  },
+                  "standardInForce": {
+                    "var": "force"
+                  },
+                  "noncompliance": {
+                    "var": "failure"
+                  },
+                  "exception": {
+                    "var": "exception"
+                  },
+                  "intendedOutsideAustralia": {
+                    "var": "outside"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exception"
+      },
+      "expect": "disjoint",
+      "interpretation": "The offer bar depends on the subsection (1) supply bar."
+    },
+    {
+      "id": "acl-information-export-rebuttal",
+      "variables": [
+        "label",
+        "authorised",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_information_export_presumption",
+          "inputs": {
+            "exportStatementApplied": {
+              "var": "label"
+            },
+            "authorisedStatementApplied": {
+              "var": "authorised"
+            },
+            "contraryEstablished": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contrary"
+      },
+      "expect": "disjoint",
+      "interpretation": "The export presumption does not apply when the contrary is established."
+    },
+    {
+      "id": "acl-information-causation-counterfactual",
+      "variables": [
+        "contravention",
+        "missing",
+        "loss",
+        "counterfactual"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_information_goods_deemed_cause",
+          "inputs": {
+            "supplyContravenes": {
+              "var": "contravention"
+            },
+            "missingRequiredInformation": {
+              "var": "missing"
+            },
+            "lossBecauseMissingInfo": {
+              "var": "loss"
+            },
+            "noLossIfComplied": {
+              "var": "counterfactual"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "counterfactual"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Deemed causation requires that the loss would not have occurred with compliance."
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "rules": [
+    {
+      "id": "acl_information_export_presumption",
+      "rule_sha256": "62bbf056895f2c38128337727e49af20a7abd165c85e04db3c4c05a5363d6739",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "inputs": [
+        "exportStatementApplied",
+        "authorisedStatementApplied",
+        "contraryEstablished"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "authorisedStatementApplied"
+              },
+              {
+                "not": {
+                  "var": "contraryEstablished"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "exportStatementApplied"
+              },
+              {
+                "not": {
+                  "var": "contraryEstablished"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 8
+    }
+  ],
+  "lean_sha256": "b991ea8cd1340abc8b3b1a5310c5c89aac69d7dbcf450af857e5345eb2d050bc",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

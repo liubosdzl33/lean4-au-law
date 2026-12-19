@@ -1,0 +1,211 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "134",
+  "provision_key": "v3:21860f7149f0ddb446290d9df24bd2c6e9b0b25d1f93885a5a4f9d9157c0d343",
+  "provision_sha256": "2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "134": {
+      "start": 0,
+      "end": 1983,
+      "sha256": "2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948"
+    },
+    "134(1)": {
+      "start": 56,
+      "end": 283,
+      "sha256": "01634801c3fa746b2e52817677fe7fff175d9af5aaca2783dd359e464bbd758a"
+    },
+    "134(2)": {
+      "start": 284,
+      "end": 1163,
+      "sha256": "0cd9a0cf97d3d0cc4669a2ea036dadacd89dce6a827f08cf496e089bf25542a2"
+    },
+    "134(3)": {
+      "start": 1164,
+      "end": 1316,
+      "sha256": "70dd033bba9ead4edc2e1345e73c76e2e40f12f17b85a6006acf0cc7d0ef919e"
+    },
+    "134(4)": {
+      "start": 1317,
+      "end": 1644,
+      "sha256": "922dad255550114139e5065889a370dfdbe11179ac5fe9046b00a9124e82bd4d"
+    },
+    "134(5)": {
+      "start": 1645,
+      "end": 1983,
+      "sha256": "4d87c616c20f54ad8cdce53035c5f27a65c1c046c51010d2818c4caad5bfde67"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_information_standard_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealthMinister",
+        "writtenNotice",
+        "goodsOrServicesKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "goodsOrServicesKind"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth Minister may make an information standard by written notice for goods or services of a particular kind.",
+      "passage_ids": [
+        "134(1)"
+      ]
+    },
+    {
+      "id": "acl_information_content_options",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "standard",
+        "content",
+        "specifiedInformation",
+        "mannerForm",
+        "prohibitedManner",
+        "prohibitedKind",
+        "meaning",
+        "records",
+        "provisionToPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standard"
+          },
+          {
+            "or": [
+              {
+                "var": "content"
+              },
+              {
+                "var": "specifiedInformation"
+              },
+              {
+                "var": "mannerForm"
+              },
+              {
+                "var": "prohibitedManner"
+              },
+              {
+                "var": "prohibitedKind"
+              },
+              {
+                "var": "meaning"
+              },
+              {
+                "var": "records"
+              },
+              {
+                "var": "provisionToPerson"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The listed subject matters are permitted examples and do not exhaust the standard-making power.",
+      "passage_ids": [
+        "134(2)"
+      ]
+    },
+    {
+      "id": "acl_information_incidental",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "informationStandard",
+        "incidentalOrRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationStandard"
+          },
+          {
+            "var": "incidentalOrRelated"
+          }
+        ]
+      },
+      "review_note": "A standard may also deal with matters incidental or related to provision of information.",
+      "passage_ids": [
+        "134(3)"
+      ]
+    },
+    {
+      "id": "acl_information_incorporation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "informationStandard",
+        "otherInstrument",
+        "fixedTime",
+        "fromTimeToTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationStandard"
+          },
+          {
+            "var": "otherInstrument"
+          },
+          {
+            "or": [
+              {
+                "var": "fixedTime"
+              },
+              {
+                "var": "fromTimeToTime"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A standard may incorporate another instrument or writing at a fixed time or from time to time, with or without modification.",
+      "passage_ids": [
+        "134(4)"
+      ]
+    },
+    {
+      "id": "acl_information_extended_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "incorporatesUnderFour",
+        "standardsBodyApprovedOrPrepared",
+        "matterInInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incorporatesUnderFour"
+          },
+          {
+            "var": "standardsBodyApprovedOrPrepared"
+          },
+          {
+            "var": "matterInInstrument"
+          }
+        ]
+      },
+      "review_note": "Further provision may deal with matters in an incorporated instrument prepared or approved by an Australian or international standards body.",
+      "passage_ids": [
+        "134(5)"
+      ]
+    }
+  ]
+}

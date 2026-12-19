@@ -14071,6 +14071,432 @@ theorem acl_reporting_liability_preserved_depends_on_liabilityAfter :
 theorem acl_reporting_liability_preserved_rejecting_assignment :
     acl_reporting_liability_preserved true true false true = false := rfl
 
+/- Reviewed on 2026-12-19. The Commonwealth Minister may make an information standard by written notice for goods or services of a particular kind.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948. -/
+def acl_information_standard_power (commonwealthMinister writtenNotice goodsOrServicesKind : Bool) : Bool :=
+  (commonwealthMinister && writtenNotice && goodsOrServicesKind)
+theorem acl_information_standard_power_satisfying_assignment :
+    acl_information_standard_power true true true = true := rfl
+theorem acl_information_standard_power_depends_on_commonwealthMinister :
+    (acl_information_standard_power false true true = false) ∧
+      acl_information_standard_power true true true = true := by constructor <;> rfl
+theorem acl_information_standard_power_depends_on_writtenNotice :
+    (acl_information_standard_power true false true = false) ∧
+      acl_information_standard_power true true true = true := by constructor <;> rfl
+theorem acl_information_standard_power_depends_on_goodsOrServicesKind :
+    (acl_information_standard_power true true false = false) ∧
+      acl_information_standard_power true true true = true := by constructor <;> rfl
+theorem acl_information_standard_power_rejecting_assignment :
+    acl_information_standard_power false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A standard may also deal with matters incidental or related to provision of information.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948. -/
+def acl_information_incidental (informationStandard incidentalOrRelated : Bool) : Bool :=
+  (informationStandard && incidentalOrRelated)
+theorem acl_information_incidental_satisfying_assignment :
+    acl_information_incidental true true = true := rfl
+theorem acl_information_incidental_depends_on_informationStandard :
+    (acl_information_incidental false true = false) ∧
+      acl_information_incidental true true = true := by constructor <;> rfl
+theorem acl_information_incidental_depends_on_incidentalOrRelated :
+    (acl_information_incidental true false = false) ∧
+      acl_information_incidental true true = true := by constructor <;> rfl
+theorem acl_information_incidental_rejecting_assignment :
+    acl_information_incidental false false = false := rfl
+
+/- Reviewed on 2026-12-19. A standard may incorporate another instrument or writing at a fixed time or from time to time, with or without modification.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948. -/
+def acl_information_incorporation (informationStandard otherInstrument fixedTime fromTimeToTime : Bool) : Bool :=
+  (informationStandard && otherInstrument && (fixedTime || fromTimeToTime))
+theorem acl_information_incorporation_satisfying_assignment :
+    acl_information_incorporation true true false true = true := rfl
+theorem acl_information_incorporation_depends_on_informationStandard :
+    (acl_information_incorporation false true false true = false) ∧
+      acl_information_incorporation true true false true = true := by constructor <;> rfl
+theorem acl_information_incorporation_depends_on_otherInstrument :
+    (acl_information_incorporation true false false true = false) ∧
+      acl_information_incorporation true true false true = true := by constructor <;> rfl
+theorem acl_information_incorporation_depends_on_fixedTime :
+    (acl_information_incorporation true true false false = false) ∧
+      acl_information_incorporation true true true false = true := by constructor <;> rfl
+theorem acl_information_incorporation_depends_on_fromTimeToTime :
+    (acl_information_incorporation true true false false = false) ∧
+      acl_information_incorporation true true false true = true := by constructor <;> rfl
+theorem acl_information_incorporation_rejecting_assignment :
+    acl_information_incorporation false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Further provision may deal with matters in an incorporated instrument prepared or approved by an Australian or international standards body.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948. -/
+def acl_information_extended_scope (incorporatesUnderFour standardsBodyApprovedOrPrepared matterInInstrument : Bool) : Bool :=
+  (incorporatesUnderFour && standardsBodyApprovedOrPrepared && matterInInstrument)
+theorem acl_information_extended_scope_satisfying_assignment :
+    acl_information_extended_scope true true true = true := rfl
+theorem acl_information_extended_scope_depends_on_incorporatesUnderFour :
+    (acl_information_extended_scope false true true = false) ∧
+      acl_information_extended_scope true true true = true := by constructor <;> rfl
+theorem acl_information_extended_scope_depends_on_standardsBodyApprovedOrPrepared :
+    (acl_information_extended_scope true false true = false) ∧
+      acl_information_extended_scope true true true = true := by constructor <;> rfl
+theorem acl_information_extended_scope_depends_on_matterInInstrument :
+    (acl_information_extended_scope true true false = false) ∧
+      acl_information_extended_scope true true true = true := by constructor <;> rfl
+theorem acl_information_extended_scope_rejecting_assignment :
+    acl_information_extended_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection (1) does not apply where failure is only of a provision specified by the standard for section 137AA.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c. -/
+def acl_information_goods_exception (failedOnlySpecifiedProvision specifiedFor137AA : Bool) : Bool :=
+  (failedOnlySpecifiedProvision && specifiedFor137AA)
+theorem acl_information_goods_exception_satisfying_assignment :
+    acl_information_goods_exception true true = true := rfl
+theorem acl_information_goods_exception_depends_on_failedOnlySpecifiedProvision :
+    (acl_information_goods_exception false true = false) ∧
+      acl_information_goods_exception true true = true := by constructor <;> rfl
+theorem acl_information_goods_exception_depends_on_specifiedFor137AA :
+    (acl_information_goods_exception true false = false) ∧
+      acl_information_goods_exception true true = true := by constructor <;> rfl
+theorem acl_information_goods_exception_rejecting_assignment :
+    acl_information_goods_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. A person relying on subsection (1A) in proceedings bears an evidential burden.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (1B).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c. -/
+def acl_information_goods_burden (reliesOnException inProceedings : Bool) : Bool :=
+  (reliesOnException && inProceedings)
+theorem acl_information_goods_burden_satisfying_assignment :
+    acl_information_goods_burden true true = true := rfl
+theorem acl_information_goods_burden_depends_on_reliesOnException :
+    (acl_information_goods_burden false true = false) ∧
+      acl_information_goods_burden true true = true := by constructor <;> rfl
+theorem acl_information_goods_burden_depends_on_inProceedings :
+    (acl_information_goods_burden true false = false) ∧
+      acl_information_goods_burden true true = true := by constructor <;> rfl
+theorem acl_information_goods_burden_rejecting_assignment :
+    acl_information_goods_burden false false = false := rfl
+
+/- Reviewed on 2026-12-19. Trade supply is prohibited when the applicable information standard is in force and not complied with, subject to the statutory exception and the intended overseas use exclusion.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c. -/
+def acl_information_goods_supply (tradeSupply standardInForce noncompliance exception intendedOutsideAustralia : Bool) : Bool :=
+  ((tradeSupply && standardInForce && noncompliance && (!exception)) && (!intendedOutsideAustralia))
+theorem acl_information_goods_supply_satisfying_assignment :
+    acl_information_goods_supply true true true false false = true := rfl
+theorem acl_information_goods_supply_depends_on_tradeSupply :
+    (acl_information_goods_supply false true true false false = false) ∧
+      acl_information_goods_supply true true true false false = true := by constructor <;> rfl
+theorem acl_information_goods_supply_depends_on_standardInForce :
+    (acl_information_goods_supply true false true false false = false) ∧
+      acl_information_goods_supply true true true false false = true := by constructor <;> rfl
+theorem acl_information_goods_supply_depends_on_noncompliance :
+    (acl_information_goods_supply true true false false false = false) ∧
+      acl_information_goods_supply true true true false false = true := by constructor <;> rfl
+theorem acl_information_goods_supply_depends_on_exception :
+    (acl_information_goods_supply true true true false false = true) ∧
+      acl_information_goods_supply true true true true false = false := by constructor <;> rfl
+theorem acl_information_goods_supply_depends_on_intendedOutsideAustralia :
+    (acl_information_goods_supply true true true false false = true) ∧
+      acl_information_goods_supply true true true false true = false := by constructor <;> rfl
+theorem acl_information_goods_supply_rejecting_assignment :
+    acl_information_goods_supply false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An offer in trade or commerce is prohibited when supply is prohibited under subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c. -/
+def acl_information_goods_offer (tradeOffer supplyProhibitedUnderOne : Bool) : Bool :=
+  (tradeOffer && supplyProhibitedUnderOne)
+theorem acl_information_goods_offer_satisfying_assignment :
+    acl_information_goods_offer true true = true := rfl
+theorem acl_information_goods_offer_depends_on_tradeOffer :
+    (acl_information_goods_offer false true = false) ∧
+      acl_information_goods_offer true true = true := by constructor <;> rfl
+theorem acl_information_goods_offer_depends_on_supplyProhibitedUnderOne :
+    (acl_information_goods_offer true false = false) ∧
+      acl_information_goods_offer true true = true := by constructor <;> rfl
+theorem acl_information_goods_offer_rejecting_assignment :
+    acl_information_goods_offer false false = false := rfl
+
+/- Reviewed on 2026-12-19. Manufacture, possession or control in or for trade is prohibited for goods whose supply is prohibited under subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c. -/
+def acl_information_goods_control (tradePurpose manufacture possessOrControl supplyProhibitedUnderOne : Bool) : Bool :=
+  (tradePurpose && (manufacture || possessOrControl) && supplyProhibitedUnderOne)
+theorem acl_information_goods_control_satisfying_assignment :
+    acl_information_goods_control true false true true = true := rfl
+theorem acl_information_goods_control_depends_on_tradePurpose :
+    (acl_information_goods_control false false true true = false) ∧
+      acl_information_goods_control true false true true = true := by constructor <;> rfl
+theorem acl_information_goods_control_depends_on_manufacture :
+    (acl_information_goods_control true false false true = false) ∧
+      acl_information_goods_control true true false true = true := by constructor <;> rfl
+theorem acl_information_goods_control_depends_on_possessOrControl :
+    (acl_information_goods_control true false false true = false) ∧
+      acl_information_goods_control true false true true = true := by constructor <;> rfl
+theorem acl_information_goods_control_depends_on_supplyProhibitedUnderOne :
+    (acl_information_goods_control true false true false = false) ∧
+      acl_information_goods_control true false true true = true := by constructor <;> rfl
+theorem acl_information_goods_control_rejecting_assignment :
+    acl_information_goods_control false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. In a Part 5-2 proceeding concerning subsection (3), proof that the conduct was not for supply is a defence.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c. -/
+def acl_information_goods_defence (partFiveTwoProceeding provesNotForSupply : Bool) : Bool :=
+  (partFiveTwoProceeding && provesNotForSupply)
+theorem acl_information_goods_defence_satisfying_assignment :
+    acl_information_goods_defence true true = true := rfl
+theorem acl_information_goods_defence_depends_on_partFiveTwoProceeding :
+    (acl_information_goods_defence false true = false) ∧
+      acl_information_goods_defence true true = true := by constructor <;> rfl
+theorem acl_information_goods_defence_depends_on_provesNotForSupply :
+    (acl_information_goods_defence true false = false) ∧
+      acl_information_goods_defence true true = true := by constructor <;> rfl
+theorem acl_information_goods_defence_rejecting_assignment :
+    acl_information_goods_defence false false = false := rfl
+
+/- Reviewed on 2026-12-19. An applied export-only or authorised statement creates a rebuttable presumption of intended overseas use.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c. -/
+def acl_information_export_presumption (exportStatementApplied authorisedStatementApplied contraryEstablished : Bool) : Bool :=
+  ((exportStatementApplied || authorisedStatementApplied) && (!contraryEstablished))
+theorem acl_information_export_presumption_satisfying_assignment :
+    acl_information_export_presumption false true false = true := rfl
+theorem acl_information_export_presumption_depends_on_exportStatementApplied :
+    (acl_information_export_presumption false false false = false) ∧
+      acl_information_export_presumption true false false = true := by constructor <;> rfl
+theorem acl_information_export_presumption_depends_on_authorisedStatementApplied :
+    (acl_information_export_presumption false false false = false) ∧
+      acl_information_export_presumption false true false = true := by constructor <;> rfl
+theorem acl_information_export_presumption_depends_on_contraryEstablished :
+    (acl_information_export_presumption false true false = true) ∧
+      acl_information_export_presumption false true true = false := by constructor <;> rfl
+theorem acl_information_export_presumption_rejecting_assignment :
+    acl_information_export_presumption false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsections (1), (2) and (3) do not apply to goods intended to be used outside Australia.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c. -/
+def acl_information_export_exclusion (intendedOutsideAustralia : Bool) : Bool :=
+  intendedOutsideAustralia
+theorem acl_information_export_exclusion_satisfying_assignment :
+    acl_information_export_exclusion true = true := rfl
+theorem acl_information_export_exclusion_depends_on_intendedOutsideAustralia :
+    (acl_information_export_exclusion false = false) ∧
+      acl_information_export_exclusion true = true := by constructor <;> rfl
+theorem acl_information_export_exclusion_rejecting_assignment :
+    acl_information_export_exclusion false = false := rfl
+
+/- Reviewed on 2026-12-19. A statement can be applied to goods or to a covering, label, reel or thing supplied with them.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c. -/
+def acl_information_export_label (onGoods onCoveringOrAssociatedThing : Bool) : Bool :=
+  (onGoods || onCoveringOrAssociatedThing)
+theorem acl_information_export_label_satisfying_assignment :
+    acl_information_export_label false true = true := rfl
+theorem acl_information_export_label_depends_on_onGoods :
+    (acl_information_export_label false false = false) ∧
+      acl_information_export_label true false = true := by constructor <;> rfl
+theorem acl_information_export_label_depends_on_onCoveringOrAssociatedThing :
+    (acl_information_export_label false false = false) ∧
+      acl_information_export_label false true = true := by constructor <;> rfl
+theorem acl_information_export_label_rejecting_assignment :
+    acl_information_export_label false false = false := rfl
+
+/- Reviewed on 2026-12-19. Loss is taken to be caused by the supply when the specified contravention and both causal conditions hold.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c. -/
+def acl_information_goods_deemed_cause (supplyContravenes missingRequiredInformation lossBecauseMissingInfo noLossIfComplied : Bool) : Bool :=
+  (supplyContravenes && missingRequiredInformation && lossBecauseMissingInfo && noLossIfComplied)
+theorem acl_information_goods_deemed_cause_satisfying_assignment :
+    acl_information_goods_deemed_cause true true true true = true := rfl
+theorem acl_information_goods_deemed_cause_depends_on_supplyContravenes :
+    (acl_information_goods_deemed_cause false true true true = false) ∧
+      acl_information_goods_deemed_cause true true true true = true := by constructor <;> rfl
+theorem acl_information_goods_deemed_cause_depends_on_missingRequiredInformation :
+    (acl_information_goods_deemed_cause true false true true = false) ∧
+      acl_information_goods_deemed_cause true true true true = true := by constructor <;> rfl
+theorem acl_information_goods_deemed_cause_depends_on_lossBecauseMissingInfo :
+    (acl_information_goods_deemed_cause true true false true = false) ∧
+      acl_information_goods_deemed_cause true true true true = true := by constructor <;> rfl
+theorem acl_information_goods_deemed_cause_depends_on_noLossIfComplied :
+    (acl_information_goods_deemed_cause true true true false = false) ∧
+      acl_information_goods_deemed_cause true true true true = true := by constructor <;> rfl
+theorem acl_information_goods_deemed_cause_rejecting_assignment :
+    acl_information_goods_deemed_cause false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection (1) does not apply where failure is only of a provision specified by the standard for section 137AA.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137 Supplying etc. services that do not comply with information standards / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773. -/
+def acl_information_services_exception (failedOnlySpecifiedProvision specifiedFor137AA : Bool) : Bool :=
+  (failedOnlySpecifiedProvision && specifiedFor137AA)
+theorem acl_information_services_exception_satisfying_assignment :
+    acl_information_services_exception true true = true := rfl
+theorem acl_information_services_exception_depends_on_failedOnlySpecifiedProvision :
+    (acl_information_services_exception false true = false) ∧
+      acl_information_services_exception true true = true := by constructor <;> rfl
+theorem acl_information_services_exception_depends_on_specifiedFor137AA :
+    (acl_information_services_exception true false = false) ∧
+      acl_information_services_exception true true = true := by constructor <;> rfl
+theorem acl_information_services_exception_rejecting_assignment :
+    acl_information_services_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. A person relying on subsection (1A) in proceedings bears an evidential burden.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137 Supplying etc. services that do not comply with information standards / subsection (1B).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773. -/
+def acl_information_services_burden (reliesOnException inProceedings : Bool) : Bool :=
+  (reliesOnException && inProceedings)
+theorem acl_information_services_burden_satisfying_assignment :
+    acl_information_services_burden true true = true := rfl
+theorem acl_information_services_burden_depends_on_reliesOnException :
+    (acl_information_services_burden false true = false) ∧
+      acl_information_services_burden true true = true := by constructor <;> rfl
+theorem acl_information_services_burden_depends_on_inProceedings :
+    (acl_information_services_burden true false = false) ∧
+      acl_information_services_burden true true = true := by constructor <;> rfl
+theorem acl_information_services_burden_rejecting_assignment :
+    acl_information_services_burden false false = false := rfl
+
+/- Reviewed on 2026-12-19. Trade supply is prohibited when the applicable information standard is in force and not complied with, subject to the statutory exception.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137 Supplying etc. services that do not comply with information standards / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773. -/
+def acl_information_services_supply (tradeSupply standardInForce noncompliance exception : Bool) : Bool :=
+  (tradeSupply && standardInForce && noncompliance && (!exception))
+theorem acl_information_services_supply_satisfying_assignment :
+    acl_information_services_supply true true true false = true := rfl
+theorem acl_information_services_supply_depends_on_tradeSupply :
+    (acl_information_services_supply false true true false = false) ∧
+      acl_information_services_supply true true true false = true := by constructor <;> rfl
+theorem acl_information_services_supply_depends_on_standardInForce :
+    (acl_information_services_supply true false true false = false) ∧
+      acl_information_services_supply true true true false = true := by constructor <;> rfl
+theorem acl_information_services_supply_depends_on_noncompliance :
+    (acl_information_services_supply true true false false = false) ∧
+      acl_information_services_supply true true true false = true := by constructor <;> rfl
+theorem acl_information_services_supply_depends_on_exception :
+    (acl_information_services_supply true true true false = true) ∧
+      acl_information_services_supply true true true true = false := by constructor <;> rfl
+theorem acl_information_services_supply_rejecting_assignment :
+    acl_information_services_supply false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An offer in trade or commerce is prohibited when supply is prohibited under subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137 Supplying etc. services that do not comply with information standards / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773. -/
+def acl_information_services_offer (tradeOffer supplyProhibitedUnderOne : Bool) : Bool :=
+  (tradeOffer && supplyProhibitedUnderOne)
+theorem acl_information_services_offer_satisfying_assignment :
+    acl_information_services_offer true true = true := rfl
+theorem acl_information_services_offer_depends_on_tradeOffer :
+    (acl_information_services_offer false true = false) ∧
+      acl_information_services_offer true true = true := by constructor <;> rfl
+theorem acl_information_services_offer_depends_on_supplyProhibitedUnderOne :
+    (acl_information_services_offer true false = false) ∧
+      acl_information_services_offer true true = true := by constructor <;> rfl
+theorem acl_information_services_offer_rejecting_assignment :
+    acl_information_services_offer false false = false := rfl
+
+/- Reviewed on 2026-12-19. Loss is taken to be caused by the supply when the specified contravention and both causal conditions hold.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137 Supplying etc. services that do not comply with information standards / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773. -/
+def acl_information_services_deemed_cause (supplyContravenes missingRequiredInformation lossBecauseMissingInfo noLossIfComplied : Bool) : Bool :=
+  (supplyContravenes && missingRequiredInformation && lossBecauseMissingInfo && noLossIfComplied)
+theorem acl_information_services_deemed_cause_satisfying_assignment :
+    acl_information_services_deemed_cause true true true true = true := rfl
+theorem acl_information_services_deemed_cause_depends_on_supplyContravenes :
+    (acl_information_services_deemed_cause false true true true = false) ∧
+      acl_information_services_deemed_cause true true true true = true := by constructor <;> rfl
+theorem acl_information_services_deemed_cause_depends_on_missingRequiredInformation :
+    (acl_information_services_deemed_cause true false true true = false) ∧
+      acl_information_services_deemed_cause true true true true = true := by constructor <;> rfl
+theorem acl_information_services_deemed_cause_depends_on_lossBecauseMissingInfo :
+    (acl_information_services_deemed_cause true true false true = false) ∧
+      acl_information_services_deemed_cause true true true true = true := by constructor <;> rfl
+theorem acl_information_services_deemed_cause_depends_on_noLossIfComplied :
+    (acl_information_services_deemed_cause true true true false = false) ∧
+      acl_information_services_deemed_cause true true true true = true := by constructor <;> rfl
+theorem acl_information_services_deemed_cause_rejecting_assignment :
+    acl_information_services_deemed_cause false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The listed subject matters are permitted examples and do not exhaust the standard-making power.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948. -/
+def acl_information_content_options (standard content specifiedInformation mannerForm prohibitedManner prohibitedKind meaning records provisionToPerson : Bool) : Bool :=
+  (standard && (content || specifiedInformation || mannerForm || prohibitedManner || prohibitedKind || meaning || records || provisionToPerson))
+theorem acl_information_content_options_satisfying_assignment :
+    acl_information_content_options true false false false false false false false true = true := rfl
+theorem acl_information_content_options_depends_on_standard :
+    (acl_information_content_options false false false false false false false false true = false) ∧
+      acl_information_content_options true false false false false false false false true = true := by constructor <;> rfl
+theorem acl_information_content_options_depends_on_content :
+    (acl_information_content_options true false false false false false false false false = false) ∧
+      acl_information_content_options true true false false false false false false false = true := by constructor <;> rfl
+theorem acl_information_content_options_depends_on_specifiedInformation :
+    (acl_information_content_options true false false false false false false false false = false) ∧
+      acl_information_content_options true false true false false false false false false = true := by constructor <;> rfl
+theorem acl_information_content_options_depends_on_mannerForm :
+    (acl_information_content_options true false false false false false false false false = false) ∧
+      acl_information_content_options true false false true false false false false false = true := by constructor <;> rfl
+theorem acl_information_content_options_depends_on_prohibitedManner :
+    (acl_information_content_options true false false false false false false false false = false) ∧
+      acl_information_content_options true false false false true false false false false = true := by constructor <;> rfl
+theorem acl_information_content_options_depends_on_prohibitedKind :
+    (acl_information_content_options true false false false false false false false false = false) ∧
+      acl_information_content_options true false false false false true false false false = true := by constructor <;> rfl
+theorem acl_information_content_options_depends_on_meaning :
+    (acl_information_content_options true false false false false false false false false = false) ∧
+      acl_information_content_options true false false false false false true false false = true := by constructor <;> rfl
+theorem acl_information_content_options_depends_on_records :
+    (acl_information_content_options true false false false false false false false false = false) ∧
+      acl_information_content_options true false false false false false false true false = true := by constructor <;> rfl
+theorem acl_information_content_options_depends_on_provisionToPerson :
+    (acl_information_content_options true false false false false false false false false = false) ∧
+      acl_information_content_options true false false false false false false false true = true := by constructor <;> rfl
+theorem acl_information_content_options_rejecting_assignment :
+    acl_information_content_options false false false false false false false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -22158,5 +22584,245 @@ theorem acl_reporting_liability_preserved_input_assignments_are_distinct : (bool
 theorem acl_reporting_liability_preserved_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem acl_reporting_liability_preserved_truth_table_true_count : booleanTrueCount acl_reporting_liability_preserved_truth_table = 14 := by decide
 theorem acl_reporting_liability_preserved_truth_table_false_count : booleanFalseCount acl_reporting_liability_preserved_truth_table = 2 := by decide
+
+def acl_information_standard_power_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthMinister, writtenNotice, goodsOrServicesKind] =>
+        acl_information_standard_power commonwealthMinister writtenNotice goodsOrServicesKind
+    | _ => false)
+theorem acl_information_standard_power_truth_table_row_count : acl_information_standard_power_truth_table.length = 8 := by simp [acl_information_standard_power_truth_table, booleanAssignments_length]
+theorem acl_information_standard_power_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_information_standard_power_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_information_standard_power_truth_table_true_count : booleanTrueCount acl_information_standard_power_truth_table = 1 := by decide
+theorem acl_information_standard_power_truth_table_false_count : booleanFalseCount acl_information_standard_power_truth_table = 7 := by decide
+
+def acl_information_incidental_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [informationStandard, incidentalOrRelated] =>
+        acl_information_incidental informationStandard incidentalOrRelated
+    | _ => false)
+theorem acl_information_incidental_truth_table_row_count : acl_information_incidental_truth_table.length = 4 := by simp [acl_information_incidental_truth_table, booleanAssignments_length]
+theorem acl_information_incidental_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_information_incidental_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_information_incidental_truth_table_true_count : booleanTrueCount acl_information_incidental_truth_table = 1 := by decide
+theorem acl_information_incidental_truth_table_false_count : booleanFalseCount acl_information_incidental_truth_table = 3 := by decide
+
+def acl_information_incorporation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [informationStandard, otherInstrument, fixedTime, fromTimeToTime] =>
+        acl_information_incorporation informationStandard otherInstrument fixedTime fromTimeToTime
+    | _ => false)
+theorem acl_information_incorporation_truth_table_row_count : acl_information_incorporation_truth_table.length = 16 := by simp [acl_information_incorporation_truth_table, booleanAssignments_length]
+theorem acl_information_incorporation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_information_incorporation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_information_incorporation_truth_table_true_count : booleanTrueCount acl_information_incorporation_truth_table = 3 := by decide
+theorem acl_information_incorporation_truth_table_false_count : booleanFalseCount acl_information_incorporation_truth_table = 13 := by decide
+
+def acl_information_extended_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [incorporatesUnderFour, standardsBodyApprovedOrPrepared, matterInInstrument] =>
+        acl_information_extended_scope incorporatesUnderFour standardsBodyApprovedOrPrepared matterInInstrument
+    | _ => false)
+theorem acl_information_extended_scope_truth_table_row_count : acl_information_extended_scope_truth_table.length = 8 := by simp [acl_information_extended_scope_truth_table, booleanAssignments_length]
+theorem acl_information_extended_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_information_extended_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_information_extended_scope_truth_table_true_count : booleanTrueCount acl_information_extended_scope_truth_table = 1 := by decide
+theorem acl_information_extended_scope_truth_table_false_count : booleanFalseCount acl_information_extended_scope_truth_table = 7 := by decide
+
+def acl_information_goods_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [failedOnlySpecifiedProvision, specifiedFor137AA] =>
+        acl_information_goods_exception failedOnlySpecifiedProvision specifiedFor137AA
+    | _ => false)
+theorem acl_information_goods_exception_truth_table_row_count : acl_information_goods_exception_truth_table.length = 4 := by simp [acl_information_goods_exception_truth_table, booleanAssignments_length]
+theorem acl_information_goods_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_information_goods_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_information_goods_exception_truth_table_true_count : booleanTrueCount acl_information_goods_exception_truth_table = 1 := by decide
+theorem acl_information_goods_exception_truth_table_false_count : booleanFalseCount acl_information_goods_exception_truth_table = 3 := by decide
+
+def acl_information_goods_burden_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reliesOnException, inProceedings] =>
+        acl_information_goods_burden reliesOnException inProceedings
+    | _ => false)
+theorem acl_information_goods_burden_truth_table_row_count : acl_information_goods_burden_truth_table.length = 4 := by simp [acl_information_goods_burden_truth_table, booleanAssignments_length]
+theorem acl_information_goods_burden_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_information_goods_burden_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_information_goods_burden_truth_table_true_count : booleanTrueCount acl_information_goods_burden_truth_table = 1 := by decide
+theorem acl_information_goods_burden_truth_table_false_count : booleanFalseCount acl_information_goods_burden_truth_table = 3 := by decide
+
+def acl_information_goods_supply_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, standardInForce, noncompliance, exception, intendedOutsideAustralia] =>
+        acl_information_goods_supply tradeSupply standardInForce noncompliance exception intendedOutsideAustralia
+    | _ => false)
+theorem acl_information_goods_supply_truth_table_row_count : acl_information_goods_supply_truth_table.length = 32 := by simp [acl_information_goods_supply_truth_table, booleanAssignments_length]
+theorem acl_information_goods_supply_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_information_goods_supply_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_information_goods_supply_truth_table_true_count : booleanTrueCount acl_information_goods_supply_truth_table = 1 := by decide
+theorem acl_information_goods_supply_truth_table_false_count : booleanFalseCount acl_information_goods_supply_truth_table = 31 := by decide
+
+def acl_information_goods_offer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [tradeOffer, supplyProhibitedUnderOne] =>
+        acl_information_goods_offer tradeOffer supplyProhibitedUnderOne
+    | _ => false)
+theorem acl_information_goods_offer_truth_table_row_count : acl_information_goods_offer_truth_table.length = 4 := by simp [acl_information_goods_offer_truth_table, booleanAssignments_length]
+theorem acl_information_goods_offer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_information_goods_offer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_information_goods_offer_truth_table_true_count : booleanTrueCount acl_information_goods_offer_truth_table = 1 := by decide
+theorem acl_information_goods_offer_truth_table_false_count : booleanFalseCount acl_information_goods_offer_truth_table = 3 := by decide
+
+def acl_information_goods_control_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [tradePurpose, manufacture, possessOrControl, supplyProhibitedUnderOne] =>
+        acl_information_goods_control tradePurpose manufacture possessOrControl supplyProhibitedUnderOne
+    | _ => false)
+theorem acl_information_goods_control_truth_table_row_count : acl_information_goods_control_truth_table.length = 16 := by simp [acl_information_goods_control_truth_table, booleanAssignments_length]
+theorem acl_information_goods_control_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_information_goods_control_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_information_goods_control_truth_table_true_count : booleanTrueCount acl_information_goods_control_truth_table = 3 := by decide
+theorem acl_information_goods_control_truth_table_false_count : booleanFalseCount acl_information_goods_control_truth_table = 13 := by decide
+
+def acl_information_goods_defence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [partFiveTwoProceeding, provesNotForSupply] =>
+        acl_information_goods_defence partFiveTwoProceeding provesNotForSupply
+    | _ => false)
+theorem acl_information_goods_defence_truth_table_row_count : acl_information_goods_defence_truth_table.length = 4 := by simp [acl_information_goods_defence_truth_table, booleanAssignments_length]
+theorem acl_information_goods_defence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_information_goods_defence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_information_goods_defence_truth_table_true_count : booleanTrueCount acl_information_goods_defence_truth_table = 1 := by decide
+theorem acl_information_goods_defence_truth_table_false_count : booleanFalseCount acl_information_goods_defence_truth_table = 3 := by decide
+
+def acl_information_export_presumption_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [exportStatementApplied, authorisedStatementApplied, contraryEstablished] =>
+        acl_information_export_presumption exportStatementApplied authorisedStatementApplied contraryEstablished
+    | _ => false)
+theorem acl_information_export_presumption_truth_table_row_count : acl_information_export_presumption_truth_table.length = 8 := by simp [acl_information_export_presumption_truth_table, booleanAssignments_length]
+theorem acl_information_export_presumption_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_information_export_presumption_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_information_export_presumption_truth_table_true_count : booleanTrueCount acl_information_export_presumption_truth_table = 3 := by decide
+theorem acl_information_export_presumption_truth_table_false_count : booleanFalseCount acl_information_export_presumption_truth_table = 5 := by decide
+
+def acl_information_export_exclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [intendedOutsideAustralia] =>
+        acl_information_export_exclusion intendedOutsideAustralia
+    | _ => false)
+theorem acl_information_export_exclusion_truth_table_row_count : acl_information_export_exclusion_truth_table.length = 2 := by simp [acl_information_export_exclusion_truth_table, booleanAssignments_length]
+theorem acl_information_export_exclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_information_export_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_information_export_exclusion_truth_table_true_count : booleanTrueCount acl_information_export_exclusion_truth_table = 1 := by decide
+theorem acl_information_export_exclusion_truth_table_false_count : booleanFalseCount acl_information_export_exclusion_truth_table = 1 := by decide
+
+def acl_information_export_label_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [onGoods, onCoveringOrAssociatedThing] =>
+        acl_information_export_label onGoods onCoveringOrAssociatedThing
+    | _ => false)
+theorem acl_information_export_label_truth_table_row_count : acl_information_export_label_truth_table.length = 4 := by simp [acl_information_export_label_truth_table, booleanAssignments_length]
+theorem acl_information_export_label_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_information_export_label_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_information_export_label_truth_table_true_count : booleanTrueCount acl_information_export_label_truth_table = 3 := by decide
+theorem acl_information_export_label_truth_table_false_count : booleanFalseCount acl_information_export_label_truth_table = 1 := by decide
+
+def acl_information_goods_deemed_cause_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supplyContravenes, missingRequiredInformation, lossBecauseMissingInfo, noLossIfComplied] =>
+        acl_information_goods_deemed_cause supplyContravenes missingRequiredInformation lossBecauseMissingInfo noLossIfComplied
+    | _ => false)
+theorem acl_information_goods_deemed_cause_truth_table_row_count : acl_information_goods_deemed_cause_truth_table.length = 16 := by simp [acl_information_goods_deemed_cause_truth_table, booleanAssignments_length]
+theorem acl_information_goods_deemed_cause_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_information_goods_deemed_cause_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_information_goods_deemed_cause_truth_table_true_count : booleanTrueCount acl_information_goods_deemed_cause_truth_table = 1 := by decide
+theorem acl_information_goods_deemed_cause_truth_table_false_count : booleanFalseCount acl_information_goods_deemed_cause_truth_table = 15 := by decide
+
+def acl_information_services_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [failedOnlySpecifiedProvision, specifiedFor137AA] =>
+        acl_information_services_exception failedOnlySpecifiedProvision specifiedFor137AA
+    | _ => false)
+theorem acl_information_services_exception_truth_table_row_count : acl_information_services_exception_truth_table.length = 4 := by simp [acl_information_services_exception_truth_table, booleanAssignments_length]
+theorem acl_information_services_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_information_services_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_information_services_exception_truth_table_true_count : booleanTrueCount acl_information_services_exception_truth_table = 1 := by decide
+theorem acl_information_services_exception_truth_table_false_count : booleanFalseCount acl_information_services_exception_truth_table = 3 := by decide
+
+def acl_information_services_burden_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reliesOnException, inProceedings] =>
+        acl_information_services_burden reliesOnException inProceedings
+    | _ => false)
+theorem acl_information_services_burden_truth_table_row_count : acl_information_services_burden_truth_table.length = 4 := by simp [acl_information_services_burden_truth_table, booleanAssignments_length]
+theorem acl_information_services_burden_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_information_services_burden_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_information_services_burden_truth_table_true_count : booleanTrueCount acl_information_services_burden_truth_table = 1 := by decide
+theorem acl_information_services_burden_truth_table_false_count : booleanFalseCount acl_information_services_burden_truth_table = 3 := by decide
+
+def acl_information_services_supply_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, standardInForce, noncompliance, exception] =>
+        acl_information_services_supply tradeSupply standardInForce noncompliance exception
+    | _ => false)
+theorem acl_information_services_supply_truth_table_row_count : acl_information_services_supply_truth_table.length = 16 := by simp [acl_information_services_supply_truth_table, booleanAssignments_length]
+theorem acl_information_services_supply_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_information_services_supply_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_information_services_supply_truth_table_true_count : booleanTrueCount acl_information_services_supply_truth_table = 1 := by decide
+theorem acl_information_services_supply_truth_table_false_count : booleanFalseCount acl_information_services_supply_truth_table = 15 := by decide
+
+def acl_information_services_offer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [tradeOffer, supplyProhibitedUnderOne] =>
+        acl_information_services_offer tradeOffer supplyProhibitedUnderOne
+    | _ => false)
+theorem acl_information_services_offer_truth_table_row_count : acl_information_services_offer_truth_table.length = 4 := by simp [acl_information_services_offer_truth_table, booleanAssignments_length]
+theorem acl_information_services_offer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_information_services_offer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_information_services_offer_truth_table_true_count : booleanTrueCount acl_information_services_offer_truth_table = 1 := by decide
+theorem acl_information_services_offer_truth_table_false_count : booleanFalseCount acl_information_services_offer_truth_table = 3 := by decide
+
+def acl_information_services_deemed_cause_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supplyContravenes, missingRequiredInformation, lossBecauseMissingInfo, noLossIfComplied] =>
+        acl_information_services_deemed_cause supplyContravenes missingRequiredInformation lossBecauseMissingInfo noLossIfComplied
+    | _ => false)
+theorem acl_information_services_deemed_cause_truth_table_row_count : acl_information_services_deemed_cause_truth_table.length = 16 := by simp [acl_information_services_deemed_cause_truth_table, booleanAssignments_length]
+theorem acl_information_services_deemed_cause_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_information_services_deemed_cause_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_information_services_deemed_cause_truth_table_true_count : booleanTrueCount acl_information_services_deemed_cause_truth_table = 1 := by decide
+theorem acl_information_services_deemed_cause_truth_table_false_count : booleanFalseCount acl_information_services_deemed_cause_truth_table = 15 := by decide
+
+def acl_information_content_options_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [standard, content, specifiedInformation, mannerForm, prohibitedManner, prohibitedKind, meaning, records, provisionToPerson] =>
+        acl_information_content_options standard content specifiedInformation mannerForm prohibitedManner prohibitedKind meaning records provisionToPerson
+    | _ => false)
+theorem acl_information_content_options_truth_table_row_count : acl_information_content_options_truth_table.length = 512 := by simp [acl_information_content_options_truth_table, booleanAssignments_length]
+theorem acl_information_content_options_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem acl_information_content_options_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem acl_information_content_options_truth_table_true_count : booleanTrueCount acl_information_content_options_truth_table = 255 := by decide
+theorem acl_information_content_options_truth_table_false_count : booleanFalseCount acl_information_content_options_truth_table = 257 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

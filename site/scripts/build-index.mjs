@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ACL_INFORMATION_STANDARDS.md': ['Legal models', 'Consumer information standards', 'Explore information standards and supply rules.'],
   'docs/ACL_SAFETY_REPORTING.md': ['Legal models', 'Consumer safety reporting', 'Explore safety reports, warnings and insurance rules.'],
   'docs/ACL_RECALL_DUTIES.md': ['Legal models', 'Consumer recall duties', 'Explore supplier duties and voluntary recall notices.'],
   'docs/ACL_RECALLS.md': ['Legal models', 'Consumer recalls and recognition', 'Explore recall notices and mutual recognition.'],

@@ -1,0 +1,743 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "134_4": {
+        "task": "When may a standard incorporate another instrument at a fixed time or from time to time? Name incorporation.",
+        "inputs": [
+          "information_standard",
+          "other_instrument",
+          "fixed_time",
+          "rolling_time"
+        ]
+      },
+      "136_1": {
+        "task": "Evaluate all five conditions for the goods supply prohibition: trade supply, standard in force, noncompliance, no specified exception and no intended overseas use. Name goods_supply.",
+        "inputs": [
+          "trade_supply",
+          "standard_in_force",
+          "noncompliance",
+          "specified_exception",
+          "intended_overseas"
+        ]
+      },
+      "136_6": {
+        "task": "When does the rebuttable export presumption apply? Name export_presumption.",
+        "inputs": [
+          "export_label",
+          "authorised_label",
+          "contrary_established"
+        ]
+      },
+      "137_1": {
+        "task": "Evaluate all four conditions for the services supply prohibition: trade supply, standard in force, noncompliance and no specified exception. Name services_supply.",
+        "inputs": [
+          "trade_supply",
+          "standard_in_force",
+          "noncompliance",
+          "specified_exception"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "134_4": {
+      "binding": {
+        "section": "134",
+        "focus": "4",
+        "start": 1317,
+        "end": 1645,
+        "sha256": "6f0ff19b5b508c7043c8644e71b1858578bfbf4c2a465b21cca280fcaa742306"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3510.62,
+            "prompt_sha256": "0226214781777115ae5741a76f46bb4d085ee2ce8260c438799300002aeec5d5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 363,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 131298346,
+            "input_vocabulary": [
+              "information_standard",
+              "other_instrument",
+              "fixed_time",
+              "rolling_time"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "incorporation",
+        "meaning": "true means the standard incorporates another instrument at a fixed time or from time to time",
+        "inputs": [
+          "information_standard",
+          "other_instrument",
+          "fixed_time",
+          "rolling_time"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "information_standard",
+              "value": true
+            },
+            {
+              "input": "other_instrument",
+              "value": true
+            },
+            {
+              "input": "fixed_time",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "information_standard",
+              "value": true
+            },
+            {
+              "input": "other_instrument",
+              "value": true
+            },
+            {
+              "input": "rolling_time",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the condition of applying, adopting or incorporating with or without modification is not modeled",
+          "the matter in relation to which the standard makes provision is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "information_standard"
+              },
+              {
+                "var": "other_instrument"
+              },
+              {
+                "var": "fixed_time"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "information_standard"
+              },
+              {
+                "var": "other_instrument"
+              },
+              {
+                "var": "rolling_time"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 327,
+        "sha256": "922dad255550114139e5065889a370dfdbe11179ac5fe9046b00a9124e82bd4d",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_incorporation (arg_information_standard arg_other_instrument arg_fixed_time arg_rolling_time : Bool) : Bool :=\n  ((arg_information_standard && arg_other_instrument && arg_fixed_time) || (arg_information_standard && arg_other_instrument && arg_rolling_time))\ntheorem candidate_incorporation_has_true_case : candidate_incorporation true true false true = true := by decide\ntheorem candidate_incorporation_has_false_case : candidate_incorporation false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "136_1": {
+      "binding": {
+        "section": "136",
+        "focus": "1",
+        "start": 71,
+        "end": 355,
+        "sha256": "c8b11fba3e59d3b738b54ee6727d514b190aca2cb66a2fc316376632d5d47d6c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1684.71,
+            "prompt_sha256": "6346c5c95b32d5585cbdbe1839c26565209f47ef5a3c7735e9fceb34815321b1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 374,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 134516230,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliance",
+              "specified_exception",
+              "intended_overseas"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_supply",
+            "meaning": "true means trade supply of goods is prohibited",
+            "inputs": [
+              "standard_in_force",
+              "noncompliance",
+              "specified_exception"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "noncompliance",
+                  "value": true
+                },
+                {
+                  "input": "specified_exception",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "intended_overseas is not modeled",
+              "the note about pecuniary penalties is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1879.34,
+            "prompt_sha256": "41e0d7236be604de4bd20535e5ce02a06aa8df685b9c02f6619efc3fd1b4fb4d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 514,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 133,
+            "load_duration_ns": 135547377,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliance",
+              "specified_exception",
+              "intended_overseas"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_supply",
+            "meaning": "true means trade supply of goods is prohibited",
+            "inputs": [
+              "standard_in_force",
+              "noncompliance",
+              "specified_exception",
+              "intended_overseas"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "noncompliance",
+                  "value": true
+                },
+                {
+                  "input": "specified_exception",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "intended_overseas",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the note about pecuniary penalties is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2661.47,
+            "prompt_sha256": "b599b35bbc877cd305d6c3d83479540d9c318c8ffce787988a289f62e5c73a1f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 429,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 214,
+            "load_duration_ns": 135531350,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliance",
+              "specified_exception",
+              "intended_overseas"
+            ]
+          }
+        }
+      ],
+      "prior_configuration": {
+        "task": "When is trade supply of goods prohibited, accounting for the specified exception and overseas use? Name goods_supply.",
+        "inputs": [
+          "trade_supply",
+          "standard_in_force",
+          "noncompliance",
+          "specified_exception",
+          "intended_overseas"
+        ]
+      },
+      "candidate": {
+        "name": "goods_supply",
+        "meaning": "true means all five conditions are met for the goods supply prohibition",
+        "inputs": [
+          "trade_supply",
+          "standard_in_force",
+          "noncompliance",
+          "specified_exception",
+          "intended_overseas"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "standard_in_force",
+              "value": true
+            },
+            {
+              "input": "noncompliance",
+              "value": true
+            },
+            {
+              "input": "specified_exception",
+              "value": false
+            },
+            {
+              "input": "intended_overseas",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the 'note' about pecuniary penalties",
+          "does not model the legal consequences of contravention",
+          "does not model the scope of 'in trade or commerce'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_supply"
+          },
+          {
+            "var": "standard_in_force"
+          },
+          {
+            "var": "noncompliance"
+          },
+          {
+            "not": {
+              "var": "specified_exception"
+            }
+          },
+          {
+            "not": {
+              "var": "intended_overseas"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 202,
+        "sha256": "528b64b82e2995a01f89602e491aeaeaeb482f0459c788f29f7d08f6da6dedd2",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_goods_supply (arg_trade_supply arg_standard_in_force arg_noncompliance arg_specified_exception arg_intended_overseas : Bool) : Bool :=\n  (arg_trade_supply && arg_standard_in_force && arg_noncompliance && (!arg_specified_exception) && (!arg_intended_overseas))\ntheorem candidate_goods_supply_has_true_case : candidate_goods_supply true true true false false = true := by decide\ntheorem candidate_goods_supply_has_false_case : candidate_goods_supply false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "136_6": {
+      "binding": {
+        "section": "136",
+        "focus": "6",
+        "start": 1462,
+        "end": 1893,
+        "sha256": "ef01d45b9f4c3dc75563da2a778c35e16ce9f302bd6b26a856b8603d5bfa426b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2257.38,
+            "prompt_sha256": "1060c18fb0eaee40eaff30b9b18020b4ac1181bb36261022e19732a3d80a781e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 377,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 132013806,
+            "input_vocabulary": [
+              "export_label",
+              "authorised_label",
+              "contrary_established"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "export_presumption",
+        "meaning": "true means the rebuttable export presumption applies",
+        "inputs": [
+          "export_label",
+          "authorised_label",
+          "contrary_established"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "export_label",
+              "value": true
+            },
+            {
+              "input": "authorised_label",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "contrary_established",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the regulatory framework for authorised words",
+          "does not model the legal burden of proof for establishing the contrary",
+          "does not model the specific regulatory context of subsection 6"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "export_label"
+              },
+              {
+                "var": "authorised_label"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "contrary_established"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 430,
+        "sha256": "b98f90029bce78c57c11efc80d94044ad860eb3bd8180cbc199911550e123cd0",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_export_presumption (arg_export_label arg_authorised_label arg_contrary_established : Bool) : Bool :=\n  ((arg_export_label && arg_authorised_label) || (!arg_contrary_established))\ntheorem candidate_export_presumption_has_true_case : candidate_export_presumption false false false = true := by decide\ntheorem candidate_export_presumption_has_false_case : candidate_export_presumption false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "137_1": {
+      "binding": {
+        "section": "137",
+        "focus": "1",
+        "start": 74,
+        "end": 364,
+        "sha256": "279f39560d4dcb695e938e7ad238b050906d2a6b8b210851b16cb6333780fbf1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2228.76,
+            "prompt_sha256": "49da457a50518f1548372cf0187b11b4368ff44e68f28da55587d8bfc033ac6d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 366,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 133315968,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliance",
+              "specified_exception"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "services_supply",
+            "meaning": "true means trade supply of services is prohibited",
+            "inputs": [
+              "standard_in_force",
+              "noncompliance",
+              "specified_exception"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "noncompliance",
+                  "value": true
+                },
+                {
+                  "input": "specified_exception",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the absence of a specified exception does not guarantee prohibition",
+              "the presence of a specified exception does not guarantee exemption",
+              "the interpretation of 'in trade or commerce' is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2172.85,
+            "prompt_sha256": "78911fe5913e3e920065d7179cd9f640d4e075f6d46ff82c98543448dd39eeb7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 522,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 137627528,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliance",
+              "specified_exception"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "services_supply",
+            "meaning": "true means trade supply of services is prohibited",
+            "inputs": [
+              "standard_in_force",
+              "noncompliance",
+              "specified_exception"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "noncompliance",
+                  "value": true
+                },
+                {
+                  "input": "specified_exception",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the absence of a specified exception does not guarantee prohibition",
+              "the presence of a specified exception does not guarantee exemption",
+              "the interpretation of 'in trade or commerce' is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2077.34,
+            "prompt_sha256": "b886bc20b7b40906b40a7038c2451cc4d1d1c9f5994af8cf81fc61145dee5304",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 414,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 135462109,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliance",
+              "specified_exception"
+            ]
+          }
+        }
+      ],
+      "prior_configuration": {
+        "task": "When is trade supply of services prohibited, accounting for the specified exception? Name services_supply.",
+        "inputs": [
+          "trade_supply",
+          "standard_in_force",
+          "noncompliance",
+          "specified_exception"
+        ]
+      },
+      "candidate": {
+        "name": "services_supply",
+        "meaning": "true means the person is prohibited from supplying services of a particular kind under subsection 1(1) of section 137.",
+        "inputs": [
+          "trade_supply",
+          "standard_in_force",
+          "noncompliance",
+          "specified_exception"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "standard_in_force",
+              "value": true
+            },
+            {
+              "input": "noncompliance",
+              "value": true
+            },
+            {
+              "input": "specified_exception",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the 'note' about pecuniary penalties.",
+          "Does not model the exact phrasing of 'supply services of a particular kind'."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_supply"
+          },
+          {
+            "var": "standard_in_force"
+          },
+          {
+            "var": "noncompliance"
+          },
+          {
+            "not": {
+              "var": "specified_exception"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 208,
+        "sha256": "2631ffaa63816c7aaed379c4141cc58a8200cc1fe2bb960229c32ef3391f6697",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_services_supply (arg_trade_supply arg_standard_in_force arg_noncompliance arg_specified_exception : Bool) : Bool :=\n  (arg_trade_supply && arg_standard_in_force && arg_noncompliance && (!arg_specified_exception))\ntheorem candidate_services_supply_has_true_case : candidate_services_supply true true true false = true := by decide\ntheorem candidate_services_supply_has_false_case : candidate_services_supply false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  },
+  "configuration_history": [
+    {
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "model": "qwen3:8b",
+      "jobs": {
+        "134_4": {
+          "task": "When may a standard incorporate another instrument at a fixed time or from time to time? Name incorporation.",
+          "inputs": [
+            "information_standard",
+            "other_instrument",
+            "fixed_time",
+            "rolling_time"
+          ]
+        },
+        "136_1": {
+          "task": "When is trade supply of goods prohibited, accounting for the specified exception and overseas use? Name goods_supply.",
+          "inputs": [
+            "trade_supply",
+            "standard_in_force",
+            "noncompliance",
+            "specified_exception",
+            "intended_overseas"
+          ]
+        },
+        "136_6": {
+          "task": "When does the rebuttable export presumption apply? Name export_presumption.",
+          "inputs": [
+            "export_label",
+            "authorised_label",
+            "contrary_established"
+          ]
+        },
+        "137_1": {
+          "task": "When is trade supply of services prohibited, accounting for the specified exception? Name services_supply.",
+          "inputs": [
+            "trade_supply",
+            "standard_in_force",
+            "noncompliance",
+            "specified_exception"
+          ]
+        }
+      }
+    }
+  ]
+}

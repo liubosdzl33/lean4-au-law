@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "00250197ab5b5e144d6fa869b81b42cb1674640afd0dcc1eb226ee20ab699beb",
+  "scenarios_sha256": "af49246cfc7f803dd2c785ef4f6faed681e11910f643c65b0816de896c83d45f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -33010,6 +33010,153 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "133",
           "sha256": "002df191fe59f51d067b5a0a851e9295c31a161d4652d00ec889f13ead68ba82"
+        }
+      ]
+    },
+    {
+      "id": "acl-information-goods-exception",
+      "interpretation": "The specified failure exception excludes the goods supply bar.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_information_goods_supply",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "136",
+          "sha256": "1c868e257c4d83e10eaf31e5745412e15191af03c557b8d908dec3bf06eccf9a"
+        }
+      ]
+    },
+    {
+      "id": "acl-information-services-exception",
+      "interpretation": "The specified failure exception excludes the services supply bar.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_information_services_supply",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "137",
+          "sha256": "6e5e5069586cb2abd6e3d968983933c797e636944f5361e5c1c3019b2846c1f7"
+        }
+      ]
+    },
+    {
+      "id": "acl-information-goods-overseas",
+      "interpretation": "Goods intended for use outside Australia fall outside section 136(1).",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_information_goods_supply",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "136",
+          "sha256": "1c868e257c4d83e10eaf31e5745412e15191af03c557b8d908dec3bf06eccf9a"
+        }
+      ]
+    },
+    {
+      "id": "acl-information-services-overseas-distinction",
+      "interpretation": "Section 137 does not contain the goods overseas-use exclusion.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 2,
+      "barred": 16,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "trade": true,
+          "force": true,
+          "failure": true,
+          "exception": false,
+          "outside": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_information_services_supply",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "137",
+          "sha256": "6e5e5069586cb2abd6e3d968983933c797e636944f5361e5c1c3019b2846c1f7"
+        }
+      ]
+    },
+    {
+      "id": "acl-information-goods-offer-exception",
+      "interpretation": "The offer bar depends on the subsection (1) supply bar.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_information_goods_offer",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "136",
+          "sha256": "842ea87ddae441063e4e686807b8b172ce18559430535f2bf0b9fc1ed63f4ce0"
+        },
+        {
+          "id": "acl_information_goods_supply",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "136",
+          "sha256": "1c868e257c4d83e10eaf31e5745412e15191af03c557b8d908dec3bf06eccf9a"
+        }
+      ]
+    },
+    {
+      "id": "acl-information-export-rebuttal",
+      "interpretation": "The export presumption does not apply when the contrary is established.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_information_export_presumption",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "136",
+          "sha256": "62bbf056895f2c38128337727e49af20a7abd165c85e04db3c4c05a5363d6739"
+        }
+      ]
+    },
+    {
+      "id": "acl-information-causation-counterfactual",
+      "interpretation": "Deemed causation requires that the loss would not have occurred with compliance.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_information_goods_deemed_cause",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "136",
+          "sha256": "2b2994efa965497e0cd82ec6fda6aeaaacba1fbdf68806e3e47e3ca5cd287559"
         }
       ]
     }

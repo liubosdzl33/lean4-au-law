@@ -226613,6 +226613,638 @@
       "excerpt_sha256": "9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 6 — Miscellaneous / section 133 Liability under a contract of insurance"
+    },
+    {
+      "id": "acl_information_standard_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth Minister may make an information standard by written notice for goods or services of a particular kind.",
+      "boolean_inputs": [
+        "commonwealthMinister",
+        "writtenNotice",
+        "goodsOrServicesKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "goodsOrServicesKind"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "134",
+      "provision_key": "v3:21860f7149f0ddb446290d9df24bd2c6e9b0b25d1f93885a5a4f9d9157c0d343",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (1)"
+    },
+    {
+      "id": "acl_information_incidental",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A standard may also deal with matters incidental or related to provision of information.",
+      "boolean_inputs": [
+        "informationStandard",
+        "incidentalOrRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationStandard"
+          },
+          {
+            "var": "incidentalOrRelated"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "134",
+      "provision_key": "v3:21860f7149f0ddb446290d9df24bd2c6e9b0b25d1f93885a5a4f9d9157c0d343",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (3)"
+    },
+    {
+      "id": "acl_information_incorporation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A standard may incorporate another instrument or writing at a fixed time or from time to time, with or without modification.",
+      "boolean_inputs": [
+        "informationStandard",
+        "otherInstrument",
+        "fixedTime",
+        "fromTimeToTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationStandard"
+          },
+          {
+            "var": "otherInstrument"
+          },
+          {
+            "or": [
+              {
+                "var": "fixedTime"
+              },
+              {
+                "var": "fromTimeToTime"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "134",
+      "provision_key": "v3:21860f7149f0ddb446290d9df24bd2c6e9b0b25d1f93885a5a4f9d9157c0d343",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (4)"
+    },
+    {
+      "id": "acl_information_extended_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Further provision may deal with matters in an incorporated instrument prepared or approved by an Australian or international standards body.",
+      "boolean_inputs": [
+        "incorporatesUnderFour",
+        "standardsBodyApprovedOrPrepared",
+        "matterInInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incorporatesUnderFour"
+          },
+          {
+            "var": "standardsBodyApprovedOrPrepared"
+          },
+          {
+            "var": "matterInInstrument"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "134",
+      "provision_key": "v3:21860f7149f0ddb446290d9df24bd2c6e9b0b25d1f93885a5a4f9d9157c0d343",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (5)"
+    },
+    {
+      "id": "acl_information_goods_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not apply where failure is only of a provision specified by the standard for section 137AA.",
+      "boolean_inputs": [
+        "failedOnlySpecifiedProvision",
+        "specifiedFor137AA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failedOnlySpecifiedProvision"
+          },
+          {
+            "var": "specifiedFor137AA"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "extractor_version": 5,
+      "excerpt_sha256": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (1A)"
+    },
+    {
+      "id": "acl_information_goods_burden",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person relying on subsection (1A) in proceedings bears an evidential burden.",
+      "boolean_inputs": [
+        "reliesOnException",
+        "inProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reliesOnException"
+          },
+          {
+            "var": "inProceedings"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "extractor_version": 5,
+      "excerpt_sha256": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (1B)"
+    },
+    {
+      "id": "acl_information_goods_supply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trade supply is prohibited when the applicable information standard is in force and not complied with, subject to the statutory exception and the intended overseas use exclusion.",
+      "boolean_inputs": [
+        "tradeSupply",
+        "standardInForce",
+        "noncompliance",
+        "exception",
+        "intendedOutsideAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "tradeSupply"
+              },
+              {
+                "var": "standardInForce"
+              },
+              {
+                "var": "noncompliance"
+              },
+              {
+                "not": {
+                  "var": "exception"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "intendedOutsideAustralia"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "extractor_version": 5,
+      "excerpt_sha256": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (1)"
+    },
+    {
+      "id": "acl_information_goods_offer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offer in trade or commerce is prohibited when supply is prohibited under subsection (1).",
+      "boolean_inputs": [
+        "tradeOffer",
+        "supplyProhibitedUnderOne"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOffer"
+          },
+          {
+            "var": "supplyProhibitedUnderOne"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "extractor_version": 5,
+      "excerpt_sha256": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (2)"
+    },
+    {
+      "id": "acl_information_goods_control",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Manufacture, possession or control in or for trade is prohibited for goods whose supply is prohibited under subsection (1).",
+      "boolean_inputs": [
+        "tradePurpose",
+        "manufacture",
+        "possessOrControl",
+        "supplyProhibitedUnderOne"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradePurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "manufacture"
+              },
+              {
+                "var": "possessOrControl"
+              }
+            ]
+          },
+          {
+            "var": "supplyProhibitedUnderOne"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "extractor_version": 5,
+      "excerpt_sha256": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (3)"
+    },
+    {
+      "id": "acl_information_goods_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In a Part 5-2 proceeding concerning subsection (3), proof that the conduct was not for supply is a defence.",
+      "boolean_inputs": [
+        "partFiveTwoProceeding",
+        "provesNotForSupply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partFiveTwoProceeding"
+          },
+          {
+            "var": "provesNotForSupply"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "extractor_version": 5,
+      "excerpt_sha256": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (4)"
+    },
+    {
+      "id": "acl_information_export_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An applied export-only or authorised statement creates a rebuttable presumption of intended overseas use.",
+      "boolean_inputs": [
+        "exportStatementApplied",
+        "authorisedStatementApplied",
+        "contraryEstablished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "exportStatementApplied"
+              },
+              {
+                "var": "authorisedStatementApplied"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "contraryEstablished"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "extractor_version": 5,
+      "excerpt_sha256": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (6)"
+    },
+    {
+      "id": "acl_information_export_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1), (2) and (3) do not apply to goods intended to be used outside Australia.",
+      "boolean_inputs": [
+        "intendedOutsideAustralia"
+      ],
+      "formula": {
+        "var": "intendedOutsideAustralia"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "extractor_version": 5,
+      "excerpt_sha256": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (5)"
+    },
+    {
+      "id": "acl_information_export_label",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A statement can be applied to goods or to a covering, label, reel or thing supplied with them.",
+      "boolean_inputs": [
+        "onGoods",
+        "onCoveringOrAssociatedThing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "onGoods"
+          },
+          {
+            "var": "onCoveringOrAssociatedThing"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "extractor_version": 5,
+      "excerpt_sha256": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (7)"
+    },
+    {
+      "id": "acl_information_goods_deemed_cause",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Loss is taken to be caused by the supply when the specified contravention and both causal conditions hold.",
+      "boolean_inputs": [
+        "supplyContravenes",
+        "missingRequiredInformation",
+        "lossBecauseMissingInfo",
+        "noLossIfComplied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyContravenes"
+          },
+          {
+            "var": "missingRequiredInformation"
+          },
+          {
+            "var": "lossBecauseMissingInfo"
+          },
+          {
+            "var": "noLossIfComplied"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "136",
+      "provision_key": "v3:128cbda80f5f60a1f3b3c7f73df67dbe5815df53bea345bffd709e93ae826a76",
+      "extractor_version": 5,
+      "excerpt_sha256": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 136 Supplying etc. goods that do not comply with information standards / subsection (8)"
+    },
+    {
+      "id": "acl_information_services_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not apply where failure is only of a provision specified by the standard for section 137AA.",
+      "boolean_inputs": [
+        "failedOnlySpecifiedProvision",
+        "specifiedFor137AA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failedOnlySpecifiedProvision"
+          },
+          {
+            "var": "specifiedFor137AA"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137",
+      "provision_key": "v3:63a12b9f85c8de5f2c05d7d888e53dab7634df95008e473ce1044460d00d69da",
+      "extractor_version": 5,
+      "excerpt_sha256": "06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137 Supplying etc. services that do not comply with information standards / subsection (1A)"
+    },
+    {
+      "id": "acl_information_services_burden",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person relying on subsection (1A) in proceedings bears an evidential burden.",
+      "boolean_inputs": [
+        "reliesOnException",
+        "inProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reliesOnException"
+          },
+          {
+            "var": "inProceedings"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137",
+      "provision_key": "v3:63a12b9f85c8de5f2c05d7d888e53dab7634df95008e473ce1044460d00d69da",
+      "extractor_version": 5,
+      "excerpt_sha256": "06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137 Supplying etc. services that do not comply with information standards / subsection (1B)"
+    },
+    {
+      "id": "acl_information_services_supply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trade supply is prohibited when the applicable information standard is in force and not complied with, subject to the statutory exception.",
+      "boolean_inputs": [
+        "tradeSupply",
+        "standardInForce",
+        "noncompliance",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "noncompliance"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137",
+      "provision_key": "v3:63a12b9f85c8de5f2c05d7d888e53dab7634df95008e473ce1044460d00d69da",
+      "extractor_version": 5,
+      "excerpt_sha256": "06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137 Supplying etc. services that do not comply with information standards / subsection (1)"
+    },
+    {
+      "id": "acl_information_services_offer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offer in trade or commerce is prohibited when supply is prohibited under subsection (1).",
+      "boolean_inputs": [
+        "tradeOffer",
+        "supplyProhibitedUnderOne"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOffer"
+          },
+          {
+            "var": "supplyProhibitedUnderOne"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137",
+      "provision_key": "v3:63a12b9f85c8de5f2c05d7d888e53dab7634df95008e473ce1044460d00d69da",
+      "extractor_version": 5,
+      "excerpt_sha256": "06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137 Supplying etc. services that do not comply with information standards / subsection (2)"
+    },
+    {
+      "id": "acl_information_services_deemed_cause",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Loss is taken to be caused by the supply when the specified contravention and both causal conditions hold.",
+      "boolean_inputs": [
+        "supplyContravenes",
+        "missingRequiredInformation",
+        "lossBecauseMissingInfo",
+        "noLossIfComplied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyContravenes"
+          },
+          {
+            "var": "missingRequiredInformation"
+          },
+          {
+            "var": "lossBecauseMissingInfo"
+          },
+          {
+            "var": "noLossIfComplied"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137",
+      "provision_key": "v3:63a12b9f85c8de5f2c05d7d888e53dab7634df95008e473ce1044460d00d69da",
+      "extractor_version": 5,
+      "excerpt_sha256": "06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137 Supplying etc. services that do not comply with information standards / subsection (3)"
+    },
+    {
+      "id": "acl_information_content_options",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed subject matters are permitted examples and do not exhaust the standard-making power.",
+      "boolean_inputs": [
+        "standard",
+        "content",
+        "specifiedInformation",
+        "mannerForm",
+        "prohibitedManner",
+        "prohibitedKind",
+        "meaning",
+        "records",
+        "provisionToPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standard"
+          },
+          {
+            "or": [
+              {
+                "var": "content"
+              },
+              {
+                "var": "specifiedInformation"
+              },
+              {
+                "var": "mannerForm"
+              },
+              {
+                "var": "prohibitedManner"
+              },
+              {
+                "var": "prohibitedKind"
+              },
+              {
+                "var": "meaning"
+              },
+              {
+                "var": "records"
+              },
+              {
+                "var": "provisionToPerson"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "134",
+      "provision_key": "v3:21860f7149f0ddb446290d9df24bd2c6e9b0b25d1f93885a5a4f9d9157c0d343",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (2)"
     }
   ]
 }

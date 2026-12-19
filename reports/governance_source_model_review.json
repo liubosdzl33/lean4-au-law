@@ -1,0 +1,26 @@
+{
+  "config": {
+    "version": 1,
+    "model": "qwen3:8b",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "selection_sha256": "b78a2edd5ec30ca7b92992d458234470854cb45f7907b185656ce1af4e6e00fe"
+  },
+  "model_digest_observed_after": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "selected": 5,
+  "recorded": 5,
+  "failed": 0,
+  "verdicts": {
+    "consistent_as_scoped": 0,
+    "missing_condition": 5,
+    "unsupported_condition": 0,
+    "scope_mismatch": 0,
+    "uncertain": 0
+  },
+  "usage": {
+    "attempts_with_usage": 5,
+    "prompt_tokens": 8885,
+    "generated_tokens": 720,
+    "elapsed_ms": 10388.42
+  },
+  "limits": "Local model review is unverified. Source and model symbols are checked for presence only. No rule is approved."
+}

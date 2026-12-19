@@ -27,6 +27,9 @@ The [generated Crown rules](../docs/GENERATED_CROWN_RULES.md) distinguish
 prosecution protection, authority exceptions and preserved penalty findings.
 The [generated commencement rules](../docs/GENERATED_COMMENCEMENT_RULES.md)
 separate fixed dates from supplied proclamation and assent dates.
+The [aged care and bankruptcy checks](../docs/AGED_CARE_GOVERNANCE_AND_BANKRUPTCY.md)
+cover selected exclusions, prescribed incident overrides and State-law saving
+conditions. They depend on supplied legal classifications.
 
 The [GST adjustments report](gst_adjustments_conflicts.md) checks adjustment directions, bad debts and transitions.
 The [GST returns and payments report](gst_returns_payments_conflicts.md) checks deadlines and refund routes.

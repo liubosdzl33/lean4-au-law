@@ -1,0 +1,22 @@
+{
+  "source_key": "bankruptcy-act-1966",
+  "version_id": "C2026C00215",
+  "source_sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
+  "source_url": "https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/BankruptcyApplication.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "7": {
+      "locator": "Part IB — Application of Act / section 7 Application of Act",
+      "provision_key": "v3:03614207bee8ba2f0dc34ac98fca534c15a84be5866381b5131bc17b01047e32",
+      "text": "7 Application of Act\n(1) This Act extends to debtors being persons who are not Australian citizens and persons who have privilege of Parliament.\n(1A) This Act applies to debtors whether or not they have attained the age of 18 years.\n(2) A sequestration order shall not be made against, nor a debtor’s petition presented by:\n(a) a corporation; or\n(b) a partnership or association registered under a law of the Commonwealth, of a State or of a Territory, that provides for the winding up of a partnership or association registered under that law.\n(3) This Act applies, with any modifications prescribed by the regulations, in relation to limited partnerships as if they were ordinary partnerships and, upon all the general partners of a limited partnership becoming bankrupt, the assets of the limited partnership shall vest in the trustee.",
+      "text_sha256": "13571d279a016e6b0dff49bbaa7bc80b4c44455907a39ec86411119debb0b39d"
+    },
+    "9": {
+      "locator": "Part IB — Application of Act / section 9 Laws of States and Territories not affected by Act",
+      "provision_key": "v3:4a29c99507900466bcac6a8bbe5ab5aa826f8eb8466c8e0b9b6509ee2c298adc",
+      "text": "9 Laws of States and Territories not affected by Act\n(1) This Act does not affect a law of a State or Territory relating to matters not dealt with expressly or by necessary implication in this Act.",
+      "text_sha256": "81feeca60370e9102aef38f3db8f93fc7c4b9d2224a6cbfc658afc0b4b07a8a4"
+    }
+  }
+}

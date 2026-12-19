@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check source bindings and Lean proofs for selected preliminary models."""
+"""Check source bindings and Lean proofs for selected models."""
 import argparse
 import json
 import subprocess
@@ -19,6 +19,9 @@ PINS = (
     ("data/superannuation_authority_source.json",
      "data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json"),
     ("data/fair_work_crown_source.json", "data/manifest_reviewed_rules.json"),
+    ("data/aged_care_governance_source.json", "data/campaign_manifests/aged-care-act-2024-C2026C00490.json"),
+    ("data/bankruptcy_application_source.json",
+     "data/campaign_manifests/bankruptcy-act-1966-C2026C00215.json"),
 )
 
 
@@ -52,7 +55,7 @@ def check(*, verify_source=False, verify_lean=False):
         subprocess.run(["lake", "build", "LeanAuLaw.Commonwealth.PreliminaryCrown"], cwd=ROOT, check=True, timeout=120)
     for pin, manifest in PINS:
         check_pin(pin, manifest, verify_source=verify_source, verify_lean=verify_lean)
-    print(f"PASS: {len(PINS)} preliminary model source bindings")
+    print(f"PASS: {len(PINS)} model source bindings")
 
 
 def main():

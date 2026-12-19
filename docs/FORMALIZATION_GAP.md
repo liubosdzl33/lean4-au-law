@@ -1,5 +1,21 @@
 # Formalization gap in the pinned Commonwealth manifest
 
+## Current version reconciliation
+
+The [20 December version reconciliation](../reports/campaign_federal_version_reconciliation_20261220.json)
+compares 51 campaign pins with the [compressed Federal Register metadata snapshot](../data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-20.json.gz).
+It records 44 registered-version matches and seven different versions.
+Some older pins have a newer pin elsewhere in the campaign. A missing
+registered ID in the snapshot requires further verification. The snapshot
+contains version metadata, including instruments, and does not establish
+textual or legal coverage.
+
+```sh
+python3 -m tools.reconcile_formalization_inventory \
+  --snapshot data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-20.json.gz \
+  --output reports/campaign_federal_version_reconciliation_20261220.json --check
+```
+
 The [offline audit](../reports/formalization_gap.json) compares full normalized
 source headings with the reviewed-rule ledger. It verifies cached source
 hashes and matches section text hashes and labels. For version 5 rules it also

@@ -43,6 +43,7 @@ jobs:
           python3 tools/build_law_index.py --check
           python3 -m tools.build_national_index_coverage --check
           python3 -m tools.build_federal_discovery_queue --check
+          python3 -m tools.reconcile_formalization_inventory --snapshot data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-20.json.gz --output reports/campaign_federal_version_reconciliation_20261220.json --check
       - name: Check saved benchmark evidence
         run: |
           python3 -m tools.review_benchmark_fidelity --check

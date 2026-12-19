@@ -6,6 +6,7 @@ text coverage, legal force for a particular date, or correctness of a Lean model
 """
 import argparse
 from collections import Counter, defaultdict
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -61,17 +62,21 @@ def build_report(snapshot, sources, snapshot_hash):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--snapshot", type=Path, default=SNAPSHOT)
+    p.add_argument("--output", type=Path, default=OUT)
     p.add_argument("--check", action="store_true")
     args = p.parse_args()
-    raw = SNAPSHOT.read_bytes()
+    raw = args.snapshot.read_bytes()
+    if args.snapshot.suffix == ".gz":
+        raw = gzip.decompress(raw)
     snapshot = json.loads(raw)
     sources = [s for _, s in discover([DEFAULT_MANIFEST, *sorted(DEFAULT_INBOX.glob("*.json"))])]
     report = build_report(snapshot, sources, sha256(raw).hexdigest())
     if args.check:
-        if json.loads(OUT.read_text()) != report:
+        if json.loads(args.output.read_text()) != report:
             raise ValueError("campaign inventory reconciliation differs")
     else:
-        OUT.write_text(json.dumps(report, indent=2) + "\n")
+        args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(f"PASS: {len(sources)} campaign pins reconciled against federal metadata")
 
 

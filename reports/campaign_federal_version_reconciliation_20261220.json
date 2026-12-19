@@ -1,0 +1,708 @@
+{
+  "snapshot_sha256": "11eefe4321b60603c8cae77b618e987ba58cb3e3252ff52f47362f6258c56b68",
+  "snapshot_date": "2026-12-20",
+  "inventory_records": 51741,
+  "campaign_pins": 51,
+  "status_counts": {
+    "different_version": 7,
+    "registered_version_match": 44
+  },
+  "duplicate_series": {
+    "C2004A00818": [
+      {
+        "source_key": "corporations-act-2001",
+        "version_id": "C2026C00545"
+      },
+      {
+        "source_key": "corporations-act-2001",
+        "version_id": "C2026C00553"
+      }
+    ],
+    "C2004A04868": [
+      {
+        "source_key": "criminal-code-act-1995",
+        "version_id": "C2026C00538"
+      },
+      {
+        "source_key": "criminal-code-act-1995",
+        "version_id": "C2026C00550"
+      }
+    ],
+    "C2004A05138": [
+      {
+        "source_key": "income-tax-assessment-act-1997",
+        "version_id": "C2026C00471"
+      },
+      {
+        "source_key": "income-tax-assessment-act-1997",
+        "version_id": "C2026C00558"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_key": "a-new-tax-system-family-assistance-act-1999",
+      "series_id": "C2004A00490",
+      "pinned_version": "C2026C00559",
+      "pinned_date": "2026-12-18",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00559",
+          "start": "2026-12-18T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "a-new-tax-system-family-assistance-administration-act-1999",
+      "series_id": "C2004A00491",
+      "pinned_version": "C2026C00541",
+      "pinned_date": "2026-11-27",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00541",
+          "start": "2026-11-27T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "acts-interpretation-act-1901",
+      "series_id": "C1901A00002",
+      "pinned_version": "C2026C00117",
+      "pinned_date": "2026-03-28",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00117",
+          "start": "2026-03-28T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "administrative-decisions-judicial-review-act-1977",
+      "series_id": "C2004A01697",
+      "pinned_version": "C2026C00448",
+      "pinned_date": "2026-09-29",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00448",
+          "start": "2026-09-29T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "administrative-review-tribunal-act-2024",
+      "series_id": "C2024A00040",
+      "pinned_version": "C2026C00529",
+      "pinned_date": "2026-11-27",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00529",
+          "start": "2026-11-27T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "aged-care-act-2024",
+      "series_id": "C2024A00104",
+      "pinned_version": "C2026C00490",
+      "pinned_date": "2026-10-31",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00490",
+          "start": "2026-10-31T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "australian-citizenship-act-2007",
+      "series_id": "C2007A00020",
+      "pinned_version": "C2026C00236",
+      "pinned_date": "2026-06-04",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00236",
+          "start": "2026-06-04T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "series_id": "C2004A00819",
+      "pinned_version": "C2026C00504",
+      "pinned_date": "2026-12-01",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00504",
+          "start": "2026-12-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "banking-act-1959",
+      "series_id": "C1959A00006",
+      "pinned_version": "C2026C00104",
+      "pinned_date": "2026-03-31",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00104",
+          "start": "2026-03-31T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "bankruptcy-act-1966",
+      "series_id": "C1966A00033",
+      "pinned_version": "C2026C00215",
+      "pinned_date": "2026-05-21",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00215",
+          "start": "2026-05-21T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "biosecurity-act-2015",
+      "series_id": "C2015A00061",
+      "pinned_version": "C2026C00403",
+      "pinned_date": "2026-09-16",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00403",
+          "start": "2026-09-16T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "commonwealth-electoral-act-1918",
+      "series_id": "C1918A00027",
+      "pinned_version": "C2026C00260",
+      "pinned_date": "2026-07-01",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00260",
+          "start": "2026-07-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "series_id": "C2004Q00685",
+      "pinned_version": "C2013Q00005",
+      "pinned_date": "1977-07-29",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2013Q00005",
+          "start": "1977-07-29T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "competition-and-consumer-regulations-2010",
+      "series_id": "F1996B01420",
+      "pinned_version": "F2026C01330",
+      "pinned_date": "2026-12-05",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "F2026C01330",
+          "start": "2026-12-05T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "competition-consumer-act-2010",
+      "series_id": "C2004A00109",
+      "pinned_version": "C2026C00486",
+      "pinned_date": "2026-10-27",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00486",
+          "start": "2026-10-27T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "copyright-act-1968",
+      "series_id": "C1968A00063",
+      "pinned_version": "C2026C00138",
+      "pinned_date": "2026-04-02",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00138",
+          "start": "2026-04-02T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "corporations-act-2001",
+      "series_id": "C2004A00818",
+      "pinned_version": "C2026C00545",
+      "pinned_date": "2026-12-01",
+      "status": "different_version",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00553",
+          "start": "2026-12-04T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "corporations-act-2001",
+      "series_id": "C2004A00818",
+      "pinned_version": "C2026C00553",
+      "pinned_date": "2026-12-04",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00553",
+          "start": "2026-12-04T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "corporations-regulations-2001",
+      "series_id": "F2001B00274",
+      "pinned_version": "F2026C00854",
+      "pinned_date": "2026-09-01",
+      "status": "different_version",
+      "inventory_versions": [
+        {
+          "register_id": null,
+          "start": "2026-12-08T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "crimes-act-1914",
+      "series_id": "C1914A00012",
+      "pinned_version": "C2026C00528",
+      "pinned_date": "2026-12-06",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00528",
+          "start": "2026-12-06T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "criminal-code-act-1995",
+      "series_id": "C2004A04868",
+      "pinned_version": "C2026C00550",
+      "pinned_date": "2026-12-06",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00550",
+          "start": "2026-12-06T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "criminal-code-act-1995",
+      "series_id": "C2004A04868",
+      "pinned_version": "C2026C00538",
+      "pinned_date": "2026-11-26",
+      "status": "different_version",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00550",
+          "start": "2026-12-06T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "defence-act-1903",
+      "series_id": "C1903A00020",
+      "pinned_version": "C2026C00436",
+      "pinned_date": "2026-09-29",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00436",
+          "start": "2026-09-29T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "disability-discrimination-act-1992",
+      "series_id": "C2004A04426",
+      "pinned_version": "C2026C00456",
+      "pinned_date": "2026-10-08",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00456",
+          "start": "2026-10-08T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
+      "series_id": "C2004A00485",
+      "pinned_version": "C2026C00369",
+      "pinned_date": "2026-08-24",
+      "status": "different_version",
+      "inventory_versions": [
+        {
+          "register_id": null,
+          "start": "2026-12-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "evidence-act-1995",
+      "series_id": "C2004A04858",
+      "pinned_version": "C2025C00340",
+      "pinned_date": "2025-06-10",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2025C00340",
+          "start": "2025-06-10T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "fair-work-act-2009",
+      "series_id": "C2009A00028",
+      "pinned_version": "C2026C00355",
+      "pinned_date": "2026-07-07",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00355",
+          "start": "2026-07-07T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "fair-work-regulations-2009",
+      "series_id": "F2009L02356",
+      "pinned_version": "F2026C01347",
+      "pinned_date": "2026-12-11",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "F2026C01347",
+          "start": "2026-12-11T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "family-law-act-1975",
+      "series_id": "C2004A00275",
+      "pinned_version": "C2025C00341",
+      "pinned_date": "2025-06-10",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2025C00341",
+          "start": "2025-06-10T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "freedom-of-information-act-1982",
+      "series_id": "C2004A02562",
+      "pinned_version": "C2026C00433",
+      "pinned_date": "2026-09-29",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00433",
+          "start": "2026-09-29T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "goods-and-services-tax-act-1999",
+      "series_id": "C2004A00446",
+      "pinned_version": "C2026C00081",
+      "pinned_date": "2026-01-01",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00081",
+          "start": "2026-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "governor-general-act-1974",
+      "series_id": "C2004A00075",
+      "pinned_version": "C2026C00257",
+      "pinned_date": "2026-07-01",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00257",
+          "start": "2026-07-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "health-insurance-act-1973",
+      "series_id": "C2004A00101",
+      "pinned_version": "C2026C00491",
+      "pinned_date": "2026-11-04",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00491",
+          "start": "2026-11-04T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "income-tax-assessment-act-1997",
+      "series_id": "C2004A05138",
+      "pinned_version": "C2026C00471",
+      "pinned_date": "2026-10-01",
+      "status": "different_version",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00558",
+          "start": "2026-12-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "income-tax-assessment-act-1997",
+      "series_id": "C2004A05138",
+      "pinned_version": "C2026C00558",
+      "pinned_date": "2026-12-01",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00558",
+          "start": "2026-12-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "judiciary-act-1903",
+      "series_id": "C1903A00006",
+      "pinned_version": "C2024C00864",
+      "pinned_date": "2024-12-11",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2024C00864",
+          "start": "2024-12-11T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "legislation-act-2003",
+      "series_id": "C2004A01224",
+      "pinned_version": "C2019C00084",
+      "pinned_date": "2019-02-24",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2019C00084",
+          "start": "2019-02-24T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "marriage-act-1961",
+      "series_id": "C1961A00012",
+      "pinned_version": "C2026C00129",
+      "pinned_date": "2026-03-28",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00129",
+          "start": "2026-03-28T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "migration-act-1958",
+      "series_id": "C1958A00062",
+      "pinned_version": "C2026C00522",
+      "pinned_date": "2026-11-27",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00522",
+          "start": "2026-11-27T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "migration-regulations-1994",
+      "series_id": "F1996B03551",
+      "pinned_version": "F2026C01289",
+      "pinned_date": "2026-11-28",
+      "status": "different_version",
+      "inventory_versions": [
+        {
+          "register_id": null,
+          "start": "2026-12-16T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "series_id": "C2013A00020",
+      "pinned_version": "C2026C00517",
+      "pinned_date": "2026-12-01",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00517",
+          "start": "2026-12-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "national-health-act-1953",
+      "series_id": "C1953A00095",
+      "pinned_version": "C2026C00540",
+      "pinned_date": "2026-12-03",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00540",
+          "start": "2026-12-03T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "ndis-supports-for-participants-rules-2013",
+      "series_id": "F2013L01063",
+      "pinned_version": "F2025C00323",
+      "pinned_date": "2025-03-04",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "F2025C00323",
+          "start": "2025-03-04T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "ombudsman-act-1976",
+      "series_id": "C2004A01611",
+      "pinned_version": "C2026C00475",
+      "pinned_date": "2026-10-17",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00475",
+          "start": "2026-10-17T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "privacy-act-1988",
+      "series_id": "C2004A03712",
+      "pinned_version": "C2026C00555",
+      "pinned_date": "2026-12-10",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00555",
+          "start": "2026-12-10T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "public-governance-performance-and-accountability-act-2013",
+      "series_id": "C2013A00123",
+      "pinned_version": "C2026C00499",
+      "pinned_date": "2026-12-01",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00499",
+          "start": "2026-12-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "public-governance-performance-and-accountability-rule-2014",
+      "series_id": "F2014L00911",
+      "pinned_version": "F2026C01353",
+      "pinned_date": "2026-12-01",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "F2026C01353",
+          "start": "2026-12-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "social-security-act-1991",
+      "series_id": "C2004A04121",
+      "pinned_version": "C2026C00519",
+      "pinned_date": "2026-11-27",
+      "status": "different_version",
+      "inventory_versions": [
+        {
+          "register_id": null,
+          "start": "2026-12-18T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "social-security-administration-act-1999",
+      "series_id": "C2004A00580",
+      "pinned_version": "C2026C00442",
+      "pinned_date": "2026-09-19",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00442",
+          "start": "2026-09-19T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "superannuation-guarantee-administration-act-1992",
+      "series_id": "C2004A04402",
+      "pinned_version": "C2026C00272",
+      "pinned_date": "2026-07-01",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00272",
+          "start": "2026-07-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "taxation-administration-act-1953",
+      "series_id": "C1953A00001",
+      "pinned_version": "C2026C00516",
+      "pinned_date": "2026-11-27",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00516",
+          "start": "2026-11-27T00:00:00"
+        }
+      ]
+    }
+  ],
+  "limits": "Metadata only. A date-only match lacks a register ID. Different versions require source-text review before updating bindings. The inventory includes collections beyond Acts and does not cover state, territory or local law."
+}

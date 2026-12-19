@@ -1,0 +1,95 @@
+# Splash on the M3 Max
+
+[Splash](https://github.com/incoai/splash) provides an OpenAI-compatible API.
+Its documented Qwen3.8-Flash-Next support includes a 4-bit MLX model.
+The Mac's reported 82 tokens per second came from a short test. Measure the
+project's ten pinned samples before estimating campaign throughput.
+
+## Current connection
+
+The primary workstation resolved `Jenkss-MacBook-Pro.local` to
+`192.168.1.128`. Its chat page responded with HTTP 200 and
+`/v1/models` returned HTTP 401 with a Bearer challenge. SSH port 22 refused
+the connection. The model ID, authenticated inference and idle detection
+remain unverified. The local worker inventory includes a discovery record
+at `~/.config/lean-au-law/workers/jenks-m3max.json`. The address may change.
+
+```sh
+python3 -m tools.list_compute_workers --check-idle
+```
+
+## Store the key on the primary
+
+Use the Mac's supplied copy-key command on the Mac. Transfer the key through
+a trusted channel and enter it at a hidden prompt on the primary. Keep the
+key out of chat, Git, command arguments and shell history.
+
+```sh
+umask 077
+mkdir -p "$HOME/.config/lean-au-law"
+read -r -s -p 'Splash API key: ' splash_key
+printf '\n'
+printf '%s' "$splash_key" > "$HOME/.config/lean-au-law/jenks-m3max.token"
+unset splash_key
+chmod 600 "$HOME/.config/lean-au-law/jenks-m3max.token"
+export LEAN_AU_LAW_WORKER_TOKEN_FILE="$HOME/.config/lean-au-law/jenks-m3max.token"
+```
+
+## Connect securely
+
+Prefer macOS Remote Login and a fingerprint-verified SSH tunnel. Enable
+Remote Login for the intended account, install the primary's dedicated public
+key, and obtain the Mac's host fingerprint with
+`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub -E sha256`.
+Use the worker configuration and tunnel procedure in the
+[remote worker guide](REMOTE_WORKERS.md#two-macbooks). Forward remote port
+8000 to an unused primary loopback port such as 18383. Use the same verified
+SSH configuration with `idle_seconds` for the idle gate.
+
+```sh
+export SPLASH_BASE=http://127.0.0.1:18383/v1
+python3 -m tools.worker_http --base-url "$SPLASH_BASE"
+```
+
+The model list returns the exact API model ID. Use it in the benchmark.
+
+For a short test on a trusted LAN without SSH, the transport also supports
+an explicit private IPv4 HTTP opt-in. The key and prompts travel unencrypted
+on that network. Only use this option if that exposure is acceptable.
+Check the Mac's current IP first.
+
+```sh
+export LEAN_AU_LAW_ALLOW_PRIVATE_HTTP=1
+export SPLASH_BASE=http://192.168.1.128:8000/v1
+python3 -m tools.worker_http --base-url "$SPLASH_BASE"
+```
+
+Disable the opt-in with `unset LEAN_AU_LAW_ALLOW_PRIVATE_HTTP` when done.
+The inventory's direct record never enables this option automatically.
+Update its `allow_private_http` field only if you also want the inventory
+to use its configured token for direct HTTP.
+
+## Benchmark and draft
+
+Replace the model placeholder with the returned ID. Use a separate output
+file for each worker and model.
+
+```sh
+python3 -m tools.benchmark_strata --engine splash --disable-thinking \
+  --base-url "$SPLASH_BASE" --model 'MODEL_ID' \
+  --output reports/splash_ten_source_benchmark.json
+```
+
+The benchmark uses the same ten pinned prompts as the Luna comparison and
+records response validity, token usage and elapsed time when supplied by the
+server. Schema validity does not establish legal fidelity. A single
+source-bound draft can use `tools.propose_boolean_rule` with
+`--backend splash --api-base "$SPLASH_BASE" --model 'MODEL_ID'`, alongside
+the usual source, task and output arguments. The Queensland runner also
+accepts `--backend splash` with a separate output file.
+
+For idle-only jobs, set `LEAN_AU_LAW_IDLE_WORKER_CONFIG` to the verified
+SSH worker configuration with `idle_seconds` before starting the command.
+The gate checks before each request. A running request may finish after input
+resumes. Direct HTTP alone cannot establish input idle time. The Mac is
+registered for discovery and has no automatic campaign assignment.

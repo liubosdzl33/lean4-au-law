@@ -345,15 +345,18 @@ def request_candidate(model: str, source: dict, provision: dict, focus: str, exc
         if input_vocabulary:
             raise ValueError("strict identifiers and a fixed vocabulary cannot be combined")
         schema = identifier_schema(schema)
-    if backend == "strata":
+    if backend in ("strata", "splash"):
         from tools.strata_api import chat
         prompt += ("\nCite one to three consecutive supplied line IDs, with a span of at most "
                    "2000 characters. Return a JSON object matching this schema: "
                    + json.dumps(schema, separators=(",", ":")))
-        result, elapsed = chat(api_base, model, [{"role": "user", "content": prompt}], 900)
+        if backend == "splash":
+            result, elapsed = chat(api_base, model, [{"role": "user", "content": prompt}], 900, engine="splash")
+        else:
+            result, elapsed = chat(api_base, model, [{"role": "user", "content": prompt}], 900)
         usage = result.get("usage") or {}
         telemetry = {"elapsed_ms": elapsed, "prompt_sha256": hash_text(prompt),
-                     "prompt_variant": "boolean-strata-v2", "backend": "strata",
+                     "prompt_variant": f"boolean-{backend}-v2", "backend": backend,
                      "returned_model": result.get("model"), "prompt_tokens": usage.get("prompt_tokens"),
                      "prompt_cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
                      "generated_tokens": usage.get("completion_tokens"),
@@ -402,6 +405,8 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path, default=ROOT / "data/manifest_reviewed_rules.json")
     parser.add_argument("--extractor-version", type=int, choices=(5, 6), default=5)
     parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--backend", choices=("ollama", "strata", "splash"), default="ollama")
+    parser.add_argument("--api-base", help="OpenAI-compatible worker /v1 endpoint")
     parser.add_argument("--task", required=True, help="precise gate to propose for review")
     parser.add_argument("--output", type=Path, required=True, help="new candidate JSON path")
     parser.add_argument("--check-lean", action="store_true")
@@ -444,14 +449,20 @@ def main() -> int:
     excerpt = text[start:end]
     if len(excerpt) > 12000:
         parser.error("focus exceeds the 12,000-character context limit")
-    if args.model not in ollama_models():
+    if args.backend != "ollama" and not args.api_base:
+        parser.error("remote backends require --api-base")
+    if args.backend == "ollama" and args.model not in ollama_models():
         parser.error("model is not installed")
     attempts = []
     feedback = ""
     previous_candidate = None
-    lock = acquire_model_workload_lock(blocking=not args.no_wait_for_model)
+    if args.backend == "ollama":
+        lock = acquire_model_workload_lock(blocking=not args.no_wait_for_model)
+    else:
+        from tools.strata_api import acquire_lock
+        lock = acquire_lock(args.api_base, blocking=not args.no_wait_for_model)
     if lock is None:
-        parser.error("local model is busy; retry later")
+        parser.error("model worker is busy; retry later")
     try:
         for _ in range(args.attempts):
             candidate, telemetry = request_candidate(
@@ -459,7 +470,8 @@ def main() -> int:
                 context_label=args.focus[4:] if args.focus.startswith("def:") else None,
                 previous_candidate=previous_candidate, refine=True,
                 constrain_evidence=args.extractor_version == 6 or args.constrain_evidence,
-                input_vocabulary=vocabulary, require_all_inputs=args.require_all_inputs)
+                input_vocabulary=vocabulary, require_all_inputs=args.require_all_inputs,
+                backend=args.backend, api_base=args.api_base)
             try:
                 formula, check = validate_candidate(candidate, excerpt)
                 if vocabulary and not set(candidate["inputs"]) <= set(vocabulary):

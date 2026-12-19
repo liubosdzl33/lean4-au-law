@@ -204,3 +204,6 @@ remote endpoints and their reported model IDs. Add `--check-idle` to query
 the Mac input-idle gates as well. A reachable API alone does not establish
 that the worker is idle or fast enough for a particular job. Each worker
 requires a distinct local port and separately assigned output files.
+
+For Splash on Apple Silicon, see the [Splash worker guide](SPLASH_WORKER.md)
+for authenticated access, benchmarking and idle checks.

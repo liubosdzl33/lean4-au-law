@@ -5,7 +5,9 @@ import json
 from pathlib import Path
 import subprocess
 from urllib.error import URLError
+from urllib.error import HTTPError
 from urllib.request import urlopen
+from tools.worker_http import request_json
 
 CONFIG = Path.home() / ".config/lean-au-law"
 
@@ -20,6 +22,23 @@ def api_models(port):
 
 def inspect_config(path, check_idle=False):
     config = json.loads(path.read_text())
+    if "base_url" in config:
+        row = dict(name=path.stem, engine=config.get("engine"), base_url=config["base_url"],
+                   idle_guard="idle_seconds" in config, transport="direct")
+        try:
+            use_token = bool(config.get("allow_private_http") is True and config.get("token_file")
+                             and Path(config["token_file"]).expanduser().is_file())
+            payload = request_json(config["base_url"], "/models", timeout=5,
+                                   token_file=config.get("token_file") if use_token else None,
+                                   allow_private=True, unauthenticated_probe=not use_token)
+            row.update(api="reachable", models=[item["id"] for item in payload["data"]])
+        except HTTPError as exc:
+            row.update(api="auth_required" if exc.code == 401 else "unavailable", http_status=exc.code)
+        except (OSError, URLError, ValueError, KeyError, TypeError) as exc:
+            row.update(api="unavailable", error=type(exc).__name__)
+        if check_idle and row["idle_guard"]:
+            row["idle"] = dict(eligible=False, reason="SSH idle gate not configured for direct worker")
+        return row
     row = dict(name=path.stem, local_port=config["local_port"],
                idle_guard="idle_seconds" in config)
     try:

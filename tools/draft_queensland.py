@@ -708,7 +708,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=KEYS, required=True)
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--backend", choices=("ollama", "strata"), default="ollama")
+    parser.add_argument("--backend", choices=("ollama", "strata", "splash"), default="ollama")
     parser.add_argument("--api-base", default="http://127.0.0.1:18382/v1")
     batch = parser.add_mutually_exclusive_group()
     batch.add_argument("--followup", action="store_true", help="use the next source-bound batch")
@@ -765,8 +765,8 @@ def main() -> None:
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
     args = parser.parse_args()
-    if args.backend == "strata" and (args.output is None or args.model == "qwen3:8b"):
-        parser.error("Strata requires an explicit --model and separate --output")
+    if args.backend in ("strata", "splash") and (args.output is None or args.model == "qwen3:8b"):
+        parser.error("remote backends require an explicit --model and separate --output")
     if shutil.which("lean") is None:
         parser.error("Lean is required for draft validation; add the elan bin directory to PATH")
     if args.check and args.retry_failed:
@@ -787,9 +787,9 @@ def main() -> None:
     output = args.output or ROOT / f"reports/qld_{args.source}{suffix}_drafts.json"
     config = {"source_key": key, "version_id": source["version_id"],
               "source_sha256": source["sha256"], "model": args.model, "jobs": jobs}
-    if args.backend == "strata":
+    if args.backend in ("strata", "splash"):
         from tools.strata_api import endpoint
-        config.update(backend="strata", api_base=endpoint(args.api_base))
+        config.update(backend=args.backend, api_base=endpoint(args.api_base))
     report = json.loads(output.read_text()) if output.exists() else {"config": config, "drafts": {}}
     if report["config"] != config:
         raise ValueError("draft configuration differs")
@@ -842,7 +842,7 @@ def main() -> None:
                     continue
         attempts = list(existing["attempts"]) if existing else []
         draft = {"binding": binding, "status": "failed", "attempts": attempts}
-        if args.backend == "strata":
+        if args.backend in ("strata", "splash"):
             from tools.strata_api import acquire_lock
             lock = acquire_lock(args.api_base)
         else:
@@ -885,7 +885,7 @@ def main() -> None:
                     candidate, usage = request_candidate(args.model, source,
                         {"label": section, "locator": f"{source['title']}, s {section}"},
                         "", excerpt, task, feedback, previous_candidate=previous, refine=bool(feedback),
-                        constrain_evidence=args.retry_failed or (args.backend == "strata" and bool(feedback)),
+                        constrain_evidence=args.retry_failed or (args.backend in ("strata", "splash") and bool(feedback)),
                         backend=args.backend, api_base=args.api_base)
                 except Exception as exc:
                     attempts.append({"error": f"{type(exc).__name__}: {exc}"})

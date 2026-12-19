@@ -4,14 +4,14 @@ import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import time
-from urllib.parse import urlparse
-from urllib.request import Request, urlopen
 
 from tools.benchmark_local import extract_sample, fetch_payload
 from tools.benchmark_luna import FIELDS, make_prompt, write_atomic
-from tools.strata_api import acquire_lock
+from tools.strata_api import acquire_lock, endpoint
+from tools.worker_http import request_json
 from tools.parse_commonwealth import validate_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,17 +29,21 @@ def valid_response(text):
                     for k in FIELDS if k != "lean_model_sketch"))
 
 
-def request(base, model, prompt, timeout, disable_thinking):
+def request(base, model, prompt, timeout, disable_thinking, engine="strata"):
+    idle_config = os.environ.get("LEAN_AU_LAW_IDLE_WORKER_CONFIG")
+    if idle_config:
+        from tools.mac_idle_gate import wait_until_idle
+        wait_until_idle(Path(idle_config))
     body = {"model": model, "messages": [{"role": "user", "content": prompt}],
             "temperature": 0, "max_tokens": 700, "stream": False,
             "response_format": {"type": "json_object"}}
     if disable_thinking:
-        body["chat_template_kwargs"] = {"enable_thinking": False}
-    req = Request(base + "/chat/completions", data=json.dumps(body).encode(),
-                  headers={"Content-Type": "application/json"}, method="POST")
+        if engine == "splash":
+            body["reasoning_effort"] = "none"
+        else:
+            body["chat_template_kwargs"] = {"enable_thinking": False}
     start = time.perf_counter()
-    with urlopen(req, timeout=timeout) as response:
-        result = json.load(response)
+    result = request_json(base, "/chat/completions", body, timeout)
     elapsed = round((time.perf_counter() - start) * 1000, 2)
     choice = result["choices"][0]
     message = choice["message"]
@@ -53,7 +57,8 @@ def request(base, model, prompt, timeout, disable_thinking):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:18382/v1")
-    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--model")
+    parser.add_argument("--engine", choices=("strata", "splash"), default="strata")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--limit", type=int, default=10)
@@ -61,18 +66,23 @@ def main():
     parser.add_argument("--retry-failed", action="store_true")
     args = parser.parse_args()
     base = args.base_url.rstrip("/")
-    url = urlparse(base)
-    if (url.scheme != "http" or url.hostname != "127.0.0.1" or url.path != "/v1"
-            or url.username or url.password or url.query or url.fragment):
-        parser.error("use an HTTP loopback /v1 endpoint, such as an SSH tunnel")
+    try:
+        endpoint(base)
+    except ValueError as exc:
+        parser.error(str(exc))
+    if args.engine == "splash" and not args.model:
+        parser.error("Splash requires the model ID returned by /v1/models")
+    model = args.model or MODEL
     if args.timeout < 1 or not 1 <= args.limit <= 10:
         parser.error("timeout must be positive and limit must be 1–10")
     sources = validate_manifest(json.loads((ROOT / "data/manifest.json").read_text()))
     if len(sources) != 10:
         raise ValueError("expected the pinned ten-source cohort")
-    config = dict(model=args.model, base_url=base, temperature=0, max_tokens=700,
+    config = dict(model=model, base_url=base, temperature=0, max_tokens=700,
                   disable_thinking=args.disable_thinking, prompt="luna-matched-v1",
                   response_format="json_object")
+    if args.engine != "strata":
+        config["engine"] = args.engine
     if args.output.exists():
         report = json.loads(args.output.read_text())
         if report["config"] != config:
@@ -98,7 +108,7 @@ def main():
         start = time.perf_counter()
         try:
             with acquire_lock(base):
-                row.update(request(base, args.model, prompt, args.timeout, args.disable_thinking))
+                row.update(request(base, model, prompt, args.timeout, args.disable_thinking, args.engine))
             row["status"] = "completed"
         except (OSError, ValueError, KeyError, IndexError) as exc:
             row.update(status="failed", elapsed_ms=round((time.perf_counter() - start) * 1000, 2),

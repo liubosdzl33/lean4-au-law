@@ -235,6 +235,7 @@ import LeanAuLaw.Commonwealth.RightToDisconnect
 
 import LeanAuLaw.Commonwealth.CopyrightFairDealing
 import LeanAuLaw.Commonwealth.DisabilityDiscrimination
+import LeanAuLaw.Commonwealth.DisabilityInformationRequests
 import LeanAuLaw.Commonwealth.DisabilityFairWorkInteraction
 import LeanAuLaw.Commonwealth.PrivacyPrinciples
 import LeanAuLaw.Commonwealth.PrivacyFoiInteraction

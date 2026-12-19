@@ -53,3 +53,30 @@ python3 -m tools.check_disability_fair_work_interactions --check --verify-lean
 Source material is from the Federal Register of Legislation, published by
 the Office of Parliamentary Counsel. See the manifest for attribution and
 reuse terms. Check the register for amendments before relying on a model.
+
+## Information requests
+
+The [information-request model](../LeanAuLaw/Commonwealth/DisabilityInformationRequests.lean)
+adds sections 30 and 54A. The [source pins](../data/disability_information_source.json)
+bind the full sections to the same compilation. Section 30(2) requires a
+connection to the particular act and either the comparator or disability
+condition. Subsection (3) requires produced, unrebutted evidence of the
+specified absence of unlawful purpose. Subsection (4) preserves the section
+54A(5) evidence-request qualification. Section 54A(6) separately tests the
+absence of both kinds of evidence after a request or requirement.
+
+The [finite checks](../reports/disability_information_checks.json) cover 316
+assignments. Scope, purpose, evidence and rebuttal are supplied findings.
+Other prohibitions and exceptions remain outside this selected model.
+The [local draft evidence](../reports/disability_information_local_drafts.json)
+records proposals and their differences from the selected reference gates.
+Three Qwen3 8B proposals matched all 28 assignments for sections 30(2),
+30(3) and 54A(6). They used 1,503 prompt tokens and 613 generated tokens
+in 7.468 seconds. Cached token counts were unavailable. Draft agreement
+does not establish legal correctness.
+
+```sh
+python3 -m tools.verify_disability_information
+python3 -m tools.check_disability_information --check --verify-lean
+python3 -m tools.draft_disability_information --check --verify-lean
+```

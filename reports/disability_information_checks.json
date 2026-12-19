@@ -1,0 +1,14 @@
+{
+  "model_sha256": "e567c01de2cdcdff5f6557aa30038263040e40deb0c6c7746c11447014bbd5fc",
+  "pins_sha256": "7184cc28e635a1fcd40bb1672f9a3780900a5df5388c7adcdd04f3fc276b5693",
+  "cases_sha256": "45699581667a26d0b5ddc24ac1a0cbd6dac9ff232137453d5aa4bb992987407e",
+  "counts": {
+    "request_30_2": 32,
+    "evidence_30_3": 4,
+    "request_54A_5": 8,
+    "selected_30_interaction": 256,
+    "neither_evidence_54A_6": 16
+  },
+  "total": 316,
+  "limits": "Scope, evidence, rebuttal and purpose are supplied findings. These are selected statutory screens, not a determination of overall lawfulness."
+}

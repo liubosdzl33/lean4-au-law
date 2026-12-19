@@ -1,0 +1,310 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "request": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:5a2fcb98bc7de0a2c193b3d9dbdbe3a26b5c66abb1b89aba4cac31140a61aed7",
+        "section": "30",
+        "focus": "2",
+        "start": 296,
+        "end": 847,
+        "excerpt_sha256": "c216e11829e0f9f2fdeca32a6f9a35fd477a153a0c75d7b174264faabfeedb0a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "request_or_require",
+            "meaning": "true means a request or requirement is made to provide information",
+            "inputs": [
+              "connected_to_act",
+              "comparator_not_requested",
+              "relates_to_disability",
+              "request_or_require"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "request_or_require",
+                  "value": true
+                },
+                {
+                  "input": "connected_to_act",
+                  "value": true
+                },
+                {
+                  "input": "comparator_not_requested",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "request_or_require",
+                  "value": true
+                },
+                {
+                  "input": "connected_to_act",
+                  "value": true
+                },
+                {
+                  "input": "relates_to_disability",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the act referred to in subsection (1)",
+              "does not model the definition of 'disability'",
+              "does not model the definition of 'person'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2772.97,
+            "prompt_sha256": "832c8903e9ce4208be7a733d66d4264ab2df3793c606187dd61f9a8fa6b7667d",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 496,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 227,
+            "load_duration_ns": 135105259,
+            "input_vocabulary": [
+              "request_or_require",
+              "connected_to_act",
+              "comparator_not_requested",
+              "relates_to_disability"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "request_or_require"
+                    },
+                    {
+                      "var": "connected_to_act"
+                    },
+                    {
+                      "var": "comparator_not_requested"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "request_or_require"
+                    },
+                    {
+                      "var": "connected_to_act"
+                    },
+                    {
+                      "var": "relates_to_disability"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 345,
+              "sha256": "5041ec7d2c9de8dc339b12bda26699b8a65691edd8401fe15454385a37e8e13e",
+              "truth_table_rows": 16,
+              "true_rows": 3,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "exception": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:5a2fcb98bc7de0a2c193b3d9dbdbe3a26b5c66abb1b89aba4cac31140a61aed7",
+        "section": "30",
+        "focus": "3",
+        "start": 847,
+        "end": 1739,
+        "excerpt_sha256": "ee134a8052fd6bea21028143513c100bef521708f359345fd91c22cf8a1b14c9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_exception_30_3",
+            "meaning": "true means the exception in subsection 30(3) applies",
+            "inputs": [
+              "evidence_produced",
+              "evidence_unrebutted"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "evidence_produced",
+                  "value": true
+                },
+                {
+                  "input": "evidence_unrebutted",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "intent of the first person is not modeled",
+              "definition of 'unlawfully discriminating' is not modeled",
+              "context of the information requested is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2166.74,
+            "prompt_sha256": "abb1809fd141249ae54faae388cb42509a71855e82b3aa31836b8799c23e5bf1",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 525,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 135250248,
+            "input_vocabulary": [
+              "evidence_produced",
+              "evidence_unrebutted"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "evidence_produced"
+                },
+                {
+                  "var": "evidence_unrebutted"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 308,
+              "sha256": "33069592111b8ad0190a7f77ebe7617b189a48f549cd72c5b0a54f1d69bb1ae2",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "animal": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:88fbd8677e7a5853a4158008322f402d15c2c57aa5d4f89d82f6054d754a2823",
+        "section": "54A",
+        "focus": "6",
+        "start": 1279,
+        "end": 1878,
+        "excerpt_sha256": "a2a0d00e589f83d8cd7c22783db2076e43f5c82be127b21df52576d26ad6c211"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_subsection_54a6",
+            "meaning": "true means the discriminator requests or requires evidence under subsection (5), and the person with the disability fails to produce evidence of the animal or evidence of training",
+            "inputs": [
+              "evidence_requested",
+              "animal_evidence_produced",
+              "training_evidence_produced"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "evidence_requested",
+                  "value": true
+                },
+                {
+                  "input": "animal_evidence_produced",
+                  "value": false
+                },
+                {
+                  "input": "training_evidence_produced",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "the subsection does not address the burden of proof beyond the failure to produce evidence",
+              "it does not specify what constitutes 'appropriate standards of hygiene and behaviour'",
+              "it does not define 'assistance animal' or 'training'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2528.18,
+            "prompt_sha256": "3c1ba3ac3463045061d111b2aed3511970c047fa0f7fd10d558c4349a698deed",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 482,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 135758946,
+            "input_vocabulary": [
+              "evidence_requested",
+              "animal_evidence_produced",
+              "training_evidence_produced"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "evidence_requested"
+                },
+                {
+                  "not": {
+                    "var": "animal_evidence_produced"
+                  }
+                },
+                {
+                  "not": {
+                    "var": "training_evidence_produced"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 212,
+              "end": 451,
+              "sha256": "ae135196e8db261e1a88c675f659328002402c88b49b228a9fdca87e0d2cd53e",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

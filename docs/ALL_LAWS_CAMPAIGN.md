@@ -1,5 +1,8 @@
 # Australia-wide legislation campaign
 
+See [schedule splitting](SCHEDULE_SPLITTING.md) for source boundaries,
+checkpoint compatibility and the numbered-heading audit.
+
 The [environmental referral increment](ENVIRONMENTAL_REFERRALS.md) pins the August 2026 compilation. Unincorporated December amendments require separate review.
 
 The [FOI access increment](FOI_ACCESS.md) adds selected request and access gates.

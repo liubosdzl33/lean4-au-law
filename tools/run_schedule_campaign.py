@@ -47,10 +47,12 @@ def numbered_pdf_segments(source, candidate, max_chars):
     return result
 
 
-def clause_epub_segments(source, candidate, max_chars):
+def clause_epub_segments(source, candidate, max_chars, *, version=1):
     """Partition EPUB schedules at numbered clause headings, retaining all text."""
     if source["format"] != "epub":
         raise ValueError("clause segmentation requires EPUB layout")
+    if version not in (1, 2):
+        raise ValueError("unknown EPUB clause segmentation version")
     paragraphs = candidate["paragraphs"]
     text = "\n".join([candidate["heading"], *(p["text"] for p in paragraphs)])
     offsets, offset = [], len(candidate["heading"]) + 1
@@ -58,8 +60,9 @@ def clause_epub_segments(source, candidate, max_chars):
         offsets.append(offset)
         offset += len(paragraph["text"]) + 1
     headings = []
+    pattern = r"^(\d+[A-Z]?)\s+\S" if version == 1 else r"^(\d+[A-Z]*)\s+\S"
     for i, paragraph in enumerate(paragraphs):
-        match = re.match(r"^(\d+[A-Z]?)\s+\S", paragraph["text"]) if paragraph["role"] == "ActHead5" else None
+        match = re.match(pattern, paragraph["text"]) if paragraph["role"] == "ActHead5" else None
         if match:
             start_index = i
             while start_index and paragraphs[start_index - 1]["role"] in ("ActHead2", "ActHead3", "ActHead4"):
@@ -76,11 +79,16 @@ def clause_epub_segments(source, candidate, max_chars):
             a, b = start + a, start + b
             excerpt = text[a:b]
             digest = sha256(excerpt.encode()).hexdigest()
-            identity = ["schedule-epub-clause-v1", source["sha256"], candidate_hash,
+            identity = [f"schedule-epub-clause-v{version}", source["sha256"], candidate_hash,
                         max_chars, label, a, b, digest]
             result.append(dict(id=canonical_digest(identity), clause=label, start=a, end=b,
                                sha256=digest, text=excerpt))
     return result
+
+
+def clause_epub_segments_v2(source, candidate, max_chars):
+    """Separate multi-letter clause headings without changing v1 checkpoints."""
+    return clause_epub_segments(source, candidate, max_chars, version=2)
 
 
 def plan(key, version, label, max_chars, segmentation="fixed"):
@@ -107,7 +115,8 @@ def plan(key, version, label, max_chars, segmentation="fixed"):
     provision = dict(label="Schedule " + label.upper(), locator=candidate["heading"],
                      provision_key="schedule-candidate-v1:" + digest, text=text)
     segmenters = {"fixed": schedule_segments, "pdf-numbered": numbered_pdf_segments,
-                  "epub-clause": clause_epub_segments}
+                  "epub-clause": clause_epub_segments,
+                  "epub-clause-v2": clause_epub_segments_v2}
     if segmentation not in segmenters:
         raise ValueError("unknown schedule segmentation")
     segments = segmenters[segmentation](source, candidate, max_chars)
@@ -198,7 +207,7 @@ def main():
     p.add_argument("--backend", choices=("ollama", "strata", "splash"), default="ollama")
     p.add_argument("--api-base")
     p.add_argument("--idle-worker-config", type=Path)
-    p.add_argument("--segmentation", choices=("fixed", "pdf-numbered", "epub-clause"), default="fixed")
+    p.add_argument("--segmentation", choices=("fixed", "pdf-numbered", "epub-clause", "epub-clause-v2"), default="fixed")
     p.add_argument("--max-new", type=int, default=1)
     p.add_argument("--start-index", type=int, default=0)
     p.add_argument("--retry-failed", action="store_true")

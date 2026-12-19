@@ -56,6 +56,33 @@ class ScheduleCampaignTests(unittest.TestCase):
         changed = campaign.clause_epub_segments({**source, "sha256": "b" * 64}, candidate, 100)
         self.assertNotEqual(segments[0]["id"], changed[0]["id"])
 
+    def test_v2_separates_multiletter_headings_without_changing_v1(self):
+        source = {**self.source, "format": "epub"}
+        candidate = dict(heading="Schedule 1", paragraphs=[
+            dict(role="ActHead5", text="3A First"),
+            dict(role="subsection", text="First text."),
+            dict(role="ActHead5", text="3AA Second"),
+            dict(role="subsection", text="Second text."),
+            dict(role="ActHead5", text="3AB Third"),
+            dict(role="subsection", text="Third text."),
+            dict(role="ActHead5", text="3B Fourth")])
+        old = campaign.clause_epub_segments(source, candidate, 100)
+        new = campaign.clause_epub_segments_v2(source, candidate, 100)
+        expected = "\n".join([candidate["heading"], *(p["text"] for p in candidate["paragraphs"])])
+        self.assertEqual({s["clause"] for s in old}, {"3A", "3B"})
+        self.assertEqual([s["clause"] for s in new], ["3A", "3AA", "3AB", "3B"])
+        self.assertEqual("".join(s["text"] for s in new), expected)
+        self.assertTrue(set(s["id"] for s in old).isdisjoint(s["id"] for s in new))
+        for segment in new:
+            self.assertEqual(expected[segment["start"]:segment["end"]], segment["text"])
+
+    def test_v2_rejects_duplicate_multiletter_headings(self):
+        source = {**self.source, "format": "epub"}
+        candidate = dict(heading="Schedule 1", paragraphs=[
+            dict(role="ActHead5", text="12AB First"), dict(role="ActHead5", text="12AB Second")])
+        with self.assertRaises(ValueError):
+            campaign.clause_epub_segments_v2(source, candidate, 100)
+
     def test_epub_clause_segments_reject_ambiguous_or_unsupported_layouts(self):
         candidate = dict(heading="Schedule 1", paragraphs=[dict(role="ActHead5", text="1 Rule")])
         with self.assertRaises(ValueError):

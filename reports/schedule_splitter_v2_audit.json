@@ -1,0 +1,82 @@
+{
+  "sources": [
+    {
+      "source_key": "a-new-tax-system-family-assistance-act-1999",
+      "version": "C2026C00559",
+      "schedule": "1",
+      "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+      "candidate_sha256": "a65c7ea201706242b6fbfc8bbc6948e8b0859211d21f0e6dd5a4a658731afa3f",
+      "source_headings": 106,
+      "v1_segments": 97,
+      "v2_segments": 108,
+      "headings_missing_from_v1": [
+        "19AA",
+        "24EA",
+        "24HA",
+        "24RA",
+        "29AA",
+        "38AA",
+        "38AB",
+        "38AC",
+        "38AD",
+        "38AE",
+        "38AF",
+        "38AG"
+      ],
+      "v2_segments_sha256": "327e4ecf5b2536e30af5a151974017cde1137fba6d5a35fc7e68dee5ec2045ae"
+    },
+    {
+      "source_key": "a-new-tax-system-family-assistance-act-1999",
+      "version": "C2026C00559",
+      "schedule": "3",
+      "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+      "candidate_sha256": "7aab1a29278d8d5e886ae4aa1aece7880ed6e31136536322825f2f86f48f33fc",
+      "source_headings": 9,
+      "v1_segments": 8,
+      "v2_segments": 9,
+      "headings_missing_from_v1": [
+        "3AA"
+      ],
+      "v2_segments_sha256": "3d765cc1ccac80c2320028c3e378eebc12570159e56cab8275bfe6b04d048ab3"
+    },
+    {
+      "source_key": "privacy-act-1988",
+      "version": "C2026C00555",
+      "schedule": "2",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "candidate_sha256": "14667e86237d9100947cd7123bf6eaeef2b865742e4a1456f672e999d226a97d",
+      "source_headings": 26,
+      "v1_segments": 26,
+      "v2_segments": 26,
+      "headings_missing_from_v1": [],
+      "v2_segments_sha256": "3e2d5e2b9c3d23a9f36f9d47b17c6bb437a81b051772d1ecab92299b5b9dc666"
+    },
+    {
+      "source_key": "privacy-act-1988",
+      "version": "C2026C00555",
+      "schedule": "1",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "candidate_sha256": "1f1840defba4617412a4aac1add20c9539cb4601017b6010d8de86381eb9228c",
+      "source_headings": 13,
+      "v1_segments": 14,
+      "v2_segments": 14,
+      "headings_missing_from_v1": [],
+      "v2_segments_sha256": "4b6c313d5ac2facede11f1f46e547346d71d2960f9374da28c9ea1102eb7d803"
+    },
+    {
+      "source_key": "competition-consumer-act-2010",
+      "version": "C2026C00486",
+      "schedule": "2",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "candidate_sha256": "2d9d84c80b36088198344f92309187600d6625c13f0ce95ce962188eb30e41c2",
+      "source_headings": 325,
+      "v1_segments": 330,
+      "v2_segments": 331,
+      "headings_missing_from_v1": [
+        "137AA"
+      ],
+      "v2_segments_sha256": "df0d9fc7297450fc1d0c221e612f3f0b44b815a079f78a5d313c8ee724af756c"
+    }
+  ],
+  "limits": "Audits numbered ActHead5 headings and text preservation in four pinned schedules. It does not establish legal coverage or detect unnumbered headings."
+}

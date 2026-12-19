@@ -35,6 +35,8 @@ export function compactModelLabel(label: string): string {
     'Acquisition timing': 'Timing',
     'Assessment changes': 'Changes',
     'Capital allowances': 'Allowances',
+    'Capital gains': 'Gains',
+    'Directors reports': 'Reports',
     'Foreign residents': 'Residents',
     'Regulator notices': 'Notices',
     'Sending documents': 'Sending',
@@ -44,6 +46,7 @@ export function compactModelLabel(label: string): string {
     'GST returns': 'Returns',
     'GST adjustments': 'Adjustments',
     'Tax documents': 'Documents',
+    'Tax methods': 'Methods',
     'Instrument powers': 'Instruments',
     'Trust gains': 'Trusts',
     'Education gifts': 'Gifts',
@@ -66,6 +69,7 @@ export function compactModelLabel(label: string): string {
     'Rooming repairs': 'Repairs',
     'Rooming entry': 'Entry',
     'Rooming standards': 'Standards',
+    'Defective goods': 'Goods',
   };
   return labels[label] || label;
 }

@@ -41,7 +41,7 @@ function Mark() {
   </svg>;
 }
 const nav = [
-  ['Home', '#/'], ['Laws', '#/laws'], ['Docs', '#/docs'], ['Models', '#/benchmarks'], ['Coverage', '#/coverage'],
+  ['Home', '#/'], ['Laws', '#/laws'], ['Docs', '#/docs'], ['AI tests', '#/benchmarks'], ['Coverage', '#/coverage'],
 ] as const;
 function getRoute() {
   const hash = window.location.hash.slice(1) || '/';
@@ -245,7 +245,7 @@ function Home({ section }: { section: string | null }) {
           <p>The drafting pipeline uses locally hosted models to propose rules from bounded source segments. A proposal can compile and still miss a legal condition. Review the source and assumptions before treating it as a reviewed model.</p>
           <div className="walk-links">
             <a className="text-link" href={docHref('segment_campaign')}>Drafts <Icon name="arrow" size={16}/></a>
-            <a className="text-link" href="#/benchmarks" title="Model benchmarks">Models <Icon name="arrow" size={16}/></a>
+            <a className="text-link" href="#/benchmarks" title="Model benchmarks">AI tests <Icon name="arrow" size={16}/></a>
           </div>
         </div>
         <div className="method-measurements">

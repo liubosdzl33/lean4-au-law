@@ -6,11 +6,9 @@ import assert from 'node:assert/strict';
 
 const port = 4173;
 const base = 'http://127.0.0.1:' + port + '/lean4-au-law/';
-// Select the topic row, then its short action button.
+// Select the topic link using its full topic label.
 function modelLink(page, topic) {
-  return page.locator('.supplementary-models li')
-    .filter({ has: page.locator('.supplementary-title').getByText(topic, { exact: true }) })
-    .getByRole('link', { name: /^Lean — / });
+  return page.locator('.supplementary-title[data-topic=' + JSON.stringify(topic) + ']');
 }
 
 const server = spawn(process.execPath, [
@@ -71,8 +69,8 @@ try {
   await method.getByRole('heading', { name: 'How local AI helps' }).waitFor();
   await method.getByText('10/10 JSON responses parsed').waitFor();
   assert.match(await method.getByRole('link', { name: 'Drafts' }).getAttribute('href'), /#\/docs\/segment_campaign/);
-  assert.equal(await method.getByRole('link', { name: 'Models' }).getAttribute('href'), '#/benchmarks');
-  assert.equal(await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Models' }).getAttribute('href'), '#/benchmarks');
+  assert.equal(await method.getByRole('link', { name: 'AI tests' }).getAttribute('href'), '#/benchmarks');
+  assert.equal(await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'AI tests' }).getAttribute('href'), '#/benchmarks');
   await page.getByRole('navigation', { name: 'On this overview' }).getByRole('link', { name: 'Posters' }).click();
   assert.match(page.url(), /#\/\?section=posters/);
   await page.reload();
@@ -136,7 +134,7 @@ try {
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00117' })
     .getByRole('link', { name: 'Acts Interpretation Act 1901' }).click();
   assert.equal(await page.locator('.supplementary-title').first().innerText(), 'Construction');
-  assert.equal(await modelLink(page, 'Construction').innerText(), 'Lean →');
+  assert.equal(await modelLink(page, 'Construction').innerText(), 'Construction');
   assert.equal(await page.getByRole('link', { name: 'Source pins for Acts construction defaults' }).innerText(), 'Pins ↗');
   const instrumentLink = await page.locator('.supplementary-models .text-link, .source-tabs a').and(page.getByRole('link', { name: /Acts instrument powers/ })).getAttribute('href');
   assert.match(instrumentLink, /file=extra-\d+/);
@@ -184,7 +182,7 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();
-  assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /ElectoralEnrolment\.lean/);
+  assert.match(await page.getByRole('link', { name: 'GitHub model code' }).getAttribute('href'), /ElectoralEnrolment\.lean/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('heading', { name: 'Inspect Lean source' }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def overseasApplicant94');
@@ -199,7 +197,7 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('National Health Act 1953');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'National Health Act 1953', exact: true }).click();
-  assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /NationalHealthAdministration\.lean/);
+  assert.match(await page.getByRole('link', { name: 'GitHub model code' }).getAttribute('href'), /NationalHealthAdministration\.lean/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def tribunalReview99ABD');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -207,7 +205,7 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Administrative Review Tribunal Act 2024');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Administrative Review Tribunal Act 2024', exact: true }).click();
-  assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /AdministrativeReviewTribunal\.lean/);
+  assert.match(await page.getByRole('link', { name: 'GitHub model code' }).getAttribute('href'), /AdministrativeReviewTribunal\.lean/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def stayOrderConditions32');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -215,7 +213,7 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Ombudsman Act 1976');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Ombudsman Act 1976', exact: true }).click();
-  assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /OmbudsmanComplaints\.lean/);
+  assert.match(await page.getByRole('link', { name: 'GitHub model code' }).getAttribute('href'), /OmbudsmanComplaints\.lean/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def criticalReportPermitted8');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -223,7 +221,7 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Administrative Decisions (Judicial Review) Act 1977');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Administrative Decisions (Judicial Review) Act 1977' }).click();
-  assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /AdministrativeJudicialReview\.lean/);
+  assert.match(await page.getByRole('link', { name: 'GitHub model code' }).getAttribute('href'), /AdministrativeJudicialReview\.lean/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def mayRefuseLate13');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -232,7 +230,7 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Corporations Act 2001');
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00553' })
     .getByRole('link', { name: 'Corporations Act 2001', exact: true }).click();
-  assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /CorporationsCurrent\.lean/);
+  assert.match(await page.getByRole('link', { name: 'GitHub model code' }).getAttribute('href'), /CorporationsCurrent\.lean/);
   await page.locator('.supplementary-models .text-link').and(page.getByRole('link', { name: /Corporate report disclosures/ })).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def responseRequired');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -260,7 +258,7 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('A New Tax System (Goods and Services Tax) Act 1999');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'A New Tax System (Goods and Services Tax) Act 1999', exact: true }).click();
-  assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /GstSuppliesAndCredits\.lean/);
+  assert.match(await page.getByRole('link', { name: 'GitHub model code' }).getAttribute('href'), /GstSuppliesAndCredits\.lean/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def mixedGst970');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -269,7 +267,7 @@ try {
     await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
     await page.getByRole('searchbox', { name: 'Search laws' }).fill(title);
     await page.locator('.law-table tbody tr').getByRole('link', { name: title, exact: true }).click();
-    assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /PublicGovernanceReporting\.lean/);
+    assert.match(await page.getByRole('link', { name: 'GitHub model code' }).getAttribute('href'), /PublicGovernanceReporting\.lean/);
   }
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def relatedDecisionDisclosure17BE');
@@ -347,7 +345,7 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Income Tax Assessment Act 1997');
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00558' })
     .getByRole('link', { name: 'Income Tax Assessment Act 1997', exact: true }).click();
-  assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /AffordableHousingDiscount\.lean/);
+  assert.match(await page.getByRole('link', { name: 'GitHub model code' }).getAttribute('href'), /AffordableHousingDiscount\.lean/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def eligibleReformed');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -519,7 +517,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem exclusionOverrides/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const terminationLink = modelLink(page, 'Termination');
-  assert.equal(await terminationLink.innerText(), 'Lean →');
+  assert.equal(await terminationLink.innerText(), 'Termination');
   await terminationLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Unsolicited terms and termination/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem missingDocumentUnknown');
@@ -527,7 +525,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem missingDocumentUnknown/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const recoveryLink = modelLink(page, 'Recovery');
-  assert.equal(await recoveryLink.innerText(), 'Lean →');
+  assert.equal(await recoveryLink.innerText(), 'Recovery');
   await recoveryLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Unsolicited supply and recovery/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem recoveryException');
@@ -535,7 +533,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem recoveryException/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const layByLink = modelLink(page, 'Lay-by');
-  assert.equal(await layByLink.innerText(), 'Lean →');
+  assert.equal(await layByLink.innerText(), 'Lay-by');
   await layByLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer lay-by agreements/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem depositCanMakeTwo');
@@ -543,7 +541,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem depositCanMakeTwo/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const receiptsLink = modelLink(page, 'Receipts');
-  assert.equal(await receiptsLink.innerText(), 'Lean →');
+  assert.equal(await receiptsLink.innerText(), 'Receipts');
   await receiptsLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer receipts and warranties/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem thresholdAutomatic');
@@ -551,7 +549,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem thresholdAutomatic/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const standardsLink = modelLink(page, 'Standards');
-  assert.equal(await standardsLink.innerText(), 'Lean →');
+  assert.equal(await standardsLink.innerText(), 'Standards');
   await standardsLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer safety standards/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem nominationRequiresPastOrPresent');
@@ -559,7 +557,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem nominationRequiresPastOrPresent/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const interimLink = modelLink(page, 'Interim bans');
-  assert.equal(await interimLink.innerText(), 'Lean →');
+  assert.equal(await interimLink.innerText(), 'Interim bans');
   await interimLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer interim bans/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem initialAfterLastDay');
@@ -567,7 +565,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem initialAfterLastDay/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const permanentLink = modelLink(page, 'Permanent bans');
-  assert.equal(await permanentLink.innerText(), 'Lean →');
+  assert.equal(await permanentLink.innerText(), 'Permanent bans');
   await permanentLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer permanent bans/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem causationDoesNotRequireCounterfactual');
@@ -575,7 +573,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem causationDoesNotRequireCounterfactual/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const recallsLink = modelLink(page, 'Recalls');
-  assert.equal(await recallsLink.innerText(), 'Lean →');
+  assert.equal(await recallsLink.innerText(), 'Recalls');
   await recallsLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer recalls and recognition/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem noRepairUndertakingForIdentifiedDanger');
@@ -583,7 +581,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem noRepairUndertakingForIdentifiedDanger/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const dutiesLink = modelLink(page, 'Recall duties');
-  assert.equal(await dutiesLink.innerText(), 'Lean →');
+  assert.equal(await dutiesLink.innerText(), 'Recall duties');
   await dutiesLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer recall duties/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem twoDayBoundary');
@@ -591,7 +589,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem twoDayBoundary/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const reportingLink = modelLink(page, 'Safety reports');
-  assert.equal(await reportingLink.innerText(), 'Lean →');
+  assert.equal(await reportingLink.innerText(), 'Reports');
   await reportingLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer safety reporting/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem codeRequirementDiffers');
@@ -599,7 +597,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem codeRequirementDiffers/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const infoLink = modelLink(page, 'Info standards');
-  assert.equal(await infoLink.innerText(), 'Lean →');
+  assert.equal(await infoLink.innerText(), 'Info standards');
   await infoLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer information standards/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem labelPresumptionRebuttable');
@@ -607,7 +605,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem labelPresumptionRebuttable/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const followupLink = modelLink(page, 'Info follow-up');
-  assert.equal(await followupLink.innerText(), 'Lean →');
+  assert.equal(await followupLink.innerText(), 'Enforcement');
   await followupLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer information enforcement/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem servicesDoNotUseGoodsExclusion');
@@ -615,7 +613,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem servicesDoNotUseGoodsExclusion/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const defectiveLink = modelLink(page, 'Defective goods');
-  assert.equal(await defectiveLink.innerText(), 'Lean →');
+  assert.equal(await defectiveLink.innerText(), 'Goods');
   await defectiveLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer defective goods/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem longStopControls');
@@ -623,7 +621,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem longStopControls/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const actionsLink = modelLink(page, 'Defective actions');
-  assert.equal(await actionsLink.innerText(), 'Lean →');
+  assert.equal(await actionsLink.innerText(), 'Actions');
   await actionsLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer defective actions/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem thirtyDayBoundary');

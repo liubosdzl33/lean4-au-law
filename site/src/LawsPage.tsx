@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import laws from '../../data/law_index.json';
-import { additionalModels, docHref, repo, sourceHref } from './content';
+import { additionalModels, compactModelLabel, docHref, repo, sourceHref } from './content';
 
 const jurisdictions = [...new Set(laws.map(law => law.jurisdiction))];
 const statuses = [...new Set(laws.map(law => law.status))];
@@ -50,10 +50,9 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
       {!!extras.length && <section className="data-card supplementary-models">
         <span className="overline">MORE SELECTED MODELS</span><h2>Additional Lean files</h2>
         <ul>{extras.map((model, index) => <li key={model.model_path}>
-          <span className="supplementary-title">{model.short_label}</span>
+          <a className="supplementary-title text-link" data-topic={model.short_label} title={model.label} aria-label={'Lean — ' + model.label}
+            href={sourceHref(law.key, law.version, `extra-${index}`)}>{compactModelLabel(model.short_label)}</a>
           <div className="supplementary-actions">
-            <a className="text-link" title={model.label} aria-label={'Lean — ' + model.label}
-              href={sourceHref(law.key, law.version, `extra-${index}`)}>Lean →</a>
             <a className="supplementary-pins" href={repo + '/blob/main/' + model.source_pins}
               aria-label={'Source pins for ' + model.label} title="Source pins">Pins ↗</a>
           </div>

@@ -877,6 +877,7 @@ try {
     ['freedom-of-information-act-1982%3AC2026C00433', 'FOI schedule scope', 'FreedomOfInformationScheduleScope'],
     ['freedom-of-information-act-1982%3AC2026C00433', 'FOI secrecy schedule', 'FreedomOfInformationSecrecySchedule'],
     ['fair-work-act-2009%3AC2026C00355', 'Schedule transitions', 'FairWorkScheduleTransitions'],
+    ['fair-work-act-2009%3AC2026C00355', 'Commission transitions', 'FairWorkCommissionTransitions'],
     ['fair-work-act-2009%3AC2026C00355', 'Default fund transitions', 'FairWorkDefaultFundTransitions'],
     ['fair-work-act-2009%3AC2026C00355', 'Enterprise transitions', 'FairWorkEnterpriseTransitions'],
     ['ndis-supports-for-participants-rules-2013%3AF2025C00323', 'NDIS education', 'NDISScheduleEducation'],

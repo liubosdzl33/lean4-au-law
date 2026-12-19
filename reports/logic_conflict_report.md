@@ -27,6 +27,14 @@ The checks do not establish a conflict between the provisions.
 The [local draft review](../docs/SS_ADMIN_DRAFT_REVIEW.md) records examples
 where the proposed Boolean logic omits required conditions.
 
+## Fair Work Commission transition review
+
+The [transition checks](fair_work_commission_transition_checks.json) cover
+selected Schedule 3 clauses 25–30. Different offices permit different written
+directions. The model retains the original date when an amended provision
+governs effect from commencement. The checks use supplied findings about
+scope and timing and establish no statutory contradiction.
+
 ## FOI secrecy and requester access
 
 The [section 38 checks](foi_secrecy_schedule_checks.json) cover the indexed

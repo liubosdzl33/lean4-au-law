@@ -681,6 +681,7 @@ import LeanAuLaw.Commonwealth.NDISScheduleEducation
 import LeanAuLaw.Commonwealth.NDISScheduleWorkHousing
 import LeanAuLaw.Commonwealth.NDISScheduleTransportJustice
 import LeanAuLaw.Commonwealth.FairWorkScheduleTransitions
+import LeanAuLaw.Commonwealth.FairWorkCommissionTransitions
 import LeanAuLaw.Commonwealth.FairWorkDefaultFundTransitions
 import LeanAuLaw.Commonwealth.FairWorkEnterpriseTransitions
 import LeanAuLaw.Commonwealth.FreedomOfInformationScheduleScope

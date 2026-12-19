@@ -1,0 +1,8 @@
+{
+  "source_key": "sa-legislation-interpretation-act-2021",
+  "version_id": "20.11.2025",
+  "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+  "model_path": "LeanAuLaw/SouthAustralia/LegislationCitations.lean",
+  "evidence_path": "data/sa_citations_boundaries.json",
+  "evidence_sha256": "45c8602d9a64384a6f5fab0177b23066340580466521fbb9b14c31216a7d96e7"
+}

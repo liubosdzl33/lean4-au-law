@@ -52,10 +52,10 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
         <ul>{extras.map((model, index) => <li key={model.model_path}>
           <span className="supplementary-title">{model.short_label}</span>
           <div className="supplementary-actions">
-            <a className="text-link" title={model.label} aria-label={'Open model — ' + model.label}
-              href={sourceHref(law.key, law.version, `extra-${index}`)}>Open →</a>
+            <a className="text-link" title={model.label} aria-label={'Lean — ' + model.label}
+              href={sourceHref(law.key, law.version, `extra-${index}`)}>Lean →</a>
             <a className="supplementary-pins" href={repo + '/blob/main/' + model.source_pins}
-              aria-label={'Source pins for ' + model.label}>Sources ↗</a>
+              aria-label={'Source pins for ' + model.label} title="Source pins">Source ↗</a>
           </div>
         </li>)}</ul>
       </section>}

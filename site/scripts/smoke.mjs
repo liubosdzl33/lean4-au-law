@@ -10,7 +10,7 @@ const base = 'http://127.0.0.1:' + port + '/lean4-au-law/';
 function modelLink(page, topic) {
   return page.locator('.supplementary-models li')
     .filter({ has: page.locator('.supplementary-title').getByText(topic, { exact: true }) })
-    .getByRole('link', { name: /^Open model/ });
+    .getByRole('link', { name: /^Lean — / });
 }
 
 const server = spawn(process.execPath, [
@@ -136,7 +136,7 @@ try {
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00117' })
     .getByRole('link', { name: 'Acts Interpretation Act 1901' }).click();
   assert.equal(await page.locator('.supplementary-title').first().innerText(), 'Construction');
-  assert.equal(await modelLink(page, 'Construction').innerText(), 'Open →');
+  assert.equal(await modelLink(page, 'Construction').innerText(), 'Lean →');
   const instrumentLink = await page.locator('.supplementary-models .text-link, .source-tabs a').and(page.getByRole('link', { name: /Acts instrument powers/ })).getAttribute('href');
   assert.match(instrumentLink, /file=extra-\d+/);
   await page.locator('.supplementary-models .text-link, .source-tabs a').and(page.getByRole('link', { name: /Acts construction defaults/ })).click();
@@ -146,6 +146,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem included_material_cannot_be_alternative_text/).waitFor();
   await page.goto(base + instrumentLink);
   await page.getByRole('heading', { name: 'Inspect Lean source' }).waitFor();
+  assert.equal(await page.locator('.source-tabs').getByRole('link', { name: /Acts instrument powers/ }).innerText(), 'Instruments');
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem variation_cannot_preserve_excess');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem variation_cannot_preserve_excess/).waitFor();
@@ -493,7 +494,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem exclusionOverrides/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const terminationLink = modelLink(page, 'Termination');
-  assert.equal(await terminationLink.innerText(), 'Open →');
+  assert.equal(await terminationLink.innerText(), 'Lean →');
   await terminationLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Unsolicited terms and termination/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem missingDocumentUnknown');
@@ -501,7 +502,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem missingDocumentUnknown/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const recoveryLink = modelLink(page, 'Recovery');
-  assert.equal(await recoveryLink.innerText(), 'Open →');
+  assert.equal(await recoveryLink.innerText(), 'Lean →');
   await recoveryLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Unsolicited supply and recovery/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem recoveryException');
@@ -509,7 +510,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem recoveryException/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const layByLink = modelLink(page, 'Lay-by');
-  assert.equal(await layByLink.innerText(), 'Open →');
+  assert.equal(await layByLink.innerText(), 'Lean →');
   await layByLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer lay-by agreements/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem depositCanMakeTwo');
@@ -517,7 +518,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem depositCanMakeTwo/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const receiptsLink = modelLink(page, 'Receipts');
-  assert.equal(await receiptsLink.innerText(), 'Open →');
+  assert.equal(await receiptsLink.innerText(), 'Lean →');
   await receiptsLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer receipts and warranties/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem thresholdAutomatic');
@@ -525,7 +526,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem thresholdAutomatic/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const standardsLink = modelLink(page, 'Standards');
-  assert.equal(await standardsLink.innerText(), 'Open →');
+  assert.equal(await standardsLink.innerText(), 'Lean →');
   await standardsLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer safety standards/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem nominationRequiresPastOrPresent');
@@ -533,7 +534,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem nominationRequiresPastOrPresent/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const interimLink = modelLink(page, 'Interim bans');
-  assert.equal(await interimLink.innerText(), 'Open →');
+  assert.equal(await interimLink.innerText(), 'Lean →');
   await interimLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer interim bans/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem initialAfterLastDay');
@@ -541,7 +542,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem initialAfterLastDay/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const permanentLink = modelLink(page, 'Permanent bans');
-  assert.equal(await permanentLink.innerText(), 'Open →');
+  assert.equal(await permanentLink.innerText(), 'Lean →');
   await permanentLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer permanent bans/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem causationDoesNotRequireCounterfactual');
@@ -549,7 +550,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem causationDoesNotRequireCounterfactual/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const recallsLink = modelLink(page, 'Recalls');
-  assert.equal(await recallsLink.innerText(), 'Open →');
+  assert.equal(await recallsLink.innerText(), 'Lean →');
   await recallsLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer recalls and recognition/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem noRepairUndertakingForIdentifiedDanger');
@@ -557,7 +558,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem noRepairUndertakingForIdentifiedDanger/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const dutiesLink = modelLink(page, 'Recall duties');
-  assert.equal(await dutiesLink.innerText(), 'Open →');
+  assert.equal(await dutiesLink.innerText(), 'Lean →');
   await dutiesLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer recall duties/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem twoDayBoundary');
@@ -565,7 +566,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem twoDayBoundary/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const reportingLink = modelLink(page, 'Safety reports');
-  assert.equal(await reportingLink.innerText(), 'Open →');
+  assert.equal(await reportingLink.innerText(), 'Lean →');
   await reportingLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer safety reporting/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem codeRequirementDiffers');
@@ -573,7 +574,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem codeRequirementDiffers/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const infoLink = modelLink(page, 'Info standards');
-  assert.equal(await infoLink.innerText(), 'Open →');
+  assert.equal(await infoLink.innerText(), 'Lean →');
   await infoLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer information standards/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem labelPresumptionRebuttable');
@@ -581,7 +582,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem labelPresumptionRebuttable/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const followupLink = modelLink(page, 'Info follow-up');
-  assert.equal(await followupLink.innerText(), 'Open →');
+  assert.equal(await followupLink.innerText(), 'Lean →');
   await followupLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer information enforcement/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem servicesDoNotUseGoodsExclusion');
@@ -589,7 +590,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem servicesDoNotUseGoodsExclusion/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const defectiveLink = modelLink(page, 'Defective goods');
-  assert.equal(await defectiveLink.innerText(), 'Open →');
+  assert.equal(await defectiveLink.innerText(), 'Lean →');
   await defectiveLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer defective goods/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem longStopControls');
@@ -597,7 +598,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem longStopControls/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const actionsLink = modelLink(page, 'Defective actions');
-  assert.equal(await actionsLink.innerText(), 'Open →');
+  assert.equal(await actionsLink.innerText(), 'Lean →');
   await actionsLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer defective actions/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem thirtyDayBoundary');
@@ -733,6 +734,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem prosecution_and_bar_can_coexist');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem prosecution_and_bar_can_coexist/).waitFor();
+  await page.goto(base + '#/laws/sa-legislation-interpretation-act-2021%3A20.11.2025');
+  await modelLink(page, 'Citations').click();
+  await page.locator('.source-tabs').getByRole('link', { name: /South Australian citations and procedure/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem rounded_multiple');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem rounded_multiple/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

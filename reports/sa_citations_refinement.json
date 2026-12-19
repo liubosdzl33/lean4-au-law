@@ -1,0 +1,547 @@
+{
+  "pins": {
+    "base_sha256": "5613e7a26188afae5a739acb6fb161a5bf8f0db9b0f3b4b56a8465b7e77fcc5d",
+    "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+    "model": "qwen3:8b"
+  },
+  "attempts": {
+    "32": [
+      {
+        "candidate": {
+          "name": "screen_continuation_unfinished_matter",
+          "meaning": "true means the Act or provision continues in force to complete an unfinished matter after repeal or expiry",
+          "inputs": [
+            "commenced_or_in_progress",
+            "no_adapted_substitute",
+            "changed"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "commenced_or_in_progress",
+                "value": true
+              },
+              {
+                "input": "no_adapted_substitute",
+                "value": true
+              },
+              {
+                "input": "changed",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "does not model the legal intent behind 'continuing and completing'",
+            "does not model the effect of 'substituted Act, instrument or provision'",
+            "does not model the scope of 'act, matter or thing'"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1819.56,
+          "prompt_sha256": "683fe27113aafcbc07fe77addbf6c45b9601c8aa4e78899509fc7247194d0e5b",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 568,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 162,
+          "load_duration_ns": 133387677,
+          "input_vocabulary": [
+            "changed",
+            "commenced_or_in_progress",
+            "no_adapted_substitute"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "and": [
+              {
+                "var": "commenced_or_in_progress"
+              },
+              {
+                "var": "no_adapted_substitute"
+              },
+              {
+                "var": "changed"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 393,
+            "sha256": "635e4a1634902f6474705edcceb47fb02585014dce7e82e78e63367a7a2950c4",
+            "truth_table_rows": 8,
+            "true_rows": 1
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_continuation_unfinished_matter (arg_commenced_or_in_progress arg_no_adapted_substitute arg_changed : Bool) : Bool :=\n  (arg_commenced_or_in_progress && arg_no_adapted_substitute && arg_changed)\ntheorem candidate_screen_continuation_unfinished_matter_has_true_case : candidate_screen_continuation_unfinished_matter true true true = true := by decide\ntheorem candidate_screen_continuation_unfinished_matter_has_false_case : candidate_screen_continuation_unfinished_matter false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 8,
+          "disagreements": 0,
+          "witnesses": []
+        }
+      }
+    ],
+    "35": [
+      {
+        "candidate": {
+          "name": "screen_citation",
+          "meaning": "true means the citation of another jurisdiction's enactment is screened by its short title or by a method authorised by, or commonly used in, the legislation of that other jurisdiction, together with a reference to the jurisdiction.",
+          "inputs": [
+            "short_title",
+            "authorised_or_common",
+            "jurisdiction_named"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "short_title",
+                "value": true
+              },
+              {
+                "input": "authorised_or_common",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "jurisdiction_named",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "the method of citation must be consistent with the legislation of the other jurisdiction",
+            "the citation must include a reference to the jurisdiction"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1741.81,
+          "prompt_sha256": "997a9d0b69da05ea5f013464adda53fde5aba35f4c497458a55dfe0a904a610f",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 526,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 157,
+          "load_duration_ns": 126383671,
+          "input_vocabulary": [
+            "short_title",
+            "authorised_or_common",
+            "jurisdiction_named"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "short_title"
+                  },
+                  {
+                    "var": "authorised_or_common"
+                  }
+                ]
+              },
+              {
+                "var": "jurisdiction_named"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 240,
+            "sha256": "893180c1bf32593d606b2c7544a23cebc10ceef39cd08b70cf82d00e3cf2d593",
+            "truth_table_rows": 8,
+            "true_rows": 5
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_citation (arg_short_title arg_authorised_or_common arg_jurisdiction_named : Bool) : Bool :=\n  ((arg_short_title && arg_authorised_or_common) || arg_jurisdiction_named)\ntheorem candidate_screen_citation_has_true_case : candidate_screen_citation false false true = true := by decide\ntheorem candidate_screen_citation_has_false_case : candidate_screen_citation false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 8,
+          "disagreements": 2,
+          "witnesses": [
+            {
+              "inputs": {
+                "short_title": false,
+                "authorised_or_common": false,
+                "jurisdiction_named": true
+              },
+              "draft": true,
+              "reference": false
+            },
+            {
+              "inputs": {
+                "short_title": true,
+                "authorised_or_common": true,
+                "jurisdiction_named": false
+              },
+              "draft": true,
+              "reference": false
+            }
+          ]
+        }
+      },
+      {
+        "candidate": {
+          "name": "screen_citation",
+          "meaning": "true means the citation of another jurisdiction's enactment is screened by its short title or by a method authorised by, or commonly used in, the legislation of that other jurisdiction, together with a reference to the jurisdiction.",
+          "inputs": [
+            "short_title",
+            "authorised_or_common",
+            "jurisdiction_named"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "short_title",
+                "value": true
+              },
+              {
+                "input": "authorised_or_common",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "jurisdiction_named",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "the method of citation must be consistent with the legislation of the other jurisdiction",
+            "the citation must include a reference to the jurisdiction"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1768.8,
+          "prompt_sha256": "b677220d01cacddcf74071468a4bbc02ead6217a95de1deccff39178eba01b9b",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 526,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 156,
+          "load_duration_ns": 127256905,
+          "input_vocabulary": [
+            "short_title",
+            "authorised_or_common",
+            "jurisdiction_named"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "short_title"
+                  },
+                  {
+                    "var": "authorised_or_common"
+                  }
+                ]
+              },
+              {
+                "var": "jurisdiction_named"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 240,
+            "sha256": "893180c1bf32593d606b2c7544a23cebc10ceef39cd08b70cf82d00e3cf2d593",
+            "truth_table_rows": 8,
+            "true_rows": 5
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_citation (arg_short_title arg_authorised_or_common arg_jurisdiction_named : Bool) : Bool :=\n  ((arg_short_title && arg_authorised_or_common) || arg_jurisdiction_named)\ntheorem candidate_screen_citation_has_true_case : candidate_screen_citation false false true = true := by decide\ntheorem candidate_screen_citation_has_false_case : candidate_screen_citation false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 8,
+          "disagreements": 2,
+          "witnesses": [
+            {
+              "inputs": {
+                "short_title": false,
+                "authorised_or_common": false,
+                "jurisdiction_named": true
+              },
+              "draft": true,
+              "reference": false
+            },
+            {
+              "inputs": {
+                "short_title": true,
+                "authorised_or_common": true,
+                "jurisdiction_named": false
+              },
+              "draft": true,
+              "reference": false
+            }
+          ]
+        }
+      }
+    ],
+    "46": [
+      {
+        "candidate": {
+          "name": "screen_exclusion_of_public_holiday",
+          "meaning": "true means the public holiday is excluded from the period",
+          "inputs": [
+            "period_excludes",
+            "full_day",
+            "part_day",
+            "expressly_includes_part_day"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "period_excludes",
+                "value": true
+              },
+              {
+                "input": "full_day",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "period_excludes",
+                "value": true
+              },
+              {
+                "input": "part_day",
+                "value": true
+              },
+              {
+                "input": "expressly_includes_part_day",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "does not model the specific Act or legislative instrument referenced",
+            "does not model the context of 'for the purposes of an Act or a legislative instrument'",
+            "does not model the full legal reasoning beyond the Boolean condition"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1910.41,
+          "prompt_sha256": "4bcb76fd3a603e189204c40a682483876ae0bb1b7ee716045ec42e6dfa53e2eb",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 564,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 179,
+          "load_duration_ns": 127526498,
+          "input_vocabulary": [
+            "period_excludes",
+            "full_day",
+            "part_day",
+            "expressly_includes_part_day"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "period_excludes"
+                  },
+                  {
+                    "var": "full_day"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "period_excludes"
+                  },
+                  {
+                    "var": "part_day"
+                  },
+                  {
+                    "var": "expressly_includes_part_day"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 331,
+            "sha256": "3ccb50fabd26ea7c8dbf6eaaf081ebbaf8581e65dd15fb9f789097862b5af10e",
+            "truth_table_rows": 16,
+            "true_rows": 5
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_exclusion_of_public_holiday (arg_period_excludes arg_full_day arg_part_day arg_expressly_includes_part_day : Bool) : Bool :=\n  ((arg_period_excludes && arg_full_day) || (arg_period_excludes && arg_part_day && arg_expressly_includes_part_day))\ntheorem candidate_screen_exclusion_of_public_holiday_has_true_case : candidate_screen_exclusion_of_public_holiday true false true true = true := by decide\ntheorem candidate_screen_exclusion_of_public_holiday_has_false_case : candidate_screen_exclusion_of_public_holiday false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 16,
+          "disagreements": 0,
+          "witnesses": []
+        }
+      }
+    ],
+    "57": [
+      {
+        "candidate": {
+          "name": "screen_who_may_recover_statutory_penalty",
+          "meaning": "true means the claimant is entitled to proceed for recovery of a statutory penalty.",
+          "inputs": [
+            "right_vested_in_particular_person",
+            "claimant_is_vested"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "right_vested_in_particular_person",
+                "value": false
+              },
+              {
+                "input": "claimant_is_vested",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "Does not model the specific officer or person to whom the right is vested.",
+            "Does not model the nature of the penalty or the Act/legislative instrument involved."
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1676.93,
+          "prompt_sha256": "4151003952dd3f3b4b764f8906b1cbfa28b425f98c92ecab69e891c1cfa641f2",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 535,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 140,
+          "load_duration_ns": 127539147,
+          "input_vocabulary": [
+            "right_vested_in_particular_person",
+            "claimant_is_vested"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "and": [
+              {
+                "not": {
+                  "var": "right_vested_in_particular_person"
+                }
+              },
+              {
+                "var": "claimant_is_vested"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 334,
+            "sha256": "73f9ab365e6ffd1b9aceac787ffa5543c1c38e9cd8b909de5dd114b5b33d4072",
+            "truth_table_rows": 4,
+            "true_rows": 1
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_who_may_recover_statutory_penalty (arg_right_vested_in_particular_person arg_claimant_is_vested : Bool) : Bool :=\n  ((!arg_right_vested_in_particular_person) && arg_claimant_is_vested)\ntheorem candidate_screen_who_may_recover_statutory_penalty_has_true_case : candidate_screen_who_may_recover_statutory_penalty false true = true := by decide\ntheorem candidate_screen_who_may_recover_statutory_penalty_has_false_case : candidate_screen_who_may_recover_statutory_penalty false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 4,
+          "disagreements": 2,
+          "witnesses": [
+            {
+              "inputs": {
+                "right_vested_in_particular_person": false,
+                "claimant_is_vested": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "right_vested_in_particular_person": true,
+                "claimant_is_vested": true
+              },
+              "draft": false,
+              "reference": true
+            }
+          ]
+        }
+      },
+      {
+        "candidate": {
+          "name": "screen_who_may_recover_statutory_penalty",
+          "meaning": "true means the claimant is entitled to proceed for recovery of a statutory penalty.",
+          "inputs": [
+            "right_vested_in_particular_person",
+            "claimant_is_vested"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "right_vested_in_particular_person",
+                "value": false
+              },
+              {
+                "input": "claimant_is_vested",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "Does not model the specific officer or person to whom the right is vested.",
+            "Does not model the nature of the penalty or the Act/legislative instrument involved."
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1728.76,
+          "prompt_sha256": "4151003952dd3f3b4b764f8906b1cbfa28b425f98c92ecab69e891c1cfa641f2",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 535,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 140,
+          "load_duration_ns": 130609226,
+          "input_vocabulary": [
+            "right_vested_in_particular_person",
+            "claimant_is_vested"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "and": [
+              {
+                "not": {
+                  "var": "right_vested_in_particular_person"
+                }
+              },
+              {
+                "var": "claimant_is_vested"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 334,
+            "sha256": "73f9ab365e6ffd1b9aceac787ffa5543c1c38e9cd8b909de5dd114b5b33d4072",
+            "truth_table_rows": 4,
+            "true_rows": 1
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_who_may_recover_statutory_penalty (arg_right_vested_in_particular_person arg_claimant_is_vested : Bool) : Bool :=\n  ((!arg_right_vested_in_particular_person) && arg_claimant_is_vested)\ntheorem candidate_screen_who_may_recover_statutory_penalty_has_true_case : candidate_screen_who_may_recover_statutory_penalty false true = true := by decide\ntheorem candidate_screen_who_may_recover_statutory_penalty_has_false_case : candidate_screen_who_may_recover_statutory_penalty false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 4,
+          "disagreements": 2,
+          "witnesses": [
+            {
+              "inputs": {
+                "right_vested_in_particular_person": false,
+                "claimant_is_vested": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "right_vested_in_particular_person": true,
+                "claimant_is_vested": true
+              },
+              "draft": false,
+              "reference": true
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

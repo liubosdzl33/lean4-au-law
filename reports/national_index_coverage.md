@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-57 indexed versions and 77 supplementary Lean files.
+57 indexed versions and 78 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -79,7 +79,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Freedom of Information (Fees and Charges) Regulations 2018](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-fees-and-charges-regulations-2018/current/2018.192.auth.pdf) | South Australia | 1.7.2020 | selected model | 0 |
 | [Freedom of Information (General) Regulations 2017](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-general-regulations-2017/current/2017.253.auth.pdf) | South Australia | 3.10.2024 | selected model | 0 |
 | [Freedom of Information Act 1991](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf) | South Australia | 21.10.2021 | selected model | 0 |
-| [Legislation Interpretation Act 2021](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf) | South Australia | 20.11.2025 | selected model | 1 |
+| [Legislation Interpretation Act 2021](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf) | South Australia | 20.11.2025 | selected model | 2 |
 | [Acts Interpretation Act 1931](https://www.legislation.tas.gov.au/view/whole/pdf/authorised/2022-10-24%202022-10-26/act-1931-059) | Tasmania | authorised-2022-10-24 | selected model | 0 |
 | [Interpretation of Legislation Act 1984](https://content.legislation.vic.gov.au/sites/default/files/2026-05/84-10096aa134-authorised.pdf) | Victoria | 134 | selected model | 2 |
 | [Residential Tenancies (Rooming House Standards) Regulations 2023](https://content.legislation.vic.gov.au/sites/default/files/2024-11/23-10sra002-authorised.pdf) | Victoria | 002 | selected model | 3 |

@@ -1027,6 +1027,15 @@ jobs:
           python3 -m tools.compare_sa_functions_drafts --check --verify-lean
           python3 -m tools.refine_sa_functions_drafts --check --verify-lean
           lake env lean examples/SaLegislationFunctions.lean
+      - name: Check South Australian citations and procedure
+        run: |
+          if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          python3 -m tools.verify_sa_citations_source --download
+          python3 -m tools.check_sa_citations --check --verify-source --verify-lean
+          python3 -m tools.draft_sa_citations --check --verify-lean
+          python3 -m tools.compare_sa_citations_drafts --check --verify-lean
+          python3 -m tools.refine_sa_citations_drafts --check --verify-lean
+          lake env lean examples/SaLegislationCitations.lean
       - name: Check South Australian interpretation rules
         run: |
           python3 -m tools.check_sa_interpretation --check --verify-lean

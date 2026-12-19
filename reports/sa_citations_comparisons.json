@@ -1,0 +1,139 @@
+{
+  "drafts_sha256": "5613e7a26188afae5a739acb6fb161a5bf8f0db9b0f3b4b56a8465b7e77fcc5d",
+  "model_sha256": "bb976300145a5dd699b6794e0afc09c0e5ee95c9d3c543f5b4ad80e312a60ee7",
+  "pins_sha256": "45c8602d9a64384a6f5fab0177b23066340580466521fbb9b14c31216a7d96e7",
+  "comparisons": [
+    {
+      "section": "32",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "changed": false,
+            "commenced_or_in_progress": true,
+            "no_adapted_substitute": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "inputs": {
+            "changed": true,
+            "commenced_or_in_progress": true,
+            "no_adapted_substitute": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "33",
+      "status": "compared",
+      "assignments": 16,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "35",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "short_title": false,
+            "authorised_or_common": true,
+            "jurisdiction_named": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "short_title": true,
+            "authorised_or_common": false,
+            "jurisdiction_named": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "46",
+      "status": "compared",
+      "assignments": 16,
+      "disagreements": 4,
+      "witnesses": [
+        {
+          "inputs": {
+            "period_excludes": true,
+            "full_day": false,
+            "part_day": true,
+            "expressly_includes_part_day": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "period_excludes": true,
+            "full_day": true,
+            "part_day": false,
+            "expressly_includes_part_day": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "period_excludes": true,
+            "full_day": true,
+            "part_day": true,
+            "expressly_includes_part_day": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "period_excludes": true,
+            "full_day": true,
+            "part_day": true,
+            "expressly_includes_part_day": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "57",
+      "status": "compared",
+      "assignments": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "right_vested_in_particular_person": false,
+            "claimant_is_vested": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "right_vested_in_particular_person": true,
+            "claimant_is_vested": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ],
+  "limits": "Selected Boolean screens only. Drafts remain unreviewed."
+}

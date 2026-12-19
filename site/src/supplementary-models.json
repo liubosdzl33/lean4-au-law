@@ -614,5 +614,13 @@
     "model_path": "LeanAuLaw/SouthAustralia/LegislationFunctions.lean",
     "label": "South Australian functions and service",
     "short_label": "Functions"
+  },
+  {
+    "source_key": "sa-legislation-interpretation-act-2021",
+    "version_id": "20.11.2025",
+    "source_pins": "data/sa_citations_source.json",
+    "model_path": "LeanAuLaw/SouthAustralia/LegislationCitations.lean",
+    "label": "South Australian citations and procedure",
+    "short_label": "Citations"
   }
 ]

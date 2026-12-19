@@ -63,3 +63,5 @@ please go to https://www.legislation.sa.gov.au/.
 
 The authorised PDF states that it is published under the Legislation Revision
 and Publication Act 2002. This project's models are unofficial.
+
+See also the [savings, citations and procedure model](SA_LEGISLATION_CITATIONS.md).

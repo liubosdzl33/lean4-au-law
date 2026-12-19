@@ -808,3 +808,5 @@ import LeanAuLaw.Victoria.InterpretationPowers
 import LeanAuLaw.Victoria.InterpretationReferences
 
 import LeanAuLaw.SouthAustralia.LegislationFunctions
+
+import LeanAuLaw.SouthAustralia.LegislationCitations

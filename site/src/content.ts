@@ -32,6 +32,13 @@ export function additionalModels(key: string, version: string) {
 // The surrounding law title supplies context in the source reader.
 export function compactModelLabel(label: string): string {
   const labels: Record<string, string> = {
+    'Acquisition timing': 'Timing',
+    'Assessment changes': 'Changes',
+    'Capital allowances': 'Allowances',
+    'Foreign residents': 'Residents',
+    'Regulator notices': 'Notices',
+    'Sending documents': 'Sending',
+    'Termination duties': 'Duties',
     'GST registration': 'Registration',
     'GST periods': 'Periods',
     'GST returns': 'Returns',

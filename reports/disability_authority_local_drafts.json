@@ -1,0 +1,703 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "prescribed": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:8128a725e613ec9f7f63858f3b6de0cd13267884fefefb4f7d3cd52e800c6afd",
+        "section": "47",
+        "focus": "2",
+        "start": 1666,
+        "end": 1775,
+        "excerpt_sha256": "3c8196bf249ed1f93a60bd2a5745549cf135c29be927254bd06eff884f1d087d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_47_2",
+            "meaning": "the act is in direct compliance with a prescribed law within the statutory definition",
+            "inputs": [
+              "direct_compliance",
+              "law_within_definition",
+              "prescribed_law"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "direct_compliance",
+                  "value": true
+                },
+                {
+                  "input": "law_within_definition",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "prescribed_law",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the statutory definition of prescribed law is not modeled",
+              "the relationship between direct compliance and law within definition is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1562.91,
+            "prompt_sha256": "1e831366b382896e408d041bb56f3d66b9dbe25f4605d4250aebdf7551f97674",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 354,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 135,
+            "load_duration_ns": 131640775,
+            "input_vocabulary": [
+              "direct_compliance",
+              "law_within_definition",
+              "prescribed_law"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "direct_compliance"
+                    },
+                    {
+                      "var": "law_within_definition"
+                    }
+                  ]
+                },
+                {
+                  "var": "prescribed_law"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 108,
+              "sha256": "0c91909ad2165cadc455b20a0904de3365f9554864dee9db520be5c4bcc57993",
+              "truth_table_rows": 8,
+              "true_rows": 5
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "direct_compliance": false,
+                  "law_within_definition": false,
+                  "prescribed_law": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "direct_compliance": false,
+                  "law_within_definition": true,
+                  "prescribed_law": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "direct_compliance": true,
+                  "law_within_definition": false,
+                  "prescribed_law": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "direct_compliance": true,
+                  "law_within_definition": true,
+                  "prescribed_law": false
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "screen_section_47_2",
+            "meaning": "the act is in direct compliance with a prescribed law within the statutory definition",
+            "inputs": [
+              "direct_compliance",
+              "law_within_definition",
+              "prescribed_law"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "direct_compliance",
+                  "value": true
+                },
+                {
+                  "input": "law_within_definition",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "prescribed_law",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the statutory definition of prescribed law is not modeled",
+              "the relationship between direct compliance and law within definition is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1574.07,
+            "prompt_sha256": "9554c9b6c8d2e038707095fdca0f68d593ee521ef306145af4b2cfb8b7426323",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 647,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 130297613,
+            "input_vocabulary": [
+              "direct_compliance",
+              "law_within_definition",
+              "prescribed_law"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "direct_compliance"
+                    },
+                    {
+                      "var": "law_within_definition"
+                    }
+                  ]
+                },
+                {
+                  "var": "prescribed_law"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 108,
+              "sha256": "0c91909ad2165cadc455b20a0904de3365f9554864dee9db520be5c4bcc57993",
+              "truth_table_rows": 8,
+              "true_rows": 5
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "direct_compliance": false,
+                  "law_within_definition": false,
+                  "prescribed_law": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "direct_compliance": false,
+                  "law_within_definition": true,
+                  "prescribed_law": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "direct_compliance": true,
+                  "law_within_definition": false,
+                  "prescribed_law": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "direct_compliance": true,
+                  "law_within_definition": true,
+                  "prescribed_law": false
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "pension": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:af19a259bc3a357e7814ea7898b68c663fb3c22c8d0fecac8ed0848bdd5f0832",
+        "section": "51",
+        "focus": "2",
+        "start": 964,
+        "end": 1097,
+        "excerpt_sha256": "e937b7a5e13d0545eebda985f454f946a3d92dabd01d67a4d73df77e66ec1b4c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_51_2",
+            "meaning": "true means the act directly complies with a qualifying provision referred to in subsection (1)",
+            "inputs": [
+              "qualifying_provision",
+              "direct_compliance"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "qualifying_provision",
+                  "value": true
+                },
+                {
+                  "input": "direct_compliance",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the absence of a qualifying provision",
+              "the absence of direct compliance",
+              "the presence of a non-qualifying provision",
+              "the presence of indirect compliance"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2224.6,
+            "prompt_sha256": "82bda4799f935a8db7a4e94a14b79980ab72e0f5eeddfe37bd132b5cbe92a430",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 355,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 134592859,
+            "input_vocabulary": [
+              "qualifying_provision",
+              "direct_compliance"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "qualifying_provision"
+                },
+                {
+                  "var": "direct_compliance"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 133,
+              "sha256": "e937b7a5e13d0545eebda985f454f946a3d92dabd01d67a4d73df77e66ec1b4c",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "migration": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:6239e7798ce379a84b2eb88f2bba81af721c0ea32e7f3e65621de7718b2d40c7",
+        "section": "52",
+        "focus": "",
+        "start": 0,
+        "end": 266,
+        "excerpt_sha256": "e01534172987eb37014af6942c522457bfaba931811d8cc0d809c633955282e9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_52",
+            "meaning": "true means the matter is within Divisions 1, 2 or 2A and under the Migration Act or its legislative instrument, and concerns a discriminatory provision or an act permitted or required",
+            "inputs": [
+              "covered_division",
+              "migration_source",
+              "discriminatory_provision",
+              "permitted_or_required"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "covered_division",
+                  "value": true
+                },
+                {
+                  "input": "migration_source",
+                  "value": true
+                },
+                {
+                  "input": "discriminatory_provision",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "covered_division",
+                  "value": true
+                },
+                {
+                  "input": "migration_source",
+                  "value": true
+                },
+                {
+                  "input": "permitted_or_required",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the specific content of the discriminatory provision or permitted/required act",
+              "does not model the exact nature of the legislative instrument",
+              "does not model the legal consequences of the provision"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3430.4,
+            "prompt_sha256": "b79f15af5f567c364b02a4c7d81a49ea227470e50900f3f2be4d42e5ea61d5f2",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 440,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 261,
+            "load_duration_ns": 130154801,
+            "input_vocabulary": [
+              "covered_division",
+              "migration_source",
+              "discriminatory_provision",
+              "permitted_or_required"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "covered_division"
+                    },
+                    {
+                      "var": "migration_source"
+                    },
+                    {
+                      "var": "discriminatory_provision"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "covered_division"
+                    },
+                    {
+                      "var": "migration_source"
+                    },
+                    {
+                      "var": "permitted_or_required"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 83,
+              "sha256": "a9cc3d1496e2b866767daf2bffdafd545b9a9fc96af5e0f4054ac6722232fff6",
+              "truth_table_rows": 16,
+              "true_rows": 3,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "renewal": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:0937f8b5b0bcb33dbcca6d9bb7a812067e5b89dac8e3bc1cb054a52152602de8",
+        "section": "55",
+        "focus": "2",
+        "start": 622,
+        "end": 950,
+        "excerpt_sha256": "9ba13bd9e23f9a07c9d40a8165673da8b89e20b4e819e041865c5821d7444fab"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_eligibility",
+            "meaning": "true means the applicant is eligible for the further exemption power",
+            "inputs": [
+              "prior_grant",
+              "applicant_covered",
+              "before_expiry",
+              "same_provision"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "prior_grant",
+                  "value": true
+                },
+                {
+                  "input": "applicant_covered",
+                  "value": true
+                },
+                {
+                  "input": "before_expiry",
+                  "value": true
+                },
+                {
+                  "input": "same_provision",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "Does not model the Commission's discretion in granting the exemption",
+              "Does not model the content of the provision or the nature of the exemption",
+              "Does not model the application process or the criteria for further exemption"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2498.6,
+            "prompt_sha256": "65af1d2bbba2695179eab6c94a83d9b569e13fa3237ccb8ffe3156e8664f16c2",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 427,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 133202629,
+            "input_vocabulary": [
+              "prior_grant",
+              "applicant_covered",
+              "before_expiry",
+              "same_provision"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "prior_grant"
+                },
+                {
+                  "var": "applicant_covered"
+                },
+                {
+                  "var": "before_expiry"
+                },
+                {
+                  "var": "same_provision"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 327,
+              "sha256": "2ba700da90d58e5e7b60a3db84e5eab3dd696525665ff34903b3729bd7153ce2",
+              "truth_table_rows": 16,
+              "true_rows": 1
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "notice": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:cbda3ac92adc0a3fade2e5488841eac2c9e3245721dc56a5c831e2f69e717f37",
+        "section": "57",
+        "focus": "1",
+        "start": 39,
+        "end": 614,
+        "excerpt_sha256": "5743618057d7945cbbc61b9191ffdac54d345f181c28d7f407b729b16d25a1fc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_compliance_with_section_57_1_notice_requirement",
+            "meaning": "true means the Commission has published the notice in the Gazette within one month and the notice contains the required reasons and review statement",
+            "inputs": [
+              "gazette_publication",
+              "within_one_month",
+              "reasons_statement",
+              "review_statement"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "gazette_publication",
+                  "value": true
+                },
+                {
+                  "input": "within_one_month",
+                  "value": true
+                },
+                {
+                  "input": "reasons_statement",
+                  "value": true
+                },
+                {
+                  "input": "review_statement",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the timing of the decision under section 55",
+              "Does not model the content of the decision itself",
+              "Does not model the legal effect of the notice"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2999.84,
+            "prompt_sha256": "5f7c9773bcb7677bfb6f70885c05c56716c500792139e96fb1883be20239f820",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 475,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 217,
+            "load_duration_ns": 134966603,
+            "input_vocabulary": [
+              "gazette_publication",
+              "within_one_month",
+              "reasons_statement",
+              "review_statement"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "candidate": {
+            "name": "screen_compliance_with_section_57_1",
+            "meaning": "true means the Commission has published the notice in the Gazette within one month and the notice contains the required reasons and review statement",
+            "inputs": [
+              "gazette_publication",
+              "within_one_month",
+              "reasons_statement",
+              "review_statement"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "gazette_publication",
+                  "value": true
+                },
+                {
+                  "input": "within_one_month",
+                  "value": true
+                },
+                {
+                  "input": "reasons_statement",
+                  "value": true
+                },
+                {
+                  "input": "review_statement",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the timing of the decision under section 55",
+              "Does not model the content of the decision itself",
+              "Does not model the legal effect of the notice"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2819.64,
+            "prompt_sha256": "f417bee49c95f26d56f134fe8345707ac84a9847d2b59133c2c3dd10a9a3a533",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 681,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 133654902,
+            "input_vocabulary": [
+              "gazette_publication",
+              "within_one_month",
+              "reasons_statement",
+              "review_statement"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "gazette_publication"
+                },
+                {
+                  "var": "within_one_month"
+                },
+                {
+                  "var": "reasons_statement"
+                },
+                {
+                  "var": "review_statement"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 574,
+              "sha256": "ecb42ce5741846fe3560bb0055ff8b350b4b364539278a6bf9eb685efc230338",
+              "truth_table_rows": 16,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

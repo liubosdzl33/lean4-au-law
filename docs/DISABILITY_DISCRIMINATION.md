@@ -186,3 +186,42 @@ python3 -m tools.verify_disability_harassment
 python3 -m tools.check_disability_harassment --check --verify-lean
 python3 -m tools.draft_disability_harassment --check --verify-lean
 ```
+
+## Statutory authority and exemptions
+
+The [authority and exemptions model](../LeanAuLaw/Commonwealth/DisabilityAuthorityExemptions.lean)
+covers selected conditions in sections 47, 51, 52 and 55–57. The
+[source pins](../data/disability_authority_source.json) identify six sections
+of the official compilation.
+
+Section 47 distinguishes direct compliance with court orders, effective
+industrial instruments, minimum-wage orders and prescribed laws. The wage
+routes require specific provisions, pension eligibility in the absence of
+the wages and a capacity-based determination. Section 51 lists the pension
+and benefit sources. Section 52 is limited to Divisions 1, 2 and 2A and the
+specified Migration Act sources.
+
+Section 55 distinguishes the discretionary grant and renewal powers from an
+exemption's actual coverage. Renewal requires an application before expiry.
+The specified period cannot exceed five years. Section 56 provides for review
+applications. Section 57 specifies the Gazette notice, reasons and review
+statement, with a one-month deadline. Notice failure alone does not affect
+decision validity.
+
+The [local draft evidence](../reports/disability_authority_local_drafts.json)
+records five Qwen3 8B tasks. Four matched their reference tables. The
+prescribed-law draft disagreed on four of eight assignments in both attempts.
+One notice attempt failed identifier validation. Recorded inference used
+3,379 prompt tokens and 1,318 generated tokens over 17.110 seconds.
+Cached-token counts were unavailable.
+
+The [finite checks](../reports/disability_authority_checks.json) test these
+gates and their composition under supplied findings. Dates, instrument
+validity, compliance and the scope of a particular exemption require
+separate assessment. The model does not establish whether a grant was made.
+
+```sh
+python3 -m tools.verify_disability_authority
+python3 -m tools.check_disability_authority --check --verify-lean
+python3 -m tools.draft_disability_authority --check --verify-lean
+```

@@ -1,0 +1,26 @@
+{
+  "model_sha256": "51906972ffa391df7c90879677f8f4b5873cfda39312f3b5d92023dd8c1c04c3",
+  "pins_sha256": "8376fb81f8617f6a617604a58cd79edec8a451d16947e96fe71012ecc9d05cd1",
+  "cases_sha256": "a79f9bd1e98c281a45229a526edc560143f69b2651a825120f564ed8cce7b5d8",
+  "counts": {
+    "industrial_source_47": 8,
+    "industrialWage47": 32,
+    "minimumWageOrder47": 32,
+    "exemption_scope_55": 32,
+    "authority_47": 16,
+    "migration_52": 16,
+    "renewal_55": 16,
+    "notice_57": 16,
+    "pension_source_51": 56,
+    "prescribed_law_47": 8,
+    "grant_55": 24,
+    "courtOrder47": 4,
+    "pensionCompliance51": 4,
+    "periodCondition55": 4,
+    "notice_validity_57": 4,
+    "review_56": 2,
+    "authority_interaction_47": 128
+  },
+  "total": 402,
+  "limits": "Scope, instrument validity, compliance and dates are supplied findings. A power to grant is discretionary."
+}

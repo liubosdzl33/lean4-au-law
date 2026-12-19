@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/TAX_EFFECTIVE_LIFE.md': ['Legal models', 'Adjustable values and effective life', 'Explore asset values, self-assessment and recalculation duties.'],
   'docs/TAX_DEPRECIATION_CALCULATIONS.md': ['Legal models', 'Depreciation calculations', 'Explore diminishing value, prime cost and change-year calculations.'],
   'reports/comparison_review_index.md': ['Methods & evidence', 'Draft review index', 'Find recorded disagreements and unbound comparisons for review.'],
   'docs/VICTORIA_FORMALISATION.md': ['Legal models', 'Victorian residential tenancies', 'Explore selected tenancy and rooming-house duties, standards and evidence.'],

@@ -26,7 +26,7 @@
     "bonusScreen": 4,
     "assessableOnce": 32
   },
-  "generated_sha256": "69b92e69ee5786b12cce5e5acfdf24fed5588b423ec44de5b8914972f711b951",
+  "generated_sha256": "a6e1fe83884648d3cfe0b59bc6636393fb40a74f2f382ac94c48395c5864b810",
   "composition_sha256": "0a77e196423393330f99edc8df39a7abad3a562cbdca500c9e06e097c232d287",
   "limits": "Receipt character, residence, source, timing and exemptions are supplied. Selected routes do not exhaust assessable income."
 }

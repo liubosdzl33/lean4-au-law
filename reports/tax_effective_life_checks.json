@@ -1,0 +1,29 @@
+{
+  "evidence_sha256": "46e7494110909627fc4ec500b94e7ecdef3d2c1f7d341c9605f3d6afdf15b0f5",
+  "specs_sha256": {
+    "tax_life_40-85.json": "b9b7572509ca3e99bf4690af9651ed30fbe5ea1ebc6f4fa6a2216890b9884709",
+    "tax_life_40-90.json": "fb4f59556e9607923e7f6bd38912691efda111242cdfcfdffaae7e9f0c620b85",
+    "tax_life_40-105.json": "b52b82162a812ec10ebdb374a5a7d066fc8c25764be69050891d827a8199e089",
+    "tax_life_40-110.json": "f99227848c1f3e3e5df0fb903b2d61e8c5f73001932de007efe9b5c51c87bf2f"
+  },
+  "model_sha256": "6e4b4f0e34908791ea5e6125d5093694b3ab049dda6c0415d684f1ef9de60f5b",
+  "generated_sha256": "a6e1fe83884648d3cfe0b59bc6636393fb40a74f2f382ac94c48395c5864b810",
+  "cases": {
+    "first_use": 4,
+    "debt_cost": 2,
+    "debt_opening": 4,
+    "purpose": 8,
+    "early_end": 8,
+    "self_excluded": 8,
+    "optional": 8,
+    "later_mandatory": 32,
+    "first_mandatory": 4,
+    "mining_exception": 4,
+    "mining_optional": 8,
+    "fixed_exception": 2,
+    "route_mining": 2,
+    "route_related": 4
+  },
+  "assignments": 98,
+  "limits": "Selected adjustable values and effective-life screens. Legal classifications, estimates and cost bases are supplied."
+}

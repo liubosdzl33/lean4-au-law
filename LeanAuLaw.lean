@@ -738,3 +738,5 @@ import LeanAuLaw.Commonwealth.TaxDepreciation
 import LeanAuLaw.Commonwealth.TaxDepreciationMethods
 
 import LeanAuLaw.Commonwealth.TaxDepreciationCalculations
+
+import LeanAuLaw.Commonwealth.TaxEffectiveLife

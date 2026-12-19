@@ -447,6 +447,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem pool_excludes_both_calculations');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem pool_excludes_both_calculations/).waitFor();
+  await page.goto(base + '#/laws/income-tax-assessment-act-1997%3AC2026C00471');
+  await page.getByRole('link', { name: /Adjustable values and effective life/ }).click();
+  await page.locator('.source-line').getByText(/def adjustableValue/).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem mining_has_no_general_mandate');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem mining_has_no_general_mandate/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

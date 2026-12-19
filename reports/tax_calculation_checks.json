@@ -6,7 +6,7 @@
     "tax_calc_40-75.json": "7557cdaccdb12c774c328eb5478f4884457e725b202d70efb7aa066336628d21"
   },
   "model_sha256": "3fba38f8a185572dcc96736eae59f0e5ec21447cb489cd7694fc72d0819145bb",
-  "generated_sha256": "69b92e69ee5786b12cce5e5acfdf24fed5588b423ec44de5b8914972f711b951",
+  "generated_sha256": "a6e1fe83884648d3cfe0b59bc6636393fb40a74f2f382ac94c48395c5864b810",
   "boolean_cases": {
     "excluded_70": 32,
     "excluded_72": 32,

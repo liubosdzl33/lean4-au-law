@@ -1,0 +1,47 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-85",
+  "provision_key": "v3:5ebd283c4adf128c04e35a94e57f59f6f1a512b9ad4e7c10913ff7dd8dfe8984",
+  "provision_sha256": "c3ff980c0e1a37d9442f88f045eb4f2186bf89c81ac49f867757d41e57e83003",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-85(1)": {
+      "start": 89,
+      "end": 760,
+      "sha256": "95ed0ccaa939760fbde36fcc5beff249f50e4e6cb647d0ff3e9c59efbe2171b0"
+    },
+    "40-85(2)": {
+      "start": 761,
+      "end": 1243,
+      "sha256": "5bf3f20b023a67a26e5917c933d04c318c95b867126f0ce83b28558d4909164c"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_life_first_use",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "used",
+        "installedReady"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "used"
+          },
+          {
+            "var": "installedReady"
+          }
+        ]
+      },
+      "review_note": "Use or installation ready for any purpose starts the adjustable-value calculation.",
+      "passage_ids": [
+        "40-85(1)"
+      ]
+    }
+  ]
+}

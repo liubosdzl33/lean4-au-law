@@ -264,5 +264,12 @@
     "source_pins": "data/tax_calculation_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TaxDepreciationCalculations.lean",
     "label": "Depreciation calculations"
+  },
+  {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00471",
+    "source_pins": "data/tax_effective_life_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/TaxEffectiveLife.lean",
+    "label": "Adjustable values and effective life"
   }
 ]

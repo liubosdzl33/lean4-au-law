@@ -1,0 +1,8 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "model_path": "LeanAuLaw/Commonwealth/TaxEffectiveLife.lean",
+  "evidence_path": "data/tax_effective_life_evidence.json",
+  "evidence_sha256": "46e7494110909627fc4ec500b94e7ecdef3d2c1f7d341c9605f3d6afdf15b0f5"
+}

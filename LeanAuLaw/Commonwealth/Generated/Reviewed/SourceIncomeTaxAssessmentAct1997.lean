@@ -8506,6 +8506,273 @@ theorem tax_calc_fixed_intangible_depends_on_acquiredFromFormerHolder :
 theorem tax_calc_fixed_intangible_rejecting_assignment :
     tax_calc_fixed_intangible false false false false = false := rfl
 
+/- Reviewed on 2026-12-19. Estimate use by any entity for taxable, exempt or non-assessable non-exempt income, or reasonably likely R&D purposes.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-105 Self ‑ assessing effective life / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 971545f32ea8a82aac6890c37760348ddc6e70bbeedb111b5d0d52c74a752b83. -/
+def tax_life_purpose (taxable exemptOrNane researchLikely : Bool) : Bool :=
+  (taxable || exemptOrNane || researchLikely)
+theorem tax_life_purpose_satisfying_assignment :
+    tax_life_purpose false false true = true := rfl
+theorem tax_life_purpose_depends_on_taxable :
+    (tax_life_purpose false false false = false) ∧
+      tax_life_purpose true false false = true := by constructor <;> rfl
+theorem tax_life_purpose_depends_on_exemptOrNane :
+    (tax_life_purpose false false false = false) ∧
+      tax_life_purpose false true false = true := by constructor <;> rfl
+theorem tax_life_purpose_depends_on_researchLikely :
+    (tax_life_purpose false false false = false) ∧
+      tax_life_purpose false false true = true := by constructor <;> rfl
+theorem tax_life_purpose_rejecting_assignment :
+    tax_life_purpose false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Use an earlier disposal or abandonment time, disregarding technical R&D risk where use is reasonably likely.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-105 Self ‑ assessing effective life / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 971545f32ea8a82aac6890c37760348ddc6e70bbeedb111b5d0d52c74a752b83. -/
+def tax_life_early_end (earlierScrapSaleOrAbandonment technicalRiskOnly researchLikely : Bool) : Bool :=
+  (earlierScrapSaleOrAbandonment && (!(technicalRiskOnly && researchLikely)))
+theorem tax_life_early_end_satisfying_assignment :
+    tax_life_early_end true false false = true := rfl
+theorem tax_life_early_end_depends_on_earlierScrapSaleOrAbandonment :
+    (tax_life_early_end false false false = false) ∧
+      tax_life_early_end true false false = true := by constructor <;> rfl
+theorem tax_life_early_end_depends_on_technicalRiskOnly :
+    (tax_life_early_end true false true = true) ∧
+      tax_life_early_end true true true = false := by constructor <;> rfl
+theorem tax_life_early_end_depends_on_researchLikely :
+    (tax_life_early_end true true false = true) ∧
+      tax_life_early_end true true true = false := by constructor <;> rfl
+theorem tax_life_early_end_rejecting_assignment :
+    tax_life_early_end false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Self-assessment does not apply to the listed intangibles.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-105 Self ‑ assessing effective life / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 971545f32ea8a82aac6890c37760348ddc6e70bbeedb111b5d0d52c74a752b83. -/
+def tax_life_self_excluded (tableIntangible miningRight miningInformation : Bool) : Bool :=
+  (tableIntangible || miningRight || miningInformation)
+theorem tax_life_self_excluded_satisfying_assignment :
+    tax_life_self_excluded false false true = true := rfl
+theorem tax_life_self_excluded_depends_on_tableIntangible :
+    (tax_life_self_excluded false false false = false) ∧
+      tax_life_self_excluded true false false = true := by constructor <;> rfl
+theorem tax_life_self_excluded_depends_on_miningRight :
+    (tax_life_self_excluded false false false = false) ∧
+      tax_life_self_excluded false true false = true := by constructor <;> rfl
+theorem tax_life_self_excluded_depends_on_miningInformation :
+    (tax_life_self_excluded false false false = false) ∧
+      tax_life_self_excluded false false true = true := by constructor <;> rfl
+theorem tax_life_self_excluded_rejecting_assignment :
+    tax_life_self_excluded false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A later-year recalculation may be chosen for inaccuracy caused by changed use.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391. -/
+def tax_life_optional (laterYear lifeInaccurate changedUse : Bool) : Bool :=
+  (laterYear && lifeInaccurate && changedUse)
+theorem tax_life_optional_satisfying_assignment :
+    tax_life_optional true true true = true := rfl
+theorem tax_life_optional_depends_on_laterYear :
+    (tax_life_optional false true true = false) ∧
+      tax_life_optional true true true = true := by constructor <;> rfl
+theorem tax_life_optional_depends_on_lifeInaccurate :
+    (tax_life_optional true false true = false) ∧
+      tax_life_optional true true true = true := by constructor <;> rfl
+theorem tax_life_optional_depends_on_changedUse :
+    (tax_life_optional true true false = false) ∧
+      tax_life_optional true true true = true := by constructor <;> rfl
+theorem tax_life_optional_rejecting_assignment :
+    tax_life_optional false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified life bases and a cost increase of at least 10% require later-year recalculation, subject to exceptions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391. -/
+def tax_life_later_mandatory (selfAssessed determinedOrCapped primeCost inheritedLife costIncreaseAtLeastTenPercent : Bool) : Bool :=
+  ((selfAssessed || (determinedOrCapped && primeCost) || inheritedLife) && costIncreaseAtLeastTenPercent)
+theorem tax_life_later_mandatory_satisfying_assignment :
+    tax_life_later_mandatory false false false true true = true := rfl
+theorem tax_life_later_mandatory_depends_on_selfAssessed :
+    (tax_life_later_mandatory false false false false true = false) ∧
+      tax_life_later_mandatory true false false false true = true := by constructor <;> rfl
+theorem tax_life_later_mandatory_depends_on_determinedOrCapped :
+    (tax_life_later_mandatory false false true false true = false) ∧
+      tax_life_later_mandatory false true true false true = true := by constructor <;> rfl
+theorem tax_life_later_mandatory_depends_on_primeCost :
+    (tax_life_later_mandatory false true false false true = false) ∧
+      tax_life_later_mandatory false true true false true = true := by constructor <;> rfl
+theorem tax_life_later_mandatory_depends_on_inheritedLife :
+    (tax_life_later_mandatory false false false false true = false) ∧
+      tax_life_later_mandatory false false false true true = true := by constructor <;> rfl
+theorem tax_life_later_mandatory_depends_on_costIncreaseAtLeastTenPercent :
+    (tax_life_later_mandatory false false false true false = false) ∧
+      tax_life_later_mandatory false false false true true = true := by constructor <;> rfl
+theorem tax_life_later_mandatory_rejecting_assignment :
+    tax_life_later_mandatory false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An inherited life and a qualifying increase after holding begins in the first year require recalculation.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391. -/
+def tax_life_first_mandatory (inheritedLife costIncreaseAtLeastTenPercent : Bool) : Bool :=
+  (inheritedLife && costIncreaseAtLeastTenPercent)
+theorem tax_life_first_mandatory_satisfying_assignment :
+    tax_life_first_mandatory true true = true := rfl
+theorem tax_life_first_mandatory_depends_on_inheritedLife :
+    (tax_life_first_mandatory false true = false) ∧
+      tax_life_first_mandatory true true = true := by constructor <;> rfl
+theorem tax_life_first_mandatory_depends_on_costIncreaseAtLeastTenPercent :
+    (tax_life_first_mandatory true false = false) ∧
+      tax_life_first_mandatory true true = true := by constructor <;> rfl
+theorem tax_life_first_mandatory_rejecting_assignment :
+    tax_life_first_mandatory false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsections (1)–(3) do not apply to mining rights or information.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391. -/
+def tax_life_mining_exception (miningRight miningInformation : Bool) : Bool :=
+  (miningRight || miningInformation)
+theorem tax_life_mining_exception_satisfying_assignment :
+    tax_life_mining_exception false true = true := rfl
+theorem tax_life_mining_exception_depends_on_miningRight :
+    (tax_life_mining_exception false false = false) ∧
+      tax_life_mining_exception true false = true := by constructor <;> rfl
+theorem tax_life_mining_exception_depends_on_miningInformation :
+    (tax_life_mining_exception false false = false) ∧
+      tax_life_mining_exception false true = true := by constructor <;> rfl
+theorem tax_life_mining_exception_rejecting_assignment :
+    tax_life_mining_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. For mining rights or information, changed relation to an existing or proposed project may permit recalculation.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391. -/
+def tax_life_mining_optional (miningRightOrInformation lifeInaccurate relationChanged : Bool) : Bool :=
+  (miningRightOrInformation && lifeInaccurate && relationChanged)
+theorem tax_life_mining_optional_satisfying_assignment :
+    tax_life_mining_optional true true true = true := rfl
+theorem tax_life_mining_optional_depends_on_miningRightOrInformation :
+    (tax_life_mining_optional false true true = false) ∧
+      tax_life_mining_optional true true true = true := by constructor <;> rfl
+theorem tax_life_mining_optional_depends_on_lifeInaccurate :
+    (tax_life_mining_optional true false true = false) ∧
+      tax_life_mining_optional true true true = true := by constructor <;> rfl
+theorem tax_life_mining_optional_depends_on_relationChanged :
+    (tax_life_mining_optional true true false = false) ∧
+      tax_life_mining_optional true true true = true := by constructor <;> rfl
+theorem tax_life_mining_optional_rejecting_assignment :
+    tax_life_mining_optional false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Section 40-110 does not apply to an intangible covered by the 40-95(7) table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391. -/
+def tax_life_fixed_exception (tableIntangible : Bool) : Bool :=
+  tableIntangible
+theorem tax_life_fixed_exception_satisfying_assignment :
+    tax_life_fixed_exception true = true := rfl
+theorem tax_life_fixed_exception_depends_on_tableIntangible :
+    (tax_life_fixed_exception false = false) ∧
+      tax_life_fixed_exception true = true := by constructor <;> rfl
+theorem tax_life_fixed_exception_rejecting_assignment :
+    tax_life_fixed_exception false = false := rfl
+
+/- Reviewed on 2026-12-19. Use or installation ready for any purpose starts the adjustable-value calculation.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-85 Meaning of adjustable value and opening adjustable value of a depreciating asset / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c3ff980c0e1a37d9442f88f045eb4f2186bf89c81ac49f867757d41e57e83003. -/
+def tax_life_first_use (used installedReady : Bool) : Bool :=
+  (used || installedReady)
+theorem tax_life_first_use_satisfying_assignment :
+    tax_life_first_use false true = true := rfl
+theorem tax_life_first_use_depends_on_used :
+    (tax_life_first_use false false = false) ∧
+      tax_life_first_use true false = true := by constructor <;> rfl
+theorem tax_life_first_use_depends_on_installedReady :
+    (tax_life_first_use false false = false) ∧
+      tax_life_first_use false true = true := by constructor <;> rfl
+theorem tax_life_first_use_rejecting_assignment :
+    tax_life_first_use false false = false := rfl
+
+/- Reviewed on 2026-12-19. An applied debt forgiveness amount reduces cost for the income year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-90 Debt forgiveness / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 26e02906b41c6eff1963fe9f637beedb09026db9441b32f60e5f35e65787275d. -/
+def tax_life_debt_cost (debtApplied : Bool) : Bool :=
+  debtApplied
+theorem tax_life_debt_cost_satisfying_assignment :
+    tax_life_debt_cost true = true := rfl
+theorem tax_life_debt_cost_depends_on_debtApplied :
+    (tax_life_debt_cost false = false) ∧
+      tax_life_debt_cost true = true := by constructor <;> rfl
+theorem tax_life_debt_cost_rejecting_assignment :
+    tax_life_debt_cost false = false := rfl
+
+/- Reviewed on 2026-12-19. The opening adjustable value is also reduced in a later year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-90 Debt forgiveness / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 26e02906b41c6eff1963fe9f637beedb09026db9441b32f60e5f35e65787275d. -/
+def tax_life_debt_opening (debtApplied laterYear : Bool) : Bool :=
+  (debtApplied && laterYear)
+theorem tax_life_debt_opening_satisfying_assignment :
+    tax_life_debt_opening true true = true := rfl
+theorem tax_life_debt_opening_depends_on_debtApplied :
+    (tax_life_debt_opening false true = false) ∧
+      tax_life_debt_opening true true = true := by constructor <;> rfl
+theorem tax_life_debt_opening_depends_on_laterYear :
+    (tax_life_debt_opening true false = false) ∧
+      tax_life_debt_opening true true = true := by constructor <;> rfl
+theorem tax_life_debt_opening_rejecting_assignment :
+    tax_life_debt_opening false false = false := rfl
+
+/- Reviewed on 2026-12-19. A mining right or information uses the special recalculation route.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391. -/
+def tax_life_route_mining (miningRightOrInformation : Bool) : Bool :=
+  miningRightOrInformation
+theorem tax_life_route_mining_satisfying_assignment :
+    tax_life_route_mining true = true := rfl
+theorem tax_life_route_mining_depends_on_miningRightOrInformation :
+    (tax_life_route_mining false = false) ∧
+      tax_life_route_mining true = true := by constructor <;> rfl
+theorem tax_life_route_mining_rejecting_assignment :
+    tax_life_route_mining false = false := rfl
+
+/- Reviewed on 2026-12-19. For a mining right or information related to a project, use subsections 40-95(10) and (11).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391. -/
+def tax_life_route_related (miningRightOrInformation relatesToProject : Bool) : Bool :=
+  (miningRightOrInformation && relatesToProject)
+theorem tax_life_route_related_satisfying_assignment :
+    tax_life_route_related true true = true := rfl
+theorem tax_life_route_related_depends_on_miningRightOrInformation :
+    (tax_life_route_related false true = false) ∧
+      tax_life_route_related true true = true := by constructor <;> rfl
+theorem tax_life_route_related_depends_on_relatesToProject :
+    (tax_life_route_related true false = false) ∧
+      tax_life_route_related true true = true := by constructor <;> rfl
+theorem tax_life_route_related_rejecting_assignment :
+    tax_life_route_related false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -13465,5 +13732,173 @@ theorem tax_calc_fixed_intangible_input_assignments_are_distinct : (booleanAssig
 theorem tax_calc_fixed_intangible_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem tax_calc_fixed_intangible_truth_table_true_count : booleanTrueCount tax_calc_fixed_intangible_truth_table = 1 := by decide
 theorem tax_calc_fixed_intangible_truth_table_false_count : booleanFalseCount tax_calc_fixed_intangible_truth_table = 15 := by decide
+
+def tax_life_purpose_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [taxable, exemptOrNane, researchLikely] =>
+        tax_life_purpose taxable exemptOrNane researchLikely
+    | _ => false)
+theorem tax_life_purpose_truth_table_row_count : tax_life_purpose_truth_table.length = 8 := by simp [tax_life_purpose_truth_table, booleanAssignments_length]
+theorem tax_life_purpose_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_life_purpose_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_life_purpose_truth_table_true_count : booleanTrueCount tax_life_purpose_truth_table = 7 := by decide
+theorem tax_life_purpose_truth_table_false_count : booleanFalseCount tax_life_purpose_truth_table = 1 := by decide
+
+def tax_life_early_end_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [earlierScrapSaleOrAbandonment, technicalRiskOnly, researchLikely] =>
+        tax_life_early_end earlierScrapSaleOrAbandonment technicalRiskOnly researchLikely
+    | _ => false)
+theorem tax_life_early_end_truth_table_row_count : tax_life_early_end_truth_table.length = 8 := by simp [tax_life_early_end_truth_table, booleanAssignments_length]
+theorem tax_life_early_end_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_life_early_end_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_life_early_end_truth_table_true_count : booleanTrueCount tax_life_early_end_truth_table = 3 := by decide
+theorem tax_life_early_end_truth_table_false_count : booleanFalseCount tax_life_early_end_truth_table = 5 := by decide
+
+def tax_life_self_excluded_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tableIntangible, miningRight, miningInformation] =>
+        tax_life_self_excluded tableIntangible miningRight miningInformation
+    | _ => false)
+theorem tax_life_self_excluded_truth_table_row_count : tax_life_self_excluded_truth_table.length = 8 := by simp [tax_life_self_excluded_truth_table, booleanAssignments_length]
+theorem tax_life_self_excluded_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_life_self_excluded_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_life_self_excluded_truth_table_true_count : booleanTrueCount tax_life_self_excluded_truth_table = 7 := by decide
+theorem tax_life_self_excluded_truth_table_false_count : booleanFalseCount tax_life_self_excluded_truth_table = 1 := by decide
+
+def tax_life_optional_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [laterYear, lifeInaccurate, changedUse] =>
+        tax_life_optional laterYear lifeInaccurate changedUse
+    | _ => false)
+theorem tax_life_optional_truth_table_row_count : tax_life_optional_truth_table.length = 8 := by simp [tax_life_optional_truth_table, booleanAssignments_length]
+theorem tax_life_optional_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_life_optional_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_life_optional_truth_table_true_count : booleanTrueCount tax_life_optional_truth_table = 1 := by decide
+theorem tax_life_optional_truth_table_false_count : booleanFalseCount tax_life_optional_truth_table = 7 := by decide
+
+def tax_life_later_mandatory_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [selfAssessed, determinedOrCapped, primeCost, inheritedLife, costIncreaseAtLeastTenPercent] =>
+        tax_life_later_mandatory selfAssessed determinedOrCapped primeCost inheritedLife costIncreaseAtLeastTenPercent
+    | _ => false)
+theorem tax_life_later_mandatory_truth_table_row_count : tax_life_later_mandatory_truth_table.length = 32 := by simp [tax_life_later_mandatory_truth_table, booleanAssignments_length]
+theorem tax_life_later_mandatory_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_life_later_mandatory_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_life_later_mandatory_truth_table_true_count : booleanTrueCount tax_life_later_mandatory_truth_table = 13 := by decide
+theorem tax_life_later_mandatory_truth_table_false_count : booleanFalseCount tax_life_later_mandatory_truth_table = 19 := by decide
+
+def tax_life_first_mandatory_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inheritedLife, costIncreaseAtLeastTenPercent] =>
+        tax_life_first_mandatory inheritedLife costIncreaseAtLeastTenPercent
+    | _ => false)
+theorem tax_life_first_mandatory_truth_table_row_count : tax_life_first_mandatory_truth_table.length = 4 := by simp [tax_life_first_mandatory_truth_table, booleanAssignments_length]
+theorem tax_life_first_mandatory_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_life_first_mandatory_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_life_first_mandatory_truth_table_true_count : booleanTrueCount tax_life_first_mandatory_truth_table = 1 := by decide
+theorem tax_life_first_mandatory_truth_table_false_count : booleanFalseCount tax_life_first_mandatory_truth_table = 3 := by decide
+
+def tax_life_mining_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [miningRight, miningInformation] =>
+        tax_life_mining_exception miningRight miningInformation
+    | _ => false)
+theorem tax_life_mining_exception_truth_table_row_count : tax_life_mining_exception_truth_table.length = 4 := by simp [tax_life_mining_exception_truth_table, booleanAssignments_length]
+theorem tax_life_mining_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_life_mining_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_life_mining_exception_truth_table_true_count : booleanTrueCount tax_life_mining_exception_truth_table = 3 := by decide
+theorem tax_life_mining_exception_truth_table_false_count : booleanFalseCount tax_life_mining_exception_truth_table = 1 := by decide
+
+def tax_life_mining_optional_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [miningRightOrInformation, lifeInaccurate, relationChanged] =>
+        tax_life_mining_optional miningRightOrInformation lifeInaccurate relationChanged
+    | _ => false)
+theorem tax_life_mining_optional_truth_table_row_count : tax_life_mining_optional_truth_table.length = 8 := by simp [tax_life_mining_optional_truth_table, booleanAssignments_length]
+theorem tax_life_mining_optional_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_life_mining_optional_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_life_mining_optional_truth_table_true_count : booleanTrueCount tax_life_mining_optional_truth_table = 1 := by decide
+theorem tax_life_mining_optional_truth_table_false_count : booleanFalseCount tax_life_mining_optional_truth_table = 7 := by decide
+
+def tax_life_fixed_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [tableIntangible] =>
+        tax_life_fixed_exception tableIntangible
+    | _ => false)
+theorem tax_life_fixed_exception_truth_table_row_count : tax_life_fixed_exception_truth_table.length = 2 := by simp [tax_life_fixed_exception_truth_table, booleanAssignments_length]
+theorem tax_life_fixed_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_life_fixed_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_life_fixed_exception_truth_table_true_count : booleanTrueCount tax_life_fixed_exception_truth_table = 1 := by decide
+theorem tax_life_fixed_exception_truth_table_false_count : booleanFalseCount tax_life_fixed_exception_truth_table = 1 := by decide
+
+def tax_life_first_use_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [used, installedReady] =>
+        tax_life_first_use used installedReady
+    | _ => false)
+theorem tax_life_first_use_truth_table_row_count : tax_life_first_use_truth_table.length = 4 := by simp [tax_life_first_use_truth_table, booleanAssignments_length]
+theorem tax_life_first_use_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_life_first_use_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_life_first_use_truth_table_true_count : booleanTrueCount tax_life_first_use_truth_table = 3 := by decide
+theorem tax_life_first_use_truth_table_false_count : booleanFalseCount tax_life_first_use_truth_table = 1 := by decide
+
+def tax_life_debt_cost_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [debtApplied] =>
+        tax_life_debt_cost debtApplied
+    | _ => false)
+theorem tax_life_debt_cost_truth_table_row_count : tax_life_debt_cost_truth_table.length = 2 := by simp [tax_life_debt_cost_truth_table, booleanAssignments_length]
+theorem tax_life_debt_cost_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_life_debt_cost_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_life_debt_cost_truth_table_true_count : booleanTrueCount tax_life_debt_cost_truth_table = 1 := by decide
+theorem tax_life_debt_cost_truth_table_false_count : booleanFalseCount tax_life_debt_cost_truth_table = 1 := by decide
+
+def tax_life_debt_opening_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [debtApplied, laterYear] =>
+        tax_life_debt_opening debtApplied laterYear
+    | _ => false)
+theorem tax_life_debt_opening_truth_table_row_count : tax_life_debt_opening_truth_table.length = 4 := by simp [tax_life_debt_opening_truth_table, booleanAssignments_length]
+theorem tax_life_debt_opening_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_life_debt_opening_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_life_debt_opening_truth_table_true_count : booleanTrueCount tax_life_debt_opening_truth_table = 1 := by decide
+theorem tax_life_debt_opening_truth_table_false_count : booleanFalseCount tax_life_debt_opening_truth_table = 3 := by decide
+
+def tax_life_route_mining_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [miningRightOrInformation] =>
+        tax_life_route_mining miningRightOrInformation
+    | _ => false)
+theorem tax_life_route_mining_truth_table_row_count : tax_life_route_mining_truth_table.length = 2 := by simp [tax_life_route_mining_truth_table, booleanAssignments_length]
+theorem tax_life_route_mining_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_life_route_mining_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_life_route_mining_truth_table_true_count : booleanTrueCount tax_life_route_mining_truth_table = 1 := by decide
+theorem tax_life_route_mining_truth_table_false_count : booleanFalseCount tax_life_route_mining_truth_table = 1 := by decide
+
+def tax_life_route_related_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [miningRightOrInformation, relatesToProject] =>
+        tax_life_route_related miningRightOrInformation relatesToProject
+    | _ => false)
+theorem tax_life_route_related_truth_table_row_count : tax_life_route_related_truth_table.length = 4 := by simp [tax_life_route_related_truth_table, booleanAssignments_length]
+theorem tax_life_route_related_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_life_route_related_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_life_route_related_truth_table_true_count : booleanTrueCount tax_life_route_related_truth_table = 1 := by decide
+theorem tax_life_route_related_truth_table_false_count : booleanFalseCount tax_life_route_related_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

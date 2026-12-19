@@ -25986,6 +25986,120 @@
               "sha256": "1a423e3dcb8f0afa6bee63398273e0a380708d396dc757314bbb61ee7193accc"
             }
           }
+        },
+        "40-105": {
+          "provision_key": "v3:d4ce0168f203f224241204d468e15e28563762b1a452e589ed6e7401e18d5829",
+          "text_sha256": "971545f32ea8a82aac6890c37760348ddc6e70bbeedb111b5d0d52c74a752b83",
+          "passages": {
+            "40-105(1)": {
+              "start": 41,
+              "end": 144,
+              "sha256": "c79bc4798ae664e9527aeb220f9b1c36cb048e6df5fb31af26bf14404cd73456"
+            },
+            "40-105(1A)": {
+              "start": 145,
+              "end": 500,
+              "sha256": "5905775b70a7a63f7ac7b183a30378928f800612c629b52f58c2466851d41849"
+            },
+            "40-105(1B)": {
+              "start": 501,
+              "end": 731,
+              "sha256": "469dcad0470ad396f3550080f9c367e318c9c6b449b1ea870ba4f808ae4ac5a2"
+            },
+            "40-105(2)": {
+              "start": 732,
+              "end": 1157,
+              "sha256": "929f34c8f9d2272b62d14e81f81b898b144adb630a6d017511906a44cb8f2839"
+            },
+            "40-105(3)": {
+              "start": 1158,
+              "end": 1303,
+              "sha256": "8aeded576d51e0508771541afd00ed649913e3f39cb1943db64ab7a226852822"
+            },
+            "40-105(4)": {
+              "start": 1304,
+              "end": 1560,
+              "sha256": "c22d4106b1f270477bbeae973689a17d37fc68385079dd70c9e6cc4bff85d805"
+            }
+          }
+        },
+        "40-110": {
+          "provision_key": "v3:30e1a8a8e4b31dd211a75017657cf7f0266de1e350d5460c566922662493f865",
+          "text_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+          "passages": {
+            "40-110(1)": {
+              "start": 38,
+              "end": 861,
+              "sha256": "48bd37c373125c6575e6f79dd2edf651f97a3a8e24c9fade255fea8512574efc"
+            },
+            "40-110(2)": {
+              "start": 862,
+              "end": 2059,
+              "sha256": "566a5ce621ef010f8149b0ca7d36e73f844ef99f21dc1cdf9070072d48309489"
+            },
+            "40-110(3)": {
+              "start": 2060,
+              "end": 2384,
+              "sha256": "3cb117b08a0a7219376c2a17f9771d74b06b54d949c3fda80cc8885967189576"
+            },
+            "40-110(3A)": {
+              "start": 2385,
+              "end": 2559,
+              "sha256": "1fa0719d62d3102ae18b36f33f3649a28398ac1a7c6f13c3e6e90b56ac3ab803"
+            },
+            "40-110(3B)": {
+              "start": 2560,
+              "end": 3184,
+              "sha256": "cdaf1e3aa91edc4f199a9b5fc2548b7f881b87bc5e699fa2c38f88526aac745b"
+            },
+            "40-110(4)": {
+              "start": 3185,
+              "end": 3766,
+              "sha256": "16a4fff0cb8e031708dc91ec3fe9359482ea7872d0939ca8399374f61faaa9a4"
+            },
+            "40-110(5)": {
+              "start": 3767,
+              "end": 3900,
+              "sha256": "0f7254054549f974d56b6a16bc425db72d9e1e902df3dcca49361b06e3270e6a"
+            }
+          }
+        },
+        "40-85": {
+          "provision_key": "v3:5ebd283c4adf128c04e35a94e57f59f6f1a512b9ad4e7c10913ff7dd8dfe8984",
+          "text_sha256": "c3ff980c0e1a37d9442f88f045eb4f2186bf89c81ac49f867757d41e57e83003",
+          "passages": {
+            "40-85(1)": {
+              "start": 89,
+              "end": 760,
+              "sha256": "95ed0ccaa939760fbde36fcc5beff249f50e4e6cb647d0ff3e9c59efbe2171b0"
+            },
+            "40-85(2)": {
+              "start": 761,
+              "end": 1243,
+              "sha256": "5bf3f20b023a67a26e5917c933d04c318c95b867126f0ce83b28558d4909164c"
+            }
+          }
+        },
+        "40-90": {
+          "provision_key": "v3:d5ea8743b3c74ed17d9030f641a51ccf59618eb5f5ed022e129c0ab6edc7471f",
+          "text_sha256": "26e02906b41c6eff1963fe9f637beedb09026db9441b32f60e5f35e65787275d",
+          "passages": {
+            "40-90(1)": {
+              "start": 25,
+              "end": 215,
+              "sha256": "a586423edb1cd7957416a972fae0b7b5caeb43c728ba9dbce9c3634d2db9b786"
+            },
+            "40-90(2)": {
+              "start": 216,
+              "end": 302,
+              "sha256": "9000fb1f7a82e8c04b82c2ea9261ded0dd6e62e8ecf326e90881481266bbbee8"
+            },
+            "40-90(3)": {
+              "start": 303,
+              "end": 484,
+              "sha256": "2d09bea9d79070f280c076762fc8e0a99920ed6adfca611d82c337bb3ac2cf9b"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -27298,6 +27412,48 @@
         ],
         "tax_calc_fixed_intangible": [
           "40-75(5)"
+        ],
+        "tax_life_purpose": [
+          "40-105(1A)"
+        ],
+        "tax_life_early_end": [
+          "40-105(2)"
+        ],
+        "tax_life_self_excluded": [
+          "40-105(4)"
+        ],
+        "tax_life_optional": [
+          "40-110(1)"
+        ],
+        "tax_life_later_mandatory": [
+          "40-110(2)"
+        ],
+        "tax_life_first_mandatory": [
+          "40-110(3)"
+        ],
+        "tax_life_mining_exception": [
+          "40-110(3A)"
+        ],
+        "tax_life_mining_optional": [
+          "40-110(3B)"
+        ],
+        "tax_life_fixed_exception": [
+          "40-110(5)"
+        ],
+        "tax_life_first_use": [
+          "40-85(1)"
+        ],
+        "tax_life_debt_cost": [
+          "40-90(2)"
+        ],
+        "tax_life_debt_opening": [
+          "40-90(3)"
+        ],
+        "tax_life_route_mining": [
+          "40-110(4)"
+        ],
+        "tax_life_route_related": [
+          "40-110(4)"
         ]
       }
     },

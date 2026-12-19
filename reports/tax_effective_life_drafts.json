@@ -1,0 +1,498 @@
+{
+  "config": {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00471",
+    "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+    "model": "qwen3:8b",
+    "jobs": {
+      "40-90_3": {
+        "task": "When is opening adjustable value reduced for debt forgiveness?",
+        "inputs": [
+          "debt_applied",
+          "later_year"
+        ]
+      },
+      "40-105_2": {
+        "task": "When does an earlier scrap, sale or abandonment time end effective life?",
+        "inputs": [
+          "earlier_scrap_sale_or_abandonment",
+          "technical_risk_only",
+          "research_likely"
+        ]
+      },
+      "40-110_2": {
+        "task": "When must effective life be recalculated in a later year?",
+        "inputs": [
+          "self_assessed",
+          "determined_or_capped",
+          "prime_cost",
+          "inherited_life",
+          "cost_increase_at_least_ten_percent"
+        ]
+      },
+      "40-110_3": {
+        "task": "When must effective life be recalculated in the first holding year?",
+        "inputs": [
+          "inherited_life",
+          "cost_increase_at_least_ten_percent"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "40-90_3": {
+      "binding": {
+        "section": "40-90",
+        "focus": "3",
+        "start": 303,
+        "end": 484,
+        "sha256": "2d09bea9d79070f280c076762fc8e0a99920ed6adfca611d82c337bb3ac2cf9b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1435.05,
+            "prompt_sha256": "fc6fc0967ce7f5b51d184d982d67c43c49d574ef75cf29e023bbd11db79d23ce",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 313,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 121,
+            "load_duration_ns": 131486959,
+            "input_vocabulary": [
+              "debt_applied",
+              "later_year"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "debt_applied",
+            "meaning": "true means debt forgiveness amount is applicable",
+            "inputs": [
+              "later_year"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "later_year",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the calculation of debt forgiveness amount",
+              "does not model the definition of * opening adjustable value",
+              "does not model the definition of * start time"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1146.83,
+            "prompt_sha256": "2008caf8849a000cd79d02577753cd243a2bf194651641d15d5b138655ca50a7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 424,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 101,
+            "load_duration_ns": 129887911,
+            "input_vocabulary": [
+              "debt_applied",
+              "later_year"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "later_year",
+            "meaning": "true means the income year is later than the one in which the asset's start time occurs",
+            "inputs": [
+              "later_year"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "later_year",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the calculation of debt forgiveness amount",
+              "does not model the definition of * opening adjustable value",
+              "does not model the definition of * start time"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2025.41,
+            "prompt_sha256": "924bdc94a497e6d6360b6d22c4d1bff552c283a93f92e40770e18b627904ac68",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 343,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 147,
+            "load_duration_ns": 131612733,
+            "input_vocabulary": [
+              "debt_applied",
+              "later_year"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "debt_applied",
+        "meaning": "debt forgiveness amount is applied",
+        "inputs": [
+          "debt_applied",
+          "later_year"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "debt_applied",
+              "value": true
+            },
+            {
+              "input": "later_year",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the definition of * opening adjustable value",
+          "does not model the definition of * start time",
+          "does not model the definition of debt forgiveness amount"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "debt_applied"
+          },
+          {
+            "var": "later_year"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 181,
+        "sha256": "2d09bea9d79070f280c076762fc8e0a99920ed6adfca611d82c337bb3ac2cf9b",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_debt_applied (arg_debt_applied arg_later_year : Bool) : Bool :=\n  (arg_debt_applied && arg_later_year)\ntheorem candidate_debt_applied_has_true_case : candidate_debt_applied true true = true := by decide\ntheorem candidate_debt_applied_has_false_case : candidate_debt_applied false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-105_2": {
+      "binding": {
+        "section": "40-105",
+        "focus": "2",
+        "start": 732,
+        "end": 1158,
+        "sha256": "182394132cbd3fa0a49b09bbff8b4f0a2172dd0408a5aae7fdae721d34d66210"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2537.75,
+            "prompt_sha256": "4bf39bc9a8485ae555b5c756342cc1f87279627dbe700315483bf64164c9db34",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 393,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 198,
+            "load_duration_ns": 128699709,
+            "input_vocabulary": [
+              "earlier_scrap_sale_or_abandonment",
+              "technical_risk_only",
+              "research_likely"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "effective_life_ends_earlier",
+        "meaning": "true means the effective life of the asset ends before the calculated period",
+        "inputs": [
+          "earlier_scrap_sale_or_abandonment",
+          "technical_risk_only",
+          "research_likely"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "earlier_scrap_sale_or_abandonment",
+              "value": true
+            },
+            {
+              "input": "technical_risk_only",
+              "value": true
+            },
+            {
+              "input": "research_likely",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "disregard reasons attributable to technical risk in conducting R&D activities if it is reasonably likely that the asset will be used for such activities",
+          "the decision to end effective life earlier is based on likelihood, not certainty"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "earlier_scrap_sale_or_abandonment"
+          },
+          {
+            "var": "technical_risk_only"
+          },
+          {
+            "var": "research_likely"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 153,
+        "sha256": "b4b650899aa12d47b6717bfef400c9a709e571f8a033afce204de2e9abe08412",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_effective_life_ends_earlier (arg_earlier_scrap_sale_or_abandonment arg_technical_risk_only arg_research_likely : Bool) : Bool :=\n  (arg_earlier_scrap_sale_or_abandonment && arg_technical_risk_only && arg_research_likely)\ntheorem candidate_effective_life_ends_earlier_has_true_case : candidate_effective_life_ends_earlier true true true = true := by decide\ntheorem candidate_effective_life_ends_earlier_has_false_case : candidate_effective_life_ends_earlier false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-110_2": {
+      "binding": {
+        "section": "40-110",
+        "focus": "2",
+        "start": 862,
+        "end": 2060,
+        "sha256": "1542a59961f0bfec59a4e3018fbbe4c561eeae81c757d863cc975729115c79f4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3453.86,
+            "prompt_sha256": "8fdcd07435660925a791cd10f5c5fc9f16ab0fab6ad7f52769915aba9e693c32",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 644,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 270,
+            "load_duration_ns": 128333772,
+            "input_vocabulary": [
+              "self_assessed",
+              "determined_or_capped",
+              "prime_cost",
+              "inherited_life",
+              "cost_increase_at_least_ten_percent"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "effective_life_recalculated",
+        "meaning": "true means the effective life must be recalculated in a later year",
+        "inputs": [
+          "self_assessed",
+          "determined_or_capped",
+          "prime_cost",
+          "inherited_life",
+          "cost_increase_at_least_ten_percent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "self_assessed",
+              "value": true
+            },
+            {
+              "input": "cost_increase_at_least_ten_percent",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "determined_or_capped",
+              "value": true
+            },
+            {
+              "input": "prime_cost",
+              "value": true
+            },
+            {
+              "input": "cost_increase_at_least_ten_percent",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "inherited_life",
+              "value": true
+            },
+            {
+              "input": "cost_increase_at_least_ten_percent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the note that effective life may remain the same",
+          "does not model the specific subsections referenced in L4",
+          "does not model the distinction between self-assessed and determined/capped life"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "self_assessed"
+              },
+              {
+                "var": "cost_increase_at_least_ten_percent"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "determined_or_capped"
+              },
+              {
+                "var": "prime_cost"
+              },
+              {
+                "var": "cost_increase_at_least_ten_percent"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "inherited_life"
+              },
+              {
+                "var": "cost_increase_at_least_ten_percent"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 147,
+        "sha256": "89020630ba295f3f6fe3fd0baf6749f18d5080e252a034154aad159f661950cd",
+        "truth_table_rows": 32,
+        "true_rows": 13,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_effective_life_recalculated (arg_self_assessed arg_determined_or_capped arg_prime_cost arg_inherited_life arg_cost_increase_at_least_ten_percent : Bool) : Bool :=\n  ((arg_self_assessed && arg_cost_increase_at_least_ten_percent) || (arg_determined_or_capped && arg_prime_cost && arg_cost_increase_at_least_ten_percent) || (arg_inherited_life && arg_cost_increase_at_least_ten_percent))\ntheorem candidate_effective_life_recalculated_has_true_case : candidate_effective_life_recalculated false false false true true = true := by decide\ntheorem candidate_effective_life_recalculated_has_false_case : candidate_effective_life_recalculated false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-110_3": {
+      "binding": {
+        "section": "40-110",
+        "focus": "3",
+        "start": 2060,
+        "end": 2385,
+        "sha256": "f5fb1613d34888959521d0a3dc206c8667916a85c95c0a1dd37529312cb274dc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2507.08,
+            "prompt_sha256": "f81a139d5624a6f6981471303928d5667aa6182f3e7ce14d9a9241bfd8923f78",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 390,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 142978167,
+            "input_vocabulary": [
+              "inherited_life",
+              "cost_increase_at_least_ten_percent"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_recalculate_effective_life",
+        "meaning": "true means the effective life must be recalculated in the first holding year",
+        "inputs": [
+          "inherited_life",
+          "cost_increase_at_least_ten_percent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "inherited_life",
+              "value": true
+            },
+            {
+              "input": "cost_increase_at_least_ten_percent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific subsections referenced (40-95(4), (4B), (4C), (5), (5B) or (5C))",
+          "does not model the exact conditions under which inherited life is used",
+          "does not model the exact timing of the cost increase relative to the holding period"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "inherited_life"
+          },
+          {
+            "var": "cost_increase_at_least_ten_percent"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 324,
+        "sha256": "3cb117b08a0a7219376c2a17f9771d74b06b54d949c3fda80cc8885967189576",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_recalculate_effective_life (arg_inherited_life arg_cost_increase_at_least_ten_percent : Bool) : Bool :=\n  (arg_inherited_life && arg_cost_increase_at_least_ten_percent)\ntheorem candidate_must_recalculate_effective_life_has_true_case : candidate_must_recalculate_effective_life true true = true := by decide\ntheorem candidate_must_recalculate_effective_life_has_false_case : candidate_must_recalculate_effective_life false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

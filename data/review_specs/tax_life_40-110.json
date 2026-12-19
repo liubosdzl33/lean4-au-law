@@ -1,0 +1,245 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-110",
+  "provision_key": "v3:30e1a8a8e4b31dd211a75017657cf7f0266de1e350d5460c566922662493f865",
+  "provision_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-110(1)": {
+      "start": 38,
+      "end": 861,
+      "sha256": "48bd37c373125c6575e6f79dd2edf651f97a3a8e24c9fade255fea8512574efc"
+    },
+    "40-110(2)": {
+      "start": 862,
+      "end": 2059,
+      "sha256": "566a5ce621ef010f8149b0ca7d36e73f844ef99f21dc1cdf9070072d48309489"
+    },
+    "40-110(3)": {
+      "start": 2060,
+      "end": 2384,
+      "sha256": "3cb117b08a0a7219376c2a17f9771d74b06b54d949c3fda80cc8885967189576"
+    },
+    "40-110(3A)": {
+      "start": 2385,
+      "end": 2559,
+      "sha256": "1fa0719d62d3102ae18b36f33f3649a28398ac1a7c6f13c3e6e90b56ac3ab803"
+    },
+    "40-110(3B)": {
+      "start": 2560,
+      "end": 3184,
+      "sha256": "cdaf1e3aa91edc4f199a9b5fc2548b7f881b87bc5e699fa2c38f88526aac745b"
+    },
+    "40-110(4)": {
+      "start": 3185,
+      "end": 3766,
+      "sha256": "16a4fff0cb8e031708dc91ec3fe9359482ea7872d0939ca8399374f61faaa9a4"
+    },
+    "40-110(5)": {
+      "start": 3767,
+      "end": 3900,
+      "sha256": "0f7254054549f974d56b6a16bc425db72d9e1e902df3dcca49361b06e3270e6a"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_life_optional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "laterYear",
+        "lifeInaccurate",
+        "changedUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "laterYear"
+          },
+          {
+            "var": "lifeInaccurate"
+          },
+          {
+            "var": "changedUse"
+          }
+        ]
+      },
+      "review_note": "A later-year recalculation may be chosen for inaccuracy caused by changed use.",
+      "passage_ids": [
+        "40-110(1)"
+      ]
+    },
+    {
+      "id": "tax_life_later_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "selfAssessed",
+        "determinedOrCapped",
+        "primeCost",
+        "inheritedLife",
+        "costIncreaseAtLeastTenPercent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "selfAssessed"
+              },
+              {
+                "and": [
+                  {
+                    "var": "determinedOrCapped"
+                  },
+                  {
+                    "var": "primeCost"
+                  }
+                ]
+              },
+              {
+                "var": "inheritedLife"
+              }
+            ]
+          },
+          {
+            "var": "costIncreaseAtLeastTenPercent"
+          }
+        ]
+      },
+      "review_note": "The specified life bases and a cost increase of at least 10% require later-year recalculation, subject to exceptions.",
+      "passage_ids": [
+        "40-110(2)"
+      ]
+    },
+    {
+      "id": "tax_life_first_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "inheritedLife",
+        "costIncreaseAtLeastTenPercent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inheritedLife"
+          },
+          {
+            "var": "costIncreaseAtLeastTenPercent"
+          }
+        ]
+      },
+      "review_note": "An inherited life and a qualifying increase after holding begins in the first year require recalculation.",
+      "passage_ids": [
+        "40-110(3)"
+      ]
+    },
+    {
+      "id": "tax_life_mining_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "miningRight",
+        "miningInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "miningRight"
+          },
+          {
+            "var": "miningInformation"
+          }
+        ]
+      },
+      "review_note": "Subsections (1)–(3) do not apply to mining rights or information.",
+      "passage_ids": [
+        "40-110(3A)"
+      ]
+    },
+    {
+      "id": "tax_life_mining_optional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "miningRightOrInformation",
+        "lifeInaccurate",
+        "relationChanged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "miningRightOrInformation"
+          },
+          {
+            "var": "lifeInaccurate"
+          },
+          {
+            "var": "relationChanged"
+          }
+        ]
+      },
+      "review_note": "For mining rights or information, changed relation to an existing or proposed project may permit recalculation.",
+      "passage_ids": [
+        "40-110(3B)"
+      ]
+    },
+    {
+      "id": "tax_life_fixed_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "tableIntangible"
+      ],
+      "formula": {
+        "var": "tableIntangible"
+      },
+      "review_note": "Section 40-110 does not apply to an intangible covered by the 40-95(7) table.",
+      "passage_ids": [
+        "40-110(5)"
+      ]
+    },
+    {
+      "id": "tax_life_route_mining",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "miningRightOrInformation"
+      ],
+      "formula": {
+        "var": "miningRightOrInformation"
+      },
+      "review_note": "A mining right or information uses the special recalculation route.",
+      "passage_ids": [
+        "40-110(4)"
+      ]
+    },
+    {
+      "id": "tax_life_route_related",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "miningRightOrInformation",
+        "relatesToProject"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "miningRightOrInformation"
+          },
+          {
+            "var": "relatesToProject"
+          }
+        ]
+      },
+      "review_note": "For a mining right or information related to a project, use subsections 40-95(10) and (11).",
+      "passage_ids": [
+        "40-110(4)"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 165 reports, 1309 rows provide numeric counts. 128 reports record disagreements. 29 rows are explicitly unbound. 258 rows lack supported counts and 0 reports use an unsupported container.
+Across 166 reports, 1313 rows provide numeric counts. 129 reports record disagreements. 29 rows are explicitly unbound. 258 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 
@@ -121,6 +121,7 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [tax_benefits_comparisons.json](tax_benefits_comparisons.json) | 3 | 6 |
 | [tax_calculation_comparisons.json](tax_calculation_comparisons.json) | 2 | 256 |
 | [tax_depreciation_comparisons.json](tax_depreciation_comparisons.json) | 1 | 2 |
+| [tax_effective_life_comparisons.json](tax_effective_life_comparisons.json) | 1 | 4 |
 | [tax_method_comparisons.json](tax_method_comparisons.json) | 2 | 4 |
 | [tax_receipts_comparisons.json](tax_receipts_comparisons.json) | 3 | 10 |
 | [vic_draft_comparisons.json](vic_draft_comparisons.json) | 111 | 4139 |

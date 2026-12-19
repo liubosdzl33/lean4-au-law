@@ -1,0 +1,131 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-105",
+  "provision_key": "v3:d4ce0168f203f224241204d468e15e28563762b1a452e589ed6e7401e18d5829",
+  "provision_sha256": "971545f32ea8a82aac6890c37760348ddc6e70bbeedb111b5d0d52c74a752b83",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-105(1)": {
+      "start": 41,
+      "end": 144,
+      "sha256": "c79bc4798ae664e9527aeb220f9b1c36cb048e6df5fb31af26bf14404cd73456"
+    },
+    "40-105(1A)": {
+      "start": 145,
+      "end": 500,
+      "sha256": "5905775b70a7a63f7ac7b183a30378928f800612c629b52f58c2466851d41849"
+    },
+    "40-105(1B)": {
+      "start": 501,
+      "end": 731,
+      "sha256": "469dcad0470ad396f3550080f9c367e318c9c6b449b1ea870ba4f808ae4ac5a2"
+    },
+    "40-105(2)": {
+      "start": 732,
+      "end": 1157,
+      "sha256": "929f34c8f9d2272b62d14e81f81b898b144adb630a6d017511906a44cb8f2839"
+    },
+    "40-105(3)": {
+      "start": 1158,
+      "end": 1303,
+      "sha256": "8aeded576d51e0508771541afd00ed649913e3f39cb1943db64ab7a226852822"
+    },
+    "40-105(4)": {
+      "start": 1304,
+      "end": 1560,
+      "sha256": "c22d4106b1f270477bbeae973689a17d37fc68385079dd70c9e6cc4bff85d805"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_life_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "taxable",
+        "exemptOrNane",
+        "researchLikely"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "taxable"
+          },
+          {
+            "var": "exemptOrNane"
+          },
+          {
+            "var": "researchLikely"
+          }
+        ]
+      },
+      "review_note": "Estimate use by any entity for taxable, exempt or non-assessable non-exempt income, or reasonably likely R&D purposes.",
+      "passage_ids": [
+        "40-105(1A)"
+      ]
+    },
+    {
+      "id": "tax_life_early_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "earlierScrapSaleOrAbandonment",
+        "technicalRiskOnly",
+        "researchLikely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlierScrapSaleOrAbandonment"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "technicalRiskOnly"
+                },
+                {
+                  "var": "researchLikely"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Use an earlier disposal or abandonment time, disregarding technical R&D risk where use is reasonably likely.",
+      "passage_ids": [
+        "40-105(2)"
+      ]
+    },
+    {
+      "id": "tax_life_self_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "tableIntangible",
+        "miningRight",
+        "miningInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tableIntangible"
+          },
+          {
+            "var": "miningRight"
+          },
+          {
+            "var": "miningInformation"
+          }
+        ]
+      },
+      "review_note": "Self-assessment does not apply to the listed intangibles.",
+      "passage_ids": [
+        "40-105(4)"
+      ]
+    }
+  ]
+}

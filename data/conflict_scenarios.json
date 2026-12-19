@@ -51771,6 +51771,189 @@
       },
       "expect": "overlap",
       "interpretation": "An eligible acquired intangible requires remaining fixed life. Using original life is an input conflict requiring review."
+    },
+    {
+      "id": "tax-life-mandatory-and-optional",
+      "variables": [
+        "selfAssessed",
+        "determinedOrCapped",
+        "primeCost",
+        "inheritedLife",
+        "costIncreaseAtLeastTenPercent",
+        "laterYear",
+        "lifeInaccurate",
+        "changedUse"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_life_later_mandatory",
+          "inputs": {
+            "selfAssessed": {
+              "var": "selfAssessed"
+            },
+            "determinedOrCapped": {
+              "var": "determinedOrCapped"
+            },
+            "primeCost": {
+              "var": "primeCost"
+            },
+            "inheritedLife": {
+              "var": "inheritedLife"
+            },
+            "costIncreaseAtLeastTenPercent": {
+              "var": "costIncreaseAtLeastTenPercent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_life_optional",
+          "inputs": {
+            "laterYear": {
+              "var": "laterYear"
+            },
+            "lifeInaccurate": {
+              "var": "lifeInaccurate"
+            },
+            "changedUse": {
+              "var": "changedUse"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A later-year mandatory recalculation takes priority over the optional changed-use route when both findings hold."
+    },
+    {
+      "id": "tax-life-fixed-exception",
+      "variables": [
+        "selfAssessed",
+        "determinedOrCapped",
+        "primeCost",
+        "inheritedLife",
+        "costIncreaseAtLeastTenPercent",
+        "tableIntangible"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_life_later_mandatory",
+          "inputs": {
+            "selfAssessed": {
+              "var": "selfAssessed"
+            },
+            "determinedOrCapped": {
+              "var": "determinedOrCapped"
+            },
+            "primeCost": {
+              "var": "primeCost"
+            },
+            "inheritedLife": {
+              "var": "inheritedLife"
+            },
+            "costIncreaseAtLeastTenPercent": {
+              "var": "costIncreaseAtLeastTenPercent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_life_fixed_exception",
+          "inputs": {
+            "tableIntangible": {
+              "var": "tableIntangible"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The table-intangible exception overrides the general mandatory screen."
+    },
+    {
+      "id": "tax-life-mining-exception",
+      "variables": [
+        "selfAssessed",
+        "determinedOrCapped",
+        "primeCost",
+        "inheritedLife",
+        "costIncreaseAtLeastTenPercent",
+        "miningRight",
+        "miningInformation"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_life_later_mandatory",
+          "inputs": {
+            "selfAssessed": {
+              "var": "selfAssessed"
+            },
+            "determinedOrCapped": {
+              "var": "determinedOrCapped"
+            },
+            "primeCost": {
+              "var": "primeCost"
+            },
+            "inheritedLife": {
+              "var": "inheritedLife"
+            },
+            "costIncreaseAtLeastTenPercent": {
+              "var": "costIncreaseAtLeastTenPercent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_life_mining_exception",
+          "inputs": {
+            "miningRight": {
+              "var": "miningRight"
+            },
+            "miningInformation": {
+              "var": "miningInformation"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The mining exception removes the general mandatory route; the special optional route needs separate findings."
+    },
+    {
+      "id": "tax-life-technical-risk",
+      "variables": [
+        "earlierScrap",
+        "technicalRiskOnly",
+        "researchLikely"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_life_early_end",
+          "inputs": {
+            "earlierScrapSaleOrAbandonment": {
+              "var": "earlierScrap"
+            },
+            "technicalRiskOnly": {
+              "var": "technicalRiskOnly"
+            },
+            "researchLikely": {
+              "var": "researchLikely"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "technicalRiskOnly"
+          },
+          {
+            "var": "researchLikely"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An earlier end attributable only to technical R&D risk is disregarded when R&D use is reasonably likely."
     }
   ]
 }

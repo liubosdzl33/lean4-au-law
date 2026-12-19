@@ -14,7 +14,7 @@
       "sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2"
     }
   ],
-  "ledger_sha256": "76820a745fd91ee6758760571eb5dc9b3810870b8848f885298598a85113af36",
+  "ledger_sha256": "390846275bd41c184a7d5ab1d60296e6999ec23a459c5eb6deb1c13e3b66daee",
   "provisions": [
     {
       "provision": "25-10",
@@ -1353,6 +1353,37 @@
       ]
     },
     {
+      "provision": "40-105",
+      "extractor_version": 5,
+      "old_text_sha256": "971545f32ea8a82aac6890c37760348ddc6e70bbeedb111b5d0d52c74a752b83",
+      "new_text_sha256": "971545f32ea8a82aac6890c37760348ddc6e70bbeedb111b5d0d52c74a752b83",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_life_early_end",
+        "tax_life_purpose",
+        "tax_life_self_excluded"
+      ]
+    },
+    {
+      "provision": "40-110",
+      "extractor_version": 5,
+      "old_text_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+      "new_text_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_life_first_mandatory",
+        "tax_life_fixed_exception",
+        "tax_life_later_mandatory",
+        "tax_life_mining_exception",
+        "tax_life_mining_optional",
+        "tax_life_optional",
+        "tax_life_route_mining",
+        "tax_life_route_related"
+      ]
+    },
+    {
       "provision": "40-130",
       "extractor_version": 5,
       "old_text_sha256": "f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e",
@@ -1535,6 +1566,29 @@
         "tax_calc_change_year",
         "tax_calc_fixed_intangible",
         "tax_calc_rollover"
+      ]
+    },
+    {
+      "provision": "40-85",
+      "extractor_version": 5,
+      "old_text_sha256": "c3ff980c0e1a37d9442f88f045eb4f2186bf89c81ac49f867757d41e57e83003",
+      "new_text_sha256": "c3ff980c0e1a37d9442f88f045eb4f2186bf89c81ac49f867757d41e57e83003",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_life_first_use"
+      ]
+    },
+    {
+      "provision": "40-90",
+      "extractor_version": 5,
+      "old_text_sha256": "26e02906b41c6eff1963fe9f637beedb09026db9441b32f60e5f35e65787275d",
+      "new_text_sha256": "26e02906b41c6eff1963fe9f637beedb09026db9441b32f60e5f35e65787275d",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_life_debt_cost",
+        "tax_life_debt_opening"
       ]
     },
     {

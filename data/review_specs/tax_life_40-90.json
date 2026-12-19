@@ -1,0 +1,67 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-90",
+  "provision_key": "v3:d5ea8743b3c74ed17d9030f641a51ccf59618eb5f5ed022e129c0ab6edc7471f",
+  "provision_sha256": "26e02906b41c6eff1963fe9f637beedb09026db9441b32f60e5f35e65787275d",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-90(1)": {
+      "start": 25,
+      "end": 215,
+      "sha256": "a586423edb1cd7957416a972fae0b7b5caeb43c728ba9dbce9c3634d2db9b786"
+    },
+    "40-90(2)": {
+      "start": 216,
+      "end": 302,
+      "sha256": "9000fb1f7a82e8c04b82c2ea9261ded0dd6e62e8ecf326e90881481266bbbee8"
+    },
+    "40-90(3)": {
+      "start": 303,
+      "end": 484,
+      "sha256": "2d09bea9d79070f280c076762fc8e0a99920ed6adfca611d82c337bb3ac2cf9b"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_life_debt_cost",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "debtApplied"
+      ],
+      "formula": {
+        "var": "debtApplied"
+      },
+      "review_note": "An applied debt forgiveness amount reduces cost for the income year.",
+      "passage_ids": [
+        "40-90(2)"
+      ]
+    },
+    {
+      "id": "tax_life_debt_opening",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "debtApplied",
+        "laterYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debtApplied"
+          },
+          {
+            "var": "laterYear"
+          }
+        ]
+      },
+      "review_note": "The opening adjustable value is also reduced in a later year.",
+      "passage_ids": [
+        "40-90(3)"
+      ]
+    }
+  ]
+}

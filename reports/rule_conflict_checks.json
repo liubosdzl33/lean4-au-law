@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "58dc85fdd32eb07e4e3ac6899be0b98cad0bf83d576c3c782640a9394b704bfd",
+  "scenarios_sha256": "8c786a8c1669b904f565d9560e4fa63bb1f01b4c4d0ce0d8b879134d50a03a7a",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -31408,6 +31408,238 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "40-75",
           "sha256": "e56c0323bdc329200207d64b78be09d1836ad6724754d5ebb0b32aadb179fc64"
+        }
+      ]
+    },
+    {
+      "id": "tax-life-mandatory-and-optional",
+      "interpretation": "A later-year mandatory recalculation takes priority over the optional changed-use route when both findings hold.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 104,
+      "barred": 32,
+      "overlap": 13,
+      "witnesses": [
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": false,
+          "primeCost": false,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "laterYear": true,
+          "lifeInaccurate": true,
+          "changedUse": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": false,
+          "primeCost": true,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "laterYear": true,
+          "lifeInaccurate": true,
+          "changedUse": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": true,
+          "primeCost": false,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "laterYear": true,
+          "lifeInaccurate": true,
+          "changedUse": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": true,
+          "primeCost": true,
+          "inheritedLife": false,
+          "costIncreaseAtLeastTenPercent": true,
+          "laterYear": true,
+          "lifeInaccurate": true,
+          "changedUse": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": true,
+          "primeCost": true,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "laterYear": true,
+          "lifeInaccurate": true,
+          "changedUse": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_life_later_mandatory",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-110",
+          "sha256": "09fc90b765eac8085b55a0d8dc862450deb14ac534330925329d2521ed5ce1b1"
+        },
+        {
+          "id": "tax_life_optional",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-110",
+          "sha256": "41ce7dc8e248cccbb5df0b5c9a73d2563b264b70d9d4b163e5cba5ecdc662e5c"
+        }
+      ]
+    },
+    {
+      "id": "tax-life-fixed-exception",
+      "interpretation": "The table-intangible exception overrides the general mandatory screen.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 26,
+      "barred": 32,
+      "overlap": 13,
+      "witnesses": [
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": false,
+          "primeCost": false,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "tableIntangible": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": false,
+          "primeCost": true,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "tableIntangible": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": true,
+          "primeCost": false,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "tableIntangible": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": true,
+          "primeCost": true,
+          "inheritedLife": false,
+          "costIncreaseAtLeastTenPercent": true,
+          "tableIntangible": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": true,
+          "primeCost": true,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "tableIntangible": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_life_fixed_exception",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-110",
+          "sha256": "4f3fb37ccb8e715633e2fd5d6ccfae1a3dcba782e5a3273983cfc96a6509b2f8"
+        },
+        {
+          "id": "tax_life_later_mandatory",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-110",
+          "sha256": "09fc90b765eac8085b55a0d8dc862450deb14ac534330925329d2521ed5ce1b1"
+        }
+      ]
+    },
+    {
+      "id": "tax-life-mining-exception",
+      "interpretation": "The mining exception removes the general mandatory route; the special optional route needs separate findings.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 52,
+      "barred": 96,
+      "overlap": 39,
+      "witnesses": [
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": false,
+          "primeCost": false,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "miningRight": false,
+          "miningInformation": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": false,
+          "primeCost": false,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "miningRight": true,
+          "miningInformation": false
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": false,
+          "primeCost": false,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "miningRight": true,
+          "miningInformation": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": false,
+          "primeCost": true,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "miningRight": false,
+          "miningInformation": true
+        },
+        {
+          "selfAssessed": false,
+          "determinedOrCapped": false,
+          "primeCost": true,
+          "inheritedLife": true,
+          "costIncreaseAtLeastTenPercent": true,
+          "miningRight": true,
+          "miningInformation": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_life_later_mandatory",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-110",
+          "sha256": "09fc90b765eac8085b55a0d8dc862450deb14ac534330925329d2521ed5ce1b1"
+        },
+        {
+          "id": "tax_life_mining_exception",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-110",
+          "sha256": "220ff7366a733b5c91e59d917c45e106a8f5888358d093fb27456d62b01ccbcf"
+        }
+      ]
+    },
+    {
+      "id": "tax-life-technical-risk",
+      "interpretation": "An earlier end attributable only to technical R&D risk is disregarded when R&D use is reasonably likely.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_life_early_end",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-105",
+          "sha256": "0629c824a3af3f7fbc463eb0d72f355ea416dc4aa054d1e054abecdc0e4535bb"
         }
       ]
     }

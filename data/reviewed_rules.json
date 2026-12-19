@@ -218622,6 +218622,392 @@
       "excerpt_sha256": "19df8a35cde1797607bf9bb19140589e99df0152ca260a553e3b852b171103a3",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-75 Prime cost method / subsection (5)"
+    },
+    {
+      "id": "tax_life_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Estimate use by any entity for taxable, exempt or non-assessable non-exempt income, or reasonably likely R&D purposes.",
+      "boolean_inputs": [
+        "taxable",
+        "exemptOrNane",
+        "researchLikely"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "taxable"
+          },
+          {
+            "var": "exemptOrNane"
+          },
+          {
+            "var": "researchLikely"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-105",
+      "provision_key": "v3:d4ce0168f203f224241204d468e15e28563762b1a452e589ed6e7401e18d5829",
+      "extractor_version": 5,
+      "excerpt_sha256": "971545f32ea8a82aac6890c37760348ddc6e70bbeedb111b5d0d52c74a752b83",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-105 Self ‑ assessing effective life / subsection (1A)"
+    },
+    {
+      "id": "tax_life_early_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use an earlier disposal or abandonment time, disregarding technical R&D risk where use is reasonably likely.",
+      "boolean_inputs": [
+        "earlierScrapSaleOrAbandonment",
+        "technicalRiskOnly",
+        "researchLikely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlierScrapSaleOrAbandonment"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "technicalRiskOnly"
+                },
+                {
+                  "var": "researchLikely"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-105",
+      "provision_key": "v3:d4ce0168f203f224241204d468e15e28563762b1a452e589ed6e7401e18d5829",
+      "extractor_version": 5,
+      "excerpt_sha256": "971545f32ea8a82aac6890c37760348ddc6e70bbeedb111b5d0d52c74a752b83",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-105 Self ‑ assessing effective life / subsection (2)"
+    },
+    {
+      "id": "tax_life_self_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Self-assessment does not apply to the listed intangibles.",
+      "boolean_inputs": [
+        "tableIntangible",
+        "miningRight",
+        "miningInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tableIntangible"
+          },
+          {
+            "var": "miningRight"
+          },
+          {
+            "var": "miningInformation"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-105",
+      "provision_key": "v3:d4ce0168f203f224241204d468e15e28563762b1a452e589ed6e7401e18d5829",
+      "extractor_version": 5,
+      "excerpt_sha256": "971545f32ea8a82aac6890c37760348ddc6e70bbeedb111b5d0d52c74a752b83",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-105 Self ‑ assessing effective life / subsection (4)"
+    },
+    {
+      "id": "tax_life_optional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A later-year recalculation may be chosen for inaccuracy caused by changed use.",
+      "boolean_inputs": [
+        "laterYear",
+        "lifeInaccurate",
+        "changedUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "laterYear"
+          },
+          {
+            "var": "lifeInaccurate"
+          },
+          {
+            "var": "changedUse"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-110",
+      "provision_key": "v3:30e1a8a8e4b31dd211a75017657cf7f0266de1e350d5460c566922662493f865",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (1)"
+    },
+    {
+      "id": "tax_life_later_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified life bases and a cost increase of at least 10% require later-year recalculation, subject to exceptions.",
+      "boolean_inputs": [
+        "selfAssessed",
+        "determinedOrCapped",
+        "primeCost",
+        "inheritedLife",
+        "costIncreaseAtLeastTenPercent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "selfAssessed"
+              },
+              {
+                "and": [
+                  {
+                    "var": "determinedOrCapped"
+                  },
+                  {
+                    "var": "primeCost"
+                  }
+                ]
+              },
+              {
+                "var": "inheritedLife"
+              }
+            ]
+          },
+          {
+            "var": "costIncreaseAtLeastTenPercent"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-110",
+      "provision_key": "v3:30e1a8a8e4b31dd211a75017657cf7f0266de1e350d5460c566922662493f865",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (2)"
+    },
+    {
+      "id": "tax_life_first_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An inherited life and a qualifying increase after holding begins in the first year require recalculation.",
+      "boolean_inputs": [
+        "inheritedLife",
+        "costIncreaseAtLeastTenPercent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inheritedLife"
+          },
+          {
+            "var": "costIncreaseAtLeastTenPercent"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-110",
+      "provision_key": "v3:30e1a8a8e4b31dd211a75017657cf7f0266de1e350d5460c566922662493f865",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (3)"
+    },
+    {
+      "id": "tax_life_mining_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1)–(3) do not apply to mining rights or information.",
+      "boolean_inputs": [
+        "miningRight",
+        "miningInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "miningRight"
+          },
+          {
+            "var": "miningInformation"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-110",
+      "provision_key": "v3:30e1a8a8e4b31dd211a75017657cf7f0266de1e350d5460c566922662493f865",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (3A)"
+    },
+    {
+      "id": "tax_life_mining_optional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For mining rights or information, changed relation to an existing or proposed project may permit recalculation.",
+      "boolean_inputs": [
+        "miningRightOrInformation",
+        "lifeInaccurate",
+        "relationChanged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "miningRightOrInformation"
+          },
+          {
+            "var": "lifeInaccurate"
+          },
+          {
+            "var": "relationChanged"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-110",
+      "provision_key": "v3:30e1a8a8e4b31dd211a75017657cf7f0266de1e350d5460c566922662493f865",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (3B)"
+    },
+    {
+      "id": "tax_life_fixed_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 40-110 does not apply to an intangible covered by the 40-95(7) table.",
+      "boolean_inputs": [
+        "tableIntangible"
+      ],
+      "formula": {
+        "var": "tableIntangible"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-110",
+      "provision_key": "v3:30e1a8a8e4b31dd211a75017657cf7f0266de1e350d5460c566922662493f865",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (5)"
+    },
+    {
+      "id": "tax_life_first_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use or installation ready for any purpose starts the adjustable-value calculation.",
+      "boolean_inputs": [
+        "used",
+        "installedReady"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "used"
+          },
+          {
+            "var": "installedReady"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-85",
+      "provision_key": "v3:5ebd283c4adf128c04e35a94e57f59f6f1a512b9ad4e7c10913ff7dd8dfe8984",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3ff980c0e1a37d9442f88f045eb4f2186bf89c81ac49f867757d41e57e83003",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-85 Meaning of adjustable value and opening adjustable value of a depreciating asset / subsection (1)"
+    },
+    {
+      "id": "tax_life_debt_cost",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An applied debt forgiveness amount reduces cost for the income year.",
+      "boolean_inputs": [
+        "debtApplied"
+      ],
+      "formula": {
+        "var": "debtApplied"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-90",
+      "provision_key": "v3:d5ea8743b3c74ed17d9030f641a51ccf59618eb5f5ed022e129c0ab6edc7471f",
+      "extractor_version": 5,
+      "excerpt_sha256": "26e02906b41c6eff1963fe9f637beedb09026db9441b32f60e5f35e65787275d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-90 Debt forgiveness / subsection (2)"
+    },
+    {
+      "id": "tax_life_debt_opening",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The opening adjustable value is also reduced in a later year.",
+      "boolean_inputs": [
+        "debtApplied",
+        "laterYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debtApplied"
+          },
+          {
+            "var": "laterYear"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-90",
+      "provision_key": "v3:d5ea8743b3c74ed17d9030f641a51ccf59618eb5f5ed022e129c0ab6edc7471f",
+      "extractor_version": 5,
+      "excerpt_sha256": "26e02906b41c6eff1963fe9f637beedb09026db9441b32f60e5f35e65787275d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-90 Debt forgiveness / subsection (3)"
+    },
+    {
+      "id": "tax_life_route_mining",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A mining right or information uses the special recalculation route.",
+      "boolean_inputs": [
+        "miningRightOrInformation"
+      ],
+      "formula": {
+        "var": "miningRightOrInformation"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-110",
+      "provision_key": "v3:30e1a8a8e4b31dd211a75017657cf7f0266de1e350d5460c566922662493f865",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (4)"
+    },
+    {
+      "id": "tax_life_route_related",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a mining right or information related to a project, use subsections 40-95(10) and (11).",
+      "boolean_inputs": [
+        "miningRightOrInformation",
+        "relatesToProject"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "miningRightOrInformation"
+          },
+          {
+            "var": "relatesToProject"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-110",
+      "provision_key": "v3:30e1a8a8e4b31dd211a75017657cf7f0266de1e350d5460c566922662493f865",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (4)"
     }
   ]
 }

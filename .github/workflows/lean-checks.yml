@@ -1149,6 +1149,9 @@ jobs:
           python3 -m tools.check_ndis_schedule_education --check --verify-lean
           python3 -m tools.verify_ss_admin_start_days
           python3 -m tools.check_ss_admin_start_days --check --verify-lean
+          python3 -m tools.run_schedule_campaign --source fair-work-act-2009 --version C2026C00355 --schedule 1 --segmentation epub-clause --output reports/fair_work_schedule_1_clause_local_campaign.jsonl --model qwen3:8b --check --verify-lean
+          python3 -m tools.summarize_schedule_campaign reports/fair_work_schedule_1_clause_local_campaign.jsonl --output reports/fair_work_schedule_1_clause_local_summary.json --check
+          python3 -m tools.report_schedule_coverage reports/fair_work_schedule_1_clause_local_campaign.jsonl --output reports/fair_work_schedule_1_clause_local_coverage.json --check
           python3 -m tools.run_schedule_campaign --source social-security-administration-act-1999 --version C2026C00442 --schedule 2 --segmentation epub-clause --output reports/ss_admin_schedule_2_clause_local_campaign.jsonl --model qwen3:8b --check --verify-lean
           python3 -m tools.summarize_schedule_campaign reports/ss_admin_schedule_2_clause_local_campaign.jsonl --output reports/ss_admin_schedule_2_clause_local_summary.json --check
           python3 -m tools.report_schedule_coverage reports/ss_admin_schedule_2_clause_local_campaign.jsonl --output reports/ss_admin_schedule_2_clause_local_coverage.json --check

@@ -1,0 +1,142 @@
+[
+  {
+    "source": "acts-interpretation-act-1901",
+    "version": "C2026C00117",
+    "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+    "provision_key": "v3:188234c21497fb931997666ec4b25061ada120f31407a9536ef06e6e9c51ddf2",
+    "locator": "Part 1 — Preliminary / section 2A Binding the Crown",
+    "text": "2A Binding the Crown\nThis Act binds the Crown in each of its capacities.",
+    "text_sha256": "ef74a18ca3c830b434258901b86515c3fd411d9fb518968e0ee88cbe5df84547",
+    "mode": "all_bind_only"
+  },
+  {
+    "source": "aged-care-act-2024",
+    "version": "C2026C00490",
+    "source_sha256": "1a3b1177b780a4e75c3602c5672a0fec780fcdc1633e4159d631f070225b4ad4",
+    "provision_key": "v3:8e5653ae785e08cc670ed353a5906f96e8d7f6a596c3bd798b33ba90c1cd11a1",
+    "locator": "Chapter 1 — Introduction / Part 1 — Preliminary / section 3 Act binds the Crown",
+    "text": "3 Act binds the Crown\n(1) This Act binds the Crown in each of its capacities.\n(2) This Act does not make the Crown liable to be prosecuted for an offence.",
+    "text_sha256": "944d1349f20d82c29cd9be203e58738832617b92476391b67252e731a51d1a69",
+    "mode": "all"
+  },
+  {
+    "source": "bankruptcy-act-1966",
+    "version": "C2026C00215",
+    "source_sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
+    "provision_key": "v3:333d7ef228f2a0a95a6b031e23cef375b2071fca72bab94020ed7a4f4e5e5902",
+    "locator": "Part IB — Application of Act / section 8 Act binds the Crown",
+    "text": "8 Act binds the Crown\nThis Act binds the Crown in right of the Commonwealth, of each of the States, of the Australian Capital Territory and of the Northern Territory.",
+    "text_sha256": "9106b1aee67cd60ceba8dd4148d79216b1ac63077697c3e51666aad84cc0e000",
+    "mode": "listed_bind_only"
+  },
+  {
+    "source": "competition-consumer-act-2010",
+    "version": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "provision_key": "v3:ff12ac198910339912bc30d13ae1838f11e783eed8398376824c38c177b92134",
+    "locator": "Chapter 2 — Access to services / Part IIIA — Access to services / Division 1 — Preliminary / section 44E This Part binds the Crown",
+    "text": "44E This Part binds the Crown\n(1) This Part binds the Crown in right of the Commonwealth, of each of the States, of the Australian Capital Territory and of the Northern Territory.\n(2) Nothing in this Part makes the Crown liable to be prosecuted for an offence.\n(3) The protection in subsection (2) does not apply to an authority of the Commonwealth or an authority of a State or Territory.",
+    "text_sha256": "b48b51be73298fd0d721a5f296be399fac9a234ac361be654ecb3bf6a570d79b",
+    "mode": "listed_authority_exception"
+  },
+  {
+    "source": "competition-consumer-act-2010",
+    "version": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "provision_key": "v3:b2d0ff4213d5461f098d9110a75d2bdd24a0c43b8226c54f09829ae1446c60c1",
+    "locator": "Chapter 6 — Other provisions / Part VIIA — Prices surveillance / Division 1 — Preliminary / section 95D Crown to be bound",
+    "text": "95D Crown to be bound\n(1) This Part binds the Crown in right of the Commonwealth, of each of the States, of the Australian Capital Territory and of the Northern Territory.\n(2) Nothing in this Part makes the Crown liable to be prosecuted for an offence.\n(3) The protection in subsection (2) does not apply to an incorporated Commonwealth authority or an incorporated State or Territory authority.",
+    "text_sha256": "ae822469f5c0a35220604af0743f91d9be443138411e45ea9bd66cbcd29f0362",
+    "mode": "listed_incorporated_exception"
+  },
+  {
+    "source": "competition-consumer-act-2010",
+    "version": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "provision_key": "v3:2e54daae410132c8c8c285cc6516bb29defa6f587991633e75388a7d49513b54",
+    "locator": "Chapter 7 — Further provisions relating to particular industries etc. / Part XICB — Access to CS services / Division 1 — Preliminary / section 153ZEE This Part binds the Crown",
+    "text": "153ZEE This Part binds the Crown\n(1) This Part binds the Crown in right of the Commonwealth, of each of the States, of the Australian Capital Territory and of the Northern Territory.\n(2) Nothing in this Part makes the Crown liable to be prosecuted for an offence.\n(3) The protection in subsection (2) does not apply to an authority of the Commonwealth or an authority of a State or Territory.",
+    "text_sha256": "6d0fc3effc0b25be1d25799d2f8bed4c1f169eadfcca3bfcba104ab1f2f5a917",
+    "mode": "listed_authority_exception"
+  },
+  {
+    "source": "crimes-act-1914",
+    "version": "C2026C00528",
+    "source_sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+    "provision_key": "v3:fad7d750eb8e99cacb8d9972baba8f38454c4d122fd8b6837583e01e45782960",
+    "locator": "Part VIIC — Pardons, quashed convictions and spent convictions / Division 1 — Interpretation and application of Part / section 85ZQ Part binds the Crown",
+    "text": "85ZQ Part binds the Crown\nThis Part binds the Crown in right of the Commonwealth, of each of the States, of the Australian Capital Territory and of the Northern Territory.",
+    "text_sha256": "8b27e1b07dcd8b8cb7aa5b0555a973e0f2fba89cc7791c8718c7bc9d8604ad5e",
+    "mode": "listed_part_bind_only"
+  },
+  {
+    "source": "environment-protection-and-biodiversity-conservation-act-1999",
+    "version": "C2026C00369",
+    "source_sha256": "603ad41f62b3f51c88f5c6e4cdd152ad72aa9b083122873c6022778c152b410f",
+    "provision_key": "v3:454c8a3bdcb42294ab56a078351d4e45cfa96092eedac0a0ee6aec89836be178",
+    "locator": "Chapter 1 — Preliminary / Part 1 — Preliminary / section 4 Act to bind Crown",
+    "text": "4 Act to bind Crown\nThis Act binds the Crown in each of its capacities.",
+    "text_sha256": "a6b07dfdc685091c30b095576a2b37202d72fca43b809ec251644b6d8915812e",
+    "mode": "all_bind_only"
+  },
+  {
+    "source": "evidence-act-1995",
+    "version": "C2025C00340",
+    "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+    "provision_key": "v3:61f93dd661553e98631b91348c95e8f9134fe79360ebbe42ba8bffef7164fcd1",
+    "locator": "Chapter 1 — Preliminary / Part 1.2 — Application of this Act / section 7 Act binds Crown",
+    "text": "7 Act binds Crown\nThis Act binds the Crown in all its capacities.",
+    "text_sha256": "befb5c3bb031617929aa8574bf4b1e4e2281904125455a61ae0f6461dd9b5252",
+    "mode": "all_bind_only_alt"
+  },
+  {
+    "source": "migration-act-1958",
+    "version": "C2026C00522",
+    "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+    "provision_key": "v3:476ec06fcf6813c0b690e57b9f26a45c93db1772edf832aa54bbe4db31675f94",
+    "locator": "Part 2 — Arrival, presence and departure of persons / Division 3A — Sponsorship / Subdivision H — Miscellaneous / section 140ZL Division binds the Crown",
+    "text": "140ZL Division binds the Crown\n(1) This Division binds the Crown in right of the Commonwealth, of each of the States, of the Australian Capital Territory and of the Northern Territory.\n(2) However, this Division does not make the Crown liable to be prosecuted for an offence.\n(3) To avoid doubt, subsection (2) does not prevent the Crown being liable to pay a pecuniary penalty under this Division.",
+    "text_sha256": "54f7679c363fe2090f0c957ef042735597981bdd3f5d9c5f86d9102d7fb7e1a1",
+    "mode": "listed_division_penalty"
+  },
+  {
+    "source": "migration-act-1958",
+    "version": "C2026C00522",
+    "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+    "provision_key": "v3:a3a7789f3442cf059ddface515d7793287566934a0532c793d1fb571e83ada07",
+    "locator": "Part 2 — Arrival, presence and departure of persons / Division 3B — Nominations / section 140ZQ Division binds the Crown",
+    "text": "140ZQ Division binds the Crown\n(1) This Division binds the Crown in right of the Commonwealth, of each of the States, of the Australian Capital Territory and of the Northern Territory.\n(2) However, this Division does not make the Crown liable to be prosecuted for an offence.\n(3) To avoid doubt, subsection (2) does not prevent the Crown being liable to pay a pecuniary penalty under this Division.",
+    "text_sha256": "cb096dd91f5d82e2e1628f5343315d7b526bc1a4341053784abf3364965b2b0c",
+    "mode": "listed_division_penalty"
+  },
+  {
+    "source": "national-disability-insurance-scheme-act-2013",
+    "version": "C2026C00517",
+    "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+    "provision_key": "v3:2740188ac90df0ebb54dbee1004242593bd723ec8d9ae1fe7175ee79066e96ec",
+    "locator": "Chapter 7 — Other matters / Part 3 — Constitutional matters / section 205 Act binds Crown",
+    "text": "205 Act binds Crown\n(1) This Act binds the Crown in each of its capacities.\n(2) However, this Act does not make the Crown liable to be prosecuted for an offence.\n(3) To avoid doubt, subsection (2) does not prevent the Crown from being liable to pay a pecuniary penalty under section 73ZK, 73ZL, 73ZSG or 73ZSH.\nNote: Sections 73ZK and 73ZSG deal with civil penalty orders and sections 73ZL and 73ZSH deal with infringement notices.",
+    "text_sha256": "a4a871ddb4ec18acaf418bf69a3bd3e16b5b0fbb0f93bc6b49738eae4e8211ad",
+    "mode": "all_penalty_preserved"
+  },
+  {
+    "source": "social-security-act-1991",
+    "version": "C2026C00519",
+    "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+    "provision_key": "v3:f113dd43a670045d8327b941b53df4183c2ca03cfec9ed21bc0ac46812260db1",
+    "locator": "Chapter 3 — General provisions relating to payability and rates / Part 3.14 — Compensation recovery / Division 1 — General / section 1162 Part to bind Crown",
+    "text": "1162 Part to bind Crown\nThis Part binds the Crown in right of the Commonwealth, of each of the States, of the Australian Capital Territory and of the Northern Territory.",
+    "text_sha256": "3caa330a3972a75245fb3f6d5fc49945c38fb473515dc1a9bdb8aa76b6e232f4",
+    "mode": "listed_part_bind_only"
+  },
+  {
+    "source": "superannuation-guarantee-administration-act-1992",
+    "version": "C2026C00272",
+    "source_sha256": "0f4b17c8d3276fe07c3e01c1f708be7908e35838ebea2110f68445c17c7ca321",
+    "provision_key": "v3:e00aaef19a70119174c4fb129683abb3e38a087fdd8427832483fe6c28f12c6a",
+    "locator": "PDF line 328, section 3 Act binds Crown etc.",
+    "text": "3 Act binds Crown etc.\n(1) This Act binds the Crown in right of the Commonwealth, each\nState, the Australian Capital Territory and the Northern Territory.\n(2) Nothing in this Act permits the Crown to be prosecuted for an\noffence.",
+    "text_sha256": "b78b5948902faa71f3f1d31135878d0ab5ba921dfe8eb0373e46e7e91ce817c4",
+    "mode": "listed"
+  }
+]

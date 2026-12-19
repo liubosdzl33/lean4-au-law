@@ -18,6 +18,7 @@ PINS = (
     ("data/aged_care_delivery_source.json", "data/campaign_manifests/aged-care-act-2024-C2026C00490.json"),
     ("data/superannuation_authority_source.json",
      "data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json"),
+    ("data/fair_work_crown_source.json", "data/manifest_reviewed_rules.json"),
 )
 
 

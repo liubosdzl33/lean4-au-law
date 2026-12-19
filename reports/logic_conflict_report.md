@@ -23,6 +23,8 @@ The [commencement models](../LeanAuLaw/Commonwealth/MarriageCommencement.lean)
 and [Social Security model](../LeanAuLaw/Commonwealth/SocialSecurityAdministrationCommencement.lean)
 cover selected provisions. The [aged care and superannuation guide](../docs/AGED_CARE_AND_SUPERANNUATION.md)
 describes additional source-bound models and their assumptions.
+The [generated Crown rules](../docs/GENERATED_CROWN_RULES.md) distinguish
+prosecution protection, authority exceptions and preserved penalty findings.
 
 The [GST adjustments report](gst_adjustments_conflicts.md) checks adjustment directions, bad debts and transitions.
 The [GST returns and payments report](gst_returns_payments_conflicts.md) checks deadlines and refund routes.

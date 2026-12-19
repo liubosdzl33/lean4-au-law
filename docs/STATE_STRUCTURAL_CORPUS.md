@@ -41,10 +41,11 @@ provisions remain external inputs. The [official register](https://legislation.n
 identifies the source reprint.
 
 The [NT Evidence Act model](../LeanAuLaw/NorthernTerritory/EvidenceAct2011.lean)
-covers selected relevance, exclusion and proof-standard rules. Its
-[source pins](../data/nt_evidence_source.json) bind nine sections to REPE033.
-The [286 finite checks](../reports/nt_evidence_checks.json) distinguish
-discretionary powers from mandatory exclusions. The [official register](https://legislation.nt.gov.au/en/Legislation/EVIDENCE-NATIONAL-UNIFORM-LEGISLATION-ACT-2011)
+covers selected relevance, hearsay, exclusion and proof-standard rules. Its
+[source pins](../data/nt_evidence_source.json) bind thirteen sections to REPE033.
+The [386 finite checks](../reports/nt_evidence_checks.json) distinguish
+discretionary powers from mandatory exclusions and test selected hearsay
+exceptions and competency limits. The [official register](https://legislation.nt.gov.au/en/Legislation/EVIDENCE-NATIONAL-UNIFORM-LEGISLATION-ACT-2011)
 identifies the reprint. Section 138 is modeled only for subsection (1).
 
 ## Reproduce

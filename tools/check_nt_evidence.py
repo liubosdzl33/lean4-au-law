@@ -25,12 +25,41 @@ def cases():
         counts[kind] = counts.get(kind, 0) + 1
         tactic = ("by simp [relevant, admissibleUnder56, mayRefuseUnder135, mayLimitUseUnder136, "
                   "mustRefuseUnder137, barredUnder138, selectedAdmissionConditions, civilProved, "
-                  "prosecutionProved, defendantCaseProved, admissibilityFactsProved]")
+                  "prosecutionProved, defendantCaseProved, admissibilityFactsProved, "
+                  "excludedUnder59, section60Disapplies, section61BarsPartUse, competencePresumedUnder61, "
+                  "personalKnowledgeUnder62, personalKnowledgeFor66A, section60FactUseUnder61, "
+                  "hearsayObstacleAfter60]")
         lines.append(f"example : {'' if expected else '¬ '}({expression}) := {tactic}")
     for relevant, otherwise in product((False, True), repeat=2):
         add("default_admission", f"admissibleUnder56 {b(relevant)} {b(otherwise)}", relevant and not otherwise)
         add("admissibility_proof", f"admissibilityFactsProved {b(otherwise)} {b(relevant)}",
             not otherwise and relevant)
+    for previous, assertion, regulated in product((False, True), repeat=3):
+        add("hearsay_59", f"excludedUnder59 {b(previous)} {b(assertion)} {b(regulated)}",
+            previous and assertion and not regulated)
+    for previous, purpose, criminal in product((False, True), repeat=3):
+        add("non_hearsay_purpose_60", f"section60Disapplies {b(previous)} {b(purpose)} {b(criminal)}",
+            previous and purpose and not criminal)
+    for used, incompetent, state in product((False, True), repeat=3):
+        add("competency_61", f"section61BarsPartUse {b(used)} {b(incompetent)} {b(state)}",
+            used and incompetent and not state)
+    for contrary in (False, True):
+        add("competence_presumption_61", f"competencePresumedUnder61 {b(contrary)}", not contrary)
+    for perceived, supposed, representation in product((False, True), repeat=3):
+        add("personal_knowledge_62", f"personalKnowledgeUnder62 {b(perceived)} {b(supposed)} {b(representation)}",
+            (perceived or supposed) and not representation)
+    for state in (False, True):
+        add("personal_knowledge_66A", f"personalKnowledgeFor66A {b(state)}", state)
+    for previous, purpose, criminal, incompetent, state in product((False, True), repeat=5):
+        expression = (f"section60FactUseUnder61 {b(previous)} {b(purpose)} {b(criminal)} "
+                      f"{b(incompetent)} {b(state)}")
+        add("selected_hearsay_interactions", expression,
+            previous and purpose and not criminal and not (incompetent and not state))
+    for previous, asserted, regulated, purpose, criminal in product((False, True), repeat=5):
+        expression = (f"hearsayObstacleAfter60 {b(previous)} {b(asserted)} {b(regulated)} "
+                      f"{b(purpose)} {b(criminal)}")
+        add("selected_59_60_interactions", expression,
+            previous and asserted and not regulated and not (previous and purpose and not criminal))
     for criminal, prosecutor, danger in product((False, True), repeat=3):
         add("mandatory_137", f"mustRefuseUnder137 {b(criminal)} {b(prosecutor)} {b(danger)}",
             criminal and prosecutor and danger)

@@ -13,6 +13,10 @@ KEY = "nt-evidence-national-uniform-legislation-act-2011"
 MANIFEST = ROOT / "data/manifest_northern_territory.json"
 PINS = ROOT / "data/nt_evidence_source.json"
 HEADINGS = {"55": "Relevant evidence", "56": "Relevant evidence to be admissible",
+            "59": "The hearsay rule – exclusion of hearsay evidence",
+            "60": "Exception – evidence relevant for a non-hearsay purpose",
+            "61": "Exceptions to the hearsay rule dependant on competency",
+            "62": 'Restriction to "first-hand" hearsay',
             "135": "General discretion to exclude evidence", "136": "General discretion to limit use of evidence",
             "137": "Exclusion of prejudicial evidence in criminal proceedings",
             "138": "Exclusion of improperly or illegally obtained evidence",

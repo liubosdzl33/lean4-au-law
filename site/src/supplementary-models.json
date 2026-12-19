@@ -326,5 +326,13 @@
     "model_path": "LeanAuLaw/Commonwealth/TaxEffectiveLife.lean",
     "label": "Adjustable values and effective life",
     "short_label": "Effective life"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_terms_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/UnsolicitedTermination.lean",
+    "label": "Unsolicited terms and termination",
+    "short_label": "Termination"
   }
 ]

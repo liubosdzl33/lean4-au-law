@@ -1,0 +1,258 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "82",
+  "provision_key": "v3:cb91a3b032de02d0830320540e45d0b05a7cafc2d814a9c24506f4b3effe5ed6",
+  "provision_sha256": "98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "82": {
+      "start": 0,
+      "end": 3386,
+      "sha256": "98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe"
+    },
+    "82(1)": {
+      "start": 79,
+      "end": 335,
+      "sha256": "6a013a0b890488a3a4b07d8a7a4375946286697ede06e5dba7f32e5f3ad2452b"
+    },
+    "82(2)": {
+      "start": 336,
+      "end": 516,
+      "sha256": "2ad5588ebd765d0af1dce1ff7eb6f7fae21a470156bb381c4468536de9b99a36"
+    },
+    "82(3)": {
+      "start": 517,
+      "end": 2655,
+      "sha256": "751e4dc378da9e9a61da59caafe7897a9d7200c6f174d8ec6ec418a5af799646"
+    },
+    "82(4)": {
+      "start": 2656,
+      "end": 3161,
+      "sha256": "0f2a59d27056e6c3e95189f0812981523923900f4d5cf520ebcdbf2fd4cb3ba9"
+    },
+    "82(5)": {
+      "start": 3162,
+      "end": 3290,
+      "sha256": "2b7fdcca81b08a88726f5553a1fa0af78c7889d48c172d925ac38ffee6803c16"
+    },
+    "82(6)": {
+      "start": 3291,
+      "end": 3386,
+      "sha256": "91c440cc759b603c1b6d7c70609bd368b262f20b6d10dadb144faf17183252ce"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_terms_termination_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "consumer",
+        "unsolicited",
+        "withinPeriod",
+        "intention",
+        "toSupplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "withinPeriod"
+          },
+          {
+            "var": "intention"
+          },
+          {
+            "var": "toSupplier"
+          }
+        ]
+      },
+      "review_note": "An oral or written notice to the supplier must indicate intention within the applicable period.",
+      "passage_ids": [
+        "82(1)"
+      ]
+    },
+    {
+      "id": "acl_terms_affirmation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "affirmed",
+        "fullyExecuted"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "affirmed"
+          },
+          {
+            "var": "fullyExecuted"
+          }
+        ]
+      },
+      "review_note": "Affirmation and full execution do not prevent exercising the right.",
+      "passage_ids": [
+        "82(2)"
+      ]
+    },
+    {
+      "id": "acl_terms_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "ordinaryWindow",
+        "threeMonthWindow",
+        "sixMonthWindow",
+        "agreementWindow"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ordinaryWindow"
+          },
+          {
+            "var": "threeMonthWindow"
+          },
+          {
+            "var": "sixMonthWindow"
+          },
+          {
+            "var": "agreementWindow"
+          }
+        ]
+      },
+      "review_note": "All windows start as prescribed; use the longest applicable period, with contravention conditions applied to extensions.",
+      "passage_ids": [
+        "82(3)"
+      ]
+    },
+    {
+      "id": "acl_terms_three_month",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "breach73to75",
+        "inWindow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "breach73to75"
+          },
+          {
+            "var": "inWindow"
+          }
+        ]
+      },
+      "review_note": "Three-month extension requires a contravention of section 73, 74 or 75.",
+      "passage_ids": [
+        "82(3)"
+      ]
+    },
+    {
+      "id": "acl_terms_six_month",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "breach76",
+        "subdivisionC",
+        "breach86",
+        "inWindow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "breach76"
+              },
+              {
+                "var": "subdivisionC"
+              },
+              {
+                "var": "breach86"
+              }
+            ]
+          },
+          {
+            "var": "inWindow"
+          }
+        ]
+      },
+      "review_note": "Six-month extension requires a contravention of section 76, Subdivision C or section 86.",
+      "passage_ids": [
+        "82(3)"
+      ]
+    },
+    {
+      "id": "acl_terms_written_delivery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "personal",
+        "addressedPost",
+        "hasEmail",
+        "email",
+        "hasFax",
+        "fax"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personal"
+          },
+          {
+            "var": "addressedPost"
+          },
+          {
+            "and": [
+              {
+                "var": "hasEmail"
+              },
+              {
+                "var": "email"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "hasFax"
+              },
+              {
+                "var": "fax"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Written notice may be delivered personally, addressed to the statutory address, emailed or faxed where available.",
+      "passage_ids": [
+        "82(4)"
+      ]
+    },
+    {
+      "id": "acl_terms_post",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "sentByPost"
+      ],
+      "formula": {
+        "var": "sentByPost"
+      },
+      "review_note": "A posted notice is taken to be given at posting.",
+      "passage_ids": [
+        "82(5)"
+      ]
+    }
+  ]
+}

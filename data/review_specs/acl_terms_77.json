@@ -1,0 +1,46 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "77",
+  "provision_key": "v3:9b8b30e10b2da9346709aeb6647710c42c7e7eb506afcd94127fc57c1563ddae",
+  "provision_sha256": "3dd33ed3d3781e6ac20b692fed57d254d6dc88f8b4362a14eeec85d60b30c778",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "77": {
+      "start": 0,
+      "end": 397,
+      "sha256": "3dd33ed3d3781e6ac20b692fed57d254d6dc88f8b4362a14eeec85d60b30c778"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_terms_supplier_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "dealerContravention",
+        "unsolicited",
+        "differentSupplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerContravention"
+          },
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "differentSupplier"
+          }
+        ]
+      },
+      "review_note": "A dealer contravention is attributed to the distinct supplier.",
+      "passage_ids": [
+        "77"
+      ]
+    }
+  ]
+}

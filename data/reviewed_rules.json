@@ -220163,6 +220163,1089 @@
       "excerpt_sha256": "2dc47fb84f0a52818b3d06fb69e0aea802d4340b017eb944567971396feb3173",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 75 Ceasing to negotiate on request / subsection (3)"
+    },
+    {
+      "id": "acl_terms_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Information before agreement includes termination right, method and prescribed matters.",
+      "boolean_inputs": [
+        "before",
+        "right",
+        "method",
+        "prescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "before"
+          },
+          {
+            "var": "right"
+          },
+          {
+            "var": "method"
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "76",
+      "provision_key": "v3:02ab39956968ac063b2ecfabc071b2b96bcbd8e6f66aaeaae21908d347ccda7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "b89762ba671987d5177fc17c37365dc78606df6c9c9ed40c29ac308f8be7f542",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 76 Informing person of termination period etc."
+    },
+    {
+      "id": "acl_terms_delivery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conditional delivery requirements and prescribed form apply to the information.",
+      "boolean_inputs": [
+        "inPerson",
+        "written",
+        "telephone",
+        "byPhone",
+        "laterWritten",
+        "prescribedForm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "inPerson"
+                }
+              },
+              {
+                "var": "written"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "telephone"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "byPhone"
+                  },
+                  {
+                    "var": "laterWritten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "prescribedForm"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "76",
+      "provision_key": "v3:02ab39956968ac063b2ecfabc071b2b96bcbd8e6f66aaeaae21908d347ccda7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "b89762ba671987d5177fc17c37365dc78606df6c9c9ed40c29ac308f8be7f542",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 76 Informing person of termination period etc."
+    },
+    {
+      "id": "acl_terms_supplier_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A dealer contravention is attributed to the distinct supplier.",
+      "boolean_inputs": [
+        "dealerContravention",
+        "unsolicited",
+        "differentSupplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerContravention"
+          },
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "differentSupplier"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "77",
+      "provision_key": "v3:9b8b30e10b2da9346709aeb6647710c42c7e7eb506afcd94127fc57c1563ddae",
+      "extractor_version": 5,
+      "excerpt_sha256": "3dd33ed3d3781e6ac20b692fed57d254d6dc88f8b4362a14eeec85d60b30c778",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 77 Liability of suppliers for contraventions by dealers"
+    },
+    {
+      "id": "acl_terms_in_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a non-telephone agreement the dealer gives a copy immediately after signature.",
+      "boolean_inputs": [
+        "notTelephone",
+        "signed",
+        "immediately",
+        "copyGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "notTelephone"
+                },
+                {
+                  "var": "signed"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "immediately"
+              },
+              {
+                "var": "copyGiven"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "78",
+      "provision_key": "v3:56fdd958cd8cef4eae5c3ce1770d35824bfa96dd6245acefde4471c4b066514a",
+      "extractor_version": 5,
+      "excerpt_sha256": "ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 78 Requirement to give document to the consumer / subsection (1)"
+    },
+    {
+      "id": "acl_terms_phone_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Telephone agreement document may be given personally, by post or electronically with consent.",
+      "boolean_inputs": [
+        "personally",
+        "post",
+        "consent",
+        "electronic"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personally"
+          },
+          {
+            "var": "post"
+          },
+          {
+            "and": [
+              {
+                "var": "consent"
+              },
+              {
+                "var": "electronic"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "78",
+      "provision_key": "v3:56fdd958cd8cef4eae5c3ce1770d35824bfa96dd6245acefde4471c4b066514a",
+      "extractor_version": 5,
+      "excerpt_sha256": "ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 78 Requirement to give document to the consumer / subsection (2)"
+    },
+    {
+      "id": "acl_terms_phone_deadline",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The five-business-day deadline may be extended by agreement.",
+      "boolean_inputs": [
+        "withinFiveBusinessDays",
+        "withinAgreedLongerPeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinFiveBusinessDays"
+          },
+          {
+            "var": "withinAgreedLongerPeriod"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "78",
+      "provision_key": "v3:56fdd958cd8cef4eae5c3ce1770d35824bfa96dd6245acefde4471c4b066514a",
+      "extractor_version": 5,
+      "excerpt_sha256": "ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 78 Requirement to give document to the consumer / subsection (2)"
+    },
+    {
+      "id": "acl_terms_telephone",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Earlier negotiations do not determine the channel of the negotiations resulting in agreement.",
+      "boolean_inputs": [
+        "resultingNegotiationByTelephone"
+      ],
+      "formula": {
+        "var": "resultingNegotiationByTelephone"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "78",
+      "provision_key": "v3:56fdd958cd8cef4eae5c3ce1770d35824bfa96dd6245acefde4471c4b066514a",
+      "extractor_version": 5,
+      "excerpt_sha256": "ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 78 Requirement to give document to the consumer / subsection (3)"
+    },
+    {
+      "id": "acl_terms_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All terms include consideration or its calculation and any postal or delivery charges.",
+      "boolean_inputs": [
+        "allTerms",
+        "totalOrCalculation",
+        "deliveryCharges"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allTerms"
+          },
+          {
+            "var": "totalOrCalculation"
+          },
+          {
+            "var": "deliveryCharges"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "79",
+      "provision_key": "v3:035f616d36b1948f5aa4b884c697d4fc13229db373f577cfa494474b86746809",
+      "extractor_version": 5,
+      "excerpt_sha256": "be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 79 Requirements for all unsolicited consumer agreements etc."
+    },
+    {
+      "id": "acl_terms_front",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Front-page notice prominently conveys the termination right and prescribed information and requirements.",
+      "boolean_inputs": [
+        "prominentRight",
+        "prescribedInfo",
+        "prescribedRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prominentRight"
+          },
+          {
+            "var": "prescribedInfo"
+          },
+          {
+            "var": "prescribedRequirements"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "79",
+      "provision_key": "v3:035f616d36b1948f5aa4b884c697d4fc13229db373f577cfa494474b86746809",
+      "extractor_version": 5,
+      "excerpt_sha256": "be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 79 Requirements for all unsolicited consumer agreements etc."
+    },
+    {
+      "id": "acl_terms_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An accompanying termination notice must be usable and meet prescribed requirements.",
+      "boolean_inputs": [
+        "accompanies",
+        "usable",
+        "prescribedRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accompanies"
+          },
+          {
+            "var": "usable"
+          },
+          {
+            "var": "prescribedRequirements"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "79",
+      "provision_key": "v3:035f616d36b1948f5aa4b884c697d4fc13229db373f577cfa494474b86746809",
+      "extractor_version": 5,
+      "excerpt_sha256": "be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 79 Requirements for all unsolicited consumer agreements etc."
+    },
+    {
+      "id": "acl_terms_supplier_details",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Supplier details include ABN in preference to ACN, address and available contact details.",
+      "boolean_inputs": [
+        "prominentFullName",
+        "hasAbn",
+        "abn",
+        "hasAcn",
+        "acn",
+        "businessOrResidential",
+        "hasEmail",
+        "email",
+        "hasFax",
+        "fax"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prominentFullName"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasAbn"
+                }
+              },
+              {
+                "var": "abn"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "not": {
+                        "var": "hasAbn"
+                      }
+                    },
+                    {
+                      "var": "hasAcn"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "acn"
+              }
+            ]
+          },
+          {
+            "var": "businessOrResidential"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasEmail"
+                }
+              },
+              {
+                "var": "email"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasFax"
+                }
+              },
+              {
+                "var": "fax"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "79",
+      "provision_key": "v3:035f616d36b1948f5aa4b884c697d4fc13229db373f577cfa494474b86746809",
+      "extractor_version": 5,
+      "excerpt_sha256": "be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 79 Requirements for all unsolicited consumer agreements etc."
+    },
+    {
+      "id": "acl_terms_format",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Handwriting is permitted for amendments; the document must be transparent.",
+      "boolean_inputs": [
+        "clearPrintedOrTyped",
+        "amendmentsPermitted",
+        "transparent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clearPrintedOrTyped"
+          },
+          {
+            "var": "amendmentsPermitted"
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "79",
+      "provision_key": "v3:035f616d36b1948f5aa4b884c697d4fc13229db373f577cfa494474b86746809",
+      "extractor_version": 5,
+      "excerpt_sha256": "be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 79 Requirements for all unsolicited consumer agreements etc."
+    },
+    {
+      "id": "acl_terms_signature",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Non-telephone agreements require the consumer signature.",
+      "boolean_inputs": [
+        "notTelephone",
+        "consumerSigned"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "notTelephone"
+            }
+          },
+          {
+            "var": "consumerSigned"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "80",
+      "provision_key": "v3:4c8adde0846a4520f11f13b1e6d7ea20d6107480e1346e803cdde6875cc6124a",
+      "extractor_version": 5,
+      "excerpt_sha256": "6188debd4a1887aedce13dbe531c39ff7a723a09e7a831e6df951251872aac68",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 80 Additional requirements for unsolicited consumer agreements not negotiated by telephone"
+    },
+    {
+      "id": "acl_terms_agent_details",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A supplier representative signing a non-telephone agreement must state capacity and provide required details.",
+      "boolean_inputs": [
+        "notTelephone",
+        "signedOnBehalf",
+        "statesCapacity",
+        "name",
+        "address",
+        "hasEmail",
+        "email"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "notTelephone"
+                },
+                {
+                  "var": "signedOnBehalf"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "statesCapacity"
+              },
+              {
+                "var": "name"
+              },
+              {
+                "var": "address"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "hasEmail"
+                    }
+                  },
+                  {
+                    "var": "email"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "80",
+      "provision_key": "v3:4c8adde0846a4520f11f13b1e6d7ea20d6107480e1346e803cdde6875cc6124a",
+      "extractor_version": 5,
+      "excerpt_sha256": "6188debd4a1887aedce13dbe531c39ff7a723a09e7a831e6df951251872aac68",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 80 Additional requirements for unsolicited consumer agreements not negotiated by telephone"
+    },
+    {
+      "id": "acl_terms_amendment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Both parties must sign amendments.",
+      "boolean_inputs": [
+        "consumerSigned",
+        "supplierSigned"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerSigned"
+          },
+          {
+            "var": "supplierSigned"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "81",
+      "provision_key": "v3:ededaf052d79085b6a20d07edc583e817a804cbb3c00ec423b7d2b0bf5bdb4a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "157932f6ad4dc32d8d143f8af08f570ca0ece382c3f49ca033f6708c98cbd39a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 81 Requirements for amendments of unsolicited consumer agreements"
+    },
+    {
+      "id": "acl_terms_termination_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An oral or written notice to the supplier must indicate intention within the applicable period.",
+      "boolean_inputs": [
+        "consumer",
+        "unsolicited",
+        "withinPeriod",
+        "intention",
+        "toSupplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "withinPeriod"
+          },
+          {
+            "var": "intention"
+          },
+          {
+            "var": "toSupplier"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "82",
+      "provision_key": "v3:cb91a3b032de02d0830320540e45d0b05a7cafc2d814a9c24506f4b3effe5ed6",
+      "extractor_version": 5,
+      "excerpt_sha256": "98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (1)"
+    },
+    {
+      "id": "acl_terms_affirmation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Affirmation and full execution do not prevent exercising the right.",
+      "boolean_inputs": [
+        "affirmed",
+        "fullyExecuted"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "affirmed"
+          },
+          {
+            "var": "fullyExecuted"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "82",
+      "provision_key": "v3:cb91a3b032de02d0830320540e45d0b05a7cafc2d814a9c24506f4b3effe5ed6",
+      "extractor_version": 5,
+      "excerpt_sha256": "98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (2)"
+    },
+    {
+      "id": "acl_terms_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All windows start as prescribed; use the longest applicable period, with contravention conditions applied to extensions.",
+      "boolean_inputs": [
+        "ordinaryWindow",
+        "threeMonthWindow",
+        "sixMonthWindow",
+        "agreementWindow"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ordinaryWindow"
+          },
+          {
+            "var": "threeMonthWindow"
+          },
+          {
+            "var": "sixMonthWindow"
+          },
+          {
+            "var": "agreementWindow"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "82",
+      "provision_key": "v3:cb91a3b032de02d0830320540e45d0b05a7cafc2d814a9c24506f4b3effe5ed6",
+      "extractor_version": 5,
+      "excerpt_sha256": "98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (3)"
+    },
+    {
+      "id": "acl_terms_three_month",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Three-month extension requires a contravention of section 73, 74 or 75.",
+      "boolean_inputs": [
+        "breach73to75",
+        "inWindow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "breach73to75"
+          },
+          {
+            "var": "inWindow"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "82",
+      "provision_key": "v3:cb91a3b032de02d0830320540e45d0b05a7cafc2d814a9c24506f4b3effe5ed6",
+      "extractor_version": 5,
+      "excerpt_sha256": "98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (3)"
+    },
+    {
+      "id": "acl_terms_six_month",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Six-month extension requires a contravention of section 76, Subdivision C or section 86.",
+      "boolean_inputs": [
+        "breach76",
+        "subdivisionC",
+        "breach86",
+        "inWindow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "breach76"
+              },
+              {
+                "var": "subdivisionC"
+              },
+              {
+                "var": "breach86"
+              }
+            ]
+          },
+          {
+            "var": "inWindow"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "82",
+      "provision_key": "v3:cb91a3b032de02d0830320540e45d0b05a7cafc2d814a9c24506f4b3effe5ed6",
+      "extractor_version": 5,
+      "excerpt_sha256": "98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (3)"
+    },
+    {
+      "id": "acl_terms_written_delivery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Written notice may be delivered personally, addressed to the statutory address, emailed or faxed where available.",
+      "boolean_inputs": [
+        "personal",
+        "addressedPost",
+        "hasEmail",
+        "email",
+        "hasFax",
+        "fax"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personal"
+          },
+          {
+            "var": "addressedPost"
+          },
+          {
+            "and": [
+              {
+                "var": "hasEmail"
+              },
+              {
+                "var": "email"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "hasFax"
+              },
+              {
+                "var": "fax"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "82",
+      "provision_key": "v3:cb91a3b032de02d0830320540e45d0b05a7cafc2d814a9c24506f4b3effe5ed6",
+      "extractor_version": 5,
+      "excerpt_sha256": "98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (4)"
+    },
+    {
+      "id": "acl_terms_post",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A posted notice is taken to be given at posting.",
+      "boolean_inputs": [
+        "sentByPost"
+      ],
+      "formula": {
+        "var": "sentByPost"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "82",
+      "provision_key": "v3:cb91a3b032de02d0830320540e45d0b05a7cafc2d814a9c24506f4b3effe5ed6",
+      "extractor_version": 5,
+      "excerpt_sha256": "98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (5)"
+    },
+    {
+      "id": "acl_terms_effects",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Termination under section 82 rescinds by mutual consent and voids related instruments subject to subsection (2).",
+      "boolean_inputs": [
+        "terminatedUnder82"
+      ],
+      "formula": {
+        "var": "terminatedUnder82"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "83",
+      "provision_key": "v3:b6a723a2613a96f1ac28f0e3cecbf707fb8a5634e55333c64e75641ae23bfe29",
+      "extractor_version": 5,
+      "excerpt_sha256": "d848b8a529c369c8e0fbbf967496f68b92429995c1a972adc1c02c37042e839d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 83 Effect of termination / subsection (1)"
+    },
+    {
+      "id": "acl_terms_related",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Related instruments include specified guarantees, security and collateral, excluding tied credit and loan contracts.",
+      "boolean_inputs": [
+        "guaranteeIndemnity",
+        "security",
+        "collateral",
+        "tiedCredit",
+        "tiedLoan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "guaranteeIndemnity"
+              },
+              {
+                "var": "security"
+              },
+              {
+                "var": "collateral"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "tiedCredit"
+                },
+                {
+                  "var": "tiedLoan"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "83",
+      "provision_key": "v3:b6a723a2613a96f1ac28f0e3cecbf707fb8a5634e55333c64e75641ae23bfe29",
+      "extractor_version": 5,
+      "excerpt_sha256": "d848b8a529c369c8e0fbbf967496f68b92429995c1a972adc1c02c37042e839d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 83 Effect of termination / subsection (2)"
+    },
+    {
+      "id": "acl_terms_effect_despite",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Nonreceipt or use does not prevent termination taking effect.",
+      "boolean_inputs": [
+        "noticeNotReceived",
+        "consumedOrUsed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "noticeNotReceived"
+          },
+          {
+            "var": "consumedOrUsed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "83",
+      "provision_key": "v3:b6a723a2613a96f1ac28f0e3cecbf707fb8a5634e55333c64e75641ae23bfe29",
+      "extractor_version": 5,
+      "excerpt_sha256": "d848b8a529c369c8e0fbbf967496f68b92429995c1a972adc1c02c37042e839d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 83 Effect of termination / subsection (3)"
+    },
+    {
+      "id": "acl_terms_refund",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Upon notification of section 82 termination the supplier must immediately return or refund consideration, including related contracts.",
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "notified",
+        "considerationGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "notified"
+          },
+          {
+            "var": "considerationGiven"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "84",
+      "provision_key": "v3:9e3455db5685b0c584f362803e6477b080b454a14e25852563ba862a3c222298",
+      "extractor_version": 5,
+      "excerpt_sha256": "337ac7bb509f2b23e060ff36eb578b744f971376efbe1701db6f68a9aed2856d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 84 Obligations of suppliers on termination"
+    },
+    {
+      "id": "acl_terms_return_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within a reasonable time the consumer returns unconsumed received goods or notifies their collection location.",
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "receivedGoods",
+        "unconsumed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "receivedGoods"
+          },
+          {
+            "var": "unconsumed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "85",
+      "provision_key": "v3:cf95d307c5872a640d1c21c3db2bc8122a021c56028ab5b29fbf46e4783333db",
+      "extractor_version": 5,
+      "excerpt_sha256": "6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (1)"
+    },
+    {
+      "id": "acl_terms_return_options",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The consumer may return unconsumed goods or notify their collection location within a reasonable time.",
+      "boolean_inputs": [
+        "returnedUnconsumed",
+        "notifiedCollection"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "returnedUnconsumed"
+          },
+          {
+            "var": "notifiedCollection"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "85",
+      "provision_key": "v3:cf95d307c5872a640d1c21c3db2bc8122a021c56028ab5b29fbf46e4783333db",
+      "extractor_version": 5,
+      "excerpt_sha256": "6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (1)"
+    },
+    {
+      "id": "acl_terms_ownership",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Goods become the consumer’s property free of liens if not collected within 30 days after termination following notice.",
+      "boolean_inputs": [
+        "collectionNotice",
+        "notCollectedWithinThirtyDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "collectionNotice"
+          },
+          {
+            "var": "notCollectedWithinThirtyDays"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "85",
+      "provision_key": "v3:cf95d307c5872a640d1c21c3db2bc8122a021c56028ab5b29fbf46e4783333db",
+      "extractor_version": 5,
+      "excerpt_sha256": "6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (2)"
+    },
+    {
+      "id": "acl_terms_compensation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Compensation for damage or depreciation after the ordinary period excludes normal use and circumstances beyond control under subsection (5).",
+      "boolean_inputs": [
+        "afterOrdinaryPeriod",
+        "returnedOrCollected",
+        "failedCare",
+        "normalUse",
+        "beyondControl",
+        "damageOrDepreciation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterOrdinaryPeriod"
+          },
+          {
+            "var": "returnedOrCollected"
+          },
+          {
+            "var": "failedCare"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "normalUse"
+                },
+                {
+                  "var": "beyondControl"
+                }
+              ]
+            }
+          },
+          {
+            "var": "damageOrDepreciation"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "85",
+      "provision_key": "v3:cf95d307c5872a640d1c21c3db2bc8122a021c56028ab5b29fbf46e4783333db",
+      "extractor_version": 5,
+      "excerpt_sha256": "6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (3)"
+    },
+    {
+      "id": "acl_terms_service",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Termination leaves liability for consideration for a service supplied in the specified interval.",
+      "boolean_inputs": [
+        "afterOrdinaryPeriod",
+        "serviceAfterPeriodBeforeTermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterOrdinaryPeriod"
+          },
+          {
+            "var": "serviceAfterPeriodBeforeTermination"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "85",
+      "provision_key": "v3:cf95d307c5872a640d1c21c3db2bc8122a021c56028ab5b29fbf46e4783333db",
+      "extractor_version": 5,
+      "excerpt_sha256": "6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (6)"
     }
   ]
 }

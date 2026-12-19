@@ -1,0 +1,191 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "85",
+  "provision_key": "v3:cf95d307c5872a640d1c21c3db2bc8122a021c56028ab5b29fbf46e4783333db",
+  "provision_sha256": "6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "85": {
+      "start": 0,
+      "end": 2679,
+      "sha256": "6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3"
+    },
+    "85(1)": {
+      "start": 54,
+      "end": 464,
+      "sha256": "08dc16406facb8c7399da8c67b7038954ba28b04fd7eba9d8b31669993cba183"
+    },
+    "85(2)": {
+      "start": 465,
+      "end": 760,
+      "sha256": "0208fb04a304906dbd1398cc0098b7cf632645f79d3ebc8793fdc23535353931"
+    },
+    "85(3)": {
+      "start": 761,
+      "end": 1623,
+      "sha256": "d35a0cb3477623545106fadad7f73829cd56c548435eafd01da73fd1ecbba97b"
+    },
+    "85(4)": {
+      "start": 1624,
+      "end": 1697,
+      "sha256": "2f511f530fdbc94f954a24c2b94d87e25b3dde63d1ee94c21e5573ed4c16458f"
+    },
+    "85(5)": {
+      "start": 1698,
+      "end": 1864,
+      "sha256": "cd66ab6863537bd149154d39b51df39af22b51b20ac675bf7096201137e9f332"
+    },
+    "85(6)": {
+      "start": 1865,
+      "end": 2679,
+      "sha256": "b837e6c8bd26a92cff1f3368a18d4d3c630558c6988036a2286c96452dd43ce9"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_terms_return_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "receivedGoods",
+        "unconsumed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "receivedGoods"
+          },
+          {
+            "var": "unconsumed"
+          }
+        ]
+      },
+      "review_note": "Within a reasonable time the consumer returns unconsumed received goods or notifies their collection location.",
+      "passage_ids": [
+        "85(1)"
+      ]
+    },
+    {
+      "id": "acl_terms_return_options",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "returnedUnconsumed",
+        "notifiedCollection"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "returnedUnconsumed"
+          },
+          {
+            "var": "notifiedCollection"
+          }
+        ]
+      },
+      "review_note": "The consumer may return unconsumed goods or notify their collection location within a reasonable time.",
+      "passage_ids": [
+        "85(1)"
+      ]
+    },
+    {
+      "id": "acl_terms_ownership",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "collectionNotice",
+        "notCollectedWithinThirtyDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "collectionNotice"
+          },
+          {
+            "var": "notCollectedWithinThirtyDays"
+          }
+        ]
+      },
+      "review_note": "Goods become the consumer’s property free of liens if not collected within 30 days after termination following notice.",
+      "passage_ids": [
+        "85(2)"
+      ]
+    },
+    {
+      "id": "acl_terms_compensation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "afterOrdinaryPeriod",
+        "returnedOrCollected",
+        "failedCare",
+        "normalUse",
+        "beyondControl",
+        "damageOrDepreciation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterOrdinaryPeriod"
+          },
+          {
+            "var": "returnedOrCollected"
+          },
+          {
+            "var": "failedCare"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "normalUse"
+                },
+                {
+                  "var": "beyondControl"
+                }
+              ]
+            }
+          },
+          {
+            "var": "damageOrDepreciation"
+          }
+        ]
+      },
+      "review_note": "Compensation for damage or depreciation after the ordinary period excludes normal use and circumstances beyond control under subsection (5).",
+      "passage_ids": [
+        "85(3)",
+        "85(5)"
+      ]
+    },
+    {
+      "id": "acl_terms_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "afterOrdinaryPeriod",
+        "serviceAfterPeriodBeforeTermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterOrdinaryPeriod"
+          },
+          {
+            "var": "serviceAfterPeriodBeforeTermination"
+          }
+        ]
+      },
+      "review_note": "Termination leaves liability for consideration for a service supplied in the specified interval.",
+      "passage_ids": [
+        "85(6)"
+      ]
+    }
+  ]
+}

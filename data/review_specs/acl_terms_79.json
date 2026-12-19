@@ -1,0 +1,215 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "79",
+  "provision_key": "v3:035f616d36b1948f5aa4b884c697d4fc13229db373f577cfa494474b86746809",
+  "provision_sha256": "be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "79": {
+      "start": 0,
+      "end": 1886,
+      "sha256": "be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_terms_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "allTerms",
+        "totalOrCalculation",
+        "deliveryCharges"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allTerms"
+          },
+          {
+            "var": "totalOrCalculation"
+          },
+          {
+            "var": "deliveryCharges"
+          }
+        ]
+      },
+      "review_note": "All terms include consideration or its calculation and any postal or delivery charges.",
+      "passage_ids": [
+        "79"
+      ]
+    },
+    {
+      "id": "acl_terms_front",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "prominentRight",
+        "prescribedInfo",
+        "prescribedRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prominentRight"
+          },
+          {
+            "var": "prescribedInfo"
+          },
+          {
+            "var": "prescribedRequirements"
+          }
+        ]
+      },
+      "review_note": "Front-page notice prominently conveys the termination right and prescribed information and requirements.",
+      "passage_ids": [
+        "79"
+      ]
+    },
+    {
+      "id": "acl_terms_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "accompanies",
+        "usable",
+        "prescribedRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accompanies"
+          },
+          {
+            "var": "usable"
+          },
+          {
+            "var": "prescribedRequirements"
+          }
+        ]
+      },
+      "review_note": "An accompanying termination notice must be usable and meet prescribed requirements.",
+      "passage_ids": [
+        "79"
+      ]
+    },
+    {
+      "id": "acl_terms_supplier_details",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "prominentFullName",
+        "hasAbn",
+        "abn",
+        "hasAcn",
+        "acn",
+        "businessOrResidential",
+        "hasEmail",
+        "email",
+        "hasFax",
+        "fax"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prominentFullName"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasAbn"
+                }
+              },
+              {
+                "var": "abn"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "not": {
+                        "var": "hasAbn"
+                      }
+                    },
+                    {
+                      "var": "hasAcn"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "acn"
+              }
+            ]
+          },
+          {
+            "var": "businessOrResidential"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasEmail"
+                }
+              },
+              {
+                "var": "email"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasFax"
+                }
+              },
+              {
+                "var": "fax"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Supplier details include ABN in preference to ACN, address and available contact details.",
+      "passage_ids": [
+        "79"
+      ]
+    },
+    {
+      "id": "acl_terms_format",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "clearPrintedOrTyped",
+        "amendmentsPermitted",
+        "transparent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clearPrintedOrTyped"
+          },
+          {
+            "var": "amendmentsPermitted"
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "review_note": "Handwriting is permitted for amendments; the document must be transparent.",
+      "passage_ids": [
+        "79"
+      ]
+    }
+  ]
+}

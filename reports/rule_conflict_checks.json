@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "2b76712d142899fb14e3d17f96bc9f0577fe987473882cebcb1f5a7eabe030e4",
+  "scenarios_sha256": "efbde0ee485ae5f9166b5e98b6bca8862dac80d8e13ae3cfae6c349b492f9eef",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -31927,6 +31927,113 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "75",
           "sha256": "6c1ce51152ca2c9dc6dd8ad16d04cf992ffb0737318c8af772834dbacb027639"
+        }
+      ]
+    },
+    {
+      "id": "acl-terms-tied-loan",
+      "interpretation": "A tied loan is excluded from the related-instrument definition.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_terms_related",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "83",
+          "sha256": "0a1308fd0263d47715764cf46e37784a926efee2ff7c194151cd7fa5ecae0d6f"
+        }
+      ]
+    },
+    {
+      "id": "acl-terms-normal-use",
+      "interpretation": "Normal-use damage is excluded from the compensation screen.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_terms_compensation",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "85",
+          "sha256": "ee192d45d0b685b5b72ed0ba591e45101715c466fdf779f347c949d573f8674c"
+        }
+      ]
+    },
+    {
+      "id": "acl-terms-electronic-consent",
+      "interpretation": "Electronic-only delivery requires consumer consent.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_terms_phone_method",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "78",
+          "sha256": "3678648ca437ec8c7a5f10b0ff3c023ff1180ead2353dae7a90ad74f0e17b55e"
+        }
+      ]
+    },
+    {
+      "id": "acl-terms-extension-overlap",
+      "interpretation": "The ordinary period and a qualifying extended period can overlap. The calendar model selects the longest applicable period.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 15,
+      "barred": 8,
+      "overlap": 8,
+      "witnesses": [
+        {
+          "ordinary": false,
+          "three": true,
+          "six": false,
+          "contract": false
+        },
+        {
+          "ordinary": false,
+          "three": true,
+          "six": false,
+          "contract": true
+        },
+        {
+          "ordinary": false,
+          "three": true,
+          "six": true,
+          "contract": false
+        },
+        {
+          "ordinary": false,
+          "three": true,
+          "six": true,
+          "contract": true
+        },
+        {
+          "ordinary": true,
+          "three": true,
+          "six": false,
+          "contract": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_terms_period",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "82",
+          "sha256": "8192614a2b393b6c9977ab185200a67696b547868e12f08ae14e1eb55a26c21b"
         }
       ]
     }

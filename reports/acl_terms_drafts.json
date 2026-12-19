@@ -1,0 +1,632 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "78_2": {
+        "task": "When is the method of giving a telephone agreement document permitted?",
+        "inputs": [
+          "personally",
+          "by_post",
+          "consent",
+          "electronic"
+        ]
+      },
+      "82_4": {
+        "task": "When is a written termination notice delivered by a permitted method? Addressed delivery or post means delivery or posting to the specified address. Name the rule notice_delivery.",
+        "inputs": [
+          "personal",
+          "addressed_delivery_or_post",
+          "has_email",
+          "email",
+          "has_fax",
+          "fax_delivery"
+        ]
+      },
+      "83_2": {
+        "task": "When is an instrument related, given qualifying guarantee, security or collateral findings and the tied credit and loan exclusions?",
+        "inputs": [
+          "guarantee_indemnity",
+          "security",
+          "collateral",
+          "tied_credit",
+          "tied_loan"
+        ]
+      },
+      "85_2": {
+        "task": "When do goods become the consumer's property following collection notice?",
+        "inputs": [
+          "collection_notice",
+          "not_collected_within_thirty_days"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "78_2": {
+      "binding": {
+        "section": "78",
+        "focus": "2",
+        "start": 365,
+        "end": 860,
+        "sha256": "70c947b4e842553c35550a1f336e64ccc1efcc356d73ef9481d8a593a85bbe73"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "error": "ValueError: input vocabulary must contain distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2228.49,
+            "prompt_sha256": "5f29871f7033cb9abe96fd29b1634273b25faa730b4cb128c0062d8a578ed648",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 431,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 127164878,
+            "input_vocabulary": [
+              "personally",
+              "by_post",
+              "consent",
+              "electronic"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "method_permitted",
+        "meaning": "true means the method of giving the agreement document is permitted under subsection (2) of section 78",
+        "inputs": [
+          "personally",
+          "by_post",
+          "consent",
+          "electronic"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "personally",
+              "value": true
+            },
+            {
+              "input": "by_post",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "consent",
+              "value": true
+            },
+            {
+              "input": "electronic",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the 5 business day requirement or the possibility of agreement on a longer period",
+          "Does not model the requirement to give the document",
+          "Does not model the penalty for contravention"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "personally"
+              },
+              {
+                "var": "by_post"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "consent"
+              },
+              {
+                "var": "electronic"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 289,
+        "sha256": "9137f2874c621fe354cf27c658488771b187e3bae7f39dbc6285b942ef59c584",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_method_permitted (arg_personally arg_by_post arg_consent arg_electronic : Bool) : Bool :=\n  ((arg_personally && arg_by_post) || (arg_consent && arg_electronic))\ntheorem candidate_method_permitted_has_true_case : candidate_method_permitted false false true true = true := by decide\ntheorem candidate_method_permitted_has_false_case : candidate_method_permitted false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "82_4": {
+      "binding": {
+        "section": "82",
+        "focus": "4",
+        "start": 2656,
+        "end": 3162,
+        "sha256": "5caf352e7137c2431c9b4f5857c694922740370e10d05c394c98270698e93314"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "error": "ValueError: input vocabulary must contain distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2829.25,
+            "prompt_sha256": "ef2abdd568aff59b009399dee74d01695780f0c5a9229509fdfe89e30165c238",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 490,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 262,
+            "load_duration_ns": 134645197,
+            "input_vocabulary": [
+              "personal",
+              "addressed_delivery_or_post",
+              "has_email",
+              "email",
+              "has_fax",
+              "fax_delivery"
+            ]
+          },
+          "error": "name must be a short lowercase identifier",
+          "candidate": {
+            "name": "is_written_termination_notice_delivered_by_permitted_method",
+            "meaning": "true means the notice is delivered by a permitted method as defined in the subsection.",
+            "inputs": [
+              "personal",
+              "addressed_delivery_or_post",
+              "has_email",
+              "email",
+              "has_fax",
+              "fax_delivery"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "personal",
+                  "value": true
+                },
+                {
+                  "input": "addressed_delivery_or_post",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "has_email",
+                  "value": true
+                },
+                {
+                  "input": "email",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "has_fax",
+                  "value": true
+                },
+                {
+                  "input": "fax_delivery",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the requirement that the supplier must have a valid address, email, or fax number as referenced in section 79(d)(iv), (v), (vi).",
+              "Does not model the requirement that the notice must be written as referenced in subsection (1)."
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3099.83,
+            "prompt_sha256": "5fef054a0a4879c818aa67fee5927a512009d21cc89992d84650e81886ef1d8d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 690,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 224,
+            "load_duration_ns": 132795138,
+            "input_vocabulary": [
+              "personal",
+              "addressed_delivery_or_post",
+              "has_email",
+              "email",
+              "has_fax",
+              "fax_delivery"
+            ]
+          },
+          "error": "name must be a short lowercase identifier",
+          "candidate": {
+            "name": "is_written_termination_notice_delivered_by_permitted_method",
+            "meaning": "true means the notice is delivered by a permitted method as defined in the subsection.",
+            "inputs": [
+              "personal",
+              "addressed_delivery_or_post",
+              "has_email",
+              "email",
+              "has_fax",
+              "fax_delivery"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "personal",
+                  "value": true
+                },
+                {
+                  "input": "addressed_delivery_or_post",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "has_email",
+                  "value": true
+                },
+                {
+                  "input": "email",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "has_fax",
+                  "value": true
+                },
+                {
+                  "input": "fax_delivery",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the requirement that the supplier must have a valid address, email, or fax number as referenced in section 79(d)(iv), (v), (vi).",
+              "Does not model the requirement that the notice must be written as referenced in subsection (1)."
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3666.55,
+            "prompt_sha256": "292be396cac321d62e76ba49814964b531344cf5a79d001bba89bffbb42401cc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 496,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 251,
+            "load_duration_ns": 142634213,
+            "input_vocabulary": [
+              "personal",
+              "addressed_delivery_or_post",
+              "has_email",
+              "email",
+              "has_fax",
+              "fax_delivery"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_delivery",
+        "meaning": "true means the notice is delivered by a permitted method",
+        "inputs": [
+          "personal",
+          "addressed_delivery_or_post",
+          "has_email",
+          "email",
+          "has_fax",
+          "fax_delivery"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "personal",
+              "value": true
+            },
+            {
+              "input": "addressed_delivery_or_post",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "has_email",
+              "value": true
+            },
+            {
+              "input": "email",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "has_fax",
+              "value": true
+            },
+            {
+              "input": "fax_delivery",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the requirement that the supplier must have a valid address, email, or fax number as referenced in section 79(d)(iv), (v), (vi).",
+          "Does not model the requirement that the notice must be given under subsection (1)."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "personal"
+              },
+              {
+                "var": "addressed_delivery_or_post"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "has_email"
+              },
+              {
+                "var": "email"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "has_fax"
+              },
+              {
+                "var": "fax_delivery"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 269,
+        "sha256": "1cc6f9290ba87effb14c9880f6ea714540abd3d56aeff1c180b547852e520e33",
+        "truth_table_rows": 64,
+        "true_rows": 37,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_delivery (arg_personal arg_addressed_delivery_or_post arg_has_email arg_email arg_has_fax arg_fax_delivery : Bool) : Bool :=\n  ((arg_personal && arg_addressed_delivery_or_post) || (arg_has_email && arg_email) || (arg_has_fax && arg_fax_delivery))\ntheorem candidate_notice_delivery_has_true_case : candidate_notice_delivery false false false false true true = true := by decide\ntheorem candidate_notice_delivery_has_false_case : candidate_notice_delivery false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "83_2": {
+      "binding": {
+        "section": "83",
+        "focus": "2",
+        "start": 232,
+        "end": 1012,
+        "sha256": "175c2451ad6f754330dae6244daedbbd6253e8662cc01635bc02652a2698899a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2396.82,
+            "prompt_sha256": "e9209d5d77afae052fc72e014662eddfa07f4d21de3f24381ea3097f8c7eebc9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 481,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 127716617,
+            "input_vocabulary": [
+              "guarantee_indemnity",
+              "security",
+              "collateral",
+              "tied_credit",
+              "tied_loan"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "related_instrument",
+        "meaning": "true means the instrument is related to the unsolicited consumer agreement and is not excluded by tied credit or tied loan provisions",
+        "inputs": [
+          "guarantee_indemnity",
+          "security",
+          "collateral",
+          "tied_credit",
+          "tied_loan"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "guarantee_indemnity",
+              "value": true
+            },
+            {
+              "input": "security",
+              "value": true
+            },
+            {
+              "input": "collateral",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tied_credit",
+              "value": false
+            },
+            {
+              "input": "tied_loan",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "tied continuing credit contract",
+          "tied loan contract"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "guarantee_indemnity"
+              },
+              {
+                "var": "security"
+              },
+              {
+                "var": "collateral"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "tied_credit"
+                }
+              },
+              {
+                "not": {
+                  "var": "tied_loan"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 391,
+        "sha256": "57ce66b797aa321c9e5fb85e6e3f3e897ddc2f7f229795109dc398b5448028a0",
+        "truth_table_rows": 32,
+        "true_rows": 11,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_related_instrument (arg_guarantee_indemnity arg_security arg_collateral arg_tied_credit arg_tied_loan : Bool) : Bool :=\n  ((arg_guarantee_indemnity && arg_security && arg_collateral) || ((!arg_tied_credit) && (!arg_tied_loan)))\ntheorem candidate_related_instrument_has_true_case : candidate_related_instrument false false false false false = true := by decide\ntheorem candidate_related_instrument_has_false_case : candidate_related_instrument false false false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "85_2": {
+      "binding": {
+        "section": "85",
+        "focus": "2",
+        "start": 465,
+        "end": 761,
+        "sha256": "92157d917516885a01705c27f80ad6cdcc096dda752c02afc85b070999eec3a7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1707.69,
+            "prompt_sha256": "6e04293272008ac6bf8be5447fb6681342c1580c0f8583f98a2ebc83ad8776e1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 352,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 128233385,
+            "input_vocabulary": [
+              "collection_notice",
+              "not_collected_within_thirty_days"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "goods_become_property",
+        "meaning": "true means the goods are freed and discharged from all liens and charges of any description",
+        "inputs": [
+          "collection_notice",
+          "not_collected_within_thirty_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "collection_notice",
+              "value": true
+            },
+            {
+              "input": "not_collected_within_thirty_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the termination of the contract",
+          "does not model the supplier's obligation to collect",
+          "does not model the consumer's obligation to give notice"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "collection_notice"
+          },
+          {
+            "var": "not_collected_within_thirty_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 295,
+        "sha256": "0208fb04a304906dbd1398cc0098b7cf632645f79d3ebc8793fdc23535353931",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_goods_become_property (arg_collection_notice arg_not_collected_within_thirty_days : Bool) : Bool :=\n  (arg_collection_notice && arg_not_collected_within_thirty_days)\ntheorem candidate_goods_become_property_has_true_case : candidate_goods_become_property true true = true := by decide\ntheorem candidate_goods_become_property_has_false_case : candidate_goods_become_property false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

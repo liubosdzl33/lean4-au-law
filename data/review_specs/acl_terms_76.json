@@ -1,0 +1,105 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "76",
+  "provision_key": "v3:02ab39956968ac063b2ecfabc071b2b96bcbd8e6f66aaeaae21908d347ccda7a",
+  "provision_sha256": "b89762ba671987d5177fc17c37365dc78606df6c9c9ed40c29ac308f8be7f542",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "76": {
+      "start": 0,
+      "end": 926,
+      "sha256": "b89762ba671987d5177fc17c37365dc78606df6c9c9ed40c29ac308f8be7f542"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_terms_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "before",
+        "right",
+        "method",
+        "prescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "before"
+          },
+          {
+            "var": "right"
+          },
+          {
+            "var": "method"
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "review_note": "Information before agreement includes termination right, method and prescribed matters.",
+      "passage_ids": [
+        "76"
+      ]
+    },
+    {
+      "id": "acl_terms_delivery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "inPerson",
+        "written",
+        "telephone",
+        "byPhone",
+        "laterWritten",
+        "prescribedForm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "inPerson"
+                }
+              },
+              {
+                "var": "written"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "telephone"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "byPhone"
+                  },
+                  {
+                    "var": "laterWritten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "prescribedForm"
+          }
+        ]
+      },
+      "review_note": "Conditional delivery requirements and prescribed form apply to the information.",
+      "passage_ids": [
+        "76"
+      ]
+    }
+  ]
+}

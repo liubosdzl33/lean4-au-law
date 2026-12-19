@@ -52259,6 +52259,169 @@
       },
       "expect": "overlap",
       "interpretation": "An occupier request requires departure but alone does not trigger the prospective-consumer contact bar."
+    },
+    {
+      "id": "acl-terms-tied-loan",
+      "variables": [
+        "guarantee",
+        "security",
+        "collateral",
+        "credit",
+        "loan"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_terms_related",
+          "inputs": {
+            "guaranteeIndemnity": {
+              "var": "guarantee"
+            },
+            "security": {
+              "var": "security"
+            },
+            "collateral": {
+              "var": "collateral"
+            },
+            "tiedCredit": {
+              "var": "credit"
+            },
+            "tiedLoan": {
+              "var": "loan"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "loan"
+      },
+      "expect": "disjoint",
+      "interpretation": "A tied loan is excluded from the related-instrument definition."
+    },
+    {
+      "id": "acl-terms-normal-use",
+      "variables": [
+        "late",
+        "returned",
+        "care",
+        "normal",
+        "beyond",
+        "damage"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_terms_compensation",
+          "inputs": {
+            "afterOrdinaryPeriod": {
+              "var": "late"
+            },
+            "returnedOrCollected": {
+              "var": "returned"
+            },
+            "failedCare": {
+              "var": "care"
+            },
+            "normalUse": {
+              "var": "normal"
+            },
+            "beyondControl": {
+              "var": "beyond"
+            },
+            "damageOrDepreciation": {
+              "var": "damage"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "normal"
+      },
+      "expect": "disjoint",
+      "interpretation": "Normal-use damage is excluded from the compensation screen."
+    },
+    {
+      "id": "acl-terms-electronic-consent",
+      "variables": [
+        "personal",
+        "post",
+        "consent",
+        "electronic"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "var": "electronic"
+          },
+          {
+            "not": {
+              "var": "personal"
+            }
+          },
+          {
+            "not": {
+              "var": "post"
+            }
+          },
+          {
+            "rule": {
+              "id": "acl_terms_phone_method",
+              "inputs": {
+                "personally": {
+                  "var": "personal"
+                },
+                "post": {
+                  "var": "post"
+                },
+                "consent": {
+                  "var": "consent"
+                },
+                "electronic": {
+                  "var": "electronic"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "consent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Electronic-only delivery requires consumer consent."
+    },
+    {
+      "id": "acl-terms-extension-overlap",
+      "variables": [
+        "ordinary",
+        "three",
+        "six",
+        "contract"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_terms_period",
+          "inputs": {
+            "ordinaryWindow": {
+              "var": "ordinary"
+            },
+            "threeMonthWindow": {
+              "var": "three"
+            },
+            "sixMonthWindow": {
+              "var": "six"
+            },
+            "agreementWindow": {
+              "var": "contract"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "three"
+      },
+      "expect": "overlap",
+      "interpretation": "The ordinary period and a qualifying extended period can overlap. The calendar model selects the longest applicable period."
     }
   ]
 }

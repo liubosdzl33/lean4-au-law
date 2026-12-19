@@ -1,0 +1,46 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "84",
+  "provision_key": "v3:9e3455db5685b0c584f362803e6477b080b454a14e25852563ba862a3c222298",
+  "provision_sha256": "337ac7bb509f2b23e060ff36eb578b744f971376efbe1701db6f68a9aed2856d",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "84": {
+      "start": 0,
+      "end": 480,
+      "sha256": "337ac7bb509f2b23e060ff36eb578b744f971376efbe1701db6f68a9aed2856d"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_terms_refund",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "notified",
+        "considerationGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "notified"
+          },
+          {
+            "var": "considerationGiven"
+          }
+        ]
+      },
+      "review_note": "Upon notification of section 82 termination the supplier must immediately return or refund consideration, including related contracts.",
+      "passage_ids": [
+        "84"
+      ]
+    }
+  ]
+}

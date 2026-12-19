@@ -1,0 +1,148 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "78",
+  "provision_key": "v3:56fdd958cd8cef4eae5c3ce1770d35824bfa96dd6245acefde4471c4b066514a",
+  "provision_sha256": "ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "78": {
+      "start": 0,
+      "end": 1088,
+      "sha256": "ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1"
+    },
+    "78(1)": {
+      "start": 48,
+      "end": 364,
+      "sha256": "6341054f7b13208d9541add8d120ec9ab67bb855be1534314d1b02b4de050846"
+    },
+    "78(2)": {
+      "start": 365,
+      "end": 859,
+      "sha256": "efa0c23213ca28073dcfadce4848e6e6387c5bb56186a8e958737e43bf77fe1c"
+    },
+    "78(3)": {
+      "start": 860,
+      "end": 1088,
+      "sha256": "f73d1cc108bb667dcac333b0f52d536a52e905b988d8c9b9662b4e183068566d"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_terms_in_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "notTelephone",
+        "signed",
+        "immediately",
+        "copyGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "notTelephone"
+                },
+                {
+                  "var": "signed"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "immediately"
+              },
+              {
+                "var": "copyGiven"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a non-telephone agreement the dealer gives a copy immediately after signature.",
+      "passage_ids": [
+        "78(1)"
+      ]
+    },
+    {
+      "id": "acl_terms_phone_method",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "personally",
+        "post",
+        "consent",
+        "electronic"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personally"
+          },
+          {
+            "var": "post"
+          },
+          {
+            "and": [
+              {
+                "var": "consent"
+              },
+              {
+                "var": "electronic"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Telephone agreement document may be given personally, by post or electronically with consent.",
+      "passage_ids": [
+        "78(2)"
+      ]
+    },
+    {
+      "id": "acl_terms_phone_deadline",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "withinFiveBusinessDays",
+        "withinAgreedLongerPeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinFiveBusinessDays"
+          },
+          {
+            "var": "withinAgreedLongerPeriod"
+          }
+        ]
+      },
+      "review_note": "The five-business-day deadline may be extended by agreement.",
+      "passage_ids": [
+        "78(2)"
+      ]
+    },
+    {
+      "id": "acl_terms_telephone",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "resultingNegotiationByTelephone"
+      ],
+      "formula": {
+        "var": "resultingNegotiationByTelephone"
+      },
+      "review_note": "Earlier negotiations do not determine the channel of the negotiations resulting in agreement.",
+      "passage_ids": [
+        "78(3)"
+      ]
+    }
+  ]
+}

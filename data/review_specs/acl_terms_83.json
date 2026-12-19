@@ -1,0 +1,117 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "83",
+  "provision_key": "v3:b6a723a2613a96f1ac28f0e3cecbf707fb8a5634e55333c64e75641ae23bfe29",
+  "provision_sha256": "d848b8a529c369c8e0fbbf967496f68b92429995c1a972adc1c02c37042e839d",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "83": {
+      "start": 0,
+      "end": 1320,
+      "sha256": "d848b8a529c369c8e0fbbf967496f68b92429995c1a972adc1c02c37042e839d"
+    },
+    "83(1)": {
+      "start": 25,
+      "end": 231,
+      "sha256": "e3e163ab17c12250ecf9da776f1f3d12a0af2b352366c25a2ad0ef1ec4040adc"
+    },
+    "83(2)": {
+      "start": 232,
+      "end": 1011,
+      "sha256": "084f09654a359aab2efcb9dd011d6b8a825b7fa4babab922e66e3d63476b8f9b"
+    },
+    "83(3)": {
+      "start": 1012,
+      "end": 1320,
+      "sha256": "3640f881272ac7dfc57c8f5a6ab49c69273c58eb6a356b34e39ad8413097c107"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_terms_effects",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "terminatedUnder82"
+      ],
+      "formula": {
+        "var": "terminatedUnder82"
+      },
+      "review_note": "Termination under section 82 rescinds by mutual consent and voids related instruments subject to subsection (2).",
+      "passage_ids": [
+        "83(1)"
+      ]
+    },
+    {
+      "id": "acl_terms_related",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "guaranteeIndemnity",
+        "security",
+        "collateral",
+        "tiedCredit",
+        "tiedLoan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "guaranteeIndemnity"
+              },
+              {
+                "var": "security"
+              },
+              {
+                "var": "collateral"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "tiedCredit"
+                },
+                {
+                  "var": "tiedLoan"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Related instruments include specified guarantees, security and collateral, excluding tied credit and loan contracts.",
+      "passage_ids": [
+        "83(2)"
+      ]
+    },
+    {
+      "id": "acl_terms_effect_despite",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "noticeNotReceived",
+        "consumedOrUsed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "noticeNotReceived"
+          },
+          {
+            "var": "consumedOrUsed"
+          }
+        ]
+      },
+      "review_note": "Nonreceipt or use does not prevent termination taking effect.",
+      "passage_ids": [
+        "83(3)"
+      ]
+    }
+  ]
+}

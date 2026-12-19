@@ -9943,6 +9943,699 @@ theorem acl_neg_other_supplier_depends_on_dealerContact :
 theorem acl_neg_other_supplier_rejecting_assignment :
     acl_neg_other_supplier false false false = false := rfl
 
+/- Reviewed on 2026-12-19. Information before agreement includes termination right, method and prescribed matters.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 76 Informing person of termination period etc..
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b89762ba671987d5177fc17c37365dc78606df6c9c9ed40c29ac308f8be7f542. -/
+def acl_terms_information (before right method prescribed : Bool) : Bool :=
+  (before && right && method && prescribed)
+theorem acl_terms_information_satisfying_assignment :
+    acl_terms_information true true true true = true := rfl
+theorem acl_terms_information_depends_on_before :
+    (acl_terms_information false true true true = false) ∧
+      acl_terms_information true true true true = true := by constructor <;> rfl
+theorem acl_terms_information_depends_on_right :
+    (acl_terms_information true false true true = false) ∧
+      acl_terms_information true true true true = true := by constructor <;> rfl
+theorem acl_terms_information_depends_on_method :
+    (acl_terms_information true true false true = false) ∧
+      acl_terms_information true true true true = true := by constructor <;> rfl
+theorem acl_terms_information_depends_on_prescribed :
+    (acl_terms_information true true true false = false) ∧
+      acl_terms_information true true true true = true := by constructor <;> rfl
+theorem acl_terms_information_rejecting_assignment :
+    acl_terms_information false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Conditional delivery requirements and prescribed form apply to the information.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 76 Informing person of termination period etc..
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b89762ba671987d5177fc17c37365dc78606df6c9c9ed40c29ac308f8be7f542. -/
+def acl_terms_delivery (inPerson written telephone byPhone laterWritten prescribedForm : Bool) : Bool :=
+  (((!inPerson) || written) && ((!telephone) || (byPhone && laterWritten)) && prescribedForm)
+theorem acl_terms_delivery_satisfying_assignment :
+    acl_terms_delivery false false false false false true = true := rfl
+theorem acl_terms_delivery_depends_on_inPerson :
+    (acl_terms_delivery false false false false false true = true) ∧
+      acl_terms_delivery true false false false false true = false := by constructor <;> rfl
+theorem acl_terms_delivery_depends_on_written :
+    (acl_terms_delivery true false false false false true = false) ∧
+      acl_terms_delivery true true false false false true = true := by constructor <;> rfl
+theorem acl_terms_delivery_depends_on_telephone :
+    (acl_terms_delivery false false false false false true = true) ∧
+      acl_terms_delivery false false true false false true = false := by constructor <;> rfl
+theorem acl_terms_delivery_depends_on_byPhone :
+    (acl_terms_delivery false false true false true true = false) ∧
+      acl_terms_delivery false false true true true true = true := by constructor <;> rfl
+theorem acl_terms_delivery_depends_on_laterWritten :
+    (acl_terms_delivery false false true true false true = false) ∧
+      acl_terms_delivery false false true true true true = true := by constructor <;> rfl
+theorem acl_terms_delivery_depends_on_prescribedForm :
+    (acl_terms_delivery false false false false false false = false) ∧
+      acl_terms_delivery false false false false false true = true := by constructor <;> rfl
+theorem acl_terms_delivery_rejecting_assignment :
+    acl_terms_delivery false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A dealer contravention is attributed to the distinct supplier.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Negotiating unsolicited consumer agreements / section 77 Liability of suppliers for contraventions by dealers.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3dd33ed3d3781e6ac20b692fed57d254d6dc88f8b4362a14eeec85d60b30c778. -/
+def acl_terms_supplier_liability (dealerContravention unsolicited differentSupplier : Bool) : Bool :=
+  (dealerContravention && unsolicited && differentSupplier)
+theorem acl_terms_supplier_liability_satisfying_assignment :
+    acl_terms_supplier_liability true true true = true := rfl
+theorem acl_terms_supplier_liability_depends_on_dealerContravention :
+    (acl_terms_supplier_liability false true true = false) ∧
+      acl_terms_supplier_liability true true true = true := by constructor <;> rfl
+theorem acl_terms_supplier_liability_depends_on_unsolicited :
+    (acl_terms_supplier_liability true false true = false) ∧
+      acl_terms_supplier_liability true true true = true := by constructor <;> rfl
+theorem acl_terms_supplier_liability_depends_on_differentSupplier :
+    (acl_terms_supplier_liability true true false = false) ∧
+      acl_terms_supplier_liability true true true = true := by constructor <;> rfl
+theorem acl_terms_supplier_liability_rejecting_assignment :
+    acl_terms_supplier_liability false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a non-telephone agreement the dealer gives a copy immediately after signature.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 78 Requirement to give document to the consumer / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1. -/
+def acl_terms_in_person (notTelephone signed immediately copyGiven : Bool) : Bool :=
+  ((!(notTelephone && signed)) || (immediately && copyGiven))
+theorem acl_terms_in_person_satisfying_assignment :
+    acl_terms_in_person false false false false = true := rfl
+theorem acl_terms_in_person_depends_on_notTelephone :
+    (acl_terms_in_person false true false false = true) ∧
+      acl_terms_in_person true true false false = false := by constructor <;> rfl
+theorem acl_terms_in_person_depends_on_signed :
+    (acl_terms_in_person true false false false = true) ∧
+      acl_terms_in_person true true false false = false := by constructor <;> rfl
+theorem acl_terms_in_person_depends_on_immediately :
+    (acl_terms_in_person true true false true = false) ∧
+      acl_terms_in_person true true true true = true := by constructor <;> rfl
+theorem acl_terms_in_person_depends_on_copyGiven :
+    (acl_terms_in_person true true true false = false) ∧
+      acl_terms_in_person true true true true = true := by constructor <;> rfl
+theorem acl_terms_in_person_rejecting_assignment :
+    acl_terms_in_person true true false false = false := rfl
+
+/- Reviewed on 2026-12-19. Telephone agreement document may be given personally, by post or electronically with consent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 78 Requirement to give document to the consumer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1. -/
+def acl_terms_phone_method (personally post consent electronic : Bool) : Bool :=
+  (personally || post || (consent && electronic))
+theorem acl_terms_phone_method_satisfying_assignment :
+    acl_terms_phone_method false false true true = true := rfl
+theorem acl_terms_phone_method_depends_on_personally :
+    (acl_terms_phone_method false false false false = false) ∧
+      acl_terms_phone_method true false false false = true := by constructor <;> rfl
+theorem acl_terms_phone_method_depends_on_post :
+    (acl_terms_phone_method false false false false = false) ∧
+      acl_terms_phone_method false true false false = true := by constructor <;> rfl
+theorem acl_terms_phone_method_depends_on_consent :
+    (acl_terms_phone_method false false false true = false) ∧
+      acl_terms_phone_method false false true true = true := by constructor <;> rfl
+theorem acl_terms_phone_method_depends_on_electronic :
+    (acl_terms_phone_method false false true false = false) ∧
+      acl_terms_phone_method false false true true = true := by constructor <;> rfl
+theorem acl_terms_phone_method_rejecting_assignment :
+    acl_terms_phone_method false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The five-business-day deadline may be extended by agreement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 78 Requirement to give document to the consumer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1. -/
+def acl_terms_phone_deadline (withinFiveBusinessDays withinAgreedLongerPeriod : Bool) : Bool :=
+  (withinFiveBusinessDays || withinAgreedLongerPeriod)
+theorem acl_terms_phone_deadline_satisfying_assignment :
+    acl_terms_phone_deadline false true = true := rfl
+theorem acl_terms_phone_deadline_depends_on_withinFiveBusinessDays :
+    (acl_terms_phone_deadline false false = false) ∧
+      acl_terms_phone_deadline true false = true := by constructor <;> rfl
+theorem acl_terms_phone_deadline_depends_on_withinAgreedLongerPeriod :
+    (acl_terms_phone_deadline false false = false) ∧
+      acl_terms_phone_deadline false true = true := by constructor <;> rfl
+theorem acl_terms_phone_deadline_rejecting_assignment :
+    acl_terms_phone_deadline false false = false := rfl
+
+/- Reviewed on 2026-12-19. Earlier negotiations do not determine the channel of the negotiations resulting in agreement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 78 Requirement to give document to the consumer / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1. -/
+def acl_terms_telephone (resultingNegotiationByTelephone : Bool) : Bool :=
+  resultingNegotiationByTelephone
+theorem acl_terms_telephone_satisfying_assignment :
+    acl_terms_telephone true = true := rfl
+theorem acl_terms_telephone_depends_on_resultingNegotiationByTelephone :
+    (acl_terms_telephone false = false) ∧
+      acl_terms_telephone true = true := by constructor <;> rfl
+theorem acl_terms_telephone_rejecting_assignment :
+    acl_terms_telephone false = false := rfl
+
+/- Reviewed on 2026-12-19. All terms include consideration or its calculation and any postal or delivery charges.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 79 Requirements for all unsolicited consumer agreements etc..
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c. -/
+def acl_terms_terms (allTerms totalOrCalculation deliveryCharges : Bool) : Bool :=
+  (allTerms && totalOrCalculation && deliveryCharges)
+theorem acl_terms_terms_satisfying_assignment :
+    acl_terms_terms true true true = true := rfl
+theorem acl_terms_terms_depends_on_allTerms :
+    (acl_terms_terms false true true = false) ∧
+      acl_terms_terms true true true = true := by constructor <;> rfl
+theorem acl_terms_terms_depends_on_totalOrCalculation :
+    (acl_terms_terms true false true = false) ∧
+      acl_terms_terms true true true = true := by constructor <;> rfl
+theorem acl_terms_terms_depends_on_deliveryCharges :
+    (acl_terms_terms true true false = false) ∧
+      acl_terms_terms true true true = true := by constructor <;> rfl
+theorem acl_terms_terms_rejecting_assignment :
+    acl_terms_terms false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Front-page notice prominently conveys the termination right and prescribed information and requirements.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 79 Requirements for all unsolicited consumer agreements etc..
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c. -/
+def acl_terms_front (prominentRight prescribedInfo prescribedRequirements : Bool) : Bool :=
+  (prominentRight && prescribedInfo && prescribedRequirements)
+theorem acl_terms_front_satisfying_assignment :
+    acl_terms_front true true true = true := rfl
+theorem acl_terms_front_depends_on_prominentRight :
+    (acl_terms_front false true true = false) ∧
+      acl_terms_front true true true = true := by constructor <;> rfl
+theorem acl_terms_front_depends_on_prescribedInfo :
+    (acl_terms_front true false true = false) ∧
+      acl_terms_front true true true = true := by constructor <;> rfl
+theorem acl_terms_front_depends_on_prescribedRequirements :
+    (acl_terms_front true true false = false) ∧
+      acl_terms_front true true true = true := by constructor <;> rfl
+theorem acl_terms_front_rejecting_assignment :
+    acl_terms_front false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An accompanying termination notice must be usable and meet prescribed requirements.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 79 Requirements for all unsolicited consumer agreements etc..
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c. -/
+def acl_terms_notice (accompanies usable prescribedRequirements : Bool) : Bool :=
+  (accompanies && usable && prescribedRequirements)
+theorem acl_terms_notice_satisfying_assignment :
+    acl_terms_notice true true true = true := rfl
+theorem acl_terms_notice_depends_on_accompanies :
+    (acl_terms_notice false true true = false) ∧
+      acl_terms_notice true true true = true := by constructor <;> rfl
+theorem acl_terms_notice_depends_on_usable :
+    (acl_terms_notice true false true = false) ∧
+      acl_terms_notice true true true = true := by constructor <;> rfl
+theorem acl_terms_notice_depends_on_prescribedRequirements :
+    (acl_terms_notice true true false = false) ∧
+      acl_terms_notice true true true = true := by constructor <;> rfl
+theorem acl_terms_notice_rejecting_assignment :
+    acl_terms_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Supplier details include ABN in preference to ACN, address and available contact details.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 79 Requirements for all unsolicited consumer agreements etc..
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c. -/
+def acl_terms_supplier_details (prominentFullName hasAbn abn hasAcn acn businessOrResidential hasEmail email hasFax fax : Bool) : Bool :=
+  (prominentFullName && ((!hasAbn) || abn) && ((!((!hasAbn) && hasAcn)) || acn) && businessOrResidential && ((!hasEmail) || email) && ((!hasFax) || fax))
+theorem acl_terms_supplier_details_satisfying_assignment :
+    acl_terms_supplier_details true false false false false true false false false false = true := rfl
+theorem acl_terms_supplier_details_depends_on_prominentFullName :
+    (acl_terms_supplier_details false false false false false true false false false false = false) ∧
+      acl_terms_supplier_details true false false false false true false false false false = true := by constructor <;> rfl
+theorem acl_terms_supplier_details_depends_on_hasAbn :
+    (acl_terms_supplier_details true false false false false true false false false false = true) ∧
+      acl_terms_supplier_details true true false false false true false false false false = false := by constructor <;> rfl
+theorem acl_terms_supplier_details_depends_on_abn :
+    (acl_terms_supplier_details true true false false false true false false false false = false) ∧
+      acl_terms_supplier_details true true true false false true false false false false = true := by constructor <;> rfl
+theorem acl_terms_supplier_details_depends_on_hasAcn :
+    (acl_terms_supplier_details true false false false false true false false false false = true) ∧
+      acl_terms_supplier_details true false false true false true false false false false = false := by constructor <;> rfl
+theorem acl_terms_supplier_details_depends_on_acn :
+    (acl_terms_supplier_details true false false true false true false false false false = false) ∧
+      acl_terms_supplier_details true false false true true true false false false false = true := by constructor <;> rfl
+theorem acl_terms_supplier_details_depends_on_businessOrResidential :
+    (acl_terms_supplier_details true false false false false false false false false false = false) ∧
+      acl_terms_supplier_details true false false false false true false false false false = true := by constructor <;> rfl
+theorem acl_terms_supplier_details_depends_on_hasEmail :
+    (acl_terms_supplier_details true false false false false true false false false false = true) ∧
+      acl_terms_supplier_details true false false false false true true false false false = false := by constructor <;> rfl
+theorem acl_terms_supplier_details_depends_on_email :
+    (acl_terms_supplier_details true false false false false true true false false false = false) ∧
+      acl_terms_supplier_details true false false false false true true true false false = true := by constructor <;> rfl
+theorem acl_terms_supplier_details_depends_on_hasFax :
+    (acl_terms_supplier_details true false false false false true false false false false = true) ∧
+      acl_terms_supplier_details true false false false false true false false true false = false := by constructor <;> rfl
+theorem acl_terms_supplier_details_depends_on_fax :
+    (acl_terms_supplier_details true false false false false true false false true false = false) ∧
+      acl_terms_supplier_details true false false false false true false false true true = true := by constructor <;> rfl
+theorem acl_terms_supplier_details_rejecting_assignment :
+    acl_terms_supplier_details false false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Handwriting is permitted for amendments; the document must be transparent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 79 Requirements for all unsolicited consumer agreements etc..
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: be1611c371235c5c0e151f3d28db456b3ab67a047753621265d9b392caf1ff8c. -/
+def acl_terms_format (clearPrintedOrTyped amendmentsPermitted transparent : Bool) : Bool :=
+  (clearPrintedOrTyped && amendmentsPermitted && transparent)
+theorem acl_terms_format_satisfying_assignment :
+    acl_terms_format true true true = true := rfl
+theorem acl_terms_format_depends_on_clearPrintedOrTyped :
+    (acl_terms_format false true true = false) ∧
+      acl_terms_format true true true = true := by constructor <;> rfl
+theorem acl_terms_format_depends_on_amendmentsPermitted :
+    (acl_terms_format true false true = false) ∧
+      acl_terms_format true true true = true := by constructor <;> rfl
+theorem acl_terms_format_depends_on_transparent :
+    (acl_terms_format true true false = false) ∧
+      acl_terms_format true true true = true := by constructor <;> rfl
+theorem acl_terms_format_rejecting_assignment :
+    acl_terms_format false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Non-telephone agreements require the consumer signature.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 80 Additional requirements for unsolicited consumer agreements not negotiated by telephone.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6188debd4a1887aedce13dbe531c39ff7a723a09e7a831e6df951251872aac68. -/
+def acl_terms_signature (notTelephone consumerSigned : Bool) : Bool :=
+  ((!notTelephone) || consumerSigned)
+theorem acl_terms_signature_satisfying_assignment :
+    acl_terms_signature false false = true := rfl
+theorem acl_terms_signature_depends_on_notTelephone :
+    (acl_terms_signature false false = true) ∧
+      acl_terms_signature true false = false := by constructor <;> rfl
+theorem acl_terms_signature_depends_on_consumerSigned :
+    (acl_terms_signature true false = false) ∧
+      acl_terms_signature true true = true := by constructor <;> rfl
+theorem acl_terms_signature_rejecting_assignment :
+    acl_terms_signature true false = false := rfl
+
+/- Reviewed on 2026-12-19. A supplier representative signing a non-telephone agreement must state capacity and provide required details.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 80 Additional requirements for unsolicited consumer agreements not negotiated by telephone.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6188debd4a1887aedce13dbe531c39ff7a723a09e7a831e6df951251872aac68. -/
+def acl_terms_agent_details (notTelephone signedOnBehalf statesCapacity name address hasEmail email : Bool) : Bool :=
+  ((!(notTelephone && signedOnBehalf)) || (statesCapacity && name && address && ((!hasEmail) || email)))
+theorem acl_terms_agent_details_satisfying_assignment :
+    acl_terms_agent_details false false false false false false false = true := rfl
+theorem acl_terms_agent_details_depends_on_notTelephone :
+    (acl_terms_agent_details false true false false false false false = true) ∧
+      acl_terms_agent_details true true false false false false false = false := by constructor <;> rfl
+theorem acl_terms_agent_details_depends_on_signedOnBehalf :
+    (acl_terms_agent_details true false false false false false false = true) ∧
+      acl_terms_agent_details true true false false false false false = false := by constructor <;> rfl
+theorem acl_terms_agent_details_depends_on_statesCapacity :
+    (acl_terms_agent_details true true false true true false false = false) ∧
+      acl_terms_agent_details true true true true true false false = true := by constructor <;> rfl
+theorem acl_terms_agent_details_depends_on_name :
+    (acl_terms_agent_details true true true false true false false = false) ∧
+      acl_terms_agent_details true true true true true false false = true := by constructor <;> rfl
+theorem acl_terms_agent_details_depends_on_address :
+    (acl_terms_agent_details true true true true false false false = false) ∧
+      acl_terms_agent_details true true true true true false false = true := by constructor <;> rfl
+theorem acl_terms_agent_details_depends_on_hasEmail :
+    (acl_terms_agent_details true true true true true false false = true) ∧
+      acl_terms_agent_details true true true true true true false = false := by constructor <;> rfl
+theorem acl_terms_agent_details_depends_on_email :
+    (acl_terms_agent_details true true true true true true false = false) ∧
+      acl_terms_agent_details true true true true true true true = true := by constructor <;> rfl
+theorem acl_terms_agent_details_rejecting_assignment :
+    acl_terms_agent_details true true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Both parties must sign amendments.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 81 Requirements for amendments of unsolicited consumer agreements.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 157932f6ad4dc32d8d143f8af08f570ca0ece382c3f49ca033f6708c98cbd39a. -/
+def acl_terms_amendment (consumerSigned supplierSigned : Bool) : Bool :=
+  (consumerSigned && supplierSigned)
+theorem acl_terms_amendment_satisfying_assignment :
+    acl_terms_amendment true true = true := rfl
+theorem acl_terms_amendment_depends_on_consumerSigned :
+    (acl_terms_amendment false true = false) ∧
+      acl_terms_amendment true true = true := by constructor <;> rfl
+theorem acl_terms_amendment_depends_on_supplierSigned :
+    (acl_terms_amendment true false = false) ∧
+      acl_terms_amendment true true = true := by constructor <;> rfl
+theorem acl_terms_amendment_rejecting_assignment :
+    acl_terms_amendment false false = false := rfl
+
+/- Reviewed on 2026-12-19. An oral or written notice to the supplier must indicate intention within the applicable period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe. -/
+def acl_terms_termination_notice (consumer unsolicited withinPeriod intention toSupplier : Bool) : Bool :=
+  (consumer && unsolicited && withinPeriod && intention && toSupplier)
+theorem acl_terms_termination_notice_satisfying_assignment :
+    acl_terms_termination_notice true true true true true = true := rfl
+theorem acl_terms_termination_notice_depends_on_consumer :
+    (acl_terms_termination_notice false true true true true = false) ∧
+      acl_terms_termination_notice true true true true true = true := by constructor <;> rfl
+theorem acl_terms_termination_notice_depends_on_unsolicited :
+    (acl_terms_termination_notice true false true true true = false) ∧
+      acl_terms_termination_notice true true true true true = true := by constructor <;> rfl
+theorem acl_terms_termination_notice_depends_on_withinPeriod :
+    (acl_terms_termination_notice true true false true true = false) ∧
+      acl_terms_termination_notice true true true true true = true := by constructor <;> rfl
+theorem acl_terms_termination_notice_depends_on_intention :
+    (acl_terms_termination_notice true true true false true = false) ∧
+      acl_terms_termination_notice true true true true true = true := by constructor <;> rfl
+theorem acl_terms_termination_notice_depends_on_toSupplier :
+    (acl_terms_termination_notice true true true true false = false) ∧
+      acl_terms_termination_notice true true true true true = true := by constructor <;> rfl
+theorem acl_terms_termination_notice_rejecting_assignment :
+    acl_terms_termination_notice false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Affirmation and full execution do not prevent exercising the right.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe. -/
+def acl_terms_affirmation (affirmed fullyExecuted : Bool) : Bool :=
+  (affirmed || fullyExecuted)
+theorem acl_terms_affirmation_satisfying_assignment :
+    acl_terms_affirmation false true = true := rfl
+theorem acl_terms_affirmation_depends_on_affirmed :
+    (acl_terms_affirmation false false = false) ∧
+      acl_terms_affirmation true false = true := by constructor <;> rfl
+theorem acl_terms_affirmation_depends_on_fullyExecuted :
+    (acl_terms_affirmation false false = false) ∧
+      acl_terms_affirmation false true = true := by constructor <;> rfl
+theorem acl_terms_affirmation_rejecting_assignment :
+    acl_terms_affirmation false false = false := rfl
+
+/- Reviewed on 2026-12-19. All windows start as prescribed; use the longest applicable period, with contravention conditions applied to extensions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe. -/
+def acl_terms_period (ordinaryWindow threeMonthWindow sixMonthWindow agreementWindow : Bool) : Bool :=
+  (ordinaryWindow || threeMonthWindow || sixMonthWindow || agreementWindow)
+theorem acl_terms_period_satisfying_assignment :
+    acl_terms_period false false false true = true := rfl
+theorem acl_terms_period_depends_on_ordinaryWindow :
+    (acl_terms_period false false false false = false) ∧
+      acl_terms_period true false false false = true := by constructor <;> rfl
+theorem acl_terms_period_depends_on_threeMonthWindow :
+    (acl_terms_period false false false false = false) ∧
+      acl_terms_period false true false false = true := by constructor <;> rfl
+theorem acl_terms_period_depends_on_sixMonthWindow :
+    (acl_terms_period false false false false = false) ∧
+      acl_terms_period false false true false = true := by constructor <;> rfl
+theorem acl_terms_period_depends_on_agreementWindow :
+    (acl_terms_period false false false false = false) ∧
+      acl_terms_period false false false true = true := by constructor <;> rfl
+theorem acl_terms_period_rejecting_assignment :
+    acl_terms_period false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Three-month extension requires a contravention of section 73, 74 or 75.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe. -/
+def acl_terms_three_month (breach73to75 inWindow : Bool) : Bool :=
+  (breach73to75 && inWindow)
+theorem acl_terms_three_month_satisfying_assignment :
+    acl_terms_three_month true true = true := rfl
+theorem acl_terms_three_month_depends_on_breach73to75 :
+    (acl_terms_three_month false true = false) ∧
+      acl_terms_three_month true true = true := by constructor <;> rfl
+theorem acl_terms_three_month_depends_on_inWindow :
+    (acl_terms_three_month true false = false) ∧
+      acl_terms_three_month true true = true := by constructor <;> rfl
+theorem acl_terms_three_month_rejecting_assignment :
+    acl_terms_three_month false false = false := rfl
+
+/- Reviewed on 2026-12-19. Six-month extension requires a contravention of section 76, Subdivision C or section 86.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe. -/
+def acl_terms_six_month (breach76 subdivisionC breach86 inWindow : Bool) : Bool :=
+  ((breach76 || subdivisionC || breach86) && inWindow)
+theorem acl_terms_six_month_satisfying_assignment :
+    acl_terms_six_month false false true true = true := rfl
+theorem acl_terms_six_month_depends_on_breach76 :
+    (acl_terms_six_month false false false true = false) ∧
+      acl_terms_six_month true false false true = true := by constructor <;> rfl
+theorem acl_terms_six_month_depends_on_subdivisionC :
+    (acl_terms_six_month false false false true = false) ∧
+      acl_terms_six_month false true false true = true := by constructor <;> rfl
+theorem acl_terms_six_month_depends_on_breach86 :
+    (acl_terms_six_month false false false true = false) ∧
+      acl_terms_six_month false false true true = true := by constructor <;> rfl
+theorem acl_terms_six_month_depends_on_inWindow :
+    (acl_terms_six_month false false true false = false) ∧
+      acl_terms_six_month false false true true = true := by constructor <;> rfl
+theorem acl_terms_six_month_rejecting_assignment :
+    acl_terms_six_month false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Written notice may be delivered personally, addressed to the statutory address, emailed or faxed where available.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe. -/
+def acl_terms_written_delivery (personal addressedPost hasEmail email hasFax fax : Bool) : Bool :=
+  (personal || addressedPost || (hasEmail && email) || (hasFax && fax))
+theorem acl_terms_written_delivery_satisfying_assignment :
+    acl_terms_written_delivery false false false false true true = true := rfl
+theorem acl_terms_written_delivery_depends_on_personal :
+    (acl_terms_written_delivery false false false false false false = false) ∧
+      acl_terms_written_delivery true false false false false false = true := by constructor <;> rfl
+theorem acl_terms_written_delivery_depends_on_addressedPost :
+    (acl_terms_written_delivery false false false false false false = false) ∧
+      acl_terms_written_delivery false true false false false false = true := by constructor <;> rfl
+theorem acl_terms_written_delivery_depends_on_hasEmail :
+    (acl_terms_written_delivery false false false true false false = false) ∧
+      acl_terms_written_delivery false false true true false false = true := by constructor <;> rfl
+theorem acl_terms_written_delivery_depends_on_email :
+    (acl_terms_written_delivery false false true false false false = false) ∧
+      acl_terms_written_delivery false false true true false false = true := by constructor <;> rfl
+theorem acl_terms_written_delivery_depends_on_hasFax :
+    (acl_terms_written_delivery false false false false false true = false) ∧
+      acl_terms_written_delivery false false false false true true = true := by constructor <;> rfl
+theorem acl_terms_written_delivery_depends_on_fax :
+    (acl_terms_written_delivery false false false false true false = false) ∧
+      acl_terms_written_delivery false false false false true true = true := by constructor <;> rfl
+theorem acl_terms_written_delivery_rejecting_assignment :
+    acl_terms_written_delivery false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A posted notice is taken to be given at posting.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 82 Terminating an unsolicited consumer agreement during the termination period / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 98a9db3fef600fc6700ffcd273c898711eaefe1d7b87fcfc226bdef212621dbe. -/
+def acl_terms_post (sentByPost : Bool) : Bool :=
+  sentByPost
+theorem acl_terms_post_satisfying_assignment :
+    acl_terms_post true = true := rfl
+theorem acl_terms_post_depends_on_sentByPost :
+    (acl_terms_post false = false) ∧
+      acl_terms_post true = true := by constructor <;> rfl
+theorem acl_terms_post_rejecting_assignment :
+    acl_terms_post false = false := rfl
+
+/- Reviewed on 2026-12-19. Termination under section 82 rescinds by mutual consent and voids related instruments subject to subsection (2).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 83 Effect of termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d848b8a529c369c8e0fbbf967496f68b92429995c1a972adc1c02c37042e839d. -/
+def acl_terms_effects (terminatedUnder82 : Bool) : Bool :=
+  terminatedUnder82
+theorem acl_terms_effects_satisfying_assignment :
+    acl_terms_effects true = true := rfl
+theorem acl_terms_effects_depends_on_terminatedUnder82 :
+    (acl_terms_effects false = false) ∧
+      acl_terms_effects true = true := by constructor <;> rfl
+theorem acl_terms_effects_rejecting_assignment :
+    acl_terms_effects false = false := rfl
+
+/- Reviewed on 2026-12-19. Related instruments include specified guarantees, security and collateral, excluding tied credit and loan contracts.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 83 Effect of termination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d848b8a529c369c8e0fbbf967496f68b92429995c1a972adc1c02c37042e839d. -/
+def acl_terms_related (guaranteeIndemnity security collateral tiedCredit tiedLoan : Bool) : Bool :=
+  ((guaranteeIndemnity || security || collateral) && (!(tiedCredit || tiedLoan)))
+theorem acl_terms_related_satisfying_assignment :
+    acl_terms_related false false true false false = true := rfl
+theorem acl_terms_related_depends_on_guaranteeIndemnity :
+    (acl_terms_related false false false false false = false) ∧
+      acl_terms_related true false false false false = true := by constructor <;> rfl
+theorem acl_terms_related_depends_on_security :
+    (acl_terms_related false false false false false = false) ∧
+      acl_terms_related false true false false false = true := by constructor <;> rfl
+theorem acl_terms_related_depends_on_collateral :
+    (acl_terms_related false false false false false = false) ∧
+      acl_terms_related false false true false false = true := by constructor <;> rfl
+theorem acl_terms_related_depends_on_tiedCredit :
+    (acl_terms_related false false true false false = true) ∧
+      acl_terms_related false false true true false = false := by constructor <;> rfl
+theorem acl_terms_related_depends_on_tiedLoan :
+    (acl_terms_related false false true false false = true) ∧
+      acl_terms_related false false true false true = false := by constructor <;> rfl
+theorem acl_terms_related_rejecting_assignment :
+    acl_terms_related false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Nonreceipt or use does not prevent termination taking effect.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 83 Effect of termination / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d848b8a529c369c8e0fbbf967496f68b92429995c1a972adc1c02c37042e839d. -/
+def acl_terms_effect_despite (noticeNotReceived consumedOrUsed : Bool) : Bool :=
+  (noticeNotReceived || consumedOrUsed)
+theorem acl_terms_effect_despite_satisfying_assignment :
+    acl_terms_effect_despite false true = true := rfl
+theorem acl_terms_effect_despite_depends_on_noticeNotReceived :
+    (acl_terms_effect_despite false false = false) ∧
+      acl_terms_effect_despite true false = true := by constructor <;> rfl
+theorem acl_terms_effect_despite_depends_on_consumedOrUsed :
+    (acl_terms_effect_despite false false = false) ∧
+      acl_terms_effect_despite false true = true := by constructor <;> rfl
+theorem acl_terms_effect_despite_rejecting_assignment :
+    acl_terms_effect_despite false false = false := rfl
+
+/- Reviewed on 2026-12-19. Upon notification of section 82 termination the supplier must immediately return or refund consideration, including related contracts.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 84 Obligations of suppliers on termination.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 337ac7bb509f2b23e060ff36eb578b744f971376efbe1701db6f68a9aed2856d. -/
+def acl_terms_refund (terminatedUnder82 notified considerationGiven : Bool) : Bool :=
+  (terminatedUnder82 && notified && considerationGiven)
+theorem acl_terms_refund_satisfying_assignment :
+    acl_terms_refund true true true = true := rfl
+theorem acl_terms_refund_depends_on_terminatedUnder82 :
+    (acl_terms_refund false true true = false) ∧
+      acl_terms_refund true true true = true := by constructor <;> rfl
+theorem acl_terms_refund_depends_on_notified :
+    (acl_terms_refund true false true = false) ∧
+      acl_terms_refund true true true = true := by constructor <;> rfl
+theorem acl_terms_refund_depends_on_considerationGiven :
+    (acl_terms_refund true true false = false) ∧
+      acl_terms_refund true true true = true := by constructor <;> rfl
+theorem acl_terms_refund_rejecting_assignment :
+    acl_terms_refund false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Within a reasonable time the consumer returns unconsumed received goods or notifies their collection location.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3. -/
+def acl_terms_return_duty (terminatedUnder82 receivedGoods unconsumed : Bool) : Bool :=
+  (terminatedUnder82 && receivedGoods && unconsumed)
+theorem acl_terms_return_duty_satisfying_assignment :
+    acl_terms_return_duty true true true = true := rfl
+theorem acl_terms_return_duty_depends_on_terminatedUnder82 :
+    (acl_terms_return_duty false true true = false) ∧
+      acl_terms_return_duty true true true = true := by constructor <;> rfl
+theorem acl_terms_return_duty_depends_on_receivedGoods :
+    (acl_terms_return_duty true false true = false) ∧
+      acl_terms_return_duty true true true = true := by constructor <;> rfl
+theorem acl_terms_return_duty_depends_on_unconsumed :
+    (acl_terms_return_duty true true false = false) ∧
+      acl_terms_return_duty true true true = true := by constructor <;> rfl
+theorem acl_terms_return_duty_rejecting_assignment :
+    acl_terms_return_duty false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The consumer may return unconsumed goods or notify their collection location within a reasonable time.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3. -/
+def acl_terms_return_options (returnedUnconsumed notifiedCollection : Bool) : Bool :=
+  (returnedUnconsumed || notifiedCollection)
+theorem acl_terms_return_options_satisfying_assignment :
+    acl_terms_return_options false true = true := rfl
+theorem acl_terms_return_options_depends_on_returnedUnconsumed :
+    (acl_terms_return_options false false = false) ∧
+      acl_terms_return_options true false = true := by constructor <;> rfl
+theorem acl_terms_return_options_depends_on_notifiedCollection :
+    (acl_terms_return_options false false = false) ∧
+      acl_terms_return_options false true = true := by constructor <;> rfl
+theorem acl_terms_return_options_rejecting_assignment :
+    acl_terms_return_options false false = false := rfl
+
+/- Reviewed on 2026-12-19. Goods become the consumer’s property free of liens if not collected within 30 days after termination following notice.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3. -/
+def acl_terms_ownership (collectionNotice notCollectedWithinThirtyDays : Bool) : Bool :=
+  (collectionNotice && notCollectedWithinThirtyDays)
+theorem acl_terms_ownership_satisfying_assignment :
+    acl_terms_ownership true true = true := rfl
+theorem acl_terms_ownership_depends_on_collectionNotice :
+    (acl_terms_ownership false true = false) ∧
+      acl_terms_ownership true true = true := by constructor <;> rfl
+theorem acl_terms_ownership_depends_on_notCollectedWithinThirtyDays :
+    (acl_terms_ownership true false = false) ∧
+      acl_terms_ownership true true = true := by constructor <;> rfl
+theorem acl_terms_ownership_rejecting_assignment :
+    acl_terms_ownership false false = false := rfl
+
+/- Reviewed on 2026-12-19. Compensation for damage or depreciation after the ordinary period excludes normal use and circumstances beyond control under subsection (5).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3. -/
+def acl_terms_compensation (afterOrdinaryPeriod returnedOrCollected failedCare normalUse beyondControl damageOrDepreciation : Bool) : Bool :=
+  (afterOrdinaryPeriod && returnedOrCollected && failedCare && (!(normalUse || beyondControl)) && damageOrDepreciation)
+theorem acl_terms_compensation_satisfying_assignment :
+    acl_terms_compensation true true true false false true = true := rfl
+theorem acl_terms_compensation_depends_on_afterOrdinaryPeriod :
+    (acl_terms_compensation false true true false false true = false) ∧
+      acl_terms_compensation true true true false false true = true := by constructor <;> rfl
+theorem acl_terms_compensation_depends_on_returnedOrCollected :
+    (acl_terms_compensation true false true false false true = false) ∧
+      acl_terms_compensation true true true false false true = true := by constructor <;> rfl
+theorem acl_terms_compensation_depends_on_failedCare :
+    (acl_terms_compensation true true false false false true = false) ∧
+      acl_terms_compensation true true true false false true = true := by constructor <;> rfl
+theorem acl_terms_compensation_depends_on_normalUse :
+    (acl_terms_compensation true true true false false true = true) ∧
+      acl_terms_compensation true true true true false true = false := by constructor <;> rfl
+theorem acl_terms_compensation_depends_on_beyondControl :
+    (acl_terms_compensation true true true false false true = true) ∧
+      acl_terms_compensation true true true false true true = false := by constructor <;> rfl
+theorem acl_terms_compensation_depends_on_damageOrDepreciation :
+    (acl_terms_compensation true true true false false false = false) ∧
+      acl_terms_compensation true true true false false true = true := by constructor <;> rfl
+theorem acl_terms_compensation_rejecting_assignment :
+    acl_terms_compensation false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Termination leaves liability for consideration for a service supplied in the specified interval.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3. -/
+def acl_terms_service (afterOrdinaryPeriod serviceAfterPeriodBeforeTermination : Bool) : Bool :=
+  (afterOrdinaryPeriod && serviceAfterPeriodBeforeTermination)
+theorem acl_terms_service_satisfying_assignment :
+    acl_terms_service true true = true := rfl
+theorem acl_terms_service_depends_on_afterOrdinaryPeriod :
+    (acl_terms_service false true = false) ∧
+      acl_terms_service true true = true := by constructor <;> rfl
+theorem acl_terms_service_depends_on_serviceAfterPeriodBeforeTermination :
+    (acl_terms_service true false = false) ∧
+      acl_terms_service true true = true := by constructor <;> rfl
+theorem acl_terms_service_rejecting_assignment :
+    acl_terms_service false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -15798,5 +16491,377 @@ theorem acl_neg_other_supplier_input_assignments_are_distinct : (booleanAssignme
 theorem acl_neg_other_supplier_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem acl_neg_other_supplier_truth_table_true_count : booleanTrueCount acl_neg_other_supplier_truth_table = 1 := by decide
 theorem acl_neg_other_supplier_truth_table_false_count : booleanFalseCount acl_neg_other_supplier_truth_table = 7 := by decide
+
+def acl_terms_information_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [before, right, method, prescribed] =>
+        acl_terms_information before right method prescribed
+    | _ => false)
+theorem acl_terms_information_truth_table_row_count : acl_terms_information_truth_table.length = 16 := by simp [acl_terms_information_truth_table, booleanAssignments_length]
+theorem acl_terms_information_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_terms_information_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_terms_information_truth_table_true_count : booleanTrueCount acl_terms_information_truth_table = 1 := by decide
+theorem acl_terms_information_truth_table_false_count : booleanFalseCount acl_terms_information_truth_table = 15 := by decide
+
+def acl_terms_delivery_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [inPerson, written, telephone, byPhone, laterWritten, prescribedForm] =>
+        acl_terms_delivery inPerson written telephone byPhone laterWritten prescribedForm
+    | _ => false)
+theorem acl_terms_delivery_truth_table_row_count : acl_terms_delivery_truth_table.length = 64 := by simp [acl_terms_delivery_truth_table, booleanAssignments_length]
+theorem acl_terms_delivery_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_terms_delivery_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_terms_delivery_truth_table_true_count : booleanTrueCount acl_terms_delivery_truth_table = 15 := by decide
+theorem acl_terms_delivery_truth_table_false_count : booleanFalseCount acl_terms_delivery_truth_table = 49 := by decide
+
+def acl_terms_supplier_liability_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [dealerContravention, unsolicited, differentSupplier] =>
+        acl_terms_supplier_liability dealerContravention unsolicited differentSupplier
+    | _ => false)
+theorem acl_terms_supplier_liability_truth_table_row_count : acl_terms_supplier_liability_truth_table.length = 8 := by simp [acl_terms_supplier_liability_truth_table, booleanAssignments_length]
+theorem acl_terms_supplier_liability_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_terms_supplier_liability_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_terms_supplier_liability_truth_table_true_count : booleanTrueCount acl_terms_supplier_liability_truth_table = 1 := by decide
+theorem acl_terms_supplier_liability_truth_table_false_count : booleanFalseCount acl_terms_supplier_liability_truth_table = 7 := by decide
+
+def acl_terms_in_person_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notTelephone, signed, immediately, copyGiven] =>
+        acl_terms_in_person notTelephone signed immediately copyGiven
+    | _ => false)
+theorem acl_terms_in_person_truth_table_row_count : acl_terms_in_person_truth_table.length = 16 := by simp [acl_terms_in_person_truth_table, booleanAssignments_length]
+theorem acl_terms_in_person_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_terms_in_person_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_terms_in_person_truth_table_true_count : booleanTrueCount acl_terms_in_person_truth_table = 13 := by decide
+theorem acl_terms_in_person_truth_table_false_count : booleanFalseCount acl_terms_in_person_truth_table = 3 := by decide
+
+def acl_terms_phone_method_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [personally, post, consent, electronic] =>
+        acl_terms_phone_method personally post consent electronic
+    | _ => false)
+theorem acl_terms_phone_method_truth_table_row_count : acl_terms_phone_method_truth_table.length = 16 := by simp [acl_terms_phone_method_truth_table, booleanAssignments_length]
+theorem acl_terms_phone_method_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_terms_phone_method_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_terms_phone_method_truth_table_true_count : booleanTrueCount acl_terms_phone_method_truth_table = 13 := by decide
+theorem acl_terms_phone_method_truth_table_false_count : booleanFalseCount acl_terms_phone_method_truth_table = 3 := by decide
+
+def acl_terms_phone_deadline_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinFiveBusinessDays, withinAgreedLongerPeriod] =>
+        acl_terms_phone_deadline withinFiveBusinessDays withinAgreedLongerPeriod
+    | _ => false)
+theorem acl_terms_phone_deadline_truth_table_row_count : acl_terms_phone_deadline_truth_table.length = 4 := by simp [acl_terms_phone_deadline_truth_table, booleanAssignments_length]
+theorem acl_terms_phone_deadline_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_terms_phone_deadline_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_terms_phone_deadline_truth_table_true_count : booleanTrueCount acl_terms_phone_deadline_truth_table = 3 := by decide
+theorem acl_terms_phone_deadline_truth_table_false_count : booleanFalseCount acl_terms_phone_deadline_truth_table = 1 := by decide
+
+def acl_terms_telephone_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [resultingNegotiationByTelephone] =>
+        acl_terms_telephone resultingNegotiationByTelephone
+    | _ => false)
+theorem acl_terms_telephone_truth_table_row_count : acl_terms_telephone_truth_table.length = 2 := by simp [acl_terms_telephone_truth_table, booleanAssignments_length]
+theorem acl_terms_telephone_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_terms_telephone_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_terms_telephone_truth_table_true_count : booleanTrueCount acl_terms_telephone_truth_table = 1 := by decide
+theorem acl_terms_telephone_truth_table_false_count : booleanFalseCount acl_terms_telephone_truth_table = 1 := by decide
+
+def acl_terms_terms_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [allTerms, totalOrCalculation, deliveryCharges] =>
+        acl_terms_terms allTerms totalOrCalculation deliveryCharges
+    | _ => false)
+theorem acl_terms_terms_truth_table_row_count : acl_terms_terms_truth_table.length = 8 := by simp [acl_terms_terms_truth_table, booleanAssignments_length]
+theorem acl_terms_terms_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_terms_terms_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_terms_terms_truth_table_true_count : booleanTrueCount acl_terms_terms_truth_table = 1 := by decide
+theorem acl_terms_terms_truth_table_false_count : booleanFalseCount acl_terms_terms_truth_table = 7 := by decide
+
+def acl_terms_front_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [prominentRight, prescribedInfo, prescribedRequirements] =>
+        acl_terms_front prominentRight prescribedInfo prescribedRequirements
+    | _ => false)
+theorem acl_terms_front_truth_table_row_count : acl_terms_front_truth_table.length = 8 := by simp [acl_terms_front_truth_table, booleanAssignments_length]
+theorem acl_terms_front_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_terms_front_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_terms_front_truth_table_true_count : booleanTrueCount acl_terms_front_truth_table = 1 := by decide
+theorem acl_terms_front_truth_table_false_count : booleanFalseCount acl_terms_front_truth_table = 7 := by decide
+
+def acl_terms_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [accompanies, usable, prescribedRequirements] =>
+        acl_terms_notice accompanies usable prescribedRequirements
+    | _ => false)
+theorem acl_terms_notice_truth_table_row_count : acl_terms_notice_truth_table.length = 8 := by simp [acl_terms_notice_truth_table, booleanAssignments_length]
+theorem acl_terms_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_terms_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_terms_notice_truth_table_true_count : booleanTrueCount acl_terms_notice_truth_table = 1 := by decide
+theorem acl_terms_notice_truth_table_false_count : booleanFalseCount acl_terms_notice_truth_table = 7 := by decide
+
+def acl_terms_supplier_details_truth_table : List Bool :=
+  (booleanAssignments 10).map (fun inputs =>
+    match inputs with
+    | [prominentFullName, hasAbn, abn, hasAcn, acn, businessOrResidential, hasEmail, email, hasFax, fax] =>
+        acl_terms_supplier_details prominentFullName hasAbn abn hasAcn acn businessOrResidential hasEmail email hasFax fax
+    | _ => false)
+theorem acl_terms_supplier_details_truth_table_row_count : acl_terms_supplier_details_truth_table.length = 1024 := by simp [acl_terms_supplier_details_truth_table, booleanAssignments_length]
+theorem acl_terms_supplier_details_input_assignments_are_distinct : (booleanAssignments 10).Nodup := booleanAssignments_nodup 10
+theorem acl_terms_supplier_details_input_rows_have_expected_width : (booleanAssignments 10).all (fun row => row.length == 10) = true := booleanAssignments_width_all 10
+theorem acl_terms_supplier_details_truth_table_true_count : booleanTrueCount acl_terms_supplier_details_truth_table = 90 := by decide
+theorem acl_terms_supplier_details_truth_table_false_count : booleanFalseCount acl_terms_supplier_details_truth_table = 934 := by decide
+
+def acl_terms_format_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [clearPrintedOrTyped, amendmentsPermitted, transparent] =>
+        acl_terms_format clearPrintedOrTyped amendmentsPermitted transparent
+    | _ => false)
+theorem acl_terms_format_truth_table_row_count : acl_terms_format_truth_table.length = 8 := by simp [acl_terms_format_truth_table, booleanAssignments_length]
+theorem acl_terms_format_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_terms_format_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_terms_format_truth_table_true_count : booleanTrueCount acl_terms_format_truth_table = 1 := by decide
+theorem acl_terms_format_truth_table_false_count : booleanFalseCount acl_terms_format_truth_table = 7 := by decide
+
+def acl_terms_signature_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notTelephone, consumerSigned] =>
+        acl_terms_signature notTelephone consumerSigned
+    | _ => false)
+theorem acl_terms_signature_truth_table_row_count : acl_terms_signature_truth_table.length = 4 := by simp [acl_terms_signature_truth_table, booleanAssignments_length]
+theorem acl_terms_signature_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_terms_signature_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_terms_signature_truth_table_true_count : booleanTrueCount acl_terms_signature_truth_table = 3 := by decide
+theorem acl_terms_signature_truth_table_false_count : booleanFalseCount acl_terms_signature_truth_table = 1 := by decide
+
+def acl_terms_agent_details_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [notTelephone, signedOnBehalf, statesCapacity, name, address, hasEmail, email] =>
+        acl_terms_agent_details notTelephone signedOnBehalf statesCapacity name address hasEmail email
+    | _ => false)
+theorem acl_terms_agent_details_truth_table_row_count : acl_terms_agent_details_truth_table.length = 128 := by simp [acl_terms_agent_details_truth_table, booleanAssignments_length]
+theorem acl_terms_agent_details_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_terms_agent_details_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_terms_agent_details_truth_table_true_count : booleanTrueCount acl_terms_agent_details_truth_table = 99 := by decide
+theorem acl_terms_agent_details_truth_table_false_count : booleanFalseCount acl_terms_agent_details_truth_table = 29 := by decide
+
+def acl_terms_amendment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consumerSigned, supplierSigned] =>
+        acl_terms_amendment consumerSigned supplierSigned
+    | _ => false)
+theorem acl_terms_amendment_truth_table_row_count : acl_terms_amendment_truth_table.length = 4 := by simp [acl_terms_amendment_truth_table, booleanAssignments_length]
+theorem acl_terms_amendment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_terms_amendment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_terms_amendment_truth_table_true_count : booleanTrueCount acl_terms_amendment_truth_table = 1 := by decide
+theorem acl_terms_amendment_truth_table_false_count : booleanFalseCount acl_terms_amendment_truth_table = 3 := by decide
+
+def acl_terms_termination_notice_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [consumer, unsolicited, withinPeriod, intention, toSupplier] =>
+        acl_terms_termination_notice consumer unsolicited withinPeriod intention toSupplier
+    | _ => false)
+theorem acl_terms_termination_notice_truth_table_row_count : acl_terms_termination_notice_truth_table.length = 32 := by simp [acl_terms_termination_notice_truth_table, booleanAssignments_length]
+theorem acl_terms_termination_notice_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_terms_termination_notice_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_terms_termination_notice_truth_table_true_count : booleanTrueCount acl_terms_termination_notice_truth_table = 1 := by decide
+theorem acl_terms_termination_notice_truth_table_false_count : booleanFalseCount acl_terms_termination_notice_truth_table = 31 := by decide
+
+def acl_terms_affirmation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [affirmed, fullyExecuted] =>
+        acl_terms_affirmation affirmed fullyExecuted
+    | _ => false)
+theorem acl_terms_affirmation_truth_table_row_count : acl_terms_affirmation_truth_table.length = 4 := by simp [acl_terms_affirmation_truth_table, booleanAssignments_length]
+theorem acl_terms_affirmation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_terms_affirmation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_terms_affirmation_truth_table_true_count : booleanTrueCount acl_terms_affirmation_truth_table = 3 := by decide
+theorem acl_terms_affirmation_truth_table_false_count : booleanFalseCount acl_terms_affirmation_truth_table = 1 := by decide
+
+def acl_terms_period_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ordinaryWindow, threeMonthWindow, sixMonthWindow, agreementWindow] =>
+        acl_terms_period ordinaryWindow threeMonthWindow sixMonthWindow agreementWindow
+    | _ => false)
+theorem acl_terms_period_truth_table_row_count : acl_terms_period_truth_table.length = 16 := by simp [acl_terms_period_truth_table, booleanAssignments_length]
+theorem acl_terms_period_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_terms_period_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_terms_period_truth_table_true_count : booleanTrueCount acl_terms_period_truth_table = 15 := by decide
+theorem acl_terms_period_truth_table_false_count : booleanFalseCount acl_terms_period_truth_table = 1 := by decide
+
+def acl_terms_three_month_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [breach73to75, inWindow] =>
+        acl_terms_three_month breach73to75 inWindow
+    | _ => false)
+theorem acl_terms_three_month_truth_table_row_count : acl_terms_three_month_truth_table.length = 4 := by simp [acl_terms_three_month_truth_table, booleanAssignments_length]
+theorem acl_terms_three_month_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_terms_three_month_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_terms_three_month_truth_table_true_count : booleanTrueCount acl_terms_three_month_truth_table = 1 := by decide
+theorem acl_terms_three_month_truth_table_false_count : booleanFalseCount acl_terms_three_month_truth_table = 3 := by decide
+
+def acl_terms_six_month_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [breach76, subdivisionC, breach86, inWindow] =>
+        acl_terms_six_month breach76 subdivisionC breach86 inWindow
+    | _ => false)
+theorem acl_terms_six_month_truth_table_row_count : acl_terms_six_month_truth_table.length = 16 := by simp [acl_terms_six_month_truth_table, booleanAssignments_length]
+theorem acl_terms_six_month_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_terms_six_month_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_terms_six_month_truth_table_true_count : booleanTrueCount acl_terms_six_month_truth_table = 7 := by decide
+theorem acl_terms_six_month_truth_table_false_count : booleanFalseCount acl_terms_six_month_truth_table = 9 := by decide
+
+def acl_terms_written_delivery_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [personal, addressedPost, hasEmail, email, hasFax, fax] =>
+        acl_terms_written_delivery personal addressedPost hasEmail email hasFax fax
+    | _ => false)
+theorem acl_terms_written_delivery_truth_table_row_count : acl_terms_written_delivery_truth_table.length = 64 := by simp [acl_terms_written_delivery_truth_table, booleanAssignments_length]
+theorem acl_terms_written_delivery_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_terms_written_delivery_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_terms_written_delivery_truth_table_true_count : booleanTrueCount acl_terms_written_delivery_truth_table = 55 := by decide
+theorem acl_terms_written_delivery_truth_table_false_count : booleanFalseCount acl_terms_written_delivery_truth_table = 9 := by decide
+
+def acl_terms_post_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sentByPost] =>
+        acl_terms_post sentByPost
+    | _ => false)
+theorem acl_terms_post_truth_table_row_count : acl_terms_post_truth_table.length = 2 := by simp [acl_terms_post_truth_table, booleanAssignments_length]
+theorem acl_terms_post_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_terms_post_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_terms_post_truth_table_true_count : booleanTrueCount acl_terms_post_truth_table = 1 := by decide
+theorem acl_terms_post_truth_table_false_count : booleanFalseCount acl_terms_post_truth_table = 1 := by decide
+
+def acl_terms_effects_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [terminatedUnder82] =>
+        acl_terms_effects terminatedUnder82
+    | _ => false)
+theorem acl_terms_effects_truth_table_row_count : acl_terms_effects_truth_table.length = 2 := by simp [acl_terms_effects_truth_table, booleanAssignments_length]
+theorem acl_terms_effects_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_terms_effects_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_terms_effects_truth_table_true_count : booleanTrueCount acl_terms_effects_truth_table = 1 := by decide
+theorem acl_terms_effects_truth_table_false_count : booleanFalseCount acl_terms_effects_truth_table = 1 := by decide
+
+def acl_terms_related_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [guaranteeIndemnity, security, collateral, tiedCredit, tiedLoan] =>
+        acl_terms_related guaranteeIndemnity security collateral tiedCredit tiedLoan
+    | _ => false)
+theorem acl_terms_related_truth_table_row_count : acl_terms_related_truth_table.length = 32 := by simp [acl_terms_related_truth_table, booleanAssignments_length]
+theorem acl_terms_related_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_terms_related_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_terms_related_truth_table_true_count : booleanTrueCount acl_terms_related_truth_table = 7 := by decide
+theorem acl_terms_related_truth_table_false_count : booleanFalseCount acl_terms_related_truth_table = 25 := by decide
+
+def acl_terms_effect_despite_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeNotReceived, consumedOrUsed] =>
+        acl_terms_effect_despite noticeNotReceived consumedOrUsed
+    | _ => false)
+theorem acl_terms_effect_despite_truth_table_row_count : acl_terms_effect_despite_truth_table.length = 4 := by simp [acl_terms_effect_despite_truth_table, booleanAssignments_length]
+theorem acl_terms_effect_despite_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_terms_effect_despite_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_terms_effect_despite_truth_table_true_count : booleanTrueCount acl_terms_effect_despite_truth_table = 3 := by decide
+theorem acl_terms_effect_despite_truth_table_false_count : booleanFalseCount acl_terms_effect_despite_truth_table = 1 := by decide
+
+def acl_terms_refund_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [terminatedUnder82, notified, considerationGiven] =>
+        acl_terms_refund terminatedUnder82 notified considerationGiven
+    | _ => false)
+theorem acl_terms_refund_truth_table_row_count : acl_terms_refund_truth_table.length = 8 := by simp [acl_terms_refund_truth_table, booleanAssignments_length]
+theorem acl_terms_refund_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_terms_refund_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_terms_refund_truth_table_true_count : booleanTrueCount acl_terms_refund_truth_table = 1 := by decide
+theorem acl_terms_refund_truth_table_false_count : booleanFalseCount acl_terms_refund_truth_table = 7 := by decide
+
+def acl_terms_return_duty_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [terminatedUnder82, receivedGoods, unconsumed] =>
+        acl_terms_return_duty terminatedUnder82 receivedGoods unconsumed
+    | _ => false)
+theorem acl_terms_return_duty_truth_table_row_count : acl_terms_return_duty_truth_table.length = 8 := by simp [acl_terms_return_duty_truth_table, booleanAssignments_length]
+theorem acl_terms_return_duty_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_terms_return_duty_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_terms_return_duty_truth_table_true_count : booleanTrueCount acl_terms_return_duty_truth_table = 1 := by decide
+theorem acl_terms_return_duty_truth_table_false_count : booleanFalseCount acl_terms_return_duty_truth_table = 7 := by decide
+
+def acl_terms_return_options_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [returnedUnconsumed, notifiedCollection] =>
+        acl_terms_return_options returnedUnconsumed notifiedCollection
+    | _ => false)
+theorem acl_terms_return_options_truth_table_row_count : acl_terms_return_options_truth_table.length = 4 := by simp [acl_terms_return_options_truth_table, booleanAssignments_length]
+theorem acl_terms_return_options_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_terms_return_options_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_terms_return_options_truth_table_true_count : booleanTrueCount acl_terms_return_options_truth_table = 3 := by decide
+theorem acl_terms_return_options_truth_table_false_count : booleanFalseCount acl_terms_return_options_truth_table = 1 := by decide
+
+def acl_terms_ownership_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [collectionNotice, notCollectedWithinThirtyDays] =>
+        acl_terms_ownership collectionNotice notCollectedWithinThirtyDays
+    | _ => false)
+theorem acl_terms_ownership_truth_table_row_count : acl_terms_ownership_truth_table.length = 4 := by simp [acl_terms_ownership_truth_table, booleanAssignments_length]
+theorem acl_terms_ownership_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_terms_ownership_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_terms_ownership_truth_table_true_count : booleanTrueCount acl_terms_ownership_truth_table = 1 := by decide
+theorem acl_terms_ownership_truth_table_false_count : booleanFalseCount acl_terms_ownership_truth_table = 3 := by decide
+
+def acl_terms_compensation_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [afterOrdinaryPeriod, returnedOrCollected, failedCare, normalUse, beyondControl, damageOrDepreciation] =>
+        acl_terms_compensation afterOrdinaryPeriod returnedOrCollected failedCare normalUse beyondControl damageOrDepreciation
+    | _ => false)
+theorem acl_terms_compensation_truth_table_row_count : acl_terms_compensation_truth_table.length = 64 := by simp [acl_terms_compensation_truth_table, booleanAssignments_length]
+theorem acl_terms_compensation_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_terms_compensation_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_terms_compensation_truth_table_true_count : booleanTrueCount acl_terms_compensation_truth_table = 1 := by decide
+theorem acl_terms_compensation_truth_table_false_count : booleanFalseCount acl_terms_compensation_truth_table = 63 := by decide
+
+def acl_terms_service_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [afterOrdinaryPeriod, serviceAfterPeriodBeforeTermination] =>
+        acl_terms_service afterOrdinaryPeriod serviceAfterPeriodBeforeTermination
+    | _ => false)
+theorem acl_terms_service_truth_table_row_count : acl_terms_service_truth_table.length = 4 := by simp [acl_terms_service_truth_table, booleanAssignments_length]
+theorem acl_terms_service_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_terms_service_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_terms_service_truth_table_true_count : booleanTrueCount acl_terms_service_truth_table = 1 := by decide
+theorem acl_terms_service_truth_table_false_count : booleanFalseCount acl_terms_service_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1622,3 +1622,14 @@ The [long-window estimate](../reports/completion_estimate_20261220_035845_aedt_l
 measures about 294 first-pass segments per hour and projects a first-pass
 finish around 13:56 AEDT. It excludes retries, legal review, integration and
 new sources. National formalisation remains unmeasured.
+
+## 20 December, 04:10 AEDT update
+
+The [checkpoint](../reports/segment_campaign_estimate_20261220_041036_aedt.json)
+records 39,535 unreviewed drafts, 3,743 failed segments and 2,874 pending
+segments across 46,152 segments in 51 pinned Commonwealth versions. The
+[long-window estimate](../reports/completion_estimate_20261220_041036_aedt_long.json)
+measures about 293 segments per hour and projects a first-pass finish around
+14:59 AEDT. The shorter window projects around 16:31 AEDT. Both exclude
+retries, legal review, integration and future sources. The new NT campaign is
+separate. The Mac's authenticated throughput remains unmeasured.

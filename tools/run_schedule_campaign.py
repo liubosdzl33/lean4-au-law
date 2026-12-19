@@ -211,6 +211,10 @@ def main():
     p.add_argument("--backend", choices=("ollama", "strata", "splash"), default="ollama")
     p.add_argument("--api-base")
     p.add_argument("--idle-worker-config", type=Path)
+    p.add_argument("--lan-unauthenticated", action="store_true",
+                   help="send no token to an explicitly trusted private IPv4 worker")
+    p.add_argument("--allow-active-mac", action="store_true",
+                   help="allow a LAN worker without an input-idle check")
     p.add_argument("--segmentation", choices=("fixed", "pdf-numbered", "epub-clause", "epub-clause-v2"), default="fixed")
     p.add_argument("--max-new", type=int, default=1)
     p.add_argument("--start-index", type=int, default=0)
@@ -225,21 +229,35 @@ def main():
         p.error("invalid segment size or job limit")
     if args.verify_lean and not args.check:
         p.error("--verify-lean requires --check; generation always checks Lean")
+    if args.lan_unauthenticated and args.backend != "splash":
+        p.error("--lan-unauthenticated requires the Splash backend")
+    if args.allow_active_mac and not args.lan_unauthenticated:
+        p.error("--allow-active-mac requires --lan-unauthenticated")
     worker = None
     if args.backend != "ollama":
         from tools.worker_http import endpoint, read_token
         if not args.api_base:
             p.error("remote backends require --api-base")
-        endpoint(args.api_base)
+        if args.lan_unauthenticated:
+            from tools.worker_http import private_lan_endpoint
+            private_lan_endpoint(args.api_base)
+            os.environ["LEAN_AU_LAW_UNAUTHENTICATED_LAN"] = "1"
+        else:
+            endpoint(args.api_base)
         worker = {"backend": args.backend, "api_base": args.api_base}
+        if args.lan_unauthenticated:
+            worker["authentication"] = "none"
         if args.backend == "splash" and not args.check:
             from tools.mac_idle_gate import validate_worker_route
-            if not args.idle_worker_config or not args.idle_worker_config.is_file():
+            if not args.allow_active_mac and (not args.idle_worker_config or not args.idle_worker_config.is_file()):
                 p.error("Splash generation requires a pinned SSH idle configuration")
-            validate_worker_route(args.idle_worker_config, args.api_base)
-            if not read_token():
+            if args.idle_worker_config:
+                validate_worker_route(args.idle_worker_config, args.api_base, lan=args.lan_unauthenticated)
+                os.environ["LEAN_AU_LAW_IDLE_WORKER_CONFIG"] = str(args.idle_worker_config.resolve())
+            elif args.allow_active_mac:
+                os.environ.pop("LEAN_AU_LAW_IDLE_WORKER_CONFIG", None)
+            if not args.lan_unauthenticated and not read_token():
                 p.error("Splash generation requires a private worker token file")
-            os.environ["LEAN_AU_LAW_IDLE_WORKER_CONFIG"] = str(args.idle_worker_config.resolve())
         elif args.idle_worker_config:
             p.error("--idle-worker-config is only used for Splash generation")
     elif args.api_base or args.idle_worker_config:

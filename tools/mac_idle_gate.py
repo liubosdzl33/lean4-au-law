@@ -7,6 +7,7 @@ import re
 import subprocess
 import time
 from urllib.parse import urlsplit
+from urllib.request import ProxyHandler, build_opener
 
 from tools.ssh_gpu_tunnel import known_hosts_path, make_command
 
@@ -18,11 +19,16 @@ def idle_seconds_from_ioreg(text):
     return min(values)
 
 
-def validate_worker_route(config_path, api_base):
-    """Bind idle checks to the same Mac tunnel used for inference."""
+def validate_worker_route(config_path, api_base, *, lan=False):
+    """Bind idle checks to the Mac used for inference."""
     config = json.loads(config_path.expanduser().read_text())
     route = urlsplit(api_base)
-    if route.hostname != "127.0.0.1" or route.port != config.get("local_port"):
+    if lan:
+        from tools.worker_http import private_lan_endpoint
+        private_lan_endpoint(api_base)
+        if route.hostname != config.get("host") or route.port != config.get("remote_port"):
+            raise ValueError("idle worker configuration must match the LAN API host and port")
+    elif route.hostname != "127.0.0.1" or route.port != config.get("local_port"):
         raise ValueError("idle worker configuration must match the loopback API tunnel")
     return config
 
@@ -32,6 +38,18 @@ def check_idle(config_path):
     threshold = config.get("idle_seconds", 600)
     if type(threshold) is not int or threshold < 60:
         raise ValueError("idle_seconds must be at least 60")
+    if config.get("transport") == "lan":
+        from tools.worker_http import NoRedirect, private_lan_endpoint
+        port = config.get("idle_port")
+        if type(port) is not int or not 1024 <= port <= 65535:
+            raise ValueError("invalid LAN idle port")
+        base = private_lan_endpoint(f"http://{config['host']}:{port}/v1")
+        with build_opener(ProxyHandler({}), NoRedirect()).open(
+                base.removesuffix("/v1") + "/idle", timeout=10) as response:
+            idle = json.load(response)["idle_seconds"]
+        if type(idle) not in (int, float) or not 0 <= idle <= 1e12:
+            raise ValueError("invalid LAN idle response")
+        return idle, threshold
     command = make_command(config, known_hosts_path(config_path))
     ssh = ["ssh", *command[2:command.index("-L")], command[-1],
            "/usr/sbin/ioreg", "-c", "IOHIDSystem", "-d", "4"]

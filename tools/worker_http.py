@@ -1,4 +1,4 @@
-"""Authenticated transport for explicitly configured private inference workers."""
+"""Transport for explicitly configured private inference workers."""
 import argparse
 import ipaddress
 import json
@@ -29,8 +29,17 @@ def endpoint(base, *, allow_private=False):
     if (parsed.scheme != "http" or parsed.path != "/v1" or parsed.username or parsed.password
             or parsed.query or parsed.fragment or not port or not (loopback or private)):
         raise ValueError("worker must use a loopback or private IPv4 HTTP /v1 endpoint")
-    if private and not allow_private and os.environ.get("LEAN_AU_LAW_ALLOW_PRIVATE_HTTP") != "1":
+    if (private and not allow_private and os.environ.get("LEAN_AU_LAW_ALLOW_PRIVATE_HTTP") != "1"
+            and os.environ.get("LEAN_AU_LAW_UNAUTHENTICATED_LAN") != "1"):
         raise ValueError("private HTTP requires explicit LEAN_AU_LAW_ALLOW_PRIVATE_HTTP=1")
+    return base
+
+
+def private_lan_endpoint(base):
+    base = endpoint(base, allow_private=True)
+    address = ipaddress.ip_address(urlsplit(base).hostname)
+    if address.version != 4 or not any(address in net for net in PRIVATE):
+        raise ValueError("unauthenticated LAN mode requires a private IPv4 endpoint")
     return base
 
 
@@ -52,14 +61,15 @@ def read_token(filename=None):
 
 
 def request_json(base, path, body=None, timeout=600, *, token_file=None, allow_private=False,
-                 unauthenticated_probe=False, use_token=True):
-    base = endpoint(base, allow_private=allow_private)
+                 unauthenticated_probe=False, use_token=True, unauthenticated_lan=False):
+    lan = unauthenticated_lan or os.environ.get("LEAN_AU_LAW_UNAUTHENTICATED_LAN") == "1"
+    base = private_lan_endpoint(base) if lan else endpoint(base, allow_private=allow_private)
     if path not in ("/models", "/chat/completions"):
         raise ValueError("unsupported worker API path")
-    token = None if unauthenticated_probe or not use_token else read_token(token_file)
+    token = None if lan or unauthenticated_probe or not use_token else read_token(token_file)
     if unauthenticated_probe and (path != "/models" or body is not None):
         raise ValueError("unauthenticated probes may only request models without a token")
-    if urlsplit(base).hostname != "127.0.0.1" and not token and not unauthenticated_probe:
+    if urlsplit(base).hostname != "127.0.0.1" and not token and not unauthenticated_probe and not lan:
         raise ValueError("private HTTP requires a worker token file")
     headers = {"Accept": "application/json"}
     if token:

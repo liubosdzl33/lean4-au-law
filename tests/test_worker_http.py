@@ -7,12 +7,28 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from tools.worker_http import endpoint, read_token, request_json
+from tools.worker_http import endpoint, private_lan_endpoint, read_token, request_json
 from tools.strata_api import chat
 from tools.propose_boolean_rule import request_candidate
 
 
 class WorkerHTTPTests(unittest.TestCase):
+    def test_unauthenticated_lan_is_explicit_and_never_reads_tokens(self):
+        from unittest.mock import MagicMock
+        with patch.dict(os.environ, {"LEAN_AU_LAW_WORKER_TOKEN_FILE": "/missing"}, clear=True):
+            for url in ("http://127.0.0.1:8000/v1", "http://8.8.8.8:8000/v1"):
+                with self.assertRaises(ValueError):
+                    private_lan_endpoint(url)
+            response = MagicMock()
+            response.__enter__.return_value = response
+            response.read.return_value = b'{"data":[]}'
+            with patch("tools.worker_http.build_opener") as opener, \
+                 patch("tools.worker_http.read_token", side_effect=AssertionError("token read")):
+                opener.return_value.open.return_value = response
+                request_json("http://192.168.1.25:8000/v1", "/models", unauthenticated_lan=True)
+                request = opener.return_value.open.call_args.args[0]
+                self.assertIsNone(request.get_header("Authorization"))
+
     def test_private_endpoint_requires_opt_in(self):
         with patch.dict(os.environ, {}, clear=True):
             self.assertEqual(endpoint("http://127.0.0.1:8000/v1/"), "http://127.0.0.1:8000/v1")

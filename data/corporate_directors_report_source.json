@@ -1,0 +1,25 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00553",
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/CorporateDirectorsReport.lean",
+  "extractor_version": 5,
+  "sections": {
+    "298": {
+      "provision_key": "v3:178e744f7160217aefa80b5669575e8ad45bc9a10517ec631e6f4594eeb5a7dc",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 298 Annual directors’ report",
+      "sha256": "9f714554be4bb238996c33630b96cd48e91717e3fb7eec8ab312a6f73a57fca3"
+    },
+    "299": {
+      "provision_key": "v3:97528075c71c5aabbb30c9308c8fce0499a3a031b6087813e2b6cfe4a1b52585",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 299 Annual directors’ report—general information",
+      "sha256": "0ff76710289a79e198381a7f59dfc21a89a121bb1be199ce1610918f1e6c8604"
+    },
+    "299A": {
+      "provision_key": "v3:390bf77e14ef8f203e7359b59188b30ed25c336f0f984a945c5db6c2b4ed5a7b",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 299A Annual directors’ report—additional general requirements for listed entities",
+      "sha256": "25d8fdea00f722f62267686cb4f8ed9a55e87ebe08e8a9b86335a300f86477cf"
+    }
+  }
+}

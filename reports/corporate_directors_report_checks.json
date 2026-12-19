@@ -1,0 +1,19 @@
+{
+  "model_sha256": "8ed3c579ee9e24fcc14a02a725186f16491dbf6a7b2581f362bcf1540c7c1502",
+  "pins_sha256": "7fa511d3ecf5d2edb5765c983a075d1086c46ef1aa22d2fdadfaa99c49457fd2",
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "checks": {
+    "report-required": 4096,
+    "ordinary-contents": 128,
+    "guarantee-contents": 128,
+    "audit-exempt-contents": 128,
+    "declaration-copy": 128,
+    "general-contents": 1024,
+    "listed-contents": 64,
+    "listed-scope": 16,
+    "formalities": 8,
+    "extra-financial-information": 8
+  },
+  "total": 5728,
+  "limits": "Finite checks of selected screens; classifications and legal findings are supplied."
+}

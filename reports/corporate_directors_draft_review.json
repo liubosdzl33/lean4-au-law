@@ -1,0 +1,121 @@
+{
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "model": "qwen3:8b",
+  "results": {
+    "298": {
+      "candidate": "report_must_include_auditor_declaration",
+      "formula": {
+        "var": "report_must_include_auditor_declaration"
+      },
+      "evidence": {
+        "start": 509,
+        "end": 616,
+        "sha256": "e0a70ad731c47cff536aff9261ef32390b6a641cf6df67367d1c7f5b12c91999",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "usage": [
+        {
+          "elapsed_ms": 6119.6,
+          "prompt_sha256": "72e4d9202e428f2e311753ce87fd2d6e6f87a65e400bed7f5418791ac5980e99",
+          "prompt_variant": "boolean-v1",
+          "prompt_tokens": 1085,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 435,
+          "load_duration_ns": 141171126
+        },
+        {
+          "elapsed_ms": 2793.43,
+          "prompt_sha256": "070032004e64789e99d694f71370caf56fba7ac0ceb8a111bd2c145fea7207c7",
+          "prompt_variant": "boolean-v1",
+          "prompt_tokens": 1105,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 195,
+          "load_duration_ns": 139018411
+        }
+      ],
+      "disposition": "rejected for direct adoption",
+      "reason": "Repeats the declaration obligation as its own input; omits the entity and exception routes."
+    },
+    "299": {
+      "candidate": "report_must_include_review_of_operations",
+      "formula": {
+        "var": "report_must_include_review_of_operations"
+      },
+      "evidence": {
+        "start": 154,
+        "end": 271,
+        "sha256": "ff319e12f4bbf2884e6b71d49300001cad8626bbe2b841b61a7ac06eb4a6f6be",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "usage": [
+        {
+          "elapsed_ms": 1970.03,
+          "prompt_sha256": "553249cdd843064a21510d051d66b258f63384500277e7fc859acf9cc1473bc8",
+          "prompt_variant": "boolean-v1",
+          "prompt_tokens": 787,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 167,
+          "load_duration_ns": 135029583
+        }
+      ],
+      "disposition": "rejected for direct adoption",
+      "reason": "Repeats the review obligation as its own input; omits other content and the prejudice exception."
+    },
+    "299A": {
+      "candidate": "material_omitted",
+      "formula": {
+        "and": [
+          {
+            "var": "unreasonable_prejudice"
+          },
+          {
+            "var": "material_required_to_be_included"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 771,
+        "end": 1220,
+        "sha256": "b5b6e5603e630e88f5f36248ffdc073845191c56e701ff0b1e9dde9b84e48445",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L12"
+        ]
+      },
+      "usage": [
+        {
+          "elapsed_ms": 2341.65,
+          "prompt_sha256": "e0e7cb4665e25067c2f4ead14c6828bef5acd5ef78790c9ea467ac7bbca82cad",
+          "prompt_variant": "boolean-v1",
+          "prompt_tokens": 591,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 200,
+          "load_duration_ns": 135367290
+        },
+        {
+          "elapsed_ms": 2812.49,
+          "prompt_sha256": "8cf8bbe02fbf6b82b7e1d45b904a18fec2dded86b033dc4b8eb87bdfdd3bcf08",
+          "prompt_variant": "boolean-v1",
+          "prompt_tokens": 608,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 201,
+          "load_duration_ns": 131803353
+        }
+      ],
+      "disposition": "rejected for direct adoption",
+      "violated_necessary_conditions": [
+        {
+          "unreasonable_prejudice": true,
+          "material_required_to_be_included": true,
+          "omission_disclosed": false
+        }
+      ],
+      "reason": "The conjunction omits the disclosure requirement and does not establish that material was actually omitted."
+    }
+  },
+  "limits": "Unreviewed local proposals. The 299A comparison tests use as an omission permission screen."
+}

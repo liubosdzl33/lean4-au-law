@@ -1,0 +1,184 @@
+{
+  "config": {
+    "version": 1,
+    "extractor_version": 5,
+    "source_key": "corporations-act-2001",
+    "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+    "max_chars": 6000,
+    "model": "qwen3:8b",
+    "task": "Identify one explicit Boolean condition stated in this segment. Use only conditions supported by the cited line and list missing context.",
+    "check_lean": true
+  },
+  "drafts": {
+    "298": {
+      "segment": {
+        "id": "5195585dac10627b99d5dde1615aba605a16a861cecb80acac294f5ef350fd84",
+        "provision": "298",
+        "provision_key": "v3:178e744f7160217aefa80b5669575e8ad45bc9a10517ec631e6f4594eeb5a7dc",
+        "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 298 Annual directors’ report",
+        "provision_sha256": "9f714554be4bb238996c33630b96cd48e91717e3fb7eec8ab312a6f73a57fca3",
+        "start": 0,
+        "end": 2823,
+        "sha256": "9f714554be4bb238996c33630b96cd48e91717e3fb7eec8ab312a6f73a57fca3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6119.6,
+            "prompt_sha256": "72e4d9202e428f2e311753ce87fd2d6e6f87a65e400bed7f5418791ac5980e99",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1085,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 435,
+            "load_duration_ns": 141171126
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2793.43,
+            "prompt_sha256": "070032004e64789e99d694f71370caf56fba7ac0ceb8a111bd2c145fea7207c7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1105,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 139018411
+          }
+        }
+      ],
+      "candidate": {
+        "name": "report_must_include_auditor_declaration",
+        "meaning": "true means the report must include a copy of the auditor’s declaration under section 307C in relation to the audit for the financial year",
+        "inputs": [
+          "report_must_include_auditor_declaration"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "report_must_include_auditor_declaration",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "the requirement depends on the type of entity (e.g., company limited by guarantee, company covered under subsection (1AC))",
+          "the requirement is conditional on the financial report including additional information under paragraph 295(3)(c)",
+          "the requirement is waived for small proprietary companies and small companies limited by guarantee under specific conditions"
+        ]
+      }
+    },
+    "299": {
+      "segment": {
+        "id": "d209d1e32f9bc2fc2a3dd93afe754b56925a9868cef039180e3e3a02b57b73a2",
+        "provision": "299",
+        "provision_key": "v3:97528075c71c5aabbb30c9308c8fce0499a3a031b6087813e2b6cfe4a1b52585",
+        "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 299 Annual directors’ report—general information",
+        "provision_sha256": "0ff76710289a79e198381a7f59dfc21a89a121bb1be199ce1610918f1e6c8604",
+        "start": 0,
+        "end": 2064,
+        "sha256": "0ff76710289a79e198381a7f59dfc21a89a121bb1be199ce1610918f1e6c8604"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1970.03,
+            "prompt_sha256": "553249cdd843064a21510d051d66b258f63384500277e7fc859acf9cc1473bc8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 787,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 135029583
+          }
+        }
+      ],
+      "candidate": {
+        "name": "report_must_include_review_of_operations",
+        "meaning": "true means the directors’ report must include a review of operations during the year of the entity reported on and the results of those operations",
+        "inputs": [
+          "report_must_include_review_of_operations"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "report_must_include_review_of_operations",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "the requirement does not specify what constitutes a 'review' or 'results of operations'",
+          "the condition does not address the consequences of not including the review",
+          "the term 'entity reported on' is not defined in this segment"
+        ]
+      }
+    },
+    "299A": {
+      "segment": {
+        "id": "9213b5f5df49ee76cfd2966c6a8f9e7672a9340cdeb685b94e6fbe9d05daf6a4",
+        "provision": "299A",
+        "provision_key": "v3:390bf77e14ef8f203e7359b59188b30ed25c336f0f984a945c5db6c2b4ed5a7b",
+        "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 299A Annual directors’ report—additional general requirements for listed entities",
+        "provision_sha256": "25d8fdea00f722f62267686cb4f8ed9a55e87ebe08e8a9b86335a300f86477cf",
+        "start": 0,
+        "end": 1220,
+        "sha256": "25d8fdea00f722f62267686cb4f8ed9a55e87ebe08e8a9b86335a300f86477cf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2341.65,
+            "prompt_sha256": "e0e7cb4665e25067c2f4ead14c6828bef5acd5ef78790c9ea467ac7bbca82cad",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 591,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 135367290
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2812.49,
+            "prompt_sha256": "8cf8bbe02fbf6b82b7e1d45b904a18fec2dded86b033dc4b8eb87bdfdd3bcf08",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 608,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 131803353
+          }
+        }
+      ],
+      "candidate": {
+        "name": "material_omitted",
+        "meaning": "true means the report omits material that would otherwise be included under paragraph (1)(c) and is likely to result in unreasonable prejudice to the entity reported on",
+        "inputs": [
+          "unreasonable_prejudice",
+          "material_required_to_be_included"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "unreasonable_prejudice",
+              "value": true
+            },
+            {
+              "input": "material_required_to_be_included",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L12",
+        "limitations": [
+          "the definition of 'material' is not explicitly defined in the segment",
+          "the threshold for 'unreasonable prejudice' is not quantified or specified",
+          "the context of 'material required to be included' is not fully detailed"
+        ]
+      }
+    }
+  }
+}

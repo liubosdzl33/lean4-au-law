@@ -678,5 +678,13 @@
     "model_path": "LeanAuLaw/Commonwealth/CorporateFinancialReporting.lean",
     "label": "Corporate financial reporting, version bridge",
     "short_label": "Reporting"
+  },
+  {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00553",
+    "source_pins": "data/corporate_directors_report_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/CorporateDirectorsReport.lean",
+    "label": "Corporate directors reports",
+    "short_label": "Directors reports"
   }
 ]

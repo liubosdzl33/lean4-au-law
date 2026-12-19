@@ -838,6 +838,12 @@ jobs:
           python3 -m tools.compare_privacy_small_business_drafts --check --verify-lean
           python3 -m tools.refine_privacy_small_business_drafts --check --verify-lean
           lake env lean examples/PrivacySmallBusiness.lean
+      - name: Check corporate directors report
+        run: |
+          python3 -m tools.verify_corporate_directors_report_source
+          python3 -m tools.check_corporate_directors_report --check --verify-lean
+          python3 -m tools.compare_corporate_directors_drafts --check --verify-lean
+          lake env lean examples/CorporateDirectorsReport.lean
       - name: Check corporate financial reporting
         run: |
           python3 -m tools.verify_corporate_financial_reporting_source

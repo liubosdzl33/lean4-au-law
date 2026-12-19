@@ -233,6 +233,10 @@ try {
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00553' })
     .getByRole('link', { name: 'Corporations Act 2001', exact: true }).click();
   assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /CorporationsCurrent\.lean/);
+  await page.locator('.supplementary-models .text-link').and(page.getByRole('link', { name: /Corporate directors reports/ })).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def generalComplete');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def generalComplete/).waitFor();
   await page.goto(base + '#/laws/corporations-act-2001%3AC2026C00545');
   await page.locator('.supplementary-models .text-link, .source-tabs a').and(page.getByRole('link', { name: /Member approval/ })).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def votingScreen');

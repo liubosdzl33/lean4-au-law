@@ -1,0 +1,377 @@
+{
+  "config": {
+    "source_key": "privacy-act-1988",
+    "version_id": "C2026C00555",
+    "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+    "model": "qwen3:8b",
+    "jobs": {
+      "6D_3": {
+        "focus": "3",
+        "task": "Screen the business mix requirement for a small business operator.",
+        "inputs": [
+          "carries_small",
+          "carries_non_small"
+        ]
+      },
+      "6D_7": {
+        "focus": "7",
+        "task": "Screen the consent or legislation exception for disclosure.",
+        "inputs": [
+          "consent",
+          "legislation"
+        ]
+      },
+      "6D_8": {
+        "focus": "8",
+        "task": "Screen the collection exception requiring a benefit and consent or legislation.",
+        "inputs": [
+          "benefit",
+          "consent",
+          "legislation"
+        ]
+      },
+      "6E_1D": {
+        "focus": "1D",
+        "task": "Screen the accredited CDR route for personal information that is not CDR data.",
+        "inputs": [
+          "accredited",
+          "personal_information",
+          "cdr_data"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "6D_3": {
+      "binding": {
+        "section": "6D_3",
+        "focus": "3",
+        "start": 533,
+        "end": 811,
+        "sha256": "fe0e879230b12cdc43e58fe71819209a92207b6395b1988cd237be85548ea933"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1833.2,
+            "prompt_sha256": "e84b41bd2d5830ee1c3be4eb7c2fac77764b8594e578622d54060fc979e8a298",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 378,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 132645119,
+            "input_vocabulary": [
+              "carries_small",
+              "carries_non_small"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "small_business_operator",
+        "meaning": "true means the entity meets the criteria of a small business operator as defined in the subsection.",
+        "inputs": [
+          "carries_small",
+          "carries_non_small"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "carries_small",
+              "value": true
+            },
+            {
+              "input": "carries_non_small",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "The definition does not account for the size or scale of the business beyond the presence of small businesses and absence of non-small businesses.",
+          "Does not model the legal definition of 'small business' or 'non-small business' beyond the presence or absence of such activities."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "carries_small"
+          },
+          {
+            "not": {
+              "var": "carries_non_small"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 119,
+        "end": 230,
+        "sha256": "f2d47b5155e59b79cd0f93ff223959bfca2fa03447e08aca030f42bb84ae3bce",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_small_business_operator (arg_carries_small arg_carries_non_small : Bool) : Bool :=\n  (arg_carries_small && (!arg_carries_non_small))\ntheorem candidate_small_business_operator_has_true_case : candidate_small_business_operator true false = true := by decide\ntheorem candidate_small_business_operator_has_false_case : candidate_small_business_operator false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6D_7": {
+      "binding": {
+        "section": "6D_7",
+        "focus": "7",
+        "start": 2490,
+        "end": 2878,
+        "sha256": "e6e1f50818ac2d3291d5bd6cfd0fad93ca3eb9c7becefe85fa650d4917fd2686"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1683.01,
+            "prompt_sha256": "169bab6515e14143765f00a320f6c68dc3534729f1773a790f5a9016c4c1707f",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 391,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 132376594,
+            "input_vocabulary": [
+              "consent",
+              "legislation"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_consent_legislation_exception",
+        "meaning": "true means disclosure is permitted under consent or legislation",
+        "inputs": [
+          "consent",
+          "legislation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consent",
+              "value": true
+            },
+            {
+              "input": "legislation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the definition of 'small business operator' or 'personal information'",
+          "Does not model the conditions under which legislation authorizes disclosure",
+          "Does not model the relationship between the disclosure and the small business operator"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consent"
+          },
+          {
+            "var": "legislation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 342,
+        "sha256": "33b30cb92f8fc40e3ca671958e2cf60cbe54b0332d9aeeaac0c3e72fe038f403",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_consent_legislation_exception (arg_consent arg_legislation : Bool) : Bool :=\n  (arg_consent && arg_legislation)\ntheorem candidate_screen_consent_legislation_exception_has_true_case : candidate_screen_consent_legislation_exception true true = true := by decide\ntheorem candidate_screen_consent_legislation_exception_has_false_case : candidate_screen_consent_legislation_exception false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6D_8": {
+      "binding": {
+        "section": "6D_8",
+        "focus": "8",
+        "start": 2878,
+        "end": 3360,
+        "sha256": "d6b36848fa69bf09105542f5b10ed05f24eb4269f19bfd5bbeeead3cb885cd82"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2365.06,
+            "prompt_sha256": "2677b4b48d69e777f8313d42f61edce558face3ce1cf2e8408a42aa8a11a6b5f",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 425,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 220,
+            "load_duration_ns": 130542253,
+            "input_vocabulary": [
+              "benefit",
+              "consent",
+              "legislation"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_collection_exception",
+        "meaning": "true means the collection is allowed under the exception",
+        "inputs": [
+          "benefit",
+          "consent",
+          "legislation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consent",
+              "value": true
+            },
+            {
+              "input": "legislation",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "benefit",
+              "value": true
+            },
+            {
+              "input": "consent",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "benefit",
+              "value": true
+            },
+            {
+              "input": "legislation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6",
+        "limitations": [
+          "does not model the specific context of 'another individual' or 'from someone else'",
+          "does not model the requirement that the collection must be for a benefit, service, or advantage",
+          "does not model the exclusions in L1"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "consent"
+              },
+              {
+                "var": "legislation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "benefit"
+              },
+              {
+                "var": "consent"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "benefit"
+              },
+              {
+                "var": "legislation"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 370,
+        "end": 481,
+        "sha256": "2ea473569c00d0f672cbcc8ec0f806589b3c12d8fae46ab4ee86819517f427c0",
+        "truth_table_rows": 8,
+        "true_rows": 4,
+        "line_ids": [
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_collection_exception (arg_benefit arg_consent arg_legislation : Bool) : Bool :=\n  ((arg_consent && arg_legislation) || (arg_benefit && arg_consent) || (arg_benefit && arg_legislation))\ntheorem candidate_screen_collection_exception_has_true_case : candidate_screen_collection_exception false true true = true := by decide\ntheorem candidate_screen_collection_exception_has_false_case : candidate_screen_collection_exception false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6E_1D": {
+      "binding": {
+        "section": "6E_1D",
+        "focus": "1D",
+        "start": 2338,
+        "end": 2938,
+        "sha256": "fe6fc14af69ba1edf0a6c500ca5de75e579c34f45b9a0aa4380d08f514c94426"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2781.98,
+            "prompt_sha256": "1483600388e0f647273527fb2d18696dbbd1f679554d0515c071adadd31128fa",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 463,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 132563907,
+            "input_vocabulary": [
+              "accredited",
+              "personal_information",
+              "cdr_data"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2623.59,
+            "prompt_sha256": "ab12c6696dd77ff27addcc6c1c90e11762738cc60376204f78368f19ad19ec1b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 660,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 129983983,
+            "input_vocabulary": [
+              "accredited",
+              "personal_information",
+              "cdr_data"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "drafts_sha256": "8bd824752a29015af199aa35ebd9df95eb07131ceee92de61c98595e527bf4e5",
+  "pins_sha256": "be51b109fd75a4281df2376f55251de4792dd8b17a42253651ef1fa880cc0540",
+  "model_sha256": "1cec30f2a75b4f397c066965a397c940f5063ad14932981d76082e3619b57c24",
+  "comparisons": [
+    {
+      "section": "6D_3",
+      "status": "compared",
+      "assignments": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "6D_7",
+      "status": "compared",
+      "assignments": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "consent": false,
+            "legislation": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "consent": true,
+            "legislation": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "6D_8",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "benefit": false,
+            "consent": true,
+            "legislation": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "6E_1D",
+      "status": "no valid draft"
+    }
+  ],
+  "limits": "Selected Boolean screens only. Drafts remain unreviewed."
+}

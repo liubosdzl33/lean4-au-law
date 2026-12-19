@@ -1,0 +1,463 @@
+{
+  "pins": {
+    "base_sha256": "8bd824752a29015af199aa35ebd9df95eb07131ceee92de61c98595e527bf4e5",
+    "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+    "model": "qwen3:8b"
+  },
+  "attempts": {
+    "6D_7": [
+      {
+        "candidate": {
+          "name": "screen_consent_legislation_exception",
+          "meaning": "true means disclosure is permitted under consent or legislative authority",
+          "inputs": [
+            "consent",
+            "legislation"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "consent",
+                "value": true
+              },
+              {
+                "input": "legislation",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "consent",
+                "value": false
+              },
+              {
+                "input": "legislation",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "Does not model the definition of 'small business operator' or 'personal information'",
+            "Does not model the conditions under which legislation authorizes disclosure",
+            "Does not model the relationship between the disclosure and the small business operator"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2294.73,
+          "prompt_sha256": "f0c0ebf9663392a85c5576120a511c36feaed67a8a79397e7f9bba9cc51399a1",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 547,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 154,
+          "load_duration_ns": 133726554,
+          "input_vocabulary": [
+            "consent",
+            "legislation"
+          ]
+        },
+        "error": "input does not affect the predicate: consent"
+      },
+      {
+        "candidate": {
+          "name": "screen_consent_legislation_exception",
+          "meaning": "true means disclosure is permitted under consent or legislative authority",
+          "inputs": [
+            "consent",
+            "legislation"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "consent",
+                "value": true
+              },
+              {
+                "input": "legislation",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "consent",
+                "value": false
+              },
+              {
+                "input": "legislation",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "Does not model the definition of 'small business operator' or 'personal information'",
+            "Does not model the conditions under which legislation authorizes disclosure",
+            "Does not model the relationship between the disclosure and the small business operator"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2061.77,
+          "prompt_sha256": "09db25bada73b7c00d70a381718ddb96654073220fb11ddc6372d00955a6bae6",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 581,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 154,
+          "load_duration_ns": 138848050,
+          "input_vocabulary": [
+            "consent",
+            "legislation"
+          ]
+        },
+        "error": "input does not affect the predicate: consent"
+      }
+    ],
+    "6D_8": [
+      {
+        "candidate": {
+          "name": "screen_collection_exception",
+          "meaning": "true means the collection is allowed under the exception",
+          "inputs": [
+            "benefit",
+            "consent",
+            "legislation"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "consent",
+                "value": true
+              },
+              {
+                "input": "legislation",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "benefit",
+                "value": true
+              },
+              {
+                "input": "consent",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "benefit",
+                "value": true
+              },
+              {
+                "input": "legislation",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L5, L6",
+          "limitations": [
+            "does not model the specific context of 'another individual' or 'from someone else'",
+            "does not model the requirement that the collection must be for a benefit, service, or advantage",
+            "does not model the exclusions in L1"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1917.87,
+          "prompt_sha256": "03360c490c13e60c43ebbf019bf4c4acad3f3d7dd7289168bf07b2435c090ede",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 630,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 179,
+          "load_duration_ns": 130195625,
+          "input_vocabulary": [
+            "benefit",
+            "consent",
+            "legislation"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "consent"
+                  },
+                  {
+                    "var": "legislation"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "benefit"
+                  },
+                  {
+                    "var": "consent"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "benefit"
+                  },
+                  {
+                    "var": "legislation"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 370,
+            "end": 481,
+            "sha256": "2ea473569c00d0f672cbcc8ec0f806589b3c12d8fae46ab4ee86819517f427c0",
+            "truth_table_rows": 8,
+            "true_rows": 4,
+            "line_ids": [
+              "L5",
+              "L6"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_collection_exception (arg_benefit arg_consent arg_legislation : Bool) : Bool :=\n  ((arg_consent && arg_legislation) || (arg_benefit && arg_consent) || (arg_benefit && arg_legislation))\ntheorem candidate_screen_collection_exception_has_true_case : candidate_screen_collection_exception false true true = true := by decide\ntheorem candidate_screen_collection_exception_has_false_case : candidate_screen_collection_exception false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 8,
+          "disagreements": 1,
+          "witnesses": [
+            {
+              "inputs": {
+                "benefit": false,
+                "consent": true,
+                "legislation": true
+              },
+              "draft": true,
+              "reference": false
+            }
+          ]
+        }
+      },
+      {
+        "candidate": {
+          "name": "screen_collection_exception",
+          "meaning": "true means the collection is allowed under the exception",
+          "inputs": [
+            "benefit",
+            "consent",
+            "legislation"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "consent",
+                "value": true
+              },
+              {
+                "input": "legislation",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "benefit",
+                "value": true
+              },
+              {
+                "input": "consent",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "benefit",
+                "value": true
+              },
+              {
+                "input": "legislation",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L5, L6",
+          "limitations": [
+            "does not model the specific context of 'another individual' or 'from someone else'",
+            "does not model the requirement that the collection must be for a benefit, service, or advantage",
+            "does not model the exclusions in L1"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1827.06,
+          "prompt_sha256": "03360c490c13e60c43ebbf019bf4c4acad3f3d7dd7289168bf07b2435c090ede",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 630,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 179,
+          "load_duration_ns": 130466339,
+          "input_vocabulary": [
+            "benefit",
+            "consent",
+            "legislation"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "consent"
+                  },
+                  {
+                    "var": "legislation"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "benefit"
+                  },
+                  {
+                    "var": "consent"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "benefit"
+                  },
+                  {
+                    "var": "legislation"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 370,
+            "end": 481,
+            "sha256": "2ea473569c00d0f672cbcc8ec0f806589b3c12d8fae46ab4ee86819517f427c0",
+            "truth_table_rows": 8,
+            "true_rows": 4,
+            "line_ids": [
+              "L5",
+              "L6"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_collection_exception (arg_benefit arg_consent arg_legislation : Bool) : Bool :=\n  ((arg_consent && arg_legislation) || (arg_benefit && arg_consent) || (arg_benefit && arg_legislation))\ntheorem candidate_screen_collection_exception_has_true_case : candidate_screen_collection_exception false true true = true := by decide\ntheorem candidate_screen_collection_exception_has_false_case : candidate_screen_collection_exception false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 8,
+          "disagreements": 1,
+          "witnesses": [
+            {
+              "inputs": {
+                "benefit": false,
+                "consent": true,
+                "legislation": true
+              },
+              "draft": true,
+              "reference": false
+            }
+          ]
+        }
+      }
+    ],
+    "6E_1D": [
+      {
+        "candidate": {
+          "name": "screen_accredited_cdr_route_for_personal_information_not_cdr_data",
+          "meaning": "true means the small business operator is accredited, holds personal information, and the information is not CDR data",
+          "inputs": [
+            "accredited",
+            "personal_information",
+            "cdr_data"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "accredited",
+                "value": true
+              },
+              {
+                "input": "personal_information",
+                "value": true
+              },
+              {
+                "input": "cdr_data",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "Does not model the prescribed modifications or regulatory exceptions",
+            "Does not model the Acts Interpretation Act 1901 references",
+            "Does not model the 'small business operator' entity or its relationship to the Act"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2828.96,
+          "prompt_sha256": "80200b58f83c97ceeba08cfef9aaeceba07a0146c94aad38691ae7e166695d7b",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 486,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 194,
+          "load_duration_ns": 128677309,
+          "input_vocabulary": [
+            "accredited",
+            "personal_information",
+            "cdr_data"
+          ]
+        },
+        "error": "name must be a short lowercase identifier"
+      },
+      {
+        "candidate": {
+          "name": "screen_accredited_cdr_route_for_personal_information_not_cdr_data",
+          "meaning": "true means the small business operator is accredited, holds personal information, and the information is not CDR data",
+          "inputs": [
+            "accredited",
+            "personal_information",
+            "cdr_data"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "accredited",
+                "value": true
+              },
+              {
+                "input": "personal_information",
+                "value": true
+              },
+              {
+                "input": "cdr_data",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "Does not model the prescribed modifications or regulatory exceptions",
+            "Does not model the Acts Interpretation Act 1901 references",
+            "Does not model the 'small business operator' entity or its relationship to the Act"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1959.24,
+          "prompt_sha256": "d81ead8d33dcf86a9bacfa7c7703a0d0110157edc7b2927f23134304ae786bf8",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 662,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 186,
+          "load_duration_ns": 132331250,
+          "input_vocabulary": [
+            "accredited",
+            "personal_information",
+            "cdr_data"
+          ]
+        },
+        "error": "name must be a short lowercase identifier"
+      }
+    ]
+  }
+}

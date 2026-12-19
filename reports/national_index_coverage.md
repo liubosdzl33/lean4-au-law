@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-57 indexed versions and 82 supplementary Lean files.
+57 indexed versions and 83 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -65,7 +65,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [National Disability Insurance Scheme Act 2013](https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub) | Commonwealth | C2026C00517 | source-linked | 0 |
 | [National Health Act 1953](https://www.legislation.gov.au/C1953A00095/2026-12-03/2026-12-03/text/original/epub) | Commonwealth | C2026C00540 | selected model | 0 |
 | [Ombudsman Act 1976](https://www.legislation.gov.au/C2004A01611/2026-10-17/2026-10-17/text/original/epub) | Commonwealth | C2026C00475 | selected model | 0 |
-| [Privacy Act 1988](https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub) | Commonwealth | C2026C00555 | source-linked | 0 |
+| [Privacy Act 1988](https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub) | Commonwealth | C2026C00555 | source-linked | 1 |
 | [Public Governance, Performance and Accountability Act 2013](https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | C2026C00499 | selected model | 0 |
 | [Public Governance, Performance and Accountability Rule 2014](https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | F2026C01353 | selected model | 0 |
 | [Social Security Act 1991](https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00519 | source-linked | 1 |

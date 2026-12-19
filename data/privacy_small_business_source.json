@@ -1,0 +1,39 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "source_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/PrivacySmallBusiness.lean",
+  "extractor_version": 5,
+  "sections": {
+    "6C": {
+      "provision_key": "v3:28047d0264d4c39681d419a4a8989705e0b8e117358eb6bcf86d144fcc38acc8",
+      "locator": "Part II — Interpretation / Division 1 — General definitions / section 6C Organisations",
+      "sha256": "e4de82986e54114fbee14c9bf917e77ae775b01e5b182ea5090f1a597856709c"
+    },
+    "6D": {
+      "provision_key": "v3:608c82b2cd508b5a15a5ec36c27b077e2f66da461a0c948cd1ae98976f8de9c3",
+      "locator": "Part II — Interpretation / Division 1 — General definitions / section 6D Small business and small business operators",
+      "sha256": "bb6b3518abd221055a14aed027f7336518ae8e9718db4a652cb0288698ae236e"
+    },
+    "6DA": {
+      "provision_key": "v3:26aa37cd521e5ac93d1d44c3735d8b90316e04b90e3fd99dbef0bf4abe2364ae",
+      "locator": "Part II — Interpretation / Division 1 — General definitions / section 6DA What is the annual turnover of a business?",
+      "sha256": "638caeb30cfc4aa469e0d62b297d494cd270fe08f690c05bb8de5ea75ca1ce71"
+    },
+    "6E": {
+      "provision_key": "v3:1354ba5c7ec0f9f57bba128a835113b286cfe622574dc408397c8a43ba0f3115",
+      "locator": "Part II — Interpretation / Division 1 — General definitions / section 6E Small business operator treated as organisation",
+      "sha256": "60cc15303a6acefc1bff18dab0f40e3af25074d38cabebe4116a81ecc6302950"
+    },
+    "6EA": {
+      "provision_key": "v3:f0eb30fce95e994778c2f3013b2f0b703faa7e771b76550f2e83514e99bdd602",
+      "locator": "Part II — Interpretation / Division 1 — General definitions / section 6EA Small business operators choosing to be treated as organisations",
+      "sha256": "bbd183581bde600e2d502d8dc76a5e46cb45bb4c664ef7d51b40b793687489b0"
+    }
+  },
+  "annualisation_formula": {
+    "image_sha256": "df87f69be321cb55e04e7aa45a59101395abf117cce151a98300a231e9083748",
+    "alt_sha256": "088c27d764d6fe6e487e4e00e53aa6e40dfe8d629615b130e0e6b5bffacb03c0"
+  }
+}

@@ -488,6 +488,10 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem waDoesNotUseMaintenanceGround');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem waDoesNotUseMaintenanceGround/).waitFor();
+  await page.goto(base + '#/laws/privacy-act-1988%3AC2026C00555');
+  await modelLink(page, 'Small business').click();
+  await page.locator('.source-line').getByText(/def smallBusinessFromYears/).waitFor();
+  assert.equal(await page.locator('.source-tabs').getByRole('link', { name: /Privacy small business scope/ }).innerText(), 'Small business');
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   await page.locator('.supplementary-models .text-link, .source-tabs a').and(page.getByRole('link', { name: /Unsolicited agreements/ })).click();
   await page.locator('.source-line').getByText(/def unsolicited/).waitFor();

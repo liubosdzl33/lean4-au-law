@@ -654,5 +654,13 @@
     "model_path": "LeanAuLaw/Commonwealth/FamilyDivorce.lean",
     "label": "Family divorce and nullity",
     "short_label": "Divorce"
+  },
+  {
+    "source_key": "privacy-act-1988",
+    "version_id": "C2026C00555",
+    "source_pins": "data/privacy_small_business_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/PrivacySmallBusiness.lean",
+    "label": "Privacy small business scope",
+    "short_label": "Small business"
   }
 ]

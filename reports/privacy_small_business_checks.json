@@ -1,0 +1,20 @@
+{
+  "model_sha256": "1cec30f2a75b4f397c066965a397c940f5063ad14932981d76082e3619b57c24",
+  "interaction_sha256": "2673d474fc2085d431cf66377f9ce51e290739d7a4aca338f16bb7c675c3af13",
+  "pins_sha256": "be51b109fd75a4281df2376f55251de4792dd8b17a42253651ef1fa880cc0540",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "checks": {
+    "turnover-year": 32,
+    "annualisation": 72,
+    "annualised-year-selection": 288,
+    "activity-exceptions": 1536,
+    "operator": 384,
+    "mixed-activities": 1,
+    "scoped-organisation": 4096,
+    "organisation": 64,
+    "registered-choice": 4,
+    "scope-access-interaction": 1024
+  },
+  "total": 7501,
+  "limits": "Finite supplied-finding cases. Does not establish all statutory coverage or legal equivalence."
+}

@@ -830,6 +830,14 @@ jobs:
           python3 -m tools.compare_family_divorce_drafts --check --verify-lean
           python3 -m tools.refine_family_divorce_drafts --check --verify-lean
           lake env lean examples/FamilyDivorce.lean
+      - name: Check privacy small business scope
+        run: |
+          python3 -m tools.verify_privacy_small_business_source
+          python3 -m tools.check_privacy_small_business --check --verify-lean
+          python3 -m tools.draft_privacy_small_business --check --verify-lean
+          python3 -m tools.compare_privacy_small_business_drafts --check --verify-lean
+          python3 -m tools.refine_privacy_small_business_drafts --check --verify-lean
+          lake env lean examples/PrivacySmallBusiness.lean
       - name: Check tax effective life
         run: |
           python3 -m tools.check_tax_effective_life --check --verify-lean

@@ -48,3 +48,13 @@ records 37 calls and 8,579 generated tokens, including the earlier pilot.
 The [segment coverage](../reports/fair_work_schedule_3_clause_full_coverage.json)
 counts extracted segments. Each proposal covers one condition and remains
 unreviewed. A successful pass does not establish complete clause coverage.
+
+## Completed Schedule 1 drafting pass
+
+The [local checkpoint](../reports/fair_work_schedule_1_clause_local_full_campaign.jsonl)
+contains 142 source-bound proposals after the retry pass. The
+[usage summary](../reports/fair_work_schedule_1_clause_full_summary.json)
+records 174 calls and 32,377 generated tokens, including pilot and failed
+attempts. The [coverage report](../reports/fair_work_schedule_1_clause_full_coverage.json)
+counts extracted segments. All final proposals passed generated Lean syntax
+checks and remain unreviewed.

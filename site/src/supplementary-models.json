@@ -930,6 +930,14 @@
   {
     "source_key": "fair-work-act-2009",
     "version_id": "C2026C00355",
+    "source_pins": "data/fair_work_entitlement_transitions_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FairWorkEntitlementTransitions.lean",
+    "label": "Fair Work entitlement transitions",
+    "short_label": "Entitlement transitions"
+  },
+  {
+    "source_key": "fair-work-act-2009",
+    "version_id": "C2026C00355",
     "source_pins": "data/fair_work_default_fund_source.json",
     "model_path": "LeanAuLaw/Commonwealth/FairWorkDefaultFundTransitions.lean",
     "label": "Fair Work default fund transitions",

@@ -60,6 +60,11 @@ The checks use supplied proceeding status and do not decide agreement merits.
 They also cover clauses 73–77, including pending declarations and
 authorisations and separate timing requirements for agreement variations.
 
+The [entitlement transition checks](fair_work_entitlement_transition_checks.json)
+cover clauses 87–90. The model separates continuation of a deduction
+authorisation from the exception protecting rights in specified proceedings.
+It also checks the parental-leave notice delay and waiver exclusions.
+
 ## FOI secrecy and requester access
 
 The [section 38 checks](foi_secrecy_schedule_checks.json) cover the indexed

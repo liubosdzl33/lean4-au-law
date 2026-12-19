@@ -3,6 +3,9 @@ name: Lean and Python checks
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
   pull_request:
     branches: [main]
   workflow_dispatch:

@@ -53,3 +53,11 @@ checks the office's employment and delegation rules alongside the
 authority's rules. It records expected overlaps and supplied assumptions.
 The [draft comparisons](../reports/qld_employing_office_comparisons.json)
 are separate from these interaction checks.
+
+The [Queensland legal proceedings interaction report](../reports/qld_legal_proceedings_conflicts.json)
+checks notice, marked reports, filing caps, diligence and the document
+exception. Signature evidence can coexist with the appointment presumption.
+The [draft comparisons](../reports/qld_legal_proceedings_comparisons.json)
+record local model disagreements separately. Reproduce the checks with
+`python3 -m tools.check_qld_legal_proceedings_conflicts --check --verify-lean`
+after building Lean.

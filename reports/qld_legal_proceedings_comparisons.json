@@ -1,0 +1,215 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "9d8788114c49e220650f12cf3b9334e7a48191a95189736178c1e43286afe241",
+  "lean_sha256": "4c2b3e30559604c93cd5e6e34721d9df5c3cdb9edcb91387f24f8d75ea5eed11",
+  "usage": {
+    "attempts": 18,
+    "missing_usage": 0,
+    "prompt_tokens": 10501,
+    "generated_tokens": 4192,
+    "model_elapsed_ms": 56584.27
+  },
+  "comparisons": [
+    {
+      "section": "502",
+      "status": "unreviewed",
+      "assumptions": "Notice is reasonable notice by a party requiring proof of the appointment.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "503",
+      "status": "unreviewed",
+      "assumptions": "One signature purports to be that of at most one listed officer.",
+      "assignments": 4,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "signature_purporting_to_be_chief_execut_fc66677f": false,
+            "signature_purporting_to_be_chairperson": false,
+            "signature_purporting_to_be_authorised_person": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "signature_purporting_to_be_chief_execut_fc66677f": false,
+            "signature_purporting_to_be_chairperson": true,
+            "signature_purporting_to_be_authorised_person": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "signature_purporting_to_be_chief_execut_fc66677f": true,
+            "signature_purporting_to_be_chairperson": false,
+            "signature_purporting_to_be_authorised_person": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "504",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "505",
+      "status": "unreviewed",
+      "assumptions": "The complaint starts the proceeding and the statement concerns the day of knowledge.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "506",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "507",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "508",
+      "status": "unreviewed",
+      "assumptions": "A signed certificate purports to be signed for the authority; the stated matter concerns a bond held or not held.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "509",
+      "status": "unreviewed",
+      "assumptions": "Each present indication meets its statutory description. The tribunal is making a relevant decision. The screen asks whether any listed indication may be considered.",
+      "assignments": 32,
+      "differences": 30,
+      "counterexamples": [
+        {
+          "findings": {
+            "rent_not_paid": false,
+            "uncollected_mail": false,
+            "reports_from_others": false,
+            "household_goods_absent": false,
+            "notice_not_responded": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "rent_not_paid": false,
+            "uncollected_mail": false,
+            "reports_from_others": false,
+            "household_goods_absent": true,
+            "notice_not_responded": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "rent_not_paid": false,
+            "uncollected_mail": false,
+            "reports_from_others": false,
+            "household_goods_absent": true,
+            "notice_not_responded": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "rent_not_paid": false,
+            "uncollected_mail": false,
+            "reports_from_others": true,
+            "household_goods_absent": false,
+            "notice_not_responded": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "rent_not_paid": false,
+            "uncollected_mail": false,
+            "reports_from_others": true,
+            "household_goods_absent": false,
+            "notice_not_responded": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "rent_not_paid": false,
+            "uncollected_mail": false,
+            "reports_from_others": true,
+            "household_goods_absent": true,
+            "notice_not_responded": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "rent_not_paid": false,
+            "uncollected_mail": false,
+            "reports_from_others": true,
+            "household_goods_absent": true,
+            "notice_not_responded": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "rent_not_paid": false,
+            "uncollected_mail": true,
+            "reports_from_others": false,
+            "household_goods_absent": false,
+            "notice_not_responded": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "510",
+      "status": "unreviewed",
+      "assumptions": "The offence and knowledge date exist. Flags denote filing within the respective periods. A filing within one year is within two years.",
+      "assignments": 6,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "511",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "512",
+      "status": "unreviewed",
+      "assumptions": "Compare the draft's scoped-act finding only. Actual authority represents the combined authority flag. Attribution and diligence are outside this draft.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "514",
+      "status": "unreviewed",
+      "assumptions": "Disclosure occurs when giving the document and meets the best-ability test. Correct information is reasonably obtainable.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

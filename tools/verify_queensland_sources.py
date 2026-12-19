@@ -719,6 +719,17 @@ _governance["headings"].update({
 _office_sections = list(map(str, range(491, 502)))
 _governance["pairs"].extend(zip(_office_sections, _office_sections[1:]))
 
+_governance["headings"].update({
+    "502": "Appointments and authority", "503": "Signatures", "504": "Other evidentiary aids",
+    "505": "Statement of complainant’s knowledge", "506": "Condition reports for residential tenancy",
+    "507": "Condition report for rooming accommodation", "508": "Rental bonds",
+    "509": "Indications a resident has abandoned a room", "510": "Summary offences",
+    "511": "Attempts to commit offences", "512": "Responsibility for act or omission of representative",
+    "514": "False or misleading documents", "515": "Authority may provide addresses to tribunal",
+})
+_proceedings_sections = [*map(str, range(501, 513)), "514", "515"]
+_governance["pairs"].extend(zip(_proceedings_sections, _proceedings_sections[1:]))
+
 
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)

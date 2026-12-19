@@ -831,3 +831,5 @@ import LeanAuLaw.Queensland.AuthorityGovernance
 import LeanAuLaw.Queensland.AuthorityAdministration
 
 import LeanAuLaw.Queensland.EmployingOffice
+
+import LeanAuLaw.Queensland.LegalProceedings

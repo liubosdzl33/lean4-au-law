@@ -70,3 +70,42 @@ file timestamps and may need regeneration on the destination. Review
 unreviewed drafts before promotion. Avoid copying SSH keys or credentials.
 
 See [continuous queue operations](CONTINUOUS_QUEUE.md) for worker recovery.
+
+## Connect the GPU PC step by step
+
+On the Ubuntu PC, run
+
+```sh
+sudo apt update
+sudo apt install openssh-server
+sudo systemctl enable --now ssh
+whoami
+hostname -I
+sudo ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+nvidia-smi
+```
+
+On the primary machine, substitute the PC's username and private IP below.
+Use a shared LAN or authenticated VPN. If the machines cannot reach one
+another, establish the private route first. Compare the fingerprint displayed
+on first connection with the one shown directly on the PC.
+
+```sh
+ssh -i ~/.ssh/lean-au-law-law-gpu-pc USER@PC_IP
+ssh-copy-id -i ~/.ssh/lean-au-law-law-gpu-pc.pub USER@PC_IP
+python3 tools/inspect_remote_worker.py USER@PC_IP --identity ~/.ssh/lean-au-law-law-gpu-pc
+```
+
+The first two commands can require the PC account password. If password login
+is disabled, install the primary's public key in the PC account's
+`~/.ssh/authorized_keys` through a trusted local session instead. Never copy
+the private key. The probe requires an already verified host key.
+
+On the PC install Ollama, Python, Git, Poppler and the pinned Lean toolchain
+as described in [the GPU guide](SECOND_GPU_WORKER.md). Run
+`ollama pull qwen3:8b` and verify `ollama ps` during a test request.
+The worker uses its own local Ollama service, keeping the model resident.
+Follow the GPU guide's source ownership and checkpoint handoff before starting
+a second campaign. The existing campaign runner covers pinned Commonwealth
+sources; Queensland drafting uses a separate runner. No automatic SSH dispatch
+or checkpoint sync is configured.

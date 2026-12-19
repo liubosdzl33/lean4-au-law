@@ -869,3 +869,36 @@ python3 tools/draft_queensland.py --source tenancies --employing-office --check
 python3 -m tools.compare_queensland_employing_office --check --verify-lean
 python3 -m tools.check_qld_employing_office_conflicts --check --verify-lean
 ```
+
+## Residential Tenancies Legal Proceedings
+
+[LegalProceedings.lean](../LeanAuLaw/Queensland/LegalProceedings.lean)
+models selected effects of sections 501–512 and 514 of the pinned
+17 August 2026 reprint. The [section pins](../data/qld_legal_proceedings_source.json)
+bind the model to the official PDF. Evidence is distinguished from conclusive
+proof. The model includes reasonable notice, signed and marked condition
+reports, abandonment indications, filing periods, attempts, representative
+attribution and the false-document exception. Reasonableness, knowledge,
+authority and calendar comparisons are supplied findings. Other admissibility
+rules and the Criminal Code's attempt test are outside this model.
+
+Twelve local Qwen3 8B jobs took 18 attempts, using 10,501 prompt tokens and
+4,192 generated tokens over 56.58 seconds of model-call time. Three jobs
+failed validation and the section 511 draft lacked comparable findings.
+The [restricted comparisons](../reports/qld_legal_proceedings_comparisons.json)
+record 33 differences in 72 assignments. Most concern the section 509
+draft's requirement that all indications be present. Section 503 also
+requires all three signature roles in the draft. The comparisons use the
+assumptions recorded per section. Drafts remain unapproved.
+
+The [interaction report](../reports/qld_legal_proceedings_conflicts.json)
+checks six selected scenarios across 116 assignments. Signature evidence
+and the appointment presumption can coexist. The report does not establish
+the absence of other legal conflicts.
+
+```sh
+python3 -m tools.verify_qld_legal_proceedings
+python3 tools/draft_queensland.py --source tenancies --proceedings --check
+python3 -m tools.compare_queensland_legal_proceedings --check --verify-lean
+python3 -m tools.check_qld_legal_proceedings_conflicts --check --verify-lean
+```

@@ -1,0 +1,61 @@
+{
+  "limits": "Selected supplied facts only. Overlap does not establish a conflict in legislation.",
+  "model_sha256": "4c2b3e30559604c93cd5e6e34721d9df5c3cdb9edcb91387f24f8d75ea5eed11",
+  "source_pins_sha256": "9af14d640db07c9622d52b4f5b969093497fcdfe7a7dfa734c6cc7f3ee4afcc9",
+  "scenarios": [
+    {
+      "scenario": "notice_and_presumption",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Reasonable notice requiring proof removes the presumption."
+    },
+    {
+      "scenario": "marked_report_disagreement",
+      "assignments": 64,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "A signed report's disputed marked content is outside this evidentiary rule."
+    },
+    {
+      "scenario": "time_cap",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "With the one-year route unavailable, the knowledge route is capped at two years."
+    },
+    {
+      "scenario": "diligence_and_attribution",
+      "assignments": 32,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Proof of inability to prevent with reasonable diligence defeats attribution."
+    },
+    {
+      "scenario": "document_exception",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "The statutory exception excludes the screened offence."
+    },
+    {
+      "scenario": "evidence_and_presumption",
+      "assignments": 8,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "proceeding": true,
+          "notice": false,
+          "purports": true
+        }
+      ],
+      "interpretation": "A signature may be evidence alongside the appointment presumption. These are distinct effects."
+    }
+  ]
+}

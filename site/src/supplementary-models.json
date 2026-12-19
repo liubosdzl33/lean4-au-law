@@ -726,5 +726,13 @@
     "model_path": "LeanAuLaw/Queensland/EmployingOffice.lean",
     "label": "Residential tenancies employing office",
     "short_label": "Employing office"
+  },
+  {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_pins": "data/qld_legal_proceedings_source.json",
+    "model_path": "LeanAuLaw/Queensland/LegalProceedings.lean",
+    "label": "Residential tenancies legal proceedings",
+    "short_label": "Proceedings"
   }
 ]

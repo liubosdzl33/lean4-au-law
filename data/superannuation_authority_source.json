@@ -1,0 +1,28 @@
+{
+  "source_key": "superannuation-guarantee-administration-act-1992",
+  "version_id": "C2026C00272",
+  "source_sha256": "0f4b17c8d3276fe07c3e01c1f708be7908e35838ebea2110f68445c17c7ca321",
+  "source_url": "https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf",
+  "model_path": "LeanAuLaw/Commonwealth/SuperannuationAuthority.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "5A": {
+      "locator": "PDF line 470, section 5A Application of Act to Commonwealth authorities",
+      "provision_key": "v3:019c1f3f8b13e1d8db5598f4bac952dfda43e69f51030fc8da26f257936763c8",
+      "text": "5A Application of Act to Commonwealth authorities\n(1) In this section:\nCommonwealth authority means an authority or body that is\nestablished by or under a law of the Commonwealth.\n(2) If:\n(a) a law, or a provision of a law, passed before the\ncommencement of this section purports to exempt a\nCommonwealth authority from liability to pay:\n(i) taxes under the laws of the Commonwealth; or\n(ii) certain taxes under the laws of the Commonwealth; and\n(b) apart from this subsection, the exemption would apply to\nsuperannuation guarantee charge;\nthat law or provision is taken not to have exempted, or not to\nexempt, that authority from liability to pay the charge.\n(3) If:\n(a) a law, or a provision of a law, passed after the\ncommencement of this section purports to exempt a\nCommonwealth authority from liability to pay:\n(i) taxes under the laws of the Commonwealth; or\n(ii) certain taxes under the laws of the Commonwealth; and\n(b) apart from this subsection, the exemption would apply to\nsuperannuation guarantee charge;\nthe law or provision is not taken to have exempted, or to exempt,\nthe authority from liability to pay the charge unless the law or\nprovision expressly exempts the authority from liability to pay the\ncharge.\nPreliminary Part 1",
+      "text_sha256": "9667daaa7c024bf661e361247a0b0ba0b8729480ff03079f3dfa9993edc28bf6"
+    },
+    "5B": {
+      "locator": "PDF line 513, section 5B Jurisdiction etc. of the Fair Work Commission not affected",
+      "provision_key": "v3:cbff1b5ccb9583d499d1aa1c63f83bbf5f17ea4b6c6245d791f2a609607823d6",
+      "text": "5B Jurisdiction etc. of the Fair Work Commission not affected\n(1) To avoid doubt, but subject to subsection (2), nothing in this Act\n(other than Part 3A) or in the Superannuation Guarantee Charge\nAct 1992 affects:\n(a) the jurisdiction, functions or powers of the Fair Work\nCommission; or\n(b) the operation of the Fair Work Act 2009, the Fair Work\n(Registered Organisations) Act 2009, or the Fair Work\n(Transitional Provisions and Consequential Amendments)\nAct 2009 in any other way.\n(2) Subsection (1) does not apply to any express reference in the Fair\nWork Act 2009, the Fair Work (Registered Organisations) Act\n2009, or the Fair Work (Transitional Provisions and\nConsequential Amendments) Act 2009 to this Act or to the\nSuperannuation Guarantee Charge Act 1992.",
+      "text_sha256": "44b95942cc4605a3df781f1d4bf09c8ca5a4cda6ab6449aacd0a1f7c00735688"
+    },
+    "5C": {
+      "locator": "PDF line 529, section 5C Application of the Criminal Code",
+      "provision_key": "v3:212c3949a081f37658f55d7422dd1a6e7412d39cf83fff1f390825758440054c",
+      "text": "5C Application of the Criminal Code\nChapter 2 of the Criminal Code applies to all offences against this\nAct.\nNote: Chapter 2 of the Criminal Code sets out the general principles of\ncriminal responsibility.\nSuperannuation Guarantee (Administration) Act 1992 5\nPart 2 Explanation of terms used in the Act",
+      "text_sha256": "b061507b3cfb2587093afff00237f498e91865197f6d9592906c98e7d725dbf2"
+    }
+  }
+}

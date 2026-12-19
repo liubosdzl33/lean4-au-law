@@ -19,8 +19,10 @@ review, with no established legal contradictions.
 The [Boolean quality audit](draft_boolean_quality.json) also flags 3,056
 drafts with duplicate or subsumed clauses. The [pilot review notes](initial_pilot_review_notes.md)
 record examples where the local model's review missed a source condition.
-The source-bound commencement models cover selected provisions of the
-Marriage Act and Social Security (Administration) Act only.
+The [commencement models](../LeanAuLaw/Commonwealth/MarriageCommencement.lean)
+and [Social Security model](../LeanAuLaw/Commonwealth/SocialSecurityAdministrationCommencement.lean)
+cover selected provisions. The [aged care and superannuation guide](../docs/AGED_CARE_AND_SUPERANNUATION.md)
+describes additional source-bound models and their assumptions.
 
 The [GST adjustments report](gst_adjustments_conflicts.md) checks adjustment directions, bad debts and transitions.
 The [GST returns and payments report](gst_returns_payments_conflicts.md) checks deadlines and refund routes.

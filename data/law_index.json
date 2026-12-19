@@ -98,9 +98,9 @@
     "date": "2026-10-31",
     "official_url": "https://www.legislation.gov.au/C2024A00104/2026-10-31/2026-10-31/text/original/epub",
     "register_url": "https://www.legislation.gov.au/C2024A00104/2026-10-31/2026-10-31/text/original/epub",
-    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAgedCareAct2024.lean",
+    "model_path": "LeanAuLaw/Commonwealth/AgedCareDelivery.lean",
     "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAgedCareAct2024.lean",
-    "status": "Source structure and unreviewed pilots",
+    "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/aged-care-act-2024-C2026C00490.json"
   },
   {
@@ -657,9 +657,9 @@
     "date": "2026-07-01",
     "official_url": "https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf",
     "register_url": "https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf",
-    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSuperannuationGuaranteeAdministrationAct1992.lean",
+    "model_path": "LeanAuLaw/Commonwealth/SuperannuationAuthority.lean",
     "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSuperannuationGuaranteeAdministrationAct1992.lean",
-    "status": "Source structure and unreviewed pilots",
+    "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json"
   },
   {

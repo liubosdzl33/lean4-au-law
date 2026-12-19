@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check source bindings and Lean proofs for selected commencement models."""
+"""Check source bindings and Lean proofs for selected preliminary models."""
 import argparse
 import json
 import subprocess
@@ -12,6 +12,12 @@ PINS = (
     ("data/social_security_admin_commencement_source.json",
      "data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json"),
     ("data/marriage_commencement_source.json", "data/campaign_manifests/marriage-act-1961-C2026C00129.json"),
+    ("data/aged_care_preliminary_source.json", "data/campaign_manifests/aged-care-act-2024-C2026C00490.json"),
+    ("data/superannuation_preliminary_source.json",
+     "data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json"),
+    ("data/aged_care_delivery_source.json", "data/campaign_manifests/aged-care-act-2024-C2026C00490.json"),
+    ("data/superannuation_authority_source.json",
+     "data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json"),
 )
 
 
@@ -21,26 +27,31 @@ def check_pin(pin_path, manifest, *, verify_source=False, verify_lean=False):
     if (source["sha256"] != pin["source_sha256"] or source["url"] != pin["source_url"]
             or pin["extractor"] != "commonwealth-provisions-v5"):
         raise ValueError("source pin differs")
-    section = pin["sections"]["2"]
-    if hash_text(section["text"]) != section["text_sha256"]:
-        raise ValueError("section text hash differs")
-    if verify_source:
-        matches = [p for p in load_provisions(source) if p["provision_key"] == section["provision_key"]]
-        if (len(matches) != 1 or matches[0]["label"] != "2" or matches[0]["locator"] != section["locator"]
-                or matches[0]["text"] != section["text"]):
-            raise ValueError("section differs from pinned source")
+    provisions = {p["provision_key"]: p for p in load_provisions(source)} if verify_source else {}
+    if not pin["sections"]:
+        raise ValueError("no sections bound")
+    for label, section in pin["sections"].items():
+        if hash_text(section["text"]) != section["text_sha256"]:
+            raise ValueError("section text hash differs")
+        if verify_source:
+            match = provisions.get(section["provision_key"])
+            if (not match or match["label"] != label or match["locator"] != section["locator"]
+                    or match["text"] != section["text"]):
+                raise ValueError("section differs from pinned source")
     model = (ROOT / pin["model_path"]).resolve()
     if not model.is_relative_to(ROOT) or any(v not in model.read_text() for v in (pin["version_id"], pin["source_sha256"])):
         raise ValueError("Lean model source annotation differs")
     if verify_lean:
-        subprocess.run(["lean", str(model)], cwd=ROOT, check=True, timeout=60)
+        subprocess.run(["lake", "env", "lean", str(model)], cwd=ROOT, check=True, timeout=60)
     return pin["source_key"]
 
 
 def check(*, verify_source=False, verify_lean=False):
+    if verify_lean:
+        subprocess.run(["lake", "build", "LeanAuLaw.Commonwealth.PreliminaryCrown"], cwd=ROOT, check=True, timeout=120)
     for pin, manifest in PINS:
         check_pin(pin, manifest, verify_source=verify_source, verify_lean=verify_lean)
-    print(f"PASS: {len(PINS)} commencement model source bindings")
+    print(f"PASS: {len(PINS)} preliminary model source bindings")
 
 
 def main():

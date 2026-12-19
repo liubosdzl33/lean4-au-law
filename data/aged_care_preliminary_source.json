@@ -1,0 +1,22 @@
+{
+  "source_key": "aged-care-act-2024",
+  "version_id": "C2026C00490",
+  "source_sha256": "1a3b1177b780a4e75c3602c5672a0fec780fcdc1633e4159d631f070225b4ad4",
+  "source_url": "https://www.legislation.gov.au/C2024A00104/2026-10-31/2026-10-31/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/AgedCarePreliminary.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "2": {
+      "locator": "Chapter 1 — Introduction / Part 1 — Preliminary / section 2 Commencement",
+      "provision_key": "v3:1a7bf9efa1eb80229e6d8b24561e3655bc24a63b1e843b7fbdf51db5f1c44b15",
+      "text": "2 Commencement\n(1) Each provision of this Act specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.\nCommencement information\nColumn 1\nColumn 2\nColumn 3\nProvisions\nCommencement\nDate/Details\n1. The whole of this Act\nA single day to be fixed by Proclamation.\nHowever, if the commencement of the provisions is not fixed by Proclamation before 1 July 2025, the provisions commence on 1 July 2025.\n1 November 2025\n(F2025N00516)\nNote: This table relates only to the provisions of this Act as originally enacted. It will not be amended to deal with any later amendments of this Act.\n(2) Any information in column 3 of the table is not part of this Act. Information may be inserted in this column, or information in it may be edited, in any published version of this Act.",
+      "text_sha256": "dc659c6d0c0bbad1eb933ef721e56aa40fc4d585ffd0d5f03b4d7bf3bb002584"
+    },
+    "3": {
+      "locator": "Chapter 1 — Introduction / Part 1 — Preliminary / section 3 Act binds the Crown",
+      "provision_key": "v3:8e5653ae785e08cc670ed353a5906f96e8d7f6a596c3bd798b33ba90c1cd11a1",
+      "text": "3 Act binds the Crown\n(1) This Act binds the Crown in each of its capacities.\n(2) This Act does not make the Crown liable to be prosecuted for an offence.",
+      "text_sha256": "944d1349f20d82c29cd9be203e58738832617b92476391b67252e731a51d1a69"
+    }
+  }
+}

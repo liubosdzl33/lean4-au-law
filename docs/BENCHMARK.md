@@ -315,3 +315,30 @@ python3 -m tools.summarize_local_matrix --check
 python3 -m tools.summarize_luna_benchmark --check
 python3 -m tools.summarize_strata_benchmark --check
 ```
+## Prompt-matched local comparison
+
+The [matched comparison](../reports/matched_ollama_luna_comparison.json)
+uses the same ten source excerpts and prompt hashes for Ollama Qwen3 8B,
+Strata and Luna. The [Ollama checkpoint](../reports/qwen3_8b_luna_matched_benchmark.json)
+records the model tag digest, response, reported token usage and timings.
+The inference lock is shared with the campaign and elapsed time excludes
+waiting for that lock. The tag is observed before and after the run.
+
+The prompt match does not equalize tokenizers, output constraints, server
+settings or CLI overhead. Valid JSON alone cannot establish legal accuracy.
+The earlier [installed-model matrix](../reports/local_model_matrix.json)
+covers 14 tags using the earlier prompt.
+
+Across the ten prompts, Ollama returned 10 schema-valid responses in
+18.62 seconds using 5,738 prompt and 1,590 generated tokens. Strata
+returned 10 in 643.29 seconds using 6,492 prompt and 2,262 generated
+tokens. Luna recorded 108.74 seconds, 198,235 input tokens and 2,635
+output tokens. These measurements have the limitations above.
+
+To reproduce with a resident Ollama model, run
+
+```sh
+python3 -m tools.benchmark_matched_ollama --model qwen3:8b --output /tmp/qwen-matched.json
+python3 -m tools.compare_matched_benchmarks --ollama /tmp/qwen-matched.json --output /tmp/matched-comparison.json
+python3 -m tools.compare_matched_benchmarks --check
+```

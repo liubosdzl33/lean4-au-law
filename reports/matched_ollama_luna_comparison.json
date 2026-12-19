@@ -1,0 +1,249 @@
+{
+  "input_sha256": {
+    "ollama": "10f503335ec1725c89aebb703d8f6f26826f60fa17edb176b6fa6784b97482fb",
+    "strata": "3ee8c698fb46cc260d21026d1619415ca586bed46c0598ca8f9d0732548d3189",
+    "luna": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb"
+  },
+  "sources": [
+    {
+      "key": "acts-interpretation-act-1901",
+      "version": "C2026C00117",
+      "provision": "15AA",
+      "ollama": {
+        "valid_json": true,
+        "prompt_tokens": 353,
+        "generated_tokens": 122,
+        "elapsed_ms": 1415.04
+      },
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 422,
+        "generated_tokens": 201,
+        "elapsed_ms": 56315.93
+      },
+      "luna": {
+        "input_tokens": 19605,
+        "output_tokens": 187,
+        "elapsed_ms": 9354.2
+      }
+    },
+    {
+      "key": "corporations-act-2001",
+      "version": "C2026C00545",
+      "provision": "5A",
+      "ollama": {
+        "valid_json": true,
+        "prompt_tokens": 499,
+        "generated_tokens": 223,
+        "elapsed_ms": 2347.47
+      },
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 573,
+        "generated_tokens": 240,
+        "elapsed_ms": 65303.64
+      },
+      "luna": {
+        "input_tokens": 19759,
+        "output_tokens": 327,
+        "elapsed_ms": 11915.09
+      }
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "version": "F2026C00854",
+      "provision": "1.0.02AA",
+      "ollama": {
+        "valid_json": true,
+        "prompt_tokens": 451,
+        "generated_tokens": 146,
+        "elapsed_ms": 1597.34
+      },
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 526,
+        "generated_tokens": 226,
+        "elapsed_ms": 60410.8
+      },
+      "luna": {
+        "input_tokens": 19703,
+        "output_tokens": 254,
+        "elapsed_ms": 11084.76
+      }
+    },
+    {
+      "key": "fair-work-act-2009",
+      "version": "C2026C00355",
+      "provision": "3",
+      "ollama": {
+        "valid_json": true,
+        "prompt_tokens": 672,
+        "generated_tokens": 128,
+        "elapsed_ms": 1658.65
+      },
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 743,
+        "generated_tokens": 265,
+        "elapsed_ms": 72408.36
+      },
+      "luna": {
+        "input_tokens": 19922,
+        "output_tokens": 255,
+        "elapsed_ms": 11001.25
+      }
+    },
+    {
+      "key": "governor-general-act-1974",
+      "version": "C2026C00257",
+      "provision": "4AA(1)",
+      "ollama": {
+        "valid_json": true,
+        "prompt_tokens": 489,
+        "generated_tokens": 178,
+        "elapsed_ms": 1937.2
+      },
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 564,
+        "generated_tokens": 238,
+        "elapsed_ms": 86168.81
+      },
+      "luna": {
+        "input_tokens": 19735,
+        "output_tokens": 254,
+        "elapsed_ms": 10451.17
+      }
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "version": "C2026C00471",
+      "provision": "6-5",
+      "ollama": {
+        "valid_json": true,
+        "prompt_tokens": 515,
+        "generated_tokens": 163,
+        "elapsed_ms": 2520.77
+      },
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 590,
+        "generated_tokens": 227,
+        "elapsed_ms": 63333.57
+      },
+      "luna": {
+        "input_tokens": 19768,
+        "output_tokens": 303,
+        "elapsed_ms": 10978.36
+      }
+    },
+    {
+      "key": "migration-act-1958",
+      "version": "C2026C00522",
+      "provision": "3A",
+      "ollama": {
+        "valid_json": true,
+        "prompt_tokens": 669,
+        "generated_tokens": 159,
+        "elapsed_ms": 1774.51
+      },
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 749,
+        "generated_tokens": 193,
+        "elapsed_ms": 54961.96
+      },
+      "luna": {
+        "input_tokens": 19921,
+        "output_tokens": 260,
+        "elapsed_ms": 10666.38
+      }
+    },
+    {
+      "key": "migration-regulations-1994",
+      "version": "F2026C01289",
+      "provision": "1.04",
+      "ollama": {
+        "valid_json": true,
+        "prompt_tokens": 648,
+        "generated_tokens": 173,
+        "elapsed_ms": 1968.1
+      },
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 722,
+        "generated_tokens": 236,
+        "elapsed_ms": 65035.72
+      },
+      "luna": {
+        "input_tokens": 19892,
+        "output_tokens": 302,
+        "elapsed_ms": 13095.2
+      }
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "version": "C2026C00517",
+      "provision": "4",
+      "ollama": {
+        "valid_json": true,
+        "prompt_tokens": 1037,
+        "generated_tokens": 128,
+        "elapsed_ms": 1589.18
+      },
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 1126,
+        "generated_tokens": 222,
+        "elapsed_ms": 63087.48
+      },
+      "luna": {
+        "input_tokens": 20269,
+        "output_tokens": 224,
+        "elapsed_ms": 9613.78
+      }
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "version": "F2025C00323",
+      "provision": "5.1",
+      "ollama": {
+        "valid_json": true,
+        "prompt_tokens": 405,
+        "generated_tokens": 170,
+        "elapsed_ms": 1811.09
+      },
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 477,
+        "generated_tokens": 214,
+        "elapsed_ms": 56263.67
+      },
+      "luna": {
+        "input_tokens": 19661,
+        "output_tokens": 269,
+        "elapsed_ms": 10577.12
+      }
+    }
+  ],
+  "totals": {
+    "ollama": {
+      "valid_json": 10,
+      "prompt_tokens": 5738,
+      "generated_tokens": 1590,
+      "elapsed_ms": 18619.35
+    },
+    "strata": {
+      "valid_json": 10,
+      "prompt_tokens": 6492,
+      "generated_tokens": 2262,
+      "elapsed_ms": 643289.94
+    },
+    "luna": {
+      "input_tokens": 198235,
+      "output_tokens": 2635,
+      "elapsed_ms": 108737.31
+    }
+  },
+  "limits": "All ten prompts and source pins match. Tokenizers, output constraints, runtime settings and CLI overhead differ. JSON validity does not establish legal fidelity."
+}

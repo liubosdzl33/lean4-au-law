@@ -1580,6 +1580,16 @@ measures approximately 320 segments per hour and projects a first-pass
 finish around 16:11 AEDT on 20 December. This excludes retries, legal review,
 integration and future sources.
 
+## 20 December, 01:48 AEDT update
+
+The [snapshot](../reports/segment_campaign_estimate_20261220_014857_aedt.json)
+records 35,360 unreviewed drafts, 4,018 failed segments and 4,515 pending
+segments across 46 pinned Commonwealth source versions. The
+[long-window estimate](../reports/completion_estimate_20261220_014857_aedt.json)
+measures approximately 312 segments per hour and projects a first-pass
+finish around 16:16 AEDT on 20 December. It excludes retries, legal review,
+integration and future sources. A national formalisation ETA remains unknown.
+
 ## 20 December, 01:33 AEDT update
 
 The [checkpoint](../reports/segment_campaign_estimate_20261220_013300_aedt.json)

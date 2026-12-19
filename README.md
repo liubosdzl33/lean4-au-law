@@ -35,6 +35,7 @@ explains local development and deployment.
 | Run or extend the project | [Quick start](#quick-start) and [contributing guide](CONTRIBUTING.md) |
 | Understand the AI experiments | [Ten-document benchmark](docs/BENCHMARK.md), [local queue](docs/CONTINUOUS_QUEUE.md), [Lean draft exports](docs/SEGMENT_LEAN_EXPORT.md) and [local semantic review](docs/LOCAL_SEMANTIC_REVIEW.md) |
 | Explore typed statutory readings | [Norm readings and verification limits](docs/NORM_READINGS.md) |
+| Check draft coverage | [Bundle inventory comparison](reports/bundle_inventory_coverage.json) and [export guide](docs/SEGMENT_LEAN_EXPORT.md) |
 | Connect the Mac GPU worker | [Splash setup and idle use](docs/SPLASH_WORKER.md) |
 | Follow the national plan | [Project roadmap](docs/PROJECT_ROADMAP.md) and [campaign](docs/ALL_LAWS_CAMPAIGN.md) |
 

@@ -1,0 +1,553 @@
+{
+  "source": "income-tax-assessment-act-1997",
+  "version": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+  "model_sha256": "c7da090dc54193de315ffee54f3fb90a0f7a3fe9833d4b60cdd79d8f37f36f9e",
+  "quotes": [
+    "Your assessable income includes income according to ordinary concepts",
+    "If you are an Australian resident, your assessable income includes",
+    "If you are a foreign resident, your assessable income includes:",
+    "other * ordinary income that a provision includes in your assessable income for the income year",
+    "you are taken to have received the amount as soon as it is applied or dealt with in any way on your behalf or as you direct."
+  ],
+  "input_order": [
+    "ordinary_income",
+    "derived_during_year",
+    "australian_resident",
+    "foreign_resident",
+    "australian_source",
+    "other_basis_includes_for_year"
+  ],
+  "cases": [
+    {
+      "findings": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "included": true
+    },
+    {
+      "findings": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "included": true
+    },
+    {
+      "findings": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "included": false
+    },
+    {
+      "findings": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "included": true
+    },
+    {
+      "findings": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "included": true
+    },
+    {
+      "findings": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "included": true
+    },
+    {
+      "findings": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "included": true
+    },
+    {
+      "findings": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "included": true
+    },
+    {
+      "findings": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "included": true
+    },
+    {
+      "findings": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "included": true
+    }
+  ],
+  "limits": "Selected s 6-5 routes only. Residence, source, derivation and other statutory inclusion are external findings. The deemed-receipt timing rule is recorded separately; special provisions and exclusions require review."
+}

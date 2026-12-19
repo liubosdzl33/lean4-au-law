@@ -100,8 +100,10 @@ python3 -m tools.check_remuneration_notice_review --check --verify-lean
 ## Additional campaign bundles
 
 The [additional index](../reports/additional_truth_table_index.json) covers
-Family Law, Migration, National Disability Insurance, Privacy and Social
-Security. The [registry](../data/additional_truth_table_sources.json) pins
+Family Law, Migration, National Disability Insurance, Privacy, Social
+Security, income tax, corporations, migration and corporations regulations,
+tax administration, environmental protection and GST, among other sources.
+The [registry](../data/additional_truth_table_sources.json) pins
 their source versions. Each bundle contains all successful drafts from a
 completed first-pass checkpoint. Failed segments remain outside the bundle.
 
@@ -117,10 +119,28 @@ local checkpoints. After deliberately adding sources, use
 
 The [combined signature report](../reports/all_draft_signature_conflicts.json)
 compares identically named gates across both indexes. It records witnesses
-for 79 differences among 1,041 cross-source pairs. Seventy-eight use the
-generic name `notice_given`, and one uses a remuneration name. Each requires
-interpretation of the legal context.
+for 338 differences among 14,697 cross-source pairs. Most use the generic
+name `notice_given`. Each requires interpretation of the legal context.
+The [release-order review](../reports/release_order_scopes.json) models the
+selected statutory constraints and their assumed overlap.
+
+The two indexes contain 28,378 unreviewed drafts across 38 source versions
+and 285,490 Boolean assignments. Failed segments and unmodeled legal content
+remain outside these totals.
+
+The [inventory comparison](../reports/bundle_inventory_coverage.json)
+matches 32 of the 38 versions to the dated current-register projection.
+Two have a different registered version and four lack a registered version
+in that projection. Matching versions still need legal review.
+
+The [ordinary income review](../reports/ordinary_income_routes.json) checks
+48 selected section 6-5 inclusion assignments against the
+[Lean model](../LeanAuLaw/Commonwealth/OrdinaryIncome.lean). It also records
+the section 6-5(4) deemed receipt rule and proves agreement with the existing
+section 6-5(1)–(3) model for each residency category. Other tax provisions
+and the legal classification of the inputs remain outside this check.
 
 ```sh
 python3 -m tools.check_all_draft_signatures
+python3 -m tools.report_bundle_inventory_coverage --check
 ```

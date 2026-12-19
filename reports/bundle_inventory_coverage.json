@@ -1,0 +1,360 @@
+{
+  "snapshot_date": "2026-12-19",
+  "projection_sha256": "68276e94f28957c9b797c9639bc15349fc1e7985c3cae81cd7cafcf34cfff210",
+  "index_sha256": {
+    "reports/truth_table_bundle_index.json": "9841c76cd435ec9925a8be92bb89a406e9015483f1c8fdc8bf859cac8c1efd0c",
+    "reports/additional_truth_table_index.json": "ae581bafdc1bde02dcc51a069125096e2cb0b30e8eca6e6f8cc931edd6ad177f"
+  },
+  "inventory_records": 51740,
+  "exported_versions": 38,
+  "statuses": {
+    "exact_current_version": 32,
+    "other_registered_version": 2,
+    "registered_version_unavailable": 4
+  },
+  "versions": [
+    {
+      "source": "acts-interpretation-act-1901",
+      "version": "C2026C00117",
+      "series_id": "C1901A00002",
+      "current_registered_version": "C2026C00117",
+      "status": "exact_current_version",
+      "exported_unreviewed": 80,
+      "not_exported": 4
+    },
+    {
+      "source": "administrative-decisions-judicial-review-act-1977",
+      "version": "C2026C00448",
+      "series_id": "C2004A01697",
+      "current_registered_version": "C2026C00448",
+      "status": "exact_current_version",
+      "exported_unreviewed": 24,
+      "not_exported": 8
+    },
+    {
+      "source": "administrative-review-tribunal-act-2024",
+      "version": "C2026C00529",
+      "series_id": "C2024A00040",
+      "current_registered_version": "C2026C00529",
+      "status": "exact_current_version",
+      "exported_unreviewed": 280,
+      "not_exported": 42
+    },
+    {
+      "source": "australian-citizenship-act-2007",
+      "version": "C2026C00236",
+      "series_id": "C2007A00020",
+      "current_registered_version": "C2026C00236",
+      "status": "exact_current_version",
+      "exported_unreviewed": 77,
+      "not_exported": 14
+    },
+    {
+      "source": "australian-securities-and-investments-commission-act-2001",
+      "version": "C2026C00504",
+      "series_id": "C2004A00819",
+      "current_registered_version": "C2026C00504",
+      "status": "exact_current_version",
+      "exported_unreviewed": 530,
+      "not_exported": 54
+    },
+    {
+      "source": "banking-act-1959",
+      "version": "C2026C00104",
+      "series_id": "C1959A00006",
+      "current_registered_version": "C2026C00104",
+      "status": "exact_current_version",
+      "exported_unreviewed": 234,
+      "not_exported": 22
+    },
+    {
+      "source": "biosecurity-act-2015",
+      "version": "C2026C00403",
+      "series_id": "C2015A00061",
+      "current_registered_version": "C2026C00403",
+      "status": "exact_current_version",
+      "exported_unreviewed": 676,
+      "not_exported": 32
+    },
+    {
+      "source": "commonwealth-electoral-act-1918",
+      "version": "C2026C00260",
+      "series_id": "C1918A00027",
+      "current_registered_version": "C2026C00260",
+      "status": "exact_current_version",
+      "exported_unreviewed": 635,
+      "not_exported": 48
+    },
+    {
+      "source": "commonwealth-of-australia-constitution-act",
+      "version": "C2013Q00005",
+      "series_id": "C2004Q00685",
+      "current_registered_version": "C2013Q00005",
+      "status": "exact_current_version",
+      "exported_unreviewed": 132,
+      "not_exported": 5
+    },
+    {
+      "source": "competition-and-consumer-regulations-2010",
+      "version": "F2026C01330",
+      "series_id": "F1996B01420",
+      "current_registered_version": "F2026C01330",
+      "status": "exact_current_version",
+      "exported_unreviewed": 132,
+      "not_exported": 6
+    },
+    {
+      "source": "competition-consumer-act-2010",
+      "version": "C2026C00486",
+      "series_id": "C2004A00109",
+      "current_registered_version": "C2026C00486",
+      "status": "exact_current_version",
+      "exported_unreviewed": 1831,
+      "not_exported": 124
+    },
+    {
+      "source": "corporations-act-2001",
+      "version": "C2026C00545",
+      "series_id": "C2004A00818",
+      "current_registered_version": "C2026C00553",
+      "status": "other_registered_version",
+      "exported_unreviewed": 4072,
+      "not_exported": 386
+    },
+    {
+      "source": "corporations-regulations-2001",
+      "version": "F2026C00854",
+      "series_id": "F2001B00274",
+      "current_registered_version": null,
+      "status": "registered_version_unavailable",
+      "exported_unreviewed": 1339,
+      "not_exported": 135
+    },
+    {
+      "source": "crimes-act-1914",
+      "version": "C2026C00528",
+      "series_id": "C1914A00012",
+      "current_registered_version": "C2026C00528",
+      "status": "exact_current_version",
+      "exported_unreviewed": 642,
+      "not_exported": 54
+    },
+    {
+      "source": "criminal-code-act-1995",
+      "version": "C2026C00550",
+      "series_id": "C2004A04868",
+      "current_registered_version": "C2026C00550",
+      "status": "exact_current_version",
+      "exported_unreviewed": 1130,
+      "not_exported": 107
+    },
+    {
+      "source": "defence-act-1903",
+      "version": "C2026C00436",
+      "series_id": "C1903A00020",
+      "current_registered_version": "C2026C00436",
+      "status": "exact_current_version",
+      "exported_unreviewed": 420,
+      "not_exported": 24
+    },
+    {
+      "source": "environment-protection-and-biodiversity-conservation-act-1999",
+      "version": "C2026C00369",
+      "series_id": "C2004A00485",
+      "current_registered_version": null,
+      "status": "registered_version_unavailable",
+      "exported_unreviewed": 1169,
+      "not_exported": 107
+    },
+    {
+      "source": "evidence-act-1995",
+      "version": "C2025C00340",
+      "series_id": "C2004A04858",
+      "current_registered_version": "C2025C00340",
+      "status": "exact_current_version",
+      "exported_unreviewed": 207,
+      "not_exported": 12
+    },
+    {
+      "source": "fair-work-act-2009",
+      "version": "C2026C00355",
+      "series_id": "C2009A00028",
+      "current_registered_version": "C2026C00355",
+      "status": "exact_current_version",
+      "exported_unreviewed": 1588,
+      "not_exported": 130
+    },
+    {
+      "source": "fair-work-regulations-2009",
+      "version": "F2026C01347",
+      "series_id": "F2009L02356",
+      "current_registered_version": "F2026C01347",
+      "status": "exact_current_version",
+      "exported_unreviewed": 159,
+      "not_exported": 25
+    },
+    {
+      "source": "family-law-act-1975",
+      "version": "C2025C00341",
+      "series_id": "C2004A00275",
+      "current_registered_version": "C2025C00341",
+      "status": "exact_current_version",
+      "exported_unreviewed": 696,
+      "not_exported": 46
+    },
+    {
+      "source": "freedom-of-information-act-1982",
+      "version": "C2026C00433",
+      "series_id": "C2004A02562",
+      "current_registered_version": "C2026C00433",
+      "status": "exact_current_version",
+      "exported_unreviewed": 191,
+      "not_exported": 19
+    },
+    {
+      "source": "goods-and-services-tax-act-1999",
+      "version": "C2026C00081",
+      "series_id": "C2004A00446",
+      "current_registered_version": "C2026C00081",
+      "status": "exact_current_version",
+      "exported_unreviewed": 753,
+      "not_exported": 95
+    },
+    {
+      "source": "governor-general-act-1974",
+      "version": "C2026C00257",
+      "series_id": "C2004A00075",
+      "current_registered_version": "C2026C00257",
+      "status": "exact_current_version",
+      "exported_unreviewed": 27,
+      "not_exported": 7
+    },
+    {
+      "source": "income-tax-assessment-act-1997",
+      "version": "C2026C00471",
+      "series_id": "C2004A05138",
+      "current_registered_version": "C2026C00558",
+      "status": "other_registered_version",
+      "exported_unreviewed": 4220,
+      "not_exported": 556
+    },
+    {
+      "source": "judiciary-act-1903",
+      "version": "C2024C00864",
+      "series_id": "C1903A00006",
+      "current_registered_version": "C2024C00864",
+      "status": "exact_current_version",
+      "exported_unreviewed": 145,
+      "not_exported": 9
+    },
+    {
+      "source": "legislation-act-2003",
+      "version": "C2019C00084",
+      "series_id": "C2004A01224",
+      "current_registered_version": "C2019C00084",
+      "status": "exact_current_version",
+      "exported_unreviewed": 74,
+      "not_exported": 10
+    },
+    {
+      "source": "migration-act-1958",
+      "version": "C2026C00522",
+      "series_id": "C1958A00062",
+      "current_registered_version": "C2026C00522",
+      "status": "exact_current_version",
+      "exported_unreviewed": 895,
+      "not_exported": 88
+    },
+    {
+      "source": "migration-regulations-1994",
+      "version": "F2026C01289",
+      "series_id": "F1996B03551",
+      "current_registered_version": null,
+      "status": "registered_version_unavailable",
+      "exported_unreviewed": 2170,
+      "not_exported": 330
+    },
+    {
+      "source": "national-disability-insurance-scheme-act-2013",
+      "version": "C2026C00517",
+      "series_id": "C2013A00020",
+      "current_registered_version": "C2026C00517",
+      "status": "exact_current_version",
+      "exported_unreviewed": 359,
+      "not_exported": 27
+    },
+    {
+      "source": "national-health-act-1953",
+      "version": "C2026C00540",
+      "series_id": "C1953A00095",
+      "current_registered_version": "C2026C00540",
+      "status": "exact_current_version",
+      "exported_unreviewed": 314,
+      "not_exported": 10
+    },
+    {
+      "source": "ndis-supports-for-participants-rules-2013",
+      "version": "F2025C00323",
+      "series_id": "F2013L01063",
+      "current_registered_version": "F2025C00323",
+      "status": "exact_current_version",
+      "exported_unreviewed": 54,
+      "not_exported": 5
+    },
+    {
+      "source": "ombudsman-act-1976",
+      "version": "C2026C00475",
+      "series_id": "C2004A01611",
+      "current_registered_version": "C2026C00475",
+      "status": "exact_current_version",
+      "exported_unreviewed": 202,
+      "not_exported": 17
+    },
+    {
+      "source": "privacy-act-1988",
+      "version": "C2026C00555",
+      "series_id": "C2004A03712",
+      "current_registered_version": "C2026C00555",
+      "status": "exact_current_version",
+      "exported_unreviewed": 311,
+      "not_exported": 50
+    },
+    {
+      "source": "public-governance-performance-and-accountability-act-2013",
+      "version": "C2026C00499",
+      "series_id": "C2013A00123",
+      "current_registered_version": "C2026C00499",
+      "status": "exact_current_version",
+      "exported_unreviewed": 115,
+      "not_exported": 4
+    },
+    {
+      "source": "public-governance-performance-and-accountability-rule-2014",
+      "version": "F2026C01353",
+      "series_id": "F2014L00911",
+      "current_registered_version": "F2026C01353",
+      "status": "exact_current_version",
+      "exported_unreviewed": 132,
+      "not_exported": 8
+    },
+    {
+      "source": "social-security-act-1991",
+      "version": "C2026C00519",
+      "series_id": "C2004A04121",
+      "current_registered_version": null,
+      "status": "registered_version_unavailable",
+      "exported_unreviewed": 1197,
+      "not_exported": 178
+    },
+    {
+      "source": "taxation-administration-act-1953",
+      "version": "C2026C00516",
+      "series_id": "C1953A00001",
+      "current_registered_version": "C2026C00516",
+      "status": "exact_current_version",
+      "exported_unreviewed": 1166,
+      "not_exported": 113
+    }
+  ],
+  "limits": "Register metadata includes instruments beyond Acts. A matching version only identifies a source version. Drafts remain unreviewed and may omit segments. State and territory inventories are outside this comparison."
+}

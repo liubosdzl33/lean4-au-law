@@ -3,10 +3,158 @@
   "model": "qwen3:8b",
   "max_chars": 6000,
   "sources": [
-    {"key": "family-law-act-1975", "version": "C2025C00341"},
-    {"key": "migration-act-1958", "version": "C2026C00522"},
-    {"key": "national-disability-insurance-scheme-act-2013", "version": "C2026C00517"},
-    {"key": "privacy-act-1988", "version": "C2026C00555"},
-    {"key": "social-security-act-1991", "version": "C2026C00519"}
+    {
+      "key": "family-law-act-1975",
+      "version": "C2025C00341"
+    },
+    {
+      "key": "migration-act-1958",
+      "version": "C2026C00522"
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "version": "C2026C00517"
+    },
+    {
+      "key": "privacy-act-1988",
+      "version": "C2026C00555"
+    },
+    {
+      "key": "social-security-act-1991",
+      "version": "C2026C00519"
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "version": "C2026C00471"
+    },
+    {
+      "key": "corporations-act-2001",
+      "version": "C2026C00545"
+    },
+    {
+      "key": "migration-regulations-1994",
+      "version": "F2026C01289"
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "version": "F2026C00854"
+    },
+    {
+      "key": "taxation-administration-act-1953",
+      "version": "C2026C00516"
+    },
+    {
+      "key": "environment-protection-and-biodiversity-conservation-act-1999",
+      "version": "C2026C00369",
+      "manifest": "data/campaign_manifests/environment-protection-and-biodiversity-conservation-act-1999-C2026C00369.json"
+    },
+    {
+      "key": "goods-and-services-tax-act-1999",
+      "version": "C2026C00081",
+      "manifest": "data/campaign_manifests/gst-act-1999-C2026C00081.json"
+    },
+    {
+      "key": "acts-interpretation-act-1901",
+      "version": "C2026C00117"
+    },
+    {
+      "key": "evidence-act-1995",
+      "version": "C2025C00340"
+    },
+    {
+      "key": "governor-general-act-1974",
+      "version": "C2026C00257"
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "version": "F2025C00323"
+    },
+    {
+      "key": "competition-and-consumer-regulations-2010",
+      "version": "F2026C01330"
+    },
+    {
+      "key": "banking-act-1959",
+      "version": "C2026C00104"
+    },
+    {
+      "key": "commonwealth-of-australia-constitution-act",
+      "version": "C2013Q00005"
+    },
+    {
+      "key": "fair-work-regulations-2009",
+      "version": "F2026C01347"
+    },
+    {
+      "key": "judiciary-act-1903",
+      "version": "C2024C00864"
+    },
+    {
+      "key": "crimes-act-1914",
+      "version": "C2026C00528"
+    },
+    {
+      "key": "australian-securities-and-investments-commission-act-2001",
+      "version": "C2026C00504"
+    },
+    {
+      "key": "freedom-of-information-act-1982",
+      "version": "C2026C00433"
+    },
+    {
+      "key": "administrative-decisions-judicial-review-act-1977",
+      "version": "C2026C00448",
+      "manifest": "data/campaign_manifests/administrative-decisions-judicial-review-act-1977-C2026C00448.json"
+    },
+    {
+      "key": "administrative-review-tribunal-act-2024",
+      "version": "C2026C00529",
+      "manifest": "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json"
+    },
+    {
+      "key": "australian-citizenship-act-2007",
+      "version": "C2026C00236",
+      "manifest": "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json"
+    },
+    {
+      "key": "biosecurity-act-2015",
+      "version": "C2026C00403",
+      "manifest": "data/campaign_manifests/commonwealth-and-biosecurity.json"
+    },
+    {
+      "key": "commonwealth-electoral-act-1918",
+      "version": "C2026C00260",
+      "manifest": "data/campaign_manifests/commonwealth-electoral-act-1918-C2026C00260.json"
+    },
+    {
+      "key": "defence-act-1903",
+      "version": "C2026C00436",
+      "manifest": "data/campaign_manifests/defence-act-1903-C2026C00436.json"
+    },
+    {
+      "key": "legislation-act-2003",
+      "version": "C2019C00084",
+      "manifest": "data/campaign_manifests/legislation-act-2003-C2019C00084.json"
+    },
+    {
+      "key": "national-health-act-1953",
+      "version": "C2026C00540",
+      "manifest": "data/campaign_manifests/national-health-act-1953-C2026C00540.json"
+    },
+    {
+      "key": "ombudsman-act-1976",
+      "version": "C2026C00475",
+      "manifest": "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json"
+    },
+    {
+      "key": "public-governance-performance-and-accountability-act-2013",
+      "version": "C2026C00499",
+      "manifest": "data/campaign_manifests/public-governance-reporting-C2026C00499.json"
+    },
+    {
+      "key": "public-governance-performance-and-accountability-rule-2014",
+      "version": "F2026C01353",
+      "manifest": "data/campaign_manifests/public-governance-reporting-C2026C00499.json"
+    }
   ]
 }

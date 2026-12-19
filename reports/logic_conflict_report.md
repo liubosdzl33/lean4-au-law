@@ -5667,3 +5667,12 @@ thresholds, attribution exceptions and adjustment-note deadlines.
 
 The [nomination review](electoral_nominations_conflicts.md) checks eligibility,
 strict deadlines, rejection and deposit-return interactions.
+
+## Release orders
+
+The [source-bound review](release_order_scopes.json) compares Migration Act
+section 183 with Corporations Act section 489B. Under an assumed overlap,
+the constraints admit bail or custody, and release from immigration detention
+violates section 183. Actual overlap and statutory definitions require review.
+The original draft signatures describe different events and do not establish
+a conflict between the Acts.

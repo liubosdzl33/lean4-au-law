@@ -1,0 +1,148 @@
+{
+  "sources": [
+    {
+      "source": "migration-act-1958",
+      "version": "C2026C00522",
+      "provision": "183",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_sha256": "cf6597e98eeb9f97f74dd9747dbb88231a4ef2b886e288e0ddb1ab98d3a194db",
+      "quote": "A court is not to order the release from immigration detention of a designated person.",
+      "segment": "f059c0b34e6f492e7e804ed5e538ceb0fe8a43a86f189e442062cfb77ec8cead",
+      "draft_meaning": "true means a court has ordered the release from immigration detention of a designated person",
+      "draft_values": [
+        true,
+        false
+      ]
+    },
+    {
+      "source": "corporations-act-2001",
+      "version": "C2026C00545",
+      "provision": "489B",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_sha256": "971111776b64930f208f8d8be706ef9edba44e85b58657d3aa33d58e36bf3679",
+      "quote": "The Court must order:",
+      "segment": "71fd8c16887703bc02c56321a78ac83bc03abad347813e53dac1619e2c6ee488",
+      "draft_meaning": "true means the Court has ordered the person to be released",
+      "draft_values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "model_sha256": "1d858e3efe61b7c838f5ba4eb8c5556221e3dc74c6157c5a68b28a8274abc3b0",
+  "cases": [
+    {
+      "section183_applies": false,
+      "section489B_applies": false,
+      "order": "bail",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": false,
+      "section489B_applies": false,
+      "order": "custody",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": false,
+      "section489B_applies": false,
+      "order": "release",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": false,
+      "section489B_applies": false,
+      "order": "other",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": false,
+      "section489B_applies": true,
+      "order": "bail",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": false,
+      "section489B_applies": true,
+      "order": "custody",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": false,
+      "section489B_applies": true,
+      "order": "release",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": false,
+      "section489B_applies": true,
+      "order": "other",
+      "satisfies183": true,
+      "satisfies489B": false
+    },
+    {
+      "section183_applies": true,
+      "section489B_applies": false,
+      "order": "bail",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": true,
+      "section489B_applies": false,
+      "order": "custody",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": true,
+      "section489B_applies": false,
+      "order": "release",
+      "satisfies183": false,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": true,
+      "section489B_applies": false,
+      "order": "other",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": true,
+      "section489B_applies": true,
+      "order": "bail",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": true,
+      "section489B_applies": true,
+      "order": "custody",
+      "satisfies183": true,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": true,
+      "section489B_applies": true,
+      "order": "release",
+      "satisfies183": false,
+      "satisfies489B": true
+    },
+    {
+      "section183_applies": true,
+      "section489B_applies": true,
+      "order": "other",
+      "satisfies183": true,
+      "satisfies489B": false
+    }
+  ],
+  "interpretation": "The draft signatures conflate an event with a scoped legal constraint. Both constraints can be satisfied by bail or custody in the abstract overlap. A release in the assumed overlap violates section 183. Actual overlap, statutory definitions and other conditions require legal review."
+}

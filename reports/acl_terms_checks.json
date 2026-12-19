@@ -13,7 +13,7 @@
     "acl_terms_85.json": "0fcd77293e04022a420821a5062b5f89a6333a2045f5a3b57097c03eaf8498c9"
   },
   "model_sha256": "a54a800c30a141fb35e1b4964b11d653c3ee8578206117bab04dc2667a95f179",
-  "generated_sha256": "446fdbc398c82c82f820f81d19926732a72462984d37108d7a6e593c8f2422bc",
+  "generated_sha256": "b255ed54f1e44d20b4107a9c493119598cf502e4fe25743ee643231c5ea4a4b4",
   "cases": {
     "information": 16,
     "delivery": 64,

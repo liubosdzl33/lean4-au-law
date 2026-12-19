@@ -1,0 +1,18 @@
+{
+  "evidence_sha256": "04c448f78cc7510f14c4329a9bf80838d18e82d60e57e444eea04d06100a86b9",
+  "specs_sha256": {
+    "acl_warranty_offence_192.json": "b075ece0e4f47efe5ef99c4babc9fe6208592c2295e460fb4cdc21fa34a5a7f9"
+  },
+  "model_sha256": "8eef0ee420729625951a7c9b67e2a30d3e47220b76a45f13f8b56a47752eb665",
+  "generated_sha256": "b255ed54f1e44d20b4107a9c493119598cf502e4fe25743ee643231c5ea4a4b4",
+  "cases": {
+    "context": 16,
+    "document_route": 8,
+    "representation_route": 8,
+    "offence": 8,
+    "corporate": 2,
+    "individual": 2
+  },
+  "assignments": 44,
+  "limits": "Selected ACL section 192. Supply and warranty compliance findings are supplied."
+}

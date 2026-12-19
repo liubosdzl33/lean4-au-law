@@ -59983,6 +59983,347 @@
       },
       "expect": "disjoint",
       "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-warranty-offence-context",
+      "variables": [
+        "context",
+        "documentRoute",
+        "representationRoute"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_warranty_offence_offence",
+          "inputs": {
+            "context": {
+              "var": "context"
+            },
+            "documentRoute": {
+              "var": "documentRoute"
+            },
+            "representationRoute": {
+              "var": "representationRoute"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "context"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The offence screen requires the common supply context."
+    },
+    {
+      "id": "acl-warranty-offence-compliant",
+      "variables": [
+        "givenToConsumer",
+        "evidencesWarranty",
+        "warrantyNoncompliant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_warranty_offence_document_route",
+          "inputs": {
+            "givenToConsumer": {
+              "var": "givenToConsumer"
+            },
+            "evidencesWarranty": {
+              "var": "evidencesWarranty"
+            },
+            "warrantyNoncompliant": {
+              "var": "warrantyNoncompliant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "warrantyNoncompliant"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A compliant warranty document does not meet the document route."
+    },
+    {
+      "id": "acl-warranty-offence-representation",
+      "variables": [
+        "directToConsumer",
+        "goodsOrServicesCovered",
+        "warrantyNoncompliant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_warranty_offence_representation_route",
+          "inputs": {
+            "directToConsumer": {
+              "var": "directToConsumer"
+            },
+            "goodsOrServicesCovered": {
+              "var": "goodsOrServicesCovered"
+            },
+            "warrantyNoncompliant": {
+              "var": "warrantyNoncompliant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "directToConsumer"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The representation route requires a direct representation."
+    },
+    {
+      "id": "acl-warranty-offence-both-routes",
+      "variables": [
+        "givenToConsumer",
+        "evidencesWarranty",
+        "warrantyNoncompliant",
+        "directToConsumer",
+        "goodsOrServicesCovered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_warranty_offence_document_route",
+          "inputs": {
+            "givenToConsumer": {
+              "var": "givenToConsumer"
+            },
+            "evidencesWarranty": {
+              "var": "evidencesWarranty"
+            },
+            "warrantyNoncompliant": {
+              "var": "warrantyNoncompliant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_warranty_offence_representation_route",
+          "inputs": {
+            "directToConsumer": {
+              "var": "directToConsumer"
+            },
+            "goodsOrServicesCovered": {
+              "var": "goodsOrServicesCovered"
+            },
+            "warrantyNoncompliant": {
+              "var": "warrantyNoncompliant"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Giving a document and making a direct representation can coexist."
+    },
+    {
+      "id": "acl-warranty-offence-penalty",
+      "variables": [
+        "bodyCorporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_warranty_offence_corporate",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_warranty_offence_individual",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-warranty-offence-document-agreement",
+      "variables": [
+        "supplyConnection",
+        "tradeOrCommerce",
+        "goodsOrServices",
+        "toConsumer",
+        "givenToConsumer",
+        "warrantyNoncompliant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_warranty_offence_offence",
+          "inputs": {
+            "context": {
+              "rule": {
+                "id": "acl_warranty_offence_context",
+                "inputs": {
+                  "supplyConnection": {
+                    "var": "supplyConnection"
+                  },
+                  "tradeOrCommerce": {
+                    "var": "tradeOrCommerce"
+                  },
+                  "goodsOrServices": {
+                    "var": "goodsOrServices"
+                  },
+                  "toConsumer": {
+                    "var": "toConsumer"
+                  }
+                }
+              }
+            },
+            "documentRoute": {
+              "rule": {
+                "id": "acl_warranty_offence_document_route",
+                "inputs": {
+                  "givenToConsumer": {
+                    "var": "givenToConsumer"
+                  },
+                  "evidencesWarranty": true,
+                  "warrantyNoncompliant": {
+                    "var": "warrantyNoncompliant"
+                  }
+                }
+              }
+            },
+            "representationRoute": false
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_receipt_document",
+            "inputs": {
+              "tradeConsumerSupply": {
+                "rule": {
+                  "id": "acl_warranty_offence_context",
+                  "inputs": {
+                    "supplyConnection": {
+                      "var": "supplyConnection"
+                    },
+                    "tradeOrCommerce": {
+                      "var": "tradeOrCommerce"
+                    },
+                    "goodsOrServices": {
+                      "var": "goodsOrServices"
+                    },
+                    "toConsumer": {
+                      "var": "toConsumer"
+                    }
+                  }
+                }
+              },
+              "documentGiven": {
+                "var": "givenToConsumer"
+              },
+              "warrantyNoncompliant": {
+                "var": "warrantyNoncompliant"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "With a warranty finding supplied, section 192 document screening implies the section 102 screen."
+    },
+    {
+      "id": "acl-warranty-offence-document-converse",
+      "variables": [
+        "supplyConnection",
+        "tradeOrCommerce",
+        "goodsOrServices",
+        "toConsumer",
+        "givenToConsumer",
+        "warrantyNoncompliant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_receipt_document",
+          "inputs": {
+            "tradeConsumerSupply": {
+              "rule": {
+                "id": "acl_warranty_offence_context",
+                "inputs": {
+                  "supplyConnection": {
+                    "var": "supplyConnection"
+                  },
+                  "tradeOrCommerce": {
+                    "var": "tradeOrCommerce"
+                  },
+                  "goodsOrServices": {
+                    "var": "goodsOrServices"
+                  },
+                  "toConsumer": {
+                    "var": "toConsumer"
+                  }
+                }
+              }
+            },
+            "documentGiven": {
+              "var": "givenToConsumer"
+            },
+            "warrantyNoncompliant": {
+              "var": "warrantyNoncompliant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_warranty_offence_offence",
+            "inputs": {
+              "context": {
+                "rule": {
+                  "id": "acl_warranty_offence_context",
+                  "inputs": {
+                    "supplyConnection": {
+                      "var": "supplyConnection"
+                    },
+                    "tradeOrCommerce": {
+                      "var": "tradeOrCommerce"
+                    },
+                    "goodsOrServices": {
+                      "var": "goodsOrServices"
+                    },
+                    "toConsumer": {
+                      "var": "toConsumer"
+                    }
+                  }
+                }
+              },
+              "documentRoute": {
+                "rule": {
+                  "id": "acl_warranty_offence_document_route",
+                  "inputs": {
+                    "givenToConsumer": {
+                      "var": "givenToConsumer"
+                    },
+                    "evidencesWarranty": true,
+                    "warrantyNoncompliant": {
+                      "var": "warrantyNoncompliant"
+                    }
+                  }
+                }
+              },
+              "representationRoute": false
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Under the same supplied findings, the section 102 document screen implies the section 192 route."
     }
   ]
 }

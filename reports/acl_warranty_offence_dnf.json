@@ -1,0 +1,95 @@
+{
+  "rules": [
+    {
+      "id": "acl_warranty_offence_document_route",
+      "rule_sha256": "675dff523b284a91dc5637f1d6dc1a7fa1731226f359458a11d0ec88dfbc9f27",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "192",
+      "provision_key": "v3:334addafa5873480baeddf66604e4fe6f416405680e2324b920716643d183a10",
+      "inputs": [
+        "givenToConsumer",
+        "evidencesWarranty",
+        "warrantyNoncompliant"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "givenToConsumer"
+          },
+          {
+            "var": "evidencesWarranty"
+          },
+          {
+            "var": "warrantyNoncompliant"
+          }
+        ]
+      },
+      "assignments": 8
+    },
+    {
+      "id": "acl_warranty_offence_representation_route",
+      "rule_sha256": "617e632858829dd24052707498f3d39a67d842e7df7f822c130909ce49dc9d38",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "192",
+      "provision_key": "v3:334addafa5873480baeddf66604e4fe6f416405680e2324b920716643d183a10",
+      "inputs": [
+        "directToConsumer",
+        "goodsOrServicesCovered",
+        "warrantyNoncompliant"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "directToConsumer"
+          },
+          {
+            "var": "goodsOrServicesCovered"
+          },
+          {
+            "var": "warrantyNoncompliant"
+          }
+        ]
+      },
+      "assignments": 8
+    },
+    {
+      "id": "acl_warranty_offence_offence",
+      "rule_sha256": "b3a6254816101fa7132fe0536643a997e542b9d81a9eba4383e72cc7e04c75d5",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "192",
+      "provision_key": "v3:334addafa5873480baeddf66604e4fe6f416405680e2324b920716643d183a10",
+      "inputs": [
+        "context",
+        "documentRoute",
+        "representationRoute"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "context"
+              },
+              {
+                "var": "representationRoute"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "context"
+              },
+              {
+                "var": "documentRoute"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 8
+    }
+  ],
+  "lean_sha256": "238eac159444f8bddcae3b4d7c71fa5343c9ba664ff1cb1bd65b3d0e38e11fe4",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

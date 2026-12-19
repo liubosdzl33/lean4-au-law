@@ -534,5 +534,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerLaybyDuties.lean",
     "label": "Consumer lay-by duties",
     "short_label": "Lay-by duties"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_warranty_offence_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerWarrantyOffence.lean",
+    "label": "Consumer warranty offence",
+    "short_label": "Warranty offence"
   }
 ]

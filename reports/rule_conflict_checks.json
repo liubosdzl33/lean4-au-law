@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "d9906025310111d312a49d74beae931a95fc9d06fb39f12e4914fd018212301f",
+  "scenarios_sha256": "6f8285f3429eb9710f88a277c2d88e1ccca511ebd8e043ad499ac75bfa8bda51",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -36578,6 +36578,195 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "191",
           "sha256": "728f0c06f9fd04cb8ef2d194b090d520ab5d1529140a632ec0b9a67dc7d27788"
+        }
+      ]
+    },
+    {
+      "id": "acl-warranty-offence-context",
+      "interpretation": "The offence screen requires the common supply context.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_warranty_offence_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "b3a6254816101fa7132fe0536643a997e542b9d81a9eba4383e72cc7e04c75d5"
+        }
+      ]
+    },
+    {
+      "id": "acl-warranty-offence-compliant",
+      "interpretation": "A compliant warranty document does not meet the document route.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_warranty_offence_document_route",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "675dff523b284a91dc5637f1d6dc1a7fa1731226f359458a11d0ec88dfbc9f27"
+        }
+      ]
+    },
+    {
+      "id": "acl-warranty-offence-representation",
+      "interpretation": "The representation route requires a direct representation.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_warranty_offence_representation_route",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "617e632858829dd24052707498f3d39a67d842e7df7f822c130909ce49dc9d38"
+        }
+      ]
+    },
+    {
+      "id": "acl-warranty-offence-both-routes",
+      "interpretation": "Giving a document and making a direct representation can coexist.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "givenToConsumer": true,
+          "evidencesWarranty": true,
+          "warrantyNoncompliant": true,
+          "directToConsumer": true,
+          "goodsOrServicesCovered": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_warranty_offence_document_route",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "675dff523b284a91dc5637f1d6dc1a7fa1731226f359458a11d0ec88dfbc9f27"
+        },
+        {
+          "id": "acl_warranty_offence_representation_route",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "617e632858829dd24052707498f3d39a67d842e7df7f822c130909ce49dc9d38"
+        }
+      ]
+    },
+    {
+      "id": "acl-warranty-offence-penalty",
+      "interpretation": "Penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_warranty_offence_corporate",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "614fceda969482f3df068ec0a8c68fb493d6f8364a1d8e53180780dc4ee85c73"
+        },
+        {
+          "id": "acl_warranty_offence_individual",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "06096150c814def1a019b0e47821876c4709f4652b41ba1b034d41e5287dcd86"
+        }
+      ]
+    },
+    {
+      "id": "acl-warranty-offence-document-agreement",
+      "interpretation": "With a warranty finding supplied, section 192 document screening implies the section 102 screen.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 63,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_receipt_document",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "102",
+          "sha256": "0ca6612ef0889cc1d9c729c64c9b4dadce2448a6e8979e2310a1891534213a84"
+        },
+        {
+          "id": "acl_warranty_offence_context",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "ccc5784fd36e4e90a00d1587f7c7d15b5e9c3034fbb2b857bae165b1fb180c13"
+        },
+        {
+          "id": "acl_warranty_offence_document_route",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "675dff523b284a91dc5637f1d6dc1a7fa1731226f359458a11d0ec88dfbc9f27"
+        },
+        {
+          "id": "acl_warranty_offence_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "b3a6254816101fa7132fe0536643a997e542b9d81a9eba4383e72cc7e04c75d5"
+        }
+      ]
+    },
+    {
+      "id": "acl-warranty-offence-document-converse",
+      "interpretation": "Under the same supplied findings, the section 102 document screen implies the section 192 route.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 63,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_receipt_document",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "102",
+          "sha256": "0ca6612ef0889cc1d9c729c64c9b4dadce2448a6e8979e2310a1891534213a84"
+        },
+        {
+          "id": "acl_warranty_offence_context",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "ccc5784fd36e4e90a00d1587f7c7d15b5e9c3034fbb2b857bae165b1fb180c13"
+        },
+        {
+          "id": "acl_warranty_offence_document_route",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "675dff523b284a91dc5637f1d6dc1a7fa1731226f359458a11d0ec88dfbc9f27"
+        },
+        {
+          "id": "acl_warranty_offence_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "192",
+          "sha256": "b3a6254816101fa7132fe0536643a997e542b9d81a9eba4383e72cc7e04c75d5"
         }
       ]
     }

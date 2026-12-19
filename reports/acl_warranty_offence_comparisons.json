@@ -1,0 +1,102 @@
+{
+  "drafts_sha256": "255cd312cd358dd767b36bc896ed7b3d893c328cafece661cd559af46b74d563",
+  "model_sha256": "8eef0ee420729625951a7c9b67e2a30d3e47220b76a45f13f8b56a47752eb665",
+  "checks_sha256": "3e42451733f0c7ddca5ac727960ce2c45e0afb31351932443c6331103fc855ef",
+  "comparisons": [
+    {
+      "section": "192_context",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 448,
+        "generated_tokens": 201,
+        "elapsed_ms": 2578.57,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "192_1a",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 333,
+        "generated_tokens": 188,
+        "elapsed_ms": 2929.01,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "192_1b",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "direct_to_consumer": true,
+            "goods_or_services_covered": true,
+            "warranty_noncompliant": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "direct_to_consumer": true,
+            "goods_or_services_covered": true,
+            "warranty_noncompliant": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 322,
+        "generated_tokens": 168,
+        "elapsed_ms": 2241.75,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "192_offence",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "supply_context": true,
+            "document_route": false,
+            "representation_route": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "supply_context": true,
+            "document_route": true,
+            "representation_route": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 443,
+        "generated_tokens": 216,
+        "elapsed_ms": 2939.55,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

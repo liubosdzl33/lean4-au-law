@@ -1,0 +1,184 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "192",
+  "provision_key": "v3:334addafa5873480baeddf66604e4fe6f416405680e2324b920716643d183a10",
+  "provision_sha256": "645b0a67f7333406cd957c20f3c91c4bdbe7e88f5c942a7201c75dd199e0a933",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "192": {
+      "start": 0,
+      "end": 673,
+      "sha256": "645b0a67f7333406cd957c20f3c91c4bdbe7e88f5c942a7201c75dd199e0a933"
+    },
+    "192(1)": {
+      "start": 59,
+      "end": 619,
+      "sha256": "7ba45e7fb61a405581606f0b56ca87d2bbf41c1a3ed0341266a993fc9871fca2"
+    },
+    "192(1)(a)": {
+      "start": 195,
+      "end": 370,
+      "sha256": "31c3f16b093784cf278d92432548d66770fea0bcbe6fbc850c930494de626c17"
+    },
+    "192(1)(b)": {
+      "start": 371,
+      "end": 509,
+      "sha256": "586cc9fb6f0e940dbba7a72d9e661a289b0b14b239c9e6335843d158042704f1"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_warranty_offence_context",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplyConnection",
+        "tradeOrCommerce",
+        "goodsOrServices",
+        "toConsumer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyConnection"
+          },
+          {
+            "var": "tradeOrCommerce"
+          },
+          {
+            "var": "goodsOrServices"
+          },
+          {
+            "var": "toConsumer"
+          }
+        ]
+      },
+      "review_note": "The conduct must be in connection with the supply, in trade or commerce, of goods or services to a consumer.",
+      "passage_ids": [
+        "192(1)"
+      ]
+    },
+    {
+      "id": "acl_warranty_offence_document_route",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "givenToConsumer",
+        "evidencesWarranty",
+        "warrantyNoncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenToConsumer"
+          },
+          {
+            "var": "evidencesWarranty"
+          },
+          {
+            "var": "warrantyNoncompliant"
+          }
+        ]
+      },
+      "review_note": "The document given to the consumer evidences a warranty against defects that fails the prescribed section 102(1) requirements.",
+      "passage_ids": [
+        "192(1)",
+        "192(1)(a)"
+      ]
+    },
+    {
+      "id": "acl_warranty_offence_representation_route",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directToConsumer",
+        "goodsOrServicesCovered",
+        "warrantyNoncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directToConsumer"
+          },
+          {
+            "var": "goodsOrServicesCovered"
+          },
+          {
+            "var": "warrantyNoncompliant"
+          }
+        ]
+      },
+      "review_note": "The direct representation concerns goods or services to which such a noncompliant warranty relates.",
+      "passage_ids": [
+        "192(1)",
+        "192(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_warranty_offence_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "context",
+        "documentRoute",
+        "representationRoute"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "context"
+          },
+          {
+            "or": [
+              {
+                "var": "documentRoute"
+              },
+              {
+                "var": "representationRoute"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Either paragraph 1(a) or 1(b) suffices within the common supply context. Subsection 2 declares strict liability.",
+      "passage_ids": [
+        "192(1)"
+      ]
+    },
+    {
+      "id": "acl_warranty_offence_corporate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $50,000.",
+      "passage_ids": [
+        "192(1)"
+      ]
+    },
+    {
+      "id": "acl_warranty_offence_individual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "passage_ids": [
+        "192(1)"
+      ]
+    }
+  ]
+}

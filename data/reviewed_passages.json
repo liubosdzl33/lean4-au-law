@@ -33590,6 +33590,32 @@
               "sha256": "332f88ffbc43fcdda2f3cd4298291226027570099fddb4fc4311af270eeabdfd"
             }
           }
+        },
+        "192": {
+          "provision_key": "v3:334addafa5873480baeddf66604e4fe6f416405680e2324b920716643d183a10",
+          "text_sha256": "645b0a67f7333406cd957c20f3c91c4bdbe7e88f5c942a7201c75dd199e0a933",
+          "passages": {
+            "192": {
+              "start": 0,
+              "end": 673,
+              "sha256": "645b0a67f7333406cd957c20f3c91c4bdbe7e88f5c942a7201c75dd199e0a933"
+            },
+            "192(1)": {
+              "start": 59,
+              "end": 619,
+              "sha256": "7ba45e7fb61a405581606f0b56ca87d2bbf41c1a3ed0341266a993fc9871fca2"
+            },
+            "192(1)(a)": {
+              "start": 195,
+              "end": 370,
+              "sha256": "31c3f16b093784cf278d92432548d66770fea0bcbe6fbc850c930494de626c17"
+            },
+            "192(1)(b)": {
+              "start": 371,
+              "end": 509,
+              "sha256": "586cc9fb6f0e940dbba7a72d9e661a289b0b14b239c9e6335843d158042704f1"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -36586,6 +36612,26 @@
         ],
         "acl_layby_duties_individual_191": [
           "191(1)"
+        ],
+        "acl_warranty_offence_context": [
+          "192(1)"
+        ],
+        "acl_warranty_offence_document_route": [
+          "192(1)",
+          "192(1)(a)"
+        ],
+        "acl_warranty_offence_representation_route": [
+          "192(1)",
+          "192(1)(b)"
+        ],
+        "acl_warranty_offence_offence": [
+          "192(1)"
+        ],
+        "acl_warranty_offence_corporate": [
+          "192(1)"
+        ],
+        "acl_warranty_offence_individual": [
+          "192(1)"
         ]
       }
     },

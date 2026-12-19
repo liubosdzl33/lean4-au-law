@@ -1,0 +1,427 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "192_context": {
+        "task": "Screen the common supply context. Name context.",
+        "inputs": [
+          "supply_connection",
+          "trade_or_commerce",
+          "goods_or_services",
+          "to_consumer"
+        ]
+      },
+      "192_1a": {
+        "task": "Screen the document route. Name document_route.",
+        "inputs": [
+          "given_to_consumer",
+          "evidences_warranty",
+          "warranty_noncompliant"
+        ]
+      },
+      "192_1b": {
+        "task": "Screen the direct representation route. Name representation_route.",
+        "inputs": [
+          "direct_to_consumer",
+          "goods_or_services_covered",
+          "warranty_noncompliant"
+        ]
+      },
+      "192_offence": {
+        "task": "Screen either offence route in context. Name offence.",
+        "inputs": [
+          "supply_context",
+          "document_route",
+          "representation_route"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "192_context": {
+      "binding": {
+        "section": "192",
+        "focus": "1",
+        "start": 59,
+        "end": 620,
+        "sha256": "d5df7ce74fbe502762e50075b8fe8dcfa1837897632e541e863c58c244ac7f4f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2578.57,
+            "prompt_sha256": "272cdb7aaf8c47940d6b348e672be3043ea967b089623279c68ed6f5bf52ed58",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 448,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 138036482,
+            "input_vocabulary": [
+              "supply_connection",
+              "trade_or_commerce",
+              "goods_or_services",
+              "to_consumer"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "context",
+        "meaning": "true means the supply context involves a consumer, trade or commerce, and goods or services",
+        "inputs": [
+          "supply_connection",
+          "trade_or_commerce",
+          "goods_or_services",
+          "to_consumer"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supply_connection",
+              "value": true
+            },
+            {
+              "input": "trade_or_commerce",
+              "value": true
+            },
+            {
+              "input": "goods_or_services",
+              "value": true
+            },
+            {
+              "input": "to_consumer",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific requirements of section 102(1) for warranty documents",
+          "does not model the penalty structure or the distinction between body corporate and non-body corporate",
+          "does not model the exact nature of the warranty representation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "supply_connection"
+          },
+          {
+            "var": "trade_or_commerce"
+          },
+          {
+            "var": "goods_or_services"
+          },
+          {
+            "var": "to_consumer"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 135,
+        "sha256": "c27a30e81a1f2a6f50ff7d83dac34f09e01483d43b4adf46b40141bf3a40ccea",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_context (arg_supply_connection arg_trade_or_commerce arg_goods_or_services arg_to_consumer : Bool) : Bool :=\n  (arg_supply_connection && arg_trade_or_commerce && arg_goods_or_services && arg_to_consumer)\ntheorem candidate_context_has_true_case : candidate_context true true true true = true := by decide\ntheorem candidate_context_has_false_case : candidate_context false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "192_1a": {
+      "binding": {
+        "section": "192",
+        "focus": "1(a)",
+        "start": 195,
+        "end": 371,
+        "sha256": "88bcf7fa3886ddfbc3cfae375cef3606e314e27c90b902f8a8a1fdb91888fe37"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2929.01,
+            "prompt_sha256": "f96ce1060485713c52e30c204c18e2ca30f2f88e8da75db9096d4370b39ff4cb",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 333,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 131136716,
+            "input_vocabulary": [
+              "given_to_consumer",
+              "evidences_warranty",
+              "warranty_noncompliant"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "document_route",
+        "meaning": "true means the document route involves providing a warranty document that does not comply with section 102(1) requirements",
+        "inputs": [
+          "given_to_consumer",
+          "evidences_warranty",
+          "warranty_noncompliant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "given_to_consumer",
+              "value": true
+            },
+            {
+              "input": "evidences_warranty",
+              "value": true
+            },
+            {
+              "input": "warranty_noncompliant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the intent behind the warranty requirements",
+          "Does not model the specific requirements of section 102(1)",
+          "Does not model the legal consequences of non-compliance"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "given_to_consumer"
+          },
+          {
+            "var": "evidences_warranty"
+          },
+          {
+            "var": "warranty_noncompliant"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 175,
+        "sha256": "31c3f16b093784cf278d92432548d66770fea0bcbe6fbc850c930494de626c17",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_document_route (arg_given_to_consumer arg_evidences_warranty arg_warranty_noncompliant : Bool) : Bool :=\n  (arg_given_to_consumer && arg_evidences_warranty && arg_warranty_noncompliant)\ntheorem candidate_document_route_has_true_case : candidate_document_route true true true = true := by decide\ntheorem candidate_document_route_has_false_case : candidate_document_route false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "192_1b": {
+      "binding": {
+        "section": "192",
+        "focus": "1(b)",
+        "start": 371,
+        "end": 510,
+        "sha256": "45ea0ffbe32367ab6d8c11fda85f71e630828dd5d801390af1cdbdbeb9493377"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2241.75,
+            "prompt_sha256": "04303d1879c3c24687e09efe68f416dcf3401bf11e9d6f3bfe0fd6dd0012cefb",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 322,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 132128170,
+            "input_vocabulary": [
+              "direct_to_consumer",
+              "goods_or_services_covered",
+              "warranty_noncompliant"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "representation_route",
+        "meaning": "true means the representation is made directly to the consumer",
+        "inputs": [
+          "direct_to_consumer",
+          "goods_or_services_covered",
+          "warranty_noncompliant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "direct_to_consumer",
+              "value": true
+            },
+            {
+              "input": "goods_or_services_covered",
+              "value": true
+            },
+            {
+              "input": "warranty_noncompliant",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the intent behind the warranty",
+          "does not model the legal consequences of the representation",
+          "does not model the context of the consumer's understanding"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "direct_to_consumer"
+          },
+          {
+            "var": "goods_or_services_covered"
+          },
+          {
+            "not": {
+              "var": "warranty_noncompliant"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 138,
+        "sha256": "586cc9fb6f0e940dbba7a72d9e661a289b0b14b239c9e6335843d158042704f1",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_representation_route (arg_direct_to_consumer arg_goods_or_services_covered arg_warranty_noncompliant : Bool) : Bool :=\n  (arg_direct_to_consumer && arg_goods_or_services_covered && (!arg_warranty_noncompliant))\ntheorem candidate_representation_route_has_true_case : candidate_representation_route true true false = true := by decide\ntheorem candidate_representation_route_has_false_case : candidate_representation_route false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "192_offence": {
+      "binding": {
+        "section": "192",
+        "focus": "1",
+        "start": 59,
+        "end": 620,
+        "sha256": "d5df7ce74fbe502762e50075b8fe8dcfa1837897632e541e863c58c244ac7f4f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2939.55,
+            "prompt_sha256": "e4211f91772b28bf0ab1e59172d6ca2edd869fb37b0c1f480abc8b5b444d63a1",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 443,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 131215037,
+            "input_vocabulary": [
+              "supply_context",
+              "document_route",
+              "representation_route"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "offence",
+        "meaning": "true means the person has given a document that evidences a warranty against defects and does not comply with section 102(1) requirements, or has directly represented to the consumer that the goods or services are to which such a warranty relates.",
+        "inputs": [
+          "supply_context",
+          "document_route",
+          "representation_route"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supply_context",
+              "value": true
+            },
+            {
+              "input": "document_route",
+              "value": true
+            },
+            {
+              "input": "representation_route",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "supply_context",
+              "value": true
+            },
+            {
+              "input": "document_route",
+              "value": true
+            },
+            {
+              "input": "representation_route",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the requirements prescribed for the purposes of section 102(1) are not defined in this subsection",
+          "the penalty depends on whether the person is a body corporate or not, which is not modeled here"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "supply_context"
+              },
+              {
+                "var": "document_route"
+              },
+              {
+                "var": "representation_route"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "supply_context"
+              },
+              {
+                "var": "document_route"
+              },
+              {
+                "var": "representation_route"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 450,
+        "sha256": "24e813297b298444425a74d46dc72f2c536d69a1b4c907a949696382c98ace19",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_offence (arg_supply_context arg_document_route arg_representation_route : Bool) : Bool :=\n  ((arg_supply_context && arg_document_route && arg_representation_route) || (arg_supply_context && arg_document_route && arg_representation_route))\ntheorem candidate_offence_has_true_case : candidate_offence true true true = true := by decide\ntheorem candidate_offence_has_false_case : candidate_offence false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

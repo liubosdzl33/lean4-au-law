@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 194,
-    "counted_rows": 1423,
-    "assignments": 31867,
-    "disagreements": 9726,
-    "reports_with_disagreements": 152,
+    "reports": 195,
+    "counted_rows": 1427,
+    "assignments": 31907,
+    "disagreements": 9730,
+    "reports_with_disagreements": 153,
     "uncounted_rows": 260,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -548,6 +548,30 @@
           "label": "69_4",
           "assignments": 8,
           "disagreements": 4
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "acl_warranty_offence_comparisons.json",
+      "sha256": "bd7c56cdeefa7affea4fd80cec1e5893437ec826da08771fde66ef9f91a4d107",
+      "counted_rows": 4,
+      "assignments": 40,
+      "disagreements": 4,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "192_1b",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "192_offence",
+          "assignments": 8,
+          "disagreements": 2
         }
       ],
       "container": "list"

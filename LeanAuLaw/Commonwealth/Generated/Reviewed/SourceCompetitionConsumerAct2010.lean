@@ -20263,6 +20263,123 @@ theorem acl_layby_duties_individual_191_depends_on_bodyCorporate :
 theorem acl_layby_duties_individual_191_rejecting_assignment :
     acl_layby_duties_individual_191 true = false := rfl
 
+/- Reviewed on 2026-12-19. The conduct must be in connection with the supply, in trade or commerce, of goods or services to a consumer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 4 — Miscellaneous / section 192 Prescribed requirements for warranties against defects / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 645b0a67f7333406cd957c20f3c91c4bdbe7e88f5c942a7201c75dd199e0a933. -/
+def acl_warranty_offence_context (supplyConnection tradeOrCommerce goodsOrServices toConsumer : Bool) : Bool :=
+  (supplyConnection && tradeOrCommerce && goodsOrServices && toConsumer)
+theorem acl_warranty_offence_context_satisfying_assignment :
+    acl_warranty_offence_context true true true true = true := rfl
+theorem acl_warranty_offence_context_depends_on_supplyConnection :
+    (acl_warranty_offence_context false true true true = false) ∧
+      acl_warranty_offence_context true true true true = true := by constructor <;> rfl
+theorem acl_warranty_offence_context_depends_on_tradeOrCommerce :
+    (acl_warranty_offence_context true false true true = false) ∧
+      acl_warranty_offence_context true true true true = true := by constructor <;> rfl
+theorem acl_warranty_offence_context_depends_on_goodsOrServices :
+    (acl_warranty_offence_context true true false true = false) ∧
+      acl_warranty_offence_context true true true true = true := by constructor <;> rfl
+theorem acl_warranty_offence_context_depends_on_toConsumer :
+    (acl_warranty_offence_context true true true false = false) ∧
+      acl_warranty_offence_context true true true true = true := by constructor <;> rfl
+theorem acl_warranty_offence_context_rejecting_assignment :
+    acl_warranty_offence_context false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The document given to the consumer evidences a warranty against defects that fails the prescribed section 102(1) requirements.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 4 — Miscellaneous / section 192 Prescribed requirements for warranties against defects / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 645b0a67f7333406cd957c20f3c91c4bdbe7e88f5c942a7201c75dd199e0a933. -/
+def acl_warranty_offence_document_route (givenToConsumer evidencesWarranty warrantyNoncompliant : Bool) : Bool :=
+  (givenToConsumer && evidencesWarranty && warrantyNoncompliant)
+theorem acl_warranty_offence_document_route_satisfying_assignment :
+    acl_warranty_offence_document_route true true true = true := rfl
+theorem acl_warranty_offence_document_route_depends_on_givenToConsumer :
+    (acl_warranty_offence_document_route false true true = false) ∧
+      acl_warranty_offence_document_route true true true = true := by constructor <;> rfl
+theorem acl_warranty_offence_document_route_depends_on_evidencesWarranty :
+    (acl_warranty_offence_document_route true false true = false) ∧
+      acl_warranty_offence_document_route true true true = true := by constructor <;> rfl
+theorem acl_warranty_offence_document_route_depends_on_warrantyNoncompliant :
+    (acl_warranty_offence_document_route true true false = false) ∧
+      acl_warranty_offence_document_route true true true = true := by constructor <;> rfl
+theorem acl_warranty_offence_document_route_rejecting_assignment :
+    acl_warranty_offence_document_route false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The direct representation concerns goods or services to which such a noncompliant warranty relates.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 4 — Miscellaneous / section 192 Prescribed requirements for warranties against defects / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 645b0a67f7333406cd957c20f3c91c4bdbe7e88f5c942a7201c75dd199e0a933. -/
+def acl_warranty_offence_representation_route (directToConsumer goodsOrServicesCovered warrantyNoncompliant : Bool) : Bool :=
+  (directToConsumer && goodsOrServicesCovered && warrantyNoncompliant)
+theorem acl_warranty_offence_representation_route_satisfying_assignment :
+    acl_warranty_offence_representation_route true true true = true := rfl
+theorem acl_warranty_offence_representation_route_depends_on_directToConsumer :
+    (acl_warranty_offence_representation_route false true true = false) ∧
+      acl_warranty_offence_representation_route true true true = true := by constructor <;> rfl
+theorem acl_warranty_offence_representation_route_depends_on_goodsOrServicesCovered :
+    (acl_warranty_offence_representation_route true false true = false) ∧
+      acl_warranty_offence_representation_route true true true = true := by constructor <;> rfl
+theorem acl_warranty_offence_representation_route_depends_on_warrantyNoncompliant :
+    (acl_warranty_offence_representation_route true true false = false) ∧
+      acl_warranty_offence_representation_route true true true = true := by constructor <;> rfl
+theorem acl_warranty_offence_representation_route_rejecting_assignment :
+    acl_warranty_offence_representation_route false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Either paragraph 1(a) or 1(b) suffices within the common supply context. Subsection 2 declares strict liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 4 — Miscellaneous / section 192 Prescribed requirements for warranties against defects / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 645b0a67f7333406cd957c20f3c91c4bdbe7e88f5c942a7201c75dd199e0a933. -/
+def acl_warranty_offence_offence (context documentRoute representationRoute : Bool) : Bool :=
+  (context && (documentRoute || representationRoute))
+theorem acl_warranty_offence_offence_satisfying_assignment :
+    acl_warranty_offence_offence true false true = true := rfl
+theorem acl_warranty_offence_offence_depends_on_context :
+    (acl_warranty_offence_offence false false true = false) ∧
+      acl_warranty_offence_offence true false true = true := by constructor <;> rfl
+theorem acl_warranty_offence_offence_depends_on_documentRoute :
+    (acl_warranty_offence_offence true false false = false) ∧
+      acl_warranty_offence_offence true true false = true := by constructor <;> rfl
+theorem acl_warranty_offence_offence_depends_on_representationRoute :
+    (acl_warranty_offence_offence true false false = false) ∧
+      acl_warranty_offence_offence true false true = true := by constructor <;> rfl
+theorem acl_warranty_offence_offence_rejecting_assignment :
+    acl_warranty_offence_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 4 — Miscellaneous / section 192 Prescribed requirements for warranties against defects / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 645b0a67f7333406cd957c20f3c91c4bdbe7e88f5c942a7201c75dd199e0a933. -/
+def acl_warranty_offence_corporate (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_warranty_offence_corporate_satisfying_assignment :
+    acl_warranty_offence_corporate true = true := rfl
+theorem acl_warranty_offence_corporate_depends_on_bodyCorporate :
+    (acl_warranty_offence_corporate false = false) ∧
+      acl_warranty_offence_corporate true = true := by constructor <;> rfl
+theorem acl_warranty_offence_corporate_rejecting_assignment :
+    acl_warranty_offence_corporate false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 4 — Miscellaneous / section 192 Prescribed requirements for warranties against defects / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 645b0a67f7333406cd957c20f3c91c4bdbe7e88f5c942a7201c75dd199e0a933. -/
+def acl_warranty_offence_individual (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_warranty_offence_individual_satisfying_assignment :
+    acl_warranty_offence_individual false = true := rfl
+theorem acl_warranty_offence_individual_depends_on_bodyCorporate :
+    (acl_warranty_offence_individual false = true) ∧
+      acl_warranty_offence_individual true = false := by constructor <;> rfl
+theorem acl_warranty_offence_individual_rejecting_assignment :
+    acl_warranty_offence_individual true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -32010,5 +32127,77 @@ theorem acl_layby_duties_individual_191_input_assignments_are_distinct : (boolea
 theorem acl_layby_duties_individual_191_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_layby_duties_individual_191_truth_table_true_count : booleanTrueCount acl_layby_duties_individual_191_truth_table = 1 := by decide
 theorem acl_layby_duties_individual_191_truth_table_false_count : booleanFalseCount acl_layby_duties_individual_191_truth_table = 1 := by decide
+
+def acl_warranty_offence_context_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supplyConnection, tradeOrCommerce, goodsOrServices, toConsumer] =>
+        acl_warranty_offence_context supplyConnection tradeOrCommerce goodsOrServices toConsumer
+    | _ => false)
+theorem acl_warranty_offence_context_truth_table_row_count : acl_warranty_offence_context_truth_table.length = 16 := by simp [acl_warranty_offence_context_truth_table, booleanAssignments_length]
+theorem acl_warranty_offence_context_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_warranty_offence_context_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_warranty_offence_context_truth_table_true_count : booleanTrueCount acl_warranty_offence_context_truth_table = 1 := by decide
+theorem acl_warranty_offence_context_truth_table_false_count : booleanFalseCount acl_warranty_offence_context_truth_table = 15 := by decide
+
+def acl_warranty_offence_document_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [givenToConsumer, evidencesWarranty, warrantyNoncompliant] =>
+        acl_warranty_offence_document_route givenToConsumer evidencesWarranty warrantyNoncompliant
+    | _ => false)
+theorem acl_warranty_offence_document_route_truth_table_row_count : acl_warranty_offence_document_route_truth_table.length = 8 := by simp [acl_warranty_offence_document_route_truth_table, booleanAssignments_length]
+theorem acl_warranty_offence_document_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_warranty_offence_document_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_warranty_offence_document_route_truth_table_true_count : booleanTrueCount acl_warranty_offence_document_route_truth_table = 1 := by decide
+theorem acl_warranty_offence_document_route_truth_table_false_count : booleanFalseCount acl_warranty_offence_document_route_truth_table = 7 := by decide
+
+def acl_warranty_offence_representation_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [directToConsumer, goodsOrServicesCovered, warrantyNoncompliant] =>
+        acl_warranty_offence_representation_route directToConsumer goodsOrServicesCovered warrantyNoncompliant
+    | _ => false)
+theorem acl_warranty_offence_representation_route_truth_table_row_count : acl_warranty_offence_representation_route_truth_table.length = 8 := by simp [acl_warranty_offence_representation_route_truth_table, booleanAssignments_length]
+theorem acl_warranty_offence_representation_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_warranty_offence_representation_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_warranty_offence_representation_route_truth_table_true_count : booleanTrueCount acl_warranty_offence_representation_route_truth_table = 1 := by decide
+theorem acl_warranty_offence_representation_route_truth_table_false_count : booleanFalseCount acl_warranty_offence_representation_route_truth_table = 7 := by decide
+
+def acl_warranty_offence_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [context, documentRoute, representationRoute] =>
+        acl_warranty_offence_offence context documentRoute representationRoute
+    | _ => false)
+theorem acl_warranty_offence_offence_truth_table_row_count : acl_warranty_offence_offence_truth_table.length = 8 := by simp [acl_warranty_offence_offence_truth_table, booleanAssignments_length]
+theorem acl_warranty_offence_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_warranty_offence_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_warranty_offence_offence_truth_table_true_count : booleanTrueCount acl_warranty_offence_offence_truth_table = 3 := by decide
+theorem acl_warranty_offence_offence_truth_table_false_count : booleanFalseCount acl_warranty_offence_offence_truth_table = 5 := by decide
+
+def acl_warranty_offence_corporate_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_warranty_offence_corporate bodyCorporate
+    | _ => false)
+theorem acl_warranty_offence_corporate_truth_table_row_count : acl_warranty_offence_corporate_truth_table.length = 2 := by simp [acl_warranty_offence_corporate_truth_table, booleanAssignments_length]
+theorem acl_warranty_offence_corporate_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_warranty_offence_corporate_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_warranty_offence_corporate_truth_table_true_count : booleanTrueCount acl_warranty_offence_corporate_truth_table = 1 := by decide
+theorem acl_warranty_offence_corporate_truth_table_false_count : booleanFalseCount acl_warranty_offence_corporate_truth_table = 1 := by decide
+
+def acl_warranty_offence_individual_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_warranty_offence_individual bodyCorporate
+    | _ => false)
+theorem acl_warranty_offence_individual_truth_table_row_count : acl_warranty_offence_individual_truth_table.length = 2 := by simp [acl_warranty_offence_individual_truth_table, booleanAssignments_length]
+theorem acl_warranty_offence_individual_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_warranty_offence_individual_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_warranty_offence_individual_truth_table_true_count : booleanTrueCount acl_warranty_offence_individual_truth_table = 1 := by decide
+theorem acl_warranty_offence_individual_truth_table_false_count : booleanFalseCount acl_warranty_offence_individual_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

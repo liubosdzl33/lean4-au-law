@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ACL_WARRANTY_OFFENCE.md': ['Legal models', 'Consumer warranty offence', 'Explore the two warranty offence routes.'],
   'docs/ACL_LAYBY_DUTIES.md': ['Legal models', 'Consumer lay-by duties', 'Explore charge, termination and refund screens.'],
   'docs/ACL_RECOVERY_SCOPE.md': ['Legal models', 'Consumer recovery and scope', 'Explore recovery actions, rights transfers and exclusions.'],
   'docs/ACL_TERMINATION_DUTIES.md': ['Legal models', 'Consumer termination duties', 'Explore refund duties and supply periods.'],

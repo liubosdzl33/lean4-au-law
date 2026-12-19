@@ -1,0 +1,11 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "192": {
+      "provision_key": "v3:334addafa5873480baeddf66604e4fe6f416405680e2324b920716643d183a10",
+      "text": "192 Prescribed requirements for warranties against defects\n(1) A person commits an offence if the person, in connection with the supply, in trade or commerce, of goods or services to a consumer:\n(a) gives to the consumer a document that evidences a warranty against defects and that does not comply with the requirements prescribed for the purposes of section 102(1); or\n(b) represents directly to the consumer that the goods or services are goods or services to which such a warranty against defects relates.\nPenalty:\n(a) if the person is a body corporate—$50,000; or\n(b) if the person is not a body corporate—$10,000.\n(2) Subsection (1) is an offence of strict liability."
+    }
+  }
+}

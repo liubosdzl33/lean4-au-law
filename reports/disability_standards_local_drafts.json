@@ -1,0 +1,765 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "special": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:cdf5f03014b4795dc1481d8477b7222689a81afaf63f0123d8e46f85a3815982",
+        "section": "45",
+        "focus": "2",
+        "start": 1159,
+        "end": 1585,
+        "excerpt_sha256": "d665cdfab01a09d4fc57422d6ba22f6dd8c0530945ce835e0db772ec2dea0bb7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "exception_available",
+            "meaning": "true means the exception remains available",
+            "inputs": [
+              "implementing_discrimination",
+              "necessary_for_implementation",
+              "wage_rates"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "implementing_discrimination",
+                  "value": true
+                },
+                {
+                  "input": "necessary_for_implementation",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "wage_rates",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the measure must satisfy subsection 45(1)",
+              "the exception is conditional on the measure satisfying subsection 45(1)",
+              "the note in L4 refers to additional provisions but is not modeled here"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2058.44,
+            "prompt_sha256": "be4a8d75c7ecdf5b02ca38f5c27130a3bf14defae147159c35d6065cce90a613",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 441,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 127385627,
+            "input_vocabulary": [
+              "implementing_discrimination",
+              "necessary_for_implementation",
+              "wage_rates"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "implementing_discrimination"
+                    },
+                    {
+                      "not": {
+                        "var": "necessary_for_implementation"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "var": "wage_rates"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 289,
+              "sha256": "300e3ddaa59e628139db02262ac303b78a3482d0b33537e6d3431b575c8a93ed",
+              "truth_table_rows": 8,
+              "true_rows": 5,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "implementing_discrimination": false,
+                  "necessary_for_implementation": false,
+                  "wage_rates": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": false,
+                  "necessary_for_implementation": false,
+                  "wage_rates": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": false,
+                  "necessary_for_implementation": true,
+                  "wage_rates": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": false,
+                  "necessary_for_implementation": true,
+                  "wage_rates": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": true,
+                  "necessary_for_implementation": false,
+                  "wage_rates": false
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": true,
+                  "necessary_for_implementation": false,
+                  "wage_rates": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": true,
+                  "necessary_for_implementation": true,
+                  "wage_rates": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": true,
+                  "necessary_for_implementation": true,
+                  "wage_rates": true
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "exception_available",
+            "meaning": "true means the exception remains available",
+            "inputs": [
+              "implementing_discrimination",
+              "necessary_for_implementation",
+              "wage_rates"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "implementing_discrimination",
+                  "value": true
+                },
+                {
+                  "input": "necessary_for_implementation",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "wage_rates",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the measure must satisfy subsection 45(1)",
+              "the exception is conditional on the measure satisfying subsection 45(1)",
+              "the note in L4 refers to additional provisions but is not modeled here"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2160.04,
+            "prompt_sha256": "93dfcb6363f11bf2854bc898182f7173dc5cf57f6ae395ca2b273998f10e7df1",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 758,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 126827379,
+            "input_vocabulary": [
+              "implementing_discrimination",
+              "necessary_for_implementation",
+              "wage_rates"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "implementing_discrimination"
+                    },
+                    {
+                      "not": {
+                        "var": "necessary_for_implementation"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "var": "wage_rates"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 289,
+              "sha256": "300e3ddaa59e628139db02262ac303b78a3482d0b33537e6d3431b575c8a93ed",
+              "truth_table_rows": 8,
+              "true_rows": 5,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "implementing_discrimination": false,
+                  "necessary_for_implementation": false,
+                  "wage_rates": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": false,
+                  "necessary_for_implementation": false,
+                  "wage_rates": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": false,
+                  "necessary_for_implementation": true,
+                  "wage_rates": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": false,
+                  "necessary_for_implementation": true,
+                  "wage_rates": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": true,
+                  "necessary_for_implementation": false,
+                  "wage_rates": false
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": true,
+                  "necessary_for_implementation": false,
+                  "wage_rates": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": true,
+                  "necessary_for_implementation": true,
+                  "wage_rates": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "implementing_discrimination": true,
+                  "necessary_for_implementation": true,
+                  "wage_rates": true
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "genetic": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:9a9dcae8c6079cda06b7f03ff7c79f284bcc7bb0900fde35629979529debfbfd",
+        "section": "46",
+        "focus": "3",
+        "start": 1860,
+        "end": 2246,
+        "excerpt_sha256": "b958154aacdd6d97ce9b743b2c580f0b915b78e48d397678ac018b528803d440"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_statutory_deeming_unreasonableness",
+            "meaning": "true means the statutory deeming of unreasonableness applies to discrimination based on protected genetic information in the context of life insurance refusal or terms",
+            "inputs": [
+              "protected_genetic_information",
+              "life_insurance",
+              "refusal_or_terms"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "protected_genetic_information",
+                  "value": true
+                },
+                {
+                  "input": "life_insurance",
+                  "value": true
+                },
+                {
+                  "input": "refusal_or_terms",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the specific legal definitions of 'protected genetic information' or 'life insurance' from the Insurance Contracts Act 1984",
+              "does not model the full statutory context of the Disability Discrimination Act 1992"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2311.68,
+            "prompt_sha256": "10ec93c2ad6b24fca204117d6458785d77d72cccadcdcf7caefdb5f930eb6d89",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 435,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 129907355,
+            "input_vocabulary": [
+              "protected_genetic_information",
+              "life_insurance",
+              "refusal_or_terms"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "protected_genetic_information"
+                },
+                {
+                  "var": "life_insurance"
+                },
+                {
+                  "var": "refusal_or_terms"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 386,
+              "sha256": "b958154aacdd6d97ce9b743b2c580f0b915b78e48d397678ac018b528803d440",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "infectious": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:1fafeaf00d343accc617a04585a2650c2896c5ba9bb7061991407ec4ecf1e6f2",
+        "section": "48",
+        "focus": "",
+        "start": 0,
+        "end": 410,
+        "excerpt_sha256": "aa08f55cb2280b26e61d10f84e5fa8f9428beaac24dceb241f4aee9401075b4d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_48_exception",
+            "meaning": "true means the disability is an infectious disease and the discrimination is reasonably necessary to protect public health",
+            "inputs": [
+              "infectious_disease",
+              "necessary_for_public_health"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "infectious_disease",
+                  "value": true
+                },
+                {
+                  "input": "necessary_for_public_health",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4",
+            "limitations": [
+              "reasonableness is not modeled",
+              "public health is not quantified",
+              "context of discrimination is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2552.4,
+            "prompt_sha256": "23ba9d8df1ab198b2ec223fb72f01964c7a0d82c5fc97e7ea0f7ee997c3879cb",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 427,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 127401037,
+            "input_vocabulary": [
+              "infectious_disease",
+              "necessary_for_public_health"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "infectious_disease"
+                },
+                {
+                  "var": "necessary_for_public_health"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 164,
+              "end": 294,
+              "sha256": "517816c2f8974adc6a9d3900e5c4ba079671dabb89673e3bd92b9588d6fb0234",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "comments": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:94d0416dbb73f1e16ddffd9408f2eec3e7875a9a3b50fd0db3ad38429a1da9dd",
+        "section": "31",
+        "focus": "3",
+        "start": 813,
+        "end": 1038,
+        "excerpt_sha256": "2c6bedfe3817bfa17602ef9a5b91ba8afee96dfa8d83eddfd63650d42b32d926"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_compliance_with_consideration_duty_before_making",
+            "meaning": "true means the Minister has considered comments made by a responsible Minister before making the standard",
+            "inputs": [
+              "comments_before_making",
+              "responsible_minister_comments",
+              "comments_considered"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "comments_before_making",
+                  "value": true
+                },
+                {
+                  "input": "responsible_minister_comments",
+                  "value": true
+                },
+                {
+                  "input": "comments_considered",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "Does not model the content or nature of the comments",
+              "Does not model the legal obligation to consider comments",
+              "Does not model the consequences of non-compliance"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1960.96,
+            "prompt_sha256": "3fdc91b1f4b975105c322cd07ffc924d25efe1c19623c543e6b1d5f10105dbde",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 379,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 128087378,
+            "input_vocabulary": [
+              "responsible_minister_comments",
+              "comments_before_making",
+              "comments_considered"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "candidate": {
+            "name": "screen_compliance_with_consideration_duty_before_making",
+            "meaning": "true means the Minister has considered comments made by a responsible Minister before making the standard",
+            "inputs": [
+              "comments_before_making",
+              "responsible_minister_comments",
+              "comments_considered"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "comments_before_making",
+                  "value": true
+                },
+                {
+                  "input": "responsible_minister_comments",
+                  "value": true
+                },
+                {
+                  "input": "comments_considered",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "Does not model the content or nature of the comments",
+              "Does not model the legal obligation to consider comments",
+              "Does not model the consequences of non-compliance"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1917.65,
+            "prompt_sha256": "b52d3036a8e16458ebf0b094578818f36ef0809910e0e2b9ffdac77088e214e4",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 555,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 155,
+            "load_duration_ns": 126882089,
+            "input_vocabulary": [
+              "responsible_minister_comments",
+              "comments_before_making",
+              "comments_considered"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        }
+      ]
+    },
+    "special_implement": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:cdf5f03014b4795dc1481d8477b7222689a81afaf63f0123d8e46f85a3815982",
+        "section": "45",
+        "focus": "2(a)",
+        "start": 1203,
+        "end": 1366,
+        "excerpt_sha256": "50fe33d10a4a7fc67c8c1aa36dc4dacc5a0d40c633a180c323d6e7894f2172c2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "exclusion_in_45_2_a",
+            "meaning": "true means the discrimination occurs in implementing the measure and is not necessary for implementing it",
+            "inputs": [
+              "implementing_discrimination",
+              "necessary_for_implementation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "implementing_discrimination",
+                  "value": true
+                },
+                {
+                  "input": "necessary_for_implementation",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the legal interpretation of 'necessary for implementing' is not modeled",
+              "the context of 'implementing a measure' is not fully captured"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1486.49,
+            "prompt_sha256": "b29a39517ce35a4875d0e8529b5307c1c44f3b35cd525c99f34018b151d681ab",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 363,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 129,
+            "load_duration_ns": 134819938,
+            "input_vocabulary": [
+              "implementing_discrimination",
+              "necessary_for_implementation"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "implementing_discrimination"
+                },
+                {
+                  "not": {
+                    "var": "necessary_for_implementation"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 162,
+              "sha256": "fa7d592804816833878cf00ca74f0442aed3a12532d5a8c4993e240648ed9ae2",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "special_wages": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:cdf5f03014b4795dc1481d8477b7222689a81afaf63f0123d8e46f85a3815982",
+        "section": "45",
+        "focus": "2(b)",
+        "start": 1366,
+        "end": 1585,
+        "excerpt_sha256": "cb84fafc4e69cfeb289ee62e2fb923f628720a93f5f67d099807cbe10fb45748"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "exclusion_for_salary_or_wage_rates",
+            "meaning": "true means the exclusion applies to rates of salary or wages paid to persons with disabilities",
+            "inputs": [
+              "salary_or_wage_rates"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "salary_or_wage_rates",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the distinction between salary and wage",
+              "does not model the requirement that the person must have a disability",
+              "does not model the context of discrimination under section 47"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1865.16,
+            "prompt_sha256": "af963e50b1f2f1e421bfccd2adf9d2e4c621b5f3a271a4fbb1ea6575c844c4cd",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 381,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 147,
+            "load_duration_ns": 135676771,
+            "input_vocabulary": [
+              "salary_or_wage_rates"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "var": "salary_or_wage_rates"
+            },
+            "evidence": {
+              "start": 0,
+              "end": 82,
+              "sha256": "2fbaf44bd28677fec78b7bca30099791994d354824fb73479b6abacb7141826b",
+              "truth_table_rows": 2,
+              "true_rows": 1
+            },
+            "assignments": 2,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

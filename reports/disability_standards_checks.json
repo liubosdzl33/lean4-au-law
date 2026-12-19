@@ -1,0 +1,27 @@
+{
+  "model_sha256": "3e825ba0084674a2908a5e7524f41993b605e7f5da6d333d2b525711670c23e6",
+  "pins_sha256": "dcf5f499adf08d7788eb5c66c943e5723be204be31f09bbb9934be8e7de37d2d",
+  "cases_sha256": "d41a2765da8f162b47f555f6586fccaab67981da7f8870dd49e21236eb9acf11",
+  "counts": {
+    "power_31": 8,
+    "comments_31": 8,
+    "contravention_32": 4,
+    "timing_31": 2,
+    "division_33": 4,
+    "displacement_34": 4,
+    "infectious_48": 4,
+    "charity_act_49": 4,
+    "standard_conflict": 4,
+    "insurance_conflict": 4,
+    "genetic_46": 8,
+    "charity_49": 16,
+    "special_45": 16,
+    "intention_45": 32,
+    "evidence_46": 64,
+    "exception_46": 32,
+    "special_measure_interaction": 256,
+    "insurance_genetic_interaction": 512
+  },
+  "total": 982,
+  "limits": "Selected screens use supplied findings. Standard validity, legal reasonableness and other exceptions require separate assessment."
+}

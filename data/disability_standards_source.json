@@ -1,0 +1,42 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/DisabilityStandardsExceptions.lean",
+  "extractor_version": 5,
+  "provisions": {
+    "31": {
+      "provision_key": "v3:94d0416dbb73f1e16ddffd9408f2eec3e7875a9a3b50fd0db3ad38429a1da9dd",
+      "text_sha256": "447c1710e8811f4d18005335499216430f3160a631f5ff24c67d2041232a629f"
+    },
+    "32": {
+      "provision_key": "v3:582ecb19f7d0e2eb919f0570fd89240f7dc75ac37b208d5d5b7b672322db1eca",
+      "text_sha256": "4c5993d7276376a598988c6be550bb582cd6a6e103e6fce15c092dfc52f4fd12"
+    },
+    "33": {
+      "provision_key": "v3:c7ff0beb3783cdc94ec4aa24f6578691bb10dc221d4bf8c87a8d2522d4af9a9a",
+      "text_sha256": "2c815defde7e719b29c38db568d8b7b18706635b2739e8e2305a3f15ecc9b5a0"
+    },
+    "34": {
+      "provision_key": "v3:150655ad78338b4e9ce99f6467080c7f5374c60fa5c9e86aca911d771f4e80aa",
+      "text_sha256": "40e44735abad5adacdbe9098c6071536c7c766c00adb9e5d5ce5fb1b87473a1a"
+    },
+    "45": {
+      "provision_key": "v3:cdf5f03014b4795dc1481d8477b7222689a81afaf63f0123d8e46f85a3815982",
+      "text_sha256": "ab855b5e774b77383173e42ee78df77b33ec1b3c3eda623d0e16c24d85110f47"
+    },
+    "46": {
+      "provision_key": "v3:9a9dcae8c6079cda06b7f03ff7c79f284bcc7bb0900fde35629979529debfbfd",
+      "text_sha256": "a32a1c5cde032dfa22382bd656bc7f361fee862333c5a4c2692431c8635e205b"
+    },
+    "48": {
+      "provision_key": "v3:1fafeaf00d343accc617a04585a2650c2896c5ba9bb7061991407ec4ecf1e6f2",
+      "text_sha256": "aa08f55cb2280b26e61d10f84e5fa8f9428beaac24dceb241f4aee9401075b4d"
+    },
+    "49": {
+      "provision_key": "v3:5d6028efb713a1d8285c31740ff707fbdfd367e09d47312d9e9e392d4da6b8a8",
+      "text_sha256": "814a363677369c08e1b838f502f1d721879b06856eeccc08394474b82c642ce8"
+    }
+  }
+}

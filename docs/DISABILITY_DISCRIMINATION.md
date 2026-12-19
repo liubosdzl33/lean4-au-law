@@ -118,3 +118,41 @@ python3 -m tools.verify_disability_participation
 python3 -m tools.check_disability_participation --check --verify-lean
 python3 -m tools.draft_disability_participation --check --verify-lean
 ```
+
+## Standards and selected exceptions
+
+The [standards and exceptions model](../LeanAuLaw/Commonwealth/DisabilityStandardsExceptions.lean)
+covers sections 31–34, 45, 46, 48 and 49. The
+[source pins](../data/disability_standards_source.json) bind the eight sections
+to the same compilation. Section 31 distinguishes the instrument-making
+power, consideration of prior ministerial comments and the disallowance
+timing condition. Section 33 preserves the stated references to section 55.
+Section 34 retains the standards division.
+
+Section 45 distinguishes equal opportunity and listed special-needs measures
+from its implementation and wage-rate exclusions. Section 46 distinguishes
+reasonable reliance on data from the fallback where data is unavailable
+and cannot reasonably be obtained. Its genetic-information rule applies to
+the specified life-insurance discrimination. Sections 48 and 49 concern
+public-health necessity and qualifying charity governing rules respectively.
+
+The [finite checks](../reports/disability_standards_checks.json) cover 982
+assignments, including composed special-measure and insurance screens.
+Separate conflict flags identify inconsistent supplied findings about the
+same standard or the same data assessment. These are hypothetical
+inconsistencies and do not identify actual conflicts in Australian law.
+The model does not determine whether an instrument is valid, whether
+information meets the statutory definition, or whether conduct is reasonable.
+
+The [local draft evidence](../reports/disability_standards_local_drafts.json)
+records Qwen3 8B proposals. The combined section 45(2) proposal disagreed on
+all eight assignments in both attempts. Splitting the exclusions produced
+matching drafts. Section 31(3) drafts failed identifier validation.
+Recorded inference usage was 3,739 prompt tokens and 1,347 generated tokens
+over 16.313 seconds. Cached-token counts were unavailable.
+
+```sh
+python3 -m tools.verify_disability_standards
+python3 -m tools.check_disability_standards --check --verify-lean
+python3 -m tools.draft_disability_standards --check --verify-lean
+```

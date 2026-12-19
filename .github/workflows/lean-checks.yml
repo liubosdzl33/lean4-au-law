@@ -1009,6 +1009,9 @@ jobs:
           python3 -m tools.verify_disability_participation
           python3 -m tools.check_disability_participation --check --verify-lean
           python3 -m tools.draft_disability_participation --check --verify-lean
+          python3 -m tools.verify_disability_standards
+          python3 -m tools.check_disability_standards --check --verify-lean
+          python3 -m tools.draft_disability_standards --check --verify-lean
           for candidate in reports/candidates/disability_discrimination/*.lean; do lake env lean "$candidate"; done
       - name: Check Privacy Act principles and interactions
         run: |

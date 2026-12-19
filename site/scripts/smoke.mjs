@@ -872,6 +872,15 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def objectionScreen');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText('def objectionScreen', { exact: false }).waitFor();
+  for (const [record, topic, namespace] of [
+    ['ndis-supports-for-participants-rules-2013%3AF2025C00323', 'NDIS education', 'NDISScheduleEducation'],
+    ['disability-discrimination-act-1992%3AC2026C00456', 'Education', 'DisabilityEducation'],
+    ['disability-discrimination-act-1992%3AC2026C00456', 'Funding interaction', 'EducationFundingInteraction'],
+  ]) {
+    await page.goto(base + '#/laws/' + record);
+    await modelLink(page, topic).click();
+    await page.locator('.source-code').getByText('namespace LeanAuLaw.Commonwealth.' + namespace).waitFor();
+  }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

@@ -1,0 +1,11 @@
+{
+  "model_sha256": "b08c71df7e42515ee445d5360e6ad790a4ca86b0d4c709d246d0da291eebaee9",
+  "pins_sha256": "a17451205b37c056f1126a33e631837470a6c1f9430946efb67e536e19d2ce98",
+  "cases_sha256": "dfabe9b1ef31bc3bd132273394adbb6dee4372dd17c881e559653f5c348c8ae6",
+  "counts": {
+    "educationCombinations": 512,
+    "recognitionCombinations": 4
+  },
+  "total": 516,
+  "limits": "Checks supplied classifications, including inconsistent combinations. Review flags do not determine entitlement or resolve disputed facts."
+}

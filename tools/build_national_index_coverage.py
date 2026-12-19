@@ -5,6 +5,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "data/law_index.json"
@@ -12,6 +13,7 @@ EXTRAS = ROOT / "site/src/supplementary-models.json"
 FEDERAL_SNAPSHOT = ROOT / "data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-17.json"
 OUTPUT = ROOT / "reports/national_index_coverage.json"
 MARKDOWN = ROOT / "reports/national_index_coverage.md"
+DISCOVERY = ROOT / "data/source_discovery.json"
 JURISDICTIONS = ("Commonwealth", "Australian Capital Territory", "New South Wales",
                  "Northern Territory", "Queensland", "South Australia", "Tasmania",
                  "Victoria", "Western Australia")
@@ -50,6 +52,22 @@ def reconcile_federal(snapshot, rows):
                 inventory_records=len(snapshot["records"]), indexed_versions=len(indexed),
                 exact_register_id_matches=sum(r["title_id"] is not None for r in matches),
                 versions=matches)
+
+
+def discovery_records(payload, indexed_keys):
+    if payload.get("schema_version") != 1:
+        raise ValueError("unsupported discovery schema")
+    seen = set()
+    for row in payload["records"]:
+        key = row["key"]
+        url = urlsplit(row["official_index"])
+        if (key in seen or key in indexed_keys or row["jurisdiction"] not in JURISDICTIONS
+                or row["status"] != "discovery_only" or url.scheme != "https" or not url.hostname
+                or not url.hostname.endswith(".gov.au") or url.username or url.password
+                or not row.get("title") or not row.get("evidence") or "sha256" in row):
+            raise ValueError(f"invalid or already indexed discovery: {key}")
+        seen.add(key)
+    return sorted(payload["records"], key=lambda r: (r["jurisdiction"], r["title"]))
 
 
 def build():
@@ -93,7 +111,9 @@ def build():
                                   stages=dict(sorted(Counter(r["stage"] for r in subset).items()))))
     federal = reconcile_federal(json.loads(FEDERAL_SNAPSHOT.read_text()), rows)
     federal.update(snapshot_path=str(FEDERAL_SNAPSHOT.relative_to(ROOT)), snapshot_sha256=digest(FEDERAL_SNAPSHOT))
+    discovery = discovery_records(json.loads(DISCOVERY.read_text()), {r["key"] for r in rows})
     return dict(schema_version=1, index_sha256=digest(INDEX), supplementary_sha256=digest(EXTRAS),
+                discovery_sha256=digest(DISCOVERY), discovery=discovery,
                 indexed_versions=len(rows), supplementary_models=len(extras),
                 jurisdictions=jurisdictions, records=rows, federal_metadata=federal,
                 limits="Counts describe indexed versions and recorded status labels only. Selected models do not "
@@ -116,6 +136,10 @@ def render(report):
               "version or missing metadata. It requires source review.", "",
               "This comparison uses version IDs only. The snapshot includes instruments beyond Acts "
               "and does not contain law text or establish formalisation coverage."]
+    lines += ["", "## Source discovery awaiting verification", "",
+              "These leads have no pinned source bytes and do not count as indexed versions.", ""]
+    for row in report["discovery"]:
+        lines.append(f"- [{row['title']}]({row['official_index']}) — {row['jurisdiction']}. {row['evidence']}")
     lines += ["", "## Indexed work queue", "",
               "Structure-only, unmodeled, provisional and historical entries need source or model work. "
               "Selected entries still need provision-by-provision review. Jurisdictions with no entries need source discovery.",

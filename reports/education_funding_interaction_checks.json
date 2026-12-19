@@ -1,0 +1,19 @@
+{
+  "source_pins_sha256": {
+    "disability_education_source.json": "2c597ac20ecc09a6dc1c9027fdbb9b0bec8cdddea45c7331c15edcc59ac88407",
+    "ndis_schedule_education_source.json": "a17451205b37c056f1126a33e631837470a6c1f9430946efb67e536e19d2ce98"
+  },
+  "models_sha256": {
+    "LeanAuLaw/Commonwealth/DisabilityEducation.lean": "c4ddd22d94aadeaff7c3119ae8cff369d3113ab10b544cba4728371d6bf5b894",
+    "LeanAuLaw/Commonwealth/NDISScheduleEducation.lean": "b08c71df7e42515ee445d5360e6ad790a4ca86b0d4c709d246d0da291eebaee9",
+    "LeanAuLaw/Commonwealth/EducationFundingInteraction.lean": "f67985feb2dac1fa0d8de1f43385fbf092eb969a56ca83e93f132408621de0df"
+  },
+  "cases_sha256": "4b400c47d39ea2f62bc12981ceed067dfb2ea37848d1ac7ec17db3f8b0b0910f",
+  "counts": {
+    "ddaFactCombinations": 2048,
+    "conductTypes": 7,
+    "standardCombinations": 8,
+    "interactionCombinations": 64
+  },
+  "limits": "Checks supplied findings and selected screens. NDIS support responsibility does not determine education-provider liability. A review flag is not a finding of legal conflict."
+}

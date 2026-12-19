@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "key": "act-legislation-act-2001",
+      "jurisdiction": "Australian Capital Territory",
+      "title": "Legislation Act 2001",
+      "official_index": "https://www.legislation.act.gov.au/a/2001-14/",
+      "observed_version": "R127",
+      "observed_effective": "2026-11-23",
+      "evidence": "Official register search index, observed 2026-12-20. Direct retrieval returned HTTP 999 with a web application firewall block.",
+      "status": "discovery_only"
+    },
+    {
+      "key": "act-residential-tenancies-act-1997",
+      "jurisdiction": "Australian Capital Territory",
+      "title": "Residential Tenancies Act 1997",
+      "official_index": "https://www.legislation.act.gov.au/a/1997-84/",
+      "observed_version": "R84",
+      "observed_effective": "2025-11-26",
+      "evidence": "Official register search index, observed 2026-12-20. The indexed version may be stale and needs direct confirmation.",
+      "status": "discovery_only"
+    },
+    {
+      "key": "act-human-rights-act-2004",
+      "jurisdiction": "Australian Capital Territory",
+      "title": "Human Rights Act 2004",
+      "official_index": "https://www.legislation.act.gov.au/a/2004-5/",
+      "observed_version": null,
+      "observed_effective": null,
+      "evidence": "Official register search index, observed 2026-12-20. Current republication and authorised bytes remain unverified.",
+      "status": "discovery_only"
+    }
+  ]
+}

@@ -67,6 +67,8 @@ The [fixed-size pilot](../reports/ndis_schedule_campaign.jsonl) and numbered
 campaign preserve unsuccessful attempts as well as successful drafts.
 The [NDIS draft review](NDIS_SCHEDULE_DRAFT_REVIEW.md) records concrete
 source mismatches found despite successful compilation.
+The [education interaction report](EDUCATION_FUNDING_INTERACTION.md) checks
+selected NDIS and disability discrimination screens together.
 
 ## Parallel Mac assignments
 

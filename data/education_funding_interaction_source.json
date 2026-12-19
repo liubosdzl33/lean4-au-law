@@ -1,0 +1,9 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "model_path": "LeanAuLaw/Commonwealth/EducationFundingInteraction.lean",
+  "related_sources": {
+    "data/disability_education_source.json": "2c597ac20ecc09a6dc1c9027fdbb9b0bec8cdddea45c7331c15edcc59ac88407",
+    "data/ndis_schedule_education_source.json": "a17451205b37c056f1126a33e631837470a6c1f9430946efb67e536e19d2ce98"
+  }
+}

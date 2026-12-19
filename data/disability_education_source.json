@@ -1,0 +1,46 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/DisabilityEducation.lean",
+  "extractor_version": 5,
+  "provisions": {
+    "4": {
+      "provision_key": "v3:93724475c62a7e302343edfc3b4468195784c3fca9084856d05d87818ab5e2dc",
+      "text_sha256": "bfe63cdb1e16ce030b9060f82874fb4c426e5497cd46d7d31c87641db5a08dca"
+    },
+    "5": {
+      "provision_key": "v3:081f16c155a7d630ab2065cd7afea7a05179f116ff89913a2d96b152d2180105",
+      "text_sha256": "913ba47ff3ac676ba4987957b178b082b357d1e9fc231f5f9de6911ae6f10cdf"
+    },
+    "6": {
+      "provision_key": "v3:9dfd253c9b17aaf8ce1348ce84a2bd797dc145ec2f3f0eba12823cda88b290dc",
+      "text_sha256": "c4196afb654a10c18ea1b925b26b8efcd2978659383381771240a99458dfc688"
+    },
+    "10": {
+      "provision_key": "v3:3fe1e6e71876bfa4b78e4cfe9a0987c75d546ada2e680b490b2b210d9430fd26",
+      "text_sha256": "3d1ed2e82e67a01997667ef1b9d5db19ccfe30957ae087237399780834ce8302"
+    },
+    "11": {
+      "provision_key": "v3:1b8821bb7b5c06ce06296bd103f404d5af68d2f25e18c68cfec4a9c80a8de3b4",
+      "text_sha256": "3194133fd621d2cbbd4417b603249c5fcf04be6ef0b6d80c8a4dd6c53c8bf325"
+    },
+    "22": {
+      "provision_key": "v3:8fe66d1a7c80f790886919c344144c712bf68b8e2901e502f88bb3bcc556df5d",
+      "text_sha256": "35e34e4301c89474dc286ca355c7c55892cac38a52714ceabdefdb6330489712"
+    },
+    "29A": {
+      "provision_key": "v3:a1ec142ef9d76bde6855d3e3e97d79b47bf84ef594c08a76b97fc88743e0cb5d",
+      "text_sha256": "19deff7dcb09d1375cf7c4929f143d1d7d7d47649fb7cb454bd2c1b0fa5b5b6a"
+    },
+    "32": {
+      "provision_key": "v3:582ecb19f7d0e2eb919f0570fd89240f7dc75ac37b208d5d5b7b672322db1eca",
+      "text_sha256": "4c5993d7276376a598988c6be550bb582cd6a6e103e6fce15c092dfc52f4fd12"
+    },
+    "34": {
+      "provision_key": "v3:150655ad78338b4e9ce99f6467080c7f5374c60fa5c9e86aca911d771f4e80aa",
+      "text_sha256": "40e44735abad5adacdbe9098c6071536c7c766c00adb9e5d5ce5fb1b87473a1a"
+    }
+  }
+}

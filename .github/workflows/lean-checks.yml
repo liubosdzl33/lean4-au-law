@@ -1145,6 +1145,11 @@ jobs:
           python3 -m tools.draft_ndis_schedule_child --check --verify-lean
           python3 -m tools.verify_ndis_schedule_family_source
           python3 -m tools.check_ndis_schedule_family --check --verify-lean
+          python3 -m tools.verify_ndis_schedule_education_source
+          python3 -m tools.check_ndis_schedule_education --check --verify-lean
+          python3 -m tools.verify_disability_education_source
+          python3 -m tools.check_education_funding_interaction --check --verify-lean
+          python3 -m tools.draft_disability_education --check --verify-lean
           python3 -m tools.check_marriage_consent --check --verify-lean
           python3 -m tools.draft_marriage_consent --check --verify-lean
       - name: Check disability preliminary provisions

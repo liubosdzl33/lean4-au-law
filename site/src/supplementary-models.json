@@ -806,5 +806,53 @@
     "model_path": "LeanAuLaw/Commonwealth/FairWorkCrown.lean",
     "label": "Fair Work Crown exceptions",
     "short_label": "Crown exceptions"
+  },
+  {
+    "source_key": "ndis-supports-for-participants-rules-2013",
+    "version_id": "F2025C00323",
+    "source_pins": "data/ndis_schedule_health_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/NDISScheduleHealth.lean",
+    "label": "NDIS Schedule 1 health considerations",
+    "short_label": "NDIS health"
+  },
+  {
+    "source_key": "ndis-supports-for-participants-rules-2013",
+    "version_id": "F2025C00323",
+    "source_pins": "data/ndis_schedule_child_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/NDISScheduleChild.lean",
+    "label": "NDIS mental health and childhood",
+    "short_label": "NDIS childhood"
+  },
+  {
+    "source_key": "ndis-supports-for-participants-rules-2013",
+    "version_id": "F2025C00323",
+    "source_pins": "data/ndis_schedule_family_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/NDISScheduleFamily.lean",
+    "label": "NDIS family and child protection",
+    "short_label": "NDIS family"
+  },
+  {
+    "source_key": "ndis-supports-for-participants-rules-2013",
+    "version_id": "F2025C00323",
+    "source_pins": "data/ndis_schedule_education_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/NDISScheduleEducation.lean",
+    "label": "NDIS school and post-school education",
+    "short_label": "NDIS education"
+  },
+  {
+    "source_key": "disability-discrimination-act-1992",
+    "version_id": "C2026C00456",
+    "source_pins": "data/disability_education_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/DisabilityEducation.lean",
+    "label": "Disability discrimination in education",
+    "short_label": "Education"
+  },
+  {
+    "source_key": "disability-discrimination-act-1992",
+    "version_id": "C2026C00456",
+    "source_pins": "data/education_funding_interaction_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/EducationFundingInteraction.lean",
+    "label": "Education funding and discrimination interaction",
+    "short_label": "Funding interaction"
   }
 ]

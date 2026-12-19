@@ -1,0 +1,90 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "binding": {
+    "source_key": "disability-discrimination-act-1992",
+    "version": "C2026C00456",
+    "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+    "provision_key": "v3:8fe66d1a7c80f790886919c344144c712bf68b8e2901e502f88bb3bcc556df5d",
+    "section": "22(3)",
+    "start": 1019,
+    "end": 1328,
+    "excerpt_sha256": "7c13fa566ffd4dd4396caf6cdfb3589c3495b904f084d07d07af0c90c812a18b"
+  },
+  "status": "unreviewed",
+  "attempts": [
+    {
+      "candidate": {
+        "name": "admission_conduct",
+        "meaning": "true means the conduct concerns admission to an institution established wholly or primarily for students with a particular disability",
+        "inputs": [
+          "institution_for_particular_disability",
+          "person_has_particular_disability",
+          "admission_conduct"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "institution_for_particular_disability",
+              "value": true
+            },
+            {
+              "input": "person_has_particular_disability",
+              "value": false
+            },
+            {
+              "input": "admission_conduct",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the section does not address other forms of discrimination beyond admission",
+          "does not cover non-educational institutions",
+          "does not specify what constitutes 'particular disability'"
+        ]
+      },
+      "usage": {
+        "elapsed_ms": 2263.19,
+        "prompt_sha256": "a359ce1ae30e4912b3e4e1762957f6dc7004c74201110bfc7332f43da10f07f9",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 409,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 186,
+        "load_duration_ns": 129295752,
+        "input_vocabulary": [
+          "admission_conduct",
+          "institution_for_particular_disability",
+          "person_has_particular_disability"
+        ]
+      },
+      "evaluation": {
+        "formula": {
+          "and": [
+            {
+              "var": "institution_for_particular_disability"
+            },
+            {
+              "not": {
+                "var": "person_has_particular_disability"
+              }
+            },
+            {
+              "var": "admission_conduct"
+            }
+          ]
+        },
+        "evidence": {
+          "start": 0,
+          "end": 309,
+          "sha256": "7c13fa566ffd4dd4396caf6cdfb3589c3495b904f084d07d07af0c90c812a18b",
+          "truth_table_rows": 8,
+          "true_rows": 1
+        },
+        "assignments": 8,
+        "disagreements": []
+      }
+    }
+  ]
+}

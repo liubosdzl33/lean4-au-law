@@ -677,6 +677,9 @@ import LeanAuLaw.Commonwealth.MarriageConsent
 import LeanAuLaw.Commonwealth.NDISScheduleHealth
 import LeanAuLaw.Commonwealth.NDISScheduleChild
 import LeanAuLaw.Commonwealth.NDISScheduleFamily
+import LeanAuLaw.Commonwealth.NDISScheduleEducation
+import LeanAuLaw.Commonwealth.DisabilityEducation
+import LeanAuLaw.Commonwealth.EducationFundingInteraction
 import LeanAuLaw.Commonwealth.AgedCarePreliminary
 import LeanAuLaw.Commonwealth.AgedCareDelivery
 import LeanAuLaw.Commonwealth.AgedCareGovernance

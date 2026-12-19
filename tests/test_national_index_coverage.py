@@ -24,8 +24,10 @@ class NationalIndexCoverageTests(unittest.TestCase):
         self.extras.write_text("[]")
         self.snapshot = self.root / "snapshot.json"
         self.snapshot.write_text(json.dumps(dict(status="complete", snapshot_date_melbourne="2026-12-17", records=[])))
+        self.discovery = self.root / "discovery.json"
+        self.discovery.write_text(json.dumps(dict(schema_version=1, records=[])))
         self.patch = patch.multiple(coverage, ROOT=self.root, INDEX=self.index, EXTRAS=self.extras,
-                                    FEDERAL_SNAPSHOT=self.snapshot)
+                                    FEDERAL_SNAPSHOT=self.snapshot, DISCOVERY=self.discovery)
         self.patch.start()
         self.addCleanup(self.patch.stop)
 
@@ -72,6 +74,23 @@ class NationalIndexCoverageTests(unittest.TestCase):
             coverage.reconcile_federal({**snapshot, "records": [{**record, "isCurrent": False}]}, rows)
         with self.assertRaises(ValueError):
             coverage.reconcile_federal({**snapshot, "status": "incomplete"}, rows)
+
+    def test_discovery_is_separate_from_indexed_versions(self):
+        lead = dict(key="act-example", jurisdiction="Australian Capital Territory", title="Example",
+                    official_index="https://www.legislation.act.gov.au/a/example/", status="discovery_only",
+                    evidence="Register search")
+        self.discovery.write_text(json.dumps(dict(schema_version=1, records=[lead])))
+        report = coverage.build()
+        self.assertEqual(report["indexed_versions"], 1)
+        self.assertEqual(report["discovery"], [lead])
+        with self.assertRaises(ValueError):
+            coverage.discovery_records(dict(schema_version=1, records=[lead, lead]), set())
+        with self.assertRaises(ValueError):
+            coverage.discovery_records(dict(schema_version=1, records=[lead]), {"act-example"})
+        with self.assertRaises(ValueError):
+            coverage.discovery_records(dict(schema_version=1, records=[{**lead, "sha256": "fake"}]), set())
+        with self.assertRaises(ValueError):
+            coverage.discovery_records(dict(schema_version=1, records=[{**lead, "official_index": "https://example.org/"}]), set())
 
 
 if __name__ == "__main__":

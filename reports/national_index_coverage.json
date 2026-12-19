@@ -1,9 +1,42 @@
 {
   "schema_version": 1,
   "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
-  "supplementary_sha256": "8b7691a5fb4e38044187744a64df37b8883d8bff414d6a557b78984e8afab7d7",
+  "supplementary_sha256": "9c4d21b84e8abb243eecf48bd327e61f70ddad907462136c98e72d4da726f560",
+  "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
+  "discovery": [
+    {
+      "key": "act-human-rights-act-2004",
+      "jurisdiction": "Australian Capital Territory",
+      "title": "Human Rights Act 2004",
+      "official_index": "https://www.legislation.act.gov.au/a/2004-5/",
+      "observed_version": null,
+      "observed_effective": null,
+      "evidence": "Official register search index, observed 2026-12-20. Current republication and authorised bytes remain unverified.",
+      "status": "discovery_only"
+    },
+    {
+      "key": "act-legislation-act-2001",
+      "jurisdiction": "Australian Capital Territory",
+      "title": "Legislation Act 2001",
+      "official_index": "https://www.legislation.act.gov.au/a/2001-14/",
+      "observed_version": "R127",
+      "observed_effective": "2026-11-23",
+      "evidence": "Official register search index, observed 2026-12-20. Direct retrieval returned HTTP 999 with a web application firewall block.",
+      "status": "discovery_only"
+    },
+    {
+      "key": "act-residential-tenancies-act-1997",
+      "jurisdiction": "Australian Capital Territory",
+      "title": "Residential Tenancies Act 1997",
+      "official_index": "https://www.legislation.act.gov.au/a/1997-84/",
+      "observed_version": "R84",
+      "observed_effective": "2025-11-26",
+      "evidence": "Official register search index, observed 2026-12-20. The indexed version may be stale and needs direct confirmation.",
+      "status": "discovery_only"
+    }
+  ],
   "indexed_versions": 71,
-  "supplementary_models": 101,
+  "supplementary_models": 107,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -357,7 +390,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
       "manifest": "data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json",
       "model_path": "LeanAuLaw/Commonwealth/DisabilityDiscrimination.lean",
-      "supplementary_models": 0
+      "supplementary_models": 2
     },
     {
       "key": "environment-protection-and-biodiversity-conservation-act-1999",
@@ -533,7 +566,7 @@
       "official_url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceNdisSupportsForParticipantsRules2013.lean",
-      "supplementary_models": 0
+      "supplementary_models": 4
     },
     {
       "key": "national-disability-insurance-scheme-act-2013",

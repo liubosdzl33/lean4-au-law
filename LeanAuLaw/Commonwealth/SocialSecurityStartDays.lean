@@ -1,4 +1,4 @@
-/-! Selected Social Security (Administration) Act Schedule 2 clauses 2–4.
+/-! Selected Social Security (Administration) Act Schedule 2 start-day clauses.
 Dates are supplied as day indices in a common calendar. Qualification,
 claim type and the applicability of overriding clauses are supplied findings. -/
 namespace LeanAuLaw.Commonwealth.SocialSecurityStartDays
@@ -102,6 +102,55 @@ def exclusionStart5 (parentingCoupleException participationRestrictionSatisfied 
     match periodEndDays with
     | [] => none
     | first :: rest => some ((rest.foldl max first) + 1)
+
+inductive ParentingTrigger where
+  | notPayable | cancelled | seriousFailure | voluntaryMisconduct
+  deriving DecidableEq, Repr
+
+def parentingPeriodMatches5A : ParentingTrigger → ExclusionKind → Bool
+  | .notPayable, .paymentSuspension | .notPayable, .unemploymentPreclusion => true
+  | .cancelled, .postCancellationNonPayment => true
+  | .seriousFailure, .seriousFailure => true
+  | .voluntaryMisconduct, .unemploymentNonPayment => true
+  | _, _ => false
+
+/-- Roles, claim and determination are supplied for the same couple and payment. -/
+def parentingStart5A (rolesAndClaimEstablished : Bool) (trigger : ParentingTrigger)
+    (period : ExclusionKind) (periodEnd : Nat) : Option Nat :=
+  if rolesAndClaimEstablished && parentingPeriodMatches5A trigger period then some (periodEnd + 1) else none
+
+/-- The first qualified day in the specified interval is a supplied finding. -/
+def qualifiedInRange (firstQualified : Option Nat) (startDay endDay : Nat) : Option Nat :=
+  firstQualified.filter (fun day => startDay ≤ day && day ≤ endDay)
+
+def partnerClaim8 (bothClaimsGranted eligibleBenefitOrPension within14DaysAfterPartnerClaim : Bool)
+    (partnerStart claimDay : Nat) (firstQualified : Option Nat) : Option Nat :=
+  if bothClaimsGranted && eligibleBenefitOrPension && within14DaysAfterPartnerClaim then
+    qualifiedInRange firstQualified partnerStart claimDay else none
+
+def transfereeStart9 (transferee secretaryMedicalDetermination : Bool)
+    (transferDay claimDay : Nat) : Option Nat :=
+  if transferee && (withinDaysAfter transferDay claimDay 14 ||
+      (withinDaysAfter transferDay claimDay 91 && claimDay > transferDay + 14 && secretaryMedicalDetermination))
+  then some transferDay else none
+
+def childbirthStart10 (womanClaimWithinFourWeeksAfterBirth : Bool)
+    (birthDay claimDay : Nat) (firstQualified : Option Nat) : Option Nat :=
+  if womanClaimWithinFourWeeksAfterBirth then qualifiedInRange firstQualified birthDay claimDay else none
+
+def incapacityStart11 (medicalIncapacity continuedCondition secretarySatisfiedContinuity
+    secretarySatisfiedSoleOrPrincipal : Bool)
+    (onset claimDay : Nat) (firstQualifiedInApplicableRange : Option Nat) : Option Nat :=
+  if !medicalIncapacity then none else
+    if withinDaysAfter onset claimDay 35 && continuedCondition then
+      qualifiedInRange firstQualifiedInApplicableRange onset claimDay
+    else if claimDay > onset + 35 && secretarySatisfiedContinuity && secretarySatisfiedSoleOrPrincipal then
+      qualifiedInRange firstQualifiedInApplicableRange (claimDay - 28) (claimDay - 1)
+    else none
+
+def partnerDeathStart12 (claimWithinFourWeeksAfterPartnerDeath : Bool)
+    (deathDay claimDay : Nat) (firstQualified : Option Nat) : Option Nat :=
+  if claimWithinFourWeeksAfterPartnerDeath then qualifiedInRange firstQualified deathDay claimDay else none
 
 theorem interviewTableBoundary : interviewTable4A 2 false 10 20 = 20 ∧
     interviewTable4A 3 false 10 20 = 10 ∧ interviewTable4A 3 true 10 20 = 20 := by decide

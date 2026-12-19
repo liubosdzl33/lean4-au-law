@@ -21,6 +21,24 @@
     },
     "5": {
       "text_sha256": "eb3462abe6c8a37de997aaa61acb0c05a8725a8e86710af9fa6d25b6b24f256e"
+    },
+    "5A": {
+      "text_sha256": "fa61c1c61e438a53f8c32188393ffbb85b93c8f13237950666938daabc64ed9b"
+    },
+    "8": {
+      "text_sha256": "d8d62ec3c3d86ff55a7245c04057edb9035bd74c4b8ec94ad79c0786a1869e7b"
+    },
+    "9": {
+      "text_sha256": "54cf38278c149473873f51ad497f59bc03e83128f16bc1de2ad374990320d779"
+    },
+    "10": {
+      "text_sha256": "a2dbf75346c866ddfd6b3d4a05a8e4f8e79f3a1aa21e8771d58a82ae2d94c4d4"
+    },
+    "11": {
+      "text_sha256": "537c5f9305c8be85860a7e7123dec37037245a05e03ace7efa414381adfb0ef5"
+    },
+    "12": {
+      "text_sha256": "33ff348f42cfebf1751eda283e013ba0ff3cfed22202e8b31023765ff9126eaf"
     }
   }
 }

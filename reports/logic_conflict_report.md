@@ -13,10 +13,11 @@ quality findings and do not establish conflicts in the Act.
 ## Social Security start-day ordering
 
 The [start-day checks](ss_admin_start_day_checks.json) cover selected
-Schedule 2 clauses 2–5. A Part 3 day earlier than the Part 2 day can override
+Schedule 2 clauses 2–5A and 8–12. A Part 3 day earlier than the Part 2 day can override
 it for the same subject. Equal days and different subjects do not trigger
 that route. The model distinguishes 13-week and three-week early-claim
-windows, interview timing and supplied exclusion periods. Other start-day rules remain separate.
+windows, interview timing and supplied exclusion periods. Partner, transferee,
+childbirth and incapacity routes use separate findings. Other start-day rules remain separate.
 The checks do not establish a conflict between the provisions.
 
 ## FOI secrecy and requester access

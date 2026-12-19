@@ -1,7 +1,7 @@
 # Social Security start days
 
 The [Lean model](../LeanAuLaw/Commonwealth/SocialSecurityStartDays.lean)
-covers selected clauses 2–5 of Schedule 2 to the
+covers selected clauses 2–5A and 8–12 of Schedule 2 to the
 [Social Security (Administration) Act](https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub).
 The [source pins](../data/ss_admin_start_day_source.json) identify the
 compilation and clause hashes.
@@ -19,13 +19,21 @@ day and the Secretary's exception as separate applicability conditions.
 Clause 5 selects the day after all applicable exclusion periods end. The
 parenting-couple exception and participation-payment restrictions must be
 assessed. The model includes the listed participation exclusion categories.
+Clause 5A matches the supplied determination to the corresponding period
+before selecting the following day for a parenting-payment claim.
+
+Clauses 8–12 cover partner claims, transferees, childbirth, medical
+incapacity and a partner's death. The model checks the 14-day, five-week,
+13-week and four-week ranges where specified. The caller supplies the
+first qualified day in the applicable interval and any required Secretary
+determinations. Claim-type and relationship findings remain separate.
 
 The early-claim functions return the deemed claim day. They do not by
 themselves determine the final start day. Dates are supplied as day indices
 in a common calendar. Qualification, detention, payment classification,
 forecast and other overriding rules require separate assessment.
 
-The [3,150 checks](../reports/ss_admin_start_day_checks.json) cover selected
+The [3,918 checks](../reports/ss_admin_start_day_checks.json) cover selected
 date boundaries and supplied fact combinations.
 
 ```sh

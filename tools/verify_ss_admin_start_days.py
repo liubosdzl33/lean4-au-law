@@ -17,7 +17,9 @@ def build():
     text = schedule["text"]
     headings = ("2 Different start days under Parts 2 and 3", "3 Start day—general rule",
                 "4 Start day—early claim", "4A Start day for jobseeker payment",
-                "5 Effect of exclusion period", "5A Start day for parenting payment")
+                "5 Effect of exclusion period", "5A Start day for parenting payment", "6 Saving",
+                "8 Claim made soon after partner", "9 Claim by transferee", "10 Claim soon after childbirth",
+                "11 Incapacitated claimant", "12 Claim after death of partner", "13 Claim for social security payment")
     starts = []
     for heading in headings:
         hits = [i for i in range(len(text)) if (i == 0 or text[i - 1] == "\n") and text.startswith(heading, i)]
@@ -27,7 +29,9 @@ def build():
     if starts != sorted(starts):
         raise ValueError("start-day headings out of order")
     clauses = {}
-    for label, start, end in zip(("2", "3", "4", "4A", "5"), starts, starts[1:]):
+    for label, i in (("2", 0), ("3", 1), ("4", 2), ("4A", 3), ("5", 4), ("5A", 5),
+                     ("8", 7), ("9", 8), ("10", 9), ("11", 10), ("12", 11)):
+        start, end = starts[i], starts[i + 1]
         clauses[label] = dict(text_sha256=sha256(text[start:end].rstrip().encode()).hexdigest())
     return dict(source_key=source["key"], version_id=source["version_id"], source_sha256=source["sha256"],
                 source_url=source["url"], schedule="2", candidate_sha256=digest,

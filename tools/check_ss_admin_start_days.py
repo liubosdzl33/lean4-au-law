@@ -76,10 +76,44 @@ def cases():
         allowed = (not declared if kind in kinds[:3] else declared if kind in kinds[3:5] else False)
         lines.append(f"example : participationExclusion5 {b(declared)} .{kind} = {b(allowed)} := by decide")
         count += 1
+    triggers = ("notPayable", "cancelled", "seriousFailure", "voluntaryMisconduct")
+    for roles, trigger, kind in product((False, True), triggers, kinds):
+        expected_match = ((trigger == "notPayable" and kind in kinds[:2]) or
+                          (trigger == "cancelled" and kind == "postCancellationNonPayment") or
+                          (trigger == "seriousFailure" and kind == "seriousFailure") or
+                          (trigger == "voluntaryMisconduct" and kind == "unemploymentNonPayment"))
+        lines.append(f"example : parentingPeriodMatches5A .{trigger} .{kind} = {b(expected_match)} ∧ "
+                     f"parentingStart5A {b(roles)} .{trigger} .{kind} 10 = "
+                     f"{opt(11 if roles and expected_match else None)} := by decide")
+        count += 1
     for exception, restriction, ends in product((False, True), (False, True), ([], [10], [10, 15, 12])):
         expected = max(ends) + 1 if ends and not exception and restriction else None
         values = "[" + ", ".join(map(str, ends)) + "]"
         lines.append(f"example : exclusionStart5 {b(exception)} {b(restriction)} {values} = "
+                     f"{opt(expected)} := by decide")
+        count += 1
+    for transferee, medical, offset in product((False, True), (False, True), (0, 1, 14, 15, 91, 92)):
+        expected = 100 if transferee and (1 <= offset <= 14 or 15 <= offset <= 91 and medical) else None
+        lines.append(f"example : transfereeStart9 {b(transferee)} {b(medical)} 100 {100 + offset} = "
+                     f"{opt(expected)} := by decide")
+        count += 1
+    for medical, continued, continuity, cause in product((False, True), repeat=4):
+        for claim in (100, 101, 135, 136, 200):
+            for first in (None, 99, 100, 110, 135, 172, 199, 200):
+                in_range = first is not None and (
+                    (medical and continued and 100 < claim <= 135 and 100 <= first <= claim) or
+                    (medical and continuity and cause and claim > 135 and claim - 28 <= first < claim))
+                lines.append(f"example : incapacityStart11 {b(medical)} {b(continued)} {b(continuity)} "
+                             f"{b(cause)} 100 {claim} {opt(first)} = {opt(first if in_range else None)} := by decide")
+                count += 1
+    for applies, first in product((False, True), (None, 99, 100, 105, 110, 111)):
+        expected = first if applies and first is not None and 100 <= first <= 110 else None
+        for expression in (f"childbirthStart10 {b(applies)}", f"partnerDeathStart12 {b(applies)}"):
+            lines.append(f"example : {expression} 100 110 {opt(first)} = {opt(expected)} := by decide")
+            count += 1
+    for granted, eligible, within, first in product((False, True), (False, True), (False, True), (None, 99, 105, 111)):
+        expected = first if granted and eligible and within and first is not None and 100 <= first <= 110 else None
+        lines.append(f"example : partnerClaim8 {b(granted)} {b(eligible)} {b(within)} 100 110 {opt(first)} = "
                      f"{opt(expected)} := by decide")
         count += 1
     return "\n".join(lines) + "\n", count

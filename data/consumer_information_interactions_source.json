@@ -1,0 +1,13 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "source_version": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+  "candidate_sha256": "2d9d84c80b36088198344f92309187600d6625c13f0ce95ce962188eb30e41c2",
+  "schedule": "2",
+  "clause_sha256": {
+    "136": "5835bf12cf56eeaa2418a85a030ceb62c1d213092cc016deb7cc8724d15faf1c",
+    "137": "06ea3ee334217b31a1e0904cfe0c99d9a40c2da7e0aa6c74610f28a9b9f1e773",
+    "137AA": "c2ec5883d179e308188f5de5528bb266a82da850e12e1cda8f2b390f22bcfabf"
+  }
+}

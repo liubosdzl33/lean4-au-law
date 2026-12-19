@@ -847,6 +847,7 @@ import LeanAuLaw.Commonwealth.ConsumerSafetyReporting
 import LeanAuLaw.Commonwealth.ConsumerInformationStandards
 
 import LeanAuLaw.Commonwealth.ConsumerInformationEnforcement
+import LeanAuLaw.Commonwealth.ConsumerInformationInteractions
 
 import LeanAuLaw.Commonwealth.ConsumerDefectiveGoods
 

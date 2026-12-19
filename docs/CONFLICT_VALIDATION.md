@@ -139,3 +139,12 @@ requirements and exceptions require separate assessment.
 ```sh
 python3 -m tools.check_disability_privacy_interaction --check --verify-lean
 ```
+
+## Australian Consumer Law information standards
+
+The [information-standard interaction report](../reports/consumer_information_interactions_checks.json)
+records 1,512 finite comparisons for sections 136, 137 and 137AA. The modeled
+ordinary supply exception can coexist with a separate 137AA contravention.
+The overseas-goods exclusion does not remove the services prohibition. See
+[the model and its limits](ACL_INFORMATION_INTERACTIONS.md) for the supplied
+findings and the distinction between a prohibition and a defence.

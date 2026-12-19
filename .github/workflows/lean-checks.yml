@@ -1199,6 +1199,7 @@ jobs:
           python3 -m tools.check_privacy_limitation --check --verify-lean
           python3 -m tools.check_consumer_guarantee_limitations --check --verify-lean
           python3 -m tools.audit_schedule_splitter --check
+          python3 -m tools.check_consumer_information_interactions --check --verify-lean
           python3 -m tools.run_schedule_campaign --source fair-work-act-2009 --version C2026C00355 --schedule 5 --segmentation epub-clause --output reports/fair_work_schedule_5_local_campaign.jsonl --model qwen3:8b --check --verify-lean
           python3 -m tools.summarize_schedule_campaign reports/fair_work_schedule_5_local_campaign.jsonl --output reports/fair_work_schedule_5_local_summary.json --check
           python3 -m tools.report_schedule_coverage reports/fair_work_schedule_5_local_campaign.jsonl --output reports/fair_work_schedule_5_local_coverage.json --check

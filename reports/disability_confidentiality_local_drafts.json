@@ -1,0 +1,1071 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "role": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:7bd0c5d5a86be49245a4330d6b742e36ac8741d467acd1e09d0fc6d9ad5e065b",
+        "section": "127",
+        "focus": "1",
+        "start": 44,
+        "end": 1054,
+        "excerpt_sha256": "e2410dc53e949e68e2657b1785e08148ad5008a50cc90ad2716c7af0182972b0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "covered_person",
+            "meaning": "true means the person is or has been the Commissioner, a Commission member, assisting staff member, or authorised to exercise Commission functions or powers",
+            "inputs": [
+              "commissioner",
+              "member",
+              "staff",
+              "authorised"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "commissioner",
+                  "value": true
+                },
+                {
+                  "input": "member",
+                  "value": true
+                },
+                {
+                  "input": "staff",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "commissioner",
+                  "value": true
+                },
+                {
+                  "input": "member",
+                  "value": true
+                },
+                {
+                  "input": "authorised",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "member",
+                  "value": true
+                },
+                {
+                  "input": "staff",
+                  "value": true
+                },
+                {
+                  "input": "authorised",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "commissioner",
+                  "value": true
+                },
+                {
+                  "input": "staff",
+                  "value": true
+                },
+                {
+                  "input": "authorised",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the nature of the information or the specific function/powers",
+              "does not model the penalty or the prohibited actions"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2709.33,
+            "prompt_sha256": "8e5cf398b7395fdf1d3581519761a2aadeecc83147b5a71be044929e91240cf4",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 567,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 252,
+            "load_duration_ns": 134231389,
+            "input_vocabulary": [
+              "commissioner",
+              "member",
+              "staff",
+              "authorised"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "commissioner"
+                    },
+                    {
+                      "var": "member"
+                    },
+                    {
+                      "var": "staff"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "commissioner"
+                    },
+                    {
+                      "var": "member"
+                    },
+                    {
+                      "var": "authorised"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "member"
+                    },
+                    {
+                      "var": "staff"
+                    },
+                    {
+                      "var": "authorised"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "commissioner"
+                    },
+                    {
+                      "var": "staff"
+                    },
+                    {
+                      "var": "authorised"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 474,
+              "sha256": "cbc853c28f04e9da367e032c0f413c0b1fbe4978f45f7997ddca65d68ad1ff2f",
+              "truth_table_rows": 16,
+              "true_rows": 5
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": false,
+                  "staff": false,
+                  "authorised": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": false,
+                  "staff": true,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": false,
+                  "staff": true,
+                  "authorised": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": true,
+                  "staff": false,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": true,
+                  "staff": false,
+                  "authorised": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": true,
+                  "staff": true,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": true,
+                  "member": false,
+                  "staff": false,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": true,
+                  "member": false,
+                  "staff": false,
+                  "authorised": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": true,
+                  "member": false,
+                  "staff": true,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": true,
+                  "member": true,
+                  "staff": false,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "covered_person",
+            "meaning": "true means the person is or has been the Commissioner, a Commission member, assisting staff member, or authorised to exercise Commission functions or powers",
+            "inputs": [
+              "commissioner",
+              "member",
+              "staff",
+              "authorised"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "commissioner",
+                  "value": true
+                },
+                {
+                  "input": "member",
+                  "value": true
+                },
+                {
+                  "input": "staff",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "commissioner",
+                  "value": true
+                },
+                {
+                  "input": "member",
+                  "value": true
+                },
+                {
+                  "input": "authorised",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "member",
+                  "value": true
+                },
+                {
+                  "input": "staff",
+                  "value": true
+                },
+                {
+                  "input": "authorised",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "commissioner",
+                  "value": true
+                },
+                {
+                  "input": "staff",
+                  "value": true
+                },
+                {
+                  "input": "authorised",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the nature of the information or the specific function/powers",
+              "does not model the penalty or the prohibited actions"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2889.13,
+            "prompt_sha256": "f11beae7081a441c2578b3160960a7137e28646cc61f3712641232ffbc3563e3",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 966,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 252,
+            "load_duration_ns": 133704424,
+            "input_vocabulary": [
+              "commissioner",
+              "member",
+              "staff",
+              "authorised"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "commissioner"
+                    },
+                    {
+                      "var": "member"
+                    },
+                    {
+                      "var": "staff"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "commissioner"
+                    },
+                    {
+                      "var": "member"
+                    },
+                    {
+                      "var": "authorised"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "member"
+                    },
+                    {
+                      "var": "staff"
+                    },
+                    {
+                      "var": "authorised"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "commissioner"
+                    },
+                    {
+                      "var": "staff"
+                    },
+                    {
+                      "var": "authorised"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 474,
+              "sha256": "cbc853c28f04e9da367e032c0f413c0b1fbe4978f45f7997ddca65d68ad1ff2f",
+              "truth_table_rows": 16,
+              "true_rows": 5
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": false,
+                  "staff": false,
+                  "authorised": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": false,
+                  "staff": true,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": false,
+                  "staff": true,
+                  "authorised": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": true,
+                  "staff": false,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": true,
+                  "staff": false,
+                  "authorised": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": false,
+                  "member": true,
+                  "staff": true,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": true,
+                  "member": false,
+                  "staff": false,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": true,
+                  "member": false,
+                  "staff": false,
+                  "authorised": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": true,
+                  "member": false,
+                  "staff": true,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "commissioner": true,
+                  "member": true,
+                  "staff": false,
+                  "authorised": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "court_bar": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:7bd0c5d5a86be49245a4330d6b742e36ac8741d467acd1e09d0fc6d9ad5e065b",
+        "section": "127",
+        "focus": "",
+        "start": 0,
+        "end": 3953,
+        "excerpt_sha256": "c4e93e837445cc9bf198ce64c3764a8bc5f8eaaa48e0d33a579e37b0d53466d5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "court_requirement_barred",
+            "meaning": "true means the court requirement is barred by section 127(2) of the Disability Discrimination Act 1992",
+            "inputs": [
+              "covered_person",
+              "role_linked_material",
+              "necessary",
+              "statutory_permission"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "covered_person",
+                  "value": true
+                },
+                {
+                  "input": "role_linked_material",
+                  "value": true
+                },
+                {
+                  "input": "necessary",
+                  "value": false
+                },
+                {
+                  "input": "statutory_permission",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "covered_person",
+                  "value": true
+                },
+                {
+                  "input": "role_linked_material",
+                  "value": true
+                },
+                {
+                  "input": "necessary",
+                  "value": true
+                },
+                {
+                  "input": "statutory_permission",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "covered_person",
+                  "value": true
+                },
+                {
+                  "input": "role_linked_material",
+                  "value": true
+                },
+                {
+                  "input": "necessary",
+                  "value": false
+                },
+                {
+                  "input": "statutory_permission",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10",
+            "limitations": [
+              "Does not model the specific court or action involved",
+              "Does not model the nature of the information or document",
+              "Does not model the exact statutory provision referenced in section 127(4)"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 4380.16,
+            "prompt_sha256": "bc79aab1f6fb97599a491d29cf12f627800809746f94c1399b179e5b21b84c57",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1287,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 315,
+            "load_duration_ns": 132417145,
+            "input_vocabulary": [
+              "covered_person",
+              "role_linked_material",
+              "necessary",
+              "statutory_permission"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "covered_person"
+                    },
+                    {
+                      "var": "role_linked_material"
+                    },
+                    {
+                      "not": {
+                        "var": "necessary"
+                      }
+                    },
+                    {
+                      "not": {
+                        "var": "statutory_permission"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "covered_person"
+                    },
+                    {
+                      "var": "role_linked_material"
+                    },
+                    {
+                      "var": "necessary"
+                    },
+                    {
+                      "not": {
+                        "var": "statutory_permission"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "covered_person"
+                    },
+                    {
+                      "var": "role_linked_material"
+                    },
+                    {
+                      "not": {
+                        "var": "necessary"
+                      }
+                    },
+                    {
+                      "var": "statutory_permission"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 2111,
+              "end": 2178,
+              "sha256": "d7194bfd87093bba263f2dda94298cf4d8a59b980b361af2c8c51d7d428e91e4",
+              "truth_table_rows": 16,
+              "true_rows": 3
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "covered_person": true,
+                  "role_linked_material": true,
+                  "necessary": false,
+                  "statutory_permission": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "covered_person": true,
+                  "role_linked_material": true,
+                  "necessary": true,
+                  "statutory_permission": false
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "court_requirement_barred",
+            "meaning": "true means the court requirement is barred by section 127(2) of the Disability Discrimination Act 1992",
+            "inputs": [
+              "covered_person",
+              "role_linked_material",
+              "necessary",
+              "statutory_permission"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "covered_person",
+                  "value": true
+                },
+                {
+                  "input": "role_linked_material",
+                  "value": true
+                },
+                {
+                  "input": "necessary",
+                  "value": false
+                },
+                {
+                  "input": "statutory_permission",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "covered_person",
+                  "value": true
+                },
+                {
+                  "input": "role_linked_material",
+                  "value": true
+                },
+                {
+                  "input": "necessary",
+                  "value": true
+                },
+                {
+                  "input": "statutory_permission",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "covered_person",
+                  "value": true
+                },
+                {
+                  "input": "role_linked_material",
+                  "value": true
+                },
+                {
+                  "input": "necessary",
+                  "value": false
+                },
+                {
+                  "input": "statutory_permission",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10",
+            "limitations": [
+              "Does not model the specific court or action involved",
+              "Does not model the nature of the information or document",
+              "Does not model the exact statutory provision referenced in section 127(4)"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3210.69,
+            "prompt_sha256": "b5ee75cc01f0dce4634d303bf05d611f0a99b0be57e44968235a0dbfee088f78",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1653,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 270,
+            "load_duration_ns": 141354472,
+            "input_vocabulary": [
+              "covered_person",
+              "role_linked_material",
+              "necessary",
+              "statutory_permission"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "covered_person"
+                    },
+                    {
+                      "var": "role_linked_material"
+                    },
+                    {
+                      "not": {
+                        "var": "necessary"
+                      }
+                    },
+                    {
+                      "not": {
+                        "var": "statutory_permission"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "covered_person"
+                    },
+                    {
+                      "var": "role_linked_material"
+                    },
+                    {
+                      "var": "necessary"
+                    },
+                    {
+                      "not": {
+                        "var": "statutory_permission"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "covered_person"
+                    },
+                    {
+                      "var": "role_linked_material"
+                    },
+                    {
+                      "not": {
+                        "var": "necessary"
+                      }
+                    },
+                    {
+                      "var": "statutory_permission"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 2111,
+              "end": 2178,
+              "sha256": "d7194bfd87093bba263f2dda94298cf4d8a59b980b361af2c8c51d7d428e91e4",
+              "truth_table_rows": 16,
+              "true_rows": 3
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "covered_person": true,
+                  "role_linked_material": true,
+                  "necessary": false,
+                  "statutory_permission": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "covered_person": true,
+                  "role_linked_material": true,
+                  "necessary": true,
+                  "statutory_permission": false
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "written_form": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:6a98d4be8e045b0af1a345b73c800e007f56f4d3fe09ffb6c43ea22d9c8b8dde",
+        "section": "128",
+        "focus": "",
+        "start": 0,
+        "end": 338,
+        "excerpt_sha256": "53c6a262b96079aab63b415fc6af232c866ff3bd963b31eb2b77a144168d6ae5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "duty_to_produce_reproduction",
+            "meaning": "true means the Act imposes a duty to provide a clear written reproduction of information stored by a device",
+            "inputs": [
+              "stored_by_device",
+              "existing_duty"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "stored_by_device",
+                  "value": true
+                },
+                {
+                  "input": "existing_duty",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "does not model the definition of 'mechanical, electronic or other device'",
+              "does not model the definition of 'clear reproduction in writing'",
+              "does not model the scope of 'duty imposed by this Act'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1961.42,
+            "prompt_sha256": "4b5f308e0056a648ffcc7a867ef18d16b4760e7dbc71624d0fbed83d57e44cbb",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 392,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 129241734,
+            "input_vocabulary": [
+              "stored_by_device",
+              "existing_duty"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "stored_by_device"
+                },
+                {
+                  "var": "existing_duty"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 54,
+              "end": 338,
+              "sha256": "a9f69fcc9cb2901f73016b36e79fafeb4e84545f79b5d90536cef545c4edc63f",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "information_duty": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:4b1e3352613cb5a190352a68cb49f6bcd295d4b5a84d03faa18ef36c2cabad54",
+        "section": "129",
+        "focus": "",
+        "start": 0,
+        "end": 206,
+        "excerpt_sha256": "7c5cc3dab613b25fa3c319fe4e3b374497248423c8d70bda3a8b1bdefee6f1bd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "information_given",
+            "meaning": "true means the Commissioner provides the information required by the Commission",
+            "inputs": [
+              "operations_under_act",
+              "commission_requires"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "operations_under_act",
+                  "value": true
+                },
+                {
+                  "input": "commission_requires",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "Does not model the timing or frequency of information requests",
+              "Does not model the content or form of the information provided"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1474.71,
+            "prompt_sha256": "7513ae0824d6ceeb4cbf604545b0449535e386bb4ff29286ca4a3aad14953385",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 356,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 130,
+            "load_duration_ns": 139345572,
+            "input_vocabulary": [
+              "operations_under_act",
+              "commission_requires"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "operations_under_act"
+                },
+                {
+                  "var": "commission_requires"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 37,
+              "end": 206,
+              "sha256": "ed871e5654f8fce6ba9082db15eddfe3718edc2780c753e77b1be5021c803e42",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

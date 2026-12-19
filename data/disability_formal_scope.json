@@ -293,6 +293,24 @@
     "54": [
       "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:peacekeepingForce54Two",
       "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:selectionException54"
+    ],
+    "127": [
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:coveredPerson127",
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:conduct127One",
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:exception127Three",
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:exception127ThreeA",
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:selectedProhibition127",
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:court127Five",
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:courtRequirement127Two",
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:barOnRequirement127Two",
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:exception127Four"
+    ],
+    "128": [
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:writtenReproduction128",
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:writtenFormCompliance128"
+    ],
+    "129": [
+      "LeanAuLaw.Commonwealth.DisabilityConfidentiality:informationDuty129"
     ]
   }
 }

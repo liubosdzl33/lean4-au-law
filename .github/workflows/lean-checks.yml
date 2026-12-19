@@ -1092,6 +1092,12 @@ jobs:
           python3 -m tools.check_disability_service --check --verify-lean
           python3 -m tools.draft_disability_service --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+      - name: Check disability confidentiality and information rules
+        run: |
+          python3 -m tools.verify_disability_confidentiality
+          python3 -m tools.check_disability_confidentiality --check --verify-lean
+          python3 -m tools.draft_disability_confidentiality --check --verify-lean
+          python3 -m tools.report_disability_formal_scope --check --verify-lean
       - name: Check Privacy Act principles and interactions
         run: |
           python3 -m tools.verify_privacy_principles

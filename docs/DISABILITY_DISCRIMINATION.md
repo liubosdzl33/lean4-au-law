@@ -457,3 +457,31 @@ The defence-service draft disagreed on six assignments in both attempts,
 and the force-definition draft returned invalid identifiers. Recorded
 inference used 2,593 prompt tokens and 918 generated tokens over 10.578
 seconds. Cached-token counts were unavailable. Proposals remain unreviewed.
+
+## Confidentiality and information
+
+The [confidentiality model](../LeanAuLaw/Commonwealth/DisabilityConfidentiality.lean)
+separates section 127(1)'s information and document prohibitions from
+section 127(2)'s protection against specified court requirements.
+Subsection (3) permissions depend on the conduct. Subsection (3A)
+applies to subsection (1), while subsection (4) limits subsection (2).
+The model also screens section 128's written reproduction requirement
+and section 129's information duty.
+
+The [5,088 finite checks](../reports/disability_confidentiality_checks.json)
+exercise these selected rules using supplied role, permission and
+necessity findings. Evidential burdens and other criminal-law issues
+require separate assessment.
+
+The [local draft evidence](../reports/disability_confidentiality_local_drafts.json)
+records four Qwen3 8B tasks. The written-form and information-duty drafts
+matched. The role and court-bar drafts disagreed in both attempts.
+Recorded inference used 5,221 prompt tokens and 1,393 generated tokens
+over 16.625 seconds. Cached-token counts were unavailable.
+
+```sh
+python3 -m tools.verify_disability_confidentiality
+python3 -m tools.check_disability_confidentiality --check --verify-lean
+python3 -m tools.draft_disability_confidentiality --check --verify-lean
+python3 -m tools.report_disability_formal_scope --check --verify-lean
+```

@@ -4,13 +4,14 @@
   "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
   "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
   "extractor_version": 5,
-  "registry_sha256": "19a88a1b2937fe152f4cf98f969940ca6bdaba616093bcbaaeb1c9d28bf2531d",
+  "registry_sha256": "c508c9d2d6057f072318807d6db6dbdb8a211d8a825dff583c9a1f898445c988",
   "model_sha256": {
     "LeanAuLaw.Commonwealth.DisabilityActionPlans": "0f5e9e1336699a12c52fa7e4bb1a936dcec889b2462ef5f1ec3e6c4f6212317c",
     "LeanAuLaw.Commonwealth.DisabilityApplication": "6df23a0f66e114367b4b8d8aeee3bd3e5724726dada342fe8f18b903b2b07adb",
     "LeanAuLaw.Commonwealth.DisabilityAssistanceAnimals": "9486db99520f3d80bf36008c36dd56e39938273a813f9e3d4efcbe12dee024df",
     "LeanAuLaw.Commonwealth.DisabilityAttribution": "b36dbcd6c3c91483493b20e34032f11898405a4ae51d0ad10221ac46a79dff36",
     "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions": "51906972ffa391df7c90879677f8f4b5873cfda39312f3b5d92023dd8c1c04c3",
+    "LeanAuLaw.Commonwealth.DisabilityConfidentiality": "c7d0cf556d7f44a0bdd942224a8fc33d9e74ae503b45784e5a719d81f525ed1b",
     "LeanAuLaw.Commonwealth.DisabilityDefinitions": "71ac8edda12f57dcc932402d31dbe9c9e59277e1ad7ab3c4647691a77d2d7ba4",
     "LeanAuLaw.Commonwealth.DisabilityDiscrimination": "5bbb7f7793eb0ff6b8f43c0b0c4ed33458fa7b109b0f3f89331c3d6933721c09",
     "LeanAuLaw.Commonwealth.DisabilityHarassment": "bb34d0d19ddf2f446223af53052dae507b18285238e3fb67e8f15a17bee0890d",
@@ -22,8 +23,8 @@
   },
   "counts": {
     "extracted_sections": 87,
-    "selected_screen": 68,
-    "unmapped": 19,
+    "selected_screen": 71,
+    "unmapped": 16,
     "fully_formalised": 0
   },
   "limits": "Explicitly registered screens only. A declaration check proves existence, not legal fidelity or complete section coverage. Extraction may omit source material.",
@@ -829,22 +830,37 @@
       "section": "127",
       "provision_key": "v3:7bd0c5d5a86be49245a4330d6b742e36ac8741d467acd1e09d0fc6d9ad5e065b",
       "text_sha256": "c4e93e837445cc9bf198ce64c3764a8bc5f8eaaa48e0d33a579e37b0d53466d5",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:coveredPerson127",
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:conduct127One",
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:exception127Three",
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:exception127ThreeA",
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:selectedProhibition127",
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:court127Five",
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:courtRequirement127Two",
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:barOnRequirement127Two",
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:exception127Four"
+      ]
     },
     {
       "section": "128",
       "provision_key": "v3:6a98d4be8e045b0af1a345b73c800e007f56f4d3fe09ffb6c43ea22d9c8b8dde",
       "text_sha256": "53c6a262b96079aab63b415fc6af232c866ff3bd963b31eb2b77a144168d6ae5",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:writtenReproduction128",
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:writtenFormCompliance128"
+      ]
     },
     {
       "section": "129",
       "provision_key": "v3:4b1e3352613cb5a190352a68cb49f6bcd295d4b5a84d03faa18ef36c2cabad54",
       "text_sha256": "7c5cc3dab613b25fa3c319fe4e3b374497248423c8d70bda3a8b1bdefee6f1bd",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityConfidentiality:informationDuty129"
+      ]
     },
     {
       "section": "131",

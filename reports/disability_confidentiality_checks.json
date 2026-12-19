@@ -1,0 +1,21 @@
+{
+  "model_sha256": "c7d0cf556d7f44a0bdd942224a8fc33d9e74ae503b45784e5a719d81f525ed1b",
+  "pins_sha256": "e0f545951d538ec4bbf1a6ea66e69572ebde1f51f1e29fa1fd58342654668c90",
+  "cases_sha256": "3773dc197ed7685ed0b02b8c45f45320bcb03fe3d4db59b9afd596df8074fd3c",
+  "counts": {
+    "coveredPerson127": 16,
+    "court127Five": 8,
+    "exception127ThreeA": 4,
+    "exception127Four": 4,
+    "writtenReproduction128": 4,
+    "informationDuty129": 4,
+    "writtenFormCompliance128": 8,
+    "conduct127One": 192,
+    "courtRequirement127Two": 192,
+    "barOnRequirement127Two": 3072,
+    "exception127Three": 48,
+    "selectedProhibition127": 1536
+  },
+  "total": 5088,
+  "limits": "Role, acquisition, permission and necessity findings are supplied. Exceptions and evidential burdens require separate assessment."
+}

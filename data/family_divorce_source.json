@@ -1,0 +1,55 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/FamilyDivorce.lean",
+  "extractor_version": 5,
+  "sections": {
+    "48": {
+      "provision_key": "v3:ecb78a9dbd60377cf5eb41c400225e258e2bff42f4099c2d3de7ff21a7770e16",
+      "locator": "Part VI — Divorce and nullity of marriage / section 48 Divorce",
+      "sha256": "64d96cb4fdc0c90ebca966c33212d6de0ea40502d4dd51c8dcd3e78584a38571"
+    },
+    "49": {
+      "provision_key": "v3:e2edbf3ee6eab7c0499cc9bd9465670f78233fafa9314c2f4c525f7e91464935",
+      "locator": "Part VI — Divorce and nullity of marriage / section 49 Meaning of separation",
+      "sha256": "1fb1ce942e581227f8b40f72a9029c07e3cf3922b1a3c71a178da69b3c525e5f"
+    },
+    "50": {
+      "provision_key": "v3:268fde8a0737f4dd248c7aa99186c55ce85b6f5e6a8b64cf4f7a6b6a01a48a8c",
+      "locator": "Part VI — Divorce and nullity of marriage / section 50 Effect of resumption of cohabitation",
+      "sha256": "2a8db6317a221b0997d9fbaf2c726b7da21539720402161697e26b3f94e35a2b"
+    },
+    "51": {
+      "provision_key": "v3:38021fb311d82141ba7b3f0262c663c697a50511f59b35d8f130dc8a264c309c",
+      "locator": "Part VI — Divorce and nullity of marriage / section 51 Nullity of marriage",
+      "sha256": "d11aac4ff27ef71efb075c3c563d4d8f44680c760397c363410f162e9fb7ab09"
+    },
+    "52": {
+      "provision_key": "v3:a2d929f010d467b8fd05c6c8f0e94b1e5a937fbd18d31f42f77dc172d00a0c12",
+      "locator": "Part VI — Divorce and nullity of marriage / section 52 Court not to make divorce order where application for decree of nullity before it",
+      "sha256": "aeb4b02ab735c1f441eac35abb652aaed4cbbbfba55a36064b25c2c88bd66b9f"
+    },
+    "53": {
+      "provision_key": "v3:6d13451c64381812cb492efb3898f9726d35117e4cf47b0a8d51ab4cdf24ebdf",
+      "locator": "Part VI — Divorce and nullity of marriage / section 53 Circumstances occurring before commencement of Act or outside Australia",
+      "sha256": "7bf65eed99a0b0187918ce1de57583f093ed09a7f051fee20cfbede55dd88126"
+    },
+    "55": {
+      "provision_key": "v3:a56ba162cd37f6b75bf1bdbf7e6d9aa018f3c358c98326ea248c46876400a59e",
+      "locator": "Part VI — Divorce and nullity of marriage / section 55 When divorce order takes effect",
+      "sha256": "87fd6e3e9a5054412e503ce4203070fb6ccbc89f5498e9008c59787248a470b8"
+    },
+    "55A": {
+      "provision_key": "v3:07a066d2380f7b7bd6121d09c1613ce2df5e1ed779a48cf6495fb1032bf45b79",
+      "locator": "Part VI — Divorce and nullity of marriage / section 55A Divorce order where children",
+      "sha256": "d049e64fff4bb3ce0c23702b8988000c5fae1c8cceeee049e07c9cbdde545336"
+    },
+    "56": {
+      "provision_key": "v3:2f2a3d22b9067867732f3f562ab3ed924ccd7d31f6203bcc1c34bb7a09fc2aa5",
+      "locator": "Part VI — Divorce and nullity of marriage / section 56 Certificate as to divorce order",
+      "sha256": "c3cc86c7255755994db163f37f679770ef5211b94db8266c9297e23bb491a5c0"
+    }
+  }
+}

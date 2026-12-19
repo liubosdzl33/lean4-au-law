@@ -1,0 +1,57 @@
+{
+  "drafts_sha256": "3f8ed5088edbbe52b8cbf8806cab2f0744c098d5ad7306d9576746ecaa9d654b",
+  "pins_sha256": "5042a4c170701d24b7eb300a6f314d290d775bca691ddc4d797507c10d48914e",
+  "model_sha256": "9ac2f0e58d5df48d53650caeca53a4dcf03c4f20b833126b8c541c6ff0110dfd",
+  "comparisons": [
+    {
+      "section": "48",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "50",
+      "status": "no valid draft"
+    },
+    {
+      "section": "52",
+      "status": "compared",
+      "assignments": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "both_before_court": true,
+            "nullity_dismissed": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "both_before_court": true,
+            "nullity_dismissed": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "55A",
+      "status": "compared",
+      "assignments": 32,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "56",
+      "status": "compared",
+      "assignments": 4,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Selected Boolean screens only. Drafts remain unreviewed."
+}

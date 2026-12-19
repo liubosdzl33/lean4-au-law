@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "index_sha256": "5b3c18862b7554bb759a6299be79419af8fded7296e7853cf8f589e86ce28304",
-  "supplementary_sha256": "e1215b7e1ea25119c75e3e082c381a27d222274f93f779de9a6643554525e5fb",
+  "supplementary_sha256": "a76c036b805de946c5343633e8890a8fb4495f52291ccb3a94d568701cf6dcfc",
   "indexed_versions": 57,
-  "supplementary_models": 81,
+  "supplementary_models": 82,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -335,7 +335,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceFamilyLawAct1975.lean",
-      "supplementary_models": 1
+      "supplementary_models": 2
     },
     {
       "key": "freedom-of-information-act-1982",

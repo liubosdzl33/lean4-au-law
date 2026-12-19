@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/FAMILY_DIVORCE.md': ['Legal models', 'Family divorce and nullity', 'Inspect separation, divorce timing and certificates.'],
   'docs/ACTS_POWERS.md': ['Legal models', 'Acts interpretation powers', 'Explore powers, acting appointments and distance.'],
   'docs/ACL_INDEMNITY.md': ['Legal models', 'Consumer indemnity', 'Explore officer indemnities and partial invalidity.'],
   'docs/ACL_PENALTIES.md': ['Legal models', 'Consumer penalties', 'Explore penalty caps, stays and recovery.'],

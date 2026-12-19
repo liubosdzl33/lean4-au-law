@@ -728,6 +728,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem prosecution_does_not_remove_punishment_bar');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem prosecution_does_not_remove_punishment_bar/).waitFor();
+  await page.goto(base + '#/laws/family-law-act-1975%3AC2025C00341');
+  await modelLink(page, 'Divorce').click();
+  await page.locator('.source-code').getByText('namespace LeanAuLaw.Commonwealth.FamilyDivorce').waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem declarationCannotBeBypassed');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem declarationCannotBeBypassed/).waitFor();
   await page.goto(base + '#/laws/sa-legislation-interpretation-act-2021%3A20.11.2025');
   await modelLink(page, 'Functions').click();
   await page.locator('.source-tabs').getByRole('link', { name: /South Australian functions and service/ }).waitFor();

@@ -646,5 +646,13 @@
     "model_path": "LeanAuLaw/SouthAustralia/ProfessionReferences.lean",
     "label": "South Australian profession references",
     "short_label": "Professions"
+  },
+  {
+    "source_key": "family-law-act-1975",
+    "version_id": "C2025C00341",
+    "source_pins": "data/family_divorce_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FamilyDivorce.lean",
+    "label": "Family divorce and nullity",
+    "short_label": "Divorce"
   }
 ]

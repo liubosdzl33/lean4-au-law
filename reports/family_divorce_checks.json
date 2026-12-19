@@ -1,0 +1,23 @@
+{
+  "pins_sha256": "5042a4c170701d24b7eb300a6f314d290d775bca691ddc4d797507c10d48914e",
+  "model_sha256": "9ac2f0e58d5df48d53650caeca53a4dcf03c4f20b833126b8c541c6ff0110dfd",
+  "groups": {
+    "divorce48Order": 8,
+    "aggregationAvailable": 16,
+    "declaration55A": 32,
+    "nullityBlocksDivorce": 4,
+    "certificateEntitlement": 4,
+    "doesNotPrecludeSeparation": 4,
+    "otherDefaults": 32,
+    "reviewOfficerAndSigner": 48,
+    "appealWithin55": 480,
+    "certificateDefaults": 4,
+    "aggregateUnits": 64,
+    "effectiveDay": 144,
+    "sections55And44Interaction": 216
+  },
+  "interaction_sha256": "ac55b9fefd083867dd62e1aefb344356f8eae70da7f20b0a3274c139aa131f84",
+  "filing_model_sha256": "ec3dd2dda8f06d09ec090a7bde03cc13420a23023e7607f9b6a7332a81d3a214",
+  "assignments": 1056,
+  "limits": "Selected statutory screens. Calendar endpoints, judicial findings and valid court orders are supplied."
+}

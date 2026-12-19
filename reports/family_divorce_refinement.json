@@ -1,0 +1,272 @@
+{
+  "pins": {
+    "base_sha256": "3f8ed5088edbbe52b8cbf8806cab2f0744c098d5ad7306d9576746ecaa9d654b",
+    "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+    "model": "qwen3:8b"
+  },
+  "attempts": {
+    "50": [
+      {
+        "candidate": {
+          "name": "screen_aggregation_of_separated_periods_after_resumed_cohabitation",
+          "meaning": "true means the periods of living separately and apart before and after the period of cohabitation may be aggregated as if they were one continuous period",
+          "inputs": [
+            "one_resumption",
+            "within_three_months",
+            "separated_again",
+            "separately_until_filing"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "one_resumption",
+                "value": true
+              },
+              {
+                "input": "within_three_months",
+                "value": true
+              },
+              {
+                "input": "separated_again",
+                "value": true
+              },
+              {
+                "input": "separately_until_filing",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "does not model the legal intent behind the aggregation",
+            "does not model the requirement that the cohabitation must be resumed after separation",
+            "does not model the requirement that the cohabitation must be temporary",
+            "does not model the requirement that the parties must have lived separately and apart after the second separation"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 3110.34,
+          "prompt_sha256": "c0651a7eba735f9f6d78df0984fd45968daca1fdc8a970107b50b9b188df58d7",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 470,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 247,
+          "load_duration_ns": 135649433,
+          "input_vocabulary": [
+            "one_resumption",
+            "within_three_months",
+            "separated_again",
+            "separately_until_filing"
+          ]
+        },
+        "error": "name must be a short lowercase identifier"
+      },
+      {
+        "candidate": {
+          "name": "screen_aggregation_of_separated_periods_after_resumed_cohabitation",
+          "meaning": "true means the periods of living separately and apart before and after the period of cohabitation may be aggregated as if they were one continuous period",
+          "inputs": [
+            "one_resumption",
+            "within_three_months",
+            "separated_again",
+            "separately_until_filing"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "one_resumption",
+                "value": true
+              },
+              {
+                "input": "within_three_months",
+                "value": true
+              },
+              {
+                "input": "separated_again",
+                "value": true
+              },
+              {
+                "input": "separately_until_filing",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "does not model the legal intent behind the aggregation",
+            "does not model the requirement that the cohabitation must be resumed after separation",
+            "does not model the requirement that the cohabitation must be temporary",
+            "does not model the requirement that the parties must have lived separately and apart after the second separation"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2259.02,
+          "prompt_sha256": "86e98384d983db44dd4215db5170f01859021a86c70194b9d87cee4bca86e647",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 696,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 216,
+          "load_duration_ns": 131150680,
+          "input_vocabulary": [
+            "one_resumption",
+            "within_three_months",
+            "separated_again",
+            "separately_until_filing"
+          ]
+        },
+        "error": "name must be a short lowercase identifier"
+      },
+      {
+        "candidate": {
+          "name": "screen_aggregate",
+          "meaning": "true means the periods of living separately and apart before and after the period of cohabitation may be aggregated as if they were one continuous period",
+          "inputs": [
+            "one_resumption",
+            "within_three_months",
+            "separated_again",
+            "separately_until_filing"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "one_resumption",
+                "value": true
+              },
+              {
+                "input": "within_three_months",
+                "value": true
+              },
+              {
+                "input": "separated_again",
+                "value": true
+              },
+              {
+                "input": "separately_until_filing",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "does not model the legal intent behind the aggregation",
+            "does not model the requirement that the cohabitation must be resumed after separation",
+            "does not model the requirement that the cohabitation must be temporary",
+            "does not model the requirement that the parties must have lived separately and apart after the second separation"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2763.3,
+          "prompt_sha256": "9a39fe6cf651ee89905f4fbe6c86af8967c7ddd0c20c8d9b54ed9fbbcba1cc7c",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 697,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 205,
+          "load_duration_ns": 128818532,
+          "input_vocabulary": [
+            "one_resumption",
+            "within_three_months",
+            "separated_again",
+            "separately_until_filing"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "and": [
+              {
+                "var": "one_resumption"
+              },
+              {
+                "var": "within_three_months"
+              },
+              {
+                "var": "separated_again"
+              },
+              {
+                "var": "separately_until_filing"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 585,
+            "sha256": "b325b0156622489d31b557344ac2f70d1787e6bcfc69b79c568e839264be0b44",
+            "truth_table_rows": 16,
+            "true_rows": 1
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_aggregate (arg_one_resumption arg_within_three_months arg_separated_again arg_separately_until_filing : Bool) : Bool :=\n  (arg_one_resumption && arg_within_three_months && arg_separated_again && arg_separately_until_filing)\ntheorem candidate_screen_aggregate_has_true_case : candidate_screen_aggregate true true true true = true := by decide\ntheorem candidate_screen_aggregate_has_false_case : candidate_screen_aggregate false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 16,
+          "disagreements": 0,
+          "witnesses": []
+        }
+      }
+    ],
+    "52": [
+      {
+        "candidate": {
+          "name": "screen_nullity_blocks_divorce",
+          "meaning": "true means the nullity application blocks a divorce order",
+          "inputs": [
+            "both_before_court",
+            "nullity_dismissed"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "both_before_court",
+                "value": true
+              },
+              {
+                "input": "nullity_dismissed",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L2",
+          "limitations": [
+            "whether the court has jurisdiction over the divorce application",
+            "whether the nullity application is time-barred",
+            "whether the parties have consented to the divorce"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1630.27,
+          "prompt_sha256": "2165f071ddd63c3c19d3db7aca44e9c8f4897c5b8b08fba4b75db87ad09098d7",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 556,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 122,
+          "load_duration_ns": 138268574,
+          "input_vocabulary": [
+            "both_before_court",
+            "nullity_dismissed"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "and": [
+              {
+                "var": "both_before_court"
+              },
+              {
+                "not": {
+                  "var": "nullity_dismissed"
+                }
+              }
+            ]
+          },
+          "evidence": {
+            "start": 85,
+            "end": 386,
+            "sha256": "811b71ab500f76d863c695bd49d806b46d8abe822170e183e187a81d7c4f1b56",
+            "truth_table_rows": 4,
+            "true_rows": 1
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_nullity_blocks_divorce (arg_both_before_court arg_nullity_dismissed : Bool) : Bool :=\n  (arg_both_before_court && (!arg_nullity_dismissed))\ntheorem candidate_screen_nullity_blocks_divorce_has_true_case : candidate_screen_nullity_blocks_divorce true false = true := by decide\ntheorem candidate_screen_nullity_blocks_divorce_has_false_case : candidate_screen_nullity_blocks_divorce false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 4,
+          "disagreements": 0,
+          "witnesses": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "config": {
+    "source_key": "family-law-act-1975",
+    "version_id": "C2025C00341",
+    "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+    "model": "qwen3:8b",
+    "jobs": {
+      "48": {
+        "focus": "",
+        "task": "Screen the section 48 divorce order condition.",
+        "inputs": [
+          "court_satisfied_separate",
+          "continuous_twelve_months",
+          "reasonable_likelihood_resumption"
+        ]
+      },
+      "50": {
+        "focus": "1",
+        "task": "Screen aggregation of separated periods after resumed cohabitation.",
+        "inputs": [
+          "one_resumption",
+          "within_three_months",
+          "separated_again",
+          "separately_until_filing"
+        ]
+      },
+      "52": {
+        "focus": "",
+        "task": "Screen whether the nullity application blocks a divorce order.",
+        "inputs": [
+          "both_before_court",
+          "nullity_dismissed"
+        ]
+      },
+      "55A": {
+        "focus": "1",
+        "task": "Screen the section 55A declaration requirement.",
+        "inputs": [
+          "order_made",
+          "no_children_under_18",
+          "only_specified_children",
+          "proper_arrangements",
+          "special_circumstances"
+        ]
+      },
+      "56": {
+        "focus": "2",
+        "task": "Screen entitlement to a certificate of an effective divorce order.",
+        "inputs": [
+          "order_took_effect",
+          "application_made"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "48": {
+      "binding": {
+        "section": "48",
+        "focus": "",
+        "start": 0,
+        "end": 718,
+        "sha256": "64d96cb4fdc0c90ebca966c33212d6de0ea40502d4dd51c8dcd3e78584a38571"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2364.05,
+            "prompt_sha256": "dc4b8d0ad203e7bcf0dcf157390d642ba53ebe349a13d6c47a517092e1f5e7e8",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 469,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 143523662,
+            "input_vocabulary": [
+              "court_satisfied_separate",
+              "continuous_twelve_months",
+              "reasonable_likelihood_resumption"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_section_48_divorce_order_condition",
+        "meaning": "true means the court is satisfied that the parties separated and lived apart for 12 months, and there is no reasonable likelihood of resuming cohabitation",
+        "inputs": [
+          "court_satisfied_separate",
+          "continuous_twelve_months",
+          "reasonable_likelihood_resumption"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "court_satisfied_separate",
+              "value": true
+            },
+            {
+              "input": "continuous_twelve_months",
+              "value": true
+            },
+            {
+              "input": "reasonable_likelihood_resumption",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "does not model the irretrievable breakdown of marriage as a condition",
+          "does not model the application for divorce order as a condition",
+          "does not model the court's satisfaction as a process"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "court_satisfied_separate"
+          },
+          {
+            "var": "continuous_twelve_months"
+          },
+          {
+            "not": {
+              "var": "reasonable_likelihood_resumption"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 11,
+        "end": 718,
+        "sha256": "b6a91fa35493ed5d67bca5f8226deb08939419b0ca94e7ace08f3c035ac9cf0d",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_section_48_divorce_order_condition (arg_court_satisfied_separate arg_continuous_twelve_months arg_reasonable_likelihood_resumption : Bool) : Bool :=\n  (arg_court_satisfied_separate && arg_continuous_twelve_months && (!arg_reasonable_likelihood_resumption))\ntheorem candidate_screen_section_48_divorce_order_condition_has_true_case : candidate_screen_section_48_divorce_order_condition true true false = true := by decide\ntheorem candidate_screen_section_48_divorce_order_condition_has_false_case : candidate_screen_section_48_divorce_order_condition false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "50": {
+      "binding": {
+        "section": "50",
+        "focus": "1",
+        "start": 40,
+        "end": 626,
+        "sha256": "9f429512b38a9fd2b8031751b12179eac165681e2cd299990f75824fcd901b8e"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2501.06,
+            "prompt_sha256": "ef549be657c700621ed71c41c77396a0355a606258e3f43ae8101364b90e1cc8",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 436,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 138980910,
+            "input_vocabulary": [
+              "one_resumption",
+              "within_three_months",
+              "separated_again",
+              "separately_until_filing"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2829.33,
+            "prompt_sha256": "eab707e5aa81597f8b90e14e678ae3d90a5ad5c2fa4ed19df665393bdce00d70",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 654,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 135436405,
+            "input_vocabulary": [
+              "one_resumption",
+              "within_three_months",
+              "separated_again",
+              "separately_until_filing"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        }
+      ]
+    },
+    "52": {
+      "binding": {
+        "section": "52",
+        "focus": "",
+        "start": 0,
+        "end": 386,
+        "sha256": "aeb4b02ab735c1f441eac35abb652aaed4cbbbfba55a36064b25c2c88bd66b9f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1806.38,
+            "prompt_sha256": "984c745ac4938f2fa5281ca92e63553a1df23fef435d6b88b91c7273d821b4d0",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 135036667,
+            "input_vocabulary": [
+              "both_before_court",
+              "nullity_dismissed"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_nullity_blocks_divorce",
+        "meaning": "true means the nullity application blocks a divorce order",
+        "inputs": [
+          "both_before_court",
+          "nullity_dismissed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "both_before_court",
+              "value": true
+            },
+            {
+              "input": "nullity_dismissed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "whether the court has jurisdiction over the divorce application",
+          "whether the nullity application is time-barred",
+          "whether the parties have consented to the divorce"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "both_before_court"
+          },
+          {
+            "var": "nullity_dismissed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 85,
+        "end": 386,
+        "sha256": "811b71ab500f76d863c695bd49d806b46d8abe822170e183e187a81d7c4f1b56",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_nullity_blocks_divorce (arg_both_before_court arg_nullity_dismissed : Bool) : Bool :=\n  (arg_both_before_court && arg_nullity_dismissed)\ntheorem candidate_screen_nullity_blocks_divorce_has_true_case : candidate_screen_nullity_blocks_divorce true true = true := by decide\ntheorem candidate_screen_nullity_blocks_divorce_has_false_case : candidate_screen_nullity_blocks_divorce false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "55A": {
+      "binding": {
+        "section": "55A",
+        "focus": "1",
+        "start": 33,
+        "end": 670,
+        "sha256": "02b73d8b0164e4928f2736a530e59ecb4f5792ddbbe72ebdf21cc3e3837b9788"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3644.54,
+            "prompt_sha256": "a7924508babf834872ac050d15e5a5290b454ec56dae39a353ccf1886ad841de",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 476,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 279,
+            "load_duration_ns": 132701705,
+            "input_vocabulary": [
+              "order_made",
+              "no_children_under_18",
+              "only_specified_children",
+              "proper_arrangements",
+              "special_circumstances"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_section_55a_declaration",
+        "meaning": "true means the court has declared satisfaction with the condition",
+        "inputs": [
+          "no_children_under_18",
+          "only_specified_children",
+          "proper_arrangements",
+          "special_circumstances",
+          "order_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "no_children_under_18",
+              "value": true
+            },
+            {
+              "input": "order_made",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "only_specified_children",
+              "value": true
+            },
+            {
+              "input": "proper_arrangements",
+              "value": true
+            },
+            {
+              "input": "order_made",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "only_specified_children",
+              "value": true
+            },
+            {
+              "input": "special_circumstances",
+              "value": true
+            },
+            {
+              "input": "order_made",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the court's satisfaction with the condition",
+          "does not model the legal interpretation of 'proper arrangements'",
+          "does not model the legal interpretation of 'special circumstances'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "no_children_under_18"
+              },
+              {
+                "var": "order_made"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "only_specified_children"
+              },
+              {
+                "var": "proper_arrangements"
+              },
+              {
+                "var": "order_made"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "only_specified_children"
+              },
+              {
+                "var": "special_circumstances"
+              },
+              {
+                "var": "order_made"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 349,
+        "sha256": "c58b8769d17554f4bd67b9b239aae10e12c906195ee225d190925bad0f05a4e6",
+        "truth_table_rows": 32,
+        "true_rows": 11,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_section_55a_declaration (arg_no_children_under_18 arg_only_specified_children arg_proper_arrangements arg_special_circumstances arg_order_made : Bool) : Bool :=\n  ((arg_no_children_under_18 && arg_order_made) || (arg_only_specified_children && arg_proper_arrangements && arg_order_made) || (arg_only_specified_children && arg_special_circumstances && arg_order_made))\ntheorem candidate_screen_section_55a_declaration_has_true_case : candidate_screen_section_55a_declaration false true false true true = true := by decide\ntheorem candidate_screen_section_55a_declaration_has_false_case : candidate_screen_section_55a_declaration false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "56": {
+      "binding": {
+        "section": "56",
+        "focus": "2",
+        "start": 237,
+        "end": 881,
+        "sha256": "39395bf61161f4409a1da639ef7670549d3fcb362a56f68787a76a3d02b9dd54"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1776.85,
+            "prompt_sha256": "d947f26c0c759cc6f1f4a8aab1be6428bf708bc037865223bc1ed25a39fb49dd",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 457,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 135173917,
+            "input_vocabulary": [
+              "order_took_effect",
+              "application_made"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_entitlement_to_certificate",
+        "meaning": "true means the person is entitled to receive a certificate of an effective divorce order",
+        "inputs": [
+          "order_took_effect",
+          "application_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "order_took_effect",
+              "value": true
+            },
+            {
+              "input": "application_made",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific court or division",
+          "does not model the identity of the person making the application",
+          "does not model the exact nature of the certificate required"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "order_took_effect"
+          },
+          {
+            "var": "application_made"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 251,
+        "sha256": "4f77f18fe471b05cd458ed13b842979993d6cdf79b9627ced9509bcb864094e2",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_entitlement_to_certificate (arg_order_took_effect arg_application_made : Bool) : Bool :=\n  (arg_order_took_effect && arg_application_made)\ntheorem candidate_screen_entitlement_to_certificate_has_true_case : candidate_screen_entitlement_to_certificate true true = true := by decide\ntheorem candidate_screen_entitlement_to_certificate_has_false_case : candidate_screen_entitlement_to_certificate false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

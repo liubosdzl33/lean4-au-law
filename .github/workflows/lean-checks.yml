@@ -822,6 +822,14 @@ jobs:
           python3 -m tools.draft_family_filing --check --verify-lean
           python3 -m tools.compare_family_filing_drafts --check --verify-lean
           lake env lean examples/FamilyProceedings.lean
+      - name: Check family divorce and nullity
+        run: |
+          python3 -m tools.verify_family_divorce_source
+          python3 -m tools.check_family_divorce --check --verify-source --verify-lean
+          python3 -m tools.draft_family_divorce --check --verify-lean
+          python3 -m tools.compare_family_divorce_drafts --check --verify-lean
+          python3 -m tools.refine_family_divorce_drafts --check --verify-lean
+          lake env lean examples/FamilyDivorce.lean
       - name: Check tax effective life
         run: |
           python3 -m tools.check_tax_effective_life --check --verify-lean

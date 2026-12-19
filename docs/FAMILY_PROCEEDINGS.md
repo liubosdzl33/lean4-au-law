@@ -48,3 +48,5 @@ python3 -m tools.draft_family_filing --check --verify-lean
 python3 -m tools.compare_family_filing_drafts --check --verify-lean
 lake env lean examples/FamilyProceedings.lean
 ```
+
+The [divorce and nullity model](FAMILY_DIVORCE.md) connects effective dates to the ordinary filing window.

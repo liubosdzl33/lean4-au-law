@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 206,
-    "counted_rows": 1466,
-    "assignments": 32229,
-    "disagreements": 9766,
-    "reports_with_disagreements": 159,
-    "uncounted_rows": 267,
+    "reports": 207,
+    "counted_rows": 1470,
+    "assignments": 32277,
+    "disagreements": 9768,
+    "reports_with_disagreements": 160,
+    "uncounted_rows": 268,
     "unbound_rows": 29,
     "unsupported_containers": 0
   },
@@ -1883,6 +1883,24 @@
       "uncounted_rows": 6,
       "unbound_rows": 0,
       "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "family_divorce_comparisons.json",
+      "sha256": "02403eaf9ac88fe86a50ede4bb95583ee4db24e52ccc4df08396b18bd99dd9fa",
+      "counted_rows": 4,
+      "assignments": 48,
+      "disagreements": 2,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "52",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
       "container": "list"
     },
     {

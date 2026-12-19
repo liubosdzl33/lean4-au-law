@@ -17383,6 +17383,360 @@ theorem acl_provider_cards_individual_162_depends_on_bodyCorporate :
 theorem acl_provider_cards_individual_162_rejecting_assignment :
     acl_provider_cards_individual_162 true = false := rfl
 
+/- Reviewed on 2026-12-19. A person asserts a right to payment for a published entry or advertisement relating to the recipient or their profession, business, trade or occupation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 163 Assertion of right to payment for unauthorised entries or advertisements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e. -/
+def acl_entries_pricing_entry_assertion (assertsRight publicationEntry relatesRecipient : Bool) : Bool :=
+  (assertsRight && publicationEntry && relatesRecipient)
+theorem acl_entries_pricing_entry_assertion_satisfying_assignment :
+    acl_entries_pricing_entry_assertion true true true = true := rfl
+theorem acl_entries_pricing_entry_assertion_depends_on_assertsRight :
+    (acl_entries_pricing_entry_assertion false true true = false) ∧
+      acl_entries_pricing_entry_assertion true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_entry_assertion_depends_on_publicationEntry :
+    (acl_entries_pricing_entry_assertion true false true = false) ∧
+      acl_entries_pricing_entry_assertion true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_entry_assertion_depends_on_relatesRecipient :
+    (acl_entries_pricing_entry_assertion true true false = false) ∧
+      acl_entries_pricing_entry_assertion true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_entry_assertion_rejecting_assignment :
+    acl_entries_pricing_entry_assertion false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An invoice or other document states the charge for such an entry or advertisement and lacks a compliant warning.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 163 Assertion of right to payment for unauthorised entries or advertisements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e. -/
+def acl_entries_pricing_entry_invoice (sendsDocument statesCharge publicationEntry relatesRecipient compliantWarning : Bool) : Bool :=
+  (sendsDocument && statesCharge && publicationEntry && relatesRecipient && (!compliantWarning))
+theorem acl_entries_pricing_entry_invoice_satisfying_assignment :
+    acl_entries_pricing_entry_invoice true true true true false = true := rfl
+theorem acl_entries_pricing_entry_invoice_depends_on_sendsDocument :
+    (acl_entries_pricing_entry_invoice false true true true false = false) ∧
+      acl_entries_pricing_entry_invoice true true true true false = true := by constructor <;> rfl
+theorem acl_entries_pricing_entry_invoice_depends_on_statesCharge :
+    (acl_entries_pricing_entry_invoice true false true true false = false) ∧
+      acl_entries_pricing_entry_invoice true true true true false = true := by constructor <;> rfl
+theorem acl_entries_pricing_entry_invoice_depends_on_publicationEntry :
+    (acl_entries_pricing_entry_invoice true true false true false = false) ∧
+      acl_entries_pricing_entry_invoice true true true true false = true := by constructor <;> rfl
+theorem acl_entries_pricing_entry_invoice_depends_on_relatesRecipient :
+    (acl_entries_pricing_entry_invoice true true true false false = false) ∧
+      acl_entries_pricing_entry_invoice true true true true false = true := by constructor <;> rfl
+theorem acl_entries_pricing_entry_invoice_depends_on_compliantWarning :
+    (acl_entries_pricing_entry_invoice true true true true false = true) ∧
+      acl_entries_pricing_entry_invoice true true true true true = false := by constructor <;> rfl
+theorem acl_entries_pricing_entry_invoice_rejecting_assignment :
+    acl_entries_pricing_entry_invoice false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The person proves knowledge or reasonable cause to believe the recipient authorised the placement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 163 Assertion of right to payment for unauthorised entries or advertisements / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e. -/
+def acl_entries_pricing_authorisation_belief (knewAuthorised reasonableCauseProved : Bool) : Bool :=
+  (knewAuthorised || reasonableCauseProved)
+theorem acl_entries_pricing_authorisation_belief_satisfying_assignment :
+    acl_entries_pricing_authorisation_belief false true = true := rfl
+theorem acl_entries_pricing_authorisation_belief_depends_on_knewAuthorised :
+    (acl_entries_pricing_authorisation_belief false false = false) ∧
+      acl_entries_pricing_authorisation_belief true false = true := by constructor <;> rfl
+theorem acl_entries_pricing_authorisation_belief_depends_on_reasonableCauseProved :
+    (acl_entries_pricing_authorisation_belief false false = false) ∧
+      acl_entries_pricing_authorisation_belief false true = true := by constructor <;> rfl
+theorem acl_entries_pricing_authorisation_belief_rejecting_assignment :
+    acl_entries_pricing_authorisation_belief false false = false := rfl
+
+/- Reviewed on 2026-12-19. The publisher has at least 10,000 copies per week confirmed by the most recent audit by a specified body.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 163 Assertion of right to payment for unauthorised entries or advertisements / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e. -/
+def acl_entries_pricing_audited_publisher (publisher latestAudit specifiedAuditBody thresholdMet : Bool) : Bool :=
+  (publisher && latestAudit && specifiedAuditBody && thresholdMet)
+theorem acl_entries_pricing_audited_publisher_satisfying_assignment :
+    acl_entries_pricing_audited_publisher true true true true = true := rfl
+theorem acl_entries_pricing_audited_publisher_depends_on_publisher :
+    (acl_entries_pricing_audited_publisher false true true true = false) ∧
+      acl_entries_pricing_audited_publisher true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_audited_publisher_depends_on_latestAudit :
+    (acl_entries_pricing_audited_publisher true false true true = false) ∧
+      acl_entries_pricing_audited_publisher true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_audited_publisher_depends_on_specifiedAuditBody :
+    (acl_entries_pricing_audited_publisher true true false true = false) ∧
+      acl_entries_pricing_audited_publisher true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_audited_publisher_depends_on_thresholdMet :
+    (acl_entries_pricing_audited_publisher true true true false = false) ∧
+      acl_entries_pricing_audited_publisher true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_audited_publisher_rejecting_assignment :
+    acl_entries_pricing_audited_publisher false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The publication is by a qualifying audited publisher, related body, government or authority, or a specified person.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 163 Assertion of right to payment for unauthorised entries or advertisements / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e. -/
+def acl_entries_pricing_publisher_exclusion (auditedPublisher relatedPublisher government specifiedPerson : Bool) : Bool :=
+  (auditedPublisher || relatedPublisher || government || specifiedPerson)
+theorem acl_entries_pricing_publisher_exclusion_satisfying_assignment :
+    acl_entries_pricing_publisher_exclusion false false false true = true := rfl
+theorem acl_entries_pricing_publisher_exclusion_depends_on_auditedPublisher :
+    (acl_entries_pricing_publisher_exclusion false false false false = false) ∧
+      acl_entries_pricing_publisher_exclusion true false false false = true := by constructor <;> rfl
+theorem acl_entries_pricing_publisher_exclusion_depends_on_relatedPublisher :
+    (acl_entries_pricing_publisher_exclusion false false false false = false) ∧
+      acl_entries_pricing_publisher_exclusion false true false false = true := by constructor <;> rfl
+theorem acl_entries_pricing_publisher_exclusion_depends_on_government :
+    (acl_entries_pricing_publisher_exclusion false false false false = false) ∧
+      acl_entries_pricing_publisher_exclusion false false true false = true := by constructor <;> rfl
+theorem acl_entries_pricing_publisher_exclusion_depends_on_specifiedPerson :
+    (acl_entries_pricing_publisher_exclusion false false false false = false) ∧
+      acl_entries_pricing_publisher_exclusion false false false true = true := by constructor <;> rfl
+theorem acl_entries_pricing_publisher_exclusion_rejecting_assignment :
+    acl_entries_pricing_publisher_exclusion false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The signed authorisation document must be given before the claim and specify publisher name and address, entry particulars and charge or calculation basis. These conditions are necessary for deemed authorisation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 163 Assertion of right to payment for unauthorised entries or advertisements / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e. -/
+def acl_entries_pricing_authorisation_prerequisites (signedByAuthorised copyBeforeClaim publisherNameAddress entryParticulars chargeOrBasis : Bool) : Bool :=
+  (signedByAuthorised && copyBeforeClaim && publisherNameAddress && entryParticulars && chargeOrBasis)
+theorem acl_entries_pricing_authorisation_prerequisites_satisfying_assignment :
+    acl_entries_pricing_authorisation_prerequisites true true true true true = true := rfl
+theorem acl_entries_pricing_authorisation_prerequisites_depends_on_signedByAuthorised :
+    (acl_entries_pricing_authorisation_prerequisites false true true true true = false) ∧
+      acl_entries_pricing_authorisation_prerequisites true true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_authorisation_prerequisites_depends_on_copyBeforeClaim :
+    (acl_entries_pricing_authorisation_prerequisites true false true true true = false) ∧
+      acl_entries_pricing_authorisation_prerequisites true true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_authorisation_prerequisites_depends_on_publisherNameAddress :
+    (acl_entries_pricing_authorisation_prerequisites true true false true true = false) ∧
+      acl_entries_pricing_authorisation_prerequisites true true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_authorisation_prerequisites_depends_on_entryParticulars :
+    (acl_entries_pricing_authorisation_prerequisites true true true false true = false) ∧
+      acl_entries_pricing_authorisation_prerequisites true true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_authorisation_prerequisites_depends_on_chargeOrBasis :
+    (acl_entries_pricing_authorisation_prerequisites true true true true false = false) ∧
+      acl_entries_pricing_authorisation_prerequisites true true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_authorisation_prerequisites_rejecting_assignment :
+    acl_entries_pricing_authorisation_prerequisites false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The subsection (3) and (4) exclusions apply to both the assertion and invoice routes.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 163 Assertion of right to payment for unauthorised entries or advertisements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e. -/
+def acl_entries_pricing_entry_applies (rawOffence beliefProved publisherExcluded : Bool) : Bool :=
+  (rawOffence && (!beliefProved) && (!publisherExcluded))
+theorem acl_entries_pricing_entry_applies_satisfying_assignment :
+    acl_entries_pricing_entry_applies true false false = true := rfl
+theorem acl_entries_pricing_entry_applies_depends_on_rawOffence :
+    (acl_entries_pricing_entry_applies false false false = false) ∧
+      acl_entries_pricing_entry_applies true false false = true := by constructor <;> rfl
+theorem acl_entries_pricing_entry_applies_depends_on_beliefProved :
+    (acl_entries_pricing_entry_applies true false false = true) ∧
+      acl_entries_pricing_entry_applies true true false = false := by constructor <;> rfl
+theorem acl_entries_pricing_entry_applies_depends_on_publisherExcluded :
+    (acl_entries_pricing_entry_applies true false false = true) ∧
+      acl_entries_pricing_entry_applies true false true = false := by constructor <;> rfl
+theorem acl_entries_pricing_entry_applies_rejecting_assignment :
+    acl_entries_pricing_entry_applies false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 163 Assertion of right to payment for unauthorised entries or advertisements / subsection (5A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e. -/
+def acl_entries_pricing_benefit_163 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_entries_pricing_benefit_163_satisfying_assignment :
+    acl_entries_pricing_benefit_163 true true = true := rfl
+theorem acl_entries_pricing_benefit_163_depends_on_bodyCorporate :
+    (acl_entries_pricing_benefit_163 false true = false) ∧
+      acl_entries_pricing_benefit_163 true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_benefit_163_depends_on_benefitDetermined :
+    (acl_entries_pricing_benefit_163 true false = false) ∧
+      acl_entries_pricing_benefit_163 true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_benefit_163_rejecting_assignment :
+    acl_entries_pricing_benefit_163 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 163 Assertion of right to payment for unauthorised entries or advertisements / subsection (5A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e. -/
+def acl_entries_pricing_turnover_163 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_entries_pricing_turnover_163_satisfying_assignment :
+    acl_entries_pricing_turnover_163 true false = true := rfl
+theorem acl_entries_pricing_turnover_163_depends_on_bodyCorporate :
+    (acl_entries_pricing_turnover_163 false false = false) ∧
+      acl_entries_pricing_turnover_163 true false = true := by constructor <;> rfl
+theorem acl_entries_pricing_turnover_163_depends_on_benefitDetermined :
+    (acl_entries_pricing_turnover_163 true false = true) ∧
+      acl_entries_pricing_turnover_163 true true = false := by constructor <;> rfl
+theorem acl_entries_pricing_turnover_163_rejecting_assignment :
+    acl_entries_pricing_turnover_163 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for a convicted person other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 2 — Unsolicited supplies / section 163 Assertion of right to payment for unauthorised entries or advertisements / subsection (5B).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e. -/
+def acl_entries_pricing_individual_163 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_entries_pricing_individual_163_satisfying_assignment :
+    acl_entries_pricing_individual_163 false = true := rfl
+theorem acl_entries_pricing_individual_163_depends_on_bodyCorporate :
+    (acl_entries_pricing_individual_163 false = true) ∧
+      acl_entries_pricing_individual_163 true = false := by constructor <;> rfl
+theorem acl_entries_pricing_individual_163_rejecting_assignment :
+    acl_entries_pricing_individual_163 true = false := rfl
+
+/- Reviewed on 2026-12-19. Participation in a scheme classified under section 45 is screened.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 3 — Pyramid schemes / section 164 Participation in pyramid schemes / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ce92c270add4a2173184da80def10832eb2cfc77f6d75dd7fcb4714bed54a109. -/
+def acl_entries_pricing_participation (participates pyramidScheme : Bool) : Bool :=
+  (participates && pyramidScheme)
+theorem acl_entries_pricing_participation_satisfying_assignment :
+    acl_entries_pricing_participation true true = true := rfl
+theorem acl_entries_pricing_participation_depends_on_participates :
+    (acl_entries_pricing_participation false true = false) ∧
+      acl_entries_pricing_participation true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_participation_depends_on_pyramidScheme :
+    (acl_entries_pricing_participation true false = false) ∧
+      acl_entries_pricing_participation true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_participation_rejecting_assignment :
+    acl_entries_pricing_participation false false = false := rfl
+
+/- Reviewed on 2026-12-19. Inducing another person to participate in a scheme classified under section 45 is screened.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 3 — Pyramid schemes / section 164 Participation in pyramid schemes / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ce92c270add4a2173184da80def10832eb2cfc77f6d75dd7fcb4714bed54a109. -/
+def acl_entries_pricing_inducement (inducesAnother pyramidScheme : Bool) : Bool :=
+  (inducesAnother && pyramidScheme)
+theorem acl_entries_pricing_inducement_satisfying_assignment :
+    acl_entries_pricing_inducement true true = true := rfl
+theorem acl_entries_pricing_inducement_depends_on_inducesAnother :
+    (acl_entries_pricing_inducement false true = false) ∧
+      acl_entries_pricing_inducement true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_inducement_depends_on_pyramidScheme :
+    (acl_entries_pricing_inducement true false = false) ∧
+      acl_entries_pricing_inducement true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_inducement_rejecting_assignment :
+    acl_entries_pricing_inducement false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 3 — Pyramid schemes / section 164 Participation in pyramid schemes / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ce92c270add4a2173184da80def10832eb2cfc77f6d75dd7fcb4714bed54a109. -/
+def acl_entries_pricing_benefit_164 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_entries_pricing_benefit_164_satisfying_assignment :
+    acl_entries_pricing_benefit_164 true true = true := rfl
+theorem acl_entries_pricing_benefit_164_depends_on_bodyCorporate :
+    (acl_entries_pricing_benefit_164 false true = false) ∧
+      acl_entries_pricing_benefit_164 true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_benefit_164_depends_on_benefitDetermined :
+    (acl_entries_pricing_benefit_164 true false = false) ∧
+      acl_entries_pricing_benefit_164 true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_benefit_164_rejecting_assignment :
+    acl_entries_pricing_benefit_164 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 3 — Pyramid schemes / section 164 Participation in pyramid schemes / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ce92c270add4a2173184da80def10832eb2cfc77f6d75dd7fcb4714bed54a109. -/
+def acl_entries_pricing_turnover_164 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_entries_pricing_turnover_164_satisfying_assignment :
+    acl_entries_pricing_turnover_164 true false = true := rfl
+theorem acl_entries_pricing_turnover_164_depends_on_bodyCorporate :
+    (acl_entries_pricing_turnover_164 false false = false) ∧
+      acl_entries_pricing_turnover_164 true false = true := by constructor <;> rfl
+theorem acl_entries_pricing_turnover_164_depends_on_benefitDetermined :
+    (acl_entries_pricing_turnover_164 true false = true) ∧
+      acl_entries_pricing_turnover_164 true true = false := by constructor <;> rfl
+theorem acl_entries_pricing_turnover_164_rejecting_assignment :
+    acl_entries_pricing_turnover_164 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for a convicted person other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 3 — Pyramid schemes / section 164 Participation in pyramid schemes / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ce92c270add4a2173184da80def10832eb2cfc77f6d75dd7fcb4714bed54a109. -/
+def acl_entries_pricing_individual_164 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_entries_pricing_individual_164_satisfying_assignment :
+    acl_entries_pricing_individual_164 false = true := rfl
+theorem acl_entries_pricing_individual_164_depends_on_bodyCorporate :
+    (acl_entries_pricing_individual_164 false = true) ∧
+      acl_entries_pricing_individual_164 true = false := by constructor <;> rfl
+theorem acl_entries_pricing_individual_164_rejecting_assignment :
+    acl_entries_pricing_individual_164 true = false := rfl
+
+/- Reviewed on 2026-12-19. A trade or commerce supply of goods takes place for a price other than the lowest displayed price.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 165 Multiple pricing / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4a4d00f82712b27a392568a20ec7a06f007bd0da9d0c94edf03e6ae7165ee226. -/
+def acl_entries_pricing_multiple_price (trade suppliesGoods multipleDisplayed chargedNotLowest : Bool) : Bool :=
+  (trade && suppliesGoods && multipleDisplayed && chargedNotLowest)
+theorem acl_entries_pricing_multiple_price_satisfying_assignment :
+    acl_entries_pricing_multiple_price true true true true = true := rfl
+theorem acl_entries_pricing_multiple_price_depends_on_trade :
+    (acl_entries_pricing_multiple_price false true true true = false) ∧
+      acl_entries_pricing_multiple_price true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_multiple_price_depends_on_suppliesGoods :
+    (acl_entries_pricing_multiple_price true false true true = false) ∧
+      acl_entries_pricing_multiple_price true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_multiple_price_depends_on_multipleDisplayed :
+    (acl_entries_pricing_multiple_price true true false true = false) ∧
+      acl_entries_pricing_multiple_price true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_multiple_price_depends_on_chargedNotLowest :
+    (acl_entries_pricing_multiple_price true true true false = false) ∧
+      acl_entries_pricing_multiple_price true true true true = true := by constructor <;> rfl
+theorem acl_entries_pricing_multiple_price_rejecting_assignment :
+    acl_entries_pricing_multiple_price false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate penalty for the multiple-pricing offence is $5,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 165 Multiple pricing / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4a4d00f82712b27a392568a20ec7a06f007bd0da9d0c94edf03e6ae7165ee226. -/
+def acl_entries_pricing_corporate_fine (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_entries_pricing_corporate_fine_satisfying_assignment :
+    acl_entries_pricing_corporate_fine true = true := rfl
+theorem acl_entries_pricing_corporate_fine_depends_on_bodyCorporate :
+    (acl_entries_pricing_corporate_fine false = false) ∧
+      acl_entries_pricing_corporate_fine true = true := by constructor <;> rfl
+theorem acl_entries_pricing_corporate_fine_rejecting_assignment :
+    acl_entries_pricing_corporate_fine false = false := rfl
+
+/- Reviewed on 2026-12-19. The non-corporate penalty for the multiple-pricing offence is $1,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 165 Multiple pricing / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4a4d00f82712b27a392568a20ec7a06f007bd0da9d0c94edf03e6ae7165ee226. -/
+def acl_entries_pricing_individual_fine (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_entries_pricing_individual_fine_satisfying_assignment :
+    acl_entries_pricing_individual_fine false = true := rfl
+theorem acl_entries_pricing_individual_fine_depends_on_bodyCorporate :
+    (acl_entries_pricing_individual_fine false = true) ∧
+      acl_entries_pricing_individual_fine true = false := by constructor <;> rfl
+theorem acl_entries_pricing_individual_fine_rejecting_assignment :
+    acl_entries_pricing_individual_fine true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -27354,5 +27708,221 @@ theorem acl_provider_cards_individual_162_input_assignments_are_distinct : (bool
 theorem acl_provider_cards_individual_162_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_provider_cards_individual_162_truth_table_true_count : booleanTrueCount acl_provider_cards_individual_162_truth_table = 1 := by decide
 theorem acl_provider_cards_individual_162_truth_table_false_count : booleanFalseCount acl_provider_cards_individual_162_truth_table = 1 := by decide
+
+def acl_entries_pricing_entry_assertion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [assertsRight, publicationEntry, relatesRecipient] =>
+        acl_entries_pricing_entry_assertion assertsRight publicationEntry relatesRecipient
+    | _ => false)
+theorem acl_entries_pricing_entry_assertion_truth_table_row_count : acl_entries_pricing_entry_assertion_truth_table.length = 8 := by simp [acl_entries_pricing_entry_assertion_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_entry_assertion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_entries_pricing_entry_assertion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_entries_pricing_entry_assertion_truth_table_true_count : booleanTrueCount acl_entries_pricing_entry_assertion_truth_table = 1 := by decide
+theorem acl_entries_pricing_entry_assertion_truth_table_false_count : booleanFalseCount acl_entries_pricing_entry_assertion_truth_table = 7 := by decide
+
+def acl_entries_pricing_entry_invoice_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [sendsDocument, statesCharge, publicationEntry, relatesRecipient, compliantWarning] =>
+        acl_entries_pricing_entry_invoice sendsDocument statesCharge publicationEntry relatesRecipient compliantWarning
+    | _ => false)
+theorem acl_entries_pricing_entry_invoice_truth_table_row_count : acl_entries_pricing_entry_invoice_truth_table.length = 32 := by simp [acl_entries_pricing_entry_invoice_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_entry_invoice_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_entries_pricing_entry_invoice_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_entries_pricing_entry_invoice_truth_table_true_count : booleanTrueCount acl_entries_pricing_entry_invoice_truth_table = 1 := by decide
+theorem acl_entries_pricing_entry_invoice_truth_table_false_count : booleanFalseCount acl_entries_pricing_entry_invoice_truth_table = 31 := by decide
+
+def acl_entries_pricing_authorisation_belief_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [knewAuthorised, reasonableCauseProved] =>
+        acl_entries_pricing_authorisation_belief knewAuthorised reasonableCauseProved
+    | _ => false)
+theorem acl_entries_pricing_authorisation_belief_truth_table_row_count : acl_entries_pricing_authorisation_belief_truth_table.length = 4 := by simp [acl_entries_pricing_authorisation_belief_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_authorisation_belief_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_entries_pricing_authorisation_belief_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_entries_pricing_authorisation_belief_truth_table_true_count : booleanTrueCount acl_entries_pricing_authorisation_belief_truth_table = 3 := by decide
+theorem acl_entries_pricing_authorisation_belief_truth_table_false_count : booleanFalseCount acl_entries_pricing_authorisation_belief_truth_table = 1 := by decide
+
+def acl_entries_pricing_audited_publisher_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [publisher, latestAudit, specifiedAuditBody, thresholdMet] =>
+        acl_entries_pricing_audited_publisher publisher latestAudit specifiedAuditBody thresholdMet
+    | _ => false)
+theorem acl_entries_pricing_audited_publisher_truth_table_row_count : acl_entries_pricing_audited_publisher_truth_table.length = 16 := by simp [acl_entries_pricing_audited_publisher_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_audited_publisher_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_entries_pricing_audited_publisher_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_entries_pricing_audited_publisher_truth_table_true_count : booleanTrueCount acl_entries_pricing_audited_publisher_truth_table = 1 := by decide
+theorem acl_entries_pricing_audited_publisher_truth_table_false_count : booleanFalseCount acl_entries_pricing_audited_publisher_truth_table = 15 := by decide
+
+def acl_entries_pricing_publisher_exclusion_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [auditedPublisher, relatedPublisher, government, specifiedPerson] =>
+        acl_entries_pricing_publisher_exclusion auditedPublisher relatedPublisher government specifiedPerson
+    | _ => false)
+theorem acl_entries_pricing_publisher_exclusion_truth_table_row_count : acl_entries_pricing_publisher_exclusion_truth_table.length = 16 := by simp [acl_entries_pricing_publisher_exclusion_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_publisher_exclusion_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_entries_pricing_publisher_exclusion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_entries_pricing_publisher_exclusion_truth_table_true_count : booleanTrueCount acl_entries_pricing_publisher_exclusion_truth_table = 15 := by decide
+theorem acl_entries_pricing_publisher_exclusion_truth_table_false_count : booleanFalseCount acl_entries_pricing_publisher_exclusion_truth_table = 1 := by decide
+
+def acl_entries_pricing_authorisation_prerequisites_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [signedByAuthorised, copyBeforeClaim, publisherNameAddress, entryParticulars, chargeOrBasis] =>
+        acl_entries_pricing_authorisation_prerequisites signedByAuthorised copyBeforeClaim publisherNameAddress entryParticulars chargeOrBasis
+    | _ => false)
+theorem acl_entries_pricing_authorisation_prerequisites_truth_table_row_count : acl_entries_pricing_authorisation_prerequisites_truth_table.length = 32 := by simp [acl_entries_pricing_authorisation_prerequisites_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_authorisation_prerequisites_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_entries_pricing_authorisation_prerequisites_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_entries_pricing_authorisation_prerequisites_truth_table_true_count : booleanTrueCount acl_entries_pricing_authorisation_prerequisites_truth_table = 1 := by decide
+theorem acl_entries_pricing_authorisation_prerequisites_truth_table_false_count : booleanFalseCount acl_entries_pricing_authorisation_prerequisites_truth_table = 31 := by decide
+
+def acl_entries_pricing_entry_applies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rawOffence, beliefProved, publisherExcluded] =>
+        acl_entries_pricing_entry_applies rawOffence beliefProved publisherExcluded
+    | _ => false)
+theorem acl_entries_pricing_entry_applies_truth_table_row_count : acl_entries_pricing_entry_applies_truth_table.length = 8 := by simp [acl_entries_pricing_entry_applies_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_entry_applies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_entries_pricing_entry_applies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_entries_pricing_entry_applies_truth_table_true_count : booleanTrueCount acl_entries_pricing_entry_applies_truth_table = 1 := by decide
+theorem acl_entries_pricing_entry_applies_truth_table_false_count : booleanFalseCount acl_entries_pricing_entry_applies_truth_table = 7 := by decide
+
+def acl_entries_pricing_benefit_163_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_entries_pricing_benefit_163 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_entries_pricing_benefit_163_truth_table_row_count : acl_entries_pricing_benefit_163_truth_table.length = 4 := by simp [acl_entries_pricing_benefit_163_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_benefit_163_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_entries_pricing_benefit_163_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_entries_pricing_benefit_163_truth_table_true_count : booleanTrueCount acl_entries_pricing_benefit_163_truth_table = 1 := by decide
+theorem acl_entries_pricing_benefit_163_truth_table_false_count : booleanFalseCount acl_entries_pricing_benefit_163_truth_table = 3 := by decide
+
+def acl_entries_pricing_turnover_163_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_entries_pricing_turnover_163 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_entries_pricing_turnover_163_truth_table_row_count : acl_entries_pricing_turnover_163_truth_table.length = 4 := by simp [acl_entries_pricing_turnover_163_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_turnover_163_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_entries_pricing_turnover_163_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_entries_pricing_turnover_163_truth_table_true_count : booleanTrueCount acl_entries_pricing_turnover_163_truth_table = 1 := by decide
+theorem acl_entries_pricing_turnover_163_truth_table_false_count : booleanFalseCount acl_entries_pricing_turnover_163_truth_table = 3 := by decide
+
+def acl_entries_pricing_individual_163_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_entries_pricing_individual_163 bodyCorporate
+    | _ => false)
+theorem acl_entries_pricing_individual_163_truth_table_row_count : acl_entries_pricing_individual_163_truth_table.length = 2 := by simp [acl_entries_pricing_individual_163_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_individual_163_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_entries_pricing_individual_163_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_entries_pricing_individual_163_truth_table_true_count : booleanTrueCount acl_entries_pricing_individual_163_truth_table = 1 := by decide
+theorem acl_entries_pricing_individual_163_truth_table_false_count : booleanFalseCount acl_entries_pricing_individual_163_truth_table = 1 := by decide
+
+def acl_entries_pricing_participation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [participates, pyramidScheme] =>
+        acl_entries_pricing_participation participates pyramidScheme
+    | _ => false)
+theorem acl_entries_pricing_participation_truth_table_row_count : acl_entries_pricing_participation_truth_table.length = 4 := by simp [acl_entries_pricing_participation_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_participation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_entries_pricing_participation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_entries_pricing_participation_truth_table_true_count : booleanTrueCount acl_entries_pricing_participation_truth_table = 1 := by decide
+theorem acl_entries_pricing_participation_truth_table_false_count : booleanFalseCount acl_entries_pricing_participation_truth_table = 3 := by decide
+
+def acl_entries_pricing_inducement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inducesAnother, pyramidScheme] =>
+        acl_entries_pricing_inducement inducesAnother pyramidScheme
+    | _ => false)
+theorem acl_entries_pricing_inducement_truth_table_row_count : acl_entries_pricing_inducement_truth_table.length = 4 := by simp [acl_entries_pricing_inducement_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_inducement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_entries_pricing_inducement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_entries_pricing_inducement_truth_table_true_count : booleanTrueCount acl_entries_pricing_inducement_truth_table = 1 := by decide
+theorem acl_entries_pricing_inducement_truth_table_false_count : booleanFalseCount acl_entries_pricing_inducement_truth_table = 3 := by decide
+
+def acl_entries_pricing_benefit_164_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_entries_pricing_benefit_164 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_entries_pricing_benefit_164_truth_table_row_count : acl_entries_pricing_benefit_164_truth_table.length = 4 := by simp [acl_entries_pricing_benefit_164_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_benefit_164_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_entries_pricing_benefit_164_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_entries_pricing_benefit_164_truth_table_true_count : booleanTrueCount acl_entries_pricing_benefit_164_truth_table = 1 := by decide
+theorem acl_entries_pricing_benefit_164_truth_table_false_count : booleanFalseCount acl_entries_pricing_benefit_164_truth_table = 3 := by decide
+
+def acl_entries_pricing_turnover_164_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_entries_pricing_turnover_164 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_entries_pricing_turnover_164_truth_table_row_count : acl_entries_pricing_turnover_164_truth_table.length = 4 := by simp [acl_entries_pricing_turnover_164_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_turnover_164_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_entries_pricing_turnover_164_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_entries_pricing_turnover_164_truth_table_true_count : booleanTrueCount acl_entries_pricing_turnover_164_truth_table = 1 := by decide
+theorem acl_entries_pricing_turnover_164_truth_table_false_count : booleanFalseCount acl_entries_pricing_turnover_164_truth_table = 3 := by decide
+
+def acl_entries_pricing_individual_164_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_entries_pricing_individual_164 bodyCorporate
+    | _ => false)
+theorem acl_entries_pricing_individual_164_truth_table_row_count : acl_entries_pricing_individual_164_truth_table.length = 2 := by simp [acl_entries_pricing_individual_164_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_individual_164_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_entries_pricing_individual_164_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_entries_pricing_individual_164_truth_table_true_count : booleanTrueCount acl_entries_pricing_individual_164_truth_table = 1 := by decide
+theorem acl_entries_pricing_individual_164_truth_table_false_count : booleanFalseCount acl_entries_pricing_individual_164_truth_table = 1 := by decide
+
+def acl_entries_pricing_multiple_price_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, suppliesGoods, multipleDisplayed, chargedNotLowest] =>
+        acl_entries_pricing_multiple_price trade suppliesGoods multipleDisplayed chargedNotLowest
+    | _ => false)
+theorem acl_entries_pricing_multiple_price_truth_table_row_count : acl_entries_pricing_multiple_price_truth_table.length = 16 := by simp [acl_entries_pricing_multiple_price_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_multiple_price_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_entries_pricing_multiple_price_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_entries_pricing_multiple_price_truth_table_true_count : booleanTrueCount acl_entries_pricing_multiple_price_truth_table = 1 := by decide
+theorem acl_entries_pricing_multiple_price_truth_table_false_count : booleanFalseCount acl_entries_pricing_multiple_price_truth_table = 15 := by decide
+
+def acl_entries_pricing_corporate_fine_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_entries_pricing_corporate_fine bodyCorporate
+    | _ => false)
+theorem acl_entries_pricing_corporate_fine_truth_table_row_count : acl_entries_pricing_corporate_fine_truth_table.length = 2 := by simp [acl_entries_pricing_corporate_fine_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_corporate_fine_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_entries_pricing_corporate_fine_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_entries_pricing_corporate_fine_truth_table_true_count : booleanTrueCount acl_entries_pricing_corporate_fine_truth_table = 1 := by decide
+theorem acl_entries_pricing_corporate_fine_truth_table_false_count : booleanFalseCount acl_entries_pricing_corporate_fine_truth_table = 1 := by decide
+
+def acl_entries_pricing_individual_fine_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_entries_pricing_individual_fine bodyCorporate
+    | _ => false)
+theorem acl_entries_pricing_individual_fine_truth_table_row_count : acl_entries_pricing_individual_fine_truth_table.length = 2 := by simp [acl_entries_pricing_individual_fine_truth_table, booleanAssignments_length]
+theorem acl_entries_pricing_individual_fine_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_entries_pricing_individual_fine_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_entries_pricing_individual_fine_truth_table_true_count : booleanTrueCount acl_entries_pricing_individual_fine_truth_table = 1 := by decide
+theorem acl_entries_pricing_individual_fine_truth_table_false_count : booleanFalseCount acl_entries_pricing_individual_fine_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

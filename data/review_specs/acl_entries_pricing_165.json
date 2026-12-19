@@ -1,0 +1,92 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "165",
+  "provision_key": "v3:08fd3006e2de51e61ffb5be56b6a3e7e95e33356b5b3ff2b96c20129fada98c1",
+  "provision_sha256": "4a4d00f82712b27a392568a20ec7a06f007bd0da9d0c94edf03e6ae7165ee226",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "165": {
+      "start": 0,
+      "end": 428,
+      "sha256": "4a4d00f82712b27a392568a20ec7a06f007bd0da9d0c94edf03e6ae7165ee226"
+    },
+    "165(1)": {
+      "start": 21,
+      "end": 374,
+      "sha256": "f1c2b787ba332aa8591722173444078dd9520d5e729812a2ac8a3aadb107a957"
+    },
+    "165(2)": {
+      "start": 375,
+      "end": 428,
+      "sha256": "c567ddf47efaa5e0ffaa5e6fb964b73c79feb99480fc64b1f194d45392f4ff4e"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_entries_pricing_multiple_price",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "suppliesGoods",
+        "multipleDisplayed",
+        "chargedNotLowest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "suppliesGoods"
+          },
+          {
+            "var": "multipleDisplayed"
+          },
+          {
+            "var": "chargedNotLowest"
+          }
+        ]
+      },
+      "review_note": "A trade or commerce supply of goods takes place for a price other than the lowest displayed price.",
+      "passage_ids": [
+        "165(1)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_corporate_fine",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The corporate penalty for the multiple-pricing offence is $5,000.",
+      "passage_ids": [
+        "165(1)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_individual_fine",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The non-corporate penalty for the multiple-pricing offence is $1,000.",
+      "passage_ids": [
+        "165(1)"
+      ]
+    }
+  ]
+}

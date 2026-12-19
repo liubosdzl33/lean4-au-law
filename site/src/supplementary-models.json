@@ -133,7 +133,7 @@
     "source_pins": "data/corporate_uncontactable_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CorporateUncontactable.lean",
     "label": "Uncontactable corporate members",
-    "short_label": "Uncontactable members"
+    "short_label": "Uncontactable"
   },
   {
     "source_key": "commonwealth-of-australia-constitution-act",
@@ -309,7 +309,7 @@
     "source_pins": "data/tax_method_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TaxDepreciationMethods.lean",
     "label": "Depreciation methods and notices",
-    "short_label": "Depreciation methods"
+    "short_label": "Tax methods"
   },
   {
     "source_key": "income-tax-assessment-act-1997",
@@ -470,5 +470,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerProviderAndSupply.lean",
     "label": "Consumer information providers and supply",
     "short_label": "Providers"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_entries_pricing_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerEntriesAndPricing.lean",
+    "label": "Consumer entries and pricing",
+    "short_label": "Pricing"
   }
 ]

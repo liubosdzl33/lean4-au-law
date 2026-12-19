@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {
+      "id": "acl_entries_pricing_authorisation_belief",
+      "rule_sha256": "008b78ffa691e3ce582c768da120deecb86b954070459b3dd3ed5e1e0822bf6f",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "163",
+      "provision_key": "v3:31f772fbb972c168e64bdd914fe9ea3dc1e178cc31cecf88da02c19bcf365a21",
+      "inputs": [
+        "knewAuthorised",
+        "reasonableCauseProved"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "var": "reasonableCauseProved"
+          },
+          {
+            "var": "knewAuthorised"
+          }
+        ]
+      },
+      "assignments": 4
+    }
+  ],
+  "lean_sha256": "45969f82a6f25d1552975a1f1e917e6295c72c561b88a42b0b3e0e57c36a7c17",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

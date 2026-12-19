@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "830c8183a5f946c8b445760603e317a4e996b4e814e593e719479f8fb5697f98",
+  "scenarios_sha256": "0e43b90a7b33b2ee2f2c729695858a39437cd91486da164c9477daf3fed6b7e9",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -34628,6 +34628,169 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "159",
           "sha256": "551b20d7e288cf3aeaa6aef059b3775b8e429b8bf0ba312b10a1f98961d8adcd"
+        }
+      ]
+    },
+    {
+      "id": "acl-entries-pricing-belief",
+      "interpretation": "Proved knowledge or reasonable cause excludes the entry offence.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 12,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_entries_pricing_authorisation_belief",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "163",
+          "sha256": "008b78ffa691e3ce582c768da120deecb86b954070459b3dd3ed5e1e0822bf6f"
+        },
+        {
+          "id": "acl_entries_pricing_entry_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "163",
+          "sha256": "ad0566251e7a014ef422948438f139f34d40361af4e17184bc9e66810ffa35a6"
+        }
+      ]
+    },
+    {
+      "id": "acl-entries-pricing-publisher",
+      "interpretation": "The publisher exclusion prevents the entry offence from applying.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 60,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_entries_pricing_entry_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "163",
+          "sha256": "ad0566251e7a014ef422948438f139f34d40361af4e17184bc9e66810ffa35a6"
+        },
+        {
+          "id": "acl_entries_pricing_publisher_exclusion",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "163",
+          "sha256": "a5fff18463e4019411c0b4dab2354f5e9109f5003e3e5ce7cf203ad59c2c7720"
+        }
+      ]
+    },
+    {
+      "id": "acl-entries-pricing-audit",
+      "interpretation": "A qualifying audited publisher requires the weekly circulation threshold.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_entries_pricing_audited_publisher",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "163",
+          "sha256": "2c193ec55cd5eaf730553064224e5d46da2e81b28a4cdf5d90387ee40706016f"
+        }
+      ]
+    },
+    {
+      "id": "acl-entries-pricing-document",
+      "interpretation": "The document must be given before the claim for deemed authorisation.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_entries_pricing_authorisation_prerequisites",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "163",
+          "sha256": "b02c54bb76f28015a887f13f615f974578b782ce50b4837a68df52d9d28e6366"
+        }
+      ]
+    },
+    {
+      "id": "acl-entries-pricing-pyramid",
+      "interpretation": "Participation and inducement can both be supplied for a scheme classified under section 45.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "participates": true,
+          "induces": true,
+          "scheme": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_entries_pricing_inducement",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "164",
+          "sha256": "9706d77cfbfa714d22d2ce28ad475f602af3c72c28d50a688b1df076fbf6248e"
+        },
+        {
+          "id": "acl_entries_pricing_participation",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "164",
+          "sha256": "a4d3908ba1de6f9eab0c62794cfdbbaae5ab4f6e2e6597493709d41d50e4c5e8"
+        }
+      ]
+    },
+    {
+      "id": "acl-entries-pricing-price",
+      "interpretation": "The multiple-price offence requires a price other than the lowest displayed price.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_entries_pricing_multiple_price",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "165",
+          "sha256": "e1e7a46b2dfa7b761e23ec561aeceb5c4c7d57d6a9e132eb9d2c8481e31d4ded"
+        }
+      ]
+    },
+    {
+      "id": "acl-entries-pricing-fine",
+      "interpretation": "The corporate and individual fixed fine routes are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_entries_pricing_corporate_fine",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "165",
+          "sha256": "419029a19873d9c8e546cc5e269862737522be1a39660629d740c530de4cf928"
+        },
+        {
+          "id": "acl_entries_pricing_individual_fine",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "165",
+          "sha256": "ca439fa93b0c7972b1417b2511d3f963e18e26f9e6182424f95de3e632ced3f6"
         }
       ]
     }

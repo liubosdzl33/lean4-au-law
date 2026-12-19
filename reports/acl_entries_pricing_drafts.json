@@ -1,0 +1,401 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "163_6": {
+        "task": "Evaluate necessary document conditions for authorisation. Name authorisation_prerequisites.",
+        "inputs": [
+          "signed_document",
+          "copy_before_claim",
+          "publisher_name_address",
+          "entry_particulars",
+          "charge_or_basis"
+        ]
+      },
+      "163_3": {
+        "task": "Evaluate the proved authorisation belief exception. Name authorisation_belief.",
+        "inputs": [
+          "knew_authorised",
+          "reasonable_cause_proved"
+        ]
+      },
+      "164_2": {
+        "task": "Evaluate inducement to participate in a pyramid scheme. Name inducement.",
+        "inputs": [
+          "induces_another",
+          "pyramid_scheme"
+        ]
+      },
+      "165_1": {
+        "task": "Evaluate the multiple pricing offence. Name multiple_price.",
+        "inputs": [
+          "trade_commerce",
+          "supplies_goods",
+          "multiple_displayed",
+          "charged_not_lowest"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "163_6": {
+      "binding": {
+        "section": "163",
+        "focus": "6",
+        "start": 2487,
+        "end": 3226,
+        "sha256": "51aac034a3c9391b2ce355b7876ba012c5a9e8e4c3cb1f83f62ef652b44bb5d4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5388.67,
+            "prompt_sha256": "2ba64e0876f557dc5d0553112b2124367c45091c9fab900f0c662b0faf4cc735",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 486,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 361,
+            "load_duration_ns": 131592056,
+            "input_vocabulary": [
+              "signed_document",
+              "copy_before_claim",
+              "publisher_name_address",
+              "entry_particulars",
+              "charge_or_basis"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "authorisation_prerequisites",
+        "meaning": "true means the person has authorised the placing of the entry or advertisement according to subsection 6 of section 163",
+        "inputs": [
+          "signed_document",
+          "copy_before_claim",
+          "publisher_name_address",
+          "entry_particulars",
+          "charge_or_basis"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "signed_document",
+              "value": true
+            },
+            {
+              "input": "copy_before_claim",
+              "value": true
+            },
+            {
+              "input": "publisher_name_address",
+              "value": true
+            },
+            {
+              "input": "entry_particulars",
+              "value": true
+            },
+            {
+              "input": "charge_or_basis",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the requirement that the document must be signed by the person or by another person authorised by him or her is not modeled",
+          "the requirement that the copy must be given before the right to payment of a charge is asserted is not modeled as a separate condition",
+          "the requirement that the document must specify the name and address of the person publishing the entry or advertisement is modeled as 'publisher_name_address', but the exact phrasing of the requirement is not captured",
+          "the requirement that the document must specify the particulars of the entry or advertisement is modeled as 'entry_particulars', but the exact phrasing of the requirement is not captured",
+          "the requirement that the document must specify the amount of the charge or the basis on which the charge is calculated is modeled as 'charge_or_basis', but the exact phrasing of the requirement is not captured"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "signed_document"
+          },
+          {
+            "var": "copy_before_claim"
+          },
+          {
+            "var": "publisher_name_address"
+          },
+          {
+            "var": "entry_particulars"
+          },
+          {
+            "var": "charge_or_basis"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 437,
+        "sha256": "1918c01dbc9d2725c675673ed79b4e968f2989c961221951bf64c9d5b2c7a65b",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_authorisation_prerequisites (arg_signed_document arg_copy_before_claim arg_publisher_name_address arg_entry_particulars arg_charge_or_basis : Bool) : Bool :=\n  (arg_signed_document && arg_copy_before_claim && arg_publisher_name_address && arg_entry_particulars && arg_charge_or_basis)\ntheorem candidate_authorisation_prerequisites_has_true_case : candidate_authorisation_prerequisites true true true true true = true := by decide\ntheorem candidate_authorisation_prerequisites_has_false_case : candidate_authorisation_prerequisites false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "163_3": {
+      "binding": {
+        "section": "163",
+        "focus": "3",
+        "start": 821,
+        "end": 1016,
+        "sha256": "eff0ba037a46a20bffd6b538878b3225c5a15adfa4c47e82336d25b7fbe5a8f6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2276.06,
+            "prompt_sha256": "5a04f180635f5767532f65153443150c03dc50b6ec4024c464087ef979a35f7d",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 339,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 138117007,
+            "input_vocabulary": [
+              "knew_authorised",
+              "reasonable_cause_proved"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "authorisation_belief",
+        "meaning": "true means the person proved they knew or had reasonable cause to believe the other person authorised the entry or advertisement",
+        "inputs": [
+          "knew_authorised",
+          "reasonable_cause_proved"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "knew_authorised",
+              "value": true
+            },
+            {
+              "input": "reasonable_cause_proved",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the definition of 'authorised' or 'entry or advertisement'",
+          "Does not model the burden of proof or standard of proof",
+          "Does not model the context of the entry or advertisement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "knew_authorised"
+          },
+          {
+            "var": "reasonable_cause_proved"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 194,
+        "sha256": "42db9caf2e5919d1e4e9569aaa1865eaaea0fc3193ea1b3377a6589cc78bf037",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_authorisation_belief (arg_knew_authorised arg_reasonable_cause_proved : Bool) : Bool :=\n  (arg_knew_authorised && arg_reasonable_cause_proved)\ntheorem candidate_authorisation_belief_has_true_case : candidate_authorisation_belief true true = true := by decide\ntheorem candidate_authorisation_belief_has_false_case : candidate_authorisation_belief false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "164_2": {
+      "binding": {
+        "section": "164",
+        "focus": "2",
+        "start": 117,
+        "end": 222,
+        "sha256": "797cac2cb95967af788afa3028eea9188a230127a570b553c6b8fcdea505db15"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2055.09,
+            "prompt_sha256": "fbabbb7c3aacb500be997fa3b56d470c0cca2822b74ed027db46480228197842",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 314,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 132581051,
+            "input_vocabulary": [
+              "induces_another",
+              "pyramid_scheme"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "inducement",
+        "meaning": "true means a person actively encourages or prompts another person to join a pyramid scheme",
+        "inputs": [
+          "induces_another",
+          "pyramid_scheme"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "induces_another",
+              "value": true
+            },
+            {
+              "input": "pyramid_scheme",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the intent or nature of the pyramid scheme",
+          "does not model the legal definition of 'pyramid scheme' beyond the source text",
+          "does not model the legal consequences of the act"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "induces_another"
+          },
+          {
+            "var": "pyramid_scheme"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 104,
+        "sha256": "e99c03089ed0c55f69d57d4c7e3a5949699c66d958f41a0f7130b771b08ba0e2",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_inducement (arg_induces_another arg_pyramid_scheme : Bool) : Bool :=\n  (arg_induces_another && arg_pyramid_scheme)\ntheorem candidate_inducement_has_true_case : candidate_inducement true true = true := by decide\ntheorem candidate_inducement_has_false_case : candidate_inducement false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "165_1": {
+      "binding": {
+        "section": "165",
+        "focus": "1",
+        "start": 21,
+        "end": 375,
+        "sha256": "894c7fd11ab6b3b2131568b8667d3947d4f7eb13ec951f2192b2639d0185bed9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2902.86,
+            "prompt_sha256": "a55b19e7552bcfb7330fee7a19e49f0ba2906a114e30173e2ad6f1c3cdfd150e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 419,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 138521903,
+            "input_vocabulary": [
+              "trade_commerce",
+              "supplies_goods",
+              "multiple_displayed",
+              "charged_not_lowest"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "multiple_price",
+        "meaning": "true means the supply of goods in trade or commerce has more than one displayed price and the supply takes place for a price that is not the lower, or lowest, of the displayed prices.",
+        "inputs": [
+          "trade_commerce",
+          "supplies_goods",
+          "multiple_displayed",
+          "charged_not_lowest"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_commerce",
+              "value": true
+            },
+            {
+              "input": "supplies_goods",
+              "value": true
+            },
+            {
+              "input": "multiple_displayed",
+              "value": true
+            },
+            {
+              "input": "charged_not_lowest",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the subsection does not model the penalty structure or the distinction between body corporate and non-body corporate entities",
+          "does not model the legal consequences or enforcement mechanisms"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_commerce"
+          },
+          {
+            "var": "supplies_goods"
+          },
+          {
+            "var": "multiple_displayed"
+          },
+          {
+            "var": "charged_not_lowest"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 147,
+        "sha256": "686e8de8272299a1f77c14dcb1c760d06f73694a24ebad6df42de2f22b7afaf2",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_multiple_price (arg_trade_commerce arg_supplies_goods arg_multiple_displayed arg_charged_not_lowest : Bool) : Bool :=\n  (arg_trade_commerce && arg_supplies_goods && arg_multiple_displayed && arg_charged_not_lowest)\ntheorem candidate_multiple_price_has_true_case : candidate_multiple_price true true true true = true := by decide\ntheorem candidate_multiple_price_has_false_case : candidate_multiple_price false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

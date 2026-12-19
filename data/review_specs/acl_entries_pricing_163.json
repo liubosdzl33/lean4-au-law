@@ -1,0 +1,342 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "163",
+  "provision_key": "v3:31f772fbb972c168e64bdd914fe9ea3dc1e178cc31cecf88da02c19bcf365a21",
+  "provision_sha256": "349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "163": {
+      "start": 0,
+      "end": 3226,
+      "sha256": "349ff0a8540baf7235fdf3aa1cb2bbcc702b03476adfe4a1c9b3b55103619d1e"
+    },
+    "163(1)": {
+      "start": 77,
+      "end": 342,
+      "sha256": "ea5bb4cc2e8db800ef2c02d7801ca1789fbadc677563b242afbb8d4fac1326c3"
+    },
+    "163(2)": {
+      "start": 343,
+      "end": 820,
+      "sha256": "f434d60fd77d8d76e31dee74f0eae5afcfbcf768106c85d7584ce7bc3a7c5733"
+    },
+    "163(3)": {
+      "start": 821,
+      "end": 1015,
+      "sha256": "42db9caf2e5919d1e4e9569aaa1865eaaea0fc3193ea1b3377a6589cc78bf037"
+    },
+    "163(4)": {
+      "start": 1016,
+      "end": 1635,
+      "sha256": "39f40aca8d18d76697af18a519c00450f6c1078c3d6680dfd083fe82cd2214f3"
+    },
+    "163(5)": {
+      "start": 1636,
+      "end": 1705,
+      "sha256": "9d33725ae73391cbeee07ca23dcc26b345e73be02c0aa3c8374fb97f851f349c"
+    },
+    "163(5A)": {
+      "start": 1706,
+      "end": 2317,
+      "sha256": "0597dafcff59b2db437f98832f4852aa2fe73f6429a311044a2ccd16eacdea39"
+    },
+    "163(5B)": {
+      "start": 2318,
+      "end": 2486,
+      "sha256": "02016d6e482883026ba3323c618e4230a443d1b608269ab3dd287da4b0812674"
+    },
+    "163(6)": {
+      "start": 2487,
+      "end": 3226,
+      "sha256": "51aac034a3c9391b2ce355b7876ba012c5a9e8e4c3cb1f83f62ef652b44bb5d4"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_entries_pricing_entry_assertion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "assertsRight",
+        "publicationEntry",
+        "relatesRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assertsRight"
+          },
+          {
+            "var": "publicationEntry"
+          },
+          {
+            "var": "relatesRecipient"
+          }
+        ]
+      },
+      "review_note": "A person asserts a right to payment for a published entry or advertisement relating to the recipient or their profession, business, trade or occupation.",
+      "passage_ids": [
+        "163(1)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_entry_invoice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sendsDocument",
+        "statesCharge",
+        "publicationEntry",
+        "relatesRecipient",
+        "compliantWarning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sendsDocument"
+          },
+          {
+            "var": "statesCharge"
+          },
+          {
+            "var": "publicationEntry"
+          },
+          {
+            "var": "relatesRecipient"
+          },
+          {
+            "not": {
+              "var": "compliantWarning"
+            }
+          }
+        ]
+      },
+      "review_note": "An invoice or other document states the charge for such an entry or advertisement and lacks a compliant warning.",
+      "passage_ids": [
+        "163(2)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_authorisation_belief",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "knewAuthorised",
+        "reasonableCauseProved"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "knewAuthorised"
+          },
+          {
+            "var": "reasonableCauseProved"
+          }
+        ]
+      },
+      "review_note": "The person proves knowledge or reasonable cause to believe the recipient authorised the placement.",
+      "passage_ids": [
+        "163(3)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_audited_publisher",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "publisher",
+        "latestAudit",
+        "specifiedAuditBody",
+        "thresholdMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publisher"
+          },
+          {
+            "var": "latestAudit"
+          },
+          {
+            "var": "specifiedAuditBody"
+          },
+          {
+            "var": "thresholdMet"
+          }
+        ]
+      },
+      "review_note": "The publisher has at least 10,000 copies per week confirmed by the most recent audit by a specified body.",
+      "passage_ids": [
+        "163(4)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_publisher_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "auditedPublisher",
+        "relatedPublisher",
+        "government",
+        "specifiedPerson"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "auditedPublisher"
+          },
+          {
+            "var": "relatedPublisher"
+          },
+          {
+            "var": "government"
+          },
+          {
+            "var": "specifiedPerson"
+          }
+        ]
+      },
+      "review_note": "The publication is by a qualifying audited publisher, related body, government or authority, or a specified person.",
+      "passage_ids": [
+        "163(4)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_authorisation_prerequisites",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "signedByAuthorised",
+        "copyBeforeClaim",
+        "publisherNameAddress",
+        "entryParticulars",
+        "chargeOrBasis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "signedByAuthorised"
+          },
+          {
+            "var": "copyBeforeClaim"
+          },
+          {
+            "var": "publisherNameAddress"
+          },
+          {
+            "var": "entryParticulars"
+          },
+          {
+            "var": "chargeOrBasis"
+          }
+        ]
+      },
+      "review_note": "The signed authorisation document must be given before the claim and specify publisher name and address, entry particulars and charge or calculation basis. These conditions are necessary for deemed authorisation.",
+      "passage_ids": [
+        "163(6)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_entry_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "rawOffence",
+        "beliefProved",
+        "publisherExcluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawOffence"
+          },
+          {
+            "not": {
+              "var": "beliefProved"
+            }
+          },
+          {
+            "not": {
+              "var": "publisherExcluded"
+            }
+          }
+        ]
+      },
+      "review_note": "The subsection (3) and (4) exclusions apply to both the assertion and invoice routes.",
+      "passage_ids": [
+        "163(1)",
+        "163(2)",
+        "163(3)",
+        "163(4)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_benefit_163",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "passage_ids": [
+        "163(5A)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_turnover_163",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "passage_ids": [
+        "163(5A)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_individual_163",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5B",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "163(5B)"
+      ]
+    }
+  ]
+}

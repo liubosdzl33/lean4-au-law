@@ -1,0 +1,155 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "164",
+  "provision_key": "v3:55573972783b76caadca5dd19878d9120c2c61782f2f17496e1dac9c79178f2c",
+  "provision_sha256": "ce92c270add4a2173184da80def10832eb2cfc77f6d75dd7fcb4714bed54a109",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "164": {
+      "start": 0,
+      "end": 1064,
+      "sha256": "ce92c270add4a2173184da80def10832eb2cfc77f6d75dd7fcb4714bed54a109"
+    },
+    "164(1)": {
+      "start": 37,
+      "end": 116,
+      "sha256": "4e072c9231a67b330a5d0ce2354e195feebf77de97185d9f0c7b53bb92dd3448"
+    },
+    "164(2)": {
+      "start": 117,
+      "end": 221,
+      "sha256": "e99c03089ed0c55f69d57d4c7e3a5949699c66d958f41a0f7130b771b08ba0e2"
+    },
+    "164(3)": {
+      "start": 222,
+      "end": 291,
+      "sha256": "bf0c224e8b8899e23c2b410b438e615f2ea9c394df74e81c438bd81de6bcbe15"
+    },
+    "164(4)": {
+      "start": 292,
+      "end": 902,
+      "sha256": "851ab3e9f32e4ecaa8172aa3d2bc26420963407a653800ee2914e8f815254d33"
+    },
+    "164(5)": {
+      "start": 903,
+      "end": 1064,
+      "sha256": "9fa2f1117bef5dccef78dceb495b1d1eb9a4955603ad9a26c173b0ede9a77376"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_entries_pricing_participation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "participates",
+        "pyramidScheme"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participates"
+          },
+          {
+            "var": "pyramidScheme"
+          }
+        ]
+      },
+      "review_note": "Participation in a scheme classified under section 45 is screened.",
+      "passage_ids": [
+        "164(1)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_inducement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inducesAnother",
+        "pyramidScheme"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inducesAnother"
+          },
+          {
+            "var": "pyramidScheme"
+          }
+        ]
+      },
+      "review_note": "Inducing another person to participate in a scheme classified under section 45 is screened.",
+      "passage_ids": [
+        "164(2)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_benefit_164",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "passage_ids": [
+        "164(4)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_turnover_164",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "passage_ids": [
+        "164(4)"
+      ]
+    },
+    {
+      "id": "acl_entries_pricing_individual_164",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "164(5)"
+      ]
+    }
+  ]
+}

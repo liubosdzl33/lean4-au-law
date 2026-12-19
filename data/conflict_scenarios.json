@@ -56879,6 +56879,293 @@
       },
       "expect": "overlap",
       "interpretation": "The selected section 159 screen can hold alongside the section 160 exemption for a qualifying publication."
+    },
+    {
+      "id": "acl-entries-pricing-belief",
+      "variables": [
+        "raw",
+        "knew",
+        "cause",
+        "publisher"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_entries_pricing_entry_applies",
+          "inputs": {
+            "rawOffence": {
+              "var": "raw"
+            },
+            "beliefProved": {
+              "rule": {
+                "id": "acl_entries_pricing_authorisation_belief",
+                "inputs": {
+                  "knewAuthorised": {
+                    "var": "knew"
+                  },
+                  "reasonableCauseProved": {
+                    "var": "cause"
+                  }
+                }
+              }
+            },
+            "publisherExcluded": {
+              "var": "publisher"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_entries_pricing_authorisation_belief",
+          "inputs": {
+            "knewAuthorised": {
+              "var": "knew"
+            },
+            "reasonableCauseProved": {
+              "var": "cause"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Proved knowledge or reasonable cause excludes the entry offence."
+    },
+    {
+      "id": "acl-entries-pricing-publisher",
+      "variables": [
+        "raw",
+        "belief",
+        "audited",
+        "related",
+        "government",
+        "specified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_entries_pricing_entry_applies",
+          "inputs": {
+            "rawOffence": {
+              "var": "raw"
+            },
+            "beliefProved": {
+              "var": "belief"
+            },
+            "publisherExcluded": {
+              "rule": {
+                "id": "acl_entries_pricing_publisher_exclusion",
+                "inputs": {
+                  "auditedPublisher": {
+                    "var": "audited"
+                  },
+                  "relatedPublisher": {
+                    "var": "related"
+                  },
+                  "government": {
+                    "var": "government"
+                  },
+                  "specifiedPerson": {
+                    "var": "specified"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_entries_pricing_publisher_exclusion",
+          "inputs": {
+            "auditedPublisher": {
+              "var": "audited"
+            },
+            "relatedPublisher": {
+              "var": "related"
+            },
+            "government": {
+              "var": "government"
+            },
+            "specifiedPerson": {
+              "var": "specified"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The publisher exclusion prevents the entry offence from applying."
+    },
+    {
+      "id": "acl-entries-pricing-audit",
+      "variables": [
+        "publisher",
+        "latest",
+        "specified",
+        "threshold"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_entries_pricing_audited_publisher",
+          "inputs": {
+            "publisher": {
+              "var": "publisher"
+            },
+            "latestAudit": {
+              "var": "latest"
+            },
+            "specifiedAuditBody": {
+              "var": "specified"
+            },
+            "thresholdMet": {
+              "var": "threshold"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "threshold"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying audited publisher requires the weekly circulation threshold."
+    },
+    {
+      "id": "acl-entries-pricing-document",
+      "variables": [
+        "signed",
+        "copy",
+        "name",
+        "particulars",
+        "charge"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_entries_pricing_authorisation_prerequisites",
+          "inputs": {
+            "signedByAuthorised": {
+              "var": "signed"
+            },
+            "copyBeforeClaim": {
+              "var": "copy"
+            },
+            "publisherNameAddress": {
+              "var": "name"
+            },
+            "entryParticulars": {
+              "var": "particulars"
+            },
+            "chargeOrBasis": {
+              "var": "charge"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "copy"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The document must be given before the claim for deemed authorisation."
+    },
+    {
+      "id": "acl-entries-pricing-pyramid",
+      "variables": [
+        "participates",
+        "induces",
+        "scheme"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_entries_pricing_participation",
+          "inputs": {
+            "participates": {
+              "var": "participates"
+            },
+            "pyramidScheme": {
+              "var": "scheme"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_entries_pricing_inducement",
+          "inputs": {
+            "inducesAnother": {
+              "var": "induces"
+            },
+            "pyramidScheme": {
+              "var": "scheme"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Participation and inducement can both be supplied for a scheme classified under section 45."
+    },
+    {
+      "id": "acl-entries-pricing-price",
+      "variables": [
+        "trade",
+        "goods",
+        "multiple",
+        "notLowest"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_entries_pricing_multiple_price",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "suppliesGoods": {
+              "var": "goods"
+            },
+            "multipleDisplayed": {
+              "var": "multiple"
+            },
+            "chargedNotLowest": {
+              "var": "notLowest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notLowest"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The multiple-price offence requires a price other than the lowest displayed price."
+    },
+    {
+      "id": "acl-entries-pricing-fine",
+      "variables": [
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_entries_pricing_corporate_fine",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_entries_pricing_individual_fine",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The corporate and individual fixed fine routes are mutually exclusive."
     }
   ]
 }

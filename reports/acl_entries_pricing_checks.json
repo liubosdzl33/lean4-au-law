@@ -1,0 +1,32 @@
+{
+  "evidence_sha256": "fd17698022555edbbd754b2f22598b1d4f7918a855d568fa329731d30521a28e",
+  "specs_sha256": {
+    "acl_entries_pricing_163.json": "84e14229f0998c1d429e3a46c9cb53878593b534fffa7c615fb1aebdf684050c",
+    "acl_entries_pricing_164.json": "bd98a5ee9b9115a6fd2ff55ce26160197eecf13c3ca81d3be4662436bb71a532",
+    "acl_entries_pricing_165.json": "e746dce9e261443999c731d5549e45b5e4b647db2558a3757511b5721873b2c8"
+  },
+  "model_sha256": "8199c7f7aa6996f58aaf0f633b7e141744944b621d9f2284f5c57f33f1c09559",
+  "generated_sha256": "8244ae25baef341dd5c4ceedf6f2f1a419ece9da6026f44bf051a36f02c12ddd",
+  "cases": {
+    "entry_assertion": 8,
+    "entry_invoice": 32,
+    "authorisation_belief": 4,
+    "audited_publisher": 16,
+    "publisher_exclusion": 16,
+    "authorisation_prerequisites": 32,
+    "entry_applies": 8,
+    "participation": 4,
+    "inducement": 4,
+    "multiple_price": 16,
+    "corporate_fine": 2,
+    "individual_fine": 2,
+    "benefit_163": 4,
+    "turnover_163": 4,
+    "individual_163": 2,
+    "benefit_164": 4,
+    "turnover_164": 4,
+    "individual_164": 2
+  },
+  "assignments": 164,
+  "limits": "Selected ACL sections 163–165. Classifications, offence findings and penalty inputs are supplied."
+}

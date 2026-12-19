@@ -42,8 +42,8 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
           <div className="walk-links">
             {law.model_path && <a className="text-link" href={sourceHref(law.key, law.version, 'model')}>Model →</a>}
             {law.structure_path && <a className="text-link" href={sourceHref(law.key, law.version, 'structure')}>Structure →</a>}
-            {law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer">GitHub model ↗</a>}
-            {law.structure_path && law.structure_path !== law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.structure_path} target="_blank" rel="noreferrer">GitHub structure ↗</a>}
+            {law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer" aria-label="GitHub model code" title="Open model code on GitHub">Code ↗</a>}
+            {law.structure_path && law.structure_path !== law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.structure_path} target="_blank" rel="noreferrer" aria-label="GitHub structure index" title="Open structure on GitHub">Index ↗</a>}
           </div>
         </section>
       </div>

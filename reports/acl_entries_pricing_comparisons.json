@@ -1,0 +1,81 @@
+{
+  "drafts_sha256": "728e8e619006e290f7505c6b06479265128ca41919e70432a3d1b67fe00d54c4",
+  "model_sha256": "8199c7f7aa6996f58aaf0f633b7e141744944b621d9f2284f5c57f33f1c09559",
+  "checks_sha256": "f954652488d3d549ded034455df850ea2ded53576bd9949edb3d78515bead065",
+  "comparisons": [
+    {
+      "section": "163_6",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 486,
+        "generated_tokens": 361,
+        "elapsed_ms": 5388.67,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "163_3",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "knew_authorised": false,
+            "reasonable_cause_proved": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "knew_authorised": true,
+            "reasonable_cause_proved": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 339,
+        "generated_tokens": 169,
+        "elapsed_ms": 2276.06,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "164_2",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 314,
+        "generated_tokens": 157,
+        "elapsed_ms": 2055.09,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "165_1",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 419,
+        "generated_tokens": 215,
+        "elapsed_ms": 2902.86,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

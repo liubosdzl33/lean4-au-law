@@ -27,6 +27,7 @@ jobs:
           python3 -m tools.cache_pinned_sources --key acts-interpretation-act-1901
           python3 -m tools.cache_pinned_sources --key fair-work-act-2009
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/copyright-act-1968-C2026C00138.json --key copyright-act-1968
+          python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json --key disability-discrimination-act-1992
       - name: Check Corporations Act related-party classification
         run: |
           python3 -m tools.check_corporate_related_party --check --verify-lean
@@ -981,6 +982,13 @@ jobs:
           python3 -m tools.check_copyright_fair_dealing --check --verify-lean
           python3 -m tools.check_copyright_interactions --check --verify-lean
           for candidate in reports/candidates/copyright_fair_dealing/*.lean; do lake env lean "$candidate"; done
+      - name: Check Disability Discrimination Act and Fair Work interactions
+        run: |
+          python3 -m tools.verify_disability_discrimination
+          python3 -m tools.check_disability_discrimination --check --verify-lean
+          python3 -m tools.check_disability_interactions --check --verify-lean
+          python3 -m tools.check_disability_fair_work_interactions --check --verify-lean
+          for candidate in reports/candidates/disability_discrimination/*.lean; do lake env lean "$candidate"; done
       - name: Check Fair Work guaranteed earnings
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/fw_guarantee_*.json

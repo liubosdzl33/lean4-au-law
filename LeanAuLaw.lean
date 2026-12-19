@@ -231,6 +231,8 @@ import LeanAuLaw.Commonwealth.FairWorkUnfairDismissalProcedure
 import LeanAuLaw.Commonwealth.RightToDisconnect
 
 import LeanAuLaw.Commonwealth.CopyrightFairDealing
+import LeanAuLaw.Commonwealth.DisabilityDiscrimination
+import LeanAuLaw.Commonwealth.DisabilityFairWorkInteraction
 
 import LeanAuLaw.Commonwealth.Constitution
 

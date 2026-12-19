@@ -1,0 +1,122 @@
+{
+  "failed_validation_attempts": 3,
+  "failed_report_sha256": "86f9105c52d95e04889559f58e875fa3f4e3f2b71acb9158242331ded26535f4",
+  "model_sha256": "5bbb7f7793eb0ff6b8f43c0b0c4ed33458fa7b109b0f3f89331c3d6933721c09",
+  "source_pins_sha256": "7aec8d315a2b23108bceb9c36a3226add4b03dd4733e28a4efb5fd43cfb7915d",
+  "usage": {
+    "attempts": 12,
+    "prompt_tokens": 4875,
+    "generated_tokens": 1850,
+    "model_elapsed_ms": 23408.48
+  },
+  "comparisons": [
+    {
+      "section": "5",
+      "candidate": "reports/candidates/disability_discrimination/5-1.json",
+      "sha256": "9521d4d84c14a81a473f1792be94393884966f1fd05e7298056b80aab80013ba",
+      "status": "unreviewed",
+      "assumptions": "Assume parties in scope and section 5(3) comparability.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "5",
+      "candidate": "reports/candidates/disability_discrimination/5-2.json",
+      "sha256": "7488a6d32c34f3f6621035930d8f3f86cfc05a626f3d64d1587f97d5f9a861ec",
+      "status": "unreviewed",
+      "assumptions": "Failure includes a proposed failure and less favourable treatment includes the statutory effect.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "6",
+      "candidate": "reports/candidates/disability_discrimination/6-1.json",
+      "sha256": "e360740327a6bd62b023540cd445ba1b0cc9502f8e9a7157adf1ba3fca5305ef",
+      "status": "unreviewed",
+      "assumptions": "Noncompliance includes inability or prospective noncompliance because of disability. Apply subsection 6(3) separately.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "6",
+      "candidate": "reports/candidates/disability_discrimination/6-2.json",
+      "sha256": "2a35368ea7964612dd69e4fa5b3745024f4532dfc473ffad876391a0173d404d",
+      "status": "unreviewed",
+      "assumptions": "Only means because of disability the person could comply only with reasonable adjustments. Apply 6(3) separately.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "6",
+      "candidate": "reports/candidates/disability_discrimination/6-3.json",
+      "sha256": "b8b5de7fedc913ff66847f173ac5646be7ce58c340239f30793711d5dfc19b6d",
+      "status": "unreviewed",
+      "assumptions": "Compare the exclusion assuming an otherwise established 6(1) route.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "21B",
+      "candidate": "reports/candidates/disability_discrimination/21B.json",
+      "sha256": "7d5bc332a7497c17c909c3b5f1b65bb6c3db772c5e80f2436fca244dc3a2967b",
+      "status": "unreviewed",
+      "assumptions": "Assume Division 1 and consideration of all relevant circumstances.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "22",
+      "candidate": "reports/candidates/disability_discrimination/22-3.json",
+      "sha256": "dbcb59dd0c0036bc8b856407ce031ad144f5710670bcea4d611818d088097e0f",
+      "status": "unreviewed",
+      "assumptions": "Interpret applicant_has_disability as having the particular disability of the institution.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "29A",
+      "candidate": "reports/candidates/disability_discrimination/29A.json",
+      "sha256": "42b6c8d771c386f6709ce9a0ea4ce99b7c82859884547265583c00e5f40ffe0e",
+      "status": "unreviewed",
+      "assumptions": "Assume a discrimination allegation within the relevant division.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "34",
+      "candidate": "reports/candidates/disability_discrimination/34.json",
+      "sha256": "ed31a7b70ae8823771baffa20e61d5bf70caafe0cb3121bb437231c4bd634ce8",
+      "status": "unreviewed",
+      "assumptions": "Interpret own_division as conduct within Division 2A. Section 34 preserves that division.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "accordance": true,
+            "division2A": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "accordance": true,
+            "division2A": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    }
+  ],
+  "limits": "Restricted hypothetical findings. Drafts remain unreviewed."
+}

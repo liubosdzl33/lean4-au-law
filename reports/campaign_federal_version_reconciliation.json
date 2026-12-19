@@ -2,11 +2,11 @@
   "snapshot_sha256": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c",
   "snapshot_date": "2026-12-17",
   "inventory_records": 51724,
-  "campaign_pins": 45,
+  "campaign_pins": 46,
   "status_counts": {
     "date_only_match_unconfirmed": 4,
     "different_version": 7,
-    "registered_version_match": 34
+    "registered_version_match": 35
   },
   "duplicate_series": {
     "C2004A00818": [
@@ -311,6 +311,19 @@
         {
           "register_id": "C2026C00436",
           "start": "2026-09-29T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "disability-discrimination-act-1992",
+      "series_id": "C2004A04426",
+      "pinned_version": "C2026C00456",
+      "pinned_date": "2026-10-08",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00456",
+          "start": "2026-10-08T00:00:00"
         }
       ]
     },

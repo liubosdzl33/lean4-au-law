@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:37:13.918913+00:00",
+  "source": {
+    "key": "disability-discrimination-act-1992",
+    "title": "Disability Discrimination Act 1992",
+    "version_id": "C2026C00456",
+    "url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+    "sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6"
+  },
+  "provision": "5",
+  "provision_key": "v3:081f16c155a7d630ab2065cd7afea7a05179f116ff89913a2d96b152d2180105",
+  "locator": "Part 1 — Preliminary / section 5 Direct disability discrimination",
+  "extractor_version": 5,
+  "provision_sha256": "913ba47ff3ac676ba4987957b178b082b357d1e9fc231f5f9de6911ae6f10cdf",
+  "focus": "1",
+  "focus_span": {
+    "start": 35,
+    "end": 449,
+    "sha256": "c0f10823e460fcbcf4f9fc509631931631820d43bb41e54e80a27ccdea755afd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 5(1) establish direct discrimination, assuming the parties are in scope?",
+  "usage": {
+    "elapsed_ms": 2322.46,
+    "prompt_sha256": "88bf38451198acab9f537ac4663ed68682d1107ac43b710feb6d32037fb1eaff",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 394,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 196,
+    "load_duration_ns": 134094696,
+    "input_vocabulary": [
+      "because_of_disability",
+      "less_favourable",
+      "comparable_circumstances"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2322.46,
+        "prompt_sha256": "88bf38451198acab9f537ac4663ed68682d1107ac43b710feb6d32037fb1eaff",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 394,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 196,
+        "load_duration_ns": 134094696,
+        "input_vocabulary": [
+          "because_of_disability",
+          "less_favourable",
+          "comparable_circumstances"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "direct_discrimination",
+    "meaning": "true means the discriminator treats the aggrieved person less favourably than they would treat a person without the disability in comparable circumstances",
+    "inputs": [
+      "because_of_disability",
+      "less_favourable",
+      "comparable_circumstances"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "because_of_disability",
+          "value": true
+        },
+        {
+          "input": "less_favourable",
+          "value": true
+        },
+        {
+          "input": "comparable_circumstances",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the Act does not define 'comparable circumstances' explicitly",
+      "the interpretation of 'less favourably' may depend on context and intent",
+      "the Act does not specify how to determine 'materially different' circumstances"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "because_of_disability"
+      },
+      {
+        "var": "less_favourable"
+      },
+      {
+        "var": "comparable_circumstances"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 35,
+    "end": 448,
+    "sha256": "788f149d85f5e0c9f659467b6577dad41e81b03bc2ae7dfd04623e6d12886bfe"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:38:28.857023+00:00",
+  "source": {
+    "key": "disability-discrimination-act-1992",
+    "title": "Disability Discrimination Act 1992",
+    "version_id": "C2026C00456",
+    "url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+    "sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6"
+  },
+  "provision": "34",
+  "provision_key": "v3:150655ad78338b4e9ce99f6467080c7f5374c60fa5c9e86aca911d771f4e80aa",
+  "locator": "Part 2 — Prohibition of disability discrimination etc. / Division 2A — Disability standards / section 34 This Part not to apply if person acts in accordance with disability standards",
+  "extractor_version": 5,
+  "provision_sha256": "40e44735abad5adacdbe9098c6071536c7c766c00adb9e5d5ce5fb1b87473a1a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 211,
+    "sha256": "40e44735abad5adacdbe9098c6071536c7c766c00adb9e5d5ce5fb1b87473a1a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 34 displace application of this Part? Own division means Division 2A.",
+  "usage": {
+    "elapsed_ms": 2131.41,
+    "prompt_sha256": "0dbb18bab1a76d66ea7460b36cc16fe6fbc4e4ecfdb0377d21ac5fd14dfc7d87",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 383,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 150,
+    "load_duration_ns": 142040892,
+    "input_vocabulary": [
+      "acts_in_accordance",
+      "own_division"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2131.41,
+        "prompt_sha256": "0dbb18bab1a76d66ea7460b36cc16fe6fbc4e4ecfdb0377d21ac5fd14dfc7d87",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 383,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 142040892,
+        "input_vocabulary": [
+          "acts_in_accordance",
+          "own_division"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "displacement_gate",
+    "meaning": "true means section 34 displaces application of this Part",
+    "inputs": [
+      "acts_in_accordance",
+      "own_division"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "acts_in_accordance",
+          "value": true
+        },
+        {
+          "input": "own_division",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the specific disability standard referenced",
+      "does not model the scope of 'this Part'",
+      "does not model the exclusions in 'other than this Division'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "acts_in_accordance"
+      },
+      {
+        "var": "own_division"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 211,
+    "sha256": "40e44735abad5adacdbe9098c6071536c7c766c00adb9e5d5ce5fb1b87473a1a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

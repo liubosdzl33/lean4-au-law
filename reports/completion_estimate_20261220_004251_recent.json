@@ -1,0 +1,36 @@
+{
+  "baseline_sha256": "da1d79e407addc4d17b0f7e689a72d4fc2b7d7cb857fcdbbba8801c628587cd5",
+  "current_sha256": "347cb6761e3e622e7880af922a18ff73c27eb63fb3e1d335aefc008d3a25e7f4",
+  "scope": "Pinned Commonwealth segment campaign only, not all Australian law.",
+  "observed_at_utc": "2026-12-19T13:43:26.185013+00:00",
+  "baseline_utc": "2026-12-19T13:26:26.535529+00:00",
+  "sources": 46,
+  "expected_segments": 43893,
+  "unreviewed": 34890,
+  "failed": 3956,
+  "pending": 5047,
+  "observed_hours": 0.28323596777777776,
+  "baseline_cohort_sources": 45,
+  "added_sources": [
+    {
+      "source": "disability-discrimination-act-1992",
+      "version": "C2026C00456"
+    }
+  ],
+  "net_new_successes": 142,
+  "net_new_failures": 16,
+  "segments_per_hour": 557.8387562838212,
+  "first_pass_hours_remaining": 9.047417274521798,
+  "first_pass_finish_utc": "2026-12-19T22:46:16.887201+00:00",
+  "full_formalisation_eta": null,
+  "limits": [
+    "Projection assumes the observed net rate continues with uninterrupted service.",
+    "Failed segments, retries, legal review and formalization are not included in the finish estimate.",
+    "The queue is not an inventory of all Australian law. Counts are source segments, not verified rules.",
+    "Rates use only source versions present in the baseline. Added sources contribute to remaining work.",
+    "Retries can change net success and failure counts; rates are approximate.",
+    "No measured national semantic review or formalisation rate is available.",
+    "A first-pass finish includes failed attempts and unreviewed drafts.",
+    "Additional GPU throughput is excluded until measured on representative work."
+  ]
+}

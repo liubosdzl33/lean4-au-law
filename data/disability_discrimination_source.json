@@ -1,0 +1,8 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/DisabilityDiscrimination.lean",
+  "scope": "Selected sections 5–34; source pins in data/review_specs/disability_discrimination.json"
+}

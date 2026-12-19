@@ -1,0 +1,123 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:37:39.111600+00:00",
+  "source": {
+    "key": "disability-discrimination-act-1992",
+    "title": "Disability Discrimination Act 1992",
+    "version_id": "C2026C00456",
+    "url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+    "sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6"
+  },
+  "provision": "6",
+  "provision_key": "v3:9dfd253c9b17aaf8ce1348ce84a2bd797dc145ec2f3f0eba12823cda88b290dc",
+  "locator": "Part 1 — Preliminary / section 6 Indirect disability discrimination",
+  "extractor_version": 5,
+  "provision_sha256": "c4196afb654a10c18ea1b925b26b8efcd2978659383381771240a99458dfc688",
+  "focus": "2",
+  "focus_span": {
+    "start": 630,
+    "end": 1339,
+    "sha256": "48007af8445f36b865672a6a117e3995e8d40a166df37b9cfef1a7162901655d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 6(2) establish indirect discrimination before applying subsection 6(3)?",
+  "usage": {
+    "elapsed_ms": 3009.42,
+    "prompt_sha256": "c5cc9df1fee1948c35e6aebd2f5ec9f5b534b65b983216c3fcc86dc69da30cc9",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 474,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 203,
+    "load_duration_ns": 134699929,
+    "input_vocabulary": [
+      "requires_condition",
+      "only_with_adjustment",
+      "fails_adjustment",
+      "disadvantages_persons"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3009.42,
+        "prompt_sha256": "c5cc9df1fee1948c35e6aebd2f5ec9f5b534b65b983216c3fcc86dc69da30cc9",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 474,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 134699929,
+        "input_vocabulary": [
+          "requires_condition",
+          "only_with_adjustment",
+          "fails_adjustment",
+          "disadvantages_persons"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "indirect_discrimination_established",
+    "meaning": "true means the requirement or condition is imposed and reasonable adjustments are not made, resulting in disadvantage",
+    "inputs": [
+      "requires_condition",
+      "only_with_adjustment",
+      "fails_adjustment",
+      "disadvantages_persons"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "requires_condition",
+          "value": true
+        },
+        {
+          "input": "only_with_adjustment",
+          "value": true
+        },
+        {
+          "input": "fails_adjustment",
+          "value": true
+        },
+        {
+          "input": "disadvantages_persons",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the specific requirement or condition",
+      "does not model the nature of the disability",
+      "does not model the reasonableness of the adjustment"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "requires_condition"
+      },
+      {
+        "var": "only_with_adjustment"
+      },
+      {
+        "var": "fails_adjustment"
+      },
+      {
+        "var": "disadvantages_persons"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 630,
+    "end": 1206,
+    "sha256": "85106fb9a82556586a1dca1ee356035a0e76a7e3da24bd3aa64be0267d6a90e6"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

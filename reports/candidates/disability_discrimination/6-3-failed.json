@@ -1,0 +1,57 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "disability-discrimination-act-1992",
+  "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "extractor_version": 5,
+  "provision_key": "v3:9dfd253c9b17aaf8ce1348ce84a2bd797dc145ec2f3f0eba12823cda88b290dc",
+  "focus": "3",
+  "focus_sha256": "19df3b71ceb0a7548a9ab783985113e1c6fec110c3e4d8fa29ec8888ca08a1a3",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1196.76,
+        "prompt_sha256": "41abca261481ea54c2498ac348cc182ce0680be66d823f2c8de78c8073237c42",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 340,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 101,
+        "load_duration_ns": 139869708,
+        "input_vocabulary": [
+          "condition_reasonable"
+        ]
+      },
+      "validation_error": "inputs must describe specific source conditions, not generic placeholders"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1070.62,
+        "prompt_sha256": "2fd052c3782d8aa01b923da12398c7f25b2732644c2ef59fab321a388cd91499",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 451,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 95,
+        "load_duration_ns": 139704477,
+        "input_vocabulary": [
+          "condition_reasonable"
+        ]
+      },
+      "validation_error": "inputs must describe specific source conditions, not generic placeholders"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1444.68,
+        "prompt_sha256": "2fd052c3782d8aa01b923da12398c7f25b2732644c2ef59fab321a388cd91499",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 451,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 95,
+        "load_duration_ns": 138677277,
+        "input_vocabulary": [
+          "condition_reasonable"
+        ]
+      },
+      "validation_error": "inputs must describe specific source conditions, not generic placeholders"
+    }
+  ]
+}

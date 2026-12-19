@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:38:07.552421+00:00",
+  "source": {
+    "key": "disability-discrimination-act-1992",
+    "title": "Disability Discrimination Act 1992",
+    "version_id": "C2026C00456",
+    "url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+    "sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6"
+  },
+  "provision": "22",
+  "provision_key": "v3:8fe66d1a7c80f790886919c344144c712bf68b8e2901e502f88bb3bcc556df5d",
+  "locator": "Part 2 — Prohibition of disability discrimination etc. / Division 2 — Discrimination in other areas / section 22 Education",
+  "extractor_version": 5,
+  "provision_sha256": "35e34e4301c89474dc286ca355c7c55892cac38a52714ceabdefdb6330489712",
+  "focus": "3",
+  "focus_span": {
+    "start": 1019,
+    "end": 1328,
+    "sha256": "7c13fa566ffd4dd4396caf6cdfb3589c3495b904f084d07d07af0c90c812a18b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 22(3) exclude unlawfulness for admission?",
+  "usage": {
+    "elapsed_ms": 2402.31,
+    "prompt_sha256": "2bd3171b8f9c786a373819ea3988b98de36da8a30d670df1203be60b92d2df38",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 375,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 181,
+    "load_duration_ns": 134658587,
+    "input_vocabulary": [
+      "admission",
+      "particular_disability_institution",
+      "applicant_has_disability"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2402.31,
+        "prompt_sha256": "2bd3171b8f9c786a373819ea3988b98de36da8a30d670df1203be60b92d2df38",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 375,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 134658587,
+        "input_vocabulary": [
+          "admission",
+          "particular_disability_institution",
+          "applicant_has_disability"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "admission_excluded",
+    "meaning": "true means the Disability Discrimination Act 1992 does not render it unlawful to discriminate on the ground of disability for admission",
+    "inputs": [
+      "admission",
+      "particular_disability_institution",
+      "applicant_has_disability"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "admission",
+          "value": true
+        },
+        {
+          "input": "particular_disability_institution",
+          "value": true
+        },
+        {
+          "input": "applicant_has_disability",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the disability",
+      "does not model the intent behind the discrimination",
+      "does not model the impact of the discrimination"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "admission"
+      },
+      {
+        "var": "particular_disability_institution"
+      },
+      {
+        "not": {
+          "var": "applicant_has_disability"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1019,
+    "end": 1328,
+    "sha256": "7c13fa566ffd4dd4396caf6cdfb3589c3495b904f084d07d07af0c90c812a18b"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

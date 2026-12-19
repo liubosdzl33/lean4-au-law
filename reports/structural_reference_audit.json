@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "09df46c8fff403d3755917f1aba3eb3c08ef0ccf82013aef50f073f9477c9992",
+  "manifest_sha256": "3edf92f019ce87baf184209ef2473688de00ad41f1d435c8dc5f6d2c1addd3a4",
   "extractor_version": 5,
   "sources": [
     {
@@ -4862,6 +4862,111 @@
       }
     },
     {
+      "source_key": "disability-discrimination-act-1992",
+      "version_id": "C2026C00456",
+      "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+      "counts": {
+        "one_local_label": 29,
+        "qualified_unresolved": 4,
+        "relative_plural_or_subdivision": 28
+      },
+      "examples": {
+        "one_local_label": [
+          {
+            "origin_key": "v3:93724475c62a7e302343edfc3b4468195784c3fca9084856d05d87818ab5e2dc",
+            "origin_label": "4",
+            "offset": 2263,
+            "citation": "section 113",
+            "label": "113",
+            "local_label_matches": [
+              "v3:f2137d4988dd52d8fbb65319fe32a3eb82288ce88b7e0568ba36f1ce2e4cc236"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:93724475c62a7e302343edfc3b4468195784c3fca9084856d05d87818ab5e2dc",
+            "origin_label": "4",
+            "offset": 3449,
+            "citation": "section 124",
+            "label": "124",
+            "local_label_matches": [
+              "v3:41903a47e9f070228172cab3505b1db551271ec6fdeb63d0275c18da13dc7432"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:93724475c62a7e302343edfc3b4468195784c3fca9084856d05d87818ab5e2dc",
+            "origin_label": "4",
+            "offset": 6354,
+            "citation": "Section 7",
+            "label": "7",
+            "local_label_matches": [
+              "v3:eec3755886a67fbf7f3609181790a932ace602eb2607b8d5382d6b84397f0b39"
+            ],
+            "match_count": 1
+          }
+        ],
+        "qualified_unresolved": [
+          {
+            "origin_key": "v3:d953c62ae901912c35bb18fd650e10e5a5a9c0ae0f8bea7143524395dc51e7aa",
+            "origin_label": "107",
+            "offset": 983,
+            "citation": "section 6.1",
+            "label": "6.1",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:102eea51e910ba3fff30a7b4a3c6809abefbf8e17d9d1ecd4140df83838a7497",
+            "origin_label": "120",
+            "offset": 461,
+            "citation": "section 33A",
+            "label": "33a",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:7bd0c5d5a86be49245a4330d6b742e36ac8741d467acd1e09d0fc6d9ad5e065b",
+            "origin_label": "127",
+            "offset": 2516,
+            "citation": "section 16",
+            "label": "16",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "relative_plural_or_subdivision": [
+          {
+            "origin_key": "v3:7ab16095f1ec23313e2fec6ebd047a22b2e8071260ce6b15e0354fbfaf6de1bf",
+            "origin_label": "2",
+            "offset": 19,
+            "citation": "Sections 1",
+            "label": "1",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:93724475c62a7e302343edfc3b4468195784c3fca9084856d05d87818ab5e2dc",
+            "origin_label": "4",
+            "offset": 1276,
+            "citation": "subsection 9(2)",
+            "label": "9",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:93724475c62a7e302343edfc3b4468195784c3fca9084856d05d87818ab5e2dc",
+            "origin_label": "4",
+            "offset": 1659,
+            "citation": "subsection 9(1)",
+            "label": "9",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ]
+      }
+    },
+    {
       "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
       "version_id": "C2026C00369",
       "source_sha256": "603ad41f62b3f51c88f5c6e4cdd152ad72aa9b083122873c6022778c152b410f",
@@ -6051,9 +6156,9 @@
   "counts": {
     "multiple_local_labels": 1571,
     "no_local_label": 16796,
-    "one_local_label": 28465,
-    "qualified_unresolved": 7134,
-    "relative_plural_or_subdivision": 46632
+    "one_local_label": 28494,
+    "qualified_unresolved": 7138,
+    "relative_plural_or_subdivision": 46660
   },
   "limits": "Lexical candidates only. A local label match does not establish instrument identity, subdivision, or legal correctness. Qualified and relative references require further resolution."
 }

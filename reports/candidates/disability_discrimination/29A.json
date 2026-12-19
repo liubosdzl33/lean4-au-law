@@ -1,0 +1,116 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:38:18.395079+00:00",
+  "source": {
+    "key": "disability-discrimination-act-1992",
+    "title": "Disability Discrimination Act 1992",
+    "version_id": "C2026C00456",
+    "url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+    "sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6"
+  },
+  "provision": "29A",
+  "provision_key": "v3:a1ec142ef9d76bde6855d3e3e97d79b47bf84ef594c08a76b97fc88743e0cb5d",
+  "locator": "Part 2 — Prohibition of disability discrimination etc. / Division 2 — Discrimination in other areas / section 29A Unjustifiable hardship",
+  "extractor_version": 5,
+  "provision_sha256": "19deff7dcb09d1375cf7c4929f143d1d7d7d47649fb7cb454bd2c1b0fa5b5b6a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 307,
+    "sha256": "19deff7dcb09d1375cf7c4929f143d1d7d7d47649fb7cb454bd2c1b0fa5b5b6a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 29A exclude unlawfulness under its Division?",
+  "usage": {
+    "elapsed_ms": 1973.47,
+    "prompt_sha256": "d3f0e5b69daeb3a1489fa0369c376a29f5ab1012539d1c7541ba94096dad0e87",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 391,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 137076125,
+    "input_vocabulary": [
+      "in_division",
+      "section_30",
+      "unjustifiable_hardship"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1973.47,
+        "prompt_sha256": "d3f0e5b69daeb3a1489fa0369c376a29f5ab1012539d1c7541ba94096dad0e87",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 391,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 137076125,
+        "input_vocabulary": [
+          "in_division",
+          "section_30",
+          "unjustifiable_hardship"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exclusion_of_unlawfulness",
+    "meaning": "true means the discrimination is excluded from being unlawful under section 29A",
+    "inputs": [
+      "in_division",
+      "section_30",
+      "unjustifiable_hardship"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "in_division",
+          "value": true
+        },
+        {
+          "input": "section_30",
+          "value": false
+        },
+        {
+          "input": "unjustifiable_hardship",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the nature of the disability",
+      "does not model the identity of the discriminator",
+      "does not model the specific type of discrimination",
+      "does not model the context of the discrimination"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "in_division"
+      },
+      {
+        "not": {
+          "var": "section_30"
+        }
+      },
+      {
+        "var": "unjustifiable_hardship"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 307,
+    "sha256": "19deff7dcb09d1375cf7c4929f143d1d7d7d47649fb7cb454bd2c1b0fa5b5b6a"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

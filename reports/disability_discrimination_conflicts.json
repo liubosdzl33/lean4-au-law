@@ -1,0 +1,78 @@
+{
+  "model_sha256": "5bbb7f7793eb0ff6b8f43c0b0c4ed33458fa7b109b0f3f89331c3d6933721c09",
+  "source_pins_sha256": "7aec8d315a2b23108bceb9c36a3226add4b03dd4733e28a4efb5fd43cfb7915d",
+  "scenarios": [
+    {
+      "scenario": "direct_routes",
+      "assignments": 4,
+      "overlaps": 2,
+      "witnesses": [
+        {
+          "treatment": false,
+          "adjustment": true
+        },
+        {
+          "treatment": true,
+          "adjustment": true
+        }
+      ],
+      "interpretation": "The two routes can coexist."
+    },
+    {
+      "scenario": "reasonable_condition",
+      "assignments": 8,
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "A reasonable requirement excludes both subsection 6 routes."
+    },
+    {
+      "scenario": "domestic_scope",
+      "assignments": 8,
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Section 15(3) covers only selection arrangements and decisions."
+    },
+    {
+      "scenario": "inherent_exception",
+      "assignments": 16,
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Section 21A scope includes its subsection (4) limits. Inability is assessed after reasonable adjustments."
+    },
+    {
+      "scenario": "section_30_hardship",
+      "assignments": 8,
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Section 29A excludes section 30 from its hardship exception."
+    },
+    {
+      "scenario": "standards_and_displacement",
+      "assignments": 8,
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "accordance": true,
+          "division2A": false,
+          "contravention": true
+        }
+      ],
+      "interpretation": "Section 34 preserves Division 2A, which includes section 32. Findings are independently supplied."
+    },
+    {
+      "scenario": "education_admission",
+      "assignments": 16,
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Section 22(3) concerns admission to the specified institution. Has means the particular disability."
+    },
+    {
+      "scenario": "services_hardship",
+      "assignments": 16,
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Assume the section 29A hardship exception applies to the section 24 conduct."
+    }
+  ],
+  "limits": "Supplied hypothetical findings. Overlap does not establish a legal conflict."
+}

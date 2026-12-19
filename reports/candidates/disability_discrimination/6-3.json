@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:38:53.120760+00:00",
+  "source": {
+    "key": "disability-discrimination-act-1992",
+    "title": "Disability Discrimination Act 1992",
+    "version_id": "C2026C00456",
+    "url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+    "sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6"
+  },
+  "provision": "6",
+  "provision_key": "v3:9dfd253c9b17aaf8ce1348ce84a2bd797dc145ec2f3f0eba12823cda88b290dc",
+  "locator": "Part 1 — Preliminary / section 6 Indirect disability discrimination",
+  "extractor_version": 5,
+  "provision_sha256": "c4196afb654a10c18ea1b925b26b8efcd2978659383381771240a99458dfc688",
+  "focus": "3",
+  "focus_span": {
+    "start": 1339,
+    "end": 1475,
+    "sha256": "19df3b71ceb0a7548a9ab783985113e1c6fec110c3e4d8fa29ec8888ca08a1a3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 6(3) exclude application of subsection 6(1) or 6(2)?",
+  "usage": {
+    "elapsed_ms": 1613.96,
+    "prompt_sha256": "d793fcac06f4d3874cfd66d2bb0ac106e55c05f1ca9f2343bef6f4fcf4721850",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 341,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 128734830,
+    "input_vocabulary": [
+      "requirement_is_reasonable"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1613.96,
+        "prompt_sha256": "d793fcac06f4d3874cfd66d2bb0ac106e55c05f1ca9f2343bef6f4fcf4721850",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 341,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 128734830,
+        "input_vocabulary": [
+          "requirement_is_reasonable"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "requirement_is_reasonable",
+    "meaning": "true means the requirement or condition is reasonable, having regard to the circumstances of the case",
+    "inputs": [
+      "requirement_is_reasonable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "requirement_is_reasonable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness is not explicitly defined in the subsection",
+      "circumstances of the case are not quantified or modeled",
+      "external legal judgments are not incorporated into the gate logic"
+    ]
+  },
+  "formula": {
+    "var": "requirement_is_reasonable"
+  },
+  "evidence_span": {
+    "start": 1339,
+    "end": 1474,
+    "sha256": "0fa990ce3a0647c13f8a9b91fb16cd1a87620e109d0d7b97f56a42595f6d38b6"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

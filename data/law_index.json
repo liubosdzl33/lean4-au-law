@@ -299,6 +299,19 @@
     "manifest": "data/campaign_manifests/defence-act-1903-C2026C00436.json"
   },
   {
+    "key": "disability-discrimination-act-1992",
+    "title": "Disability Discrimination Act 1992",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00456",
+    "date": "2026-10-08",
+    "official_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/DisabilityDiscrimination.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceDisabilityDiscriminationAct1992.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json"
+  },
+  {
     "key": "environment-protection-and-biodiversity-conservation-act-1999",
     "title": "Environment Protection and Biodiversity Conservation Act 1999",
     "jurisdiction": "Commonwealth",

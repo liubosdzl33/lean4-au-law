@@ -18,6 +18,7 @@
     "data/campaign_manifests/criminal-code-act-1995-C2026C00550.json": "385a9d727dd9c5aedf6176db8912b0d2653e8b8d33121ae35d67a21ec56bffa3",
     "data/campaign_manifests/criminal-code-act-1995-c2026c00538.json": "e093fec41025822714081ee34b0714422589321da9557c7f4415292f6e75c6d4",
     "data/campaign_manifests/defence-act-1903-C2026C00436.json": "4dde5d00283eec99057e50d234c524794200ef387e0e41ba7f3d512e8bbed395",
+    "data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json": "c720c97b17c06c4c20a3b9bc2294cad2be19a1b3a5804a0c4d395f3445494415",
     "data/campaign_manifests/environment-protection-and-biodiversity-conservation-act-1999-C2026C00369.json": "44df20d7914e32dc43a56132fe36dad058e8ab583860cf31028733e607661d8a",
     "data/campaign_manifests/evidence-act-1995-C2025C00340.json": "e068a9e2ec821258ab97be3f0c2fbc3466f31aa28cc56b57f229d1ba72f474b4",
     "data/campaign_manifests/family-law-act-1975-C2025C00341.json": "63473497524e63f6f91377d670b7c109376fbeec63b462122f86c79728a7d079",
@@ -538,6 +539,20 @@
       "sha256": "52c5ffab4d14a0c2263a5704a77569437188fa72066458e785dcd25cc63698b5",
       "origin_manifest": "data/campaign_manifests/defence-act-1903-C2026C00436.json",
       "module_name": "SourceDefenceAct1903"
+    },
+    {
+      "key": "disability-discrimination-act-1992",
+      "title": "Disability Discrimination Act 1992",
+      "series_id": "C2004A04426",
+      "version_id": "C2026C00456",
+      "version_date": "2026-10-08",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+      "sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+      "origin_manifest": "data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json",
+      "module_name": "SourceDisabilityDiscriminationAct1992"
     },
     {
       "key": "environment-protection-and-biodiversity-conservation-act-1999",

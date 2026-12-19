@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "09df46c8fff403d3755917f1aba3eb3c08ef0ccf82013aef50f073f9477c9992",
+  "manifest_sha256": "3edf92f019ce87baf184209ef2473688de00ad41f1d435c8dc5f6d2c1addd3a4",
   "extractor_version": 5,
   "sources": [
     {
@@ -399,6 +399,17 @@
       "lean_sha256": "18383fac46b64ae8d2cfbc5f62dfd6403def46630fb9636f97737a3b6a05e31a"
     },
     {
+      "source_key": "disability-discrimination-act-1992",
+      "version_id": "C2026C00456",
+      "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+      "extractor_version": 5,
+      "heading_candidates": 87,
+      "local_label_candidates": 29,
+      "reference_candidates": 61,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceDisabilityDiscriminationAct1992.lean",
+      "lean_sha256": "0449fabe1b91c0dc6959764b28a65012b892805c1b146a52354320c9ac345b45"
+    },
+    {
       "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
       "version_id": "C2026C00369",
       "source_sha256": "603ad41f62b3f51c88f5c6e4cdd152ad72aa9b083122873c6022778c152b410f",
@@ -498,8 +509,8 @@
       "lean_sha256": "ee28f221b31b7177bd1aa89d7319d8c257414bf3321639394bc96ef71531851f"
     }
   ],
-  "heading_candidates": 42767,
-  "local_label_candidates": 28465,
-  "reference_candidates": 100598,
+  "heading_candidates": 42854,
+  "local_label_candidates": 28494,
+  "reference_candidates": 100659,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

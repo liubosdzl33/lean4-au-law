@@ -1,0 +1,88 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:37:58.552385+00:00",
+  "source": {
+    "key": "disability-discrimination-act-1992",
+    "title": "Disability Discrimination Act 1992",
+    "version_id": "C2026C00456",
+    "url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+    "sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6"
+  },
+  "provision": "21B",
+  "provision_key": "v3:72039db3c4b3485f46206c3e797458b182f1b7cd376cda8670727d76397ed856",
+  "locator": "Part 2 — Prohibition of disability discrimination etc. / Division 1 — Discrimination in work / section 21B Exception—unjustifiable hardship",
+  "extractor_version": 5,
+  "provision_sha256": "d3c136c171a34a3c8674a74a69686e52850629bd0a916e5dac2f7cf5df394341",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 293,
+    "sha256": "d3c136c171a34a3c8674a74a69686e52850629bd0a916e5dac2f7cf5df394341"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assume Division 1 applies. When does section 21B exclude unlawfulness?",
+  "usage": {
+    "elapsed_ms": 1433.78,
+    "prompt_sha256": "5c89c3db003cda2fb17db38e26f476a6e8abc17c9633634e689b21f00a42853a",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 380,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 102,
+    "load_duration_ns": 133136921,
+    "input_vocabulary": [
+      "unjustifiable_hardship"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1433.78,
+        "prompt_sha256": "5c89c3db003cda2fb17db38e26f476a6e8abc17c9633634e689b21f00a42853a",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 380,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 102,
+        "load_duration_ns": 133136921,
+        "input_vocabulary": [
+          "unjustifiable_hardship"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "unjustifiable_hardship",
+    "meaning": "true means avoiding discrimination would impose an unjustifiable hardship on the discriminator",
+    "inputs": [
+      "unjustifiable_hardship"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "unjustifiable_hardship",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "reasonableness of hardship not modeled",
+      "legal judgment not verified"
+    ]
+  },
+  "formula": {
+    "var": "unjustifiable_hardship"
+  },
+  "evidence_span": {
+    "start": 37,
+    "end": 293,
+    "sha256": "b31a556654f65000eb87262a4b247ec0a753203909e9cbab597119351ba99575"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

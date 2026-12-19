@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "index_sha256": "db3901815771c597e0623fd8e045553a5d537de17071c64db02cc8bb1fe9ad7d",
+  "index_sha256": "987e04dc3d822530b66099e59526781a48be18fc5f680cf8e4d52b24546ee29a",
   "supplementary_sha256": "04ba8bc68ad6990c95c9105f403b3635dc9d9f8af8d27958cb323616e6e66a30",
-  "indexed_versions": 62,
+  "indexed_versions": 63,
   "supplementary_models": 97,
   "jurisdictions": [
     {
       "name": "Commonwealth",
-      "indexed_versions": 46,
+      "indexed_versions": 47,
       "stages": {
         "historical": 1,
         "no model": 1,
-        "selected model": 15,
+        "selected model": 16,
         "source-linked": 25,
         "structure only": 3,
         "version-bridged": 1
@@ -324,6 +324,17 @@
       "official_url": "https://www.legislation.gov.au/C1903A00020/2026-09-29/2026-09-29/text/original/epub",
       "manifest": "data/campaign_manifests/defence-act-1903-C2026C00436.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceDefenceAct1903.lean",
+      "supplementary_models": 0
+    },
+    {
+      "key": "disability-discrimination-act-1992",
+      "version": "C2026C00456",
+      "title": "Disability Discrimination Act 1992",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+      "manifest": "data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json",
+      "model_path": "LeanAuLaw/Commonwealth/DisabilityDiscrimination.lean",
       "supplementary_models": 0
     },
     {
@@ -759,8 +770,8 @@
   "federal_metadata": {
     "snapshot_date": "2026-12-17",
     "inventory_records": 51724,
-    "indexed_versions": 46,
-    "exact_register_id_matches": 34,
+    "indexed_versions": 47,
+    "exact_register_id_matches": 35,
     "versions": [
       {
         "key": "a-new-tax-system-family-assistance-administration-act-1999",
@@ -876,6 +887,11 @@
         "key": "defence-act-1903",
         "version": "C2026C00436",
         "title_id": "C1903A00020"
+      },
+      {
+        "key": "disability-discrimination-act-1992",
+        "version": "C2026C00456",
+        "title_id": "C2004A04426"
       },
       {
         "key": "environment-protection-and-biodiversity-conservation-act-1999",

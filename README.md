@@ -28,7 +28,7 @@ explains local development and deployment.
 | Explore state and territory source structure | [State corpus guide](docs/STATE_STRUCTURAL_CORPUS.md) |
 | Explore South Australian source structure | [South Australian corpus guide](docs/SA_STRUCTURAL_CORPUS.md) |
 | Explore source structure and citation checks | [Structural corpus guide](docs/STRUCTURAL_CORPUS.md) |
-| See what is covered | [National index](reports/national_index_coverage.md), [federal discovery queue](reports/federal_discovery_queue.md), [coverage gap](docs/FORMALIZATION_GAP.md), [source audit](reports/reviewed_source_audit.json) and [Copyright Act example](docs/COPYRIGHT_FAIR_DEALING.md) |
+| See what is covered | [National index](reports/national_index_coverage.md), [federal discovery queue](reports/federal_discovery_queue.md), [coverage gap](docs/FORMALIZATION_GAP.md), [source audit](reports/reviewed_source_audit.json) and [Copyright Act example](docs/COPYRIGHT_FAIR_DEALING.md) and [disability discrimination checks](docs/DISABILITY_DISCRIMINATION.md) |
 | Track changes between compilations | [Corporations Act version review](docs/SOURCE_VERSION_DRIFT.md) |
 | Read the conflict findings | [Logic conflict report](reports/logic_conflict_report.md) and [checks](docs/CONFLICT_CHECKS.md) |
 | Explore tax objections | [Tax objection guide](docs/TAX_OBJECTIONS.md) and [Lean model](LeanAuLaw/Commonwealth/TaxObjections.lean) |
@@ -77,6 +77,7 @@ to search and filter these entries.
 | Criminal Code Act 1995 | [C2026C00538](https://www.legislation.gov.au/C2004A04868/2026-11-26/2026-11-26/text/original/epub) | [Source structure only](LeanAuLaw/Commonwealth/Generated/Structure/SourceCriminalCodeAct1995VC2026C00538.lean) |
 | Criminal Code Act 1995 | [C2026C00550](https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCriminalCodeAct1995.lean) |
 | Defence Act 1903 | [C2026C00436](https://www.legislation.gov.au/C1903A00020/2026-09-29/2026-09-29/text/original/epub) | [Source structure only](LeanAuLaw/Commonwealth/Generated/Structure/SourceDefenceAct1903.lean) |
+| Disability Discrimination Act 1992 | [C2026C00456](https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub) | [Selected Lean model](LeanAuLaw/Commonwealth/DisabilityDiscrimination.lean) · [Source structure](LeanAuLaw/Commonwealth/Generated/Structure/SourceDisabilityDiscriminationAct1992.lean) |
 | Environment Protection and Biodiversity Conservation Act 1999 | [C2026C00369](https://www.legislation.gov.au/C2004A00485/2026-08-24/2026-08-24/text/original/epub) | [Historical compilation, selected Lean model](LeanAuLaw/Commonwealth/EnvironmentalReferrals.lean) |
 | Evidence Act 1995 | [C2025C00340](https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceEvidenceAct1995.lean) |
 | Fair Work Act 2009 | [C2026C00355](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceFairWorkAct2009.lean) |

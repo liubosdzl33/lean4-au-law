@@ -1540,3 +1540,19 @@ measures about 324 first-pass segments per hour across the baseline cohort.
 At that rate the pending first pass would take about 15.8 hours, reaching
 approximately 16:14 AEDT on 20 December with uninterrupted processing.
 Retries, legal review, Lean integration and future sources remain excluded.
+
+## 20 December, 00:43 AEDT update
+
+The [checkpoint](../reports/segment_campaign_estimate_20261220_004251_aedt.json)
+records 34,890 unreviewed drafts, 3,956 failed segments and 5,047 pending
+segments across 43,893 segments in 46 pinned Commonwealth source versions.
+The [long-window comparison](../reports/completion_estimate_20261220_004251_aedt.json)
+measures about 320 first-pass segments per hour and projects approximately
+16:28 AEDT on 20 December for the remaining first pass.
+
+The [recent comparison](../reports/completion_estimate_20261220_004251_recent.json)
+measures about 558 segments per hour over a short window and projects
+09:46 AEDT. This short-window result is more sensitive to the mix of sections.
+Both projections assume uninterrupted processing and exclude retries,
+legal review, Lean integration and future sources. Neither is a completion
+date for all Australian law.

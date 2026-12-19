@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:37:20.307009+00:00",
+  "source": {
+    "key": "disability-discrimination-act-1992",
+    "title": "Disability Discrimination Act 1992",
+    "version_id": "C2026C00456",
+    "url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+    "sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6"
+  },
+  "provision": "5",
+  "provision_key": "v3:081f16c155a7d630ab2065cd7afea7a05179f116ff89913a2d96b152d2180105",
+  "locator": "Part 1 — Preliminary / section 5 Direct disability discrimination",
+  "extractor_version": 5,
+  "provision_sha256": "913ba47ff3ac676ba4987957b178b082b357d1e9fc231f5f9de6911ae6f10cdf",
+  "focus": "2",
+  "focus_span": {
+    "start": 449,
+    "end": 1011,
+    "sha256": "0353845dac4a4565688216914930eca2835e9b6edd82c37ef00aaadfd960eb99"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 5(2) establish direct discrimination, assuming the parties are in scope?",
+  "usage": {
+    "elapsed_ms": 2530.14,
+    "prompt_sha256": "050c95cc0904629d4908a844e0bafa232ffa081e2b7f7ceba00fd3c6d30355b8",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 441,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 199,
+    "load_duration_ns": 129098619,
+    "input_vocabulary": [
+      "fails_reasonable_adjustments",
+      "less_favourable_due_to_disability",
+      "comparable_circumstances"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2530.14,
+        "prompt_sha256": "050c95cc0904629d4908a844e0bafa232ffa081e2b7f7ceba00fd3c6d30355b8",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 441,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 199,
+        "load_duration_ns": 129098619,
+        "input_vocabulary": [
+          "fails_reasonable_adjustments",
+          "less_favourable_due_to_disability",
+          "comparable_circumstances"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "direct_discrimination_established",
+    "meaning": "true means the conditions in subsection 5(2) are met",
+    "inputs": [
+      "fails_reasonable_adjustments",
+      "less_favourable_due_to_disability",
+      "comparable_circumstances"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fails_reasonable_adjustments",
+          "value": true
+        },
+        {
+          "input": "less_favourable_due_to_disability",
+          "value": true
+        },
+        {
+          "input": "comparable_circumstances",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the definition of 'reasonable adjustments' is not modeled",
+      "the determination of 'less favourably' is not modeled",
+      "the assessment of 'comparable circumstances' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "fails_reasonable_adjustments"
+      },
+      {
+        "var": "less_favourable_due_to_disability"
+      },
+      {
+        "var": "comparable_circumstances"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 449,
+    "end": 1010,
+    "sha256": "998e0af4daa788a4ef99c9933bd74f5b35487c314b172de9d0d384fe31b290aa"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

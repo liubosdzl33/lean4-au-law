@@ -285,3 +285,33 @@ The Strata round measured excerpts, not full formalisation. The
 [completion estimate](COMPLETION_ESTIMATE.md) uses actual campaign
 checkpoints and excludes this GPU from the rate until representative
 draft acceptance is measured.
+
+## Evidence for the ten-source comparison
+
+The [installed-model matrix](../reports/local_matrix_summary.json) covers
+14 tags and ten sources. Its 160 recorded attempts include retries and
+seeded calls. The [Luna and Qwen comparison](../reports/luna_local_comparison.json)
+and [Strata, Luna and Qwen comparison](../reports/strata_luna_local_comparison.json)
+record measured usage on the same ten pinned excerpts. The latter matches
+Strata and Luna prompt hashes. Qwen used a different prompt.
+
+| Backend | Prompt or input tokens | Generated or output tokens | Summed request time |
+| --- | ---: | ---: | ---: |
+| Qwen3 8B | 5,708 | 1,579 | 20.3 s |
+| Strata Qwen3.8 Flash Next | 6,492 | 2,262 | 643.3 s |
+| Luna CLI | 198,235 | 2,635 | 108.7 s |
+
+These are recorded runs, not equivalent hardware or token accounting.
+Luna CLI input includes agent overhead and its requested model name is
+not a backend revision attestation. The [usage observation](../reports/luna_usage_observation.json)
+cannot attribute a change in shared account quota to Luna. JSON validity
+does not establish legal accuracy. Splash remains unmeasured until an
+authenticated run is available.
+
+Recheck the saved evidence without inference
+
+```sh
+python3 -m tools.summarize_local_matrix --check
+python3 -m tools.summarize_luna_benchmark --check
+python3 -m tools.summarize_strata_benchmark --check
+```

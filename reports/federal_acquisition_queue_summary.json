@@ -34,6 +34,7 @@
     "data/campaign_manifests/criminal-code-act-1995-C2026C00550.json": "385a9d727dd9c5aedf6176db8912b0d2653e8b8d33121ae35d67a21ec56bffa3",
     "data/campaign_manifests/criminal-code-act-1995-c2026c00538.json": "e093fec41025822714081ee34b0714422589321da9557c7f4415292f6e75c6d4",
     "data/campaign_manifests/defence-act-1903-C2026C00436.json": "4dde5d00283eec99057e50d234c524794200ef387e0e41ba7f3d512e8bbed395",
+    "data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json": "c720c97b17c06c4c20a3b9bc2294cad2be19a1b3a5804a0c4d395f3445494415",
     "data/campaign_manifests/environment-protection-and-biodiversity-conservation-act-1999-C2026C00369.json": "44df20d7914e32dc43a56132fe36dad058e8ab583860cf31028733e607661d8a",
     "data/campaign_manifests/evidence-act-1995-C2025C00340.json": "e068a9e2ec821258ab97be3f0c2fbc3466f31aa28cc56b57f229d1ba72f474b4",
     "data/campaign_manifests/family-law-act-1975-C2025C00341.json": "63473497524e63f6f91377d670b7c109376fbeec63b462122f86c79728a7d079",
@@ -66,17 +67,17 @@
   "stage_counts": {
     "current_version_missing": 27,
     "has_reviewed_rules": 18,
-    "pinned_needs_review": 15,
+    "pinned_needs_review": 16,
     "registered_version_missing": 269,
-    "source_pin_missing": 51368,
+    "source_pin_missing": 51367,
     "title_metadata_missing": 54
   },
   "collection_stage_counts": {
     "Act": {
       "has_reviewed_rules": 15,
-      "pinned_needs_review": 15,
+      "pinned_needs_review": 16,
       "registered_version_missing": 141,
-      "source_pin_missing": 4628
+      "source_pin_missing": 4627
     },
     "AdministrativeArrangementsOrder": {
       "source_pin_missing": 1
@@ -111,9 +112,9 @@
   },
   "principal_act_stage_counts": {
     "has_reviewed_rules": 15,
-    "pinned_needs_review": 15,
+    "pinned_needs_review": 16,
     "registered_version_missing": 17,
-    "source_pin_missing": 1217
+    "source_pin_missing": 1216
   },
   "first_queue_rows": [
     {
@@ -381,6 +382,30 @@
       "reviewed_rule_count": 0
     },
     {
+      "title_id": "C2004A04426",
+      "titles": [
+        "Disability Discrimination Act 1992"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00456",
+          "start": "2026-10-08T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "disability-discrimination-act-1992",
+          "version_id": "C2026C00456",
+          "sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
       "title_id": "C2007A00020",
       "titles": [
         "Australian Citizenship Act 2007"
@@ -571,30 +596,6 @@
         }
       ],
       "reviewed_rule_count": 78
-    },
-    {
-      "title_id": "C1958A00062",
-      "titles": [
-        "Migration Act 1958"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00522",
-          "start": "2026-11-27T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "migration-act-1958",
-          "version_id": "C2026C00522",
-          "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
-        }
-      ],
-      "reviewed_rule_count": 389
     }
   ],
   "limits": [

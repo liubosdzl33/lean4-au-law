@@ -2,11 +2,11 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-62 indexed versions and 97 supplementary Lean files.
+63 indexed versions and 97 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
-| Commonwealth | 46 | historical: 1, no model: 1, selected model: 15, source-linked: 25, structure only: 3, version-bridged: 1 |
+| Commonwealth | 47 | historical: 1, no model: 1, selected model: 16, source-linked: 25, structure only: 3, version-bridged: 1 |
 | Australian Capital Territory | 0 | No indexed versions |
 | New South Wales | 1 | provisional: 1 |
 | Northern Territory | 1 | selected model: 1 |
@@ -18,7 +18,7 @@ Counts describe indexed versions and recorded status labels only. Selected model
 
 ## Federal snapshot comparison
 
-The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 34 of 46 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
+The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 35 of 47 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
 
 This comparison uses version IDs only. The snapshot includes instruments beyond Acts and does not contain law text or establish formalisation coverage.
 
@@ -52,6 +52,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Criminal Code Act 1995](https://www.legislation.gov.au/C2004A04868/2026-11-26/2026-11-26/text/original/epub) | Commonwealth | C2026C00538 | structure only | 0 |
 | [Criminal Code Act 1995](https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub) | Commonwealth | C2026C00550 | source-linked | 0 |
 | [Defence Act 1903](https://www.legislation.gov.au/C1903A00020/2026-09-29/2026-09-29/text/original/epub) | Commonwealth | C2026C00436 | structure only | 0 |
+| [Disability Discrimination Act 1992](https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub) | Commonwealth | C2026C00456 | selected model | 0 |
 | [Environment Protection and Biodiversity Conservation Act 1999](https://www.legislation.gov.au/C2004A00485/2026-08-24/2026-08-24/text/original/epub) | Commonwealth | C2026C00369 | historical | 4 |
 | [Evidence Act 1995](https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub) | Commonwealth | C2025C00340 | source-linked | 2 |
 | [Fair Work Act 2009](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub) | Commonwealth | C2026C00355 | source-linked | 1 |

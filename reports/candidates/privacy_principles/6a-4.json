@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:51:38.505122+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "6A",
+  "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+  "locator": "Part II — Interpretation / Division 1 — General definitions / section 6A Breach of an Australian Privacy Principle",
+  "extractor_version": 5,
+  "provision_sha256": "f17e2c9e28afe9ad06ee24b6ae21279761d415f0fe42e6e4dedf49b5ae918e83",
+  "focus": "4",
+  "focus_span": {
+    "start": 1214,
+    "end": 1502,
+    "sha256": "74ba8763fdbdf76055e2d775524f2f8340e421286d219752262c63bb2d5b4b67"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose the section 6A(4) exception gate.",
+  "usage": {
+    "elapsed_ms": 2021.04,
+    "prompt_sha256": "781ef9c5442795aa39158acad9caf01ecdcf7a4957b9d5a3d3fc93a5a6798e74",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 394,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 186,
+    "load_duration_ns": 129240728,
+    "input_vocabulary": [
+      "outside_australia_and_territories",
+      "required_by_applicable_foreign_law"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2021.04,
+        "prompt_sha256": "781ef9c5442795aa39158acad9caf01ecdcf7a4957b9d5a3d3fc93a5a6798e74",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 394,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 186,
+        "load_duration_ns": 129240728,
+        "input_vocabulary": [
+          "outside_australia_and_territories",
+          "required_by_applicable_foreign_law"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_6a_4_exception_gate",
+    "meaning": "true means the act or practice is not a breach of an Australian Privacy Principle",
+    "inputs": [
+      "outside_australia_and_territories",
+      "required_by_applicable_foreign_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "outside_australia_and_territories",
+          "value": true
+        },
+        {
+          "input": "required_by_applicable_foreign_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the effect of subsection (1) in the source text",
+      "does not model the legal interpretation of 'applicable law of a foreign country'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "outside_australia_and_territories"
+      },
+      {
+        "var": "required_by_applicable_foreign_law"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1214,
+    "end": 1471,
+    "sha256": "ce1df4789ef08689da6aebd75a094fd3866e567a80bb89cd7c8c685b64d893df"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

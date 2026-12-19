@@ -1,0 +1,122 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:51:53.336219+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "16C",
+  "provision_key": "v3:cd7c20f55d62d69621d7fbe7b8ca398aa55c1f699f894d1c5b6ecc95c0d04a0b",
+  "locator": "Part III — Information privacy / Division 2 — Australian Privacy Principles / section 16C Acts and practices of overseas recipients of personal information",
+  "extractor_version": 5,
+  "provision_sha256": "03b42e56dc6f2a725f5dfbe4148c5b04eef29e56d5b667b9376c02644ae655ab",
+  "focus": "1",
+  "focus_span": {
+    "start": 70,
+    "end": 733,
+    "sha256": "25f250fddd5ffd49221ef47055ebe98c51a8d0f245721ddbac427e5be8b4bd64"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose section 16C(1) attribution conditions using the four supplied findings.",
+  "usage": {
+    "elapsed_ms": 2918.05,
+    "prompt_sha256": "58e643aac4ad88f45a6b19ce5a3037598bd3447bb27cdd74e032eea93f23383a",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 489,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 198,
+    "load_duration_ns": 128501430,
+    "input_vocabulary": [
+      "app_entity_disclosure",
+      "app_8_applies",
+      "recipient_outside_act",
+      "would_breach_other_than_app_1"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2918.05,
+        "prompt_sha256": "58e643aac4ad88f45a6b19ce5a3037598bd3447bb27cdd74e032eea93f23383a",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 489,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 128501430,
+        "input_vocabulary": [
+          "app_entity_disclosure",
+          "app_8_applies",
+          "recipient_outside_act",
+          "would_breach_other_than_app_1"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "attribution_conditions",
+    "meaning": "true means the disclosure meets all conditions for attribution under section 16C(1)",
+    "inputs": [
+      "app_entity_disclosure",
+      "app_8_applies",
+      "recipient_outside_act",
+      "would_breach_other_than_app_1"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "app_entity_disclosure",
+          "value": true
+        },
+        {
+          "input": "app_8_applies",
+          "value": true
+        },
+        {
+          "input": "recipient_outside_act",
+          "value": true
+        },
+        {
+          "input": "would_breach_other_than_app_1",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the legal consequences of breach",
+      "does not model the application of principles to the overseas recipient"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "app_entity_disclosure"
+      },
+      {
+        "var": "app_8_applies"
+      },
+      {
+        "var": "recipient_outside_act"
+      },
+      {
+        "var": "would_breach_other_than_app_1"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 70,
+    "end": 284,
+    "sha256": "8ff6d3f3c41958e414199810ff8eccb0f71de660c4ebb8b3ceebfb17e30acf93"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

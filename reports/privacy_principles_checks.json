@@ -1,0 +1,84 @@
+{
+  "model_sha256": "7a41284f8448fdd65804218023c846c62b56dadab12b93a956c319e5faaa1bd1",
+  "source_pins_sha256": "efdbc37ed08d45a0bb076c238cb6a950a8e622b16fd752c607a5440492f06630",
+  "comparisons": [
+    {
+      "case": "6a-2",
+      "sha256": "90f52e03077f3258f688e92519bc95aac304362f6b148a55cb467374691d46b1",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "case": "6a-4",
+      "sha256": "f2db7b695904964b79468f359c45c9e5dab8bb2244504848f0e1cadb93810187",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "case": "13-3",
+      "sha256": "33f63eccdba674bba260b097b210286e63de1007c2c970cc06c2e8e61e7341fa",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "case": "16c-1",
+      "sha256": "fd580ee19f9237e38767fdfa3ad22434b7d589042a688ee421ba6aab3ec4d7db",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ],
+  "failed_drafts": [],
+  "scenarios": [
+    {
+      "name": "exception_priority",
+      "assignments": 16,
+      "interpretation": "Sections 6A and 6B give the exceptions priority over inconsistency."
+    },
+    {
+      "name": "contract_without_breach",
+      "assignments": 16,
+      "interpretation": "Section 13(3) can apply despite a section 6A(2) exception. Personal information is assumed."
+    },
+    {
+      "name": "other_interference_routes",
+      "assignments": 8,
+      "interpretation": "Other section 13 routes are supplied, including credit reporting and data breach provisions."
+    },
+    {
+      "name": "access_exceptions",
+      "assignments": 16,
+      "interpretation": "APP 12 exceptions depend on agency or organisation status and the extent of refusal."
+    },
+    {
+      "name": "correction_routes",
+      "assignments": 16,
+      "interpretation": "APP 13.1 requires reasonable steps when either correction trigger applies."
+    },
+    {
+      "name": "notification_limits",
+      "assignments": 32,
+      "interpretation": "APP 13.2 excludes impracticable or unlawful notification."
+    },
+    {
+      "name": "statement_after_refusal",
+      "assignments": 4,
+      "interpretation": "APP 13.4 requires reasonable steps to associate a requested statement."
+    },
+    {
+      "name": "overseas_not_app_one",
+      "assignments": 16,
+      "interpretation": "Section 16C excludes APP 1 from the hypothetical breach."
+    }
+  ],
+  "usage": {
+    "attempts": 4,
+    "prompt_tokens": 1888,
+    "generated_tokens": 792,
+    "model_elapsed_ms": 10138.37
+  },
+  "limits": "Supplied findings and unreviewed drafts. These checks do not establish legal correctness."
+}

@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:51:32.151556+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "6A",
+  "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+  "locator": "Part II — Interpretation / Division 1 — General definitions / section 6A Breach of an Australian Privacy Principle",
+  "extractor_version": 5,
+  "provision_sha256": "f17e2c9e28afe9ad06ee24b6ae21279761d415f0fe42e6e4dedf49b5ae918e83",
+  "focus": "2",
+  "focus_span": {
+    "start": 251,
+    "end": 798,
+    "sha256": "9b6cd60995cd0b440f04d7799bb2ade1a1aae11a95324729e86598a749393478"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose the section 6A(2) exception gate. The provider must meet all three supplied findings.",
+  "usage": {
+    "elapsed_ms": 2196.72,
+    "prompt_sha256": "13764b734d0e6a090b796e2247899580c95f961d3aa6c5d1b096855594711f5b",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 460,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 132377431,
+    "input_vocabulary": [
+      "contracted_service_provider",
+      "meeting_contract_obligation",
+      "inconsistent_contract_authorisation"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2196.72,
+        "prompt_sha256": "13764b734d0e6a090b796e2247899580c95f961d3aa6c5d1b096855594711f5b",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 460,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 132377431,
+        "input_vocabulary": [
+          "contracted_service_provider",
+          "meeting_contract_obligation",
+          "inconsistent_contract_authorisation"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_6a_2_exception_gate",
+    "meaning": "true means the provider meets all three findings in section 6A(2) of the Privacy Act 1988",
+    "inputs": [
+      "contracted_service_provider",
+      "meeting_contract_obligation",
+      "inconsistent_contract_authorisation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contracted_service_provider",
+          "value": true
+        },
+        {
+          "input": "meeting_contract_obligation",
+          "value": true
+        },
+        {
+          "input": "inconsistent_contract_authorisation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4, L5",
+    "limitations": [
+      "does not model the specific Australian Privacy Principle being breached",
+      "does not model the nature of the act or practice",
+      "does not model the specific contract provision authorising the act"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "contracted_service_provider"
+      },
+      {
+        "var": "meeting_contract_obligation"
+      },
+      {
+        "var": "inconsistent_contract_authorisation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 378,
+    "end": 738,
+    "sha256": "1b66655409c987674326593a2bcea69b30d7cacc94052e24b28e0b1237a061ae"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

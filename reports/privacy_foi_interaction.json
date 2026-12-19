@@ -1,0 +1,32 @@
+{
+  "privacy_source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "foi_version": "C2026C00433",
+  "foi_source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "foi_11a_sha256": "b3655481d62c20d11ddb83e24b2caacedb9b05f6ad6b630576cea342f5bf5b67",
+  "model_sha256": "b9273d0792953ebfe2213137e31cd3f654bf79efa8492b3b4389a4d3730669e3",
+  "privacy_model_sha256": "7a41284f8448fdd65804218023c846c62b56dadab12b93a956c319e5faaa1bd1",
+  "foi_model_sha256": "add82d9f6d6d08170ab4b8cffc6ad09f9a319218b3382d14f2c1d35ddfdb770c",
+  "scenarios": [
+    {
+      "name": "authorised_refusal",
+      "assignments": 32,
+      "interpretation": "APP 12.2 applies only to agencies and to the extent refusal is required or authorised."
+    },
+    {
+      "name": "foi_mandate",
+      "assignments": 16,
+      "interpretation": "Section 11A scope includes the request and applicable advance charge."
+    },
+    {
+      "name": "no_automatic_refusal",
+      "assignments": 8,
+      "interpretation": "Absence of mandatory FOI access and legal authorisation to refuse are distinct findings."
+    },
+    {
+      "name": "different_scope",
+      "assignments": 32,
+      "interpretation": "The document and personal-information tests have different inputs. No refusal authorisation is assumed."
+    }
+  ],
+  "limits": "Legal authority to refuse and statutory scope are supplied findings. No actual request is decided."
+}

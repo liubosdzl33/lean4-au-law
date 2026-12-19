@@ -1,0 +1,122 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T13:51:45.900577+00:00",
+  "source": {
+    "key": "privacy-act-1988",
+    "title": "Privacy Act 1988",
+    "version_id": "C2026C00555",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+    "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac"
+  },
+  "provision": "13",
+  "provision_key": "v3:79b0b5ca4ca24d16bbcda1d682f37448485074e7b75619384d1eaf1da7da9231",
+  "locator": "Part III — Information privacy / Division 1 — Interferences with privacy / section 13 Interferences with privacy",
+  "extractor_version": 5,
+  "provision_sha256": "11751f546f30bfaf83b8527b58b3d4011dce905f95b447339a3a40710a9dbc22",
+  "focus": "3",
+  "focus_span": {
+    "start": 803,
+    "end": 1673,
+    "sha256": "5fb0bb6be97622a183c9018fc21fdecc97abc4b3f4cb6df15ea2e7d424d79f96"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose section 13(3) interference, using the four supplied findings.",
+  "usage": {
+    "elapsed_ms": 3002.56,
+    "prompt_sha256": "ce9e77ac2a082ce9659a1db9858caab251fbbc07f4cf1cb06f2d2122b27da8d9",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 545,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 207,
+    "load_duration_ns": 130761321,
+    "input_vocabulary": [
+      "personal_information",
+      "contracted_service_provider",
+      "no_breach_due_to_contract",
+      "inconsistent_with_contract"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3002.56,
+        "prompt_sha256": "ce9e77ac2a082ce9659a1db9858caab251fbbc07f4cf1cb06f2d2122b27da8d9",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 545,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 207,
+        "load_duration_ns": 130761321,
+        "input_vocabulary": [
+          "personal_information",
+          "contracted_service_provider",
+          "no_breach_due_to_contract",
+          "inconsistent_with_contract"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_13_3_interference",
+    "meaning": "true means the act or practice is an interference with privacy",
+    "inputs": [
+      "personal_information",
+      "contracted_service_provider",
+      "no_breach_due_to_contract",
+      "inconsistent_with_contract"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "personal_information",
+          "value": true
+        },
+        {
+          "input": "contracted_service_provider",
+          "value": true
+        },
+        {
+          "input": "no_breach_due_to_contract",
+          "value": true
+        },
+        {
+          "input": "inconsistent_with_contract",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the absence of a provision in the contract that is inconsistent with the principle or code",
+      "the absence of an act or practice done in a manner contrary to, or inconsistent with, that provision"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "personal_information"
+      },
+      {
+        "var": "contracted_service_provider"
+      },
+      {
+        "var": "no_breach_due_to_contract"
+      },
+      {
+        "var": "inconsistent_with_contract"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 803,
+    "end": 1131,
+    "sha256": "1c50b78c7bb6062ee3d42c79c0f414ef6703eec9d26c9c5bf3a61b7cb2180958"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

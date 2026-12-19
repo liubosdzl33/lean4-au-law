@@ -1,0 +1,66 @@
+{
+  "manifest": "data/campaign_manifests/privacy-act-1988-C2026C00555.json",
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "model_path": "LeanAuLaw/Commonwealth/PrivacyPrinciples.lean",
+  "extractor_version": 5,
+  "provisions": {
+    "6A Breach of an Australian Privacy Principle": {
+      "provision_key": "v3:488cf4ee6fc1e6a60faf89ad7e592128b3af6af04b7c2073c1f0f2e341dcd62d",
+      "text_sha256": "f17e2c9e28afe9ad06ee24b6ae21279761d415f0fe42e6e4dedf49b5ae918e83"
+    },
+    "6B Breach of a registered APP code": {
+      "provision_key": "v3:e1eb21267ef9ee30872f2e203174127028949b788fa632aee1456cf83246d002",
+      "text_sha256": "5161e7b485ef506e55d52a6fbead4a441498cfc233b17caeb1c948f100664107"
+    },
+    "6C Organisations": {
+      "provision_key": "v3:28047d0264d4c39681d419a4a8989705e0b8e117358eb6bcf86d144fcc38acc8",
+      "text_sha256": "e4de82986e54114fbee14c9bf917e77ae775b01e5b182ea5090f1a597856709c"
+    },
+    "6D Small business and small business operators": {
+      "provision_key": "v3:608c82b2cd508b5a15a5ec36c27b077e2f66da461a0c948cd1ae98976f8de9c3",
+      "text_sha256": "bb6b3518abd221055a14aed027f7336518ae8e9718db4a652cb0288698ae236e"
+    },
+    "7B Exempt acts and exempt practices of organisations": {
+      "provision_key": "v3:09ef37aa555b41e51626299c66a84637ad6a2844252d372f5e08f05367ddc21f",
+      "text_sha256": "2b221902d7b8cb2159b2d83400c1aa836e5d93f021349b6ed9e49f756e544e8c"
+    },
+    "13 Interferences with privacy": {
+      "provision_key": "v3:79b0b5ca4ca24d16bbcda1d682f37448485074e7b75619384d1eaf1da7da9231",
+      "text_sha256": "11751f546f30bfaf83b8527b58b3d4011dce905f95b447339a3a40710a9dbc22"
+    },
+    "13E Effect of sections 13B, 13C and 13D": {
+      "provision_key": "v3:6a66c6b589461953b8bbe0cdbe53698c91c43992556075de62102fd3168b5299",
+      "text_sha256": "8e1a7dd3f64218c6056193833c1b4f5f18d7bf10a8c05ce91d8b2437f43ecde3"
+    },
+    "13F Act or practice not covered by section 13 is not an interference with privacy": {
+      "provision_key": "v3:54cc9078b344541f051dde7b201087b36dd0b89eab04395c4059f29fb3cf5949",
+      "text_sha256": "9d300e11ff80b906284a3d08e79b9aa6b50158125b412dc71187d0cb2c19ae4e"
+    },
+    "14 Australian Privacy Principles": {
+      "provision_key": "v3:1e3b06a0e66845f0e65a896fbd18fc5874375c6fc63dea838f3fcd6859c9b0ff",
+      "text_sha256": "b2610cad8e353e304356b181cc47ca355813a752d7920258044c59638578cc3e"
+    },
+    "15 APP entities must comply with Australian Privacy Principles": {
+      "provision_key": "v3:c67011893b361005afad904d7be83f3b9e35625ff8cf19c9ca0b79c1101450fc",
+      "text_sha256": "c4869d6ffe021286706a9e4b4efbbf8505b3918b755287e8788f094599ba943d"
+    },
+    "16 Personal, family or household affairs": {
+      "provision_key": "v3:1aa5d113756b596f0303c691faad8e0dd297c6d95d943662f620b07b6791d204",
+      "text_sha256": "af32842d6a097fe685a3ed4bb52031a2ab99c2dca9f33ebd0f50a4e07ef48c6a"
+    },
+    "16C Acts and practices of overseas recipients of personal information": {
+      "provision_key": "v3:cd7c20f55d62d69621d7fbe7b8ca398aa55c1f699f894d1c5b6ecc95c0d04a0b",
+      "text_sha256": "03b42e56dc6f2a725f5dfbe4148c5b04eef29e56d5b667b9376c02644ae655ab"
+    },
+    "12 Australian Privacy Principle 12\u2014access to personal information": {
+      "provision_key": "v3:235106d9ed8397a859657f28938c198373cd14080cb3749296b4279445d349d6",
+      "text_sha256": "6cad01e87c2ad6ac41ea689a2bb416887ffbfd4dfdd59c9ad2e08bdde220b90e"
+    },
+    "13 Australian Privacy Principle 13\u2014correction of personal information": {
+      "provision_key": "v3:44aa32d4942b586cb4c1b152b5e46f6acc01534bcda154b7e0217ccd26f90f7c",
+      "text_sha256": "f5c81a1efb5c39a79160cfc6b9b02d70d701f73170d2e2dc891646467f94cd59"
+    }
+  }
+}

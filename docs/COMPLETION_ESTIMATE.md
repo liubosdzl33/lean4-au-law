@@ -1464,3 +1464,29 @@ There is no defensible completion date for all Australian law yet. The
 models and structural coverage, and is not a complete national inventory.
 The campaign's segment rate does not measure accepted legal rules. The
 second GPU's rate is excluded until representative work is measured.
+
+## 19 December, 23:03 AEDT update
+
+The [new checkpoint](../reports/segment_campaign_estimate_20261219_230344_aedt.json)
+records 34,400 unreviewed drafts, 3,924 failed segments and 4,831 pending
+segments out of 43,155 across 44 pinned Commonwealth source versions.
+The [long-window comparison](../reports/completion_estimate_20261219_230344_aedt.json)
+measures about 343 first-pass segments per hour over 18.19 hours. At that
+rate the remaining first pass would take about 14.1 hours, reaching
+13:09 AEDT on 20 December if processing continues uninterrupted.
+
+The [recent comparison](../reports/completion_estimate_20261219_recent.json)
+measures about 452 segments per hour over 32 minutes and projects about
+10.7 hours, or 09:45 AEDT. This short window is less stable. Both estimates
+include failed attempts in throughput and exclude retries, legal review,
+Lean integration and new sources. Neither estimates completion of Australian
+law. The two proposed MacBooks have no measured throughput in these figures.
+
+To reproduce the long-window result, run
+
+```sh
+python3 -m tools.summarize_completion_estimate \
+  --baseline reports/segment_campaign_estimate_20261219_045232_aedt.json \
+  --current reports/segment_campaign_estimate_20261219_230344_aedt.json \
+  --output reports/completion_estimate_20261219_230344_aedt.json --check
+```

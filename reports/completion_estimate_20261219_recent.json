@@ -1,0 +1,31 @@
+{
+  "baseline_sha256": "b8022a818fa537d45577a912fdb3e8b7fbf3f8eef8175e40fede87d9a50fe065",
+  "current_sha256": "1736ac33d2c642315aa3fe603c2863e48773457b65fde80f9943d391612ba808",
+  "scope": "Pinned Commonwealth segment campaign only, not all Australian law.",
+  "observed_at_utc": "2026-12-19T12:03:44.479172+00:00",
+  "baseline_utc": "2026-12-19T11:31:52.156624+00:00",
+  "sources": 44,
+  "expected_segments": 43155,
+  "unreviewed": 34400,
+  "failed": 3924,
+  "pending": 4831,
+  "observed_hours": 0.5312007077777778,
+  "baseline_cohort_sources": 44,
+  "added_sources": [],
+  "net_new_successes": 197,
+  "net_new_failures": 43,
+  "segments_per_hour": 451.80662692264605,
+  "first_pass_hours_remaining": 10.692627580310187,
+  "first_pass_finish_utc": "2026-12-19T22:45:17.938461+00:00",
+  "full_formalisation_eta": null,
+  "limits": [
+    "Projection assumes the observed net rate continues with uninterrupted service.",
+    "Failed segments, retries, legal review and formalization are not included in the finish estimate.",
+    "The queue is not an inventory of all Australian law. Counts are source segments, not verified rules.",
+    "Rates use only source versions present in the baseline. Added sources contribute to remaining work.",
+    "Retries can change net success and failure counts; rates are approximate.",
+    "No measured national semantic review or formalisation rate is available.",
+    "A first-pass finish includes failed attempts and unreviewed drafts.",
+    "Additional GPU throughput is excluded until measured on representative work."
+  ]
+}

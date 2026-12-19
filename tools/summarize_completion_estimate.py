@@ -5,19 +5,12 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from tools.estimate_segment_campaign import estimate
+from tools.estimate_segment_campaign import estimate, read_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "reports/segment_campaign_estimate_20261219_045232_aedt.json"
 CURRENT = ROOT / "reports/segment_campaign_estimate_20261219_223152_aedt.json"
 OUTPUT = ROOT / "reports/completion_estimate_20261219.json"
-
-
-def read_snapshot(path):
-    data = json.loads(path.read_text())
-    if not isinstance(data.get("sources_detail"), list):
-        raise ValueError("snapshot lacks per-source checkpoint counts")
-    return {**data, "sources": data["sources_detail"]}
 
 
 def digest(path):

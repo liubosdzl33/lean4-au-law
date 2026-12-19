@@ -1,6 +1,9 @@
 import unittest
+import json
+from pathlib import Path
+import tempfile
 
-from tools.estimate_segment_campaign import estimate
+from tools.estimate_segment_campaign import estimate, read_snapshot
 
 
 def snapshot(hour, success, failed, segments=100):
@@ -12,6 +15,18 @@ def snapshot(hour, success, failed, segments=100):
 
 
 class EstimateTests(unittest.TestCase):
+    def test_reads_raw_and_saved_estimate_snapshots(self):
+        raw = snapshot(0, 10, 1)
+        saved = {**raw, "sources": 1, "sources_detail": raw["sources"]}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "snapshot.json"
+            for data in (raw, saved):
+                path.write_text(json.dumps(data))
+                self.assertEqual(read_snapshot(path)["sources"], raw["sources"])
+            path.write_text(json.dumps({"sources": 1}))
+            with self.assertRaises(ValueError):
+                read_snapshot(path)
+
     def test_first_pass_includes_failures_as_work_attempted(self):
         result = estimate(snapshot(0, 10, 1), snapshot(2, 28, 3))
         self.assertEqual(result["pending"], 69)

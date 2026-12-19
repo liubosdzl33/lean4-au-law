@@ -18,6 +18,17 @@ from tools.run_segment_campaign import (  # noqa: E402
 )
 
 
+def read_snapshot(path: Path) -> dict:
+    """Accept both raw snapshots and saved estimate reports."""
+    data = json.loads(path.read_text())
+    rows = data.get("sources")
+    if not isinstance(rows, list):
+        rows = data.get("sources_detail")
+    if not isinstance(rows, list):
+        raise ValueError("snapshot lacks per-source checkpoint counts")
+    return {**data, "sources": rows}
+
+
 def estimate(baseline: dict, current: dict) -> dict:
     """Measure the common cohort and include newly added sources in remaining work.
 
@@ -106,7 +117,7 @@ def main() -> None:
         row = activity(args.state_dir, source, "qwen3:8b", 6000)
         rows.append({**row, "segments": plan["segments"]})
     current = {"observed_at_utc": datetime.now(timezone.utc).isoformat(), "sources": rows}
-    report = estimate(json.loads(args.baseline.read_text()), current)
+    report = estimate(read_snapshot(args.baseline), current)
     report["settings"] = {"model": "qwen3:8b", "max_chars": 6000}
     report["sources_detail"] = rows
     result = json.dumps(report, indent=2) + "\n"

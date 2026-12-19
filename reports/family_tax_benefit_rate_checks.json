@@ -1,0 +1,7 @@
+{
+  "model_sha256": "e071e6ad6e1e2a470230e5ef5d5e60f5a51d8b7a50ee5c84e8e5d46402d1f264",
+  "pins_sha256": "ea99bf0ba5acc6d04ddae8680114a1c502eb8c94fb07a98a31bd7df63c429662",
+  "cases_sha256": "23b539c55be738839d08a1f5c3853f30aabdda95b8b16c8efa87a92c801727dc",
+  "cases": 723,
+  "limits": "Selected rate calculations at the pinned compilation. Other components and legal findings are supplied."
+}

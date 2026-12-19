@@ -1,0 +1,68 @@
+{
+  "source_key": "a-new-tax-system-family-assistance-act-1999",
+  "version_id": "C2026C00559",
+  "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+  "source_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
+  "schedule": "1",
+  "candidate_sha256": "a65c7ea201706242b6fbfc8bbc6948e8b0859211d21f0e6dd5a4a658731afa3f",
+  "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefitRates.lean",
+  "clauses": {
+    "1": {
+      "text_sha256": "bf27d08115dbca30ced67a3a8aceb6fba5c08c298a418cca56cf860177daa727"
+    },
+    "2": {
+      "text_sha256": "18b2a73810035cb2ba6a4bd3639f40e9c5c6a6073fed5de6bfce78a2bf552ca7"
+    },
+    "3": {
+      "text_sha256": "8fa4f18f035df5228ecd6497abcca2cfc253b34921f50ec2045a2b23d0b7d50f"
+    },
+    "4": {
+      "text_sha256": "a6b1df45e7ef48a569a3f88093d5f391e19f9373cc36062bf2f0e6173dda2c59"
+    },
+    "7": {
+      "text_sha256": "8e4267f7de25cebd9ccd312f0f4c425fde6b42491623654875bc351cacaad599"
+    },
+    "8": {
+      "text_sha256": "cff99f08e8cad6f3df31afe0baa35e91dc087bf9b0da2fa1b5c0c999f04784d7"
+    },
+    "9": {
+      "text_sha256": "6cbdbb89791978ea5d60f3fe34d0dfd2c68d55049163d792bb8e38f4583da694"
+    },
+    "10": {
+      "text_sha256": "092eb329e0cb77eb3763afe67ccca466a17b7ffe9f854700f7f2d8fcd4b75431"
+    },
+    "11": {
+      "text_sha256": "c7c408d4b5ba239212a92e55fd8dc23e4ee2f6ac4931621f50f96a2aba8285f9"
+    },
+    "25": {
+      "text_sha256": "7e0a5bb350571faba014358a944c4c956051110081670f13bff173f586a984d2"
+    },
+    "26": {
+      "text_sha256": "12af3f027402bd121b95b8ec2a0b862ba2b44789cfb320e0ef18f9c77757f21f"
+    },
+    "27": {
+      "text_sha256": "741e688fe8fcb306a8b673d722762cb1f8a47337af9d5526cc7b1172e715d5bd"
+    },
+    "28": {
+      "text_sha256": "953843318e8e6d9c2fb14b85baecbbeaccc8cec9fd5a22a712c0a41ccf626471"
+    },
+    "28B": {
+      "text_sha256": "cc5026fbb8749f0e66337eb939c5fc431494a5bd7842045309cb1e36f449d9fb"
+    },
+    "29": {
+      "text_sha256": "0af18e47323e7e26dfa9f6f4eb71695861b7b559619376b29adf951f7e3f7c09"
+    },
+    "30": {
+      "text_sha256": "91610f6673559aac0a42f553da76542349c7463fdd1d2451745c8795ee29dfad"
+    },
+    "31": {
+      "text_sha256": "09dd3154cad10fade7694891624c8b3e2419bbf3d5b819a8b30e39d27b3c8fa6"
+    },
+    "32": {
+      "text_sha256": "7d776b992407a963dff82580dc8b2dc4b397ce0f10fde3ae01774e6aeb4fa1c8"
+    },
+    "33": {
+      "text_sha256": "e05337da8dd924028cb2691c5b83d66febd4f5d6c3f1b9cde901cc9843e4e1a8"
+    }
+  }
+}

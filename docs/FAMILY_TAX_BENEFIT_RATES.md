@@ -1,0 +1,33 @@
+# Family Tax Benefit rates
+
+The [Lean model](../LeanAuLaw/Commonwealth/FamilyTaxBenefitRates.lean)
+checks selected calculations in Schedule 1 of the
+[Family Assistance Act](https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub).
+The [source pins](../data/family_tax_benefit_rates_source.json) identify
+compilation C2026C00559 and the extracted clauses.
+
+Clause 1 selects the Part A method using the presence of an FTB child,
+adjusted taxable income and receipt of a listed payment. The model includes
+the Part A method calculations, the clause 2 free area, the clause 28
+income reduction and the clause 28B Part B income bar.
+
+Clauses 7–11 and 26–27 cover selected child rates, maintenance and
+periodic-payment conditions, reductions and shared care. Clauses 29–33
+cover the general Part B route, standard rate, shared care and income
+reduction. The alternative Subdivision B route is left for separate calculation.
+
+Amounts are exact rational dollars using the figures printed in the pinned
+compilation. The caller supplies legal classifications, applicable days,
+shared care fractions, other rate components and reductions. The model
+does not establish entitlement, calculate every component or apply every
+subsequent adjustment. It does not automatically update indexed amounts.
+
+The [finite checks](../reports/family_tax_benefit_rate_checks.json) compare
+thresholds, rate paths, exceptions and selected amounts with independently
+generated rational cases.
+
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+python3 -m tools.verify_family_tax_benefit_rates
+python3 -m tools.check_family_tax_benefit_rates --check --verify-lean
+```

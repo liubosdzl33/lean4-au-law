@@ -65,6 +65,14 @@ cover clauses 87–90. The model separates continuation of a deduction
 authorisation from the exception protecting rights in specified proceedings.
 It also checks the parental-leave notice delay and waiver exclusions.
 
+## Family Tax Benefit rate checks
+
+The [rate checks](family_tax_benefit_rate_checks.json) distinguish Part A
+method selection, the Part B income bar and shared-care calculations.
+The model uses the pinned compilation's amounts and supplied legal findings.
+It does not establish entitlement or resolve all rate adjustments. No
+statutory contradiction is established by these checks.
+
 ## FOI secrecy and requester access
 
 The [section 38 checks](foi_secrecy_schedule_checks.json) cover the indexed

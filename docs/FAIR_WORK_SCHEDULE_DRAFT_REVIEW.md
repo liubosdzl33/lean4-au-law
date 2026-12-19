@@ -38,3 +38,13 @@ python3 -m tools.run_schedule_campaign --source fair-work-act-2009 \
   --output reports/fair_work_schedule_1_clause58_retry_probe.jsonl \
   --model qwen3:8b --check --verify-lean
 ```
+
+## Completed Schedule 3 drafting pass
+
+The [PC checkpoint](../reports/fair_work_schedule_3_clause_full_campaign.jsonl)
+contains 34 source-bound proposals, all of which pass the generated Lean
+syntax checks. The [usage summary](../reports/fair_work_schedule_3_clause_full_summary.json)
+records 37 calls and 8,579 generated tokens, including the earlier pilot.
+The [segment coverage](../reports/fair_work_schedule_3_clause_full_coverage.json)
+counts extracted segments. Each proposal covers one condition and remains
+unreviewed. A successful pass does not establish complete clause coverage.

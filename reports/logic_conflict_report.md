@@ -53,6 +53,11 @@ which the former Part is saved. It distinguishes contract timing and
 the Commission's discretionary variation power. It does not determine
 whether particular conduct meets the legal definition.
 
+The [agreement transition checks](fair_work_agreement_transition_checks.json)
+cover selected Schedule 1 clauses 64–71. Pending termination applications
+and prior notification or voting requests have distinct saving conditions.
+The checks use supplied proceeding status and do not decide agreement merits.
+
 ## FOI secrecy and requester access
 
 The [section 38 checks](foi_secrecy_schedule_checks.json) cover the indexed

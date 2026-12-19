@@ -1,6 +1,6 @@
 {
   "manifest_sha256": {
-    "data/manifest_northern_territory.json": "e13055374095e439b850928d1cd31777c161b0e9d8b91a0bb4045c05002ad969",
+    "data/manifest_northern_territory.json": "d3ec4e0837b1eb9639f510064d08e6a3f2db29f8bb33e56ca50a5dc96d03298d",
     "data/manifest_queensland.json": "421493735eede62a8a5e56ccc5a0909876dbc7e0ac6dd38d0968b2912c2d337c",
     "data/manifest_tasmania.json": "80107ce46ebcce517311e23aa18310febe9354c0c6d4d000c8870e1183f36ece",
     "data/manifest_western_australia.json": "531ef3c420b4bf8c67c7afeb15445e668c3c9c968a95bd60d041229ade96001a",
@@ -23,6 +23,14 @@
       "heading_candidates": 697,
       "lean_module": "LeanAuLaw/StateGenerated/Structure/NtCriminalCode.lean",
       "lean_sha256": "5e5d1ac214029c6102aad6d98cfc1438df187cdc94f0d79b09bac5d5560ca559"
+    },
+    {
+      "source_key": "nt-evidence-national-uniform-legislation-act-2011",
+      "version_id": "REPE033",
+      "source_sha256": "838c9119f357c46d3140e10b1756d7d240a81a1cfc2b11a3054ba07617725383",
+      "heading_candidates": 240,
+      "lean_module": "LeanAuLaw/StateGenerated/Structure/NtEvidence.lean",
+      "lean_sha256": "1bc31508a82337dc5067c90cd225b6a40a6ae1ed2c46b3899669500bd25b52c1"
     },
     {
       "source_key": "nt-residential-tenancies-act-1999",
@@ -81,6 +89,6 @@
       "lean_sha256": "06f470e8e8bc5b06b3f11e465a158c71c21bd3bb60263375c3d99ee7e920abf2"
     }
   ],
-  "heading_candidates": 3095,
+  "heading_candidates": 3335,
   "limits": "Section heading candidates only. Schedules are excluded except NT Criminal Code Schedule I. Legal rules are excluded."
 }

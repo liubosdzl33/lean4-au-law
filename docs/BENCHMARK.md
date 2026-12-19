@@ -342,3 +342,16 @@ python3 -m tools.benchmark_matched_ollama --model qwen3:8b --output /tmp/qwen-ma
 python3 -m tools.compare_matched_benchmarks --ollama /tmp/qwen-matched.json --output /tmp/matched-comparison.json
 python3 -m tools.compare_matched_benchmarks --check
 ```
+
+## 20 December verification
+
+The [fresh ten-source audit](../reports/ten_source_evidence_20261220.json)
+rechecked the cached source bytes and excerpt hashes, built Lean and audited
+75,003 public theorem declarations. Both build checks passed and the audit
+found no missing generated definitions. The corrected axiom checker tracks
+nested namespaces and runs in bounded batches.
+
+The [prompt-matched comparison](../reports/matched_ollama_luna_comparison.json)
+contains the separate measured Ollama, Strata and Luna runs. The fresh audit
+rechecks saved evidence without rerunning inference. Model responses still
+require legal review.

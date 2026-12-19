@@ -1,0 +1,17 @@
+{
+  "model_sha256": "7088d5e84db4fa316c7c4411eb2daeec4279315cea6bdca7a08a399d5a91be7d",
+  "pins_sha256": "32044732b20bcb2d36aa567f56e074e2a90b0f0bbafeb944f411c91e767c49e0",
+  "cases_sha256": "be9cd57612ff30155aa1589eb4f4c39fe78fcff14e7fb8a65d7e52f43dd86670",
+  "counts": {
+    "default_admission": 4,
+    "admissibility_proof": 4,
+    "mandatory_137": 8,
+    "mandatory_138": 4,
+    "discretion_135": 2,
+    "discretion_136": 2,
+    "proof_standards": 6,
+    "selected_admission_interactions": 256
+  },
+  "total": 286,
+  "limits": "Finite comparisons use supplied relevance, balancing and discretionary decisions. Other admissibility routes and exclusions remain external."
+}

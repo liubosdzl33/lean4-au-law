@@ -17,7 +17,8 @@ HEADINGS = {"5": "Innocence", "22": "Exclusion of regulatory offences",
             "23": "Effect of authorization, justification or excuse",
             "24": "Authorization, justification or excuse of event",
             "31": "Unwilled act etc. and accident", "32": "Mistake of fact",
-            "38": "Age of criminal responsibility"}
+            "33": "Sudden and extraordinary emergency", "38": "Age of criminal responsibility",
+            "38A": "Child 10 years of age or older but under 14 years of age"}
 
 
 def section_texts(payload):

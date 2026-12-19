@@ -1,0 +1,18 @@
+{
+  "source_key": "nt-evidence-national-uniform-legislation-act-2011",
+  "version_id": "REPE033",
+  "source_sha256": "838c9119f357c46d3140e10b1756d7d240a81a1cfc2b11a3054ba07617725383",
+  "model_path": "LeanAuLaw/NorthernTerritory/EvidenceAct2011.lean",
+  "extractor": "nt-evidence-pdftotext-layout-v1",
+  "sections": {
+    "55": "292acc0a22e5808ff6a92eb63509cfb7b43afc25398e2cf958cadafa819719be",
+    "56": "18c84647f01f2da1d8788adf6e1bb6dd4827fa4113f2c5e95c8a5bd8f1a0d316",
+    "135": "fb01d9c3a1027c909b9f59bf83f8dbfe38c0e423b87120a1076a236f6cd600b4",
+    "136": "9375d3a30cf2f7a44a0408edbfc7a0315eee90210475bafcce56735f845ba9fd",
+    "137": "dd947a8d2ea9d4bedd4b30ae1dd24ac498a10cc7394638cae5f3ae3c50da9a4d",
+    "138": "1683c96f8c2b0fa4228d99cf78837853b30ec2c3aca3506da437c32246ee22dd",
+    "140": "62b33faacf684f8ca313ede89d52e85b0c68f4bc74e4ecea16e76a01bebd422b",
+    "141": "fff5d847ebadcdc4c4cf8fdd90f09bdbbcaba9a2fd911f0e12362ba390319f3f",
+    "142": "9c9daf337d9b0506c7f1c0031f0d66a487d03c7f9fd06ee19c4e2b11aa844077"
+  }
+}

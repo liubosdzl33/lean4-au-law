@@ -1,7 +1,7 @@
 # State and territory source structure
 
-The [source report](../reports/layout_structural_corpus.json) records 3,095
-section heading candidates across nine pinned Acts in Queensland, the Northern
+The [source report](../reports/layout_structural_corpus.json) records 3,335
+section heading candidates across ten pinned Acts in Queensland, the Northern
 Territory, Tasmania, Victoria and Western Australia. The [Lean index](../LeanAuLaw/StateStructuralCorpus.lean)
 imports the generated records. Each record carries a source fingerprint and
 section locator. The [law index](../data/law_index.json) links selected legal
@@ -32,11 +32,20 @@ do not establish the legal classifications.
 
 The [NT Criminal Code model](../LeanAuLaw/NorthernTerritory/CriminalCodeAct1983.lean)
 covers selected presumption, applicability, authorization, mistake and age
-rules. The [source pins](../data/nt_criminal_code_source.json) bind seven
+rules, including emergency and child knowledge conditions. The
+[source pins](../data/nt_criminal_code_source.json) bind nine
 Schedule I sections to reprint REPC038. The [interaction report](../reports/nt_criminal_code_checks.json)
-records 101 finite checks. Legal findings and the applicability of other
+records 441 finite checks, including 256 selected guilt-condition interactions.
+Legal findings and the applicability of other
 provisions remain external inputs. The [official register](https://legislation.nt.gov.au/en/Legislation/CRIMINAL-CODE-ACT-1983)
 identifies the source reprint.
+
+The [NT Evidence Act model](../LeanAuLaw/NorthernTerritory/EvidenceAct2011.lean)
+covers selected relevance, exclusion and proof-standard rules. Its
+[source pins](../data/nt_evidence_source.json) bind nine sections to REPE033.
+The [286 finite checks](../reports/nt_evidence_checks.json) distinguish
+discretionary powers from mandatory exclusions. The [official register](https://legislation.nt.gov.au/en/Legislation/EVIDENCE-NATIONAL-UNIFORM-LEGISLATION-ACT-2011)
+identifies the reprint. Section 138 is modeled only for subsection (1).
 
 ## Reproduce
 
@@ -49,6 +58,8 @@ python3 tools/verify_nt_residential_tenancies.py --download --check-current
 python3 tools/check_nt_residential_tenancies.py --check
 python3 -m tools.verify_nt_criminal_code --download --check-current
 python3 -m tools.check_nt_criminal_code --check
+python3 -m tools.verify_nt_evidence --download --check-current
+python3 -m tools.check_nt_evidence --check
 ```
 
 Add `--download` to fetch missing PDFs from the recorded publishers. The

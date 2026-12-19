@@ -25,7 +25,9 @@ def cases():
         counts[kind] = counts.get(kind, 0) + 1
         tactic = ("by simp [presumedInnocent, generalPartApplies, authorizationRulesApply, "
                   "section38Applies, notGuiltyUnder23, eventGround, excusedUnder31, "
-                  "mistakeLimitsResponsibility, noResponsibilityUnder38]")
+                  "mistakeLimitsResponsibility, noResponsibilityUnder38, "
+                  "emergencyExcusesActOrOmission, emergencyExcusesResult, "
+                  "meetsSection38ACondition, section38AAgeBand, selectedGuiltConditions]")
         lines.append(f"example : {'' if expected else '¬ '}({expression}) := {tactic}")
     for accused, proved in product((False, True), repeat=2):
         add("presumption", f"presumedInnocent {b(accused)} {b(proved)}", accused and not proved)
@@ -49,8 +51,32 @@ def cases():
     for applies, honest, reasonable, mistaken, greater in product((False, True), repeat=5):
         add("mistake_limit", "mistakeLimitsResponsibility " + " ".join(map(b, (applies, honest, reasonable, mistaken, greater))),
             applies and honest and reasonable and mistaken and greater)
+    for applies, not_displaced, sudden, extraordinary, ordinary in product((False, True), repeat=5):
+        add("emergency_act", "emergencyExcusesActOrOmission " +
+            " ".join(map(b, (applies, not_displaced, sudden, extraordinary, ordinary))),
+            applies and not_displaced and sudden and extraordinary and ordinary)
+    for act, result in product((False, True), repeat=2):
+        add("emergency_result", f"emergencyExcusesResult {b(act)} {b(result)}", act and result)
     for age in range(21):
         add("age_boundary", f"noResponsibilityUnder38 {age}", age < 10)
+    for age, applies, knows, proved in product((0, 9, 10, 13, 14, 18), (False, True),
+                                                (False, True), (False, True)):
+        add("child_knowledge", f"meetsSection38ACondition {b(applies)} {age} {b(knows)} {b(proved)}",
+            not (applies and 10 <= age < 14) or (knows and proved))
+    for age in (9, 10, 13, 14):
+        for proved, bar23, bar31, emergency, knows, knowledge_proved in product((False, True), repeat=6):
+            facts = ("({ contraryProved := " + b(proved) +
+                     ", section23Applies := " + b(bar23) +
+                     ", constitutingActOmissionOrEvent := True, authorizedJustifiedOrExcused := True" +
+                     ", responsibility31 := { sectionApplies := " + b(bar31) +
+                     ", intended := False, foreseenAsPossible := False, ordinarySimilarlyCircumstancedWouldProceed := False }" +
+                     ", emergencyExcuse := " + b(emergency) +
+                     ", section38Applies := True, section38AApplies := True, ageYears := " + str(age) +
+                     ", knowsWrong := " + b(knows) + ", prosecutionProvedKnowledge := " + b(knowledge_proved) +
+                     " } : GuiltCheckFacts)")
+            expected = (proved and not bar23 and not bar31 and not emergency and age >= 10 and
+                        (not 10 <= age < 14 or (knows and knowledge_proved)))
+            add("selected_guilt_interactions", "selectedGuiltConditions " + facts, expected)
     return "\n".join(lines) + "\n", counts
 
 

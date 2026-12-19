@@ -20,6 +20,36 @@ interpretations when adding rules.
 python3 tools/check_rule_conflicts.py --check
 ```
 
+## Northern Territory criminal responsibility
+
+The [NT Criminal Code interaction report](../reports/nt_criminal_code_checks.json)
+records 441 passing finite comparisons, including 256 combinations of selected
+guilt conditions. The modeled conditions exclude guilt when section 23 or 31
+provides a bar, when the modeled emergency excuse applies, or when section 38
+excludes responsibility. Section 38A adds a knowledge and prosecution-proof
+condition for the applicable age band. Lean also proves these exclusions for
+arbitrary supplied facts.
+
+No unexpected conflict appeared in these encoded scenarios. The checks assume
+the supplied applicability and factual findings, including any emergency
+excuse. They do not decide guilt, interpret all offences or establish that
+the legislation is free of conflicts. Reproduce after building Lean with
+`python3 -m tools.check_nt_criminal_code --check`.
+
+## Northern Territory evidence
+
+The [NT Evidence Act report](../reports/nt_evidence_checks.json) records 286
+finite comparisons. Its 256 combined admission cases distinguish an available
+discretion from a decision to refuse and from mandatory bars under sections
+137 and 138(1). Lean proves that either modeled mandatory bar excludes the
+selected admission conditions. Sections 140–142 use separately supplied
+findings for their proof standards.
+
+The checks found no unexpected overlap in these selected conditions. Other
+admissibility routes, statutory exceptions and judicial balancing require
+separate analysis. Reproduce with
+`python3 -m tools.check_nt_evidence --check` after building Lean.
+
 The [PDF continuation audit](../reports/pdf_continuations.json) records the
 recovered Governor-General Act section 4AA bindings. A configured check
 tests the shared qualification exclusion against the modeled death paths.

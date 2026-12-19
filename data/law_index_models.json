@@ -1,4 +1,5 @@
 {
+  "nt-evidence-national-uniform-legislation-act-2011": ["REPE033", "LeanAuLaw/NorthernTerritory/EvidenceAct2011.lean"],
   "nt-criminal-code-act-1983": ["REPC038", "LeanAuLaw/NorthernTerritory/CriminalCodeAct1983.lean"],
   "nt-interpretation-act-1978": ["REPI005", "LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean"],
   "nt-residential-tenancies-act-1999": ["REPR031", "LeanAuLaw/NorthernTerritory/ResidentialTenanciesAct1999.lean"],

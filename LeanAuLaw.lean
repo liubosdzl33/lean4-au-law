@@ -54,6 +54,7 @@ import LeanAuLaw.Tasmania.ActsInterpretation1931
 import LeanAuLaw.NorthernTerritory.InterpretationAct1978
 import LeanAuLaw.NorthernTerritory.ResidentialTenanciesAct1999
 import LeanAuLaw.NorthernTerritory.CriminalCodeAct1983
+import LeanAuLaw.NorthernTerritory.EvidenceAct2011
 import LeanAuLaw.WesternAustralia.CriminalCode1913
 
 import LeanAuLaw.Commonwealth.TaxIncomeAndDeductions

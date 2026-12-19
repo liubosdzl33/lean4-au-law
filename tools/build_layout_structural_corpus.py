@@ -28,6 +28,7 @@ MANIFESTS = ("data/manifest_northern_territory.json", "data/manifest_queensland.
 SOURCES = {
     "nt-interpretation-act-1978": "NtInterpretation",
     "nt-criminal-code-act-1983": "NtCriminalCode",
+    "nt-evidence-national-uniform-legislation-act-2011": "NtEvidence",
     "nt-residential-tenancies-act-1999": "NtResidentialTenancies",
     "qld-acts-interpretation-act-1954": "QldInterpretation",
     "qld-residential-tenancies-rooming-accommodation-act-2008": "QldResidentialTenancies",

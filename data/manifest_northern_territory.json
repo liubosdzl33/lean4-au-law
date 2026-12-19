@@ -66,9 +66,36 @@
         "Schedule I s 24",
         "Schedule I s 31",
         "Schedule I s 32",
-        "Schedule I s 38"
+        "Schedule I s 33",
+        "Schedule I s 38",
+        "Schedule I s 38A"
       ],
       "lean_module": "LeanAuLaw/NorthernTerritory/CriminalCodeAct1983.lean"
+    },
+    {
+      "key": "nt-evidence-national-uniform-legislation-act-2011",
+      "title": "Evidence (National Uniform Legislation) Act 2011",
+      "official_item_url": "https://legislation.nt.gov.au/en/Legislation/EVIDENCE-NATIONAL-UNIFORM-LEGISLATION-ACT-2011",
+      "version_id": "REPE033",
+      "version_date": "2026-07-01",
+      "status": "In Force",
+      "status_as_at_darwin": "2026-12-20",
+      "url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11803",
+      "sha256": "838c9119f357c46d3140e10b1756d7d240a81a1cfc2b11a3054ba07617725383",
+      "source_bytes": 750396,
+      "local_cache_path": "~/.cache/lean-au-law/sources/northern-territory/evidence-national-uniform-legislation-act-2011/REPE033.pdf",
+      "source_provisions": [
+        "55",
+        "56",
+        "135",
+        "136",
+        "137",
+        "138",
+        "140",
+        "141",
+        "142"
+      ],
+      "lean_module": "LeanAuLaw/NorthernTerritory/EvidenceAct2011.lean"
     }
   ]
 }

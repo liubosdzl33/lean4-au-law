@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "index_sha256": "d0499fbbfade0f4a1a20265eb7a15f2bfb396a382d425d073a29ca494744af00",
+  "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
   "supplementary_sha256": "8b7691a5fb4e38044187744a64df37b8883d8bff414d6a557b78984e8afab7d7",
-  "indexed_versions": 70,
+  "indexed_versions": 71,
   "supplementary_models": 101,
   "jurisdictions": [
     {
@@ -31,9 +31,9 @@
     },
     {
       "name": "Northern Territory",
-      "indexed_versions": 3,
+      "indexed_versions": 4,
       "stages": {
-        "selected model": 3
+        "selected model": 4
       }
     },
     {
@@ -665,6 +665,17 @@
       "official_url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11734",
       "manifest": "data/manifest_northern_territory.json",
       "model_path": "LeanAuLaw/NorthernTerritory/CriminalCodeAct1983.lean",
+      "supplementary_models": 0
+    },
+    {
+      "key": "nt-evidence-national-uniform-legislation-act-2011",
+      "version": "REPE033",
+      "title": "Evidence (National Uniform Legislation) Act 2011",
+      "jurisdiction": "Northern Territory",
+      "stage": "selected model",
+      "official_url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11803",
+      "manifest": "data/manifest_northern_territory.json",
+      "model_path": "LeanAuLaw/NorthernTerritory/EvidenceAct2011.lean",
       "supplementary_models": 0
     },
     {

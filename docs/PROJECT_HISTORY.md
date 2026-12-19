@@ -76,6 +76,10 @@ Version-specific deadline handling is documented in
 
 After a successful build, `python3 tools/audit_lean_axioms.py` checks public theorem dependencies for `sorry`,
 `native_decide`, and unapproved project axioms.
+The audit tracks nested namespaces and sections and checks declarations in
+bounded batches. Each batch must return one result per requested declaration.
+Use `--batch-size` to adjust the default of 5,000 and `--timeout` for the
+per-batch time limit in seconds.
 
 Reproduction commands and the current pilot boundary are in
 [`docs/REPRODUCE.md`](../docs/REPRODUCE.md) and

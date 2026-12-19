@@ -57,7 +57,7 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
         </a>)}
       {extras.map((model, index) => <a key={model.model_path}
         href={sourceHref(law.key, law.version, `extra-${index}`)}
-        title={model.label} aria-label={model.short_label === model.label ? model.label : model.short_label + ' — ' + model.label}
+        title={model.label} aria-label={compactModelLabel(model.short_label) === model.label ? model.label : compactModelLabel(model.short_label) + ' — ' + model.label}
         aria-current={kind === `extra-${index}` ? 'page' : undefined}>{compactModelLabel(model.short_label)}</a>)}
     </div>
     <div className="reader-filebar"><code>{path}</code><a className="text-link" href={repo + '/blob/main/' + path}>GitHub ↗</a></div>

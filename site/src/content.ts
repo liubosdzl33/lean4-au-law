@@ -29,7 +29,7 @@ export function additionalModels(key: string, version: string) {
   return supplementaryModels.filter(model => model.source_key === key && model.version_id === version);
 }
 
-// The surrounding law title supplies context in the source reader.
+// The source reader already shows the law title. Keep its tabs easy to scan.
 export function compactModelLabel(label: string): string {
   const labels: Record<string, string> = {
     'Acquisition timing': 'Timing',
@@ -45,6 +45,23 @@ export function compactModelLabel(label: string): string {
     'GST adjustments': 'Adjustments',
     'Tax documents': 'Documents',
     'Instrument powers': 'Instruments',
+    'Trust gains': 'Trusts',
+    'Education gifts': 'Gifts',
+    'Filing limits': 'Limits',
+    'New states': 'States',
+    'Related benefits': 'Benefits',
+    'Member approval': 'Approval',
+    'Related parties': 'Parties',
+    'Referral reform': 'Reform',
+    'Safety reports': 'Reports',
+    'Info follow-up': 'Enforcement',
+    'Defective actions': 'Actions',
+    'Supply offences': 'Supply',
+    'Price rules': 'Prices',
+    'Recovery scope': 'Scope',
+    'Warranty offence': 'Warranty',
+    'Notice defences': 'Defences',
+    'Court orders': 'Orders',
     'Rooming rules': 'Rules',
     'Rooming repairs': 'Repairs',
     'Rooming entry': 'Entry',

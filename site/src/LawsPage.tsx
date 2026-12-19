@@ -55,7 +55,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
             <a className="text-link" title={model.label} aria-label={'Lean — ' + model.label}
               href={sourceHref(law.key, law.version, `extra-${index}`)}>Lean →</a>
             <a className="supplementary-pins" href={repo + '/blob/main/' + model.source_pins}
-              aria-label={'Source pins for ' + model.label} title="Source pins">Source ↗</a>
+              aria-label={'Source pins for ' + model.label} title="Source pins">Pins ↗</a>
           </div>
         </li>)}</ul>
       </section>}

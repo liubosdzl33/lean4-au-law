@@ -137,6 +137,7 @@ try {
     .getByRole('link', { name: 'Acts Interpretation Act 1901' }).click();
   assert.equal(await page.locator('.supplementary-title').first().innerText(), 'Construction');
   assert.equal(await modelLink(page, 'Construction').innerText(), 'Lean →');
+  assert.equal(await page.getByRole('link', { name: 'Source pins for Acts construction defaults' }).innerText(), 'Pins ↗');
   const instrumentLink = await page.locator('.supplementary-models .text-link, .source-tabs a').and(page.getByRole('link', { name: /Acts instrument powers/ })).getAttribute('href');
   assert.match(instrumentLink, /file=extra-\d+/);
   await page.locator('.supplementary-models .text-link, .source-tabs a').and(page.getByRole('link', { name: /Acts construction defaults/ })).click();
@@ -483,6 +484,7 @@ try {
   await page.goto(base + '#/laws/family-law-act-1975%3AC2025C00341');
   await page.locator('.supplementary-models .text-link, .source-tabs a').and(page.getByRole('link', { name: /Filing limits/ })).click();
   await page.locator('.source-line').getByText(/def marriageRoute/).waitFor();
+  assert.equal(await page.locator('.source-tabs').getByRole('link', { name: /Filing limits/ }).innerText(), 'Limits');
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem waDoesNotUseMaintenanceGround');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem waDoesNotUseMaintenanceGround/).waitFor();

@@ -72,9 +72,11 @@ def discover(manifests: list[Path], keys: set[str] | None = None,
     return list(found.values())
 
 
-def checkpoint_path(state: Path, source: dict, model: str, max_chars: int) -> Path:
+def checkpoint_path(state: Path, source: dict, model: str, max_chars: int, worker=None) -> Path:
     key, version, digest = identity(source)
     settings = [VERSION, 5, TASK, model, max_chars, True]
+    if worker:
+        settings.append(worker)
     config_hash = sha256(json.dumps(settings, separators=(",", ":")).encode()).hexdigest()[:16]
     return state / config_hash / f"{key}.{version}.{digest}.jsonl"
 
@@ -100,7 +102,7 @@ def file_digest(path: Path) -> str:
     return h.hexdigest()
 
 
-def checkpoint_summary(path: Path, source: dict, model: str, max_chars: int) -> dict:
+def checkpoint_summary(path: Path, source: dict, model: str, max_chars: int, worker=None) -> dict:
     """Check the complete expected identity set before issuing a receipt."""
     provisions = load_provisions(source)
     expected = {s["id"]: s for p in provisions for s in make_segments(source, p, max_chars)}
@@ -113,6 +115,8 @@ def checkpoint_summary(path: Path, source: dict, model: str, max_chars: int) -> 
             required = {"version": VERSION, "extractor_version": 5, "source_key": source["key"],
                         "source_sha256": source["sha256"], "max_chars": max_chars, "model": model,
                         "task": TASK, "check_lean": True}
+            if worker:
+                required["worker"] = worker
             if config != required:
                 raise ValueError("checkpoint configuration differs")
             for line in handle:
@@ -161,8 +165,8 @@ def receipt_current(receipt: Path, checkpoint: Path, source: dict, model: str, m
 
 
 def process_source(manifest: Path, source: dict, state: Path, model: str, max_chars: int,
-                   max_new: int, retry_failed: bool) -> dict:
-    checkpoint = checkpoint_path(state, source, model, max_chars)
+                   max_new: int, retry_failed: bool, worker=None, idle_config=None) -> dict:
+    checkpoint = checkpoint_path(state, source, model, max_chars, worker)
     receipt = checkpoint.with_suffix(".receipt.json")
     current = receipt_current(receipt, checkpoint, source, model, max_chars)
     if current:
@@ -175,15 +179,18 @@ def process_source(manifest: Path, source: dict, state: Path, model: str, max_ch
     command = [sys.executable, str(ROOT / "tools/plan_source_segments.py"), "--manifest", str(manifest),
                "--source-key", source["key"], "--max-chars", str(max_chars), "--drafts", str(checkpoint),
                "--model", model, "--max-new", str(max_new), "--check-lean"]
+    if worker:
+        command.extend(["--backend", worker["backend"], "--api-base", worker["api_base"],
+                        "--idle-worker-config", str(idle_config)])
     if not current:
         subprocess.run(command, cwd=ROOT, check=True)
-    summary = checkpoint_summary(checkpoint, source, model, max_chars)
+    summary = checkpoint_summary(checkpoint, source, model, max_chars, worker)
     if summary["pending"] == 0 and summary["failed"] and (retry_failed or summary["retryable_failed"]):
         retry_command = [*command, "--retry-failed"]
         if not retry_failed:
             retry_command.extend(["--max-retry-rounds", "1"])
         subprocess.run(retry_command, cwd=ROOT, check=True)
-        summary = checkpoint_summary(checkpoint, source, model, max_chars)
+        summary = checkpoint_summary(checkpoint, source, model, max_chars, worker)
     if checkpoint.exists():
         stat = checkpoint.stat()
         atomic_write(receipt, {"source_key": source["key"], "source_version": source["version_id"],
@@ -193,28 +200,31 @@ def process_source(manifest: Path, source: dict, state: Path, model: str, max_ch
     return {"source": source["key"], **summary}
 
 
-def activity(state: Path, source: dict, model: str, max_chars: int) -> dict:
+def activity(state: Path, source: dict, model: str, max_chars: int, worker=None) -> dict:
     """Read recorded attempts without invoking the model or fetching sources."""
-    checkpoint = checkpoint_path(state, source, model, max_chars)
+    checkpoint = checkpoint_path(state, source, model, max_chars, worker)
     receipt = checkpoint.with_suffix(".receipt.json")
     result = {"source": source["key"], "version": source["version_id"],
               "status": "not_started", "unreviewed": 0, "failed": 0,
               "attempts": 0, "prompt_tokens": 0, "generated_tokens": 0,
-              "elapsed_ms": 0, "attempts_without_usage": 0}
+              "elapsed_ms": 0, "attempts_without_usage": 0,
+              "reused_unreviewed": 0, "reused_first_pass": 0}
     if not checkpoint.exists():
         return result
-    latest = {}
+    latest, bridges = {}, {}
     with checkpoint.open() as handle:
         config = json.loads(handle.readline())["config"]
         if (config.get("source_sha256") != source["sha256"] or config.get("model") != model
-                or config.get("max_chars") != max_chars):
+                or config.get("max_chars") != max_chars or config.get("worker") != worker):
             raise ValueError("checkpoint configuration differs")
         for line in handle:
             if not line.endswith("\n"):
                 result["incomplete_tail"] = True
                 break
             row = json.loads(line)
-            latest[row["segment"]["id"]] = row["status"]
+            sid = row["segment"]["id"]
+            latest[sid] = row["status"]
+            bridges[sid] = row.get("bridge_provenance")
             for attempt in row.get("attempts", []):
                 result["attempts"] += 1
                 usage = attempt.get("usage") or {}
@@ -224,7 +234,10 @@ def activity(state: Path, source: dict, model: str, max_chars: int) -> dict:
                 result["attempts_without_usage"] += int(not usage)
     result["elapsed_ms"] = round(result["elapsed_ms"], 2)
     result.update(status="in_progress", unreviewed=sum(x == "unreviewed" for x in latest.values()),
-                  failed=sum(x == "failed" for x in latest.values()))
+                  failed=sum(x == "failed" for x in latest.values()),
+                  reused_unreviewed=sum(bool(bridges[s]) and latest[s] == "unreviewed" for s in latest),
+                  reused_first_pass=sum(bool(bridges[s]) and bridges[s].get("previous_status") is None
+                                        and latest[s] == "unreviewed" for s in latest))
     if receipt_current(receipt, checkpoint, source, model, max_chars):
         result["status"] = json.loads(receipt.read_text())["summary"]["status"]
         result["segments_expected"] = json.loads(receipt.read_text())["summary"]["segments_expected"]
@@ -240,6 +253,9 @@ def main() -> int:
     parser.add_argument("--state-dir", type=Path, default=Path(os.environ.get(
         "XDG_STATE_HOME", str(Path.home() / ".local/state"))) / "lean-au-law/segment-campaign")
     parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--backend", choices=("ollama", "splash"), default="ollama")
+    parser.add_argument("--api-base")
+    parser.add_argument("--idle-worker-config", type=Path)
     parser.add_argument("--max-chars", type=int, default=6000)
     parser.add_argument("--max-new", type=int, default=100, help="maximum new segments per source per pass")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed segments once during this pass")
@@ -248,6 +264,15 @@ def main() -> int:
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--status", action="store_true", help="read checkpoint usage without model calls")
     args = parser.parse_args()
+    worker = None
+    if args.backend == "splash":
+        if not args.api_base or not args.idle_worker_config or not args.idle_worker_config.is_file():
+            parser.error("Splash campaign requires --api-base and an existing --idle-worker-config")
+        from tools.worker_http import endpoint
+        endpoint(args.api_base)
+        worker = {"backend": args.backend, "api_base": args.api_base}
+    elif args.api_base or args.idle_worker_config:
+        parser.error("worker options require --backend splash")
     if not 100 <= args.max_chars <= 12000 or args.max_new < 1 or args.poll_seconds < 30:
         parser.error("invalid character, segment or polling limit")
     if args.watch and args.retry_failed:
@@ -263,7 +288,7 @@ def main() -> int:
         for error in manifest_errors:
             print(f"Manifest rejected: {error}", file=sys.stderr, flush=True)
         if args.status:
-            rows = [activity(args.state_dir.resolve(), source, args.model, args.max_chars) for _, source in jobs]
+            rows = [activity(args.state_dir.resolve(), source, args.model, args.max_chars, worker) for _, source in jobs]
             print(json.dumps({"sources": rows, "limits": "Draft counts do not establish legal coverage."}, indent=2))
             return 0
         if args.list:
@@ -275,7 +300,8 @@ def main() -> int:
         for manifest, source in jobs:
             try:
                 result = process_source(manifest, source, args.state_dir.resolve(), args.model,
-                                        args.max_chars, args.max_new, args.retry_failed)
+                                        args.max_chars, args.max_new, args.retry_failed, worker,
+                                        args.idle_worker_config)
                 print(json.dumps(result), flush=True)
                 partial = partial or result["status"] == "partial"
             except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:

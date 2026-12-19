@@ -101,3 +101,23 @@ SSH worker configuration with `idle_seconds` before starting the command.
 The gate checks before each request. A running request may finish after input
 resumes. Direct HTTP alone cannot establish input idle time. The Mac is
 registered for discovery and has no automatic campaign assignment.
+
+## Run an idle-only campaign
+
+After configuring the fingerprint-verified SSH tunnel and storing the token,
+use its loopback port in the idle configuration and the API URL. The campaign
+checks the route and advertised model before drafting. Each worker uses its
+own checkpoint namespace. Choose a source not assigned to the primary and
+exclude it from the primary campaign before starting the secondary.
+
+```sh
+export LEAN_AU_LAW_WORKER_TOKEN_FILE="$HOME/.config/lean-au-law/jenks-m3max.token"
+python3 -m tools.run_segment_campaign --backend splash \
+  --api-base http://127.0.0.1:18383/v1 --model 'MODEL_ID' \
+  --idle-worker-config "$HOME/.config/lean-au-law/workers/jenks-m3max-ssh.json" \
+  --source-key SOURCE_KEY --max-new 20 --watch
+```
+
+Use `--status` with the same settings to inspect that worker's checkpoints.
+The SSH configuration must identify the same Mac and local port as the
+tunnel. Keep the tunnel running. Splash results remain unreviewed drafts.

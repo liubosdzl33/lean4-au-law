@@ -120,18 +120,25 @@ def check_lean(lean: str) -> dict:
 
 
 def draft_segment(source: dict, provision: dict, segment: dict, model: str,
-                  require_lean: bool) -> dict:
+                  require_lean: bool, backend: str = "ollama", api_base: str | None = None) -> dict:
     excerpt = provision["text"][segment["start"]:segment["end"]]
     attempts = []
     feedback = ""
-    lock = acquire_model_workload_lock()
+    if backend == "splash":
+        from tools.strata_api import acquire_lock
+        lock = acquire_lock(api_base)
+    else:
+        lock = acquire_model_workload_lock()
     try:
         for _ in range(3):
             try:
                 candidate, usage = request_candidate(
                     model, source, provision, "", excerpt, TASK, feedback,
-                    context_label=f"characters {segment['start']}–{segment['end']}")
+                    context_label=f"characters {segment['start']}–{segment['end']}",
+                    backend=backend, **({"api_base": api_base} if api_base else {}))
             except Exception as exc:
+                if backend == "splash":
+                    raise RuntimeError(f"Splash request failed ({type(exc).__name__}); checkpoint preserved") from exc
                 attempts.append({"error": f"{type(exc).__name__}: {exc}"})
                 break
             try:
@@ -167,11 +174,32 @@ def main() -> int:
     parser.add_argument("--provision-key", help="limit drafting to a stable provision key")
     parser.add_argument("--check-drafts", action="store_true", help="verify the checkpoint without generating drafts")
     parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--backend", choices=("ollama", "splash"), default="ollama")
+    parser.add_argument("--api-base", help="verified worker HTTP /v1 endpoint")
+    parser.add_argument("--idle-worker-config", type=Path, help="pinned SSH Mac idle configuration")
     parser.add_argument("--max-new", type=int, default=1)
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--max-retry-rounds", type=int, help="cap retries per failed segment")
     parser.add_argument("--check-lean", action="store_true")
     args = parser.parse_args()
+    if args.backend == "splash":
+        if not args.api_base or not args.idle_worker_config or not args.idle_worker_config.is_file():
+            parser.error("Splash drafting requires --api-base and an existing --idle-worker-config")
+        from tools.worker_http import endpoint
+        endpoint(args.api_base)
+        from tools.mac_idle_gate import validate_worker_route
+        try:
+            validate_worker_route(args.idle_worker_config, args.api_base)
+        except (OSError, ValueError, TypeError) as exc:
+            parser.error(str(exc))
+        os.environ["LEAN_AU_LAW_IDLE_WORKER_CONFIG"] = str(args.idle_worker_config.resolve())
+        if args.drafts and not args.check_drafts:
+            from tools.worker_http import request_json
+            models = request_json(args.api_base, "/models", timeout=20)["data"]
+            if args.model not in {item["id"] for item in models}:
+                parser.error("requested model is not advertised by the worker")
+    elif args.api_base or args.idle_worker_config:
+        parser.error("worker options require --backend splash")
     if (not 100 <= args.max_chars <= 12000 or args.max_new < 1
             or (args.max_retry_rounds is not None and args.max_retry_rounds < 1)):
         parser.error("invalid character or job limit")
@@ -209,6 +237,8 @@ def main() -> int:
         config = {"version": VERSION, "extractor_version": 5, "source_key": source["key"],
                   "source_sha256": source["sha256"], "max_chars": args.max_chars,
                   "model": args.model, "task": TASK, "check_lean": args.check_lean}
+        if args.backend != "ollama":
+            config["worker"] = {"backend": args.backend, "api_base": args.api_base}
         args.drafts.parent.mkdir(parents=True, exist_ok=True)
         with args.drafts.with_suffix(args.drafts.suffix + ".lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -251,7 +281,8 @@ def main() -> int:
                 if (previous and args.max_retry_rounds is not None
                         and previous.get("retry_round", 0) >= args.max_retry_rounds):
                     continue
-                result = draft_segment(source, by_key[seg["provision_key"]], seg, args.model, args.check_lean)
+                result = draft_segment(source, by_key[seg["provision_key"]], seg, args.model,
+                                       args.check_lean, args.backend, args.api_base)
                 if previous:
                     result["retry_round"] = previous.get("retry_round", 0) + 1
                     result["previous_attempts"] = previous.get("previous_attempts", []) + previous["attempts"]

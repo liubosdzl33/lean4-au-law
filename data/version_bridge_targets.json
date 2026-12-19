@@ -1,0 +1,16 @@
+{
+  "targets": [
+    {
+      "key": "corporations-act-2001",
+      "from": "C2026C00545",
+      "to": "C2026C00553",
+      "source_manifest": "data/campaign_manifests/corporations-act-2001-C2026C00553.json"
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "from": "C2026C00471",
+      "to": "C2026C00558",
+      "source_manifest": "data/campaign_manifests/income-tax-assessment-act-1997-C2026C00558.json"
+    }
+  ]
+}

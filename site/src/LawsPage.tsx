@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import laws from '../../data/law_index.json';
-import { additionalModels, compactModelLabel, docHref, draftBundle, repo, sourceHref } from './content';
+import { additionalModels, compactModelLabel, docHref, draftBundle, repo, sourceHref, versionBridge } from './content';
 
 const jurisdictions = [...new Set(laws.map(law => law.jurisdiction))];
 const statuses = [...new Set(laws.map(law => law.status))];
@@ -22,6 +22,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
     if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a className="text-link" href="#/laws">Laws</a></div>;
     const extras = additionalModels(law.key, law.version);
     const bundle = draftBundle(law.key, law.version);
+    const bridge = versionBridge(law.key, law.version);
     return <article className="page-width feature-page law-detail">
       <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span><a href="#/laws">Law index</a><span>/</span> Source record</div>
       <div className="eyebrow"><span className="pixel-dot"/> {law.jurisdiction} · SOURCE RECORD</div>
@@ -54,6 +55,14 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
         <div className="walk-links">
           <a className="text-link" href={repo + '/tree/main/' + bundle.bundle} target="_blank" rel="noreferrer">Browse drafts ↗</a>
           <a className="text-link" href={repo + '/blob/main/' + bundle.bundle + '/manifest.json'} target="_blank" rel="noreferrer">Bundle manifest ↗</a>
+        </div>
+      </section>}
+      {bridge && <section className="data-card supplementary-models">
+        <span className="overline">VERSION BRIDGE</span><h2>Reused drafts</h2>
+        <p>{bridge.reused_drafts.toLocaleString()} unreviewed drafts from identical extracted provision text in {bridge.origin}. Legal effect may change with context.</p>
+        <div className="walk-links">
+          <a className="text-link" href={repo + '/tree/main/' + bridge.bundle} target="_blank" rel="noreferrer">Browse bridge ↗</a>
+          <a className="text-link" href={repo + '/blob/main/' + bridge.bundle + '/manifest.json'} target="_blank" rel="noreferrer">Bridge manifest ↗</a>
         </div>
       </section>}
       {!!extras.length && <section className="data-card supplementary-models">
@@ -91,7 +100,8 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
         <td><strong><a href={'#/laws/' + encodeURIComponent(law.key + ':' + law.version)}>{law.title}</a></strong><small>{law.jurisdiction} · <a href={repo + "/blob/main/" + law.manifest}>Manifest</a></small></td>
         <td><a href={law.official_url} target="_blank" rel="noreferrer">{law.version} <span aria-label="opens in a new tab">↗</span></a></td>
         <td>{law.model_path ? <a href={'#/laws/' + encodeURIComponent(law.key + ':' + law.version)}>{law.status}</a> : <span className="muted">{law.status}</span>}
-          {draftBundle(law.key, law.version) && <small><a href={'#/laws/' + encodeURIComponent(law.key + ':' + law.version)}>Draft bundle</a></small>}</td>
+          {draftBundle(law.key, law.version) && <small><a href={'#/laws/' + encodeURIComponent(law.key + ':' + law.version)}>Draft bundle</a></small>}
+          {versionBridge(law.key, law.version) && <small><a href={'#/laws/' + encodeURIComponent(law.key + ':' + law.version)}>Reused drafts</a></small>}</td>
       </tr>)}</tbody>
     </table></div> : <p className="empty-laws">No versions match these filters. Try a different title or clear the filters.</p>}
     <div className="notice"><p>Some publisher links resolve to the current edition. Check the version and source hash in the linked manifest. Models cover selected provisions and may include assumptions. The NSW entry is provisional and its source bytes remain unverified. The separate federal inventory contains metadata only and is outside this index.</p></div>

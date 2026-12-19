@@ -32,6 +32,8 @@ def build(baseline=BASELINE, current=CURRENT):
         "added_sources": result["added_sources"],
         "net_new_successes": result["net_new_successes"],
         "net_new_failures": result["net_new_failures"],
+        **({"net_reused_first_pass": result["net_reused_first_pass"]}
+           if result["net_reused_first_pass"] else {}),
         "segments_per_hour": result["first_pass_segments_per_hour"],
         "first_pass_hours_remaining": result["estimated_first_pass_hours_remaining"],
         "first_pass_finish_utc": result["estimated_first_pass_finish_utc"],

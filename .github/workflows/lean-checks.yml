@@ -33,6 +33,8 @@ jobs:
           python3 -m tools.cache_pinned_sources --key criminal-code-act-1995
           python3 -m tools.cache_pinned_sources --key family-law-act-1975 --key migration-act-1958 --key national-disability-insurance-scheme-act-2013 --key social-security-act-1991
           python3 -m tools.cache_truth_table_sources
+          python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/corporations-act-2001-C2026C00553.json --key corporations-act-2001
+          python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/income-tax-assessment-act-1997-C2026C00558.json --key income-tax-assessment-act-1997
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/copyright-act-1968-C2026C00138.json --key copyright-act-1968
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json --key disability-discrimination-act-1992
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/privacy-act-1988-C2026C00555.json --key privacy-act-1988
@@ -1019,6 +1021,7 @@ jobs:
           python3 -m tools.report_bundle_inventory_coverage --check
           python3 -m tools.check_release_order_scopes --check --verify-lean
           python3 -m tools.check_ordinary_income_routes --check --verify-lean
+          python3 -m tools.build_version_bridges --check --verify-lean
       - name: Check Fair Work guaranteed earnings
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/fw_guarantee_*.json

@@ -55,6 +55,13 @@ class EstimateTests(unittest.TestCase):
         self.assertEqual(result["pending"], 107)
         self.assertEqual(result["added_sources"], [{"source": "new", "version": "v1"}])
 
+    def test_exact_text_reuse_does_not_inflate_model_rate(self):
+        current = snapshot(2, 58, 3)
+        current["sources"][0]["reused_first_pass"] = 30
+        result = estimate(snapshot(0, 10, 1), current)
+        self.assertEqual(result["net_reused_first_pass"], 30)
+        self.assertEqual(result["first_pass_segments_per_hour"], 10)
+
     def test_rejects_changed_segment_plan(self):
         with self.assertRaises(ValueError):
             estimate(snapshot(0, 10, 1), snapshot(2, 20, 1, segments=101))

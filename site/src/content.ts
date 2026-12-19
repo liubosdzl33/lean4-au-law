@@ -8,6 +8,7 @@ import laws from '../../data/law_index.json';
 import primaryBundles from '../../reports/truth_table_bundle_index.json';
 import additionalBundles from '../../reports/additional_truth_table_index.json';
 import matched from '../../reports/matched_ollama_luna_comparison.json';
+import bridges from '../../reports/version_bridges.json';
 
 export type Doc = (typeof documents)[number];
 export const docs = documents;
@@ -21,6 +22,10 @@ export { matched };
 export function draftBundle(key: string, version: string) {
   return [...primaryBundles.bundles, ...additionalBundles.bundles]
     .find(bundle => bundle.source === key && bundle.version === version);
+}
+
+export function versionBridge(key: string, version: string) {
+  return bridges.bridges.find(bridge => bridge.source === key && bridge.destination === version);
 }
 
 export function asset(path: string): string {

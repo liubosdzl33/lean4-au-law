@@ -1,0 +1,28 @@
+{
+  "targets_sha256": "601e74b862cb877abd5bcca0024b284e2a6e12206797b369850032db6422e4ac",
+  "bridges": [
+    {
+      "source": "corporations-act-2001",
+      "origin": "C2026C00545",
+      "destination": "C2026C00553",
+      "identical_provisions": 4289,
+      "new_provisions": 4424,
+      "reused_drafts": 3984,
+      "origin_drafts_not_reused": 88,
+      "manifest_sha256": "f60a13e186c489f6dcc9f22d5ceb022c19ed86e468385baa289bebf205c70fe4",
+      "bundle": "proposals/version-bridges/corporations-act-2001-C2026C00545-to-C2026C00553"
+    },
+    {
+      "source": "income-tax-assessment-act-1997",
+      "origin": "C2026C00471",
+      "destination": "C2026C00558",
+      "identical_provisions": 4644,
+      "new_provisions": 4653,
+      "reused_drafts": 4176,
+      "origin_drafts_not_reused": 44,
+      "manifest_sha256": "ee679ed2649e13a3ffcff024172a3b97ac6ff3cad1f48587f3014790a6eebe79",
+      "bundle": "proposals/version-bridges/income-tax-assessment-act-1997-C2026C00471-to-C2026C00558"
+    }
+  ],
+  "limits": "Reused drafts remain unreviewed. Exact provision text does not prove unchanged legal effect."
+}

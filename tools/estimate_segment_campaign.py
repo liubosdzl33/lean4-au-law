@@ -53,11 +53,14 @@ def estimate(baseline: dict, current: dict) -> dict:
     hours = (end - start).total_seconds() / 3600
     if hours <= 0:
         raise ValueError("baseline must precede current observation")
-    success = failure = total = 0
+    success = failure = total = reused = 0
     for key, row in after.items():
         counts = (row["unreviewed"], row["failed"], row["segments"])
         if any(type(n) is not int or n < 0 for n in counts) or sum(counts[:2]) > counts[2]:
             raise ValueError("invalid current checkpoint counts")
+        current_reused = row.get("reused_first_pass", 0)
+        if type(current_reused) is not int or not 0 <= current_reused <= row["unreviewed"]:
+            raise ValueError("invalid reused checkpoint count")
         total += row["segments"]
         if key in added:
             continue
@@ -75,7 +78,14 @@ def estimate(baseline: dict, current: dict) -> dict:
             raise ValueError("checkpoint counts regressed")
         if row["unreviewed"] + row["failed"] > row["segments"]:
             raise ValueError("checkpoint exceeds expected segment count")
-        success += ds
+        prior_reused = prior.get("reused_first_pass", 0)
+        if type(prior_reused) is not int or not 0 <= prior_reused <= prior["unreviewed"]:
+            raise ValueError("invalid baseline reused count")
+        new_reused = current_reused - prior_reused
+        if new_reused < 0 or ds + df < new_reused:
+            raise ValueError("reused checkpoint counts regressed or exceed completed work")
+        reused += new_reused
+        success += ds - new_reused
         failure += df
     completed = sum(r["unreviewed"] + r["failed"] for r in after.values())
     pending = total - completed
@@ -89,7 +99,7 @@ def estimate(baseline: dict, current: dict) -> dict:
         "unreviewed": sum(r["unreviewed"] for r in after.values()),
         "failed": sum(r["failed"] for r in after.values()), "pending": pending,
         "observation_hours": hours, "net_new_successes": success,
-        "net_new_failures": failure, "first_pass_segments_per_hour": rate,
+        "net_new_failures": failure, "net_reused_first_pass": reused, "first_pass_segments_per_hour": rate,
         "estimated_first_pass_hours_remaining": remaining_hours,
         "estimated_first_pass_finish_utc": (
             (end + timedelta(hours=remaining_hours)).isoformat() if remaining_hours is not None else None

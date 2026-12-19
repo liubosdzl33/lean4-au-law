@@ -144,3 +144,6 @@ and the legal classification of the inputs remain outside this check.
 python3 -m tools.check_all_draft_signatures
 python3 -m tools.report_bundle_inventory_coverage --check
 ```
+
+The [version bridge guide](VERSION_BRIDGES.md) describes exact-text reuse
+for newer compilations and the checkpoint import safeguards.

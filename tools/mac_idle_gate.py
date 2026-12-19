@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import time
+from urllib.parse import urlsplit
 
 from tools.ssh_gpu_tunnel import known_hosts_path, make_command
 
@@ -15,6 +16,15 @@ def idle_seconds_from_ioreg(text):
     if not values:
         raise ValueError("Mac did not report HIDIdleTime")
     return min(values)
+
+
+def validate_worker_route(config_path, api_base):
+    """Bind idle checks to the same Mac tunnel used for inference."""
+    config = json.loads(config_path.expanduser().read_text())
+    route = urlsplit(api_base)
+    if route.hostname != "127.0.0.1" or route.port != config.get("local_port"):
+        raise ValueError("idle worker configuration must match the loopback API tunnel")
+    return config
 
 
 def check_idle(config_path):

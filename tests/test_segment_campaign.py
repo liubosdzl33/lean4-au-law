@@ -21,6 +21,11 @@ class SegmentCampaignTests(unittest.TestCase):
             self.assertNotEqual(a, checkpoint_path(root, self.source, "model:b", 100))
             self.assertNotEqual(a, checkpoint_path(root, self.source, "model:a", 200))
             self.assertNotEqual(a, checkpoint_path(root, {**self.source, "sha256": "b" * 64}, "model:a", 100))
+            worker = {"backend": "splash", "api_base": "http://127.0.0.1:18383/v1"}
+            self.assertNotEqual(a, checkpoint_path(root, self.source, "model:a", 100, worker))
+            self.assertNotEqual(checkpoint_path(root, self.source, "model:a", 100, worker),
+                                checkpoint_path(root, self.source, "model:a", 100,
+                                                {**worker, "api_base": "http://127.0.0.1:18384/v1"}))
         with self.assertRaises(ValueError):
             identity({**self.source, "key": "../bad"})
 

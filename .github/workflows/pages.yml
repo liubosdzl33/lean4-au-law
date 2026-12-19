@@ -12,6 +12,7 @@ on:
       - 'reports/truth_table_bundle_index.json'
       - 'reports/additional_truth_table_index.json'
       - 'reports/matched_ollama_luna_comparison.json'
+      - 'reports/version_bridges.json'
       - 'reports/*.md'
       - 'data/law_index*.json'
       - 'data/*_source.json'

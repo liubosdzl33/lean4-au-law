@@ -513,6 +513,9 @@ try {
   assert.match(await page.getByRole('link', { name: 'Browse drafts' }).getAttribute('href'),
     /income-tax-assessment-act-1997-C2026C00471-truth-table/);
   assert.match(await page.getByRole('link', { name: 'Bundle manifest' }).getAttribute('href'), /manifest\.json$/);
+  await page.goto(base + '#/laws/' + encodeURIComponent('income-tax-assessment-act-1997:C2026C00558'));
+  await page.getByRole('heading', { name: 'Reused drafts' }).waitFor();
+  assert.match(await page.getByRole('link', { name: 'Browse bridge' }).getAttribute('href'), /C2026C00558/);
   await page.goto(base + '#/coverage');
   await page.getByRole('link', { name: 'Reviews' }).click();
   await page.getByRole('heading', { name: 'Draft review index' }).waitFor();

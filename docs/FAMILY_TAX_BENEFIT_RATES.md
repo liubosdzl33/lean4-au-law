@@ -31,3 +31,17 @@ export PATH="$HOME/.elan/bin:$PATH"
 python3 -m tools.verify_family_tax_benefit_rates
 python3 -m tools.check_family_tax_benefit_rates --check --verify-lean
 ```
+
+## Adjustment triggers
+
+The [adjustment model](../LeanAuLaw/Commonwealth/FamilyTaxBenefitAdjustments.lean)
+checks the historical energy-supplement cohort and disqualifying events in
+clause 6A, and the advance-repayment triggers in clauses 5 and 25A. It takes
+the operation of clauses 44 and 49 as supplied findings and does not calculate
+repayment amounts. [Source pins](../data/family_tax_benefit_adjustments_source.json)
+and [96 finite checks](../reports/family_tax_benefit_adjustment_checks.json)
+are available for review.
+
+```sh
+python3 -m tools.check_family_tax_benefit_adjustments --check --verify-lean
+```

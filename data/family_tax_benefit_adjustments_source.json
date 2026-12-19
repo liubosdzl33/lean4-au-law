@@ -1,0 +1,14 @@
+{
+  "source_key": "a-new-tax-system-family-assistance-act-1999",
+  "version_id": "C2026C00559",
+  "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+  "source_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
+  "schedule": "1",
+  "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefitAdjustments.lean",
+  "candidate_sha256": "a65c7ea201706242b6fbfc8bbc6948e8b0859211d21f0e6dd5a4a658731afa3f",
+  "clause_sha256": {
+    "5": "5a602cceac514e66c5257df5c607e76da16bc6d194b5671b200d97acdf521ed7",
+    "6A": "b971a312fef0d6ae094ad9d3333fe243aa3a2e517eca6ce8bf6d7399d68fb544",
+    "25A": "d847f8402197ffcdd18095551c53f6021f911f54224a74c94eed38479da322ee"
+  }
+}

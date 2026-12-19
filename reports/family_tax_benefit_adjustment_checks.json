@@ -1,0 +1,7 @@
+{
+  "model_sha256": "54e0c0d2c644d75c63502d575b977f4f202bb91306e0b583f9e820b5d0f7ab52",
+  "pins_sha256": "d32e5042bb79d6cfb5055aabed19022b060e504f5de20298aad17b7b4356056b",
+  "cases_sha256": "412c167ca75577ac51b5f78b5efbb3aa6e80a231cd11a12ab69c1adb9f7231af",
+  "cases": 96,
+  "limits": "Trigger and grandfathering checks only. Repayment amounts and discretionary findings are supplied separately."
+}

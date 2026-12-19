@@ -1187,6 +1187,7 @@ jobs:
           python3 -m tools.check_fair_work_entitlement_transitions --check --verify-lean
           python3 -m tools.verify_family_tax_benefit_rates
           python3 -m tools.check_family_tax_benefit_rates --check --verify-lean
+          python3 -m tools.check_family_tax_benefit_adjustments --check --verify-lean
           python3 -m tools.run_schedule_campaign --source fair-work-act-2009 --version C2026C00355 --schedule 3 --segmentation epub-clause --output reports/fair_work_schedule_3_clause_full_campaign.jsonl --backend strata --api-base http://127.0.0.1:18382/v1 --model qwen3.8-flash-next-gyro-gyro-s --check --verify-lean
           python3 -m tools.summarize_schedule_campaign reports/fair_work_schedule_3_clause_full_campaign.jsonl --output reports/fair_work_schedule_3_clause_full_summary.json --check
           python3 -m tools.report_schedule_coverage reports/fair_work_schedule_3_clause_full_campaign.jsonl --output reports/fair_work_schedule_3_clause_full_coverage.json --check

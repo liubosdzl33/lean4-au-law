@@ -5825,3 +5825,11 @@ the constraints admit bail or custody, and release from immigration detention
 violates section 183. Actual overlap and statutory definitions require review.
 The original draft signatures describe different events and do not establish
 a conflict between the Acts.
+
+## Family Tax Benefit adjustment triggers
+
+The [adjustment checks](family_tax_benefit_adjustment_checks.json) examine
+the energy-supplement grandfathering rule and advance-repayment triggers.
+A disqualifying historical event prevents restoration in the model. The
+repayment exceptions are supplied findings and amounts remain unmodeled.
+These checks establish no statutory contradiction.

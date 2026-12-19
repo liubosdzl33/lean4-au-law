@@ -51954,6 +51954,162 @@
       },
       "expect": "disjoint",
       "interpretation": "An earlier end attributable only to technical R&D risk is disregarded when R&D use is reasonably likely."
+    },
+    {
+      "id": "family-filing-special-consent-alone",
+      "variables": [
+        "within",
+        "leave",
+        "consent"
+      ],
+      "enabled": {
+        "var": "consent"
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "family_filing_revoked_gate",
+            "inputs": {
+              "withinLaterPeriod": {
+                "var": "within"
+              },
+              "leaveGranted": {
+                "var": "leave"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Consent alone does not meet the express time or leave alternatives in subsection 3A."
+    },
+    {
+      "id": "family-filing-special-routes-overlap",
+      "variables": [
+        "divorce",
+        "revoked",
+        "invalid",
+        "covered",
+        "excluded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_filing_revoked_scope",
+          "inputs": {
+            "divorceOrNullity": {
+              "var": "divorce"
+            },
+            "approval87Revoked": {
+              "var": "revoked"
+            },
+            "coveredProceedings": {
+              "var": "covered"
+            },
+            "excludedProceedings": {
+              "var": "excluded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_filing_invalid_scope",
+          "inputs": {
+            "divorceOrNullity": {
+              "var": "divorce"
+            },
+            "financialAgreementSetAsideOrInvalid": {
+              "var": "invalid"
+            },
+            "coveredProceedings": {
+              "var": "covered"
+            },
+            "excludedProceedings": {
+              "var": "excluded"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Both special routes can be supplied. Their interaction is flagged for review."
+    },
+    {
+      "id": "family-filing-consent-dismissal",
+      "variables": [
+        "within",
+        "consent",
+        "vitiated",
+        "miscarriage"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_filing_defacto_gate",
+          "inputs": {
+            "withinPeriod": {
+              "var": "within"
+            },
+            "bothConsent": {
+              "var": "consent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_filing_defacto_dismiss",
+          "inputs": {
+            "institutedByConsent": {
+              "var": "consent"
+            },
+            "vitiatedConsent": {
+              "var": "vitiated"
+            },
+            "miscarriage": {
+              "var": "miscarriage"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A time gate can pass while the court has a separate discretionary dismissal power."
+    },
+    {
+      "id": "family-filing-wa-maintenance-ground",
+      "variables": [
+        "hardship",
+        "maintenance",
+        "pension"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_filing_defacto_leave",
+          "inputs": {
+            "hardship": {
+              "var": "hardship"
+            },
+            "maintenance": {
+              "var": "maintenance"
+            },
+            "pensionDependentAtDeadline": {
+              "var": "pension"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "family_filing_wa_leave",
+            "inputs": {
+              "hardship": {
+                "var": "hardship"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The ordinary maintenance-specific ground does not supply the Part VIIIC hardship ground."
     }
   ]
 }

@@ -219008,6 +219008,518 @@
       "excerpt_sha256": "bd5ac866cc1061dfa5927adc28df506f7948a21bbe8b49492f6bb4f72730e391",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-110 Recalculating effective life / subsection (4)"
+    },
+    {
+      "id": "family_filing_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Application is the default mode of institution subject to prescribed exceptions.",
+      "boolean_inputs": [
+        "otherwisePrescribed"
+      ],
+      "formula": {
+        "not": {
+          "var": "otherwisePrescribed"
+        }
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (1)"
+    },
+    {
+      "id": "family_filing_divorce_party",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Either party or both jointly may institute divorce or nullity proceedings.",
+      "boolean_inputs": [
+        "eitherParty",
+        "jointBoth"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "eitherParty"
+          },
+          {
+            "var": "jointBoth"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (1A)"
+    },
+    {
+      "id": "family_filing_marriage_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The general time limit applies to the specified proceedings and excludes the listed proceedings.",
+      "boolean_inputs": [
+        "divorceOrNullity",
+        "coveredProceedings",
+        "excludedProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divorceOrNullity"
+          },
+          {
+            "var": "coveredProceedings"
+          },
+          {
+            "not": {
+              "var": "excludedProceedings"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3)"
+    },
+    {
+      "id": "family_filing_marriage_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within time, leave or both parties’ consent satisfies the general time gate.",
+      "boolean_inputs": [
+        "withinPeriod",
+        "leaveGranted",
+        "bothConsent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinPeriod"
+          },
+          {
+            "var": "leaveGranted"
+          },
+          {
+            "var": "bothConsent"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3)"
+    },
+    {
+      "id": "family_filing_marriage_consent_dismiss",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may dismiss where fraud, duress or unconscionable conduct affected consent and continuation would be a miscarriage.",
+      "boolean_inputs": [
+        "institutedByConsent",
+        "vitiatedConsent",
+        "miscarriage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "institutedByConsent"
+          },
+          {
+            "var": "vitiatedConsent"
+          },
+          {
+            "var": "miscarriage"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3AA)"
+    },
+    {
+      "id": "family_filing_revoked_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The revoked maintenance agreement route overrides subsection (3).",
+      "boolean_inputs": [
+        "divorceOrNullity",
+        "approval87Revoked",
+        "coveredProceedings",
+        "excludedProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divorceOrNullity"
+          },
+          {
+            "var": "approval87Revoked"
+          },
+          {
+            "var": "coveredProceedings"
+          },
+          {
+            "not": {
+              "var": "excludedProceedings"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3A)"
+    },
+    {
+      "id": "family_filing_revoked_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The later of the two dates starts the 12-month period; leave is an alternative.",
+      "boolean_inputs": [
+        "withinLaterPeriod",
+        "leaveGranted"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinLaterPeriod"
+          },
+          {
+            "var": "leaveGranted"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3A)"
+    },
+    {
+      "id": "family_filing_invalid_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The financial agreement route overrides subsection (3).",
+      "boolean_inputs": [
+        "divorceOrNullity",
+        "financialAgreementSetAsideOrInvalid",
+        "coveredProceedings",
+        "excludedProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divorceOrNullity"
+          },
+          {
+            "var": "financialAgreementSetAsideOrInvalid"
+          },
+          {
+            "var": "coveredProceedings"
+          },
+          {
+            "not": {
+              "var": "excludedProceedings"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3B)"
+    },
+    {
+      "id": "family_filing_invalid_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The later of the two dates starts the 12-month period; leave is an alternative.",
+      "boolean_inputs": [
+        "withinLaterPeriod",
+        "leaveGranted"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinLaterPeriod"
+          },
+          {
+            "var": "leaveGranted"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3B)"
+    },
+    {
+      "id": "family_filing_marriage_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsections (3) and (3A), hardship or the maintenance-specific condition is necessary for leave.",
+      "boolean_inputs": [
+        "hardship",
+        "maintenance",
+        "pensionDependentAtDeadline"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "hardship"
+          },
+          {
+            "and": [
+              {
+                "var": "maintenance"
+              },
+              {
+                "var": "pensionDependentAtDeadline"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (4)"
+    },
+    {
+      "id": "family_filing_defacto_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The standard period has a relationship-end or qualifying financial-agreement limb.",
+      "boolean_inputs": [
+        "withinTwoYears",
+        "withinQualifyingAgreementYear"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinTwoYears"
+          },
+          {
+            "var": "withinQualifyingAgreementYear"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (5)"
+    },
+    {
+      "id": "family_filing_defacto_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within time or both parties’ consent satisfies the ordinary de facto gate, subject to subsection (6).",
+      "boolean_inputs": [
+        "withinPeriod",
+        "bothConsent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinPeriod"
+          },
+          {
+            "var": "bothConsent"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (5)"
+    },
+    {
+      "id": "family_filing_defacto_dismiss",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may dismiss consent proceedings for the specified vitiation and miscarriage.",
+      "boolean_inputs": [
+        "institutedByConsent",
+        "vitiatedConsent",
+        "miscarriage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "institutedByConsent"
+          },
+          {
+            "var": "vitiatedConsent"
+          },
+          {
+            "var": "miscarriage"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (5A)"
+    },
+    {
+      "id": "family_filing_defacto_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may grant late leave on hardship or the maintenance-specific ground.",
+      "boolean_inputs": [
+        "hardship",
+        "maintenance",
+        "pensionDependentAtDeadline"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "hardship"
+          },
+          {
+            "and": [
+              {
+                "var": "maintenance"
+              },
+              {
+                "var": "pensionDependentAtDeadline"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (6)"
+    },
+    {
+      "id": "family_filing_wa_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Part VIIIC uses the relationship-end or qualifying Western Australian agreement limb.",
+      "boolean_inputs": [
+        "withinTwoYears",
+        "withinQualifyingWaAgreementYear"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinTwoYears"
+          },
+          {
+            "var": "withinQualifyingWaAgreementYear"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (7)"
+    },
+    {
+      "id": "family_filing_wa_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within time or both parties’ consent satisfies the Part VIIIC gate, subject to subsection (9).",
+      "boolean_inputs": [
+        "withinPeriod",
+        "bothConsent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinPeriod"
+          },
+          {
+            "var": "bothConsent"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (7)"
+    },
+    {
+      "id": "family_filing_wa_dismiss",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may dismiss for vitiated consent and miscarriage.",
+      "boolean_inputs": [
+        "institutedByConsent",
+        "vitiatedConsent",
+        "miscarriage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "institutedByConsent"
+          },
+          {
+            "var": "vitiatedConsent"
+          },
+          {
+            "var": "miscarriage"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (8)"
+    },
+    {
+      "id": "family_filing_wa_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Part VIIIC late leave requires hardship to the party or a child.",
+      "boolean_inputs": [
+        "hardship"
+      ],
+      "formula": {
+        "var": "hardship"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "44",
+      "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (9)"
     }
   ]
 }

@@ -1,0 +1,376 @@
+{
+  "config": {
+    "source_key": "family-law-act-1975",
+    "version_id": "C2025C00341",
+    "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+    "model": "qwen3:8b",
+    "jobs": {
+      "44_3AA": {
+        "task": "When may the court dismiss proceedings instituted by consent?",
+        "inputs": [
+          "instituted_by_consent",
+          "vitiated_consent",
+          "miscarriage"
+        ]
+      },
+      "44_4": {
+        "task": "What grounds are necessary for leave under subsections 3 or 3A?",
+        "inputs": [
+          "hardship",
+          "maintenance",
+          "pension_dependent_at_deadline"
+        ]
+      },
+      "44_5A": {
+        "task": "When may the court dismiss de facto proceedings instituted by consent?",
+        "inputs": [
+          "instituted_by_consent",
+          "vitiated_consent",
+          "miscarriage"
+        ]
+      },
+      "44_9": {
+        "task": "What ground permits late leave for Part VIIIC?",
+        "inputs": [
+          "hardship"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "44_3AA": {
+      "binding": {
+        "section": "44",
+        "focus": "3AA",
+        "start": 1530,
+        "end": 1856,
+        "sha256": "42149db689cf638037866d06b2a84a7a33d62ce9862acb1bbdb8a91a24fd8cc5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2749.79,
+            "prompt_sha256": "8b8bd5402775bf8de95c74dbe5ea77471546df7513a899d4982d0e13597e36eb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 344,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 132174350,
+            "input_vocabulary": [
+              "instituted_by_consent",
+              "vitiated_consent",
+              "miscarriage"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "court_dismiss_proceedings_instituted_by_consent",
+        "meaning": "true means the court may dismiss proceedings instituted by consent",
+        "inputs": [
+          "instituted_by_consent",
+          "vitiated_consent",
+          "miscarriage"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "instituted_by_consent",
+              "value": true
+            },
+            {
+              "input": "vitiated_consent",
+              "value": true
+            },
+            {
+              "input": "miscarriage",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the court's satisfaction process",
+          "does not model the nature of the fraud, duress or unconscionable conduct",
+          "does not model the definition of miscarriage of justice"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "instituted_by_consent"
+          },
+          {
+            "var": "vitiated_consent"
+          },
+          {
+            "var": "miscarriage"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 325,
+        "sha256": "1255f64beb0b250e5dd4fe04db928e2999091fbeb46cb1caf0bad9c4bdc0d507",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_court_dismiss_proceedings_instituted_by_consent (arg_instituted_by_consent arg_vitiated_consent arg_miscarriage : Bool) : Bool :=\n  (arg_instituted_by_consent && arg_vitiated_consent && arg_miscarriage)\ntheorem candidate_court_dismiss_proceedings_instituted_by_consent_has_true_case : candidate_court_dismiss_proceedings_instituted_by_consent true true true = true := by decide\ntheorem candidate_court_dismiss_proceedings_instituted_by_consent_has_false_case : candidate_court_dismiss_proceedings_instituted_by_consent false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "44_4": {
+      "binding": {
+        "section": "44",
+        "focus": "4",
+        "start": 4029,
+        "end": 4658,
+        "sha256": "ca261368a01ab84f9dc49a93222a7fa7c97340fad1a640371114a753d266b269"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3343.49,
+            "prompt_sha256": "e28c6a9f983710af4d3d70afd3050ddfa76e151d48f66c032b2e7546ff1db3ec",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 419,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 132750779,
+            "input_vocabulary": [
+              "hardship",
+              "maintenance",
+              "pension_dependent_at_deadline"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "leave_granted",
+        "meaning": "true means the court is satisfied that hardship would be caused to a party or child, or that the applicant would be unable to support themselves without an income tested pension, allowance or benefit",
+        "inputs": [
+          "hardship",
+          "maintenance",
+          "pension_dependent_at_deadline"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "hardship",
+              "value": true
+            },
+            {
+              "input": "maintenance",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "maintenance",
+              "value": true
+            },
+            {
+              "input": "pension_dependent_at_deadline",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the court's satisfaction or discretion",
+          "does not model the 'relevant marriage' or 'de facto relationships' context",
+          "does not model the 'period within which the proceedings could have been instituted'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "hardship"
+              },
+              {
+                "var": "maintenance"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "maintenance"
+              },
+              {
+                "var": "pension_dependent_at_deadline"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 578,
+        "sha256": "9986fd8b327522fab8bc5ead246c042eb9e9f58b0246b40a060e5220e43fd5c8",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_leave_granted (arg_hardship arg_maintenance arg_pension_dependent_at_deadline : Bool) : Bool :=\n  ((arg_hardship && arg_maintenance) || (arg_maintenance && arg_pension_dependent_at_deadline))\ntheorem candidate_leave_granted_has_true_case : candidate_leave_granted false true true = true := by decide\ntheorem candidate_leave_granted_has_false_case : candidate_leave_granted false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "44_5A": {
+      "binding": {
+        "section": "44",
+        "focus": "5A",
+        "start": 5199,
+        "end": 5555,
+        "sha256": "5274147b117c085ae29dec57ef46f869292a39a138596833dc359ea6e0489ae1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2186.04,
+            "prompt_sha256": "dd53c740babe6591e56767a8640961150cc0c9cb8e826df0f18857c3cfc30454",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 351,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 141408309,
+            "input_vocabulary": [
+              "instituted_by_consent",
+              "vitiated_consent",
+              "miscarriage"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "court_dismiss_de_facto_proceedings",
+        "meaning": "true means the court may dismiss de facto proceedings instituted by consent",
+        "inputs": [
+          "instituted_by_consent",
+          "vitiated_consent",
+          "miscarriage"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "instituted_by_consent",
+              "value": true
+            },
+            {
+              "input": "vitiated_consent",
+              "value": true
+            },
+            {
+              "input": "miscarriage",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the court's satisfaction process",
+          "does not model the nature of the de facto relationship",
+          "does not model the legal definition of fraud, duress, or unconscionable conduct"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "instituted_by_consent"
+          },
+          {
+            "var": "vitiated_consent"
+          },
+          {
+            "var": "miscarriage"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 355,
+        "sha256": "912f05c917c2b6813ef521c1158b765b8a5ddaa2217225375d3eea79497204bc",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_court_dismiss_de_facto_proceedings (arg_instituted_by_consent arg_vitiated_consent arg_miscarriage : Bool) : Bool :=\n  (arg_instituted_by_consent && arg_vitiated_consent && arg_miscarriage)\ntheorem candidate_court_dismiss_de_facto_proceedings_has_true_case : candidate_court_dismiss_de_facto_proceedings true true true = true := by decide\ntheorem candidate_court_dismiss_de_facto_proceedings_has_false_case : candidate_court_dismiss_de_facto_proceedings false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "44_9": {
+      "binding": {
+        "section": "44",
+        "focus": "9",
+        "start": 6981,
+        "end": 7185,
+        "sha256": "1cfb77a4613e3680b1fb338cafa308f1d904eabd928c4eb3c2ab8f602ce33a0f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1061.24,
+            "prompt_sha256": "ebe3588348ea92f5ec6ef435ec547daaa125c274c99cc3437cf1311b29922912",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 308,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 87,
+            "load_duration_ns": 129010216,
+            "input_vocabulary": [
+              "hardship"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "hardship",
+        "meaning": "hardship means a situation where granting leave would cause significant disadvantage or harm to the party or a child",
+        "inputs": [
+          "hardship"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "hardship",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the text does not model the court's satisfaction process or the nature of the hardship"
+        ]
+      },
+      "formula": {
+        "var": "hardship"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 204,
+        "sha256": "1cfb77a4613e3680b1fb338cafa308f1d904eabd928c4eb3c2ab8f602ce33a0f",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_hardship (arg_hardship : Bool) : Bool :=\n  arg_hardship\ntheorem candidate_hardship_has_true_case : candidate_hardship true = true := by decide\ntheorem candidate_hardship_has_false_case : candidate_hardship false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

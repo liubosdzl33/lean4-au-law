@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "8c786a8c1669b904f565d9560e4fa63bb1f01b4c4d0ce0d8b879134d50a03a7a",
+  "scenarios_sha256": "80e03202f2a5a06a154bfa5a6a012ed011d23948b9e28c83a9d5a9a193db895e",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -31640,6 +31640,133 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "40-105",
           "sha256": "0629c824a3af3f7fbc463eb0d72f355ea416dc4aa054d1e054abecdc0e4535bb"
+        }
+      ]
+    },
+    {
+      "id": "family-filing-special-consent-alone",
+      "interpretation": "Consent alone does not meet the express time or leave alternatives in subsection 3A.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "within": false,
+          "leave": false,
+          "consent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_filing_revoked_gate",
+          "source_key": "family-law-act-1975",
+          "provision": "44",
+          "sha256": "52c538dea65329722caf0ca32c0192ef5253521bf86a030385991090d839be02"
+        }
+      ]
+    },
+    {
+      "id": "family-filing-special-routes-overlap",
+      "interpretation": "Both special routes can be supplied. Their interaction is flagged for review.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "divorce": true,
+          "revoked": true,
+          "invalid": true,
+          "covered": true,
+          "excluded": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_filing_invalid_scope",
+          "source_key": "family-law-act-1975",
+          "provision": "44",
+          "sha256": "b614166494fd72f632c0073354705ec0e5e40adfd31e0eaab9e8f8a6597291dd"
+        },
+        {
+          "id": "family_filing_revoked_scope",
+          "source_key": "family-law-act-1975",
+          "provision": "44",
+          "sha256": "38640435a48f93cd56c80ab8a44fcb56b1b440bd7db354c50e77bbc18da85790"
+        }
+      ]
+    },
+    {
+      "id": "family-filing-consent-dismissal",
+      "interpretation": "A time gate can pass while the court has a separate discretionary dismissal power.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 12,
+      "barred": 2,
+      "overlap": 2,
+      "witnesses": [
+        {
+          "within": false,
+          "consent": true,
+          "vitiated": true,
+          "miscarriage": true
+        },
+        {
+          "within": true,
+          "consent": true,
+          "vitiated": true,
+          "miscarriage": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_filing_defacto_dismiss",
+          "source_key": "family-law-act-1975",
+          "provision": "44",
+          "sha256": "2762b4a29e2d133b189c8749dc89e73eb56d2e8ed20a71551811491278a0deb1"
+        },
+        {
+          "id": "family_filing_defacto_gate",
+          "source_key": "family-law-act-1975",
+          "provision": "44",
+          "sha256": "f3de02d594efc2798bde582177f6c9b78633f6606b8676a095df8545db06c7da"
+        }
+      ]
+    },
+    {
+      "id": "family-filing-wa-maintenance-ground",
+      "interpretation": "The ordinary maintenance-specific ground does not supply the Part VIIIC hardship ground.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "hardship": false,
+          "maintenance": true,
+          "pension": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_filing_defacto_leave",
+          "source_key": "family-law-act-1975",
+          "provision": "44",
+          "sha256": "5c6b92325ec03c6f305859043b9af8b94d21ed4a58a05561c52be6b1d1a161be"
+        },
+        {
+          "id": "family_filing_wa_leave",
+          "source_key": "family-law-act-1975",
+          "provision": "44",
+          "sha256": "08383260a79cc52488d9c9b23526ad38e8ad7025f0daf26ae44103338497aec4"
         }
       ]
     }

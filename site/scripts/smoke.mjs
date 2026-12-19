@@ -453,6 +453,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem mining_has_no_general_mandate');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem mining_has_no_general_mandate/).waitFor();
+  await page.goto(base + '#/laws/family-law-act-1975%3AC2025C00341');
+  await page.getByRole('link', { name: /Filing limits/ }).click();
+  await page.locator('.source-line').getByText(/def marriageRoute/).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem waDoesNotUseMaintenanceGround');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem waDoesNotUseMaintenanceGround/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

@@ -5335,6 +5335,357 @@ theorem family_property_defacto_final_relations_depends_on_section90SL :
 theorem family_property_defacto_final_relations_rejecting_assignment :
     family_property_defacto_final_relations false false = false := rfl
 
+/- Reviewed on 2026-12-19. Application is the default mode of institution subject to prescribed exceptions.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_application (otherwisePrescribed : Bool) : Bool :=
+  (!otherwisePrescribed)
+theorem family_filing_application_satisfying_assignment :
+    family_filing_application false = true := rfl
+theorem family_filing_application_depends_on_otherwisePrescribed :
+    (family_filing_application false = true) ∧
+      family_filing_application true = false := by constructor <;> rfl
+theorem family_filing_application_rejecting_assignment :
+    family_filing_application true = false := rfl
+
+/- Reviewed on 2026-12-19. Either party or both jointly may institute divorce or nullity proceedings.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_divorce_party (eitherParty jointBoth : Bool) : Bool :=
+  (eitherParty || jointBoth)
+theorem family_filing_divorce_party_satisfying_assignment :
+    family_filing_divorce_party false true = true := rfl
+theorem family_filing_divorce_party_depends_on_eitherParty :
+    (family_filing_divorce_party false false = false) ∧
+      family_filing_divorce_party true false = true := by constructor <;> rfl
+theorem family_filing_divorce_party_depends_on_jointBoth :
+    (family_filing_divorce_party false false = false) ∧
+      family_filing_divorce_party false true = true := by constructor <;> rfl
+theorem family_filing_divorce_party_rejecting_assignment :
+    family_filing_divorce_party false false = false := rfl
+
+/- Reviewed on 2026-12-19. The general time limit applies to the specified proceedings and excludes the listed proceedings.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_marriage_scope (divorceOrNullity coveredProceedings excludedProceedings : Bool) : Bool :=
+  (divorceOrNullity && coveredProceedings && (!excludedProceedings))
+theorem family_filing_marriage_scope_satisfying_assignment :
+    family_filing_marriage_scope true true false = true := rfl
+theorem family_filing_marriage_scope_depends_on_divorceOrNullity :
+    (family_filing_marriage_scope false true false = false) ∧
+      family_filing_marriage_scope true true false = true := by constructor <;> rfl
+theorem family_filing_marriage_scope_depends_on_coveredProceedings :
+    (family_filing_marriage_scope true false false = false) ∧
+      family_filing_marriage_scope true true false = true := by constructor <;> rfl
+theorem family_filing_marriage_scope_depends_on_excludedProceedings :
+    (family_filing_marriage_scope true true false = true) ∧
+      family_filing_marriage_scope true true true = false := by constructor <;> rfl
+theorem family_filing_marriage_scope_rejecting_assignment :
+    family_filing_marriage_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Within time, leave or both parties’ consent satisfies the general time gate.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_marriage_gate (withinPeriod leaveGranted bothConsent : Bool) : Bool :=
+  (withinPeriod || leaveGranted || bothConsent)
+theorem family_filing_marriage_gate_satisfying_assignment :
+    family_filing_marriage_gate false false true = true := rfl
+theorem family_filing_marriage_gate_depends_on_withinPeriod :
+    (family_filing_marriage_gate false false false = false) ∧
+      family_filing_marriage_gate true false false = true := by constructor <;> rfl
+theorem family_filing_marriage_gate_depends_on_leaveGranted :
+    (family_filing_marriage_gate false false false = false) ∧
+      family_filing_marriage_gate false true false = true := by constructor <;> rfl
+theorem family_filing_marriage_gate_depends_on_bothConsent :
+    (family_filing_marriage_gate false false false = false) ∧
+      family_filing_marriage_gate false false true = true := by constructor <;> rfl
+theorem family_filing_marriage_gate_rejecting_assignment :
+    family_filing_marriage_gate false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court may dismiss where fraud, duress or unconscionable conduct affected consent and continuation would be a miscarriage.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3AA).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_marriage_consent_dismiss (institutedByConsent vitiatedConsent miscarriage : Bool) : Bool :=
+  (institutedByConsent && vitiatedConsent && miscarriage)
+theorem family_filing_marriage_consent_dismiss_satisfying_assignment :
+    family_filing_marriage_consent_dismiss true true true = true := rfl
+theorem family_filing_marriage_consent_dismiss_depends_on_institutedByConsent :
+    (family_filing_marriage_consent_dismiss false true true = false) ∧
+      family_filing_marriage_consent_dismiss true true true = true := by constructor <;> rfl
+theorem family_filing_marriage_consent_dismiss_depends_on_vitiatedConsent :
+    (family_filing_marriage_consent_dismiss true false true = false) ∧
+      family_filing_marriage_consent_dismiss true true true = true := by constructor <;> rfl
+theorem family_filing_marriage_consent_dismiss_depends_on_miscarriage :
+    (family_filing_marriage_consent_dismiss true true false = false) ∧
+      family_filing_marriage_consent_dismiss true true true = true := by constructor <;> rfl
+theorem family_filing_marriage_consent_dismiss_rejecting_assignment :
+    family_filing_marriage_consent_dismiss false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The revoked maintenance agreement route overrides subsection (3).
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_revoked_scope (divorceOrNullity approval87Revoked coveredProceedings excludedProceedings : Bool) : Bool :=
+  (divorceOrNullity && approval87Revoked && coveredProceedings && (!excludedProceedings))
+theorem family_filing_revoked_scope_satisfying_assignment :
+    family_filing_revoked_scope true true true false = true := rfl
+theorem family_filing_revoked_scope_depends_on_divorceOrNullity :
+    (family_filing_revoked_scope false true true false = false) ∧
+      family_filing_revoked_scope true true true false = true := by constructor <;> rfl
+theorem family_filing_revoked_scope_depends_on_approval87Revoked :
+    (family_filing_revoked_scope true false true false = false) ∧
+      family_filing_revoked_scope true true true false = true := by constructor <;> rfl
+theorem family_filing_revoked_scope_depends_on_coveredProceedings :
+    (family_filing_revoked_scope true true false false = false) ∧
+      family_filing_revoked_scope true true true false = true := by constructor <;> rfl
+theorem family_filing_revoked_scope_depends_on_excludedProceedings :
+    (family_filing_revoked_scope true true true false = true) ∧
+      family_filing_revoked_scope true true true true = false := by constructor <;> rfl
+theorem family_filing_revoked_scope_rejecting_assignment :
+    family_filing_revoked_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The later of the two dates starts the 12-month period; leave is an alternative.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_revoked_gate (withinLaterPeriod leaveGranted : Bool) : Bool :=
+  (withinLaterPeriod || leaveGranted)
+theorem family_filing_revoked_gate_satisfying_assignment :
+    family_filing_revoked_gate false true = true := rfl
+theorem family_filing_revoked_gate_depends_on_withinLaterPeriod :
+    (family_filing_revoked_gate false false = false) ∧
+      family_filing_revoked_gate true false = true := by constructor <;> rfl
+theorem family_filing_revoked_gate_depends_on_leaveGranted :
+    (family_filing_revoked_gate false false = false) ∧
+      family_filing_revoked_gate false true = true := by constructor <;> rfl
+theorem family_filing_revoked_gate_rejecting_assignment :
+    family_filing_revoked_gate false false = false := rfl
+
+/- Reviewed on 2026-12-19. The financial agreement route overrides subsection (3).
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_invalid_scope (divorceOrNullity financialAgreementSetAsideOrInvalid coveredProceedings excludedProceedings : Bool) : Bool :=
+  (divorceOrNullity && financialAgreementSetAsideOrInvalid && coveredProceedings && (!excludedProceedings))
+theorem family_filing_invalid_scope_satisfying_assignment :
+    family_filing_invalid_scope true true true false = true := rfl
+theorem family_filing_invalid_scope_depends_on_divorceOrNullity :
+    (family_filing_invalid_scope false true true false = false) ∧
+      family_filing_invalid_scope true true true false = true := by constructor <;> rfl
+theorem family_filing_invalid_scope_depends_on_financialAgreementSetAsideOrInvalid :
+    (family_filing_invalid_scope true false true false = false) ∧
+      family_filing_invalid_scope true true true false = true := by constructor <;> rfl
+theorem family_filing_invalid_scope_depends_on_coveredProceedings :
+    (family_filing_invalid_scope true true false false = false) ∧
+      family_filing_invalid_scope true true true false = true := by constructor <;> rfl
+theorem family_filing_invalid_scope_depends_on_excludedProceedings :
+    (family_filing_invalid_scope true true true false = true) ∧
+      family_filing_invalid_scope true true true true = false := by constructor <;> rfl
+theorem family_filing_invalid_scope_rejecting_assignment :
+    family_filing_invalid_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The later of the two dates starts the 12-month period; leave is an alternative.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_invalid_gate (withinLaterPeriod leaveGranted : Bool) : Bool :=
+  (withinLaterPeriod || leaveGranted)
+theorem family_filing_invalid_gate_satisfying_assignment :
+    family_filing_invalid_gate false true = true := rfl
+theorem family_filing_invalid_gate_depends_on_withinLaterPeriod :
+    (family_filing_invalid_gate false false = false) ∧
+      family_filing_invalid_gate true false = true := by constructor <;> rfl
+theorem family_filing_invalid_gate_depends_on_leaveGranted :
+    (family_filing_invalid_gate false false = false) ∧
+      family_filing_invalid_gate false true = true := by constructor <;> rfl
+theorem family_filing_invalid_gate_rejecting_assignment :
+    family_filing_invalid_gate false false = false := rfl
+
+/- Reviewed on 2026-12-19. For subsections (3) and (3A), hardship or the maintenance-specific condition is necessary for leave.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_marriage_leave (hardship maintenance pensionDependentAtDeadline : Bool) : Bool :=
+  (hardship || (maintenance && pensionDependentAtDeadline))
+theorem family_filing_marriage_leave_satisfying_assignment :
+    family_filing_marriage_leave false true true = true := rfl
+theorem family_filing_marriage_leave_depends_on_hardship :
+    (family_filing_marriage_leave false false false = false) ∧
+      family_filing_marriage_leave true false false = true := by constructor <;> rfl
+theorem family_filing_marriage_leave_depends_on_maintenance :
+    (family_filing_marriage_leave false false true = false) ∧
+      family_filing_marriage_leave false true true = true := by constructor <;> rfl
+theorem family_filing_marriage_leave_depends_on_pensionDependentAtDeadline :
+    (family_filing_marriage_leave false true false = false) ∧
+      family_filing_marriage_leave false true true = true := by constructor <;> rfl
+theorem family_filing_marriage_leave_rejecting_assignment :
+    family_filing_marriage_leave false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The standard period has a relationship-end or qualifying financial-agreement limb.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_defacto_period (withinTwoYears withinQualifyingAgreementYear : Bool) : Bool :=
+  (withinTwoYears || withinQualifyingAgreementYear)
+theorem family_filing_defacto_period_satisfying_assignment :
+    family_filing_defacto_period false true = true := rfl
+theorem family_filing_defacto_period_depends_on_withinTwoYears :
+    (family_filing_defacto_period false false = false) ∧
+      family_filing_defacto_period true false = true := by constructor <;> rfl
+theorem family_filing_defacto_period_depends_on_withinQualifyingAgreementYear :
+    (family_filing_defacto_period false false = false) ∧
+      family_filing_defacto_period false true = true := by constructor <;> rfl
+theorem family_filing_defacto_period_rejecting_assignment :
+    family_filing_defacto_period false false = false := rfl
+
+/- Reviewed on 2026-12-19. Within time or both parties’ consent satisfies the ordinary de facto gate, subject to subsection (6).
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_defacto_gate (withinPeriod bothConsent : Bool) : Bool :=
+  (withinPeriod || bothConsent)
+theorem family_filing_defacto_gate_satisfying_assignment :
+    family_filing_defacto_gate false true = true := rfl
+theorem family_filing_defacto_gate_depends_on_withinPeriod :
+    (family_filing_defacto_gate false false = false) ∧
+      family_filing_defacto_gate true false = true := by constructor <;> rfl
+theorem family_filing_defacto_gate_depends_on_bothConsent :
+    (family_filing_defacto_gate false false = false) ∧
+      family_filing_defacto_gate false true = true := by constructor <;> rfl
+theorem family_filing_defacto_gate_rejecting_assignment :
+    family_filing_defacto_gate false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court may dismiss consent proceedings for the specified vitiation and miscarriage.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (5A).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_defacto_dismiss (institutedByConsent vitiatedConsent miscarriage : Bool) : Bool :=
+  (institutedByConsent && vitiatedConsent && miscarriage)
+theorem family_filing_defacto_dismiss_satisfying_assignment :
+    family_filing_defacto_dismiss true true true = true := rfl
+theorem family_filing_defacto_dismiss_depends_on_institutedByConsent :
+    (family_filing_defacto_dismiss false true true = false) ∧
+      family_filing_defacto_dismiss true true true = true := by constructor <;> rfl
+theorem family_filing_defacto_dismiss_depends_on_vitiatedConsent :
+    (family_filing_defacto_dismiss true false true = false) ∧
+      family_filing_defacto_dismiss true true true = true := by constructor <;> rfl
+theorem family_filing_defacto_dismiss_depends_on_miscarriage :
+    (family_filing_defacto_dismiss true true false = false) ∧
+      family_filing_defacto_dismiss true true true = true := by constructor <;> rfl
+theorem family_filing_defacto_dismiss_rejecting_assignment :
+    family_filing_defacto_dismiss false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court may grant late leave on hardship or the maintenance-specific ground.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_defacto_leave (hardship maintenance pensionDependentAtDeadline : Bool) : Bool :=
+  (hardship || (maintenance && pensionDependentAtDeadline))
+theorem family_filing_defacto_leave_satisfying_assignment :
+    family_filing_defacto_leave false true true = true := rfl
+theorem family_filing_defacto_leave_depends_on_hardship :
+    (family_filing_defacto_leave false false false = false) ∧
+      family_filing_defacto_leave true false false = true := by constructor <;> rfl
+theorem family_filing_defacto_leave_depends_on_maintenance :
+    (family_filing_defacto_leave false false true = false) ∧
+      family_filing_defacto_leave false true true = true := by constructor <;> rfl
+theorem family_filing_defacto_leave_depends_on_pensionDependentAtDeadline :
+    (family_filing_defacto_leave false true false = false) ∧
+      family_filing_defacto_leave false true true = true := by constructor <;> rfl
+theorem family_filing_defacto_leave_rejecting_assignment :
+    family_filing_defacto_leave false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Part VIIIC uses the relationship-end or qualifying Western Australian agreement limb.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_wa_period (withinTwoYears withinQualifyingWaAgreementYear : Bool) : Bool :=
+  (withinTwoYears || withinQualifyingWaAgreementYear)
+theorem family_filing_wa_period_satisfying_assignment :
+    family_filing_wa_period false true = true := rfl
+theorem family_filing_wa_period_depends_on_withinTwoYears :
+    (family_filing_wa_period false false = false) ∧
+      family_filing_wa_period true false = true := by constructor <;> rfl
+theorem family_filing_wa_period_depends_on_withinQualifyingWaAgreementYear :
+    (family_filing_wa_period false false = false) ∧
+      family_filing_wa_period false true = true := by constructor <;> rfl
+theorem family_filing_wa_period_rejecting_assignment :
+    family_filing_wa_period false false = false := rfl
+
+/- Reviewed on 2026-12-19. Within time or both parties’ consent satisfies the Part VIIIC gate, subject to subsection (9).
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_wa_gate (withinPeriod bothConsent : Bool) : Bool :=
+  (withinPeriod || bothConsent)
+theorem family_filing_wa_gate_satisfying_assignment :
+    family_filing_wa_gate false true = true := rfl
+theorem family_filing_wa_gate_depends_on_withinPeriod :
+    (family_filing_wa_gate false false = false) ∧
+      family_filing_wa_gate true false = true := by constructor <;> rfl
+theorem family_filing_wa_gate_depends_on_bothConsent :
+    (family_filing_wa_gate false false = false) ∧
+      family_filing_wa_gate false true = true := by constructor <;> rfl
+theorem family_filing_wa_gate_rejecting_assignment :
+    family_filing_wa_gate false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court may dismiss for vitiated consent and miscarriage.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_wa_dismiss (institutedByConsent vitiatedConsent miscarriage : Bool) : Bool :=
+  (institutedByConsent && vitiatedConsent && miscarriage)
+theorem family_filing_wa_dismiss_satisfying_assignment :
+    family_filing_wa_dismiss true true true = true := rfl
+theorem family_filing_wa_dismiss_depends_on_institutedByConsent :
+    (family_filing_wa_dismiss false true true = false) ∧
+      family_filing_wa_dismiss true true true = true := by constructor <;> rfl
+theorem family_filing_wa_dismiss_depends_on_vitiatedConsent :
+    (family_filing_wa_dismiss true false true = false) ∧
+      family_filing_wa_dismiss true true true = true := by constructor <;> rfl
+theorem family_filing_wa_dismiss_depends_on_miscarriage :
+    (family_filing_wa_dismiss true true false = false) ∧
+      family_filing_wa_dismiss true true true = true := by constructor <;> rfl
+theorem family_filing_wa_dismiss_rejecting_assignment :
+    family_filing_wa_dismiss false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Part VIIIC late leave requires hardship to the party or a child.
+   Source: Family Law Act 1975, C2025C00341, Part V — Jurisdiction of courts / Division 3 — Other provisions / section 44 Institution of proceedings / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f. -/
+def family_filing_wa_leave (hardship : Bool) : Bool :=
+  hardship
+theorem family_filing_wa_leave_satisfying_assignment :
+    family_filing_wa_leave true = true := rfl
+theorem family_filing_wa_leave_depends_on_hardship :
+    (family_filing_wa_leave false = false) ∧
+      family_filing_wa_leave true = true := by constructor <;> rfl
+theorem family_filing_wa_leave_rejecting_assignment :
+    family_filing_wa_leave false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -8430,5 +8781,221 @@ theorem family_property_defacto_final_relations_input_assignments_are_distinct :
 theorem family_property_defacto_final_relations_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem family_property_defacto_final_relations_truth_table_true_count : booleanTrueCount family_property_defacto_final_relations_truth_table = 1 := by decide
 theorem family_property_defacto_final_relations_truth_table_false_count : booleanFalseCount family_property_defacto_final_relations_truth_table = 3 := by decide
+
+def family_filing_application_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherwisePrescribed] =>
+        family_filing_application otherwisePrescribed
+    | _ => false)
+theorem family_filing_application_truth_table_row_count : family_filing_application_truth_table.length = 2 := by simp [family_filing_application_truth_table, booleanAssignments_length]
+theorem family_filing_application_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_filing_application_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_filing_application_truth_table_true_count : booleanTrueCount family_filing_application_truth_table = 1 := by decide
+theorem family_filing_application_truth_table_false_count : booleanFalseCount family_filing_application_truth_table = 1 := by decide
+
+def family_filing_divorce_party_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [eitherParty, jointBoth] =>
+        family_filing_divorce_party eitherParty jointBoth
+    | _ => false)
+theorem family_filing_divorce_party_truth_table_row_count : family_filing_divorce_party_truth_table.length = 4 := by simp [family_filing_divorce_party_truth_table, booleanAssignments_length]
+theorem family_filing_divorce_party_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_filing_divorce_party_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_filing_divorce_party_truth_table_true_count : booleanTrueCount family_filing_divorce_party_truth_table = 3 := by decide
+theorem family_filing_divorce_party_truth_table_false_count : booleanFalseCount family_filing_divorce_party_truth_table = 1 := by decide
+
+def family_filing_marriage_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [divorceOrNullity, coveredProceedings, excludedProceedings] =>
+        family_filing_marriage_scope divorceOrNullity coveredProceedings excludedProceedings
+    | _ => false)
+theorem family_filing_marriage_scope_truth_table_row_count : family_filing_marriage_scope_truth_table.length = 8 := by simp [family_filing_marriage_scope_truth_table, booleanAssignments_length]
+theorem family_filing_marriage_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_filing_marriage_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_filing_marriage_scope_truth_table_true_count : booleanTrueCount family_filing_marriage_scope_truth_table = 1 := by decide
+theorem family_filing_marriage_scope_truth_table_false_count : booleanFalseCount family_filing_marriage_scope_truth_table = 7 := by decide
+
+def family_filing_marriage_gate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [withinPeriod, leaveGranted, bothConsent] =>
+        family_filing_marriage_gate withinPeriod leaveGranted bothConsent
+    | _ => false)
+theorem family_filing_marriage_gate_truth_table_row_count : family_filing_marriage_gate_truth_table.length = 8 := by simp [family_filing_marriage_gate_truth_table, booleanAssignments_length]
+theorem family_filing_marriage_gate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_filing_marriage_gate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_filing_marriage_gate_truth_table_true_count : booleanTrueCount family_filing_marriage_gate_truth_table = 7 := by decide
+theorem family_filing_marriage_gate_truth_table_false_count : booleanFalseCount family_filing_marriage_gate_truth_table = 1 := by decide
+
+def family_filing_marriage_consent_dismiss_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [institutedByConsent, vitiatedConsent, miscarriage] =>
+        family_filing_marriage_consent_dismiss institutedByConsent vitiatedConsent miscarriage
+    | _ => false)
+theorem family_filing_marriage_consent_dismiss_truth_table_row_count : family_filing_marriage_consent_dismiss_truth_table.length = 8 := by simp [family_filing_marriage_consent_dismiss_truth_table, booleanAssignments_length]
+theorem family_filing_marriage_consent_dismiss_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_filing_marriage_consent_dismiss_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_filing_marriage_consent_dismiss_truth_table_true_count : booleanTrueCount family_filing_marriage_consent_dismiss_truth_table = 1 := by decide
+theorem family_filing_marriage_consent_dismiss_truth_table_false_count : booleanFalseCount family_filing_marriage_consent_dismiss_truth_table = 7 := by decide
+
+def family_filing_revoked_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [divorceOrNullity, approval87Revoked, coveredProceedings, excludedProceedings] =>
+        family_filing_revoked_scope divorceOrNullity approval87Revoked coveredProceedings excludedProceedings
+    | _ => false)
+theorem family_filing_revoked_scope_truth_table_row_count : family_filing_revoked_scope_truth_table.length = 16 := by simp [family_filing_revoked_scope_truth_table, booleanAssignments_length]
+theorem family_filing_revoked_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_filing_revoked_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_filing_revoked_scope_truth_table_true_count : booleanTrueCount family_filing_revoked_scope_truth_table = 1 := by decide
+theorem family_filing_revoked_scope_truth_table_false_count : booleanFalseCount family_filing_revoked_scope_truth_table = 15 := by decide
+
+def family_filing_revoked_gate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinLaterPeriod, leaveGranted] =>
+        family_filing_revoked_gate withinLaterPeriod leaveGranted
+    | _ => false)
+theorem family_filing_revoked_gate_truth_table_row_count : family_filing_revoked_gate_truth_table.length = 4 := by simp [family_filing_revoked_gate_truth_table, booleanAssignments_length]
+theorem family_filing_revoked_gate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_filing_revoked_gate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_filing_revoked_gate_truth_table_true_count : booleanTrueCount family_filing_revoked_gate_truth_table = 3 := by decide
+theorem family_filing_revoked_gate_truth_table_false_count : booleanFalseCount family_filing_revoked_gate_truth_table = 1 := by decide
+
+def family_filing_invalid_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [divorceOrNullity, financialAgreementSetAsideOrInvalid, coveredProceedings, excludedProceedings] =>
+        family_filing_invalid_scope divorceOrNullity financialAgreementSetAsideOrInvalid coveredProceedings excludedProceedings
+    | _ => false)
+theorem family_filing_invalid_scope_truth_table_row_count : family_filing_invalid_scope_truth_table.length = 16 := by simp [family_filing_invalid_scope_truth_table, booleanAssignments_length]
+theorem family_filing_invalid_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_filing_invalid_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_filing_invalid_scope_truth_table_true_count : booleanTrueCount family_filing_invalid_scope_truth_table = 1 := by decide
+theorem family_filing_invalid_scope_truth_table_false_count : booleanFalseCount family_filing_invalid_scope_truth_table = 15 := by decide
+
+def family_filing_invalid_gate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinLaterPeriod, leaveGranted] =>
+        family_filing_invalid_gate withinLaterPeriod leaveGranted
+    | _ => false)
+theorem family_filing_invalid_gate_truth_table_row_count : family_filing_invalid_gate_truth_table.length = 4 := by simp [family_filing_invalid_gate_truth_table, booleanAssignments_length]
+theorem family_filing_invalid_gate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_filing_invalid_gate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_filing_invalid_gate_truth_table_true_count : booleanTrueCount family_filing_invalid_gate_truth_table = 3 := by decide
+theorem family_filing_invalid_gate_truth_table_false_count : booleanFalseCount family_filing_invalid_gate_truth_table = 1 := by decide
+
+def family_filing_marriage_leave_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [hardship, maintenance, pensionDependentAtDeadline] =>
+        family_filing_marriage_leave hardship maintenance pensionDependentAtDeadline
+    | _ => false)
+theorem family_filing_marriage_leave_truth_table_row_count : family_filing_marriage_leave_truth_table.length = 8 := by simp [family_filing_marriage_leave_truth_table, booleanAssignments_length]
+theorem family_filing_marriage_leave_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_filing_marriage_leave_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_filing_marriage_leave_truth_table_true_count : booleanTrueCount family_filing_marriage_leave_truth_table = 5 := by decide
+theorem family_filing_marriage_leave_truth_table_false_count : booleanFalseCount family_filing_marriage_leave_truth_table = 3 := by decide
+
+def family_filing_defacto_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinTwoYears, withinQualifyingAgreementYear] =>
+        family_filing_defacto_period withinTwoYears withinQualifyingAgreementYear
+    | _ => false)
+theorem family_filing_defacto_period_truth_table_row_count : family_filing_defacto_period_truth_table.length = 4 := by simp [family_filing_defacto_period_truth_table, booleanAssignments_length]
+theorem family_filing_defacto_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_filing_defacto_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_filing_defacto_period_truth_table_true_count : booleanTrueCount family_filing_defacto_period_truth_table = 3 := by decide
+theorem family_filing_defacto_period_truth_table_false_count : booleanFalseCount family_filing_defacto_period_truth_table = 1 := by decide
+
+def family_filing_defacto_gate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinPeriod, bothConsent] =>
+        family_filing_defacto_gate withinPeriod bothConsent
+    | _ => false)
+theorem family_filing_defacto_gate_truth_table_row_count : family_filing_defacto_gate_truth_table.length = 4 := by simp [family_filing_defacto_gate_truth_table, booleanAssignments_length]
+theorem family_filing_defacto_gate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_filing_defacto_gate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_filing_defacto_gate_truth_table_true_count : booleanTrueCount family_filing_defacto_gate_truth_table = 3 := by decide
+theorem family_filing_defacto_gate_truth_table_false_count : booleanFalseCount family_filing_defacto_gate_truth_table = 1 := by decide
+
+def family_filing_defacto_dismiss_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [institutedByConsent, vitiatedConsent, miscarriage] =>
+        family_filing_defacto_dismiss institutedByConsent vitiatedConsent miscarriage
+    | _ => false)
+theorem family_filing_defacto_dismiss_truth_table_row_count : family_filing_defacto_dismiss_truth_table.length = 8 := by simp [family_filing_defacto_dismiss_truth_table, booleanAssignments_length]
+theorem family_filing_defacto_dismiss_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_filing_defacto_dismiss_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_filing_defacto_dismiss_truth_table_true_count : booleanTrueCount family_filing_defacto_dismiss_truth_table = 1 := by decide
+theorem family_filing_defacto_dismiss_truth_table_false_count : booleanFalseCount family_filing_defacto_dismiss_truth_table = 7 := by decide
+
+def family_filing_defacto_leave_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [hardship, maintenance, pensionDependentAtDeadline] =>
+        family_filing_defacto_leave hardship maintenance pensionDependentAtDeadline
+    | _ => false)
+theorem family_filing_defacto_leave_truth_table_row_count : family_filing_defacto_leave_truth_table.length = 8 := by simp [family_filing_defacto_leave_truth_table, booleanAssignments_length]
+theorem family_filing_defacto_leave_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_filing_defacto_leave_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_filing_defacto_leave_truth_table_true_count : booleanTrueCount family_filing_defacto_leave_truth_table = 5 := by decide
+theorem family_filing_defacto_leave_truth_table_false_count : booleanFalseCount family_filing_defacto_leave_truth_table = 3 := by decide
+
+def family_filing_wa_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinTwoYears, withinQualifyingWaAgreementYear] =>
+        family_filing_wa_period withinTwoYears withinQualifyingWaAgreementYear
+    | _ => false)
+theorem family_filing_wa_period_truth_table_row_count : family_filing_wa_period_truth_table.length = 4 := by simp [family_filing_wa_period_truth_table, booleanAssignments_length]
+theorem family_filing_wa_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_filing_wa_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_filing_wa_period_truth_table_true_count : booleanTrueCount family_filing_wa_period_truth_table = 3 := by decide
+theorem family_filing_wa_period_truth_table_false_count : booleanFalseCount family_filing_wa_period_truth_table = 1 := by decide
+
+def family_filing_wa_gate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinPeriod, bothConsent] =>
+        family_filing_wa_gate withinPeriod bothConsent
+    | _ => false)
+theorem family_filing_wa_gate_truth_table_row_count : family_filing_wa_gate_truth_table.length = 4 := by simp [family_filing_wa_gate_truth_table, booleanAssignments_length]
+theorem family_filing_wa_gate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_filing_wa_gate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_filing_wa_gate_truth_table_true_count : booleanTrueCount family_filing_wa_gate_truth_table = 3 := by decide
+theorem family_filing_wa_gate_truth_table_false_count : booleanFalseCount family_filing_wa_gate_truth_table = 1 := by decide
+
+def family_filing_wa_dismiss_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [institutedByConsent, vitiatedConsent, miscarriage] =>
+        family_filing_wa_dismiss institutedByConsent vitiatedConsent miscarriage
+    | _ => false)
+theorem family_filing_wa_dismiss_truth_table_row_count : family_filing_wa_dismiss_truth_table.length = 8 := by simp [family_filing_wa_dismiss_truth_table, booleanAssignments_length]
+theorem family_filing_wa_dismiss_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_filing_wa_dismiss_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_filing_wa_dismiss_truth_table_true_count : booleanTrueCount family_filing_wa_dismiss_truth_table = 1 := by decide
+theorem family_filing_wa_dismiss_truth_table_false_count : booleanFalseCount family_filing_wa_dismiss_truth_table = 7 := by decide
+
+def family_filing_wa_leave_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [hardship] =>
+        family_filing_wa_leave hardship
+    | _ => false)
+theorem family_filing_wa_leave_truth_table_row_count : family_filing_wa_leave_truth_table.length = 2 := by simp [family_filing_wa_leave_truth_table, booleanAssignments_length]
+theorem family_filing_wa_leave_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_filing_wa_leave_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_filing_wa_leave_truth_table_true_count : booleanTrueCount family_filing_wa_leave_truth_table = 1 := by decide
+theorem family_filing_wa_leave_truth_table_false_count : booleanFalseCount family_filing_wa_leave_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,8 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "model_path": "LeanAuLaw/Commonwealth/FamilyProceedings.lean",
+  "evidence_path": "data/family_filing_evidence.json",
+  "evidence_sha256": "0e8d274501173d7c0a1462b74a6eff4350c6dac99b3a79c4d5d1d336d025d274"
+}

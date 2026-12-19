@@ -38920,6 +38920,77 @@
               "sha256": "5c160de221e2968a17e27e177ecd7c49fc8e10e53601d3aafc8f4243d5f09d5d"
             }
           }
+        },
+        "44": {
+          "provision_key": "v3:9bf4ec55f633a70ac4780df77c83773f3e69a3497535b99fd7fb0df63bdf04a4",
+          "text_sha256": "7924f944b1e7d9b28412f45e699d696b348c969fb179ef274cace3b15780ef7f",
+          "passages": {
+            "44(1)": {
+              "start": 30,
+              "end": 220,
+              "sha256": "415da03f8c71a3724e89228a05d5fc1838489fa0cc564c2a3553e2266afd33e1"
+            },
+            "44(1A)": {
+              "start": 221,
+              "end": 522,
+              "sha256": "dd149d936ac57e80ff6e744803cfa3d0140417b08e2a5a83137b32e55baef778"
+            },
+            "44(3)": {
+              "start": 523,
+              "end": 1529,
+              "sha256": "b6f5eaec757152da23fd851c32ae7fbacd85a387c5041539f7b6293739ba12ab"
+            },
+            "44(3AA)": {
+              "start": 1530,
+              "end": 1855,
+              "sha256": "1255f64beb0b250e5dd4fe04db928e2999091fbeb46cb1caf0bad9c4bdc0d507"
+            },
+            "44(3A)": {
+              "start": 1856,
+              "end": 2925,
+              "sha256": "f6586d0556e6966f8aaa15b8bfec9c72431d7ec988e397055bbeaca0d2da2802"
+            },
+            "44(3B)": {
+              "start": 2926,
+              "end": 4028,
+              "sha256": "74410a764303f10ec8c6292095f2735a710a7db8cc089fa69c4f4961a1c444d8"
+            },
+            "44(4)": {
+              "start": 4029,
+              "end": 4657,
+              "sha256": "a181fb72a5af3628b82a6046591e85742224281b8cce44c5de0d33265547f162"
+            },
+            "44(5)": {
+              "start": 4658,
+              "end": 5198,
+              "sha256": "6bd23a3062023d85643f0d8d5fa01bb7f524fea29de9d5a972152e3c4e719a69"
+            },
+            "44(5A)": {
+              "start": 5199,
+              "end": 5554,
+              "sha256": "912f05c917c2b6813ef521c1158b765b8a5ddaa2217225375d3eea79497204bc"
+            },
+            "44(6)": {
+              "start": 5555,
+              "end": 6084,
+              "sha256": "a2a177ba49e5b8c14c84ff72dca891edb12a9051e89351dff3e8ec661ea725dd"
+            },
+            "44(7)": {
+              "start": 6085,
+              "end": 6625,
+              "sha256": "e5f65b3290c838c79c9351aab8a1d3567205d77321f4e048929f90c301ccbe56"
+            },
+            "44(8)": {
+              "start": 6626,
+              "end": 6980,
+              "sha256": "6a2af2a8f3e878cee135a37eb95ba8dd016ab7ef62064e3abcd689cf2176bdca"
+            },
+            "44(9)": {
+              "start": 6981,
+              "end": 7185,
+              "sha256": "1cfb77a4613e3680b1fb338cafa308f1d904eabd928c4eb3c2ab8f602ce33a0f"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -39799,6 +39870,60 @@
         ],
         "family_property_defacto_final_relations": [
           "90ST"
+        ],
+        "family_filing_application": [
+          "44(1)"
+        ],
+        "family_filing_divorce_party": [
+          "44(1A)"
+        ],
+        "family_filing_marriage_scope": [
+          "44(3)"
+        ],
+        "family_filing_marriage_gate": [
+          "44(3)"
+        ],
+        "family_filing_marriage_consent_dismiss": [
+          "44(3AA)"
+        ],
+        "family_filing_revoked_scope": [
+          "44(3A)"
+        ],
+        "family_filing_revoked_gate": [
+          "44(3A)"
+        ],
+        "family_filing_invalid_scope": [
+          "44(3B)"
+        ],
+        "family_filing_invalid_gate": [
+          "44(3B)"
+        ],
+        "family_filing_marriage_leave": [
+          "44(4)"
+        ],
+        "family_filing_defacto_period": [
+          "44(5)"
+        ],
+        "family_filing_defacto_gate": [
+          "44(5)"
+        ],
+        "family_filing_defacto_dismiss": [
+          "44(5A)"
+        ],
+        "family_filing_defacto_leave": [
+          "44(6)"
+        ],
+        "family_filing_wa_period": [
+          "44(7)"
+        ],
+        "family_filing_wa_gate": [
+          "44(7)"
+        ],
+        "family_filing_wa_dismiss": [
+          "44(8)"
+        ],
+        "family_filing_wa_leave": [
+          "44(9)"
         ]
       }
     },

@@ -6,6 +6,9 @@ The [pinned compilation](https://www.legislation.gov.au/C2004A00275/2025-06-10/2
 is C2025C00341. Source, provision and passage hashes are recorded in
 the [review specifications](../data/review_specs/) and the reviewed passage ledger.
 
+The [filing-limit model](FAMILY_PROCEEDINGS.md) covers section 44 time
+limits and leave routes for selected applications.
+
 ## Scope
 
 - Sections 72, 74 and 75 cover the spousal liability conditions, discretionary

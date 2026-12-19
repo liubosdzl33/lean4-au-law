@@ -1,0 +1,30 @@
+{
+  "evidence_sha256": "0e8d274501173d7c0a1462b74a6eff4350c6dac99b3a79c4d5d1d336d025d274",
+  "specs_sha256": {
+    "family_filing_44.json": "4bbd3ca5844773763468cfe8fd827bfb911f159907bd7819993cd8e7a448177c"
+  },
+  "model_sha256": "ec3dd2dda8f06d09ec090a7bde03cc13420a23023e7607f9b6a7332a81d3a214",
+  "generated_sha256": "00eea18d8429bf63427927f1e1981e6a522ee738e31f9707b3d6d6bebb4bf23b",
+  "cases": {
+    "application": 2,
+    "divorce_party": 4,
+    "marriage_scope": 8,
+    "marriage_gate": 8,
+    "marriage_consent_dismiss": 8,
+    "revoked_scope": 16,
+    "revoked_gate": 4,
+    "invalid_scope": 16,
+    "invalid_gate": 4,
+    "marriage_leave": 8,
+    "defacto_period": 4,
+    "defacto_gate": 4,
+    "defacto_dismiss": 8,
+    "defacto_leave": 8,
+    "wa_period": 4,
+    "wa_gate": 4,
+    "wa_dismiss": 8,
+    "wa_leave": 2
+  },
+  "assignments": 120,
+  "limits": "Selected section 44 screens. Proceeding classifications, calendar windows and judicial findings are supplied."
+}

@@ -1,5 +1,12 @@
 [
   {
+    "source_key": "family-law-act-1975",
+    "version_id": "C2025C00341",
+    "source_pins": "data/family_filing_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FamilyProceedings.lean",
+    "label": "Filing limits"
+  },
+  {
     "source_key": "goods-and-services-tax-act-1999",
     "version_id": "C2026C00081",
     "source_pins": "data/gst_registration_source.json",

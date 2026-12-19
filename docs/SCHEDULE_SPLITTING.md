@@ -53,3 +53,31 @@ python3 -m tools.audit_schedule_splitter --check
 For remote GPU workers, see [worker setup](REMOTE_WORKERS.md). Assign each
 checkpoint to one writer. Review source fidelity and interactions before
 promoting any draft into the maintained Lean models.
+
+## Identifier repair pilot
+
+The optional `--normalize-identifiers` mode records spelling changes to model
+identifiers before validation. It preserves the input references and Boolean
+values, rejects ambiguous renames and retains the original names in a receipt.
+The checkpoint configuration records the mode, so it cannot be mixed with an
+ordinary campaign. Evidence, formula and Lean checks still apply.
+
+Use repeated `--segment-id` arguments to select specific segments. The IDs
+must come from the same pinned source and segmentation. A selected run writes
+a separate checkpoint and leaves all other segments pending.
+
+The [pilot runner](../tools/pilot_schedule_identifier_repair.py) regenerates
+segments with historical failed attempts in two saved schedules. It records
+whether each successful proposal failed validation before identifier
+normalization. The pilot cannot establish an overall success-rate improvement
+or legal accuracy. It can be checked without model calls after completion
+
+```sh
+python3 -m tools.pilot_schedule_identifier_repair --check
+```
+
+The [saved pilot](../reports/identifier_repair_pilot_summary.json) regenerated
+eight segments with historical failed attempts. Seven proposals passed Lean
+validation and remain unreviewed. No successful proposal required identifier
+normalization to pass. The mode remains opt-in. The pilot provides no evidence
+for enabling it across the queue.

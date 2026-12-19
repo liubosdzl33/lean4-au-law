@@ -37,7 +37,8 @@ def summarize(path):
     source, _, segments, digest = plan(config["source_key"], config["source_version"],
                                        config["schedule"], config["max_chars"], mode)
     _, latest, _ = read_checkpoint(path, source, config["schedule"], digest, config["max_chars"],
-                                   config["model"], segments, mode, config.get("worker"))
+                                   config["model"], segments, mode, config.get("worker"),
+                                   config.get("identifier_normalization") == "v1")
     return dict(checkpoint=path.name, source_key=config["source_key"],
                 source_version=config["source_version"], schedule=config["schedule"],
                 segmentation=mode, **coverage(segments, latest),

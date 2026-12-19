@@ -127,7 +127,8 @@ def metadata(segment):
     return {k: v for k, v in segment.items() if k != "text"}
 
 
-def config_for(source, label, digest, chars, model, model_digest, segmentation="fixed", worker=None):
+def config_for(source, label, digest, chars, model, model_digest, segmentation="fixed", worker=None,
+               normalize_identifiers=False):
     config = dict(version=VERSION, source_key=source["key"], source_version=source["version_id"],
                 source_sha256=source["sha256"], schedule=label.upper(), candidate_sha256=digest,
                 max_chars=chars, model=model, model_digest=model_digest, task=TASK, check_lean=True)
@@ -135,10 +136,13 @@ def config_for(source, label, digest, chars, model, model_digest, segmentation="
         config["segmentation"] = segmentation
     if worker:
         config["worker"] = worker
+    if normalize_identifiers:
+        config["identifier_normalization"] = "v1"
     return config
 
 
-def read_checkpoint(path, source, label, digest, chars, model, segments, segmentation="fixed", worker=None):
+def read_checkpoint(path, source, label, digest, chars, model, segments, segmentation="fixed", worker=None,
+                    normalize_identifiers=False):
     if not path.exists():
         return None, {}, {}
     expected = {s["id"]: s for s in segments}
@@ -152,7 +156,7 @@ def read_checkpoint(path, source, label, digest, chars, model, segments, segment
         valid_digest = (model_digest is None if worker else
                         isinstance(model_digest, str) and bool(re.fullmatch(r"[0-9a-f]{64}", model_digest)))
         if not valid_digest or config != config_for(
-                source, label, digest, chars, model, model_digest, segmentation, worker):
+                source, label, digest, chars, model, model_digest, segmentation, worker, normalize_identifiers):
             raise ValueError("checkpoint configuration differs")
         for line in handle:
             if not line.endswith("\n"):
@@ -210,7 +214,10 @@ def main():
     p.add_argument("--segmentation", choices=("fixed", "pdf-numbered", "epub-clause", "epub-clause-v2"), default="fixed")
     p.add_argument("--max-new", type=int, default=1)
     p.add_argument("--start-index", type=int, default=0)
+    p.add_argument("--segment-id", action="append", help="limit work to a source segment ID")
     p.add_argument("--retry-failed", action="store_true")
+    p.add_argument("--normalize-identifiers", action="store_true",
+                   help="use auditable identifier normalization in a separate checkpoint")
     p.add_argument("--check", action="store_true")
     p.add_argument("--verify-lean", action="store_true")
     args = p.parse_args()
@@ -241,11 +248,14 @@ def main():
                                                args.segmentation)
     if args.start_index >= len(segments):
         p.error("start index exceeds the segment count")
+    selected = set(args.segment_id or [])
+    if selected - {segment["id"] for segment in segments}:
+        p.error("unknown segment ID for this source and segmentation")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.with_suffix(args.output.suffix + ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         config, latest, rounds = read_checkpoint(args.output, source, args.schedule, digest,
-                                                  args.max_chars, args.model, segments, args.segmentation, worker)
+                                                  args.max_chars, args.model, segments, args.segmentation, worker, args.normalize_identifiers)
         if args.check:
             if config is None:
                 raise ValueError("checkpoint missing")
@@ -264,19 +274,21 @@ def main():
                 identity = observe(args.model)["digest"]
             if config is None:
                 config = config_for(source, args.schedule, digest, args.max_chars, args.model, identity,
-                                    args.segmentation, worker)
+                                    args.segmentation, worker, args.normalize_identifiers)
                 append(args.output, dict(config=config))
             elif config["model_digest"] != identity:
                 raise ValueError("model tag changed")
             count = 0
             for segment in segments[args.start_index:]:
                 sid = segment["id"]
+                if selected and sid not in selected:
+                    continue
                 if sid in latest and not (args.retry_failed and latest[sid] == "failed" and rounds[sid] < 2):
                     continue
                 result = draft_segment(source, provision, segment, args.model, True, task=TASK,
                                        raise_transport_errors=True, refine=True,
                                        constrain_evidence=True, strict_identifiers=True,
-                                       backend=args.backend, api_base=args.api_base)
+                                       normalize_identifiers=args.normalize_identifiers, backend=args.backend, api_base=args.api_base)
                 if worker:
                     observe_remote(args.model, worker)
                     if any((a.get("usage") or {}).get("returned_model") not in (None, args.model)

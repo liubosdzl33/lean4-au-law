@@ -1,0 +1,33 @@
+{
+  "pilots": [
+    {
+      "baseline": "reports/fair_work_schedule_1_clause_local_full_campaign.jsonl",
+      "baseline_sha256": "c712253e76b2b1ab503321d4f68e877b02b5f760c5bebbe4a985539917bd808c",
+      "checkpoint": "reports/identifier_repair_pilot_fair_work.jsonl",
+      "checkpoint_sha256": "e81485c494fd59921edb880ed44aafdb9ce5c4da7fcb05e87692950230703e82",
+      "selected": 6,
+      "unreviewed": 5,
+      "failed": 1,
+      "successful_with_invalid_original": 0,
+      "attempts": 10,
+      "prompt_tokens": 4682,
+      "generated_tokens": 1611,
+      "attempts_missing_usage": 0
+    },
+    {
+      "baseline": "reports/family_tax_benefit_schedule_1_local_campaign.jsonl",
+      "baseline_sha256": "8bf3ea90cbc9a4c8be7804795802fa9bbd4ac30918b15b542748c27658827bd4",
+      "checkpoint": "reports/identifier_repair_pilot_family.jsonl",
+      "checkpoint_sha256": "0f25534ce70255d8f10fc5e51b2061d6228a62d581ff912d188e757b8d69284a",
+      "selected": 2,
+      "unreviewed": 2,
+      "failed": 0,
+      "successful_with_invalid_original": 0,
+      "attempts": 4,
+      "prompt_tokens": 2804,
+      "generated_tokens": 913,
+      "attempts_missing_usage": 0
+    }
+  ],
+  "limits": "Segments with a historical failed attempt were regenerated, including those later retried successfully. Only a successful proposal that failed validation before renaming counts as a demonstrated repair. This does not measure legal accuracy or an overall success-rate improvement."
+}

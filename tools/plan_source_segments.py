@@ -123,7 +123,7 @@ def draft_segment(source: dict, provision: dict, segment: dict, model: str,
                   require_lean: bool, backend: str = "ollama", api_base: str | None = None,
                   *, task: str = TASK, raise_transport_errors: bool = False,
                   refine: bool = False, constrain_evidence: bool = False,
-                  strict_identifiers: bool = False) -> dict:
+                  strict_identifiers: bool = False, normalize_identifiers: bool = False) -> dict:
     excerpt = provision["text"][segment["start"]:segment["end"]]
     attempts = []
     feedback = ""
@@ -148,6 +148,20 @@ def draft_segment(source: dict, provision: dict, segment: dict, model: str,
                     raise RuntimeError(f"Worker request failed ({type(exc).__name__}); checkpoint preserved") from exc
                 attempts.append({"error": f"{type(exc).__name__}: {exc}"})
                 break
+            normalization = {}
+            original_error = None
+            if normalize_identifiers:
+                from tools.normalize_draft_identifiers import normalize
+                original = candidate
+                candidate, normalization = normalize(candidate)
+                if normalization:
+                    try:
+                        validate_candidate(original, excerpt)
+                    except (ValueError, TypeError, KeyError) as exc:
+                        original_error = str(exc)
+            rename_receipt = ({"identifier_renames": normalization,
+                               "original_validation_error": original_error}
+                              if normalization else {})
             try:
                 formula, evidence = validate_candidate(candidate, excerpt)
                 lean = lean_candidate(candidate["name"], candidate["inputs"], formula)
@@ -157,9 +171,10 @@ def draft_segment(source: dict, provision: dict, segment: dict, model: str,
             except (ValueError, TypeError, KeyError, subprocess.TimeoutExpired) as exc:
                 feedback = str(exc)
                 previous_candidate = candidate
-                attempts.append({"usage": usage, "error": feedback})
+                attempts.append({"usage": usage, "error": feedback,
+                                 **rename_receipt})
                 continue
-            attempts.append({"usage": usage})
+            attempts.append({"usage": usage, **rename_receipt})
             start = segment["start"]
             return {"status": "unreviewed", "attempts": attempts, "candidate": candidate,
                     "formula": formula, "lean": lean, "lean_check": lean_result,

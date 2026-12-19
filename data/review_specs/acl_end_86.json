@@ -1,0 +1,119 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "86",
+  "provision_key": "v3:d0d05bad1e4d573eda5fa65f1af146f3a4dd5456d9accb87f8f8366d75309318",
+  "provision_sha256": "257e3a4767d95d8cf3d404363315c6a1d8bb698821fd53f66e3561b51b225e90",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "86": {
+      "start": 0,
+      "end": 1436,
+      "sha256": "257e3a4767d95d8cf3d404363315c6a1d8bb698821fd53f66e3561b51b225e90"
+    },
+    "86(1)": {
+      "start": 32,
+      "end": 961,
+      "sha256": "9f8acf9f6b61af3bc9a61bf952a2380321e0af4aa0759610ccc7e2584d26ee2f"
+    },
+    "86(2)": {
+      "start": 962,
+      "end": 1191,
+      "sha256": "6dd0d3241f2a440c33aad02f9b84531f56c85eba3cafa291b13771888c687238"
+    },
+    "86(3)": {
+      "start": 1192,
+      "end": 1436,
+      "sha256": "585260ee705946f64c0c12632bc57b92841f55676fbfa07f8b7716c8158d6c99"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_end_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unsolicited",
+        "withinOrdinary",
+        "supply",
+        "accept",
+        "require"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "withinOrdinary"
+          },
+          {
+            "or": [
+              {
+                "var": "supply"
+              },
+              {
+                "var": "accept"
+              },
+              {
+                "var": "require"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Supply, accepting or requiring consideration is prohibited during the ordinary statutory period.",
+      "passage_ids": [
+        "86(1)"
+      ]
+    },
+    {
+      "id": "acl_end_goods",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "suppliedGoods",
+        "contravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "suppliedGoods"
+          },
+          {
+            "var": "contravention"
+          }
+        ]
+      },
+      "review_note": "Goods supplied in contravention give the consumer rights as for unsolicited goods.",
+      "passage_ids": [
+        "86(2)"
+      ]
+    },
+    {
+      "id": "acl_end_services",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "suppliedServices",
+        "contravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "suppliedServices"
+          },
+          {
+            "var": "contravention"
+          }
+        ]
+      },
+      "review_note": "Services supplied in contravention give the consumer rights as for unsolicited services.",
+      "passage_ids": [
+        "86(3)"
+      ]
+    }
+  ]
+}

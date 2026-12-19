@@ -1,0 +1,79 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "90",
+  "provision_key": "v3:53e878ef5e76ab04bf4bba9be2142428f505c7706f393676ae51ef892df6c7ac",
+  "provision_sha256": "984632caccf22b34d3f7ae52e478eee416ae797d0e094ce8c1aa802fc259f100",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "90": {
+      "start": 0,
+      "end": 378,
+      "sha256": "984632caccf22b34d3f7ae52e478eee416ae797d0e094ce8c1aa802fc259f100"
+    },
+    "90(1)": {
+      "start": 20,
+      "end": 140,
+      "sha256": "b23f91bacc11e5ab1d12fc8c1005bf7fa89fcdfd32a9eb6273c483a48e6e714b"
+    },
+    "90(2)": {
+      "start": 141,
+      "end": 378,
+      "sha256": "eacaea9aa005bedfa7b2f3e4d91fa43fcd76687b243403d5d3b9b5ee4e773df4"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_end_waiver",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unsolicited",
+        "rightUnderDivision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "rightUnderDivision"
+          }
+        ]
+      },
+      "review_note": "The consumer cannot waive a right conferred by the Division.",
+      "passage_ids": [
+        "90(1)"
+      ]
+    },
+    {
+      "id": "acl_end_inducement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "unsolicited",
+        "rightUnderDivision",
+        "inducesOrAttempts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "rightUnderDivision"
+          },
+          {
+            "var": "inducesOrAttempts"
+          }
+        ]
+      },
+      "review_note": "The supplier must not induce or attempt to induce waiver of a Division right.",
+      "passage_ids": [
+        "90(2)"
+      ]
+    }
+  ]
+}

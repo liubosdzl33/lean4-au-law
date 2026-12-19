@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ACL_SUPPLY_RECOVERY.md': ['Legal models', 'Consumer supply and recovery', 'Explore supply restrictions, recovery and consumer rights.'],
   'docs/ACL_TERMS_TERMINATION.md': ['Legal models', 'Consumer terms and termination', 'Explore agreement requirements, termination periods and refunds.'],
   'docs/ACL_UNSOLICITED_AGREEMENTS.md': ['Legal models', 'Unsolicited consumer agreements', 'Explore consumer agreement definitions and dealer duties.'],
   'docs/FAMILY_PROCEEDINGS.md': ['Legal models', 'Family law filing limits', 'Explore time limits, leave and consent in section 44.'],

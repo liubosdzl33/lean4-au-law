@@ -10636,6 +10636,303 @@ theorem acl_terms_service_depends_on_serviceAfterPeriodBeforeTermination :
 theorem acl_terms_service_rejecting_assignment :
     acl_terms_service false false = false := rfl
 
+/- Reviewed on 2026-12-19. Supply, accepting or requiring consideration is prohibited during the ordinary statutory period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 86 Prohibition on supplies etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 257e3a4767d95d8cf3d404363315c6a1d8bb698821fd53f66e3561b51b225e90. -/
+def acl_end_prohibited (unsolicited withinOrdinary supply accept require : Bool) : Bool :=
+  (unsolicited && withinOrdinary && (supply || accept || require))
+theorem acl_end_prohibited_satisfying_assignment :
+    acl_end_prohibited true true false false true = true := rfl
+theorem acl_end_prohibited_depends_on_unsolicited :
+    (acl_end_prohibited false true false false true = false) ∧
+      acl_end_prohibited true true false false true = true := by constructor <;> rfl
+theorem acl_end_prohibited_depends_on_withinOrdinary :
+    (acl_end_prohibited true false false false true = false) ∧
+      acl_end_prohibited true true false false true = true := by constructor <;> rfl
+theorem acl_end_prohibited_depends_on_supply :
+    (acl_end_prohibited true true false false false = false) ∧
+      acl_end_prohibited true true true false false = true := by constructor <;> rfl
+theorem acl_end_prohibited_depends_on_accept :
+    (acl_end_prohibited true true false false false = false) ∧
+      acl_end_prohibited true true false true false = true := by constructor <;> rfl
+theorem acl_end_prohibited_depends_on_require :
+    (acl_end_prohibited true true false false false = false) ∧
+      acl_end_prohibited true true false false true = true := by constructor <;> rfl
+theorem acl_end_prohibited_rejecting_assignment :
+    acl_end_prohibited false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Goods supplied in contravention give the consumer rights as for unsolicited goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 86 Prohibition on supplies etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 257e3a4767d95d8cf3d404363315c6a1d8bb698821fd53f66e3561b51b225e90. -/
+def acl_end_goods (suppliedGoods contravention : Bool) : Bool :=
+  (suppliedGoods && contravention)
+theorem acl_end_goods_satisfying_assignment :
+    acl_end_goods true true = true := rfl
+theorem acl_end_goods_depends_on_suppliedGoods :
+    (acl_end_goods false true = false) ∧
+      acl_end_goods true true = true := by constructor <;> rfl
+theorem acl_end_goods_depends_on_contravention :
+    (acl_end_goods true false = false) ∧
+      acl_end_goods true true = true := by constructor <;> rfl
+theorem acl_end_goods_rejecting_assignment :
+    acl_end_goods false false = false := rfl
+
+/- Reviewed on 2026-12-19. Services supplied in contravention give the consumer rights as for unsolicited services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 86 Prohibition on supplies etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 257e3a4767d95d8cf3d404363315c6a1d8bb698821fd53f66e3561b51b225e90. -/
+def acl_end_services (suppliedServices contravention : Bool) : Bool :=
+  (suppliedServices && contravention)
+theorem acl_end_services_satisfying_assignment :
+    acl_end_services true true = true := rfl
+theorem acl_end_services_depends_on_suppliedServices :
+    (acl_end_services false true = false) ∧
+      acl_end_services true true = true := by constructor <;> rfl
+theorem acl_end_services_depends_on_contravention :
+    (acl_end_services true false = false) ∧
+      acl_end_services true true = true := by constructor <;> rfl
+theorem acl_end_services_rejecting_assignment :
+    acl_end_services false false = false := rfl
+
+/- Reviewed on 2026-12-19. Payments made after termination by the consumer or their agent and purportedly under the agreement or related instrument must be refunded immediately.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 87 Repayment of payments received after termination.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6ffe667d7f177dba2868a7df388051ba7e9ad86a4c7e99751d7b035fba82b49f. -/
+def acl_end_refund (terminatedUnder82 paidByConsumerOrAgent afterTermination purportsRelated : Bool) : Bool :=
+  (terminatedUnder82 && paidByConsumerOrAgent && afterTermination && purportsRelated)
+theorem acl_end_refund_satisfying_assignment :
+    acl_end_refund true true true true = true := rfl
+theorem acl_end_refund_depends_on_terminatedUnder82 :
+    (acl_end_refund false true true true = false) ∧
+      acl_end_refund true true true true = true := by constructor <;> rfl
+theorem acl_end_refund_depends_on_paidByConsumerOrAgent :
+    (acl_end_refund true false true true = false) ∧
+      acl_end_refund true true true true = true := by constructor <;> rfl
+theorem acl_end_refund_depends_on_afterTermination :
+    (acl_end_refund true true false true = false) ∧
+      acl_end_refund true true true true = true := by constructor <;> rfl
+theorem acl_end_refund_depends_on_purportsRelated :
+    (acl_end_refund true true true false = false) ∧
+      acl_end_refund true true true true = true := by constructor <;> rfl
+theorem acl_end_refund_rejecting_assignment :
+    acl_end_refund false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Recovery actions and assertions are prohibited after termination except to enforce the two specified liabilities.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 88 Prohibition on recovering amounts after termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 68e0b4fa575c31a6f86739c970f25e414e2a555046961851d01d8f51592799b9. -/
+def acl_end_recovery (terminatedUnder82 actionOrAssertion allegedAmountRelated enforce85_3 enforce85_6 : Bool) : Bool :=
+  (terminatedUnder82 && actionOrAssertion && allegedAmountRelated && (!(enforce85_3 || enforce85_6)))
+theorem acl_end_recovery_satisfying_assignment :
+    acl_end_recovery true true true false false = true := rfl
+theorem acl_end_recovery_depends_on_terminatedUnder82 :
+    (acl_end_recovery false true true false false = false) ∧
+      acl_end_recovery true true true false false = true := by constructor <;> rfl
+theorem acl_end_recovery_depends_on_actionOrAssertion :
+    (acl_end_recovery true false true false false = false) ∧
+      acl_end_recovery true true true false false = true := by constructor <;> rfl
+theorem acl_end_recovery_depends_on_allegedAmountRelated :
+    (acl_end_recovery true true false false false = false) ∧
+      acl_end_recovery true true true false false = true := by constructor <;> rfl
+theorem acl_end_recovery_depends_on_enforce85_3 :
+    (acl_end_recovery true true true false false = true) ∧
+      acl_end_recovery true true true true false = false := by constructor <;> rfl
+theorem acl_end_recovery_depends_on_enforce85_6 :
+    (acl_end_recovery true true true false false = true) ∧
+      acl_end_recovery true true true false true = false := by constructor <;> rfl
+theorem acl_end_recovery_rejecting_assignment :
+    acl_end_recovery false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Listing or asserting an intention to list the consumer as a debtor for the specified recovery purpose is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 88 Prohibition on recovering amounts after termination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 68e0b4fa575c31a6f86739c970f25e414e2a555046961851d01d8f51592799b9. -/
+def acl_end_listing (terminatedUnder82 recoveryPurpose relatedAmount listOrAssertion : Bool) : Bool :=
+  (terminatedUnder82 && recoveryPurpose && relatedAmount && listOrAssertion)
+theorem acl_end_listing_satisfying_assignment :
+    acl_end_listing true true true true = true := rfl
+theorem acl_end_listing_depends_on_terminatedUnder82 :
+    (acl_end_listing false true true true = false) ∧
+      acl_end_listing true true true true = true := by constructor <;> rfl
+theorem acl_end_listing_depends_on_recoveryPurpose :
+    (acl_end_listing true false true true = false) ∧
+      acl_end_listing true true true true = true := by constructor <;> rfl
+theorem acl_end_listing_depends_on_relatedAmount :
+    (acl_end_listing true true false true = false) ∧
+      acl_end_listing true true true true = true := by constructor <;> rfl
+theorem acl_end_listing_depends_on_listOrAssertion :
+    (acl_end_listing true true true false = false) ∧
+      acl_end_listing true true true true = true := by constructor <;> rfl
+theorem acl_end_listing_rejecting_assignment :
+    acl_end_listing false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An injunction may require the responsible list keeper to remove a wrongly listed name.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 88 Prohibition on recovering amounts after termination / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 68e0b4fa575c31a6f86739c970f25e414e2a555046961851d01d8f51592799b9. -/
+def acl_end_removal (wronglyListed responsibleKeeper injunction : Bool) : Bool :=
+  (wronglyListed && responsibleKeeper && injunction)
+theorem acl_end_removal_satisfying_assignment :
+    acl_end_removal true true true = true := rfl
+theorem acl_end_removal_depends_on_wronglyListed :
+    (acl_end_removal false true true = false) ∧
+      acl_end_removal true true true = true := by constructor <;> rfl
+theorem acl_end_removal_depends_on_responsibleKeeper :
+    (acl_end_removal true false true = false) ∧
+      acl_end_removal true true true = true := by constructor <;> rfl
+theorem acl_end_removal_depends_on_injunction :
+    (acl_end_removal true true false = false) ∧
+      acl_end_removal true true true = true := by constructor <;> rfl
+theorem acl_end_removal_rejecting_assignment :
+    acl_end_removal false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A term having or purporting to have one of the listed effects is void.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 89 Certain provisions of unsolicited consumer agreements void / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 260ede2ce9b726fa3f8671d72db2f69fe100b11e7450d4f1e2a5654258d1aa3d. -/
+def acl_end_void (unsolicited terminationRightRestricted divisionRestricted newJusticiability : Bool) : Bool :=
+  (unsolicited && (terminationRightRestricted || divisionRestricted || newJusticiability))
+theorem acl_end_void_satisfying_assignment :
+    acl_end_void true false false true = true := rfl
+theorem acl_end_void_depends_on_unsolicited :
+    (acl_end_void false false false true = false) ∧
+      acl_end_void true false false true = true := by constructor <;> rfl
+theorem acl_end_void_depends_on_terminationRightRestricted :
+    (acl_end_void true false false false = false) ∧
+      acl_end_void true true false false = true := by constructor <;> rfl
+theorem acl_end_void_depends_on_divisionRestricted :
+    (acl_end_void true false false false = false) ∧
+      acl_end_void true false true false = true := by constructor <;> rfl
+theorem acl_end_void_depends_on_newJusticiability :
+    (acl_end_void true false false false = false) ∧
+      acl_end_void true false false true = true := by constructor <;> rfl
+theorem acl_end_void_rejecting_assignment :
+    acl_end_void false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier must ensure the agreement does not include or purport to include a void term.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 89 Certain provisions of unsolicited consumer agreements void / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 260ede2ce9b726fa3f8671d72db2f69fe100b11e7450d4f1e2a5654258d1aa3d. -/
+def acl_end_include (unsolicited voidOrWouldBeVoid : Bool) : Bool :=
+  (unsolicited && voidOrWouldBeVoid)
+theorem acl_end_include_satisfying_assignment :
+    acl_end_include true true = true := rfl
+theorem acl_end_include_depends_on_unsolicited :
+    (acl_end_include false true = false) ∧
+      acl_end_include true true = true := by constructor <;> rfl
+theorem acl_end_include_depends_on_voidOrWouldBeVoid :
+    (acl_end_include true false = false) ∧
+      acl_end_include true true = true := by constructor <;> rfl
+theorem acl_end_include_rejecting_assignment :
+    acl_end_include false false = false := rfl
+
+/- Reviewed on 2026-12-19. Attempting to enforce or rely on a void provision is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 89 Certain provisions of unsolicited consumer agreements void / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 260ede2ce9b726fa3f8671d72db2f69fe100b11e7450d4f1e2a5654258d1aa3d. -/
+def acl_end_enforce (unsolicited voidUnderOne attemptsEnforceOrRely : Bool) : Bool :=
+  (unsolicited && voidUnderOne && attemptsEnforceOrRely)
+theorem acl_end_enforce_satisfying_assignment :
+    acl_end_enforce true true true = true := rfl
+theorem acl_end_enforce_depends_on_unsolicited :
+    (acl_end_enforce false true true = false) ∧
+      acl_end_enforce true true true = true := by constructor <;> rfl
+theorem acl_end_enforce_depends_on_voidUnderOne :
+    (acl_end_enforce true false true = false) ∧
+      acl_end_enforce true true true = true := by constructor <;> rfl
+theorem acl_end_enforce_depends_on_attemptsEnforceOrRely :
+    (acl_end_enforce true true false = false) ∧
+      acl_end_enforce true true true = true := by constructor <;> rfl
+theorem acl_end_enforce_rejecting_assignment :
+    acl_end_enforce false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The consumer cannot waive a right conferred by the Division.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 90 Waiver of rights / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 984632caccf22b34d3f7ae52e478eee416ae797d0e094ce8c1aa802fc259f100. -/
+def acl_end_waiver (unsolicited rightUnderDivision : Bool) : Bool :=
+  (unsolicited && rightUnderDivision)
+theorem acl_end_waiver_satisfying_assignment :
+    acl_end_waiver true true = true := rfl
+theorem acl_end_waiver_depends_on_unsolicited :
+    (acl_end_waiver false true = false) ∧
+      acl_end_waiver true true = true := by constructor <;> rfl
+theorem acl_end_waiver_depends_on_rightUnderDivision :
+    (acl_end_waiver true false = false) ∧
+      acl_end_waiver true true = true := by constructor <;> rfl
+theorem acl_end_waiver_rejecting_assignment :
+    acl_end_waiver false false = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier must not induce or attempt to induce waiver of a Division right.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 90 Waiver of rights / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 984632caccf22b34d3f7ae52e478eee416ae797d0e094ce8c1aa802fc259f100. -/
+def acl_end_inducement (unsolicited rightUnderDivision inducesOrAttempts : Bool) : Bool :=
+  (unsolicited && rightUnderDivision && inducesOrAttempts)
+theorem acl_end_inducement_satisfying_assignment :
+    acl_end_inducement true true true = true := rfl
+theorem acl_end_inducement_depends_on_unsolicited :
+    (acl_end_inducement false true true = false) ∧
+      acl_end_inducement true true true = true := by constructor <;> rfl
+theorem acl_end_inducement_depends_on_rightUnderDivision :
+    (acl_end_inducement true false true = false) ∧
+      acl_end_inducement true true true = true := by constructor <;> rfl
+theorem acl_end_inducement_depends_on_inducesOrAttempts :
+    (acl_end_inducement true true false = false) ∧
+      acl_end_inducement true true true = true := by constructor <;> rfl
+theorem acl_end_inducement_rejecting_assignment :
+    acl_end_inducement false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division applies to a recipient of the consumer rights as if the recipient were the original consumer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 91 Application of this Division to persons to whom rights of consumers and suppliers are assigned etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c9d82ca98552829fbc7f08feebeb5e5fa795a7db24d6a75f46eac39586bfeabf. -/
+def acl_end_consumer (supplyContract rightsTransferredOrPassed : Bool) : Bool :=
+  (supplyContract && rightsTransferredOrPassed)
+theorem acl_end_consumer_satisfying_assignment :
+    acl_end_consumer true true = true := rfl
+theorem acl_end_consumer_depends_on_supplyContract :
+    (acl_end_consumer false true = false) ∧
+      acl_end_consumer true true = true := by constructor <;> rfl
+theorem acl_end_consumer_depends_on_rightsTransferredOrPassed :
+    (acl_end_consumer true false = false) ∧
+      acl_end_consumer true true = true := by constructor <;> rfl
+theorem acl_end_consumer_rejecting_assignment :
+    acl_end_consumer false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division applies to a recipient of the supplier rights as if the recipient were the original supplier.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 91 Application of this Division to persons to whom rights of consumers and suppliers are assigned etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c9d82ca98552829fbc7f08feebeb5e5fa795a7db24d6a75f46eac39586bfeabf. -/
+def acl_end_supplier (supplyContract rightsTransferredOrPassed : Bool) : Bool :=
+  (supplyContract && rightsTransferredOrPassed)
+theorem acl_end_supplier_satisfying_assignment :
+    acl_end_supplier true true = true := rfl
+theorem acl_end_supplier_depends_on_supplyContract :
+    (acl_end_supplier false true = false) ∧
+      acl_end_supplier true true = true := by constructor <;> rfl
+theorem acl_end_supplier_depends_on_rightsTransferredOrPassed :
+    (acl_end_supplier true false = false) ∧
+      acl_end_supplier true true = true := by constructor <;> rfl
+theorem acl_end_supplier_rejecting_assignment :
+    acl_end_supplier false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -16863,5 +17160,173 @@ theorem acl_terms_service_input_assignments_are_distinct : (booleanAssignments 2
 theorem acl_terms_service_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem acl_terms_service_truth_table_true_count : booleanTrueCount acl_terms_service_truth_table = 1 := by decide
 theorem acl_terms_service_truth_table_false_count : booleanFalseCount acl_terms_service_truth_table = 3 := by decide
+
+def acl_end_prohibited_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [unsolicited, withinOrdinary, supply, accept, require] =>
+        acl_end_prohibited unsolicited withinOrdinary supply accept require
+    | _ => false)
+theorem acl_end_prohibited_truth_table_row_count : acl_end_prohibited_truth_table.length = 32 := by simp [acl_end_prohibited_truth_table, booleanAssignments_length]
+theorem acl_end_prohibited_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_end_prohibited_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_end_prohibited_truth_table_true_count : booleanTrueCount acl_end_prohibited_truth_table = 7 := by decide
+theorem acl_end_prohibited_truth_table_false_count : booleanFalseCount acl_end_prohibited_truth_table = 25 := by decide
+
+def acl_end_goods_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [suppliedGoods, contravention] =>
+        acl_end_goods suppliedGoods contravention
+    | _ => false)
+theorem acl_end_goods_truth_table_row_count : acl_end_goods_truth_table.length = 4 := by simp [acl_end_goods_truth_table, booleanAssignments_length]
+theorem acl_end_goods_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_end_goods_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_end_goods_truth_table_true_count : booleanTrueCount acl_end_goods_truth_table = 1 := by decide
+theorem acl_end_goods_truth_table_false_count : booleanFalseCount acl_end_goods_truth_table = 3 := by decide
+
+def acl_end_services_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [suppliedServices, contravention] =>
+        acl_end_services suppliedServices contravention
+    | _ => false)
+theorem acl_end_services_truth_table_row_count : acl_end_services_truth_table.length = 4 := by simp [acl_end_services_truth_table, booleanAssignments_length]
+theorem acl_end_services_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_end_services_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_end_services_truth_table_true_count : booleanTrueCount acl_end_services_truth_table = 1 := by decide
+theorem acl_end_services_truth_table_false_count : booleanFalseCount acl_end_services_truth_table = 3 := by decide
+
+def acl_end_refund_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [terminatedUnder82, paidByConsumerOrAgent, afterTermination, purportsRelated] =>
+        acl_end_refund terminatedUnder82 paidByConsumerOrAgent afterTermination purportsRelated
+    | _ => false)
+theorem acl_end_refund_truth_table_row_count : acl_end_refund_truth_table.length = 16 := by simp [acl_end_refund_truth_table, booleanAssignments_length]
+theorem acl_end_refund_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_end_refund_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_end_refund_truth_table_true_count : booleanTrueCount acl_end_refund_truth_table = 1 := by decide
+theorem acl_end_refund_truth_table_false_count : booleanFalseCount acl_end_refund_truth_table = 15 := by decide
+
+def acl_end_recovery_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [terminatedUnder82, actionOrAssertion, allegedAmountRelated, enforce85_3, enforce85_6] =>
+        acl_end_recovery terminatedUnder82 actionOrAssertion allegedAmountRelated enforce85_3 enforce85_6
+    | _ => false)
+theorem acl_end_recovery_truth_table_row_count : acl_end_recovery_truth_table.length = 32 := by simp [acl_end_recovery_truth_table, booleanAssignments_length]
+theorem acl_end_recovery_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_end_recovery_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_end_recovery_truth_table_true_count : booleanTrueCount acl_end_recovery_truth_table = 1 := by decide
+theorem acl_end_recovery_truth_table_false_count : booleanFalseCount acl_end_recovery_truth_table = 31 := by decide
+
+def acl_end_listing_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [terminatedUnder82, recoveryPurpose, relatedAmount, listOrAssertion] =>
+        acl_end_listing terminatedUnder82 recoveryPurpose relatedAmount listOrAssertion
+    | _ => false)
+theorem acl_end_listing_truth_table_row_count : acl_end_listing_truth_table.length = 16 := by simp [acl_end_listing_truth_table, booleanAssignments_length]
+theorem acl_end_listing_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_end_listing_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_end_listing_truth_table_true_count : booleanTrueCount acl_end_listing_truth_table = 1 := by decide
+theorem acl_end_listing_truth_table_false_count : booleanFalseCount acl_end_listing_truth_table = 15 := by decide
+
+def acl_end_removal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [wronglyListed, responsibleKeeper, injunction] =>
+        acl_end_removal wronglyListed responsibleKeeper injunction
+    | _ => false)
+theorem acl_end_removal_truth_table_row_count : acl_end_removal_truth_table.length = 8 := by simp [acl_end_removal_truth_table, booleanAssignments_length]
+theorem acl_end_removal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_end_removal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_end_removal_truth_table_true_count : booleanTrueCount acl_end_removal_truth_table = 1 := by decide
+theorem acl_end_removal_truth_table_false_count : booleanFalseCount acl_end_removal_truth_table = 7 := by decide
+
+def acl_end_void_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [unsolicited, terminationRightRestricted, divisionRestricted, newJusticiability] =>
+        acl_end_void unsolicited terminationRightRestricted divisionRestricted newJusticiability
+    | _ => false)
+theorem acl_end_void_truth_table_row_count : acl_end_void_truth_table.length = 16 := by simp [acl_end_void_truth_table, booleanAssignments_length]
+theorem acl_end_void_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_end_void_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_end_void_truth_table_true_count : booleanTrueCount acl_end_void_truth_table = 7 := by decide
+theorem acl_end_void_truth_table_false_count : booleanFalseCount acl_end_void_truth_table = 9 := by decide
+
+def acl_end_include_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unsolicited, voidOrWouldBeVoid] =>
+        acl_end_include unsolicited voidOrWouldBeVoid
+    | _ => false)
+theorem acl_end_include_truth_table_row_count : acl_end_include_truth_table.length = 4 := by simp [acl_end_include_truth_table, booleanAssignments_length]
+theorem acl_end_include_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_end_include_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_end_include_truth_table_true_count : booleanTrueCount acl_end_include_truth_table = 1 := by decide
+theorem acl_end_include_truth_table_false_count : booleanFalseCount acl_end_include_truth_table = 3 := by decide
+
+def acl_end_enforce_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [unsolicited, voidUnderOne, attemptsEnforceOrRely] =>
+        acl_end_enforce unsolicited voidUnderOne attemptsEnforceOrRely
+    | _ => false)
+theorem acl_end_enforce_truth_table_row_count : acl_end_enforce_truth_table.length = 8 := by simp [acl_end_enforce_truth_table, booleanAssignments_length]
+theorem acl_end_enforce_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_end_enforce_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_end_enforce_truth_table_true_count : booleanTrueCount acl_end_enforce_truth_table = 1 := by decide
+theorem acl_end_enforce_truth_table_false_count : booleanFalseCount acl_end_enforce_truth_table = 7 := by decide
+
+def acl_end_waiver_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unsolicited, rightUnderDivision] =>
+        acl_end_waiver unsolicited rightUnderDivision
+    | _ => false)
+theorem acl_end_waiver_truth_table_row_count : acl_end_waiver_truth_table.length = 4 := by simp [acl_end_waiver_truth_table, booleanAssignments_length]
+theorem acl_end_waiver_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_end_waiver_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_end_waiver_truth_table_true_count : booleanTrueCount acl_end_waiver_truth_table = 1 := by decide
+theorem acl_end_waiver_truth_table_false_count : booleanFalseCount acl_end_waiver_truth_table = 3 := by decide
+
+def acl_end_inducement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [unsolicited, rightUnderDivision, inducesOrAttempts] =>
+        acl_end_inducement unsolicited rightUnderDivision inducesOrAttempts
+    | _ => false)
+theorem acl_end_inducement_truth_table_row_count : acl_end_inducement_truth_table.length = 8 := by simp [acl_end_inducement_truth_table, booleanAssignments_length]
+theorem acl_end_inducement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_end_inducement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_end_inducement_truth_table_true_count : booleanTrueCount acl_end_inducement_truth_table = 1 := by decide
+theorem acl_end_inducement_truth_table_false_count : booleanFalseCount acl_end_inducement_truth_table = 7 := by decide
+
+def acl_end_consumer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [supplyContract, rightsTransferredOrPassed] =>
+        acl_end_consumer supplyContract rightsTransferredOrPassed
+    | _ => false)
+theorem acl_end_consumer_truth_table_row_count : acl_end_consumer_truth_table.length = 4 := by simp [acl_end_consumer_truth_table, booleanAssignments_length]
+theorem acl_end_consumer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_end_consumer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_end_consumer_truth_table_true_count : booleanTrueCount acl_end_consumer_truth_table = 1 := by decide
+theorem acl_end_consumer_truth_table_false_count : booleanFalseCount acl_end_consumer_truth_table = 3 := by decide
+
+def acl_end_supplier_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [supplyContract, rightsTransferredOrPassed] =>
+        acl_end_supplier supplyContract rightsTransferredOrPassed
+    | _ => false)
+theorem acl_end_supplier_truth_table_row_count : acl_end_supplier_truth_table.length = 4 := by simp [acl_end_supplier_truth_table, booleanAssignments_length]
+theorem acl_end_supplier_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_end_supplier_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_end_supplier_truth_table_true_count : booleanTrueCount acl_end_supplier_truth_table = 1 := by decide
+theorem acl_end_supplier_truth_table_false_count : booleanFalseCount acl_end_supplier_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

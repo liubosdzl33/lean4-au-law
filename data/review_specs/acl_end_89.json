@@ -1,0 +1,119 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "89",
+  "provision_key": "v3:ab0016eb9a36e6579c189350d9e877b350e2a13b4760f0008cea09dab1da2f2d",
+  "provision_sha256": "260ede2ce9b726fa3f8671d72db2f69fe100b11e7450d4f1e2a5654258d1aa3d",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "89": {
+      "start": 0,
+      "end": 1172,
+      "sha256": "260ede2ce9b726fa3f8671d72db2f69fe100b11e7450d4f1e2a5654258d1aa3d"
+    },
+    "89(1)": {
+      "start": 62,
+      "end": 627,
+      "sha256": "d477b58caa837b582ee4b4285f81b9d84da8996f9bdb044d4a3efa6a6227eff1"
+    },
+    "89(2)": {
+      "start": 628,
+      "end": 923,
+      "sha256": "cbf1ac3bc0ef6bef373003e0cc91cde0f44023695432e53d33aae5c7eb261a11"
+    },
+    "89(3)": {
+      "start": 924,
+      "end": 1172,
+      "sha256": "bc8fb5d3c5d3ced66b0eaf12b8db363387c2c4c1ba8a11004e6a741fa677a85b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_end_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unsolicited",
+        "terminationRightRestricted",
+        "divisionRestricted",
+        "newJusticiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "or": [
+              {
+                "var": "terminationRightRestricted"
+              },
+              {
+                "var": "divisionRestricted"
+              },
+              {
+                "var": "newJusticiability"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A term having or purporting to have one of the listed effects is void.",
+      "passage_ids": [
+        "89(1)"
+      ]
+    },
+    {
+      "id": "acl_end_include",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "unsolicited",
+        "voidOrWouldBeVoid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "voidOrWouldBeVoid"
+          }
+        ]
+      },
+      "review_note": "The supplier must ensure the agreement does not include or purport to include a void term.",
+      "passage_ids": [
+        "89(2)"
+      ]
+    },
+    {
+      "id": "acl_end_enforce",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "unsolicited",
+        "voidUnderOne",
+        "attemptsEnforceOrRely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "voidUnderOne"
+          },
+          {
+            "var": "attemptsEnforceOrRely"
+          }
+        ]
+      },
+      "review_note": "Attempting to enforce or rely on a void provision is prohibited.",
+      "passage_ids": [
+        "89(3)"
+      ]
+    }
+  ]
+}

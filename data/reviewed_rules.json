@@ -221246,6 +221246,444 @@
       "excerpt_sha256": "6a248faa224051ba7be46ef5ce996f991bfb5a15fbf37bc13d0f4f01b40742a3",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 85 Obligations and rights of consumers on termination / subsection (6)"
+    },
+    {
+      "id": "acl_end_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Supply, accepting or requiring consideration is prohibited during the ordinary statutory period.",
+      "boolean_inputs": [
+        "unsolicited",
+        "withinOrdinary",
+        "supply",
+        "accept",
+        "require"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "withinOrdinary"
+          },
+          {
+            "or": [
+              {
+                "var": "supply"
+              },
+              {
+                "var": "accept"
+              },
+              {
+                "var": "require"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "86",
+      "provision_key": "v3:d0d05bad1e4d573eda5fa65f1af146f3a4dd5456d9accb87f8f8366d75309318",
+      "extractor_version": 5,
+      "excerpt_sha256": "257e3a4767d95d8cf3d404363315c6a1d8bb698821fd53f66e3561b51b225e90",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 86 Prohibition on supplies etc. / subsection (1)"
+    },
+    {
+      "id": "acl_end_goods",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Goods supplied in contravention give the consumer rights as for unsolicited goods.",
+      "boolean_inputs": [
+        "suppliedGoods",
+        "contravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "suppliedGoods"
+          },
+          {
+            "var": "contravention"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "86",
+      "provision_key": "v3:d0d05bad1e4d573eda5fa65f1af146f3a4dd5456d9accb87f8f8366d75309318",
+      "extractor_version": 5,
+      "excerpt_sha256": "257e3a4767d95d8cf3d404363315c6a1d8bb698821fd53f66e3561b51b225e90",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 86 Prohibition on supplies etc. / subsection (2)"
+    },
+    {
+      "id": "acl_end_services",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Services supplied in contravention give the consumer rights as for unsolicited services.",
+      "boolean_inputs": [
+        "suppliedServices",
+        "contravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "suppliedServices"
+          },
+          {
+            "var": "contravention"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "86",
+      "provision_key": "v3:d0d05bad1e4d573eda5fa65f1af146f3a4dd5456d9accb87f8f8366d75309318",
+      "extractor_version": 5,
+      "excerpt_sha256": "257e3a4767d95d8cf3d404363315c6a1d8bb698821fd53f66e3561b51b225e90",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 86 Prohibition on supplies etc. / subsection (3)"
+    },
+    {
+      "id": "acl_end_refund",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Payments made after termination by the consumer or their agent and purportedly under the agreement or related instrument must be refunded immediately.",
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "paidByConsumerOrAgent",
+        "afterTermination",
+        "purportsRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "paidByConsumerOrAgent"
+          },
+          {
+            "var": "afterTermination"
+          },
+          {
+            "var": "purportsRelated"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "87",
+      "provision_key": "v3:0c17c2d995c9ed7ed0fa895912df0705389f4ee081e4829a82e604e8354f4410",
+      "extractor_version": 5,
+      "excerpt_sha256": "6ffe667d7f177dba2868a7df388051ba7e9ad86a4c7e99751d7b035fba82b49f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 87 Repayment of payments received after termination"
+    },
+    {
+      "id": "acl_end_recovery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recovery actions and assertions are prohibited after termination except to enforce the two specified liabilities.",
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "actionOrAssertion",
+        "allegedAmountRelated",
+        "enforce85_3",
+        "enforce85_6"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "actionOrAssertion"
+          },
+          {
+            "var": "allegedAmountRelated"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "enforce85_3"
+                },
+                {
+                  "var": "enforce85_6"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "88",
+      "provision_key": "v3:10f39b70af4f5424f9b86772da4cb714d9690660918f980c094a74bbaa15d532",
+      "extractor_version": 5,
+      "excerpt_sha256": "68e0b4fa575c31a6f86739c970f25e414e2a555046961851d01d8f51592799b9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 88 Prohibition on recovering amounts after termination / subsection (1)"
+    },
+    {
+      "id": "acl_end_listing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Listing or asserting an intention to list the consumer as a debtor for the specified recovery purpose is prohibited.",
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "recoveryPurpose",
+        "relatedAmount",
+        "listOrAssertion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "recoveryPurpose"
+          },
+          {
+            "var": "relatedAmount"
+          },
+          {
+            "var": "listOrAssertion"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "88",
+      "provision_key": "v3:10f39b70af4f5424f9b86772da4cb714d9690660918f980c094a74bbaa15d532",
+      "extractor_version": 5,
+      "excerpt_sha256": "68e0b4fa575c31a6f86739c970f25e414e2a555046961851d01d8f51592799b9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 88 Prohibition on recovering amounts after termination / subsection (2)"
+    },
+    {
+      "id": "acl_end_removal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An injunction may require the responsible list keeper to remove a wrongly listed name.",
+      "boolean_inputs": [
+        "wronglyListed",
+        "responsibleKeeper",
+        "injunction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wronglyListed"
+          },
+          {
+            "var": "responsibleKeeper"
+          },
+          {
+            "var": "injunction"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "88",
+      "provision_key": "v3:10f39b70af4f5424f9b86772da4cb714d9690660918f980c094a74bbaa15d532",
+      "extractor_version": 5,
+      "excerpt_sha256": "68e0b4fa575c31a6f86739c970f25e414e2a555046961851d01d8f51592799b9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 88 Prohibition on recovering amounts after termination / subsection (3)"
+    },
+    {
+      "id": "acl_end_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term having or purporting to have one of the listed effects is void.",
+      "boolean_inputs": [
+        "unsolicited",
+        "terminationRightRestricted",
+        "divisionRestricted",
+        "newJusticiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "or": [
+              {
+                "var": "terminationRightRestricted"
+              },
+              {
+                "var": "divisionRestricted"
+              },
+              {
+                "var": "newJusticiability"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "89",
+      "provision_key": "v3:ab0016eb9a36e6579c189350d9e877b350e2a13b4760f0008cea09dab1da2f2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "260ede2ce9b726fa3f8671d72db2f69fe100b11e7450d4f1e2a5654258d1aa3d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 89 Certain provisions of unsolicited consumer agreements void / subsection (1)"
+    },
+    {
+      "id": "acl_end_include",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier must ensure the agreement does not include or purport to include a void term.",
+      "boolean_inputs": [
+        "unsolicited",
+        "voidOrWouldBeVoid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "voidOrWouldBeVoid"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "89",
+      "provision_key": "v3:ab0016eb9a36e6579c189350d9e877b350e2a13b4760f0008cea09dab1da2f2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "260ede2ce9b726fa3f8671d72db2f69fe100b11e7450d4f1e2a5654258d1aa3d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 89 Certain provisions of unsolicited consumer agreements void / subsection (2)"
+    },
+    {
+      "id": "acl_end_enforce",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Attempting to enforce or rely on a void provision is prohibited.",
+      "boolean_inputs": [
+        "unsolicited",
+        "voidUnderOne",
+        "attemptsEnforceOrRely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "voidUnderOne"
+          },
+          {
+            "var": "attemptsEnforceOrRely"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "89",
+      "provision_key": "v3:ab0016eb9a36e6579c189350d9e877b350e2a13b4760f0008cea09dab1da2f2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "260ede2ce9b726fa3f8671d72db2f69fe100b11e7450d4f1e2a5654258d1aa3d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 89 Certain provisions of unsolicited consumer agreements void / subsection (3)"
+    },
+    {
+      "id": "acl_end_waiver",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The consumer cannot waive a right conferred by the Division.",
+      "boolean_inputs": [
+        "unsolicited",
+        "rightUnderDivision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "rightUnderDivision"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "90",
+      "provision_key": "v3:53e878ef5e76ab04bf4bba9be2142428f505c7706f393676ae51ef892df6c7ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "984632caccf22b34d3f7ae52e478eee416ae797d0e094ce8c1aa802fc259f100",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 90 Waiver of rights / subsection (1)"
+    },
+    {
+      "id": "acl_end_inducement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier must not induce or attempt to induce waiver of a Division right.",
+      "boolean_inputs": [
+        "unsolicited",
+        "rightUnderDivision",
+        "inducesOrAttempts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicited"
+          },
+          {
+            "var": "rightUnderDivision"
+          },
+          {
+            "var": "inducesOrAttempts"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "90",
+      "provision_key": "v3:53e878ef5e76ab04bf4bba9be2142428f505c7706f393676ae51ef892df6c7ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "984632caccf22b34d3f7ae52e478eee416ae797d0e094ce8c1aa802fc259f100",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 90 Waiver of rights / subsection (2)"
+    },
+    {
+      "id": "acl_end_consumer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division applies to a recipient of the consumer rights as if the recipient were the original consumer.",
+      "boolean_inputs": [
+        "supplyContract",
+        "rightsTransferredOrPassed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyContract"
+          },
+          {
+            "var": "rightsTransferredOrPassed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "91",
+      "provision_key": "v3:96792599ad4b88cc33763f119b0a279265a02ff06a4d0ff978c86027655da3ae",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9d82ca98552829fbc7f08feebeb5e5fa795a7db24d6a75f46eac39586bfeabf",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 91 Application of this Division to persons to whom rights of consumers and suppliers are assigned etc. / subsection (1)"
+    },
+    {
+      "id": "acl_end_supplier",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division applies to a recipient of the supplier rights as if the recipient were the original supplier.",
+      "boolean_inputs": [
+        "supplyContract",
+        "rightsTransferredOrPassed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyContract"
+          },
+          {
+            "var": "rightsTransferredOrPassed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "91",
+      "provision_key": "v3:96792599ad4b88cc33763f119b0a279265a02ff06a4d0ff978c86027655da3ae",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9d82ca98552829fbc7f08feebeb5e5fa795a7db24d6a75f46eac39586bfeabf",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision E—Miscellaneous / section 91 Application of this Division to persons to whom rights of consumers and suppliers are assigned etc. / subsection (2)"
     }
   ]
 }

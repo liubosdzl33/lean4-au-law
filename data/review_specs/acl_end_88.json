@@ -1,0 +1,139 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "88",
+  "provision_key": "v3:10f39b70af4f5424f9b86772da4cb714d9690660918f980c094a74bbaa15d532",
+  "provision_sha256": "68e0b4fa575c31a6f86739c970f25e414e2a555046961851d01d8f51592799b9",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "88": {
+      "start": 0,
+      "end": 1690,
+      "sha256": "68e0b4fa575c31a6f86739c970f25e414e2a555046961851d01d8f51592799b9"
+    },
+    "88(1)": {
+      "start": 55,
+      "end": 550,
+      "sha256": "9d6f3bf2c1ceeb2f3c3c5c571944469eea87f291dee1be19233f948a2d907450"
+    },
+    "88(1A)": {
+      "start": 551,
+      "end": 867,
+      "sha256": "eeac654b3ec1abc67ffcc7c91e089ff8654404ab167ee4b3e000ec9a8eebb464"
+    },
+    "88(2)": {
+      "start": 868,
+      "end": 1436,
+      "sha256": "d94685de39c329f41daa174f3785d2bb54f55ba299ece0faf265a8131f61f223"
+    },
+    "88(3)": {
+      "start": 1437,
+      "end": 1690,
+      "sha256": "51a88d78f378ce2b0329406526b15e1d55cc2b00312dcea58933abc785d641a6"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_end_recovery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "actionOrAssertion",
+        "allegedAmountRelated",
+        "enforce85_3",
+        "enforce85_6"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "actionOrAssertion"
+          },
+          {
+            "var": "allegedAmountRelated"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "enforce85_3"
+                },
+                {
+                  "var": "enforce85_6"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Recovery actions and assertions are prohibited after termination except to enforce the two specified liabilities.",
+      "passage_ids": [
+        "88(1)",
+        "88(1A)"
+      ]
+    },
+    {
+      "id": "acl_end_listing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "recoveryPurpose",
+        "relatedAmount",
+        "listOrAssertion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "recoveryPurpose"
+          },
+          {
+            "var": "relatedAmount"
+          },
+          {
+            "var": "listOrAssertion"
+          }
+        ]
+      },
+      "review_note": "Listing or asserting an intention to list the consumer as a debtor for the specified recovery purpose is prohibited.",
+      "passage_ids": [
+        "88(2)"
+      ]
+    },
+    {
+      "id": "acl_end_removal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "wronglyListed",
+        "responsibleKeeper",
+        "injunction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wronglyListed"
+          },
+          {
+            "var": "responsibleKeeper"
+          },
+          {
+            "var": "injunction"
+          }
+        ]
+      },
+      "review_note": "An injunction may require the responsible list keeper to remove a wrongly listed name.",
+      "passage_ids": [
+        "88(3)"
+      ]
+    }
+  ]
+}

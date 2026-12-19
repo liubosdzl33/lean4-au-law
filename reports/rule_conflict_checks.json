@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "efbde0ee485ae5f9166b5e98b6bca8862dac80d8e13ae3cfae6c349b492f9eef",
+  "scenarios_sha256": "226c58cec89dfbe944f6f49fd5cbc5001cec1f70ed1b30683c2d5157f5e69f22",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -32034,6 +32034,187 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "82",
           "sha256": "8192614a2b393b6c9977ab185200a67696b547868e12f08ae14e1eb55a26c21b"
+        }
+      ]
+    },
+    {
+      "id": "acl-end-recovery-exception",
+      "interpretation": "The subsection 88(1A) exceptions exclude the specified enforcement actions from subsection (1).",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 24,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_end_recovery",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "88",
+          "sha256": "18b65343702f04d2befb4a0a8162933e10f6d132832758c0ebfd76d646568dc7"
+        }
+      ]
+    },
+    {
+      "id": "acl-end-listing-exception-scope",
+      "interpretation": "A prohibited listing can fall outside the subsection (1) recovery screen. Subsection (2) has its own test.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 8,
+      "barred": 124,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "terminated": true,
+          "purpose": true,
+          "amount": true,
+          "listing": true,
+          "compensation": false,
+          "service": false,
+          "action": false
+        },
+        {
+          "terminated": true,
+          "purpose": true,
+          "amount": true,
+          "listing": true,
+          "compensation": false,
+          "service": true,
+          "action": false
+        },
+        {
+          "terminated": true,
+          "purpose": true,
+          "amount": true,
+          "listing": true,
+          "compensation": false,
+          "service": true,
+          "action": true
+        },
+        {
+          "terminated": true,
+          "purpose": true,
+          "amount": true,
+          "listing": true,
+          "compensation": true,
+          "service": false,
+          "action": false
+        },
+        {
+          "terminated": true,
+          "purpose": true,
+          "amount": true,
+          "listing": true,
+          "compensation": true,
+          "service": false,
+          "action": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_end_listing",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "88",
+          "sha256": "f6e087dea8e432c5000cf2e5869ecd65845d876ec92efa8c566600d943e5c068"
+        },
+        {
+          "id": "acl_end_recovery",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "88",
+          "sha256": "18b65343702f04d2befb4a0a8162933e10f6d132832758c0ebfd76d646568dc7"
+        }
+      ]
+    },
+    {
+      "id": "acl-end-waiver-inducement",
+      "interpretation": "The inducement prohibition concerns a right the consumer cannot waive.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_end_inducement",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "90",
+          "sha256": "4a040c68944f1b82fded1e0a743d14e161e43b959fab95208e9635ed3d110ecd"
+        },
+        {
+          "id": "acl_end_waiver",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "90",
+          "sha256": "f84f49c5d77b274a1772f21afd2e526c99cdd39363e08c0ec97d1d830508a2ba"
+        }
+      ]
+    },
+    {
+      "id": "acl-end-void-enforcement",
+      "interpretation": "A void term can be the subject of a prohibited enforcement attempt. The void finding is supplied to the enforcement screen.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 28,
+      "barred": 8,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "unsolicited": true,
+          "termination": false,
+          "division": false,
+          "court": true,
+          "attempt": true,
+          "void": true
+        },
+        {
+          "unsolicited": true,
+          "termination": false,
+          "division": true,
+          "court": false,
+          "attempt": true,
+          "void": true
+        },
+        {
+          "unsolicited": true,
+          "termination": false,
+          "division": true,
+          "court": true,
+          "attempt": true,
+          "void": true
+        },
+        {
+          "unsolicited": true,
+          "termination": true,
+          "division": false,
+          "court": false,
+          "attempt": true,
+          "void": true
+        },
+        {
+          "unsolicited": true,
+          "termination": true,
+          "division": false,
+          "court": true,
+          "attempt": true,
+          "void": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_end_enforce",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "89",
+          "sha256": "e18edd27514869aa4ac9921946af6e75bfc7074baaa7fd7d65615972a9766eb6"
+        },
+        {
+          "id": "acl_end_void",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "89",
+          "sha256": "41b4967ec0972e85fe009d0617fdd141505b5e2567b3fbfc3f74cecede25948c"
         }
       ]
     }

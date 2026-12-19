@@ -1,0 +1,75 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "91",
+  "provision_key": "v3:96792599ad4b88cc33763f119b0a279265a02ff06a4d0ff978c86027655da3ae",
+  "provision_sha256": "c9d82ca98552829fbc7f08feebeb5e5fa795a7db24d6a75f46eac39586bfeabf",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "91": {
+      "start": 0,
+      "end": 750,
+      "sha256": "c9d82ca98552829fbc7f08feebeb5e5fa795a7db24d6a75f46eac39586bfeabf"
+    },
+    "91(1)": {
+      "start": 103,
+      "end": 426,
+      "sha256": "30dd6812d29858f6b3583fd8543797ef3c72888bfa6bb977f133bafe7822504e"
+    },
+    "91(2)": {
+      "start": 427,
+      "end": 750,
+      "sha256": "94a9d89c89887b73cb9e6ed066626ac0e41ea5e43d11603356a47679402c9154"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_end_consumer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplyContract",
+        "rightsTransferredOrPassed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyContract"
+          },
+          {
+            "var": "rightsTransferredOrPassed"
+          }
+        ]
+      },
+      "review_note": "The Division applies to a recipient of the consumer rights as if the recipient were the original consumer.",
+      "passage_ids": [
+        "91(1)"
+      ]
+    },
+    {
+      "id": "acl_end_supplier",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "supplyContract",
+        "rightsTransferredOrPassed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyContract"
+          },
+          {
+            "var": "rightsTransferredOrPassed"
+          }
+        ]
+      },
+      "review_note": "The Division applies to a recipient of the supplier rights as if the recipient were the original supplier.",
+      "passage_ids": [
+        "91(2)"
+      ]
+    }
+  ]
+}

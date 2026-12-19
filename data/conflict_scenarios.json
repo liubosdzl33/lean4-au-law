@@ -52422,6 +52422,196 @@
       },
       "expect": "overlap",
       "interpretation": "The ordinary period and a qualifying extended period can overlap. The calendar model selects the longest applicable period."
+    },
+    {
+      "id": "acl-end-recovery-exception",
+      "variables": [
+        "terminated",
+        "action",
+        "amount",
+        "compensation",
+        "service"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_end_recovery",
+          "inputs": {
+            "terminatedUnder82": {
+              "var": "terminated"
+            },
+            "actionOrAssertion": {
+              "var": "action"
+            },
+            "allegedAmountRelated": {
+              "var": "amount"
+            },
+            "enforce85_3": {
+              "var": "compensation"
+            },
+            "enforce85_6": {
+              "var": "service"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "compensation"
+          },
+          {
+            "var": "service"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The subsection 88(1A) exceptions exclude the specified enforcement actions from subsection (1)."
+    },
+    {
+      "id": "acl-end-listing-exception-scope",
+      "variables": [
+        "terminated",
+        "purpose",
+        "amount",
+        "listing",
+        "compensation",
+        "service",
+        "action"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_end_listing",
+          "inputs": {
+            "terminatedUnder82": {
+              "var": "terminated"
+            },
+            "recoveryPurpose": {
+              "var": "purpose"
+            },
+            "relatedAmount": {
+              "var": "amount"
+            },
+            "listOrAssertion": {
+              "var": "listing"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_end_recovery",
+            "inputs": {
+              "terminatedUnder82": {
+                "var": "terminated"
+              },
+              "actionOrAssertion": {
+                "var": "action"
+              },
+              "allegedAmountRelated": {
+                "var": "amount"
+              },
+              "enforce85_3": {
+                "var": "compensation"
+              },
+              "enforce85_6": {
+                "var": "service"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A prohibited listing can fall outside the subsection (1) recovery screen. Subsection (2) has its own test."
+    },
+    {
+      "id": "acl-end-waiver-inducement",
+      "variables": [
+        "unsolicited",
+        "right",
+        "induced"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_end_inducement",
+          "inputs": {
+            "unsolicited": {
+              "var": "unsolicited"
+            },
+            "rightUnderDivision": {
+              "var": "right"
+            },
+            "inducesOrAttempts": {
+              "var": "induced"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_end_waiver",
+            "inputs": {
+              "unsolicited": {
+                "var": "unsolicited"
+              },
+              "rightUnderDivision": {
+                "var": "right"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The inducement prohibition concerns a right the consumer cannot waive."
+    },
+    {
+      "id": "acl-end-void-enforcement",
+      "variables": [
+        "unsolicited",
+        "termination",
+        "division",
+        "court",
+        "attempt",
+        "void"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_end_void",
+          "inputs": {
+            "unsolicited": {
+              "var": "unsolicited"
+            },
+            "terminationRightRestricted": {
+              "var": "termination"
+            },
+            "divisionRestricted": {
+              "var": "division"
+            },
+            "newJusticiability": {
+              "var": "court"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_end_enforce",
+          "inputs": {
+            "unsolicited": {
+              "var": "unsolicited"
+            },
+            "voidUnderOne": {
+              "var": "void"
+            },
+            "attemptsEnforceOrRely": {
+              "var": "attempt"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A void term can be the subject of a prohibited enforcement attempt. The void finding is supplied to the enforcement screen."
     }
   ]
 }

@@ -334,5 +334,13 @@
     "model_path": "LeanAuLaw/Commonwealth/UnsolicitedTermination.lean",
     "label": "Unsolicited terms and termination",
     "short_label": "Termination"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_end_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/UnsolicitedRecovery.lean",
+    "label": "Unsolicited supply and recovery",
+    "short_label": "Recovery"
   }
 ]

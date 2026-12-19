@@ -12097,6 +12097,357 @@ theorem acl_standard_nomination_breach_depends_on_noncompliantWithNominated :
 theorem acl_standard_nomination_breach_rejecting_assignment :
     acl_standard_nomination_breach false false false false false = false := rfl
 
+/- Reviewed on 2026-12-19. The responsible Minister may impose a goods interim ban by written online notice on an appearance of injury risk or a qualifying prior ban.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 109 Interim bans on consumer goods or product related services that will or may cause injury to any person etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1b6ac35561be7df6f2333b910964acdf271b2cbfa688e665a7bf462d7df38802. -/
+def acl_interim_goods_power (responsibleMinister writtenOnlineNotice injuryAppears foreseeableUseAppears qualifyingPriorBan : Bool) : Bool :=
+  (responsibleMinister && writtenOnlineNotice && (injuryAppears || foreseeableUseAppears || qualifyingPriorBan))
+theorem acl_interim_goods_power_satisfying_assignment :
+    acl_interim_goods_power true true false false true = true := rfl
+theorem acl_interim_goods_power_depends_on_responsibleMinister :
+    (acl_interim_goods_power false true false false true = false) ∧
+      acl_interim_goods_power true true false false true = true := by constructor <;> rfl
+theorem acl_interim_goods_power_depends_on_writtenOnlineNotice :
+    (acl_interim_goods_power true false false false true = false) ∧
+      acl_interim_goods_power true true false false true = true := by constructor <;> rfl
+theorem acl_interim_goods_power_depends_on_injuryAppears :
+    (acl_interim_goods_power true true false false false = false) ∧
+      acl_interim_goods_power true true true false false = true := by constructor <;> rfl
+theorem acl_interim_goods_power_depends_on_foreseeableUseAppears :
+    (acl_interim_goods_power true true false false false = false) ∧
+      acl_interim_goods_power true true false true false = true := by constructor <;> rfl
+theorem acl_interim_goods_power_depends_on_qualifyingPriorBan :
+    (acl_interim_goods_power true true false false false = false) ∧
+      acl_interim_goods_power true true false false true = true := by constructor <;> rfl
+theorem acl_interim_goods_power_rejecting_assignment :
+    acl_interim_goods_power false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A prior goods ban must be in force, made by another responsible Minister under paragraph (a), and cover the same or an including kind.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 109 Interim bans on consumer goods or product related services that will or may cause injury to any person etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1b6ac35561be7df6f2333b910964acdf271b2cbfa688e665a7bf462d7df38802. -/
+def acl_interim_goods_prior (otherResponsibleMinister underParagraphA sameOrIncluding inForce : Bool) : Bool :=
+  (otherResponsibleMinister && underParagraphA && sameOrIncluding && inForce)
+theorem acl_interim_goods_prior_satisfying_assignment :
+    acl_interim_goods_prior true true true true = true := rfl
+theorem acl_interim_goods_prior_depends_on_otherResponsibleMinister :
+    (acl_interim_goods_prior false true true true = false) ∧
+      acl_interim_goods_prior true true true true = true := by constructor <;> rfl
+theorem acl_interim_goods_prior_depends_on_underParagraphA :
+    (acl_interim_goods_prior true false true true = false) ∧
+      acl_interim_goods_prior true true true true = true := by constructor <;> rfl
+theorem acl_interim_goods_prior_depends_on_sameOrIncluding :
+    (acl_interim_goods_prior true true false true = false) ∧
+      acl_interim_goods_prior true true true true = true := by constructor <;> rfl
+theorem acl_interim_goods_prior_depends_on_inForce :
+    (acl_interim_goods_prior true true true false = false) ∧
+      acl_interim_goods_prior true true true true = true := by constructor <;> rfl
+theorem acl_interim_goods_prior_rejecting_assignment :
+    acl_interim_goods_prior false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The services power requires the specified appearance of injury resulting from supply or a qualifying prior ban.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 109 Interim bans on consumer goods or product related services that will or may cause injury to any person etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1b6ac35561be7df6f2333b910964acdf271b2cbfa688e665a7bf462d7df38802. -/
+def acl_interim_services_power (responsibleMinister writtenOnlineNotice resultingInjuryAppears foreseeableUseAppears qualifyingPriorBan : Bool) : Bool :=
+  (responsibleMinister && writtenOnlineNotice && (resultingInjuryAppears || foreseeableUseAppears || qualifyingPriorBan))
+theorem acl_interim_services_power_satisfying_assignment :
+    acl_interim_services_power true true false false true = true := rfl
+theorem acl_interim_services_power_depends_on_responsibleMinister :
+    (acl_interim_services_power false true false false true = false) ∧
+      acl_interim_services_power true true false false true = true := by constructor <;> rfl
+theorem acl_interim_services_power_depends_on_writtenOnlineNotice :
+    (acl_interim_services_power true false false false true = false) ∧
+      acl_interim_services_power true true false false true = true := by constructor <;> rfl
+theorem acl_interim_services_power_depends_on_resultingInjuryAppears :
+    (acl_interim_services_power true true false false false = false) ∧
+      acl_interim_services_power true true true false false = true := by constructor <;> rfl
+theorem acl_interim_services_power_depends_on_foreseeableUseAppears :
+    (acl_interim_services_power true true false false false = false) ∧
+      acl_interim_services_power true true false true false = true := by constructor <;> rfl
+theorem acl_interim_services_power_depends_on_qualifyingPriorBan :
+    (acl_interim_services_power true true false false false = false) ∧
+      acl_interim_services_power true true false false true = true := by constructor <;> rfl
+theorem acl_interim_services_power_rejecting_assignment :
+    acl_interim_services_power false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A prior services ban must be in force, made by another responsible Minister under paragraph (a), and cover the same or an including kind.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 109 Interim bans on consumer goods or product related services that will or may cause injury to any person etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1b6ac35561be7df6f2333b910964acdf271b2cbfa688e665a7bf462d7df38802. -/
+def acl_interim_services_prior (otherResponsibleMinister underParagraphA sameOrIncluding inForce : Bool) : Bool :=
+  (otherResponsibleMinister && underParagraphA && sameOrIncluding && inForce)
+theorem acl_interim_services_prior_satisfying_assignment :
+    acl_interim_services_prior true true true true = true := rfl
+theorem acl_interim_services_prior_depends_on_otherResponsibleMinister :
+    (acl_interim_services_prior false true true true = false) ∧
+      acl_interim_services_prior true true true true = true := by constructor <;> rfl
+theorem acl_interim_services_prior_depends_on_underParagraphA :
+    (acl_interim_services_prior true false true true = false) ∧
+      acl_interim_services_prior true true true true = true := by constructor <;> rfl
+theorem acl_interim_services_prior_depends_on_sameOrIncluding :
+    (acl_interim_services_prior true true false true = false) ∧
+      acl_interim_services_prior true true true true = true := by constructor <;> rfl
+theorem acl_interim_services_prior_depends_on_inForce :
+    (acl_interim_services_prior true true true false = false) ∧
+      acl_interim_services_prior true true true true = true := by constructor <;> rfl
+theorem acl_interim_services_prior_rejecting_assignment :
+    acl_interim_services_prior false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A ban imposed by the Commonwealth Minister applies in all States and Territories.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 110 Places in which interim bans apply / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 310974eba8ad6e9bce724aa3a0918b3f7b37ea7d9bb597662a93a063a4264bb7. -/
+def acl_interim_commonwealth (commonwealthMinister : Bool) : Bool :=
+  commonwealthMinister
+theorem acl_interim_commonwealth_satisfying_assignment :
+    acl_interim_commonwealth true = true := rfl
+theorem acl_interim_commonwealth_depends_on_commonwealthMinister :
+    (acl_interim_commonwealth false = false) ∧
+      acl_interim_commonwealth true = true := by constructor <;> rfl
+theorem acl_interim_commonwealth_rejecting_assignment :
+    acl_interim_commonwealth false = false := rfl
+
+/- Reviewed on 2026-12-19. A ban imposed by a responsible State Minister applies in that State.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 110 Places in which interim bans apply / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 310974eba8ad6e9bce724aa3a0918b3f7b37ea7d9bb597662a93a063a4264bb7. -/
+def acl_interim_state (stateMinister : Bool) : Bool :=
+  stateMinister
+theorem acl_interim_state_satisfying_assignment :
+    acl_interim_state true = true := rfl
+theorem acl_interim_state_depends_on_stateMinister :
+    (acl_interim_state false = false) ∧
+      acl_interim_state true = true := by constructor <;> rfl
+theorem acl_interim_state_rejecting_assignment :
+    acl_interim_state false = false := rfl
+
+/- Reviewed on 2026-12-19. A ban imposed by a responsible Territory Minister applies in that Territory.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 110 Places in which interim bans apply / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 310974eba8ad6e9bce724aa3a0918b3f7b37ea7d9bb597662a93a063a4264bb7. -/
+def acl_interim_territory (territoryMinister : Bool) : Bool :=
+  territoryMinister
+theorem acl_interim_territory_satisfying_assignment :
+    acl_interim_territory true = true := rfl
+theorem acl_interim_territory_depends_on_territoryMinister :
+    (acl_interim_territory false = false) ∧
+      acl_interim_territory true = true := by constructor <;> rfl
+theorem acl_interim_territory_rejecting_assignment :
+    acl_interim_territory false = false := rfl
+
+/- Reviewed on 2026-12-19. Subject to the Subdivision, the period starts on the specified day and ends at the end of 60 days after that day.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd. -/
+def acl_interim_initial (onOrAfterStart withinInitialPeriod : Bool) : Bool :=
+  (onOrAfterStart && withinInitialPeriod)
+theorem acl_interim_initial_satisfying_assignment :
+    acl_interim_initial true true = true := rfl
+theorem acl_interim_initial_depends_on_onOrAfterStart :
+    (acl_interim_initial false true = false) ∧
+      acl_interim_initial true true = true := by constructor <;> rfl
+theorem acl_interim_initial_depends_on_withinInitialPeriod :
+    (acl_interim_initial true false = false) ∧
+      acl_interim_initial true true = true := by constructor <;> rfl
+theorem acl_interim_initial_rejecting_assignment :
+    acl_interim_initial false false = false := rfl
+
+/- Reviewed on 2026-12-19. Before the period ends, the responsible Minister may extend it by up to 30 days by written online notice.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd. -/
+def acl_interim_first_extension (beforeEnd responsibleMinister writtenOnlineNotice periodWithinThirty : Bool) : Bool :=
+  (beforeEnd && responsibleMinister && writtenOnlineNotice && periodWithinThirty)
+theorem acl_interim_first_extension_satisfying_assignment :
+    acl_interim_first_extension true true true true = true := rfl
+theorem acl_interim_first_extension_depends_on_beforeEnd :
+    (acl_interim_first_extension false true true true = false) ∧
+      acl_interim_first_extension true true true true = true := by constructor <;> rfl
+theorem acl_interim_first_extension_depends_on_responsibleMinister :
+    (acl_interim_first_extension true false true true = false) ∧
+      acl_interim_first_extension true true true true = true := by constructor <;> rfl
+theorem acl_interim_first_extension_depends_on_writtenOnlineNotice :
+    (acl_interim_first_extension true true false true = false) ∧
+      acl_interim_first_extension true true true true = true := by constructor <;> rfl
+theorem acl_interim_first_extension_depends_on_periodWithinThirty :
+    (acl_interim_first_extension true true true false = false) ∧
+      acl_interim_first_extension true true true true = true := by constructor <;> rfl
+theorem acl_interim_first_extension_rejecting_assignment :
+    acl_interim_first_extension false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A non-Commonwealth responsible Minister may request a further extension in writing during the extended period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd. -/
+def acl_interim_request (extendedUnderTwo extendedNotEnded notCommonwealth writtenRequest : Bool) : Bool :=
+  (extendedUnderTwo && extendedNotEnded && notCommonwealth && writtenRequest)
+theorem acl_interim_request_satisfying_assignment :
+    acl_interim_request true true true true = true := rfl
+theorem acl_interim_request_depends_on_extendedUnderTwo :
+    (acl_interim_request false true true true = false) ∧
+      acl_interim_request true true true true = true := by constructor <;> rfl
+theorem acl_interim_request_depends_on_extendedNotEnded :
+    (acl_interim_request true false true true = false) ∧
+      acl_interim_request true true true true = true := by constructor <;> rfl
+theorem acl_interim_request_depends_on_notCommonwealth :
+    (acl_interim_request true true false true = false) ∧
+      acl_interim_request true true true true = true := by constructor <;> rfl
+theorem acl_interim_request_depends_on_writtenRequest :
+    (acl_interim_request true true true false = false) ∧
+      acl_interim_request true true true true = true := by constructor <;> rfl
+theorem acl_interim_request_rejecting_assignment :
+    acl_interim_request false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Commonwealth Minister may extend the period on request by written online notice for up to 30 days.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd. -/
+def acl_interim_requested_extension (requestUnderThree commonwealthMinister writtenOnlineNotice periodWithinThirty : Bool) : Bool :=
+  (requestUnderThree && commonwealthMinister && writtenOnlineNotice && periodWithinThirty)
+theorem acl_interim_requested_extension_satisfying_assignment :
+    acl_interim_requested_extension true true true true = true := rfl
+theorem acl_interim_requested_extension_depends_on_requestUnderThree :
+    (acl_interim_requested_extension false true true true = false) ∧
+      acl_interim_requested_extension true true true true = true := by constructor <;> rfl
+theorem acl_interim_requested_extension_depends_on_commonwealthMinister :
+    (acl_interim_requested_extension true false true true = false) ∧
+      acl_interim_requested_extension true true true true = true := by constructor <;> rfl
+theorem acl_interim_requested_extension_depends_on_writtenOnlineNotice :
+    (acl_interim_requested_extension true true false true = false) ∧
+      acl_interim_requested_extension true true true true = true := by constructor <;> rfl
+theorem acl_interim_requested_extension_depends_on_periodWithinThirty :
+    (acl_interim_requested_extension true true true false = false) ∧
+      acl_interim_requested_extension true true true true = true := by constructor <;> rfl
+theorem acl_interim_requested_extension_rejecting_assignment :
+    acl_interim_requested_extension false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. If no decision has been made immediately before the extended period ends, the further extension is deemed to be 30 days.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd. -/
+def acl_interim_deemed_extension (requestUnderThree noDecisionImmediatelyBeforeEnd : Bool) : Bool :=
+  (requestUnderThree && noDecisionImmediatelyBeforeEnd)
+theorem acl_interim_deemed_extension_satisfying_assignment :
+    acl_interim_deemed_extension true true = true := rfl
+theorem acl_interim_deemed_extension_depends_on_requestUnderThree :
+    (acl_interim_deemed_extension false true = false) ∧
+      acl_interim_deemed_extension true true = true := by constructor <;> rfl
+theorem acl_interim_deemed_extension_depends_on_noDecisionImmediatelyBeforeEnd :
+    (acl_interim_deemed_extension true false = false) ∧
+      acl_interim_deemed_extension true true = true := by constructor <;> rfl
+theorem acl_interim_deemed_extension_rejecting_assignment :
+    acl_interim_deemed_extension false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a Commonwealth-imposed ban extended under subsection (2), the Commonwealth Minister may extend it again before it ends by written online notice for up to 30 days.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd. -/
+def acl_interim_commonwealth_extension (extendedUnderTwo extendedNotEnded commonwealthImposed writtenOnlineNotice periodWithinThirty : Bool) : Bool :=
+  (extendedUnderTwo && extendedNotEnded && commonwealthImposed && writtenOnlineNotice && periodWithinThirty)
+theorem acl_interim_commonwealth_extension_satisfying_assignment :
+    acl_interim_commonwealth_extension true true true true true = true := rfl
+theorem acl_interim_commonwealth_extension_depends_on_extendedUnderTwo :
+    (acl_interim_commonwealth_extension false true true true true = false) ∧
+      acl_interim_commonwealth_extension true true true true true = true := by constructor <;> rfl
+theorem acl_interim_commonwealth_extension_depends_on_extendedNotEnded :
+    (acl_interim_commonwealth_extension true false true true true = false) ∧
+      acl_interim_commonwealth_extension true true true true true = true := by constructor <;> rfl
+theorem acl_interim_commonwealth_extension_depends_on_commonwealthImposed :
+    (acl_interim_commonwealth_extension true true false true true = false) ∧
+      acl_interim_commonwealth_extension true true true true true = true := by constructor <;> rfl
+theorem acl_interim_commonwealth_extension_depends_on_writtenOnlineNotice :
+    (acl_interim_commonwealth_extension true true true false true = false) ∧
+      acl_interim_commonwealth_extension true true true true true = true := by constructor <;> rfl
+theorem acl_interim_commonwealth_extension_depends_on_periodWithinThirty :
+    (acl_interim_commonwealth_extension true true true true false = false) ∧
+      acl_interim_commonwealth_extension true true true true true = true := by constructor <;> rfl
+theorem acl_interim_commonwealth_extension_rejecting_assignment :
+    acl_interim_commonwealth_extension false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The original goods ban ceases to the extent of the covered goods immediately before the Commonwealth ban comes into force.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 112 Interaction of multiple interim bans / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b3b7b7bbec9719527a3191c3c81d1552d670b369a593f77a9db977fa463624f7. -/
+def acl_interim_goods_replacement (originalNonCommonwealth originalInForce commonwealthImposes sameOrIncluding : Bool) : Bool :=
+  (originalNonCommonwealth && originalInForce && commonwealthImposes && sameOrIncluding)
+theorem acl_interim_goods_replacement_satisfying_assignment :
+    acl_interim_goods_replacement true true true true = true := rfl
+theorem acl_interim_goods_replacement_depends_on_originalNonCommonwealth :
+    (acl_interim_goods_replacement false true true true = false) ∧
+      acl_interim_goods_replacement true true true true = true := by constructor <;> rfl
+theorem acl_interim_goods_replacement_depends_on_originalInForce :
+    (acl_interim_goods_replacement true false true true = false) ∧
+      acl_interim_goods_replacement true true true true = true := by constructor <;> rfl
+theorem acl_interim_goods_replacement_depends_on_commonwealthImposes :
+    (acl_interim_goods_replacement true true false true = false) ∧
+      acl_interim_goods_replacement true true true true = true := by constructor <;> rfl
+theorem acl_interim_goods_replacement_depends_on_sameOrIncluding :
+    (acl_interim_goods_replacement true true true false = false) ∧
+      acl_interim_goods_replacement true true true true = true := by constructor <;> rfl
+theorem acl_interim_goods_replacement_rejecting_assignment :
+    acl_interim_goods_replacement false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The original services ban ceases to the extent of the covered services immediately before the Commonwealth ban comes into force.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 112 Interaction of multiple interim bans / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b3b7b7bbec9719527a3191c3c81d1552d670b369a593f77a9db977fa463624f7. -/
+def acl_interim_services_replacement (originalNonCommonwealth originalInForce commonwealthImposes sameOrIncluding : Bool) : Bool :=
+  (originalNonCommonwealth && originalInForce && commonwealthImposes && sameOrIncluding)
+theorem acl_interim_services_replacement_satisfying_assignment :
+    acl_interim_services_replacement true true true true = true := rfl
+theorem acl_interim_services_replacement_depends_on_originalNonCommonwealth :
+    (acl_interim_services_replacement false true true true = false) ∧
+      acl_interim_services_replacement true true true true = true := by constructor <;> rfl
+theorem acl_interim_services_replacement_depends_on_originalInForce :
+    (acl_interim_services_replacement true false true true = false) ∧
+      acl_interim_services_replacement true true true true = true := by constructor <;> rfl
+theorem acl_interim_services_replacement_depends_on_commonwealthImposes :
+    (acl_interim_services_replacement true true false true = false) ∧
+      acl_interim_services_replacement true true true true = true := by constructor <;> rfl
+theorem acl_interim_services_replacement_depends_on_sameOrIncluding :
+    (acl_interim_services_replacement true true true false = false) ∧
+      acl_interim_services_replacement true true true true = true := by constructor <;> rfl
+theorem acl_interim_services_replacement_rejecting_assignment :
+    acl_interim_services_replacement false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The responsible Minister may revoke by written online notice. The ban ceases on the day specified in the notice.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 113 Revocation of interim bans.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8c1fc104ce873be7cc973681992df799052328180995be674075d4ef216fceb9. -/
+def acl_interim_revocation (responsibleMinister writtenOnlineNotice specifiedDay : Bool) : Bool :=
+  (responsibleMinister && writtenOnlineNotice && specifiedDay)
+theorem acl_interim_revocation_satisfying_assignment :
+    acl_interim_revocation true true true = true := rfl
+theorem acl_interim_revocation_depends_on_responsibleMinister :
+    (acl_interim_revocation false true true = false) ∧
+      acl_interim_revocation true true true = true := by constructor <;> rfl
+theorem acl_interim_revocation_depends_on_writtenOnlineNotice :
+    (acl_interim_revocation true false true = false) ∧
+      acl_interim_revocation true true true = true := by constructor <;> rfl
+theorem acl_interim_revocation_depends_on_specifiedDay :
+    (acl_interim_revocation true true false = false) ∧
+      acl_interim_revocation true true true = true := by constructor <;> rfl
+theorem acl_interim_revocation_rejecting_assignment :
+    acl_interim_revocation false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -19140,5 +19491,197 @@ theorem acl_standard_nomination_breach_input_assignments_are_distinct : (boolean
 theorem acl_standard_nomination_breach_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem acl_standard_nomination_breach_truth_table_true_count : booleanTrueCount acl_standard_nomination_breach_truth_table = 3 := by decide
 theorem acl_standard_nomination_breach_truth_table_false_count : booleanFalseCount acl_standard_nomination_breach_truth_table = 29 := by decide
+
+def acl_interim_goods_power_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [responsibleMinister, writtenOnlineNotice, injuryAppears, foreseeableUseAppears, qualifyingPriorBan] =>
+        acl_interim_goods_power responsibleMinister writtenOnlineNotice injuryAppears foreseeableUseAppears qualifyingPriorBan
+    | _ => false)
+theorem acl_interim_goods_power_truth_table_row_count : acl_interim_goods_power_truth_table.length = 32 := by simp [acl_interim_goods_power_truth_table, booleanAssignments_length]
+theorem acl_interim_goods_power_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_interim_goods_power_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_interim_goods_power_truth_table_true_count : booleanTrueCount acl_interim_goods_power_truth_table = 7 := by decide
+theorem acl_interim_goods_power_truth_table_false_count : booleanFalseCount acl_interim_goods_power_truth_table = 25 := by decide
+
+def acl_interim_goods_prior_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [otherResponsibleMinister, underParagraphA, sameOrIncluding, inForce] =>
+        acl_interim_goods_prior otherResponsibleMinister underParagraphA sameOrIncluding inForce
+    | _ => false)
+theorem acl_interim_goods_prior_truth_table_row_count : acl_interim_goods_prior_truth_table.length = 16 := by simp [acl_interim_goods_prior_truth_table, booleanAssignments_length]
+theorem acl_interim_goods_prior_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_interim_goods_prior_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_interim_goods_prior_truth_table_true_count : booleanTrueCount acl_interim_goods_prior_truth_table = 1 := by decide
+theorem acl_interim_goods_prior_truth_table_false_count : booleanFalseCount acl_interim_goods_prior_truth_table = 15 := by decide
+
+def acl_interim_services_power_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [responsibleMinister, writtenOnlineNotice, resultingInjuryAppears, foreseeableUseAppears, qualifyingPriorBan] =>
+        acl_interim_services_power responsibleMinister writtenOnlineNotice resultingInjuryAppears foreseeableUseAppears qualifyingPriorBan
+    | _ => false)
+theorem acl_interim_services_power_truth_table_row_count : acl_interim_services_power_truth_table.length = 32 := by simp [acl_interim_services_power_truth_table, booleanAssignments_length]
+theorem acl_interim_services_power_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_interim_services_power_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_interim_services_power_truth_table_true_count : booleanTrueCount acl_interim_services_power_truth_table = 7 := by decide
+theorem acl_interim_services_power_truth_table_false_count : booleanFalseCount acl_interim_services_power_truth_table = 25 := by decide
+
+def acl_interim_services_prior_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [otherResponsibleMinister, underParagraphA, sameOrIncluding, inForce] =>
+        acl_interim_services_prior otherResponsibleMinister underParagraphA sameOrIncluding inForce
+    | _ => false)
+theorem acl_interim_services_prior_truth_table_row_count : acl_interim_services_prior_truth_table.length = 16 := by simp [acl_interim_services_prior_truth_table, booleanAssignments_length]
+theorem acl_interim_services_prior_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_interim_services_prior_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_interim_services_prior_truth_table_true_count : booleanTrueCount acl_interim_services_prior_truth_table = 1 := by decide
+theorem acl_interim_services_prior_truth_table_false_count : booleanFalseCount acl_interim_services_prior_truth_table = 15 := by decide
+
+def acl_interim_commonwealth_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [commonwealthMinister] =>
+        acl_interim_commonwealth commonwealthMinister
+    | _ => false)
+theorem acl_interim_commonwealth_truth_table_row_count : acl_interim_commonwealth_truth_table.length = 2 := by simp [acl_interim_commonwealth_truth_table, booleanAssignments_length]
+theorem acl_interim_commonwealth_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_interim_commonwealth_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_interim_commonwealth_truth_table_true_count : booleanTrueCount acl_interim_commonwealth_truth_table = 1 := by decide
+theorem acl_interim_commonwealth_truth_table_false_count : booleanFalseCount acl_interim_commonwealth_truth_table = 1 := by decide
+
+def acl_interim_state_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [stateMinister] =>
+        acl_interim_state stateMinister
+    | _ => false)
+theorem acl_interim_state_truth_table_row_count : acl_interim_state_truth_table.length = 2 := by simp [acl_interim_state_truth_table, booleanAssignments_length]
+theorem acl_interim_state_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_interim_state_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_interim_state_truth_table_true_count : booleanTrueCount acl_interim_state_truth_table = 1 := by decide
+theorem acl_interim_state_truth_table_false_count : booleanFalseCount acl_interim_state_truth_table = 1 := by decide
+
+def acl_interim_territory_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [territoryMinister] =>
+        acl_interim_territory territoryMinister
+    | _ => false)
+theorem acl_interim_territory_truth_table_row_count : acl_interim_territory_truth_table.length = 2 := by simp [acl_interim_territory_truth_table, booleanAssignments_length]
+theorem acl_interim_territory_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_interim_territory_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_interim_territory_truth_table_true_count : booleanTrueCount acl_interim_territory_truth_table = 1 := by decide
+theorem acl_interim_territory_truth_table_false_count : booleanFalseCount acl_interim_territory_truth_table = 1 := by decide
+
+def acl_interim_initial_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [onOrAfterStart, withinInitialPeriod] =>
+        acl_interim_initial onOrAfterStart withinInitialPeriod
+    | _ => false)
+theorem acl_interim_initial_truth_table_row_count : acl_interim_initial_truth_table.length = 4 := by simp [acl_interim_initial_truth_table, booleanAssignments_length]
+theorem acl_interim_initial_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_interim_initial_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_interim_initial_truth_table_true_count : booleanTrueCount acl_interim_initial_truth_table = 1 := by decide
+theorem acl_interim_initial_truth_table_false_count : booleanFalseCount acl_interim_initial_truth_table = 3 := by decide
+
+def acl_interim_first_extension_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [beforeEnd, responsibleMinister, writtenOnlineNotice, periodWithinThirty] =>
+        acl_interim_first_extension beforeEnd responsibleMinister writtenOnlineNotice periodWithinThirty
+    | _ => false)
+theorem acl_interim_first_extension_truth_table_row_count : acl_interim_first_extension_truth_table.length = 16 := by simp [acl_interim_first_extension_truth_table, booleanAssignments_length]
+theorem acl_interim_first_extension_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_interim_first_extension_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_interim_first_extension_truth_table_true_count : booleanTrueCount acl_interim_first_extension_truth_table = 1 := by decide
+theorem acl_interim_first_extension_truth_table_false_count : booleanFalseCount acl_interim_first_extension_truth_table = 15 := by decide
+
+def acl_interim_request_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [extendedUnderTwo, extendedNotEnded, notCommonwealth, writtenRequest] =>
+        acl_interim_request extendedUnderTwo extendedNotEnded notCommonwealth writtenRequest
+    | _ => false)
+theorem acl_interim_request_truth_table_row_count : acl_interim_request_truth_table.length = 16 := by simp [acl_interim_request_truth_table, booleanAssignments_length]
+theorem acl_interim_request_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_interim_request_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_interim_request_truth_table_true_count : booleanTrueCount acl_interim_request_truth_table = 1 := by decide
+theorem acl_interim_request_truth_table_false_count : booleanFalseCount acl_interim_request_truth_table = 15 := by decide
+
+def acl_interim_requested_extension_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [requestUnderThree, commonwealthMinister, writtenOnlineNotice, periodWithinThirty] =>
+        acl_interim_requested_extension requestUnderThree commonwealthMinister writtenOnlineNotice periodWithinThirty
+    | _ => false)
+theorem acl_interim_requested_extension_truth_table_row_count : acl_interim_requested_extension_truth_table.length = 16 := by simp [acl_interim_requested_extension_truth_table, booleanAssignments_length]
+theorem acl_interim_requested_extension_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_interim_requested_extension_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_interim_requested_extension_truth_table_true_count : booleanTrueCount acl_interim_requested_extension_truth_table = 1 := by decide
+theorem acl_interim_requested_extension_truth_table_false_count : booleanFalseCount acl_interim_requested_extension_truth_table = 15 := by decide
+
+def acl_interim_deemed_extension_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [requestUnderThree, noDecisionImmediatelyBeforeEnd] =>
+        acl_interim_deemed_extension requestUnderThree noDecisionImmediatelyBeforeEnd
+    | _ => false)
+theorem acl_interim_deemed_extension_truth_table_row_count : acl_interim_deemed_extension_truth_table.length = 4 := by simp [acl_interim_deemed_extension_truth_table, booleanAssignments_length]
+theorem acl_interim_deemed_extension_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_interim_deemed_extension_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_interim_deemed_extension_truth_table_true_count : booleanTrueCount acl_interim_deemed_extension_truth_table = 1 := by decide
+theorem acl_interim_deemed_extension_truth_table_false_count : booleanFalseCount acl_interim_deemed_extension_truth_table = 3 := by decide
+
+def acl_interim_commonwealth_extension_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [extendedUnderTwo, extendedNotEnded, commonwealthImposed, writtenOnlineNotice, periodWithinThirty] =>
+        acl_interim_commonwealth_extension extendedUnderTwo extendedNotEnded commonwealthImposed writtenOnlineNotice periodWithinThirty
+    | _ => false)
+theorem acl_interim_commonwealth_extension_truth_table_row_count : acl_interim_commonwealth_extension_truth_table.length = 32 := by simp [acl_interim_commonwealth_extension_truth_table, booleanAssignments_length]
+theorem acl_interim_commonwealth_extension_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_interim_commonwealth_extension_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_interim_commonwealth_extension_truth_table_true_count : booleanTrueCount acl_interim_commonwealth_extension_truth_table = 1 := by decide
+theorem acl_interim_commonwealth_extension_truth_table_false_count : booleanFalseCount acl_interim_commonwealth_extension_truth_table = 31 := by decide
+
+def acl_interim_goods_replacement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [originalNonCommonwealth, originalInForce, commonwealthImposes, sameOrIncluding] =>
+        acl_interim_goods_replacement originalNonCommonwealth originalInForce commonwealthImposes sameOrIncluding
+    | _ => false)
+theorem acl_interim_goods_replacement_truth_table_row_count : acl_interim_goods_replacement_truth_table.length = 16 := by simp [acl_interim_goods_replacement_truth_table, booleanAssignments_length]
+theorem acl_interim_goods_replacement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_interim_goods_replacement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_interim_goods_replacement_truth_table_true_count : booleanTrueCount acl_interim_goods_replacement_truth_table = 1 := by decide
+theorem acl_interim_goods_replacement_truth_table_false_count : booleanFalseCount acl_interim_goods_replacement_truth_table = 15 := by decide
+
+def acl_interim_services_replacement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [originalNonCommonwealth, originalInForce, commonwealthImposes, sameOrIncluding] =>
+        acl_interim_services_replacement originalNonCommonwealth originalInForce commonwealthImposes sameOrIncluding
+    | _ => false)
+theorem acl_interim_services_replacement_truth_table_row_count : acl_interim_services_replacement_truth_table.length = 16 := by simp [acl_interim_services_replacement_truth_table, booleanAssignments_length]
+theorem acl_interim_services_replacement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_interim_services_replacement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_interim_services_replacement_truth_table_true_count : booleanTrueCount acl_interim_services_replacement_truth_table = 1 := by decide
+theorem acl_interim_services_replacement_truth_table_false_count : booleanFalseCount acl_interim_services_replacement_truth_table = 15 := by decide
+
+def acl_interim_revocation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [responsibleMinister, writtenOnlineNotice, specifiedDay] =>
+        acl_interim_revocation responsibleMinister writtenOnlineNotice specifiedDay
+    | _ => false)
+theorem acl_interim_revocation_truth_table_row_count : acl_interim_revocation_truth_table.length = 8 := by simp [acl_interim_revocation_truth_table, booleanAssignments_length]
+theorem acl_interim_revocation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_interim_revocation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_interim_revocation_truth_table_true_count : booleanTrueCount acl_interim_revocation_truth_table = 1 := by decide
+theorem acl_interim_revocation_truth_table_false_count : booleanFalseCount acl_interim_revocation_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

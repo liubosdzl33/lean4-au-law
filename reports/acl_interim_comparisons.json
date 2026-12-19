@@ -1,0 +1,64 @@
+{
+  "drafts_sha256": "b2acde19b3935e1539d6abc8a5d9b6ffee5d15d3cdda4b2c71c9934e2bd4e5e0",
+  "model_sha256": "d771f5fd395ef502f41440d5b5a32254fadd4add15dffab9fcf09466663ce847",
+  "checks_sha256": "5baf2af171658ec4295b471e8df5ad8cfb680591c1a869e34b06fb78f6d06b55",
+  "comparisons": [
+    {
+      "section": "109_1",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1643,
+        "generated_tokens": 772,
+        "elapsed_ms": 10823.54,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "111_2",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 336,
+        "generated_tokens": 192,
+        "elapsed_ms": 2474.15,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "111_5",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 367,
+        "generated_tokens": 213,
+        "elapsed_ms": 2294.44,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "112_1",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1492,
+        "generated_tokens": 519,
+        "elapsed_ms": 7406.35,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs are mapped positionally to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

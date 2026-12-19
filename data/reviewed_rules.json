@@ -223465,6 +223465,502 @@
       "excerpt_sha256": "c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 108 Requirements relating to alternative methods of complying / subsection (3)"
+    },
+    {
+      "id": "acl_interim_goods_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The responsible Minister may impose a goods interim ban by written online notice on an appearance of injury risk or a qualifying prior ban.",
+      "boolean_inputs": [
+        "responsibleMinister",
+        "writtenOnlineNotice",
+        "injuryAppears",
+        "foreseeableUseAppears",
+        "qualifyingPriorBan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "or": [
+              {
+                "var": "injuryAppears"
+              },
+              {
+                "var": "foreseeableUseAppears"
+              },
+              {
+                "var": "qualifyingPriorBan"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "109",
+      "provision_key": "v3:b8d96f4d07a0b5a223d1521f0b018690c82c1456792f8711b9f6d4fc173d9b2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b6ac35561be7df6f2333b910964acdf271b2cbfa688e665a7bf462d7df38802",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 109 Interim bans on consumer goods or product related services that will or may cause injury to any person etc. / subsection (1)"
+    },
+    {
+      "id": "acl_interim_goods_prior",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prior goods ban must be in force, made by another responsible Minister under paragraph (a), and cover the same or an including kind.",
+      "boolean_inputs": [
+        "otherResponsibleMinister",
+        "underParagraphA",
+        "sameOrIncluding",
+        "inForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherResponsibleMinister"
+          },
+          {
+            "var": "underParagraphA"
+          },
+          {
+            "var": "sameOrIncluding"
+          },
+          {
+            "var": "inForce"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "109",
+      "provision_key": "v3:b8d96f4d07a0b5a223d1521f0b018690c82c1456792f8711b9f6d4fc173d9b2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b6ac35561be7df6f2333b910964acdf271b2cbfa688e665a7bf462d7df38802",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 109 Interim bans on consumer goods or product related services that will or may cause injury to any person etc. / subsection (1)"
+    },
+    {
+      "id": "acl_interim_services_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The services power requires the specified appearance of injury resulting from supply or a qualifying prior ban.",
+      "boolean_inputs": [
+        "responsibleMinister",
+        "writtenOnlineNotice",
+        "resultingInjuryAppears",
+        "foreseeableUseAppears",
+        "qualifyingPriorBan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "or": [
+              {
+                "var": "resultingInjuryAppears"
+              },
+              {
+                "var": "foreseeableUseAppears"
+              },
+              {
+                "var": "qualifyingPriorBan"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "109",
+      "provision_key": "v3:b8d96f4d07a0b5a223d1521f0b018690c82c1456792f8711b9f6d4fc173d9b2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b6ac35561be7df6f2333b910964acdf271b2cbfa688e665a7bf462d7df38802",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 109 Interim bans on consumer goods or product related services that will or may cause injury to any person etc. / subsection (2)"
+    },
+    {
+      "id": "acl_interim_services_prior",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prior services ban must be in force, made by another responsible Minister under paragraph (a), and cover the same or an including kind.",
+      "boolean_inputs": [
+        "otherResponsibleMinister",
+        "underParagraphA",
+        "sameOrIncluding",
+        "inForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherResponsibleMinister"
+          },
+          {
+            "var": "underParagraphA"
+          },
+          {
+            "var": "sameOrIncluding"
+          },
+          {
+            "var": "inForce"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "109",
+      "provision_key": "v3:b8d96f4d07a0b5a223d1521f0b018690c82c1456792f8711b9f6d4fc173d9b2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b6ac35561be7df6f2333b910964acdf271b2cbfa688e665a7bf462d7df38802",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 109 Interim bans on consumer goods or product related services that will or may cause injury to any person etc. / subsection (2)"
+    },
+    {
+      "id": "acl_interim_commonwealth",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A ban imposed by the Commonwealth Minister applies in all States and Territories.",
+      "boolean_inputs": [
+        "commonwealthMinister"
+      ],
+      "formula": {
+        "var": "commonwealthMinister"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "110",
+      "provision_key": "v3:fcdc245055c394309e8d9384b3ae5261ed0187b9367adfc579ee187b24ca5243",
+      "extractor_version": 5,
+      "excerpt_sha256": "310974eba8ad6e9bce724aa3a0918b3f7b37ea7d9bb597662a93a063a4264bb7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 110 Places in which interim bans apply / subsection (1)"
+    },
+    {
+      "id": "acl_interim_state",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A ban imposed by a responsible State Minister applies in that State.",
+      "boolean_inputs": [
+        "stateMinister"
+      ],
+      "formula": {
+        "var": "stateMinister"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "110",
+      "provision_key": "v3:fcdc245055c394309e8d9384b3ae5261ed0187b9367adfc579ee187b24ca5243",
+      "extractor_version": 5,
+      "excerpt_sha256": "310974eba8ad6e9bce724aa3a0918b3f7b37ea7d9bb597662a93a063a4264bb7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 110 Places in which interim bans apply / subsection (2)"
+    },
+    {
+      "id": "acl_interim_territory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A ban imposed by a responsible Territory Minister applies in that Territory.",
+      "boolean_inputs": [
+        "territoryMinister"
+      ],
+      "formula": {
+        "var": "territoryMinister"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "110",
+      "provision_key": "v3:fcdc245055c394309e8d9384b3ae5261ed0187b9367adfc579ee187b24ca5243",
+      "extractor_version": 5,
+      "excerpt_sha256": "310974eba8ad6e9bce724aa3a0918b3f7b37ea7d9bb597662a93a063a4264bb7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 110 Places in which interim bans apply / subsection (3)"
+    },
+    {
+      "id": "acl_interim_initial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to the Subdivision, the period starts on the specified day and ends at the end of 60 days after that day.",
+      "boolean_inputs": [
+        "onOrAfterStart",
+        "withinInitialPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onOrAfterStart"
+          },
+          {
+            "var": "withinInitialPeriod"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "111",
+      "provision_key": "v3:9df4a58aaee60dfdf8276338b5ccd3fa5e44061db3ba2c22221d05a1a659e74a",
+      "extractor_version": 5,
+      "excerpt_sha256": "dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (1)"
+    },
+    {
+      "id": "acl_interim_first_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before the period ends, the responsible Minister may extend it by up to 30 days by written online notice.",
+      "boolean_inputs": [
+        "beforeEnd",
+        "responsibleMinister",
+        "writtenOnlineNotice",
+        "periodWithinThirty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeEnd"
+          },
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "var": "periodWithinThirty"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "111",
+      "provision_key": "v3:9df4a58aaee60dfdf8276338b5ccd3fa5e44061db3ba2c22221d05a1a659e74a",
+      "extractor_version": 5,
+      "excerpt_sha256": "dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (2)"
+    },
+    {
+      "id": "acl_interim_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-Commonwealth responsible Minister may request a further extension in writing during the extended period.",
+      "boolean_inputs": [
+        "extendedUnderTwo",
+        "extendedNotEnded",
+        "notCommonwealth",
+        "writtenRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extendedUnderTwo"
+          },
+          {
+            "var": "extendedNotEnded"
+          },
+          {
+            "var": "notCommonwealth"
+          },
+          {
+            "var": "writtenRequest"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "111",
+      "provision_key": "v3:9df4a58aaee60dfdf8276338b5ccd3fa5e44061db3ba2c22221d05a1a659e74a",
+      "extractor_version": 5,
+      "excerpt_sha256": "dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (3)"
+    },
+    {
+      "id": "acl_interim_requested_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth Minister may extend the period on request by written online notice for up to 30 days.",
+      "boolean_inputs": [
+        "requestUnderThree",
+        "commonwealthMinister",
+        "writtenOnlineNotice",
+        "periodWithinThirty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestUnderThree"
+          },
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "var": "periodWithinThirty"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "111",
+      "provision_key": "v3:9df4a58aaee60dfdf8276338b5ccd3fa5e44061db3ba2c22221d05a1a659e74a",
+      "extractor_version": 5,
+      "excerpt_sha256": "dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (4)"
+    },
+    {
+      "id": "acl_interim_deemed_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If no decision has been made immediately before the extended period ends, the further extension is deemed to be 30 days.",
+      "boolean_inputs": [
+        "requestUnderThree",
+        "noDecisionImmediatelyBeforeEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestUnderThree"
+          },
+          {
+            "var": "noDecisionImmediatelyBeforeEnd"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "111",
+      "provision_key": "v3:9df4a58aaee60dfdf8276338b5ccd3fa5e44061db3ba2c22221d05a1a659e74a",
+      "extractor_version": 5,
+      "excerpt_sha256": "dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (5)"
+    },
+    {
+      "id": "acl_interim_commonwealth_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a Commonwealth-imposed ban extended under subsection (2), the Commonwealth Minister may extend it again before it ends by written online notice for up to 30 days.",
+      "boolean_inputs": [
+        "extendedUnderTwo",
+        "extendedNotEnded",
+        "commonwealthImposed",
+        "writtenOnlineNotice",
+        "periodWithinThirty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extendedUnderTwo"
+          },
+          {
+            "var": "extendedNotEnded"
+          },
+          {
+            "var": "commonwealthImposed"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "var": "periodWithinThirty"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "111",
+      "provision_key": "v3:9df4a58aaee60dfdf8276338b5ccd3fa5e44061db3ba2c22221d05a1a659e74a",
+      "extractor_version": 5,
+      "excerpt_sha256": "dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 111 Ban period for interim bans / subsection (6)"
+    },
+    {
+      "id": "acl_interim_goods_replacement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The original goods ban ceases to the extent of the covered goods immediately before the Commonwealth ban comes into force.",
+      "boolean_inputs": [
+        "originalNonCommonwealth",
+        "originalInForce",
+        "commonwealthImposes",
+        "sameOrIncluding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalNonCommonwealth"
+          },
+          {
+            "var": "originalInForce"
+          },
+          {
+            "var": "commonwealthImposes"
+          },
+          {
+            "var": "sameOrIncluding"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "112",
+      "provision_key": "v3:3e2187318fc11b1ba0a6b8eaefd4edf8f15a7904f438a6afa62edafe553fa0ed",
+      "extractor_version": 5,
+      "excerpt_sha256": "b3b7b7bbec9719527a3191c3c81d1552d670b369a593f77a9db977fa463624f7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 112 Interaction of multiple interim bans / subsection (1)"
+    },
+    {
+      "id": "acl_interim_services_replacement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The original services ban ceases to the extent of the covered services immediately before the Commonwealth ban comes into force.",
+      "boolean_inputs": [
+        "originalNonCommonwealth",
+        "originalInForce",
+        "commonwealthImposes",
+        "sameOrIncluding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalNonCommonwealth"
+          },
+          {
+            "var": "originalInForce"
+          },
+          {
+            "var": "commonwealthImposes"
+          },
+          {
+            "var": "sameOrIncluding"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "112",
+      "provision_key": "v3:3e2187318fc11b1ba0a6b8eaefd4edf8f15a7904f438a6afa62edafe553fa0ed",
+      "extractor_version": 5,
+      "excerpt_sha256": "b3b7b7bbec9719527a3191c3c81d1552d670b369a593f77a9db977fa463624f7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 112 Interaction of multiple interim bans / subsection (2)"
+    },
+    {
+      "id": "acl_interim_revocation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The responsible Minister may revoke by written online notice. The ban ceases on the day specified in the notice.",
+      "boolean_inputs": [
+        "responsibleMinister",
+        "writtenOnlineNotice",
+        "specifiedDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "var": "specifiedDay"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "113",
+      "provision_key": "v3:68446aaebb7521d23c6b22056aaaab3fcf58a5a7323f0e86a5e7ef8277698a2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "8c1fc104ce873be7cc973681992df799052328180995be674075d4ef216fceb9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 113 Revocation of interim bans"
     }
   ]
 }

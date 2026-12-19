@@ -1,0 +1,91 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "112",
+  "provision_key": "v3:3e2187318fc11b1ba0a6b8eaefd4edf8f15a7904f438a6afa62edafe553fa0ed",
+  "provision_sha256": "b3b7b7bbec9719527a3191c3c81d1552d670b369a593f77a9db977fa463624f7",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "112": {
+      "start": 0,
+      "end": 1156,
+      "sha256": "b3b7b7bbec9719527a3191c3c81d1552d670b369a593f77a9db977fa463624f7"
+    },
+    "112(1)": {
+      "start": 41,
+      "end": 582,
+      "sha256": "fa9c07c67b99b722c4d85a755f7f2b3739999d38341b1ba5c670f83d0eca4bae"
+    },
+    "112(2)": {
+      "start": 583,
+      "end": 1156,
+      "sha256": "a15ff187292ab1d9e04f453d3d56d8d3c9ab78c74fc04169eaeb54eae9912476"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_interim_goods_replacement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "originalNonCommonwealth",
+        "originalInForce",
+        "commonwealthImposes",
+        "sameOrIncluding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalNonCommonwealth"
+          },
+          {
+            "var": "originalInForce"
+          },
+          {
+            "var": "commonwealthImposes"
+          },
+          {
+            "var": "sameOrIncluding"
+          }
+        ]
+      },
+      "review_note": "The original goods ban ceases to the extent of the covered goods immediately before the Commonwealth ban comes into force.",
+      "passage_ids": [
+        "112(1)"
+      ]
+    },
+    {
+      "id": "acl_interim_services_replacement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "originalNonCommonwealth",
+        "originalInForce",
+        "commonwealthImposes",
+        "sameOrIncluding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalNonCommonwealth"
+          },
+          {
+            "var": "originalInForce"
+          },
+          {
+            "var": "commonwealthImposes"
+          },
+          {
+            "var": "sameOrIncluding"
+          }
+        ]
+      },
+      "review_note": "The original services ban ceases to the extent of the covered services immediately before the Commonwealth ban comes into force.",
+      "passage_ids": [
+        "112(2)"
+      ]
+    }
+  ]
+}

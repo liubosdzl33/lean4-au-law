@@ -366,5 +366,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerSafetyStandards.lean",
     "label": "Consumer safety standards",
     "short_label": "Standards"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_interim_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerInterimBans.lean",
+    "label": "Consumer interim bans",
+    "short_label": "Interim bans"
   }
 ]

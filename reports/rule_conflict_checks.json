@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "2e3fca4c3cd84a2014e23d138df269cbed206d7aa9128b6d550802f4507ef208",
+  "scenarios_sha256": "b57cff6f43da578a6d8ba019e034081c5ade2417c4d3f7ec48fb895abfac4647",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -32486,6 +32486,88 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "107",
           "sha256": "f845a5a2d2a802b051c54035162c47cfbf064869d540894dfd60d4c5dae1c90d"
+        }
+      ]
+    },
+    {
+      "id": "acl-interim-expired-prior",
+      "interpretation": "An expired prior ban alone cannot supply the section 109(1) basis.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 49,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_interim_goods_power",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "109",
+          "sha256": "15e74ab00a36ba23e576e7a7af9567b5d5351f8e570fe586c0d384416bd2dd8a"
+        },
+        {
+          "id": "acl_interim_goods_prior",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "109",
+          "sha256": "60a5a996ef56068e0a9a42d78243aff330a47e82c7e89bda18750c4e42d32354"
+        }
+      ]
+    },
+    {
+      "id": "acl-interim-extension-after-end",
+      "interpretation": "The first extension requires action before the period ends.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_interim_first_extension",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "111",
+          "sha256": "c4e4c51c454a3dfc513dabeb6e447fca970316835c0167dd7039d82750335c0b"
+        }
+      ]
+    },
+    {
+      "id": "acl-interim-decision-and-deeming",
+      "interpretation": "The deemed extension requires no decision immediately before the period ends.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_interim_deemed_extension",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "111",
+          "sha256": "f7549acdc20200fd2b476e139d259a710f58cfc6d961f2e9871910d71aec65b3"
+        }
+      ]
+    },
+    {
+      "id": "acl-interim-commonwealth-original",
+      "interpretation": "Section 112 replacement applies to an original ban imposed by a non-Commonwealth responsible Minister.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_interim_goods_replacement",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "112",
+          "sha256": "d299657146881c82beda8377a2cd0518238a8f19f478d9cf07efacc597d389f5"
         }
       ]
     }

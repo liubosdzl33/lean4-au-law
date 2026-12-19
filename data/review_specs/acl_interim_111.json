@@ -1,0 +1,223 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "111",
+  "provision_key": "v3:9df4a58aaee60dfdf8276338b5ccd3fa5e44061db3ba2c22221d05a1a659e74a",
+  "provision_sha256": "dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "111": {
+      "start": 0,
+      "end": 1739,
+      "sha256": "dae0bc9d6ddbd19c5dab535febee72eef8dcff2757c8a4a889b390030783a2bd"
+    },
+    "111(1)": {
+      "start": 32,
+      "end": 304,
+      "sha256": "21753675ce78d141634ff24f1a500af96861d296043ba58506c12b6082d3ee3b"
+    },
+    "111(2)": {
+      "start": 305,
+      "end": 495,
+      "sha256": "abf019732718bddec5acd08656e767068024c981872d44d78df3ecd04c72c249"
+    },
+    "111(3)": {
+      "start": 496,
+      "end": 828,
+      "sha256": "6ac4a18982da0e1f0f3f6e11d8e098ba4a96a2da5a1a85c07681261fcf32ef86"
+    },
+    "111(4)": {
+      "start": 829,
+      "end": 1040,
+      "sha256": "bb80aed0443d4a5678cee6cf2e8d7a8772c067cf89310fb1e9be349d11fa33c4"
+    },
+    "111(5)": {
+      "start": 1041,
+      "end": 1368,
+      "sha256": "d51a7a9a3f9833882f1aec9310992784cc486ee7cc7433784331cad1773189ce"
+    },
+    "111(6)": {
+      "start": 1369,
+      "end": 1739,
+      "sha256": "25f0a38ae61455880976c5608834f42b0e6f22f1096ae0d17d63bdea58cca902"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_interim_initial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "onOrAfterStart",
+        "withinInitialPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onOrAfterStart"
+          },
+          {
+            "var": "withinInitialPeriod"
+          }
+        ]
+      },
+      "review_note": "Subject to the Subdivision, the period starts on the specified day and ends at the end of 60 days after that day.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "acl_interim_first_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "beforeEnd",
+        "responsibleMinister",
+        "writtenOnlineNotice",
+        "periodWithinThirty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeEnd"
+          },
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "var": "periodWithinThirty"
+          }
+        ]
+      },
+      "review_note": "Before the period ends, the responsible Minister may extend it by up to 30 days by written online notice.",
+      "passage_ids": [
+        "111(2)"
+      ]
+    },
+    {
+      "id": "acl_interim_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "extendedUnderTwo",
+        "extendedNotEnded",
+        "notCommonwealth",
+        "writtenRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extendedUnderTwo"
+          },
+          {
+            "var": "extendedNotEnded"
+          },
+          {
+            "var": "notCommonwealth"
+          },
+          {
+            "var": "writtenRequest"
+          }
+        ]
+      },
+      "review_note": "A non-Commonwealth responsible Minister may request a further extension in writing during the extended period.",
+      "passage_ids": [
+        "111(3)"
+      ]
+    },
+    {
+      "id": "acl_interim_requested_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "requestUnderThree",
+        "commonwealthMinister",
+        "writtenOnlineNotice",
+        "periodWithinThirty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestUnderThree"
+          },
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "var": "periodWithinThirty"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth Minister may extend the period on request by written online notice for up to 30 days.",
+      "passage_ids": [
+        "111(4)"
+      ]
+    },
+    {
+      "id": "acl_interim_deemed_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "requestUnderThree",
+        "noDecisionImmediatelyBeforeEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestUnderThree"
+          },
+          {
+            "var": "noDecisionImmediatelyBeforeEnd"
+          }
+        ]
+      },
+      "review_note": "If no decision has been made immediately before the extended period ends, the further extension is deemed to be 30 days.",
+      "passage_ids": [
+        "111(5)"
+      ]
+    },
+    {
+      "id": "acl_interim_commonwealth_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "extendedUnderTwo",
+        "extendedNotEnded",
+        "commonwealthImposed",
+        "writtenOnlineNotice",
+        "periodWithinThirty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extendedUnderTwo"
+          },
+          {
+            "var": "extendedNotEnded"
+          },
+          {
+            "var": "commonwealthImposed"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "var": "periodWithinThirty"
+          }
+        ]
+      },
+      "review_note": "For a Commonwealth-imposed ban extended under subsection (2), the Commonwealth Minister may extend it again before it ends by written online notice for up to 30 days.",
+      "passage_ids": [
+        "111(6)"
+      ]
+    }
+  ]
+}

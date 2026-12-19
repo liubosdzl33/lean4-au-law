@@ -1,0 +1,32 @@
+{
+  "evidence_sha256": "27b97b69fd19ebd1c29e9bd537e85a442b29bec1879c0b6f29779a631e9d349c",
+  "specs_sha256": {
+    "acl_interim_109.json": "1a234814b650f11af783b8143605a702ae15e58d84d83ea9317bf994f342c479",
+    "acl_interim_110.json": "ec58be0f5b32246fd0681905cd9a34e74826e404bc3c61b6cda51805596efa4b",
+    "acl_interim_111.json": "59551d74726d7238263203dcbbc2c3265031424ef9177bd94692a25f355679cf",
+    "acl_interim_112.json": "318cf38a23f2ef41eba2eff03432d012ede58938afba0a87d12d97c31276f932",
+    "acl_interim_113.json": "fd5e106610caf49a71f84dd0b33a8af66074deac5ca04df9e858a058e8041457"
+  },
+  "model_sha256": "d771f5fd395ef502f41440d5b5a32254fadd4add15dffab9fcf09466663ce847",
+  "generated_sha256": "e5dff553ca599f540aaf9b4a95887db509dca36b9ec09313876ed2ddbb8997da",
+  "cases": {
+    "goods_power": 32,
+    "goods_prior": 16,
+    "services_power": 32,
+    "services_prior": 16,
+    "commonwealth": 2,
+    "state": 2,
+    "territory": 2,
+    "initial": 4,
+    "first_extension": 16,
+    "request": 16,
+    "requested_extension": 16,
+    "deemed_extension": 4,
+    "commonwealth_extension": 32,
+    "goods_replacement": 16,
+    "services_replacement": 16,
+    "revocation": 8
+  },
+  "assignments": 230,
+  "limits": "Selected ACL sections 109–113. Ministerial classifications, injury findings and notice dates are supplied."
+}

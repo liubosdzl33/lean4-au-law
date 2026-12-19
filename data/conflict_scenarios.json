@@ -53143,6 +53143,175 @@
       },
       "expect": "disjoint",
       "interpretation": "The section 107(3) deeming rule requires that loss would not have occurred with compliant services."
+    },
+    {
+      "id": "acl-interim-expired-prior",
+      "variables": [
+        "minister",
+        "notice",
+        "injury",
+        "use",
+        "other",
+        "paragraph",
+        "same",
+        "inForce"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_interim_goods_power",
+          "inputs": {
+            "responsibleMinister": {
+              "var": "minister"
+            },
+            "writtenOnlineNotice": {
+              "var": "notice"
+            },
+            "injuryAppears": {
+              "var": "injury"
+            },
+            "foreseeableUseAppears": {
+              "var": "use"
+            },
+            "qualifyingPriorBan": {
+              "rule": {
+                "id": "acl_interim_goods_prior",
+                "inputs": {
+                  "otherResponsibleMinister": {
+                    "var": "other"
+                  },
+                  "underParagraphA": {
+                    "var": "paragraph"
+                  },
+                  "sameOrIncluding": {
+                    "var": "same"
+                  },
+                  "inForce": {
+                    "var": "inForce"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "injury"
+            }
+          },
+          {
+            "not": {
+              "var": "use"
+            }
+          },
+          {
+            "not": {
+              "var": "inForce"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An expired prior ban alone cannot supply the section 109(1) basis."
+    },
+    {
+      "id": "acl-interim-extension-after-end",
+      "variables": [
+        "beforeEnd",
+        "minister",
+        "notice",
+        "duration"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_interim_first_extension",
+          "inputs": {
+            "beforeEnd": {
+              "var": "beforeEnd"
+            },
+            "responsibleMinister": {
+              "var": "minister"
+            },
+            "writtenOnlineNotice": {
+              "var": "notice"
+            },
+            "periodWithinThirty": {
+              "var": "duration"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "beforeEnd"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The first extension requires action before the period ends."
+    },
+    {
+      "id": "acl-interim-decision-and-deeming",
+      "variables": [
+        "request",
+        "noDecision"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_interim_deemed_extension",
+          "inputs": {
+            "requestUnderThree": {
+              "var": "request"
+            },
+            "noDecisionImmediatelyBeforeEnd": {
+              "var": "noDecision"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noDecision"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The deemed extension requires no decision immediately before the period ends."
+    },
+    {
+      "id": "acl-interim-commonwealth-original",
+      "variables": [
+        "nonCommonwealth",
+        "inForce",
+        "imposes",
+        "same"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_interim_goods_replacement",
+          "inputs": {
+            "originalNonCommonwealth": {
+              "var": "nonCommonwealth"
+            },
+            "originalInForce": {
+              "var": "inForce"
+            },
+            "commonwealthImposes": {
+              "var": "imposes"
+            },
+            "sameOrIncluding": {
+              "var": "same"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "nonCommonwealth"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 112 replacement applies to an original ban imposed by a non-Commonwealth responsible Minister."
     }
   ]
 }

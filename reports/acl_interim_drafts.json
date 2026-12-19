@@ -1,0 +1,695 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "109_1": {
+        "task": "When may a responsible Minister impose a goods interim ban? Name the rule goods_power.",
+        "inputs": [
+          "responsible_minister",
+          "written_online_notice",
+          "injury_appears",
+          "foreseeable_use_appears",
+          "qualifying_prior_ban"
+        ]
+      },
+      "111_2": {
+        "task": "When may the responsible Minister extend an interim ban under subsection 2? Name the rule first_extension.",
+        "inputs": [
+          "before_end",
+          "responsible_minister",
+          "written_online_notice",
+          "period_within_thirty"
+        ]
+      },
+      "111_5": {
+        "task": "When is a further 30-day extension deemed? Name the rule deemed_extension.",
+        "inputs": [
+          "request_under_three",
+          "no_decision_immediately_before_end"
+        ]
+      },
+      "112_1": {
+        "task": "When does the original goods ban cease to the extent of overlap? Name the rule goods_replacement.",
+        "inputs": [
+          "original_non_commonwealth",
+          "original_in_force",
+          "commonwealth_imposes",
+          "same_or_including"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "109_1": {
+      "binding": {
+        "section": "109",
+        "focus": "1",
+        "start": 112,
+        "end": 725,
+        "sha256": "26aea048b6475fb8d7e728fb38737f19d1a5d816be0f83b7e6b7bba415d97283"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3489.32,
+            "prompt_sha256": "21b676127d50a09957173f5d1f9b2e8dafdc77241c0ed4a705074d5584924a30",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 459,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 242,
+            "load_duration_ns": 132628039,
+            "input_vocabulary": [
+              "responsible_minister",
+              "written_online_notice",
+              "injury_appears",
+              "foreseeable_use_appears",
+              "qualifying_prior_ban"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_power",
+            "meaning": "true means the responsible Minister may impose a goods interim ban",
+            "inputs": [
+              "written_online_notice",
+              "injury_appears",
+              "foreseeable_use_appears",
+              "qualifying_prior_ban"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "written_online_notice",
+                  "value": true
+                },
+                {
+                  "input": "injury_appears",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "written_online_notice",
+                  "value": true
+                },
+                {
+                  "input": "foreseeable_use_appears",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "qualifying_prior_ban",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the ban must be on consumer goods of a particular kind",
+              "the ban must be imposed by a responsible Minister",
+              "the ban must be interim",
+              "the ban must be under section 109(1) of the Act"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3317.64,
+            "prompt_sha256": "972c5f0c702d37753ffd90be9621711a2c7c43d70545a5c075b5d81813f9b725",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 678,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 219,
+            "load_duration_ns": 134851056,
+            "input_vocabulary": [
+              "responsible_minister",
+              "written_online_notice",
+              "injury_appears",
+              "foreseeable_use_appears",
+              "qualifying_prior_ban"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_power",
+            "meaning": "true means the responsible Minister may impose a goods interim ban",
+            "inputs": [
+              "written_online_notice",
+              "injury_appears",
+              "foreseeable_use_appears",
+              "qualifying_prior_ban"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "written_online_notice",
+                  "value": true
+                },
+                {
+                  "input": "injury_appears",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "written_online_notice",
+                  "value": true
+                },
+                {
+                  "input": "foreseeable_use_appears",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "qualifying_prior_ban",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the ban must be on consumer goods of a particular kind",
+              "the ban must be imposed by a responsible Minister",
+              "the ban must be interim",
+              "the ban must be under section 109(1) of the Act"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4016.58,
+            "prompt_sha256": "1ade6ced6f0306364750a19635ccb9dba60fc4060c4197391ea7a226e5fecb7c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 506,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 311,
+            "load_duration_ns": 141417813,
+            "input_vocabulary": [
+              "responsible_minister",
+              "written_online_notice",
+              "injury_appears",
+              "foreseeable_use_appears",
+              "qualifying_prior_ban"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "goods_power",
+        "meaning": "true means the responsible Minister may impose a goods interim ban",
+        "inputs": [
+          "responsible_minister",
+          "written_online_notice",
+          "injury_appears",
+          "foreseeable_use_appears",
+          "qualifying_prior_ban"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "responsible_minister",
+              "value": true
+            },
+            {
+              "input": "written_online_notice",
+              "value": true
+            },
+            {
+              "input": "injury_appears",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "responsible_minister",
+              "value": true
+            },
+            {
+              "input": "written_online_notice",
+              "value": true
+            },
+            {
+              "input": "foreseeable_use_appears",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "responsible_minister",
+              "value": true
+            },
+            {
+              "input": "written_online_notice",
+              "value": true
+            },
+            {
+              "input": "qualifying_prior_ban",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the condition in (a)(i) and (a)(ii) must be assessed by the responsible Minister",
+          "the prior ban in (b) must be imposed by another responsible Minister and still in force",
+          "the notice must be published on the internet"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "responsible_minister"
+              },
+              {
+                "var": "written_online_notice"
+              },
+              {
+                "var": "injury_appears"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "responsible_minister"
+              },
+              {
+                "var": "written_online_notice"
+              },
+              {
+                "var": "foreseeable_use_appears"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "responsible_minister"
+              },
+              {
+                "var": "written_online_notice"
+              },
+              {
+                "var": "qualifying_prior_ban"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 265,
+        "sha256": "21c1872787fe9bbc007faed71ea31274bcc45d525a78918e2c47ec829db445fb",
+        "truth_table_rows": 32,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_goods_power (arg_responsible_minister arg_written_online_notice arg_injury_appears arg_foreseeable_use_appears arg_qualifying_prior_ban : Bool) : Bool :=\n  ((arg_responsible_minister && arg_written_online_notice && arg_injury_appears) || (arg_responsible_minister && arg_written_online_notice && arg_foreseeable_use_appears) || (arg_responsible_minister && arg_written_online_notice && arg_qualifying_prior_ban))\ntheorem candidate_goods_power_has_true_case : candidate_goods_power true true false false true = true := by decide\ntheorem candidate_goods_power_has_false_case : candidate_goods_power false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "111_2": {
+      "binding": {
+        "section": "111",
+        "focus": "2",
+        "start": 305,
+        "end": 496,
+        "sha256": "6329ef481aa693793b8869283416d3d010d001fa7274029ae3969d0ed21c7710"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2474.15,
+            "prompt_sha256": "7040524b0982674537d91cbf51c5906de99f0e71534ee0225cabc84dafcd5ddc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 336,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 134299625,
+            "input_vocabulary": [
+              "before_end",
+              "responsible_minister",
+              "written_online_notice",
+              "period_within_thirty"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "first_extension",
+        "meaning": "true means the responsible Minister may extend the ban period by up to 30 days",
+        "inputs": [
+          "before_end",
+          "responsible_minister",
+          "written_online_notice",
+          "period_within_thirty"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "before_end",
+              "value": true
+            },
+            {
+              "input": "responsible_minister",
+              "value": true
+            },
+            {
+              "input": "written_online_notice",
+              "value": true
+            },
+            {
+              "input": "period_within_thirty",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the specific content of the notice",
+          "Does not model the legal authority of the Minister",
+          "Does not model the requirement for the ban to be in place"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "before_end"
+          },
+          {
+            "var": "responsible_minister"
+          },
+          {
+            "var": "written_online_notice"
+          },
+          {
+            "var": "period_within_thirty"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 190,
+        "sha256": "abf019732718bddec5acd08656e767068024c981872d44d78df3ecd04c72c249",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_first_extension (arg_before_end arg_responsible_minister arg_written_online_notice arg_period_within_thirty : Bool) : Bool :=\n  (arg_before_end && arg_responsible_minister && arg_written_online_notice && arg_period_within_thirty)\ntheorem candidate_first_extension_has_true_case : candidate_first_extension true true true true = true := by decide\ntheorem candidate_first_extension_has_false_case : candidate_first_extension false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "111_5": {
+      "binding": {
+        "section": "111",
+        "focus": "5",
+        "start": 1041,
+        "end": 1369,
+        "sha256": "5319b2698e26d2c148eff861bb27a101dbd7d858dfb4b5a112fa8c67869ca757"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2294.44,
+            "prompt_sha256": "512882e15a3ffa216c5a1857f5d6fb64bf81dad6499134e7d748d9aee8a6ba7d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 367,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 132288908,
+            "input_vocabulary": [
+              "request_under_three",
+              "no_decision_immediately_before_end"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "deemed_extension",
+        "meaning": "true means the Commonwealth Minister is taken to have decided to extend the extended ban period for the ban by a further period of 30 days",
+        "inputs": [
+          "request_under_three",
+          "no_decision_immediately_before_end"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_under_three",
+              "value": true
+            },
+            {
+              "input": "no_decision_immediately_before_end",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "The text does not specify what constitutes an 'extended ban period for the interim ban'.",
+          "The text does not define 'immediately before the extended ban period for the interim ban is to end'.",
+          "The text does not clarify what happens if the Commonwealth Minister has made a decision but it is not 'immediately before' the end of the extended ban period."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "request_under_three"
+          },
+          {
+            "var": "no_decision_immediately_before_end"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 198,
+        "sha256": "33dd423c13d8b92e85164cf77b006d2da7070f75662e333edeb4d2c3301e4076",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_deemed_extension (arg_request_under_three arg_no_decision_immediately_before_end : Bool) : Bool :=\n  (arg_request_under_three && arg_no_decision_immediately_before_end)\ntheorem candidate_deemed_extension_has_true_case : candidate_deemed_extension true true = true := by decide\ntheorem candidate_deemed_extension_has_false_case : candidate_deemed_extension false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "112_1": {
+      "binding": {
+        "section": "112",
+        "focus": "1",
+        "start": 41,
+        "end": 583,
+        "sha256": "d551dd9114cda103aa764cada37ee50ba0dd260b783f84929be5b6fd51a91fde"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2276.76,
+            "prompt_sha256": "24496dbd2b422d9e1cb8e9c60c9778eb47e85455f29b606d555ea6387b219baa",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 432,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 136287835,
+            "input_vocabulary": [
+              "original_non_commonwealth",
+              "original_in_force",
+              "commonwealth_imposes",
+              "same_or_including"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_replacement",
+            "meaning": "the original ban ceases to the extent of overlap",
+            "inputs": [
+              "original_in_force",
+              "commonwealth_imposes",
+              "same_or_including"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "original_in_force",
+                  "value": true
+                },
+                {
+                  "input": "commonwealth_imposes",
+                  "value": true
+                },
+                {
+                  "input": "same_or_including",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6",
+            "limitations": [
+              "does not model the duration of the original ban",
+              "does not model the specific kind of banned goods",
+              "does not model the timing of the Commonwealth ban"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1694.83,
+            "prompt_sha256": "60b48a9d073fc8f8e39bed8eb2a89306c01f7f5156fd5ac5c3074ab640cc246d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 586,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 136211806,
+            "input_vocabulary": [
+              "original_non_commonwealth",
+              "original_in_force",
+              "commonwealth_imposes",
+              "same_or_including"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_replacement",
+            "meaning": "the original ban ceases to the extent of overlap",
+            "inputs": [
+              "original_in_force",
+              "commonwealth_imposes",
+              "same_or_including"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "original_in_force",
+                  "value": true
+                },
+                {
+                  "input": "commonwealth_imposes",
+                  "value": true
+                },
+                {
+                  "input": "same_or_including",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6",
+            "limitations": [
+              "does not model the duration of the original ban",
+              "does not model the specific kind of banned goods",
+              "does not model the timing of the Commonwealth ban"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3434.76,
+            "prompt_sha256": "63958b7e8e83d3526690910d337eb507575c33e4053452a2ccd1c483529eb598",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 474,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 133222179,
+            "input_vocabulary": [
+              "original_non_commonwealth",
+              "original_in_force",
+              "commonwealth_imposes",
+              "same_or_including"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "goods_replacement",
+        "meaning": "the original ban ceases to the extent of overlap",
+        "inputs": [
+          "original_non_commonwealth",
+          "original_in_force",
+          "commonwealth_imposes",
+          "same_or_including"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "original_non_commonwealth",
+              "value": true
+            },
+            {
+              "input": "original_in_force",
+              "value": true
+            },
+            {
+              "input": "commonwealth_imposes",
+              "value": true
+            },
+            {
+              "input": "same_or_including",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the timing of the Commonwealth ban coming into force",
+          "does not model the exact nature of the banned goods",
+          "does not model the legal effect of the cessation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "original_non_commonwealth"
+          },
+          {
+            "var": "original_in_force"
+          },
+          {
+            "var": "commonwealth_imposes"
+          },
+          {
+            "var": "same_or_including"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 298,
+        "sha256": "8bb4838949d9b5f3771a4526b3f8ff0a0a940f9c2986a538319652f1ef0337da",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_goods_replacement (arg_original_non_commonwealth arg_original_in_force arg_commonwealth_imposes arg_same_or_including : Bool) : Bool :=\n  (arg_original_non_commonwealth && arg_original_in_force && arg_commonwealth_imposes && arg_same_or_including)\ntheorem candidate_goods_replacement_has_true_case : candidate_goods_replacement true true true true = true := by decide\ntheorem candidate_goods_replacement_has_false_case : candidate_goods_replacement false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "110",
+  "provision_key": "v3:fcdc245055c394309e8d9384b3ae5261ed0187b9367adfc579ee187b24ca5243",
+  "provision_sha256": "310974eba8ad6e9bce724aa3a0918b3f7b37ea7d9bb597662a93a063a4264bb7",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "110": {
+      "start": 0,
+      "end": 347,
+      "sha256": "310974eba8ad6e9bce724aa3a0918b3f7b37ea7d9bb597662a93a063a4264bb7"
+    },
+    "110(1)": {
+      "start": 39,
+      "end": 133,
+      "sha256": "9058ef3045b76b44e46d2ea225a1ae72a82ec741c4d1c528372057e488f7b10a"
+    },
+    "110(2)": {
+      "start": 134,
+      "end": 235,
+      "sha256": "3d9344d1a715a94774675669c1e3b03a0701734c96d3ec40ffaced38b1a4403d"
+    },
+    "110(3)": {
+      "start": 236,
+      "end": 347,
+      "sha256": "448a5de830a6984ae77a2f21db1f6dac188f24ae557b7a0c6a0878b7bf2b74e6"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_interim_commonwealth",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealthMinister"
+      ],
+      "formula": {
+        "var": "commonwealthMinister"
+      },
+      "review_note": "A ban imposed by the Commonwealth Minister applies in all States and Territories.",
+      "passage_ids": [
+        "110(1)"
+      ]
+    },
+    {
+      "id": "acl_interim_state",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "stateMinister"
+      ],
+      "formula": {
+        "var": "stateMinister"
+      },
+      "review_note": "A ban imposed by a responsible State Minister applies in that State.",
+      "passage_ids": [
+        "110(2)"
+      ]
+    },
+    {
+      "id": "acl_interim_territory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "territoryMinister"
+      ],
+      "formula": {
+        "var": "territoryMinister"
+      },
+      "review_note": "A ban imposed by a responsible Territory Minister applies in that Territory.",
+      "passage_ids": [
+        "110(3)"
+      ]
+    }
+  ]
+}

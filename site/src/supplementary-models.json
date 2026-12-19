@@ -702,5 +702,13 @@
     "model_path": "LeanAuLaw/Commonwealth/TaxObjections.lean",
     "label": "Taxation objections and review",
     "short_label": "Objections"
+  },
+  {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_pins": "data/qld_authority_governance_source.json",
+    "model_path": "LeanAuLaw/Queensland/AuthorityGovernance.lean",
+    "label": "Authority and board governance",
+    "short_label": "Governance"
   }
 ]

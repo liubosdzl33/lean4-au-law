@@ -1,0 +1,925 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "466": "When may the authority sue and be sued in its corporate name?",
+      "469": "When may the authority do something necessary or convenient for its functions?",
+      "470": "When may the Minister give a written direction under subsection (1)?",
+      "473": "When does a board composition satisfy subsections (1) and (2)?",
+      "474": "When does a director's office become vacant under subsection (2)?",
+      "475": "When is a director entitled to remuneration and allowances?",
+      "476": "When must the chairperson call a meeting under subsection (3)(b)?",
+      "477": "When is a resolution outside a meeting valid under subsection (7)?",
+      "478": "When must a director disclose an interest under subsection (1)?",
+      "479": "When must the board keep minutes?"
+    }
+  },
+  "drafts": {
+    "466": {
+      "binding": {
+        "section": "466",
+        "text_sha256": "384efc648fc468828c9338f3038945af49515d3d702121835992ee97dab40458"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2891.86,
+            "prompt_sha256": "640f3776d89518e5892e523dc262c54c533f7ffdf128b6dcb80be8b57e9baebc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 327,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 130739793
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_sue_and_be_sued_in_corporate_name",
+        "meaning": "true means the authority is permitted to initiate legal proceedings and defend against legal actions under its official corporate designation",
+        "inputs": [
+          "is_body_corporate",
+          "has_seal"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_body_corporate",
+              "value": true
+            },
+            {
+              "input": "has_seal",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "the provision does not specify the conditions under which the authority may or may not pursue legal action, leaving the scope of legal action open",
+          "the requirement to have a seal is not defined in the subsection, so its exact legal implications are unmodeled",
+          "the concept of 'corporate name' is not explicitly defined, so its legal interpretation is unmodeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_body_corporate"
+          },
+          {
+            "var": "has_seal"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 147,
+        "end": 210,
+        "sha256": "4bf486931a48b9a905e67cec1dc64de6fdca7d4e504f51b6702236b5a95ea8ef",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_sue_and_be_sued_in_corporate_name (arg_is_body_corporate arg_has_seal : Bool) : Bool :=\n  (arg_is_body_corporate && arg_has_seal)\ntheorem candidate_may_sue_and_be_sued_in_corporate_name_has_true_case : candidate_may_sue_and_be_sued_in_corporate_name true true = true := by decide\ntheorem candidate_may_sue_and_be_sued_in_corporate_name_has_false_case : candidate_may_sue_and_be_sued_in_corporate_name false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "469": {
+      "binding": {
+        "section": "469",
+        "text_sha256": "64de14b2aa3814d3f54b48570e416cebdc7df088955eced39ec278425c39510f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2650.35,
+            "prompt_sha256": "4b9437f31f06d8e77cfd8cdf60c549cd413fa12aaa8702d1d3bb6a73011cce71",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 568,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 129250476
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_do_necessary_or_convenient",
+        "meaning": "true means the authority is permitted to take action that is required or advantageous for carrying out its duties",
+        "inputs": [
+          "necessary_for_functions",
+          "convenient_for_functions"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "necessary_for_functions",
+              "value": true
+            },
+            {
+              "input": "convenient_for_functions",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15",
+        "limitations": [
+          "the action must be directly related to the authority's functions",
+          "the action must not exceed the scope of powers granted by law",
+          "the action must not infringe on the rights of individuals without due process"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "necessary_for_functions"
+          },
+          {
+            "var": "convenient_for_functions"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 913,
+        "end": 988,
+        "sha256": "580c0a18dc8155ee1cc474a37e5a47fae869adbbf848a6d4f34c90cabbf3cd49",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_do_necessary_or_convenient (arg_necessary_for_functions arg_convenient_for_functions : Bool) : Bool :=\n  (arg_necessary_for_functions && arg_convenient_for_functions)\ntheorem candidate_may_do_necessary_or_convenient_has_true_case : candidate_may_do_necessary_or_convenient true true = true := by decide\ntheorem candidate_may_do_necessary_or_convenient_has_false_case : candidate_may_do_necessary_or_convenient false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "470": {
+      "binding": {
+        "section": "470",
+        "text_sha256": "4090e49a5610168bf61733bb46b67b4bebffda9caf01f50e931b1c40abf8ae54"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1836.56,
+            "prompt_sha256": "63a061bb9cb1feb5f6a18ee5c30765e1d801b9549f7006f60d722b8495bbf2e1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 420,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 127394841
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_written_direction",
+        "meaning": "true means the Minister is satisfied it is necessary to give the direction in the public interest because of exceptional circumstances",
+        "inputs": [
+          "minister_satisfied",
+          "public_interest",
+          "exceptional_circumstances"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "minister_satisfied",
+              "value": true
+            },
+            {
+              "input": "public_interest",
+              "value": true
+            },
+            {
+              "input": "exceptional_circumstances",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5",
+        "limitations": [
+          "consultation_with_authority",
+          "gazetted_within_21_days"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "minister_satisfied"
+          },
+          {
+            "var": "public_interest"
+          },
+          {
+            "var": "exceptional_circumstances"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 157,
+        "end": 301,
+        "sha256": "4330ccd849f9fc4db24e0f822395e83aeb85cdb4d1b258ebcd3784e3c219132e",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_written_direction (arg_minister_satisfied arg_public_interest arg_exceptional_circumstances : Bool) : Bool :=\n  (arg_minister_satisfied && arg_public_interest && arg_exceptional_circumstances)\ntheorem candidate_may_give_written_direction_has_true_case : candidate_may_give_written_direction true true true = true := by decide\ntheorem candidate_may_give_written_direction_has_false_case : candidate_may_give_written_direction false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "473": {
+      "binding": {
+        "section": "473",
+        "text_sha256": "ef9f217f936e376d1d5d0794b3407e35988be5d7c6b5fff71a241e4c4adb64a3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3420.48,
+            "prompt_sha256": "a9c07634cb587008afcf66b1ec2bc75eb4263eaabbf84ad7c7e81189c41bbfa3",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 341,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 128482508
+          }
+        }
+      ],
+      "candidate": {
+        "name": "board_composition_satisfies_1_and_2",
+        "meaning": "true means the board meets the composition requirements in subsections (1) and (2)",
+        "inputs": [
+          "chairperson_appointed",
+          "six_other_directors_appointed",
+          "industry_representative_present",
+          "consumer_org_representative_present"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "chairperson_appointed",
+              "value": true
+            },
+            {
+              "input": "six_other_directors_appointed",
+              "value": true
+            },
+            {
+              "input": "industry_representative_present",
+              "value": true
+            },
+            {
+              "input": "consumer_org_representative_present",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "does not model the process of appointment by the Governor in Council",
+          "does not model the exact composition of the board beyond the stated requirements",
+          "does not model the legal effect of satisfying subsections (1) and (2)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "chairperson_appointed"
+          },
+          {
+            "var": "six_other_directors_appointed"
+          },
+          {
+            "var": "industry_representative_present"
+          },
+          {
+            "var": "consumer_org_representative_present"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 32,
+        "end": 177,
+        "sha256": "3d55e4066862587253f21f825593cbd5e37edfd7b4ef627afcea270c6d021188",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_board_composition_satisfies_1_and_2 (arg_chairperson_appointed arg_six_other_directors_appointed arg_industry_representative_present arg_consumer_org_representative_present : Bool) : Bool :=\n  (arg_chairperson_appointed && arg_six_other_directors_appointed && arg_industry_representative_present && arg_consumer_org_representative_present)\ntheorem candidate_board_composition_satisfies_1_and_2_has_true_case : candidate_board_composition_satisfies_1_and_2 true true true true = true := by decide\ntheorem candidate_board_composition_satisfies_1_and_2_has_false_case : candidate_board_composition_satisfies_1_and_2 false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "474": {
+      "binding": {
+        "section": "474",
+        "text_sha256": "450e75852eddb36f0ee1715ca2405ea70d8f98784a198846ad3f4c86ebfa3b15"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4742.45,
+            "prompt_sha256": "dd16565a2b664a6c97a53935a5bcb570ff7656040ee83116cd1ebd5256025750",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 533,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 289,
+            "load_duration_ns": 133818771
+          },
+          "candidate": {
+            "name": "director_office_vacant",
+            "meaning": "true means the office of a director becomes vacant as defined in subsection (2)",
+            "inputs": [
+              "notice_given",
+              "evidence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "resignation_submitted",
+                  "value": true
+                },
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "found_guilty",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "employee_of_employing_office",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "employee_or_contractor_of_authority",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "appointment_ended",
+                  "value": true
+                },
+                {
+                  "input": "evidence",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L4, L5, L7, L9, L10, L14, L15",
+            "limitations": [
+              "the specific conditions in (c)(i) and (c)(ii) are not fully modeled due to nested structure",
+              "the exact nature of 'work performance arrangement' is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2660.23,
+            "prompt_sha256": "70c03cd476ffd72c3a2a359e76c8685a0d40db28e715e07ce72bb42b56463926",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 848,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 237,
+            "load_duration_ns": 141013156
+          }
+        }
+      ],
+      "candidate": {
+        "name": "director_office_vacant",
+        "meaning": "true means the office of a director becomes vacant as defined in subsection (2)",
+        "inputs": [
+          "resignation_submitted",
+          "notice_given",
+          "found_guilty",
+          "employee_of_employing_office",
+          "employee_or_contractor_of_authority",
+          "appointment_ended"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resignation_submitted",
+              "value": true
+            },
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "found_guilty",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "employee_of_employing_office",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "employee_or_contractor_of_authority",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "appointment_ended",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L7, L9, L10, L14, L15",
+        "limitations": [
+          "the specific conditions in (c)(i) and (c)(ii) are not fully modeled due to nested structure",
+          "the exact nature of 'work performance arrangement' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "resignation_submitted"
+              },
+              {
+                "var": "notice_given"
+              }
+            ]
+          },
+          {
+            "var": "found_guilty"
+          },
+          {
+            "var": "employee_of_employing_office"
+          },
+          {
+            "var": "employee_or_contractor_of_authority"
+          },
+          {
+            "var": "appointment_ended"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 171,
+        "end": 923,
+        "sha256": "8bae881f2c55a299684bc98ac46c6b048aa187529158959e595562fd27d105e6",
+        "truth_table_rows": 64,
+        "true_rows": 61,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L7",
+          "L9",
+          "L10",
+          "L14",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_director_office_vacant (arg_resignation_submitted arg_notice_given arg_found_guilty arg_employee_of_employing_office arg_employee_or_contractor_of_authority arg_appointment_ended : Bool) : Bool :=\n  ((arg_resignation_submitted && arg_notice_given) || arg_found_guilty || arg_employee_of_employing_office || arg_employee_or_contractor_of_authority || arg_appointment_ended)\ntheorem candidate_director_office_vacant_has_true_case : candidate_director_office_vacant false false false false false true = true := by decide\ntheorem candidate_director_office_vacant_has_false_case : candidate_director_office_vacant false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "475": {
+      "binding": {
+        "section": "475",
+        "text_sha256": "c665174f0f6dc9780a855d5eca924cb5a47557d257eeb185a9f552f0c24a3a5b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2907.69,
+            "prompt_sha256": "17f22e83b145831135382a2c9050a1cc19968f6716ec6c4ebcfc5750169043cb",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 408,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 129959619
+          },
+          "candidate": {
+            "name": "director_entitled_to_remuneration_and_allowances",
+            "meaning": "true means the director is entitled to be paid the remuneration and allowances fixed by the Governor in Council",
+            "inputs": [
+              "director_appointed_part_time"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "director_appointed_part_time",
+                  "value": true
+                },
+                {
+                  "input": "remuneration_and_allowances_fixed_by_governor_in_council",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4",
+            "limitations": [
+              "the appointment basis is not explicitly linked to entitlement in the text",
+              "the exact conditions under which remuneration and allowances are fixed are not modeled",
+              "the role of the Governor in Council is not fully modeled in terms of its legal authority"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2135.89,
+            "prompt_sha256": "b760b0e5da76d8aaaf3d5032b400d021d5d29654d7c7ebe260f5094b67c55891",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 618,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 129491661
+          },
+          "input_renames": {
+            "remuneration_and_allowances_fixed_by_governor_in_council": "remuneration_and_allowances_fixed_by_go_0bb5c275"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "director_entitled_to_remuneration_and_allowances",
+        "meaning": "true means the director is entitled to be paid the remuneration and allowances fixed by the Governor in Council",
+        "inputs": [
+          "director_appointed_part_time",
+          "remuneration_and_allowances_fixed_by_go_0bb5c275"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "director_appointed_part_time",
+              "value": true
+            },
+            {
+              "input": "remuneration_and_allowances_fixed_by_go_0bb5c275",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4",
+        "limitations": [
+          "the appointment basis is not explicitly linked to entitlement in the text",
+          "the exact conditions under which remuneration and allowances are fixed are not modeled",
+          "the role of the Governor in Council is not fully modeled in terms of its legal authority"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "director_appointed_part_time"
+          },
+          {
+            "var": "remuneration_and_allowances_fixed_by_go_0bb5c275"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 97,
+        "end": 224,
+        "sha256": "17701080131878f8477d47d03056e330e0a77857d598cfa3f830b794b87ebb93",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_director_entitled_to_remuneration_and_allowances (arg_director_appointed_part_time arg_remuneration_and_allowances_fixed_by_go_0bb5c275 : Bool) : Bool :=\n  (arg_director_appointed_part_time && arg_remuneration_and_allowances_fixed_by_go_0bb5c275)\ntheorem candidate_director_entitled_to_remuneration_and_allowances_has_true_case : candidate_director_entitled_to_remuneration_and_allowances true true = true := by decide\ntheorem candidate_director_entitled_to_remuneration_and_allowances_has_false_case : candidate_director_entitled_to_remuneration_and_allowances false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "476": {
+      "binding": {
+        "section": "476",
+        "text_sha256": "712018d53af0b71ece8778f64031f66eea24c82512c05c551deafa3973a2769c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1961.69,
+            "prompt_sha256": "524bcc7cc0a09a5c0209221bdc543362367579c8e78eede9a0d16e50aac7952c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 379,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 143,
+            "load_duration_ns": 130205841
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_call_meeting",
+        "meaning": "true means the chairperson is required to call a meeting under subsection (3)(b) of section 476",
+        "inputs": [
+          "request_received"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_received",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "the exact mechanism for submitting a request is not modeled",
+          "the definition of 'directors' is not modeled",
+          "the threshold of 25% is not modeled as a calculation"
+        ]
+      },
+      "formula": {
+        "var": "request_received"
+      },
+      "evidence": {
+        "start": 277,
+        "end": 355,
+        "sha256": "dc001e5cf8a358bf571fa596a5b43a9e2f6d5c34e1d8074728e014aa3186384f",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_call_meeting (arg_request_received : Bool) : Bool :=\n  arg_request_received\ntheorem candidate_must_call_meeting_has_true_case : candidate_must_call_meeting true = true := by decide\ntheorem candidate_must_call_meeting_has_false_case : candidate_must_call_meeting false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "477": {
+      "binding": {
+        "section": "477",
+        "text_sha256": "4b86f4d4d3d3d52994f65387b93f1ef62a113fbfa9d28d0fe71c89bad4fb9156"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2373.56,
+            "prompt_sha256": "bf3308a859cceead1ca0e747bb0f397b51f210ae3204fc14169f3974b0036b77",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 742,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 131215556
+          }
+        }
+      ],
+      "candidate": {
+        "name": "resolution_valid_outside_meeting",
+        "meaning": "true means the resolution is valid even though it is not passed at a meeting of the board",
+        "inputs": [
+          "at_least_half_directors_agree",
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "at_least_half_directors_agree",
+              "value": true
+            },
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "at_least_half_directors_agree",
+              "value": true
+            },
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L20, L27, L28, L29, L30",
+        "limitations": [
+          "the resolution must be in accordance with the procedures approved by the board",
+          "the resolution must be supported by at least half the directors in writing"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "at_least_half_directors_agree"
+              },
+              {
+                "var": "notice_given"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "at_least_half_directors_agree"
+              },
+              {
+                "var": "notice_given"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1149,
+        "end": 1776,
+        "sha256": "de2b39d8eb13f80d5b6eb98b9ccfd5f0ba08121c22dda715628893c9763e0a5d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L20",
+          "L27",
+          "L28",
+          "L29",
+          "L30"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_resolution_valid_outside_meeting (arg_at_least_half_directors_agree arg_notice_given : Bool) : Bool :=\n  ((arg_at_least_half_directors_agree && arg_notice_given) || (arg_at_least_half_directors_agree && arg_notice_given))\ntheorem candidate_resolution_valid_outside_meeting_has_true_case : candidate_resolution_valid_outside_meeting true true = true := by decide\ntheorem candidate_resolution_valid_outside_meeting_has_false_case : candidate_resolution_valid_outside_meeting false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "478": {
+      "binding": {
+        "section": "478",
+        "text_sha256": "180dcb7bff5b1b4a4d28907463085dadb86400fe837e4ba84ae1ac3db2c0cddd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2474.57,
+            "prompt_sha256": "133628e74fdbda7da39f7938efad9ebe472ded431c7a193d17e717cd82ad8adf",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 661,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 129843701
+          }
+        }
+      ],
+      "candidate": {
+        "name": "director_disclose_interest",
+        "meaning": "true means the director must disclose an interest as required by subsection (1)",
+        "inputs": [
+          "interest_exists",
+          "conflict_possible"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "interest_exists",
+              "value": true
+            },
+            {
+              "input": "conflict_possible",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L5, L6, L7, L8, L9",
+        "limitations": [
+          "the regulation-related relationship is not modeled",
+          "the nature of the interest is not modeled",
+          "the issue being considered is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "interest_exists"
+          },
+          {
+            "var": "conflict_possible"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 564,
+        "sha256": "11190a3e3d5001907440290ab5693535a9274e88fea2c7efa347b3c4d15a3357",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L5",
+          "L6",
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_director_disclose_interest (arg_interest_exists arg_conflict_possible : Bool) : Bool :=\n  (arg_interest_exists && arg_conflict_possible)\ntheorem candidate_director_disclose_interest_has_true_case : candidate_director_disclose_interest true true = true := by decide\ntheorem candidate_director_disclose_interest_has_false_case : candidate_director_disclose_interest false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "479": {
+      "binding": {
+        "section": "479",
+        "text_sha256": "4e0ebd4e6d26bc6be09c41800856b53302c37efcd09cd4645416dcc205587491"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1951.72,
+            "prompt_sha256": "e192332b9c94b02dc6d16a2a14b2dac681b4081a8ae608a5cbd5970264497f63",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 362,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 132,
+            "load_duration_ns": 128245871
+          }
+        }
+      ],
+      "candidate": {
+        "name": "minutes_must_be_kept",
+        "meaning": "true means the board is required to maintain records of its meetings and decisions",
+        "inputs": [
+          "board_exists"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "board_exists",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "the specific content of the minutes is not modeled",
+          "the consequences of failing to keep minutes are not modeled",
+          "the format or retention period of the minutes is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "board_exists"
+      },
+      "evidence": {
+        "start": 19,
+        "end": 81,
+        "sha256": "4b7fe577924f3f52a6fe2776d46581844d81c256b0068067130b46aac9a5fca6",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_minutes_must_be_kept (arg_board_exists : Bool) : Bool :=\n  arg_board_exists\ntheorem candidate_minutes_must_be_kept_has_true_case : candidate_minutes_must_be_kept true = true := by decide\ntheorem candidate_minutes_must_be_kept_has_false_case : candidate_minutes_must_be_kept false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

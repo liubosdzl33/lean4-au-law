@@ -762,3 +762,44 @@ Qwen3 8B recorded 37 attempts, 29,580 prompt tokens and 7,821 generated
 tokens. Restricted comparisons found 26 differences in 126 assignments.
 Sections 459D and 464 lack suitably comparable findings in the drafts.
 The differences concern candidate encodings, not conflicts in the Act.
+
+## Authority and board governance
+
+[AuthorityGovernance.lean](../LeanAuLaw/Queensland/AuthorityGovernance.lean)
+models selected rules in sections 465–479 of the pinned 17 August 2026
+reprint. It covers the authority's functions and powers, ministerial
+directions, board composition, appointment and vacancy, meetings, voting,
+written resolutions, disclosure and minutes. Calendar durations, valid votes,
+relevant interests and findings about exceptional circumstances are supplied.
+The screens do not determine whether a procedural breach invalidates a decision.
+The [section pins](../data/qld_authority_governance_source.json) bind the
+model to the official PDF and the [Queensland manifest](../data/manifest_queensland.json)
+records its attribution and licence.
+
+Ten local Qwen3 8B drafts took 12 attempts, using 6,207 prompt tokens and
+2,276 generated tokens, with 32.01 seconds of model-call time. The
+[restricted comparisons](../reports/qld_governance_comparisons.json) found
+four differences in 112 hypothetical assignments. They concern seal
+possession, necessary-or-convenient powers, and part-time status. Some
+assignments deliberately vary facts fixed by the statute to test whether a
+draft introduces an extra condition. These differences concern draft
+encodings, and do not establish conflicts in the Act.
+
+The [interaction report](../reports/qld_governance_conflicts.json) checks
+five scenarios across 77 assignments. The expected overlaps reflect a
+recording duty alongside permitted participation and a direction gateway
+alongside missing consultation, and quorum restored for an excluded director.
+The legal effect of a missed consultation
+remains unresolved. No unexpected overlap was found in the configured
+scenarios. This check does not cover every interaction or establish that
+the Act is free of conflicts.
+
+```sh
+python3 -m tools.verify_qld_governance
+python3 tools/draft_queensland.py --source tenancies --governance --check
+python3 -m tools.compare_queensland_governance --check --verify-lean
+python3 -m tools.check_qld_governance_conflicts --check --verify-lean
+```
+
+Omit `--check` from the draft command to generate missing drafts using the
+shared local model lock. The stored drafts remain unapproved.

@@ -825,3 +825,5 @@ import LeanAuLaw.SouthAustralia.LegislationCitations
 import LeanAuLaw.SouthAustralia.LegislationConstruction
 import LeanAuLaw.SouthAustralia.StandardDefinitions
 import LeanAuLaw.SouthAustralia.ProfessionReferences
+
+import LeanAuLaw.Queensland.AuthorityGovernance

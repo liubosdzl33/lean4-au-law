@@ -1207,6 +1207,8 @@ jobs:
           python3 -m tools.compare_queensland_tribunal_powers --check --verify-lean
           python3 -m tools.compare_queensland_enforcement --check --verify-lean
           python3 -m tools.compare_queensland_tenancy_information --check --verify-lean
+          python3 -m tools.compare_queensland_governance --check --verify-lean
+          python3 -m tools.check_qld_governance_conflicts --check --verify-lean
       - name: Check Victorian references and service
         run: |
           if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
@@ -1357,6 +1359,8 @@ jobs:
         run: |
           if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
           python3 tools/verify_queensland_sources.py --download
+          python3 -m tools.verify_qld_governance
+          python3 tools/draft_queensland.py --source tenancies --governance --check
           python3 tools/draft_queensland.py --source interpretation --check
           python3 tools/draft_queensland.py --source tenancies --check
           python3 tools/draft_queensland.py --source interpretation --followup --check

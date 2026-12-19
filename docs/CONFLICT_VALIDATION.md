@@ -31,3 +31,11 @@ and 15N and the mutually exclusive modeled statuses in sections 15P and
 
 The Corporations Act checks cover reasonable steps, the absence of a
 secretary and the subsidiary solvency conditions.
+
+The [Queensland governance interaction report](../reports/qld_governance_conflicts.json)
+checks five selected scenarios for sections 470, 477 and 478 of the
+Residential Tenancies and Rooming Accommodation Act 2008. It records
+intentional overlaps and the limits of the supplied findings. Reproduce it
+with `python3 -m tools.check_qld_governance_conflicts --check --verify-lean`
+after building Lean. The [draft comparisons](../reports/qld_governance_comparisons.json)
+measure candidate differences separately from legislative interactions.

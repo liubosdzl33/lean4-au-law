@@ -1,0 +1,80 @@
+{
+  "limits": "Selected supplied facts only. Overlap does not establish a conflict in legislation.",
+  "model_sha256": "641caaf2148ddbf3f0d2d56000923da88dde42fde50e3f1bf0277791f6b6d459",
+  "source_pins_sha256": "8764f48cc3ead3f03e7e01ec5a75a0287279d02395722f47352e44033aaca8bf",
+  "scenarios": [
+    {
+      "scenario": "exclusion_vs_board_override",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "A board direction removes the default exclusion under subsection 478(2)."
+    },
+    {
+      "scenario": "record_and_participation",
+      "assignments": 4,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "disclosed": true,
+          "override": true
+        }
+      ],
+      "interpretation": "Recording remains required when the board otherwise directs participation."
+    },
+    {
+      "scenario": "direction_and_missing_consultation",
+      "assignments": 16,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "written": true,
+          "necessary": true,
+          "exceptional": true,
+          "consulted": false
+        }
+      ],
+      "interpretation": "The power conditions can coincide with a procedural breach. The effect on validity is unresolved."
+    },
+    {
+      "scenario": "other_interested_director",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "The subsection 478(3) exclusion and its absence cannot both hold."
+    },
+    {
+      "scenario": "quorum_exception",
+      "assignments": 49,
+      "expected": "overlap",
+      "overlaps": 5,
+      "witnesses": [
+        {
+          "appointed": 3,
+          "remaining": 1,
+          "removed": true
+        },
+        {
+          "appointed": 4,
+          "remaining": 1,
+          "removed": true
+        },
+        {
+          "appointed": 5,
+          "remaining": 2,
+          "removed": true
+        },
+        {
+          "appointed": 6,
+          "remaining": 2,
+          "removed": true
+        }
+      ],
+      "interpretation": "Section 478(4) can supply quorum when the excluded director would have made a quorum."
+    }
+  ]
+}

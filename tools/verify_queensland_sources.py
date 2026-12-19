@@ -683,6 +683,21 @@ _information_sections = ["454", "455", "456", "457", "457A", "457B", "457C", "45
 _rooming["pairs"].extend(zip(_information_sections, _information_sections[1:]))
 
 
+# Chapter 10 governance. These headings follow section 465 in the pinned reprint.
+_governance = PROFILES["qld-residential-tenancies-rooming-accommodation-act-2008"]
+_governance["headings"].update({
+    "466": "Legal status of authority", "467": "Authority represents the State",
+    "468": "Authority’s functions", "469": "Authority’s powers",
+    "470": "Reserve power of Minister to give directions in public",
+    "471": "The board", "472": "Role of the board", "473": "Composition of board",
+    "474": "Duration of appointment", "475": "Conditions of appointment",
+    "476": "Time and place of meetings", "477": "Conduct of proceedings",
+    "478": "Disclosure of interests", "479": "Minutes", "480": "Application of Financial Accountability Act 2009",
+})
+_governance_sections = [str(n) for n in range(465, 481)]
+_governance["pairs"].extend(zip(_governance_sections, _governance_sections[1:]))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])

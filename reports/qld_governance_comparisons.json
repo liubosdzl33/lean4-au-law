@@ -1,0 +1,129 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "529e73f9df48b5de4185840eff8760968b6b681d041cdb99057be130e3fa94f9",
+  "lean_sha256": "641caaf2148ddbf3f0d2d56000923da88dde42fde50e3f1bf0277791f6b6d459",
+  "usage": {
+    "attempts": 12,
+    "missing_usage": 0,
+    "prompt_tokens": 6207,
+    "generated_tokens": 2276,
+    "model_elapsed_ms": 32007.05
+  },
+  "comparisons": [
+    {
+      "section": "466",
+      "status": "unreviewed",
+      "assumptions": "Proceedings use the corporate name. Possession of a seal is not a condition of capacity.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_body_corporate": true,
+            "has_seal": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "469",
+      "status": "unreviewed",
+      "assumptions": "Only the necessary-or-convenient power is considered.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "necessary_for_functions": false,
+            "convenient_for_functions": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "necessary_for_functions": true,
+            "convenient_for_functions": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "470",
+      "status": "unreviewed",
+      "assumptions": "The direction is written. Satisfaction concerns necessity in the public interest.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "473",
+      "status": "unreviewed",
+      "assumptions": "The other-director count is either zero or six. Appointment authority is assumed.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "474",
+      "status": "unreviewed",
+      "assumptions": "Resignation is signed and notice is given to the Minister. Guilt is for a qualifying offence; appointment ends under subsection (3).",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "475",
+      "status": "unreviewed",
+      "assumptions": "The person is an appointed director. Part-time status does not determine entitlement to the fixed amount.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "director_appointed_part_time": false,
+            "remuneration_and_allowances_fixed_by_go_0bb5c275": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "476",
+      "status": "unreviewed",
+      "assumptions": "Six other directors hold office. A request, if received, is from two directors.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "477",
+      "status": "unreviewed",
+      "assumptions": "Agreement is written and notice follows the board-approved procedure. Two directors are appointed.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "478",
+      "status": "unreviewed",
+      "assumptions": "The issue is under consideration and any interest is financial, held by the director or a related person.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "479",
+      "status": "unreviewed",
+      "assumptions": "The hypothetical board is the authority's board.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

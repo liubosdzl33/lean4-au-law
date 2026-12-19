@@ -1490,3 +1490,13 @@ python3 -m tools.summarize_completion_estimate \
   --current reports/segment_campaign_estimate_20261219_230344_aedt.json \
   --output reports/completion_estimate_20261219_230344_aedt.json --check
 ```
+
+## 19 December, 23:11 AEDT update
+
+The [checkpoint](../reports/segment_campaign_estimate_20261219_231036_aedt.json)
+records 34,418 unreviewed drafts, 3,907 failed segments and 4,830 pending
+segments. The [comparison](../reports/completion_estimate_20261219_231036_aedt.json)
+measures about 341 first-pass segments per hour over the longer observation
+window. The remaining first pass projects to about 14.2 hours, or 13:21 AEDT
+on 20 December, with uninterrupted processing. Legal review, retries,
+Lean integration and newly discovered sources remain outside this estimate.

@@ -32,8 +32,8 @@ where neither a fixed time nor an agreed method of determining time exists.
 This reading is consistent with the [ACCC consumer guidance](https://www.accc.gov.au/consumers/buying-products-and-services/consumer-rights-and-guarantees).
 The statutory wording and this interpretive choice warrant review.
 
-The model does not determine all remedies, section 64A limitations, applicable
-regulatory exclusions or facts such as reasonable reliance. A guarantee
+The model does not determine all remedies, applicable regulatory exclusions
+or facts such as reasonable reliance. A guarantee
 applying does not by itself establish breach or a remedy.
 
 ## Local drafting evidence
@@ -57,4 +57,23 @@ python3 tools/audit_formalization_gap.py
 lake build
 python3 tools/audit_lean_axioms.py
 python3 tools/verify_candidate_comparisons.py --report reports/consumer_guarantees_comparisons.json
+```
+
+## Section 64A limitations
+
+The [limitation model](../LeanAuLaw/Commonwealth/ConsumerGuaranteeLimitations.lean)
+checks when a non-household supply term is protected from voidness under
+section 64 merely because it limits liability to specified remedies.
+Goods and services have different permitted remedies. Goods guarantees
+under sections 51–53 are excluded. A buyer's established finding that
+reliance is not fair or reasonable removes the protection. The court's
+assessment of all circumstances under section 64A(4) remains a supplied
+finding. Other grounds of invalidity remain open.
+
+[Source pins](../data/consumer_guarantee_limitations_source.json) and
+[1,088 finite checks](../reports/consumer_guarantee_limitation_checks.json)
+are available for review.
+
+```sh
+python3 -m tools.check_consumer_guarantee_limitations --check --verify-lean
 ```

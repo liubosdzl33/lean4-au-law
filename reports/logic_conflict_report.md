@@ -5899,3 +5899,11 @@ The [limitation checks](privacy_limitation_checks.json) compare strict
 deadlines, the single-publication date and the six-year limit for a court
 order. Calendar dates and judicial findings are supplied. The deceased-person
 bar leaves the separate costs power available in the specified circumstances.
+
+## Australian Consumer Law guarantee limitations
+
+The [section 64A checks](consumer_guarantee_limitation_checks.json) distinguish
+household goods and services, excluded goods guarantees, permitted remedies
+and the buyer's established unfairness finding. Section 64A protection is
+limited to voidness merely because of the specified limitation. Other
+grounds of invalidity remain separate. No contradiction is established.

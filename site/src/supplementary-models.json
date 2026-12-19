@@ -1062,5 +1062,13 @@
     "model_path": "LeanAuLaw/Commonwealth/PrivacyLimitation.lean",
     "label": "Privacy tort limitation",
     "short_label": "Privacy limitation"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/consumer_guarantee_limitations_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerGuaranteeLimitations.lean",
+    "label": "Consumer guarantee limitations",
+    "short_label": "Guarantee limits"
   }
 ]

@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-71 indexed versions and 133 supplementary Lean files.
+71 indexed versions and 134 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -52,7 +52,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Biosecurity Act 2015](https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/epub) | Commonwealth | C2026C00403 | structure only | 0 |
 | [Commonwealth Electoral Act 1918](https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text/original/epub) | Commonwealth | C2026C00260 | selected model | 1 |
 | [Commonwealth of Australia Constitution Act](https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub) | Commonwealth | C2013Q00005 | source-linked | 2 |
-| [Competition and Consumer Act 2010](https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub) | Commonwealth | C2026C00486 | source-linked | 34 |
+| [Competition and Consumer Act 2010](https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub) | Commonwealth | C2026C00486 | source-linked | 35 |
 | [Competition and Consumer Regulations 2010](https://www.legislation.gov.au/F1996B01420/2026-12-05/2026-12-05/text/original/epub) | Commonwealth | F2026C01330 | source-linked | 0 |
 | [Copyright Act 1968](https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub) | Commonwealth | C2026C00138 | selected model | 0 |
 | [Corporations Act 2001](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub) | Commonwealth | C2026C00545 | source-linked | 4 |

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
-  "supplementary_sha256": "78e9e0e192b148b103210d390c33f9c203198027be148ac04cf803e5fa428d87",
+  "supplementary_sha256": "b4be59755eb5f7a57636ba2a071af282d96ce3b811de983de1d7c8b08beb5dcd",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "indexed_versions": 71,
-  "supplementary_models": 133,
+  "supplementary_models": 134,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -280,7 +280,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCompetitionConsumerAct2010.lean",
-      "supplementary_models": 34
+      "supplementary_models": 35
     },
     {
       "key": "competition-and-consumer-regulations-2010",

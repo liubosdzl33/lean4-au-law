@@ -883,6 +883,7 @@ try {
     ['privacy-act-1988%3AC2026C00555', 'Privacy tort', 'PrivacyTort'],
     ['privacy-act-1988%3AC2026C00555', 'Privacy exemptions', 'PrivacyExemptions'],
     ['privacy-act-1988%3AC2026C00555', 'Privacy limitation', 'PrivacyLimitation'],
+    ['competition-consumer-act-2010%3AC2026C00486', 'Guarantee limits', 'ConsumerGuaranteeLimitations'],
     ['social-security-administration-act-1999%3AC2026C00442', 'Start days', 'SocialSecurityStartDays'],
     ['freedom-of-information-act-1982%3AC2026C00433', 'FOI schedule scope', 'FreedomOfInformationScheduleScope'],
     ['freedom-of-information-act-1982%3AC2026C00433', 'FOI secrecy schedule', 'FreedomOfInformationSecrecySchedule'],

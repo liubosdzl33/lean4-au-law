@@ -1,0 +1,105 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "139",
+  "provision_key": "v3:0106e45c1301f90e0011649333eb413cedfd697a53f92a2b063f899c0240de0f",
+  "provision_sha256": "6d109465e77800b2dbaed455ef39eda0fb99bfe7e5127898e3a80b481868f4bc",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "139": {
+      "start": 0,
+      "end": 755,
+      "sha256": "6d109465e77800b2dbaed455ef39eda0fb99bfe7e5127898e3a80b481868f4bc"
+    },
+    "139(1)": {
+      "start": 87,
+      "end": 634,
+      "sha256": "fb809440fbc46698a58670e404dddd8b3b9071cbdca88bc46d716505c8b30222"
+    },
+    "139(2)": {
+      "start": 635,
+      "end": 755,
+      "sha256": "1e70e90704ca07ff1e08a3dd7a544ee0b9f91c22d45d7dbcbe15b2c90d5eaaee"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_liability_other_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "manufacturerTradeSupply",
+        "safetyDefect",
+        "otherIndividualInjuredBecauseDefect",
+        "lossBecauseInjuries",
+        "deathBecauseInjuries",
+        "lossBecauseDeath",
+        "lossFromBusinessOrProfessionalRelationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerTradeSupply"
+          },
+          {
+            "var": "safetyDefect"
+          },
+          {
+            "var": "otherIndividualInjuredBecauseDefect"
+          },
+          {
+            "or": [
+              {
+                "var": "lossBecauseInjuries"
+              },
+              {
+                "and": [
+                  {
+                    "var": "deathBecauseInjuries"
+                  },
+                  {
+                    "var": "lossBecauseDeath"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "lossFromBusinessOrProfessionalRelationship"
+            }
+          }
+        ]
+      },
+      "review_note": "The claimant must be distinct from the injured individual and suffer qualifying loss from injury or resulting death, outside the business or professional relationship exclusion.",
+      "passage_ids": [
+        "139(1)"
+      ]
+    },
+    {
+      "id": "acl_liability_other_person_recovery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "manufacturerLiable",
+        "actionAgainstManufacturer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerLiable"
+          },
+          {
+            "var": "actionAgainstManufacturer"
+          }
+        ]
+      },
+      "review_note": "The claimant may recover the amount of loss or damage by action against the liable manufacturer.",
+      "passage_ids": [
+        "139(2)"
+      ]
+    }
+  ]
+}

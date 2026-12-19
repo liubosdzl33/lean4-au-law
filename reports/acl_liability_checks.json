@@ -1,0 +1,33 @@
+{
+  "evidence_sha256": "b0209d904141efe1b75224063b7f9769af31955c938aa9352ce38d64e8f7851d",
+  "specs_sha256": {
+    "acl_liability_138.json": "5f7737cad69ff8d171f0e58d368ff7b0d61e1f100bb62f3e666f19094b3efca5",
+    "acl_liability_139.json": "fb4f326c969f4912d64274f67afe4837807e6d1a99a20c218d318815d5d78fb5",
+    "acl_liability_140.json": "d070bd1eca06550bd84257bd462939f0caaa67f358d2c30fba4f678fd5731ab8",
+    "acl_liability_141.json": "d8a080aa5d19f83f2e8d214678984faa37bcd2d11b71e414f9a9860992450001",
+    "acl_liability_142.json": "7d6d718451884b6603747ce77bbc799b2032a0a4c01b07ccaf86d710085816d3",
+    "acl_liability_143.json": "7ee5042532603f7481364cbaa872b4d2b21ad5cb785ec5197ca05c076ca5d43d"
+  },
+  "model_sha256": "07ed36b8fd3e3e50ae84d9296d78db5b90dcb044aadea1a1ee3e6cb1271dec51",
+  "generated_sha256": "bf8e030b4a9975a55156795a4495bb01363f0e1054416da22cef81a6bcae28a8",
+  "cases": {
+    "individual": 8,
+    "death_law": 4,
+    "other_person": 128,
+    "other_goods": 64,
+    "private_property": 64,
+    "individual_recovery": 4,
+    "other_person_recovery": 4,
+    "other_goods_recovery": 4,
+    "private_property_recovery": 4,
+    "absence_at_time": 8,
+    "mandatory_standard": 2,
+    "knowledge": 2,
+    "component": 4,
+    "defence": 16,
+    "knowledge_start": 8,
+    "time_allowed": 4
+  },
+  "assignments": 328,
+  "limits": "Selected ACL sections 138–143. Causation, legal classifications and dates are supplied."
+}

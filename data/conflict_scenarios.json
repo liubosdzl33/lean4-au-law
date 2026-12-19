@@ -54843,6 +54843,323 @@
       },
       "expect": "disjoint",
       "interpretation": "A required response must be given within the specified period."
+    },
+    {
+      "id": "acl-liability-relationship",
+      "variables": [
+        "trade",
+        "defect",
+        "injured",
+        "injuryLoss",
+        "death",
+        "deathLoss",
+        "relationship"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_liability_other_person",
+          "inputs": {
+            "manufacturerTradeSupply": {
+              "var": "trade"
+            },
+            "safetyDefect": {
+              "var": "defect"
+            },
+            "otherIndividualInjuredBecauseDefect": {
+              "var": "injured"
+            },
+            "lossBecauseInjuries": {
+              "var": "injuryLoss"
+            },
+            "deathBecauseInjuries": {
+              "var": "death"
+            },
+            "lossBecauseDeath": {
+              "var": "deathLoss"
+            },
+            "lossFromBusinessOrProfessionalRelationship": {
+              "var": "relationship"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "relationship"
+      },
+      "expect": "disjoint",
+      "interpretation": "Loss arising from the business or professional relationship is excluded under section 139."
+    },
+    {
+      "id": "acl-liability-death-causation",
+      "variables": [
+        "trade",
+        "defect",
+        "injured",
+        "injuryLoss",
+        "death",
+        "deathLoss",
+        "relationship"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_liability_other_person",
+          "inputs": {
+            "manufacturerTradeSupply": {
+              "var": "trade"
+            },
+            "safetyDefect": {
+              "var": "defect"
+            },
+            "otherIndividualInjuredBecauseDefect": {
+              "var": "injured"
+            },
+            "lossBecauseInjuries": false,
+            "deathBecauseInjuries": {
+              "var": "death"
+            },
+            "lossBecauseDeath": {
+              "var": "deathLoss"
+            },
+            "lossFromBusinessOrProfessionalRelationship": {
+              "var": "relationship"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "death"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The death route requires death because of the injuries."
+    },
+    {
+      "id": "acl-liability-household-use",
+      "variables": [
+        "trade",
+        "defect",
+        "kind",
+        "damage",
+        "use",
+        "loss"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_liability_other_goods",
+          "inputs": {
+            "manufacturerTradeSupply": {
+              "var": "trade"
+            },
+            "safetyDefect": {
+              "var": "defect"
+            },
+            "otherGoodsOrdinaryHousehold": {
+              "var": "kind"
+            },
+            "damagedBecauseDefect": {
+              "var": "damage"
+            },
+            "usedOrIntendedHousehold": {
+              "var": "use"
+            },
+            "lossFromDamage": {
+              "var": "loss"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "use"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 140 requires actual or intended household use by the claimant."
+    },
+    {
+      "id": "acl-liability-private-kind",
+      "variables": [
+        "trade",
+        "defect",
+        "damage",
+        "kind",
+        "use",
+        "loss"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_liability_private_property",
+          "inputs": {
+            "manufacturerTradeSupply": {
+              "var": "trade"
+            },
+            "safetyDefect": {
+              "var": "defect"
+            },
+            "propertyDamagedBecauseDefect": {
+              "var": "damage"
+            },
+            "ordinarilyPrivate": {
+              "var": "kind"
+            },
+            "propertyUsedOrIntendedPrivate": {
+              "var": "use"
+            },
+            "lossFromDamage": {
+              "var": "loss"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "kind"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 141 requires property ordinarily acquired for private use."
+    },
+    {
+      "id": "acl-liability-electricity-time",
+      "variables": [
+        "electricity",
+        "generation",
+        "supply"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_liability_absence_at_time",
+          "inputs": {
+            "electricity": {
+              "var": "electricity"
+            },
+            "defectAbsentAtGeneration": {
+              "var": "generation"
+            },
+            "defectAbsentAtManufacturerSupply": {
+              "var": "supply"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "electricity"
+          },
+          {
+            "not": {
+              "var": "generation"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Electricity uses the generation time for the absence defence."
+    },
+    {
+      "id": "acl-liability-defence-and-elements",
+      "variables": [
+        "trade",
+        "defect",
+        "injury",
+        "absence",
+        "mandatory",
+        "knowledge",
+        "component"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_liability_individual",
+          "inputs": {
+            "manufacturerTradeSupply": {
+              "var": "trade"
+            },
+            "safetyDefect": {
+              "var": "defect"
+            },
+            "injuriesBecauseDefect": {
+              "var": "injury"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_liability_defence",
+          "inputs": {
+            "absenceAtRelevantTime": {
+              "var": "absence"
+            },
+            "mandatoryOnly": {
+              "var": "mandatory"
+            },
+            "knowledgeUnavailable": {
+              "var": "knowledge"
+            },
+            "componentOnly": {
+              "var": "component"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Liability elements and a defence can both be established. The defence must be considered separately."
+    },
+    {
+      "id": "acl-liability-long-stop",
+      "variables": [
+        "three",
+        "ten"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_liability_time_allowed",
+          "inputs": {
+            "withinThreeYears": {
+              "var": "three"
+            },
+            "withinTenYears": {
+              "var": "ten"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "ten"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The ten-year limit controls even where the three-year limit is met."
+    },
+    {
+      "id": "acl-liability-short-limit",
+      "variables": [
+        "three",
+        "ten"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_liability_time_allowed",
+          "inputs": {
+            "withinThreeYears": {
+              "var": "three"
+            },
+            "withinTenYears": {
+              "var": "ten"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "three"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The three-year limit also applies within the ten-year limit."
     }
   ]
 }

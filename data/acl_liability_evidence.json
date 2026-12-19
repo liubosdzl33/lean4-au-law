@@ -1,0 +1,31 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "138": {
+      "provision_key": "v3:2a6a87c2badeec610accf2be9d29ccfe6ae3c76c4a804fab96c78b665d450a44",
+      "text": "138 Liability for loss or damage suffered by an injured individual\n(1) A manufacturer of goods is liable to compensate an individual if:\n(a) the manufacturer supplies the goods in trade or commerce; and\n(b) the goods have a safety defect; and\n(c) the individual suffers injuries because of the safety defect.\n(2) The individual may recover, by action against the manufacturer, the amount of the loss or damage suffered by the individual.\n(3) If the individual dies because of the injuries, a law of a State or a Territory about liability in respect of the death of individuals applies as if:\n(a) the action were an action under the law of the State or Territory for damages in respect of the injuries; and\n(b) the safety defect were the manufacturer’s wrongful act, neglect or default."
+    },
+    "139": {
+      "provision_key": "v3:0106e45c1301f90e0011649333eb413cedfd697a53f92a2b063f899c0240de0f",
+      "text": "139 Liability for loss or damage suffered by a person other than an injured individual\n(1) A manufacturer of goods is liable to compensate a person if:\n(a) the manufacturer supplies the goods in trade or commerce; and\n(b) the goods have a safety defect; and\n(c) an individual (other than the person) suffers injuries because of the safety defect; and\n(d) the person suffers loss or damage because of:\n(i) the injuries; or\n(ii) if the individual dies because of the injuries—the individual’s death; and\n(e) the loss or damage does not come about because of a business or professional relationship between the person and the individual.\n(2) The person may recover, by action against the manufacturer, the amount of the loss or damage suffered by the person."
+    },
+    "140": {
+      "provision_key": "v3:fafc0fd3ec83ad33a04f6814f8f90561a88467addfccdeb2dfea35483baa34d2",
+      "text": "140 Liability for loss or damage suffered by a person if other goods are destroyed or damaged\n(1) A manufacturer of goods is liable to compensate a person if:\n(a) the manufacturer supplies the goods in trade or commerce; and\n(b) the goods have a safety defect; and\n(c) other goods of a kind ordinarily acquired for personal, domestic or household use or consumption are destroyed or damaged because of the safety defect; and\n(d) the person used or consumed, or intended to use or consume, the destroyed or damaged goods for personal, domestic or household use or consumption; and\n(e) the person suffers loss or damage as a result of the destruction or damage.\n(2) The person may recover, by action against the manufacturer, the amount of the loss or damage suffered by the person."
+    },
+    "141": {
+      "provision_key": "v3:e29655d5ea98e89b928a613f6db8ba6d47af12c3178c20759d009f0b9ddc6936",
+      "text": "141 Liability for loss or damage suffered by a person if land, buildings or fixtures are destroyed or damaged\n(1) A manufacturer of goods is liable to compensate a person if:\n(a) the manufacturer supplies the goods in trade or commerce; and\n(b) the goods have a safety defect; and\n(c) land, buildings or fixtures are destroyed or damaged because of the safety defect; and\n(d) the land, buildings or fixtures are ordinarily acquired for private use; and\n(e) the person used, or intended to use, the land, buildings or fixtures for private use; and\n(f) the person suffers loss or damage as a result of the destruction or damage.\n(2) The person may recover, by action against the manufacturer, the amount of the loss or damage suffered by the person."
+    },
+    "142": {
+      "provision_key": "v3:09e69d74e0301cad32ffcafca96f8b202556bacdabe588e15436c3c261298cea",
+      "text": "142 Defences to defective goods actions\nIn a defective goods action, it is a defence if it is established that:\n(a) the safety defect in the goods that is alleged to have caused the loss or damage did not exist:\n(i) in the case of electricity—at the time at which the electricity was generated, being a time before it was transmitted or distributed; or\n(ii) in any other case—at the time when the goods were supplied by their actual manufacturer; or\n(b) the goods had that safety defect only because there was compliance with a mandatory standard for them; or\n(c) the state of scientific or technical knowledge at the time when the goods were supplied by their manufacturer was not such as to enable that safety defect to be discovered; or\n(d) if the goods that had that safety defect were comprised in other goods—that safety defect is attributable only to:\n(i) the design of the other goods; or\n(ii) the markings on or accompanying the other goods; or\n(iii) the instructions or warnings given by the manufacturer of the other goods."
+    },
+    "143": {
+      "provision_key": "v3:ceca44580697ae64aa2a721949ad370be2e5e26e28294089b8a1c5c61c462f3f",
+      "text": "143 Time for commencing defective goods actions\n(1) Subject to subsection (2), a person may commence a defective goods action at any time within 3 years after the time the person became aware, or ought reasonably to have become aware, of all of the following:\n(a) the alleged loss or damage;\n(b) the safety defect of the goods;\n(c) the identity of the person who manufactured the goods.\n(2) A defective goods action must be commenced within 10 years of the supply by the manufacturer of the goods to which the action relates."
+    }
+  }
+}

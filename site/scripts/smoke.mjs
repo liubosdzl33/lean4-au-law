@@ -567,6 +567,14 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem servicesDoNotUseGoodsExclusion');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem servicesDoNotUseGoodsExclusion/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  const defectiveLink = page.locator('.supplementary-models .text-link').filter({ hasText: /^Defective goods →$/ });
+  assert.equal(await defectiveLink.innerText(), 'Defective goods →');
+  await defectiveLink.click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer defective goods/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem longStopControls');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem longStopControls/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

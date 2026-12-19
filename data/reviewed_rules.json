@@ -227569,6 +227569,501 @@
       "excerpt_sha256": "6ec42004391dee122a2e20cbc4994501242881ce0bf8503f9a2dac96cd668117",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137B Requirement to give information or documents"
+    },
+    {
+      "id": "acl_liability_individual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The manufacturer is liable for injuries the individual suffers because of the safety defect in goods supplied in trade or commerce.",
+      "boolean_inputs": [
+        "manufacturerTradeSupply",
+        "safetyDefect",
+        "injuriesBecauseDefect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerTradeSupply"
+          },
+          {
+            "var": "safetyDefect"
+          },
+          {
+            "var": "injuriesBecauseDefect"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "138",
+      "provision_key": "v3:2a6a87c2badeec610accf2be9d29ccfe6ae3c76c4a804fab96c78b665d450a44",
+      "extractor_version": 5,
+      "excerpt_sha256": "be410525363c2711269947cdffe26a73c3fe44c049b708d2d35a5db1cf5b21b5",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 138 Liability for loss or damage suffered by an injured individual / subsection (1)"
+    },
+    {
+      "id": "acl_liability_death_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the individual dies because of the injuries, the relevant State or Territory death law applies with the statutory as-if treatment of the action and defect.",
+      "boolean_inputs": [
+        "deathBecauseInjuries",
+        "stateTerritoryDeathLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deathBecauseInjuries"
+          },
+          {
+            "var": "stateTerritoryDeathLaw"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "138",
+      "provision_key": "v3:2a6a87c2badeec610accf2be9d29ccfe6ae3c76c4a804fab96c78b665d450a44",
+      "extractor_version": 5,
+      "excerpt_sha256": "be410525363c2711269947cdffe26a73c3fe44c049b708d2d35a5db1cf5b21b5",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 138 Liability for loss or damage suffered by an injured individual / subsection (3)"
+    },
+    {
+      "id": "acl_liability_individual_recovery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The claimant may recover the amount of loss or damage by action against the liable manufacturer.",
+      "boolean_inputs": [
+        "manufacturerLiable",
+        "actionAgainstManufacturer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerLiable"
+          },
+          {
+            "var": "actionAgainstManufacturer"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "138",
+      "provision_key": "v3:2a6a87c2badeec610accf2be9d29ccfe6ae3c76c4a804fab96c78b665d450a44",
+      "extractor_version": 5,
+      "excerpt_sha256": "be410525363c2711269947cdffe26a73c3fe44c049b708d2d35a5db1cf5b21b5",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 138 Liability for loss or damage suffered by an injured individual / subsection (2)"
+    },
+    {
+      "id": "acl_liability_other_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The claimant must be distinct from the injured individual and suffer qualifying loss from injury or resulting death, outside the business or professional relationship exclusion.",
+      "boolean_inputs": [
+        "manufacturerTradeSupply",
+        "safetyDefect",
+        "otherIndividualInjuredBecauseDefect",
+        "lossBecauseInjuries",
+        "deathBecauseInjuries",
+        "lossBecauseDeath",
+        "lossFromBusinessOrProfessionalRelationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerTradeSupply"
+          },
+          {
+            "var": "safetyDefect"
+          },
+          {
+            "var": "otherIndividualInjuredBecauseDefect"
+          },
+          {
+            "or": [
+              {
+                "var": "lossBecauseInjuries"
+              },
+              {
+                "and": [
+                  {
+                    "var": "deathBecauseInjuries"
+                  },
+                  {
+                    "var": "lossBecauseDeath"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "lossFromBusinessOrProfessionalRelationship"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "139",
+      "provision_key": "v3:0106e45c1301f90e0011649333eb413cedfd697a53f92a2b063f899c0240de0f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d109465e77800b2dbaed455ef39eda0fb99bfe7e5127898e3a80b481868f4bc",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 139 Liability for loss or damage suffered by a person other than an injured individual / subsection (1)"
+    },
+    {
+      "id": "acl_liability_other_person_recovery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The claimant may recover the amount of loss or damage by action against the liable manufacturer.",
+      "boolean_inputs": [
+        "manufacturerLiable",
+        "actionAgainstManufacturer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerLiable"
+          },
+          {
+            "var": "actionAgainstManufacturer"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "139",
+      "provision_key": "v3:0106e45c1301f90e0011649333eb413cedfd697a53f92a2b063f899c0240de0f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d109465e77800b2dbaed455ef39eda0fb99bfe7e5127898e3a80b481868f4bc",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 139 Liability for loss or damage suffered by a person other than an injured individual / subsection (2)"
+    },
+    {
+      "id": "acl_liability_other_goods",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other goods must be of the ordinarily personal, domestic or household kind, used or intended for such use by the claimant, and damaged or destroyed because of the defect, causing loss.",
+      "boolean_inputs": [
+        "manufacturerTradeSupply",
+        "safetyDefect",
+        "otherGoodsOrdinaryHousehold",
+        "damagedBecauseDefect",
+        "usedOrIntendedHousehold",
+        "lossFromDamage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerTradeSupply"
+          },
+          {
+            "var": "safetyDefect"
+          },
+          {
+            "var": "otherGoodsOrdinaryHousehold"
+          },
+          {
+            "var": "damagedBecauseDefect"
+          },
+          {
+            "var": "usedOrIntendedHousehold"
+          },
+          {
+            "var": "lossFromDamage"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "140",
+      "provision_key": "v3:fafc0fd3ec83ad33a04f6814f8f90561a88467addfccdeb2dfea35483baa34d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "886cb473eb7d50663240d292c76134c115ac8bef35108810bab4d273a25b441e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 140 Liability for loss or damage suffered by a person if other goods are destroyed or damaged / subsection (1)"
+    },
+    {
+      "id": "acl_liability_other_goods_recovery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The claimant may recover the amount of loss or damage by action against the liable manufacturer.",
+      "boolean_inputs": [
+        "manufacturerLiable",
+        "actionAgainstManufacturer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerLiable"
+          },
+          {
+            "var": "actionAgainstManufacturer"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "140",
+      "provision_key": "v3:fafc0fd3ec83ad33a04f6814f8f90561a88467addfccdeb2dfea35483baa34d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "886cb473eb7d50663240d292c76134c115ac8bef35108810bab4d273a25b441e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 140 Liability for loss or damage suffered by a person if other goods are destroyed or damaged / subsection (2)"
+    },
+    {
+      "id": "acl_liability_private_property",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The land, buildings or fixtures must ordinarily be acquired for private use and used or intended for private use by the claimant, with loss from defect-caused damage or destruction.",
+      "boolean_inputs": [
+        "manufacturerTradeSupply",
+        "safetyDefect",
+        "propertyDamagedBecauseDefect",
+        "ordinarilyPrivate",
+        "propertyUsedOrIntendedPrivate",
+        "lossFromDamage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerTradeSupply"
+          },
+          {
+            "var": "safetyDefect"
+          },
+          {
+            "var": "propertyDamagedBecauseDefect"
+          },
+          {
+            "var": "ordinarilyPrivate"
+          },
+          {
+            "var": "propertyUsedOrIntendedPrivate"
+          },
+          {
+            "var": "lossFromDamage"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "141",
+      "provision_key": "v3:e29655d5ea98e89b928a613f6db8ba6d47af12c3178c20759d009f0b9ddc6936",
+      "extractor_version": 5,
+      "excerpt_sha256": "95f2ecd0775a79de8a083d9cece45abe8d818adfa8e1fafcba0b6c4795987ea2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 141 Liability for loss or damage suffered by a person if land, buildings or fixtures are destroyed or damaged / subsection (1)"
+    },
+    {
+      "id": "acl_liability_private_property_recovery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The claimant may recover the amount of loss or damage by action against the liable manufacturer.",
+      "boolean_inputs": [
+        "manufacturerLiable",
+        "actionAgainstManufacturer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerLiable"
+          },
+          {
+            "var": "actionAgainstManufacturer"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "141",
+      "provision_key": "v3:e29655d5ea98e89b928a613f6db8ba6d47af12c3178c20759d009f0b9ddc6936",
+      "extractor_version": 5,
+      "excerpt_sha256": "95f2ecd0775a79de8a083d9cece45abe8d818adfa8e1fafcba0b6c4795987ea2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 141 Liability for loss or damage suffered by a person if land, buildings or fixtures are destroyed or damaged / subsection (2)"
+    },
+    {
+      "id": "acl_liability_absence_at_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The defence concerns absence of the alleged defect at generation for electricity, or at actual manufacturer supply for other goods.",
+      "boolean_inputs": [
+        "electricity",
+        "defectAbsentAtGeneration",
+        "defectAbsentAtManufacturerSupply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "electricity"
+              },
+              {
+                "var": "defectAbsentAtGeneration"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "electricity"
+                }
+              },
+              {
+                "var": "defectAbsentAtManufacturerSupply"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "142",
+      "provision_key": "v3:09e69d74e0301cad32ffcafca96f8b202556bacdabe588e15436c3c261298cea",
+      "extractor_version": 5,
+      "excerpt_sha256": "48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 142 Defences to defective goods actions"
+    },
+    {
+      "id": "acl_liability_mandatory_standard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The defect must arise only because of compliance with a mandatory standard for the goods.",
+      "boolean_inputs": [
+        "defectOnlyBecauseMandatoryCompliance"
+      ],
+      "formula": {
+        "var": "defectOnlyBecauseMandatoryCompliance"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "142",
+      "provision_key": "v3:09e69d74e0301cad32ffcafca96f8b202556bacdabe588e15436c3c261298cea",
+      "extractor_version": 5,
+      "excerpt_sha256": "48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 142 Defences to defective goods actions"
+    },
+    {
+      "id": "acl_liability_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The state of scientific or technical knowledge at manufacturer supply must not have enabled discovery of the defect.",
+      "boolean_inputs": [
+        "knowledgeUnableToDiscoverAtSupply"
+      ],
+      "formula": {
+        "var": "knowledgeUnableToDiscoverAtSupply"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "142",
+      "provision_key": "v3:09e69d74e0301cad32ffcafca96f8b202556bacdabe588e15436c3c261298cea",
+      "extractor_version": 5,
+      "excerpt_sha256": "48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 142 Defences to defective goods actions"
+    },
+    {
+      "id": "acl_liability_component",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For component goods, the defect must be attributable only to the other goods’ design, markings, instructions or warnings.",
+      "boolean_inputs": [
+        "comprisedInOtherGoods",
+        "attributableOnlyToListedFactors"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "comprisedInOtherGoods"
+          },
+          {
+            "var": "attributableOnlyToListedFactors"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "142",
+      "provision_key": "v3:09e69d74e0301cad32ffcafca96f8b202556bacdabe588e15436c3c261298cea",
+      "extractor_version": 5,
+      "excerpt_sha256": "48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 142 Defences to defective goods actions"
+    },
+    {
+      "id": "acl_liability_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Any established statutory defence suffices in a defective goods action.",
+      "boolean_inputs": [
+        "absenceAtRelevantTime",
+        "mandatoryOnly",
+        "knowledgeUnavailable",
+        "componentOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "absenceAtRelevantTime"
+          },
+          {
+            "var": "mandatoryOnly"
+          },
+          {
+            "var": "knowledgeUnavailable"
+          },
+          {
+            "var": "componentOnly"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "142",
+      "provision_key": "v3:09e69d74e0301cad32ffcafca96f8b202556bacdabe588e15436c3c261298cea",
+      "extractor_version": 5,
+      "excerpt_sha256": "48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 142 Defences to defective goods actions"
+    },
+    {
+      "id": "acl_liability_knowledge_start",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The three matters are awareness or reasonable awareness of alleged loss, safety defect and manufacturer identity.",
+      "boolean_inputs": [
+        "lossKnownOrOught",
+        "defectKnownOrOught",
+        "manufacturerKnownOrOught"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lossKnownOrOught"
+          },
+          {
+            "var": "defectKnownOrOught"
+          },
+          {
+            "var": "manufacturerKnownOrOught"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "143",
+      "provision_key": "v3:ceca44580697ae64aa2a721949ad370be2e5e26e28294089b8a1c5c61c462f3f",
+      "extractor_version": 5,
+      "excerpt_sha256": "0981c6b26c9cfb55a7029ce206703b5639bc4e7220ee6634c4b6e8fede0b88e8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 143 Time for commencing defective goods actions / subsection (1)"
+    },
+    {
+      "id": "acl_liability_time_allowed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The three-year awareness limit is subject to the ten-year limit from manufacturer supply.",
+      "boolean_inputs": [
+        "withinThreeYears",
+        "withinTenYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinThreeYears"
+          },
+          {
+            "var": "withinTenYears"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "143",
+      "provision_key": "v3:ceca44580697ae64aa2a721949ad370be2e5e26e28294089b8a1c5c61c462f3f",
+      "extractor_version": 5,
+      "excerpt_sha256": "0981c6b26c9cfb55a7029ce206703b5639bc4e7220ee6634c4b6e8fede0b88e8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 143 Time for commencing defective goods actions / subsection (1)"
     }
   ]
 }

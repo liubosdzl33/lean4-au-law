@@ -1,0 +1,91 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "140",
+  "provision_key": "v3:fafc0fd3ec83ad33a04f6814f8f90561a88467addfccdeb2dfea35483baa34d2",
+  "provision_sha256": "886cb473eb7d50663240d292c76134c115ac8bef35108810bab4d273a25b441e",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "140": {
+      "start": 0,
+      "end": 780,
+      "sha256": "886cb473eb7d50663240d292c76134c115ac8bef35108810bab4d273a25b441e"
+    },
+    "140(1)": {
+      "start": 94,
+      "end": 659,
+      "sha256": "d9c6afd636441564a5e79c3ef3ffdb67995e404b1b253ec248c2c3759ef3e507"
+    },
+    "140(2)": {
+      "start": 660,
+      "end": 780,
+      "sha256": "1e70e90704ca07ff1e08a3dd7a544ee0b9f91c22d45d7dbcbe15b2c90d5eaaee"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_liability_other_goods",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "manufacturerTradeSupply",
+        "safetyDefect",
+        "otherGoodsOrdinaryHousehold",
+        "damagedBecauseDefect",
+        "usedOrIntendedHousehold",
+        "lossFromDamage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerTradeSupply"
+          },
+          {
+            "var": "safetyDefect"
+          },
+          {
+            "var": "otherGoodsOrdinaryHousehold"
+          },
+          {
+            "var": "damagedBecauseDefect"
+          },
+          {
+            "var": "usedOrIntendedHousehold"
+          },
+          {
+            "var": "lossFromDamage"
+          }
+        ]
+      },
+      "review_note": "Other goods must be of the ordinarily personal, domestic or household kind, used or intended for such use by the claimant, and damaged or destroyed because of the defect, causing loss.",
+      "passage_ids": [
+        "140(1)"
+      ]
+    },
+    {
+      "id": "acl_liability_other_goods_recovery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "manufacturerLiable",
+        "actionAgainstManufacturer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerLiable"
+          },
+          {
+            "var": "actionAgainstManufacturer"
+          }
+        ]
+      },
+      "review_note": "The claimant may recover the amount of loss or damage by action against the liable manufacturer.",
+      "passage_ids": [
+        "140(2)"
+      ]
+    }
+  ]
+}

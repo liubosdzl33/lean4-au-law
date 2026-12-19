@@ -32011,6 +32011,127 @@
               "sha256": "6ec42004391dee122a2e20cbc4994501242881ce0bf8503f9a2dac96cd668117"
             }
           }
+        },
+        "138": {
+          "provision_key": "v3:2a6a87c2badeec610accf2be9d29ccfe6ae3c76c4a804fab96c78b665d450a44",
+          "text_sha256": "be410525363c2711269947cdffe26a73c3fe44c049b708d2d35a5db1cf5b21b5",
+          "passages": {
+            "138": {
+              "start": 0,
+              "end": 785,
+              "sha256": "be410525363c2711269947cdffe26a73c3fe44c049b708d2d35a5db1cf5b21b5"
+            },
+            "138(1)": {
+              "start": 67,
+              "end": 308,
+              "sha256": "61ff6c5afb876b33233acc9ce92d2d9a40d3656250d8f48287c90c98c6a1e38e"
+            },
+            "138(2)": {
+              "start": 309,
+              "end": 437,
+              "sha256": "222a9b644a5043a5d64d8d47c0e44b9a62575709ced9ee085ebcc3430eb8c3e5"
+            },
+            "138(3)": {
+              "start": 438,
+              "end": 785,
+              "sha256": "a256595effb3c4fb5c2e2349eb59ca8ffe10ecf69efae5510e21d7b420b558f5"
+            }
+          }
+        },
+        "139": {
+          "provision_key": "v3:0106e45c1301f90e0011649333eb413cedfd697a53f92a2b063f899c0240de0f",
+          "text_sha256": "6d109465e77800b2dbaed455ef39eda0fb99bfe7e5127898e3a80b481868f4bc",
+          "passages": {
+            "139": {
+              "start": 0,
+              "end": 755,
+              "sha256": "6d109465e77800b2dbaed455ef39eda0fb99bfe7e5127898e3a80b481868f4bc"
+            },
+            "139(1)": {
+              "start": 87,
+              "end": 634,
+              "sha256": "fb809440fbc46698a58670e404dddd8b3b9071cbdca88bc46d716505c8b30222"
+            },
+            "139(2)": {
+              "start": 635,
+              "end": 755,
+              "sha256": "1e70e90704ca07ff1e08a3dd7a544ee0b9f91c22d45d7dbcbe15b2c90d5eaaee"
+            }
+          }
+        },
+        "140": {
+          "provision_key": "v3:fafc0fd3ec83ad33a04f6814f8f90561a88467addfccdeb2dfea35483baa34d2",
+          "text_sha256": "886cb473eb7d50663240d292c76134c115ac8bef35108810bab4d273a25b441e",
+          "passages": {
+            "140": {
+              "start": 0,
+              "end": 780,
+              "sha256": "886cb473eb7d50663240d292c76134c115ac8bef35108810bab4d273a25b441e"
+            },
+            "140(1)": {
+              "start": 94,
+              "end": 659,
+              "sha256": "d9c6afd636441564a5e79c3ef3ffdb67995e404b1b253ec248c2c3759ef3e507"
+            },
+            "140(2)": {
+              "start": 660,
+              "end": 780,
+              "sha256": "1e70e90704ca07ff1e08a3dd7a544ee0b9f91c22d45d7dbcbe15b2c90d5eaaee"
+            }
+          }
+        },
+        "141": {
+          "provision_key": "v3:e29655d5ea98e89b928a613f6db8ba6d47af12c3178c20759d009f0b9ddc6936",
+          "text_sha256": "95f2ecd0775a79de8a083d9cece45abe8d818adfa8e1fafcba0b6c4795987ea2",
+          "passages": {
+            "141": {
+              "start": 0,
+              "end": 747,
+              "sha256": "95f2ecd0775a79de8a083d9cece45abe8d818adfa8e1fafcba0b6c4795987ea2"
+            },
+            "141(1)": {
+              "start": 110,
+              "end": 626,
+              "sha256": "30e7c34b33bf894802826d8d200282e4cb9a64c901f1e6dd27b8dc949acb6a54"
+            },
+            "141(2)": {
+              "start": 627,
+              "end": 747,
+              "sha256": "1e70e90704ca07ff1e08a3dd7a544ee0b9f91c22d45d7dbcbe15b2c90d5eaaee"
+            }
+          }
+        },
+        "142": {
+          "provision_key": "v3:09e69d74e0301cad32ffcafca96f8b202556bacdabe588e15436c3c261298cea",
+          "text_sha256": "48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c",
+          "passages": {
+            "142": {
+              "start": 0,
+              "end": 1034,
+              "sha256": "48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c"
+            }
+          }
+        },
+        "143": {
+          "provision_key": "v3:ceca44580697ae64aa2a721949ad370be2e5e26e28294089b8a1c5c61c462f3f",
+          "text_sha256": "0981c6b26c9cfb55a7029ce206703b5639bc4e7220ee6634c4b6e8fede0b88e8",
+          "passages": {
+            "143": {
+              "start": 0,
+              "end": 525,
+              "sha256": "0981c6b26c9cfb55a7029ce206703b5639bc4e7220ee6634c4b6e8fede0b88e8"
+            },
+            "143(1)": {
+              "start": 48,
+              "end": 386,
+              "sha256": "67209bb8eaaaa51ff2d5e74942d47b715fc998131af2adeafa2badd60cdd28e1"
+            },
+            "143(2)": {
+              "start": 387,
+              "end": 525,
+              "sha256": "0250fbc01d3242cccabbca62a6f1ffab3287652822b4c4ea67033d78302ddaa7"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -34149,6 +34270,55 @@
         ],
         "acl_info_followup_request_complies": [
           "137B"
+        ],
+        "acl_liability_individual": [
+          "138(1)"
+        ],
+        "acl_liability_death_law": [
+          "138(3)"
+        ],
+        "acl_liability_individual_recovery": [
+          "138(2)"
+        ],
+        "acl_liability_other_person": [
+          "139(1)"
+        ],
+        "acl_liability_other_person_recovery": [
+          "139(2)"
+        ],
+        "acl_liability_other_goods": [
+          "140(1)"
+        ],
+        "acl_liability_other_goods_recovery": [
+          "140(2)"
+        ],
+        "acl_liability_private_property": [
+          "141(1)"
+        ],
+        "acl_liability_private_property_recovery": [
+          "141(2)"
+        ],
+        "acl_liability_absence_at_time": [
+          "142"
+        ],
+        "acl_liability_mandatory_standard": [
+          "142"
+        ],
+        "acl_liability_knowledge": [
+          "142"
+        ],
+        "acl_liability_component": [
+          "142"
+        ],
+        "acl_liability_defence": [
+          "142"
+        ],
+        "acl_liability_knowledge_start": [
+          "143(1)"
+        ],
+        "acl_liability_time_allowed": [
+          "143(1)",
+          "143(2)"
         ]
       }
     },

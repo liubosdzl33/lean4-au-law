@@ -1,0 +1,91 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "141",
+  "provision_key": "v3:e29655d5ea98e89b928a613f6db8ba6d47af12c3178c20759d009f0b9ddc6936",
+  "provision_sha256": "95f2ecd0775a79de8a083d9cece45abe8d818adfa8e1fafcba0b6c4795987ea2",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "141": {
+      "start": 0,
+      "end": 747,
+      "sha256": "95f2ecd0775a79de8a083d9cece45abe8d818adfa8e1fafcba0b6c4795987ea2"
+    },
+    "141(1)": {
+      "start": 110,
+      "end": 626,
+      "sha256": "30e7c34b33bf894802826d8d200282e4cb9a64c901f1e6dd27b8dc949acb6a54"
+    },
+    "141(2)": {
+      "start": 627,
+      "end": 747,
+      "sha256": "1e70e90704ca07ff1e08a3dd7a544ee0b9f91c22d45d7dbcbe15b2c90d5eaaee"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_liability_private_property",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "manufacturerTradeSupply",
+        "safetyDefect",
+        "propertyDamagedBecauseDefect",
+        "ordinarilyPrivate",
+        "propertyUsedOrIntendedPrivate",
+        "lossFromDamage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerTradeSupply"
+          },
+          {
+            "var": "safetyDefect"
+          },
+          {
+            "var": "propertyDamagedBecauseDefect"
+          },
+          {
+            "var": "ordinarilyPrivate"
+          },
+          {
+            "var": "propertyUsedOrIntendedPrivate"
+          },
+          {
+            "var": "lossFromDamage"
+          }
+        ]
+      },
+      "review_note": "The land, buildings or fixtures must ordinarily be acquired for private use and used or intended for private use by the claimant, with loss from defect-caused damage or destruction.",
+      "passage_ids": [
+        "141(1)"
+      ]
+    },
+    {
+      "id": "acl_liability_private_property_recovery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "manufacturerLiable",
+        "actionAgainstManufacturer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manufacturerLiable"
+          },
+          {
+            "var": "actionAgainstManufacturer"
+          }
+        ]
+      },
+      "review_note": "The claimant may recover the amount of loss or damage by action against the liable manufacturer.",
+      "passage_ids": [
+        "141(2)"
+      ]
+    }
+  ]
+}

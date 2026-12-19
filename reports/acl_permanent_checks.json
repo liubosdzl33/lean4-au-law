@@ -8,7 +8,7 @@
     "acl_permanent_118.json": "824358e1b831dcd115ea9d7f21fcbd5a2ab84fbef69c847d083da40518aed762"
   },
   "model_sha256": "db5194abc8fba178bc30d10730d123408450e07dbb7d8cd9e34e0a3d8eb7a272",
-  "generated_sha256": "0abfcd5d6a1e96df311b67e8e43a3868c12aa122e2c011cf7909d157649bcfbc",
+  "generated_sha256": "bf8e030b4a9975a55156795a4495bb01363f0e1054416da22cef81a6bcae28a8",
   "cases": {
     "goods_power": 32,
     "services_power": 32,

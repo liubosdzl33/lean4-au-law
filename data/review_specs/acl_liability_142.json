@@ -1,0 +1,143 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "142",
+  "provision_key": "v3:09e69d74e0301cad32ffcafca96f8b202556bacdabe588e15436c3c261298cea",
+  "provision_sha256": "48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "142": {
+      "start": 0,
+      "end": 1034,
+      "sha256": "48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_liability_absence_at_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "electricity",
+        "defectAbsentAtGeneration",
+        "defectAbsentAtManufacturerSupply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "electricity"
+              },
+              {
+                "var": "defectAbsentAtGeneration"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "electricity"
+                }
+              },
+              {
+                "var": "defectAbsentAtManufacturerSupply"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The defence concerns absence of the alleged defect at generation for electricity, or at actual manufacturer supply for other goods.",
+      "passage_ids": [
+        "142"
+      ]
+    },
+    {
+      "id": "acl_liability_mandatory_standard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "defectOnlyBecauseMandatoryCompliance"
+      ],
+      "formula": {
+        "var": "defectOnlyBecauseMandatoryCompliance"
+      },
+      "review_note": "The defect must arise only because of compliance with a mandatory standard for the goods.",
+      "passage_ids": [
+        "142"
+      ]
+    },
+    {
+      "id": "acl_liability_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "knowledgeUnableToDiscoverAtSupply"
+      ],
+      "formula": {
+        "var": "knowledgeUnableToDiscoverAtSupply"
+      },
+      "review_note": "The state of scientific or technical knowledge at manufacturer supply must not have enabled discovery of the defect.",
+      "passage_ids": [
+        "142"
+      ]
+    },
+    {
+      "id": "acl_liability_component",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "comprisedInOtherGoods",
+        "attributableOnlyToListedFactors"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "comprisedInOtherGoods"
+          },
+          {
+            "var": "attributableOnlyToListedFactors"
+          }
+        ]
+      },
+      "review_note": "For component goods, the defect must be attributable only to the other goods’ design, markings, instructions or warnings.",
+      "passage_ids": [
+        "142"
+      ]
+    },
+    {
+      "id": "acl_liability_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "absenceAtRelevantTime",
+        "mandatoryOnly",
+        "knowledgeUnavailable",
+        "componentOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "absenceAtRelevantTime"
+          },
+          {
+            "var": "mandatoryOnly"
+          },
+          {
+            "var": "knowledgeUnavailable"
+          },
+          {
+            "var": "componentOnly"
+          }
+        ]
+      },
+      "review_note": "Any established statutory defence suffices in a defective goods action.",
+      "passage_ids": [
+        "142"
+      ]
+    }
+  ]
+}

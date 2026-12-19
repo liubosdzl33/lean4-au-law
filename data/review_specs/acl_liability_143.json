@@ -1,0 +1,80 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "143",
+  "provision_key": "v3:ceca44580697ae64aa2a721949ad370be2e5e26e28294089b8a1c5c61c462f3f",
+  "provision_sha256": "0981c6b26c9cfb55a7029ce206703b5639bc4e7220ee6634c4b6e8fede0b88e8",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "143": {
+      "start": 0,
+      "end": 525,
+      "sha256": "0981c6b26c9cfb55a7029ce206703b5639bc4e7220ee6634c4b6e8fede0b88e8"
+    },
+    "143(1)": {
+      "start": 48,
+      "end": 386,
+      "sha256": "67209bb8eaaaa51ff2d5e74942d47b715fc998131af2adeafa2badd60cdd28e1"
+    },
+    "143(2)": {
+      "start": 387,
+      "end": 525,
+      "sha256": "0250fbc01d3242cccabbca62a6f1ffab3287652822b4c4ea67033d78302ddaa7"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_liability_knowledge_start",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "lossKnownOrOught",
+        "defectKnownOrOught",
+        "manufacturerKnownOrOught"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lossKnownOrOught"
+          },
+          {
+            "var": "defectKnownOrOught"
+          },
+          {
+            "var": "manufacturerKnownOrOught"
+          }
+        ]
+      },
+      "review_note": "The three matters are awareness or reasonable awareness of alleged loss, safety defect and manufacturer identity.",
+      "passage_ids": [
+        "143(1)"
+      ]
+    },
+    {
+      "id": "acl_liability_time_allowed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "withinThreeYears",
+        "withinTenYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinThreeYears"
+          },
+          {
+            "var": "withinTenYears"
+          }
+        ]
+      },
+      "review_note": "The three-year awareness limit is subject to the ten-year limit from manufacturer supply.",
+      "passage_ids": [
+        "143(1)",
+        "143(2)"
+      ]
+    }
+  ]
+}

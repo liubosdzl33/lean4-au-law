@@ -14719,6 +14719,342 @@ theorem acl_info_followup_request_complies_depends_on_withinSpecifiedPeriod :
 theorem acl_info_followup_request_complies_rejecting_assignment :
     acl_info_followup_request_complies true false false false = false := rfl
 
+/- Reviewed on 2026-12-19. The manufacturer is liable for injuries the individual suffers because of the safety defect in goods supplied in trade or commerce.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 138 Liability for loss or damage suffered by an injured individual / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: be410525363c2711269947cdffe26a73c3fe44c049b708d2d35a5db1cf5b21b5. -/
+def acl_liability_individual (manufacturerTradeSupply safetyDefect injuriesBecauseDefect : Bool) : Bool :=
+  (manufacturerTradeSupply && safetyDefect && injuriesBecauseDefect)
+theorem acl_liability_individual_satisfying_assignment :
+    acl_liability_individual true true true = true := rfl
+theorem acl_liability_individual_depends_on_manufacturerTradeSupply :
+    (acl_liability_individual false true true = false) ∧
+      acl_liability_individual true true true = true := by constructor <;> rfl
+theorem acl_liability_individual_depends_on_safetyDefect :
+    (acl_liability_individual true false true = false) ∧
+      acl_liability_individual true true true = true := by constructor <;> rfl
+theorem acl_liability_individual_depends_on_injuriesBecauseDefect :
+    (acl_liability_individual true true false = false) ∧
+      acl_liability_individual true true true = true := by constructor <;> rfl
+theorem acl_liability_individual_rejecting_assignment :
+    acl_liability_individual false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Where the individual dies because of the injuries, the relevant State or Territory death law applies with the statutory as-if treatment of the action and defect.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 138 Liability for loss or damage suffered by an injured individual / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: be410525363c2711269947cdffe26a73c3fe44c049b708d2d35a5db1cf5b21b5. -/
+def acl_liability_death_law (deathBecauseInjuries stateTerritoryDeathLaw : Bool) : Bool :=
+  (deathBecauseInjuries && stateTerritoryDeathLaw)
+theorem acl_liability_death_law_satisfying_assignment :
+    acl_liability_death_law true true = true := rfl
+theorem acl_liability_death_law_depends_on_deathBecauseInjuries :
+    (acl_liability_death_law false true = false) ∧
+      acl_liability_death_law true true = true := by constructor <;> rfl
+theorem acl_liability_death_law_depends_on_stateTerritoryDeathLaw :
+    (acl_liability_death_law true false = false) ∧
+      acl_liability_death_law true true = true := by constructor <;> rfl
+theorem acl_liability_death_law_rejecting_assignment :
+    acl_liability_death_law false false = false := rfl
+
+/- Reviewed on 2026-12-19. The claimant may recover the amount of loss or damage by action against the liable manufacturer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 138 Liability for loss or damage suffered by an injured individual / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: be410525363c2711269947cdffe26a73c3fe44c049b708d2d35a5db1cf5b21b5. -/
+def acl_liability_individual_recovery (manufacturerLiable actionAgainstManufacturer : Bool) : Bool :=
+  (manufacturerLiable && actionAgainstManufacturer)
+theorem acl_liability_individual_recovery_satisfying_assignment :
+    acl_liability_individual_recovery true true = true := rfl
+theorem acl_liability_individual_recovery_depends_on_manufacturerLiable :
+    (acl_liability_individual_recovery false true = false) ∧
+      acl_liability_individual_recovery true true = true := by constructor <;> rfl
+theorem acl_liability_individual_recovery_depends_on_actionAgainstManufacturer :
+    (acl_liability_individual_recovery true false = false) ∧
+      acl_liability_individual_recovery true true = true := by constructor <;> rfl
+theorem acl_liability_individual_recovery_rejecting_assignment :
+    acl_liability_individual_recovery false false = false := rfl
+
+/- Reviewed on 2026-12-19. The claimant must be distinct from the injured individual and suffer qualifying loss from injury or resulting death, outside the business or professional relationship exclusion.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 139 Liability for loss or damage suffered by a person other than an injured individual / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d109465e77800b2dbaed455ef39eda0fb99bfe7e5127898e3a80b481868f4bc. -/
+def acl_liability_other_person (manufacturerTradeSupply safetyDefect otherIndividualInjuredBecauseDefect lossBecauseInjuries deathBecauseInjuries lossBecauseDeath lossFromBusinessOrProfessionalRelationship : Bool) : Bool :=
+  (manufacturerTradeSupply && safetyDefect && otherIndividualInjuredBecauseDefect && (lossBecauseInjuries || (deathBecauseInjuries && lossBecauseDeath)) && (!lossFromBusinessOrProfessionalRelationship))
+theorem acl_liability_other_person_satisfying_assignment :
+    acl_liability_other_person true true true false true true false = true := rfl
+theorem acl_liability_other_person_depends_on_manufacturerTradeSupply :
+    (acl_liability_other_person false true true false true true false = false) ∧
+      acl_liability_other_person true true true false true true false = true := by constructor <;> rfl
+theorem acl_liability_other_person_depends_on_safetyDefect :
+    (acl_liability_other_person true false true false true true false = false) ∧
+      acl_liability_other_person true true true false true true false = true := by constructor <;> rfl
+theorem acl_liability_other_person_depends_on_otherIndividualInjuredBecauseDefect :
+    (acl_liability_other_person true true false false true true false = false) ∧
+      acl_liability_other_person true true true false true true false = true := by constructor <;> rfl
+theorem acl_liability_other_person_depends_on_lossBecauseInjuries :
+    (acl_liability_other_person true true true false false false false = false) ∧
+      acl_liability_other_person true true true true false false false = true := by constructor <;> rfl
+theorem acl_liability_other_person_depends_on_deathBecauseInjuries :
+    (acl_liability_other_person true true true false false true false = false) ∧
+      acl_liability_other_person true true true false true true false = true := by constructor <;> rfl
+theorem acl_liability_other_person_depends_on_lossBecauseDeath :
+    (acl_liability_other_person true true true false true false false = false) ∧
+      acl_liability_other_person true true true false true true false = true := by constructor <;> rfl
+theorem acl_liability_other_person_depends_on_lossFromBusinessOrProfessionalRelationship :
+    (acl_liability_other_person true true true false true true false = true) ∧
+      acl_liability_other_person true true true false true true true = false := by constructor <;> rfl
+theorem acl_liability_other_person_rejecting_assignment :
+    acl_liability_other_person false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The claimant may recover the amount of loss or damage by action against the liable manufacturer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 139 Liability for loss or damage suffered by a person other than an injured individual / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d109465e77800b2dbaed455ef39eda0fb99bfe7e5127898e3a80b481868f4bc. -/
+def acl_liability_other_person_recovery (manufacturerLiable actionAgainstManufacturer : Bool) : Bool :=
+  (manufacturerLiable && actionAgainstManufacturer)
+theorem acl_liability_other_person_recovery_satisfying_assignment :
+    acl_liability_other_person_recovery true true = true := rfl
+theorem acl_liability_other_person_recovery_depends_on_manufacturerLiable :
+    (acl_liability_other_person_recovery false true = false) ∧
+      acl_liability_other_person_recovery true true = true := by constructor <;> rfl
+theorem acl_liability_other_person_recovery_depends_on_actionAgainstManufacturer :
+    (acl_liability_other_person_recovery true false = false) ∧
+      acl_liability_other_person_recovery true true = true := by constructor <;> rfl
+theorem acl_liability_other_person_recovery_rejecting_assignment :
+    acl_liability_other_person_recovery false false = false := rfl
+
+/- Reviewed on 2026-12-19. Other goods must be of the ordinarily personal, domestic or household kind, used or intended for such use by the claimant, and damaged or destroyed because of the defect, causing loss.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 140 Liability for loss or damage suffered by a person if other goods are destroyed or damaged / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 886cb473eb7d50663240d292c76134c115ac8bef35108810bab4d273a25b441e. -/
+def acl_liability_other_goods (manufacturerTradeSupply safetyDefect otherGoodsOrdinaryHousehold damagedBecauseDefect usedOrIntendedHousehold lossFromDamage : Bool) : Bool :=
+  (manufacturerTradeSupply && safetyDefect && otherGoodsOrdinaryHousehold && damagedBecauseDefect && usedOrIntendedHousehold && lossFromDamage)
+theorem acl_liability_other_goods_satisfying_assignment :
+    acl_liability_other_goods true true true true true true = true := rfl
+theorem acl_liability_other_goods_depends_on_manufacturerTradeSupply :
+    (acl_liability_other_goods false true true true true true = false) ∧
+      acl_liability_other_goods true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_other_goods_depends_on_safetyDefect :
+    (acl_liability_other_goods true false true true true true = false) ∧
+      acl_liability_other_goods true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_other_goods_depends_on_otherGoodsOrdinaryHousehold :
+    (acl_liability_other_goods true true false true true true = false) ∧
+      acl_liability_other_goods true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_other_goods_depends_on_damagedBecauseDefect :
+    (acl_liability_other_goods true true true false true true = false) ∧
+      acl_liability_other_goods true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_other_goods_depends_on_usedOrIntendedHousehold :
+    (acl_liability_other_goods true true true true false true = false) ∧
+      acl_liability_other_goods true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_other_goods_depends_on_lossFromDamage :
+    (acl_liability_other_goods true true true true true false = false) ∧
+      acl_liability_other_goods true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_other_goods_rejecting_assignment :
+    acl_liability_other_goods false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The claimant may recover the amount of loss or damage by action against the liable manufacturer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 140 Liability for loss or damage suffered by a person if other goods are destroyed or damaged / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 886cb473eb7d50663240d292c76134c115ac8bef35108810bab4d273a25b441e. -/
+def acl_liability_other_goods_recovery (manufacturerLiable actionAgainstManufacturer : Bool) : Bool :=
+  (manufacturerLiable && actionAgainstManufacturer)
+theorem acl_liability_other_goods_recovery_satisfying_assignment :
+    acl_liability_other_goods_recovery true true = true := rfl
+theorem acl_liability_other_goods_recovery_depends_on_manufacturerLiable :
+    (acl_liability_other_goods_recovery false true = false) ∧
+      acl_liability_other_goods_recovery true true = true := by constructor <;> rfl
+theorem acl_liability_other_goods_recovery_depends_on_actionAgainstManufacturer :
+    (acl_liability_other_goods_recovery true false = false) ∧
+      acl_liability_other_goods_recovery true true = true := by constructor <;> rfl
+theorem acl_liability_other_goods_recovery_rejecting_assignment :
+    acl_liability_other_goods_recovery false false = false := rfl
+
+/- Reviewed on 2026-12-19. The land, buildings or fixtures must ordinarily be acquired for private use and used or intended for private use by the claimant, with loss from defect-caused damage or destruction.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 141 Liability for loss or damage suffered by a person if land, buildings or fixtures are destroyed or damaged / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 95f2ecd0775a79de8a083d9cece45abe8d818adfa8e1fafcba0b6c4795987ea2. -/
+def acl_liability_private_property (manufacturerTradeSupply safetyDefect propertyDamagedBecauseDefect ordinarilyPrivate propertyUsedOrIntendedPrivate lossFromDamage : Bool) : Bool :=
+  (manufacturerTradeSupply && safetyDefect && propertyDamagedBecauseDefect && ordinarilyPrivate && propertyUsedOrIntendedPrivate && lossFromDamage)
+theorem acl_liability_private_property_satisfying_assignment :
+    acl_liability_private_property true true true true true true = true := rfl
+theorem acl_liability_private_property_depends_on_manufacturerTradeSupply :
+    (acl_liability_private_property false true true true true true = false) ∧
+      acl_liability_private_property true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_private_property_depends_on_safetyDefect :
+    (acl_liability_private_property true false true true true true = false) ∧
+      acl_liability_private_property true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_private_property_depends_on_propertyDamagedBecauseDefect :
+    (acl_liability_private_property true true false true true true = false) ∧
+      acl_liability_private_property true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_private_property_depends_on_ordinarilyPrivate :
+    (acl_liability_private_property true true true false true true = false) ∧
+      acl_liability_private_property true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_private_property_depends_on_propertyUsedOrIntendedPrivate :
+    (acl_liability_private_property true true true true false true = false) ∧
+      acl_liability_private_property true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_private_property_depends_on_lossFromDamage :
+    (acl_liability_private_property true true true true true false = false) ∧
+      acl_liability_private_property true true true true true true = true := by constructor <;> rfl
+theorem acl_liability_private_property_rejecting_assignment :
+    acl_liability_private_property false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The claimant may recover the amount of loss or damage by action against the liable manufacturer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 141 Liability for loss or damage suffered by a person if land, buildings or fixtures are destroyed or damaged / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 95f2ecd0775a79de8a083d9cece45abe8d818adfa8e1fafcba0b6c4795987ea2. -/
+def acl_liability_private_property_recovery (manufacturerLiable actionAgainstManufacturer : Bool) : Bool :=
+  (manufacturerLiable && actionAgainstManufacturer)
+theorem acl_liability_private_property_recovery_satisfying_assignment :
+    acl_liability_private_property_recovery true true = true := rfl
+theorem acl_liability_private_property_recovery_depends_on_manufacturerLiable :
+    (acl_liability_private_property_recovery false true = false) ∧
+      acl_liability_private_property_recovery true true = true := by constructor <;> rfl
+theorem acl_liability_private_property_recovery_depends_on_actionAgainstManufacturer :
+    (acl_liability_private_property_recovery true false = false) ∧
+      acl_liability_private_property_recovery true true = true := by constructor <;> rfl
+theorem acl_liability_private_property_recovery_rejecting_assignment :
+    acl_liability_private_property_recovery false false = false := rfl
+
+/- Reviewed on 2026-12-19. The defence concerns absence of the alleged defect at generation for electricity, or at actual manufacturer supply for other goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 142 Defences to defective goods actions.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c. -/
+def acl_liability_absence_at_time (electricity defectAbsentAtGeneration defectAbsentAtManufacturerSupply : Bool) : Bool :=
+  ((electricity && defectAbsentAtGeneration) || ((!electricity) && defectAbsentAtManufacturerSupply))
+theorem acl_liability_absence_at_time_satisfying_assignment :
+    acl_liability_absence_at_time false false true = true := rfl
+theorem acl_liability_absence_at_time_depends_on_electricity :
+    (acl_liability_absence_at_time false false true = true) ∧
+      acl_liability_absence_at_time true false true = false := by constructor <;> rfl
+theorem acl_liability_absence_at_time_depends_on_defectAbsentAtGeneration :
+    (acl_liability_absence_at_time true false false = false) ∧
+      acl_liability_absence_at_time true true false = true := by constructor <;> rfl
+theorem acl_liability_absence_at_time_depends_on_defectAbsentAtManufacturerSupply :
+    (acl_liability_absence_at_time false false false = false) ∧
+      acl_liability_absence_at_time false false true = true := by constructor <;> rfl
+theorem acl_liability_absence_at_time_rejecting_assignment :
+    acl_liability_absence_at_time false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The defect must arise only because of compliance with a mandatory standard for the goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 142 Defences to defective goods actions.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c. -/
+def acl_liability_mandatory_standard (defectOnlyBecauseMandatoryCompliance : Bool) : Bool :=
+  defectOnlyBecauseMandatoryCompliance
+theorem acl_liability_mandatory_standard_satisfying_assignment :
+    acl_liability_mandatory_standard true = true := rfl
+theorem acl_liability_mandatory_standard_depends_on_defectOnlyBecauseMandatoryCompliance :
+    (acl_liability_mandatory_standard false = false) ∧
+      acl_liability_mandatory_standard true = true := by constructor <;> rfl
+theorem acl_liability_mandatory_standard_rejecting_assignment :
+    acl_liability_mandatory_standard false = false := rfl
+
+/- Reviewed on 2026-12-19. The state of scientific or technical knowledge at manufacturer supply must not have enabled discovery of the defect.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 142 Defences to defective goods actions.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c. -/
+def acl_liability_knowledge (knowledgeUnableToDiscoverAtSupply : Bool) : Bool :=
+  knowledgeUnableToDiscoverAtSupply
+theorem acl_liability_knowledge_satisfying_assignment :
+    acl_liability_knowledge true = true := rfl
+theorem acl_liability_knowledge_depends_on_knowledgeUnableToDiscoverAtSupply :
+    (acl_liability_knowledge false = false) ∧
+      acl_liability_knowledge true = true := by constructor <;> rfl
+theorem acl_liability_knowledge_rejecting_assignment :
+    acl_liability_knowledge false = false := rfl
+
+/- Reviewed on 2026-12-19. For component goods, the defect must be attributable only to the other goods’ design, markings, instructions or warnings.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 142 Defences to defective goods actions.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c. -/
+def acl_liability_component (comprisedInOtherGoods attributableOnlyToListedFactors : Bool) : Bool :=
+  (comprisedInOtherGoods && attributableOnlyToListedFactors)
+theorem acl_liability_component_satisfying_assignment :
+    acl_liability_component true true = true := rfl
+theorem acl_liability_component_depends_on_comprisedInOtherGoods :
+    (acl_liability_component false true = false) ∧
+      acl_liability_component true true = true := by constructor <;> rfl
+theorem acl_liability_component_depends_on_attributableOnlyToListedFactors :
+    (acl_liability_component true false = false) ∧
+      acl_liability_component true true = true := by constructor <;> rfl
+theorem acl_liability_component_rejecting_assignment :
+    acl_liability_component false false = false := rfl
+
+/- Reviewed on 2026-12-19. Any established statutory defence suffices in a defective goods action.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 1 — Actions against manufacturers for goods with safety defects / section 142 Defences to defective goods actions.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c. -/
+def acl_liability_defence (absenceAtRelevantTime mandatoryOnly knowledgeUnavailable componentOnly : Bool) : Bool :=
+  (absenceAtRelevantTime || mandatoryOnly || knowledgeUnavailable || componentOnly)
+theorem acl_liability_defence_satisfying_assignment :
+    acl_liability_defence false false false true = true := rfl
+theorem acl_liability_defence_depends_on_absenceAtRelevantTime :
+    (acl_liability_defence false false false false = false) ∧
+      acl_liability_defence true false false false = true := by constructor <;> rfl
+theorem acl_liability_defence_depends_on_mandatoryOnly :
+    (acl_liability_defence false false false false = false) ∧
+      acl_liability_defence false true false false = true := by constructor <;> rfl
+theorem acl_liability_defence_depends_on_knowledgeUnavailable :
+    (acl_liability_defence false false false false = false) ∧
+      acl_liability_defence false false true false = true := by constructor <;> rfl
+theorem acl_liability_defence_depends_on_componentOnly :
+    (acl_liability_defence false false false false = false) ∧
+      acl_liability_defence false false false true = true := by constructor <;> rfl
+theorem acl_liability_defence_rejecting_assignment :
+    acl_liability_defence false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The three matters are awareness or reasonable awareness of alleged loss, safety defect and manufacturer identity.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 143 Time for commencing defective goods actions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0981c6b26c9cfb55a7029ce206703b5639bc4e7220ee6634c4b6e8fede0b88e8. -/
+def acl_liability_knowledge_start (lossKnownOrOught defectKnownOrOught manufacturerKnownOrOught : Bool) : Bool :=
+  (lossKnownOrOught && defectKnownOrOught && manufacturerKnownOrOught)
+theorem acl_liability_knowledge_start_satisfying_assignment :
+    acl_liability_knowledge_start true true true = true := rfl
+theorem acl_liability_knowledge_start_depends_on_lossKnownOrOught :
+    (acl_liability_knowledge_start false true true = false) ∧
+      acl_liability_knowledge_start true true true = true := by constructor <;> rfl
+theorem acl_liability_knowledge_start_depends_on_defectKnownOrOught :
+    (acl_liability_knowledge_start true false true = false) ∧
+      acl_liability_knowledge_start true true true = true := by constructor <;> rfl
+theorem acl_liability_knowledge_start_depends_on_manufacturerKnownOrOught :
+    (acl_liability_knowledge_start true true false = false) ∧
+      acl_liability_knowledge_start true true true = true := by constructor <;> rfl
+theorem acl_liability_knowledge_start_rejecting_assignment :
+    acl_liability_knowledge_start false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The three-year awareness limit is subject to the ten-year limit from manufacturer supply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 143 Time for commencing defective goods actions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0981c6b26c9cfb55a7029ce206703b5639bc4e7220ee6634c4b6e8fede0b88e8. -/
+def acl_liability_time_allowed (withinThreeYears withinTenYears : Bool) : Bool :=
+  (withinThreeYears && withinTenYears)
+theorem acl_liability_time_allowed_satisfying_assignment :
+    acl_liability_time_allowed true true = true := rfl
+theorem acl_liability_time_allowed_depends_on_withinThreeYears :
+    (acl_liability_time_allowed false true = false) ∧
+      acl_liability_time_allowed true true = true := by constructor <;> rfl
+theorem acl_liability_time_allowed_depends_on_withinTenYears :
+    (acl_liability_time_allowed true false = false) ∧
+      acl_liability_time_allowed true true = true := by constructor <;> rfl
+theorem acl_liability_time_allowed_rejecting_assignment :
+    acl_liability_time_allowed false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -23166,5 +23502,197 @@ theorem acl_info_followup_request_complies_input_assignments_are_distinct : (boo
 theorem acl_info_followup_request_complies_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem acl_info_followup_request_complies_truth_table_true_count : booleanTrueCount acl_info_followup_request_complies_truth_table = 9 := by decide
 theorem acl_info_followup_request_complies_truth_table_false_count : booleanFalseCount acl_info_followup_request_complies_truth_table = 7 := by decide
+
+def acl_liability_individual_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [manufacturerTradeSupply, safetyDefect, injuriesBecauseDefect] =>
+        acl_liability_individual manufacturerTradeSupply safetyDefect injuriesBecauseDefect
+    | _ => false)
+theorem acl_liability_individual_truth_table_row_count : acl_liability_individual_truth_table.length = 8 := by simp [acl_liability_individual_truth_table, booleanAssignments_length]
+theorem acl_liability_individual_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_liability_individual_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_liability_individual_truth_table_true_count : booleanTrueCount acl_liability_individual_truth_table = 1 := by decide
+theorem acl_liability_individual_truth_table_false_count : booleanFalseCount acl_liability_individual_truth_table = 7 := by decide
+
+def acl_liability_death_law_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [deathBecauseInjuries, stateTerritoryDeathLaw] =>
+        acl_liability_death_law deathBecauseInjuries stateTerritoryDeathLaw
+    | _ => false)
+theorem acl_liability_death_law_truth_table_row_count : acl_liability_death_law_truth_table.length = 4 := by simp [acl_liability_death_law_truth_table, booleanAssignments_length]
+theorem acl_liability_death_law_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_liability_death_law_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_liability_death_law_truth_table_true_count : booleanTrueCount acl_liability_death_law_truth_table = 1 := by decide
+theorem acl_liability_death_law_truth_table_false_count : booleanFalseCount acl_liability_death_law_truth_table = 3 := by decide
+
+def acl_liability_individual_recovery_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [manufacturerLiable, actionAgainstManufacturer] =>
+        acl_liability_individual_recovery manufacturerLiable actionAgainstManufacturer
+    | _ => false)
+theorem acl_liability_individual_recovery_truth_table_row_count : acl_liability_individual_recovery_truth_table.length = 4 := by simp [acl_liability_individual_recovery_truth_table, booleanAssignments_length]
+theorem acl_liability_individual_recovery_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_liability_individual_recovery_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_liability_individual_recovery_truth_table_true_count : booleanTrueCount acl_liability_individual_recovery_truth_table = 1 := by decide
+theorem acl_liability_individual_recovery_truth_table_false_count : booleanFalseCount acl_liability_individual_recovery_truth_table = 3 := by decide
+
+def acl_liability_other_person_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [manufacturerTradeSupply, safetyDefect, otherIndividualInjuredBecauseDefect, lossBecauseInjuries, deathBecauseInjuries, lossBecauseDeath, lossFromBusinessOrProfessionalRelationship] =>
+        acl_liability_other_person manufacturerTradeSupply safetyDefect otherIndividualInjuredBecauseDefect lossBecauseInjuries deathBecauseInjuries lossBecauseDeath lossFromBusinessOrProfessionalRelationship
+    | _ => false)
+theorem acl_liability_other_person_truth_table_row_count : acl_liability_other_person_truth_table.length = 128 := by simp [acl_liability_other_person_truth_table, booleanAssignments_length]
+theorem acl_liability_other_person_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_liability_other_person_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_liability_other_person_truth_table_true_count : booleanTrueCount acl_liability_other_person_truth_table = 5 := by decide
+theorem acl_liability_other_person_truth_table_false_count : booleanFalseCount acl_liability_other_person_truth_table = 123 := by decide
+
+def acl_liability_other_person_recovery_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [manufacturerLiable, actionAgainstManufacturer] =>
+        acl_liability_other_person_recovery manufacturerLiable actionAgainstManufacturer
+    | _ => false)
+theorem acl_liability_other_person_recovery_truth_table_row_count : acl_liability_other_person_recovery_truth_table.length = 4 := by simp [acl_liability_other_person_recovery_truth_table, booleanAssignments_length]
+theorem acl_liability_other_person_recovery_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_liability_other_person_recovery_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_liability_other_person_recovery_truth_table_true_count : booleanTrueCount acl_liability_other_person_recovery_truth_table = 1 := by decide
+theorem acl_liability_other_person_recovery_truth_table_false_count : booleanFalseCount acl_liability_other_person_recovery_truth_table = 3 := by decide
+
+def acl_liability_other_goods_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [manufacturerTradeSupply, safetyDefect, otherGoodsOrdinaryHousehold, damagedBecauseDefect, usedOrIntendedHousehold, lossFromDamage] =>
+        acl_liability_other_goods manufacturerTradeSupply safetyDefect otherGoodsOrdinaryHousehold damagedBecauseDefect usedOrIntendedHousehold lossFromDamage
+    | _ => false)
+theorem acl_liability_other_goods_truth_table_row_count : acl_liability_other_goods_truth_table.length = 64 := by simp [acl_liability_other_goods_truth_table, booleanAssignments_length]
+theorem acl_liability_other_goods_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_liability_other_goods_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_liability_other_goods_truth_table_true_count : booleanTrueCount acl_liability_other_goods_truth_table = 1 := by decide
+theorem acl_liability_other_goods_truth_table_false_count : booleanFalseCount acl_liability_other_goods_truth_table = 63 := by decide
+
+def acl_liability_other_goods_recovery_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [manufacturerLiable, actionAgainstManufacturer] =>
+        acl_liability_other_goods_recovery manufacturerLiable actionAgainstManufacturer
+    | _ => false)
+theorem acl_liability_other_goods_recovery_truth_table_row_count : acl_liability_other_goods_recovery_truth_table.length = 4 := by simp [acl_liability_other_goods_recovery_truth_table, booleanAssignments_length]
+theorem acl_liability_other_goods_recovery_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_liability_other_goods_recovery_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_liability_other_goods_recovery_truth_table_true_count : booleanTrueCount acl_liability_other_goods_recovery_truth_table = 1 := by decide
+theorem acl_liability_other_goods_recovery_truth_table_false_count : booleanFalseCount acl_liability_other_goods_recovery_truth_table = 3 := by decide
+
+def acl_liability_private_property_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [manufacturerTradeSupply, safetyDefect, propertyDamagedBecauseDefect, ordinarilyPrivate, propertyUsedOrIntendedPrivate, lossFromDamage] =>
+        acl_liability_private_property manufacturerTradeSupply safetyDefect propertyDamagedBecauseDefect ordinarilyPrivate propertyUsedOrIntendedPrivate lossFromDamage
+    | _ => false)
+theorem acl_liability_private_property_truth_table_row_count : acl_liability_private_property_truth_table.length = 64 := by simp [acl_liability_private_property_truth_table, booleanAssignments_length]
+theorem acl_liability_private_property_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_liability_private_property_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_liability_private_property_truth_table_true_count : booleanTrueCount acl_liability_private_property_truth_table = 1 := by decide
+theorem acl_liability_private_property_truth_table_false_count : booleanFalseCount acl_liability_private_property_truth_table = 63 := by decide
+
+def acl_liability_private_property_recovery_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [manufacturerLiable, actionAgainstManufacturer] =>
+        acl_liability_private_property_recovery manufacturerLiable actionAgainstManufacturer
+    | _ => false)
+theorem acl_liability_private_property_recovery_truth_table_row_count : acl_liability_private_property_recovery_truth_table.length = 4 := by simp [acl_liability_private_property_recovery_truth_table, booleanAssignments_length]
+theorem acl_liability_private_property_recovery_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_liability_private_property_recovery_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_liability_private_property_recovery_truth_table_true_count : booleanTrueCount acl_liability_private_property_recovery_truth_table = 1 := by decide
+theorem acl_liability_private_property_recovery_truth_table_false_count : booleanFalseCount acl_liability_private_property_recovery_truth_table = 3 := by decide
+
+def acl_liability_absence_at_time_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [electricity, defectAbsentAtGeneration, defectAbsentAtManufacturerSupply] =>
+        acl_liability_absence_at_time electricity defectAbsentAtGeneration defectAbsentAtManufacturerSupply
+    | _ => false)
+theorem acl_liability_absence_at_time_truth_table_row_count : acl_liability_absence_at_time_truth_table.length = 8 := by simp [acl_liability_absence_at_time_truth_table, booleanAssignments_length]
+theorem acl_liability_absence_at_time_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_liability_absence_at_time_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_liability_absence_at_time_truth_table_true_count : booleanTrueCount acl_liability_absence_at_time_truth_table = 4 := by decide
+theorem acl_liability_absence_at_time_truth_table_false_count : booleanFalseCount acl_liability_absence_at_time_truth_table = 4 := by decide
+
+def acl_liability_mandatory_standard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [defectOnlyBecauseMandatoryCompliance] =>
+        acl_liability_mandatory_standard defectOnlyBecauseMandatoryCompliance
+    | _ => false)
+theorem acl_liability_mandatory_standard_truth_table_row_count : acl_liability_mandatory_standard_truth_table.length = 2 := by simp [acl_liability_mandatory_standard_truth_table, booleanAssignments_length]
+theorem acl_liability_mandatory_standard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_liability_mandatory_standard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_liability_mandatory_standard_truth_table_true_count : booleanTrueCount acl_liability_mandatory_standard_truth_table = 1 := by decide
+theorem acl_liability_mandatory_standard_truth_table_false_count : booleanFalseCount acl_liability_mandatory_standard_truth_table = 1 := by decide
+
+def acl_liability_knowledge_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [knowledgeUnableToDiscoverAtSupply] =>
+        acl_liability_knowledge knowledgeUnableToDiscoverAtSupply
+    | _ => false)
+theorem acl_liability_knowledge_truth_table_row_count : acl_liability_knowledge_truth_table.length = 2 := by simp [acl_liability_knowledge_truth_table, booleanAssignments_length]
+theorem acl_liability_knowledge_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_liability_knowledge_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_liability_knowledge_truth_table_true_count : booleanTrueCount acl_liability_knowledge_truth_table = 1 := by decide
+theorem acl_liability_knowledge_truth_table_false_count : booleanFalseCount acl_liability_knowledge_truth_table = 1 := by decide
+
+def acl_liability_component_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [comprisedInOtherGoods, attributableOnlyToListedFactors] =>
+        acl_liability_component comprisedInOtherGoods attributableOnlyToListedFactors
+    | _ => false)
+theorem acl_liability_component_truth_table_row_count : acl_liability_component_truth_table.length = 4 := by simp [acl_liability_component_truth_table, booleanAssignments_length]
+theorem acl_liability_component_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_liability_component_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_liability_component_truth_table_true_count : booleanTrueCount acl_liability_component_truth_table = 1 := by decide
+theorem acl_liability_component_truth_table_false_count : booleanFalseCount acl_liability_component_truth_table = 3 := by decide
+
+def acl_liability_defence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [absenceAtRelevantTime, mandatoryOnly, knowledgeUnavailable, componentOnly] =>
+        acl_liability_defence absenceAtRelevantTime mandatoryOnly knowledgeUnavailable componentOnly
+    | _ => false)
+theorem acl_liability_defence_truth_table_row_count : acl_liability_defence_truth_table.length = 16 := by simp [acl_liability_defence_truth_table, booleanAssignments_length]
+theorem acl_liability_defence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_liability_defence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_liability_defence_truth_table_true_count : booleanTrueCount acl_liability_defence_truth_table = 15 := by decide
+theorem acl_liability_defence_truth_table_false_count : booleanFalseCount acl_liability_defence_truth_table = 1 := by decide
+
+def acl_liability_knowledge_start_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [lossKnownOrOught, defectKnownOrOught, manufacturerKnownOrOught] =>
+        acl_liability_knowledge_start lossKnownOrOught defectKnownOrOught manufacturerKnownOrOught
+    | _ => false)
+theorem acl_liability_knowledge_start_truth_table_row_count : acl_liability_knowledge_start_truth_table.length = 8 := by simp [acl_liability_knowledge_start_truth_table, booleanAssignments_length]
+theorem acl_liability_knowledge_start_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_liability_knowledge_start_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_liability_knowledge_start_truth_table_true_count : booleanTrueCount acl_liability_knowledge_start_truth_table = 1 := by decide
+theorem acl_liability_knowledge_start_truth_table_false_count : booleanFalseCount acl_liability_knowledge_start_truth_table = 7 := by decide
+
+def acl_liability_time_allowed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinThreeYears, withinTenYears] =>
+        acl_liability_time_allowed withinThreeYears withinTenYears
+    | _ => false)
+theorem acl_liability_time_allowed_truth_table_row_count : acl_liability_time_allowed_truth_table.length = 4 := by simp [acl_liability_time_allowed_truth_table, booleanAssignments_length]
+theorem acl_liability_time_allowed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_liability_time_allowed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_liability_time_allowed_truth_table_true_count : booleanTrueCount acl_liability_time_allowed_truth_table = 1 := by decide
+theorem acl_liability_time_allowed_truth_table_false_count : booleanFalseCount acl_liability_time_allowed_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -8,7 +8,7 @@
     "acl_reporting_133.json": "79f73ef707f04d7e7db2d09b98cb71bb566d3bc1076d65584f316f8d90e2dfba"
   },
   "model_sha256": "bd7eefa0b2dd19de44940a12e09983547e4987d85669a6b03560227573d6814f",
-  "generated_sha256": "0abfcd5d6a1e96df311b67e8e43a3868c12aa122e2c011cf7909d157649bcfbc",
+  "generated_sha256": "bf8e030b4a9975a55156795a4495bb01363f0e1054416da22cef81a6bcae28a8",
   "cases": {
     "goods_warning": 16,
     "services_warning": 16,

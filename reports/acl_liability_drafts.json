@@ -1,0 +1,490 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "138_1": {
+        "task": "When is the manufacturer liable for an individual's injury? Name individual.",
+        "inputs": [
+          "trade_supply",
+          "safety_defect",
+          "injury_from_defect"
+        ]
+      },
+      "139_1": {
+        "task": "Evaluate liability to a distinct person for injury or resulting death loss, excluding loss from a business or professional relationship. Name other_person.",
+        "inputs": [
+          "trade_supply",
+          "safety_defect",
+          "other_injured",
+          "loss_from_injury",
+          "death_from_injury",
+          "loss_from_death",
+          "business_loss"
+        ]
+      },
+      "142_absence": {
+        "task": "When was the alleged defect absent at the relevant time? Distinguish electricity at generation from other goods at manufacturer supply. Name absence_at_time.",
+        "inputs": [
+          "electricity",
+          "absent_generation",
+          "absent_supply"
+        ]
+      },
+      "143_time": {
+        "task": "When is commencement within both the three-year awareness limit and ten-year manufacturer supply limit? Name time_allowed.",
+        "inputs": [
+          "within_three_years",
+          "within_ten_years"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "138_1": {
+      "binding": {
+        "section": "138",
+        "focus": "1",
+        "start": 67,
+        "end": 309,
+        "sha256": "69e69f88871cf0b5d4aa560980eb8516aef38198bd4b86bd05ee9a0a39374c15"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2775.3,
+            "prompt_sha256": "608d8f5795303fdc8651dde915bcb6ba997f21d1c81f271f06f7b348eb2f944a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 346,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 128472707,
+            "input_vocabulary": [
+              "trade_supply",
+              "safety_defect",
+              "injury_from_defect"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "manufacturer_liability",
+        "meaning": "true means the manufacturer is liable for the individual's injury",
+        "inputs": [
+          "trade_supply",
+          "safety_defect",
+          "injury_from_defect"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "safety_defect",
+              "value": true
+            },
+            {
+              "input": "injury_from_defect",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the individual must be named and identified in the claim",
+          "the defect must be a safety defect as defined by the Act",
+          "the injury must be directly caused by the defect"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_supply"
+          },
+          {
+            "var": "safety_defect"
+          },
+          {
+            "var": "injury_from_defect"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 175,
+        "sha256": "1ad8222113e91c7a9e96d70436321fd453f79ead543bc281f6bef545cb970e5a",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_manufacturer_liability (arg_trade_supply arg_safety_defect arg_injury_from_defect : Bool) : Bool :=\n  (arg_trade_supply && arg_safety_defect && arg_injury_from_defect)\ntheorem candidate_manufacturer_liability_has_true_case : candidate_manufacturer_liability true true true = true := by decide\ntheorem candidate_manufacturer_liability_has_false_case : candidate_manufacturer_liability false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "139_1": {
+      "binding": {
+        "section": "139",
+        "focus": "1",
+        "start": 87,
+        "end": 635,
+        "sha256": "10a44bd26f22bd7573b75d46c5226132aa1c04141ccb3532dc3daac529689b12"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4670.48,
+            "prompt_sha256": "00cbe4ee9583eabcee596c1d92b461da9078c725204197516233795934dc43b9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 457,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 314,
+            "load_duration_ns": 128196883,
+            "input_vocabulary": [
+              "trade_supply",
+              "safety_defect",
+              "other_injured",
+              "loss_from_injury",
+              "death_from_injury",
+              "loss_from_death",
+              "business_loss"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "other_person",
+        "meaning": "true means the person is liable to a distinct individual for injury or resulting death loss, excluding loss from a business or professional relationship",
+        "inputs": [
+          "trade_supply",
+          "safety_defect",
+          "other_injured",
+          "loss_from_injury",
+          "death_from_injury",
+          "loss_from_death",
+          "business_loss"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "safety_defect",
+              "value": true
+            },
+            {
+              "input": "other_injured",
+              "value": true
+            },
+            {
+              "input": "loss_from_injury",
+              "value": true
+            },
+            {
+              "input": "business_loss",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "safety_defect",
+              "value": true
+            },
+            {
+              "input": "other_injured",
+              "value": true
+            },
+            {
+              "input": "death_from_injury",
+              "value": true
+            },
+            {
+              "input": "loss_from_death",
+              "value": true
+            },
+            {
+              "input": "business_loss",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "loss_from_injury and loss_from_death are mutually exclusive based on the source text",
+          "business_loss is an exclusion, not a condition"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "trade_supply"
+              },
+              {
+                "var": "safety_defect"
+              },
+              {
+                "var": "other_injured"
+              },
+              {
+                "var": "loss_from_injury"
+              },
+              {
+                "not": {
+                  "var": "business_loss"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "trade_supply"
+              },
+              {
+                "var": "safety_defect"
+              },
+              {
+                "var": "other_injured"
+              },
+              {
+                "var": "death_from_injury"
+              },
+              {
+                "var": "loss_from_death"
+              },
+              {
+                "not": {
+                  "var": "business_loss"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 170,
+        "sha256": "6bd41b96d6e768af4dbf5c49e0e4a9adcc48da37d17a559fe32c016764035d80",
+        "truth_table_rows": 128,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_other_person (arg_trade_supply arg_safety_defect arg_other_injured arg_loss_from_injury arg_death_from_injury arg_loss_from_death arg_business_loss : Bool) : Bool :=\n  ((arg_trade_supply && arg_safety_defect && arg_other_injured && arg_loss_from_injury && (!arg_business_loss)) || (arg_trade_supply && arg_safety_defect && arg_other_injured && arg_death_from_injury && arg_loss_from_death && (!arg_business_loss)))\ntheorem candidate_other_person_has_true_case : candidate_other_person true true true false true true false = true := by decide\ntheorem candidate_other_person_has_false_case : candidate_other_person false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "142_absence": {
+      "binding": {
+        "section": "142",
+        "focus": "",
+        "start": 0,
+        "end": 1034,
+        "sha256": "48c65fb078ffd7c78e82d37b997353e04bc2106c1687ca4cf5392ce180fce55c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2954.3,
+            "prompt_sha256": "bc29b84e0468d6598e34b03912a24884dbbe4d3090086c6871784ae1895a26fa",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 551,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 130873533,
+            "input_vocabulary": [
+              "electricity",
+              "absent_generation",
+              "absent_supply"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "absence_at_time",
+        "meaning": "true means the safety defect did not exist at the relevant time for electricity generation or manufacturer supply",
+        "inputs": [
+          "electricity",
+          "absent_generation",
+          "absent_supply"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "electricity",
+              "value": true
+            },
+            {
+              "input": "absent_generation",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "electricity",
+              "value": false
+            },
+            {
+              "input": "absent_supply",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5",
+        "limitations": [
+          "does not model the distinction between 'safety defect' and 'defect' in the legal sense",
+          "does not model the requirement for 'established' in the legal predicate",
+          "does not model the 'defective goods action' context",
+          "does not model the 'mandatory standard' or 'scientific or technical knowledge' factors"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "electricity"
+              },
+              {
+                "var": "absent_generation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "electricity"
+                }
+              },
+              {
+                "var": "absent_supply"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 212,
+        "end": 449,
+        "sha256": "cac1eed579dbd1fbc4dc439cf9ff7f19a5d93f71d1ff0c8ef0ecaec1442e273e",
+        "truth_table_rows": 8,
+        "true_rows": 4,
+        "line_ids": [
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_absence_at_time (arg_electricity arg_absent_generation arg_absent_supply : Bool) : Bool :=\n  ((arg_electricity && arg_absent_generation) || ((!arg_electricity) && arg_absent_supply))\ntheorem candidate_absence_at_time_has_true_case : candidate_absence_at_time false false true = true := by decide\ntheorem candidate_absence_at_time_has_false_case : candidate_absence_at_time false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "143_time": {
+      "binding": {
+        "section": "143",
+        "focus": "",
+        "start": 0,
+        "end": 525,
+        "sha256": "0981c6b26c9cfb55a7029ce206703b5639bc4e7220ee6634c4b6e8fede0b88e8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2630.96,
+            "prompt_sha256": "a6f5f54bcb31a24e9ad078f8d3d28be424ac2bb76fb8e6f707b28d82077bdbdc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 420,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 132004301,
+            "input_vocabulary": [
+              "within_three_years",
+              "within_ten_years"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "time_allowed",
+        "meaning": "true means the commencement is within both the three-year awareness limit and ten-year manufacturer supply limit",
+        "inputs": [
+          "within_three_years",
+          "within_ten_years"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "within_three_years",
+              "value": true
+            },
+            {
+              "input": "within_ten_years",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "does not model the 'ought reasonably to have become aware' condition",
+          "does not model the 'supply by the manufacturer' condition",
+          "does not model the 'alleged loss or damage' condition"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "within_three_years"
+          },
+          {
+            "var": "within_ten_years"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 48,
+        "end": 327,
+        "sha256": "b6da8f5c0ebc94beb99295f2407d83694fc8807e1a56c920562961efe68dd65e",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_time_allowed (arg_within_three_years arg_within_ten_years : Bool) : Bool :=\n  (arg_within_three_years && arg_within_ten_years)\ntheorem candidate_time_allowed_has_true_case : candidate_time_allowed true true = true := by decide\ntheorem candidate_time_allowed_has_false_case : candidate_time_allowed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

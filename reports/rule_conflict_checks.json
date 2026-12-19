@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "8d7bfb6e75ae0a7accf087eaa4a4fbd574717fbbcb03cf497061c7f5c0c02112",
+  "scenarios_sha256": "092654302bfe57ca22a4ff40d573a58865c7638a3ff6b1f27cda26548899f7bc",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -33310,6 +33310,210 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "137B",
           "sha256": "87ea7a3d56a243bf9a7da422c17def6531099ea3a21c7f92d942b7ba45be476b"
+        }
+      ]
+    },
+    {
+      "id": "acl-liability-relationship",
+      "interpretation": "Loss arising from the business or professional relationship is excluded under section 139.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 5,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_liability_other_person",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "139",
+          "sha256": "0a0ce486899c0204e17f4b94dc3963d769c51893203bd4faca4987bf16e8b340"
+        }
+      ]
+    },
+    {
+      "id": "acl-liability-death-causation",
+      "interpretation": "The death route requires death because of the injuries.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 2,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_liability_other_person",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "139",
+          "sha256": "0a0ce486899c0204e17f4b94dc3963d769c51893203bd4faca4987bf16e8b340"
+        }
+      ]
+    },
+    {
+      "id": "acl-liability-household-use",
+      "interpretation": "Section 140 requires actual or intended household use by the claimant.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_liability_other_goods",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "140",
+          "sha256": "7b94338b33028a813ce9901d9efb5d80a2a3c63eb052ab3b8e1305c872eeb2b4"
+        }
+      ]
+    },
+    {
+      "id": "acl-liability-private-kind",
+      "interpretation": "Section 141 requires property ordinarily acquired for private use.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_liability_private_property",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "141",
+          "sha256": "6b7e396f2f2a67382807d8a71bfeb0a7624bed82f7eb603a75f6cb0122c78f20"
+        }
+      ]
+    },
+    {
+      "id": "acl-liability-electricity-time",
+      "interpretation": "Electricity uses the generation time for the absence defence.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_liability_absence_at_time",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "142",
+          "sha256": "28e970194ce23372f03472ab1c9b402cc7cb41f0c174ac8da4c08cc20f0e815a"
+        }
+      ]
+    },
+    {
+      "id": "acl-liability-defence-and-elements",
+      "interpretation": "Liability elements and a defence can both be established. The defence must be considered separately.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 16,
+      "barred": 120,
+      "overlap": 15,
+      "witnesses": [
+        {
+          "trade": true,
+          "defect": true,
+          "injury": true,
+          "absence": false,
+          "mandatory": false,
+          "knowledge": false,
+          "component": true
+        },
+        {
+          "trade": true,
+          "defect": true,
+          "injury": true,
+          "absence": false,
+          "mandatory": false,
+          "knowledge": true,
+          "component": false
+        },
+        {
+          "trade": true,
+          "defect": true,
+          "injury": true,
+          "absence": false,
+          "mandatory": false,
+          "knowledge": true,
+          "component": true
+        },
+        {
+          "trade": true,
+          "defect": true,
+          "injury": true,
+          "absence": false,
+          "mandatory": true,
+          "knowledge": false,
+          "component": false
+        },
+        {
+          "trade": true,
+          "defect": true,
+          "injury": true,
+          "absence": false,
+          "mandatory": true,
+          "knowledge": false,
+          "component": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_liability_defence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "142",
+          "sha256": "f94a644f8cda6d47aa47ecbff13f4bd922277989d16777cb9d11509c900f81ee"
+        },
+        {
+          "id": "acl_liability_individual",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "138",
+          "sha256": "81560d4d135617f4039806fc7134a4ff6da519585b8c207fbee358b277532b0c"
+        }
+      ]
+    },
+    {
+      "id": "acl-liability-long-stop",
+      "interpretation": "The ten-year limit controls even where the three-year limit is met.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_liability_time_allowed",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "143",
+          "sha256": "ba47cbe5df4aeede70f869df4ed72404f00ba8abe83e57305ab62e1acdd02e45"
+        }
+      ]
+    },
+    {
+      "id": "acl-liability-short-limit",
+      "interpretation": "The three-year limit also applies within the ten-year limit.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_liability_time_allowed",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "143",
+          "sha256": "ba47cbe5df4aeede70f869df4ed72404f00ba8abe83e57305ab62e1acdd02e45"
         }
       ]
     }

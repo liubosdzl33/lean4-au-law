@@ -8,7 +8,7 @@
     "acl_interim_113.json": "fd5e106610caf49a71f84dd0b33a8af66074deac5ca04df9e858a058e8041457"
   },
   "model_sha256": "d771f5fd395ef502f41440d5b5a32254fadd4add15dffab9fcf09466663ce847",
-  "generated_sha256": "0abfcd5d6a1e96df311b67e8e43a3868c12aa122e2c011cf7909d157649bcfbc",
+  "generated_sha256": "bf8e030b4a9975a55156795a4495bb01363f0e1054416da22cef81a6bcae28a8",
   "cases": {
     "goods_power": 32,
     "goods_prior": 16,

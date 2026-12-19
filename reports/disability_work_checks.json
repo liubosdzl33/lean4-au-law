@@ -1,0 +1,21 @@
+{
+  "model_sha256": "6ff03bca9af24695f6583bd06378b1da4bd1b895af2b155926da4c2b47f21b2e",
+  "pins_sha256": "27440a2ad67c0f91d15e53863d8a7a1a1dca76de137db7213994134b7f0ad8bf",
+  "cases_sha256": "6948291fd7bbdc2a0ae31478b50f4e7535a9b5d81ba49e44541cc0335f0cb2d7",
+  "counts": {
+    "commissionEntry16": 12,
+    "commissionEngagement16": 32,
+    "contractWorker17": 32,
+    "qualifyingBody19": 24,
+    "agency21": 12,
+    "partnership_18": 80,
+    "organisation_20": 80,
+    "factors_21a": 16,
+    "inherent_21a": 192,
+    "works_for_21a": 32,
+    "organisation_hardship_interaction": 32,
+    "hardship_21b": 4
+  },
+  "total": 548,
+  "limits": "Relationship, discrimination and reasonableness findings are supplied. Exceptions must be assessed for the particular conduct."
+}

@@ -266,3 +266,35 @@ python3 -m tools.verify_disability_attribution
 python3 -m tools.check_disability_attribution --check --verify-lean
 python3 -m tools.draft_disability_attribution --check --verify-lean
 ```
+
+## Work relationships
+
+The [work relationships model](../LeanAuLaw/Commonwealth/DisabilityWorkRelationships.lean)
+adds selected routes under sections 16–21 and the section 21A and 21B
+exceptions. The [source pins](../data/disability_work_source.json) also
+identify sections 15 and 122 for context.
+
+Commission entry and engagement, contract work, partnerships, qualifying
+bodies, registered organisations and employment agencies have separate
+relationship and conduct findings. Section 21A excludes specified benefits
+and detriment routes unless the discrimination concerns selection for
+promotion or transfer. Section 20 remains excluded from section 21A.
+The inherent-requirements screen requires inability even with reasonable
+adjustments. The factor-consideration and work-relationship screens are
+available separately. Section 21B addresses unjustifiable hardship.
+
+Section 21(2) does not impose an agency duty to ensure employer compliance.
+The section 122 involvement route remains available under section 21(3).
+The [finite checks](../reports/disability_work_checks.json) test 548
+assignments. The [local draft evidence](../reports/disability_work_local_drafts.json)
+records four matching Qwen3 8B drafts for sections 17, 18(3), 21A(4)
+and 21B. Recorded inference used 1,802 prompt tokens and 851 generated tokens
+over 10.157 seconds. Cached-token counts were unavailable.
+Scope, discrimination, the relevant work and the effects of
+adjustments are supplied findings.
+
+```sh
+python3 -m tools.verify_disability_work
+python3 -m tools.check_disability_work --check --verify-lean
+python3 -m tools.draft_disability_work --check --verify-lean
+```

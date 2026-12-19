@@ -1,0 +1,399 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "contract": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:620cddc5a078df76446117128878f8ec37c23e43b22b1313377be711a7e27f44",
+        "section": "17",
+        "focus": "",
+        "start": 0,
+        "end": 581,
+        "excerpt_sha256": "34b6e2da675020944a32f3de8a76337c7b9f7a38d4343fd3db9dc2042f30e72d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_17",
+            "meaning": "true means the principal discriminates against a contract worker on the ground of disability in one of the specified ways",
+            "inputs": [
+              "principal",
+              "contract_worker",
+              "discrimination",
+              "specified_conduct"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "principal",
+                  "value": true
+                },
+                {
+                  "input": "contract_worker",
+                  "value": true
+                },
+                {
+                  "input": "discrimination",
+                  "value": true
+                },
+                {
+                  "input": "specified_conduct",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the exact nature of the conduct is not modeled",
+              "the definition of 'disability' is not modeled",
+              "the definition of 'principal' and 'contract worker' is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2227.48,
+            "prompt_sha256": "1cfe026b01b3123b4f936bfc58ac6beb6aca1e83ce9afa91e629ce2c761848f4",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 484,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 131361207,
+            "input_vocabulary": [
+              "principal",
+              "contract_worker",
+              "discrimination",
+              "specified_conduct"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "principal"
+                },
+                {
+                  "var": "contract_worker"
+                },
+                {
+                  "var": "discrimination"
+                },
+                {
+                  "var": "specified_conduct"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 259,
+              "sha256": "7425226d0b8ba8f55ceb22af380d0ab3138bb2db15d4a13253a4b9e43ccc9e5f",
+              "truth_table_rows": 16,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "partnership": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:3c18f5fa44992f52e4f58f190a19db438c4c612165384eee8f59950d0d42a555",
+        "section": "18",
+        "focus": "3",
+        "start": 776,
+        "end": 1250,
+        "excerpt_sha256": "1eaee4cdaf78dec6636816bca8b9f187cabb2453624cf3c872193b488992a5a9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_18_3",
+            "meaning": "true means one or more partners discriminate against another partner, the partnership has at least three partners, and the conduct is specified in paragraphs (a) to (c)",
+            "inputs": [
+              "actor_partner",
+              "at_least_three",
+              "target_partner",
+              "discrimination",
+              "specified_conduct"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "actor_partner",
+                  "value": true
+                },
+                {
+                  "input": "at_least_three",
+                  "value": true
+                },
+                {
+                  "input": "target_partner",
+                  "value": true
+                },
+                {
+                  "input": "discrimination",
+                  "value": true
+                },
+                {
+                  "input": "specified_conduct",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the specific conduct in paragraphs (a) to (c) is not fully modeled as separate conditions",
+              "the legal context of 'partnership' and 'disability' is not explicitly modeled",
+              "the phrase 'on the ground of the other partner’s disability' is not directly represented"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3385.85,
+            "prompt_sha256": "5e27446cbdaf12f1ed5db88211700d930ead9d62137ca3eac3198512916ac060",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 461,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 255,
+            "load_duration_ns": 141273252,
+            "input_vocabulary": [
+              "actor_partner",
+              "at_least_three",
+              "target_partner",
+              "discrimination",
+              "specified_conduct"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "actor_partner"
+                },
+                {
+                  "var": "at_least_three"
+                },
+                {
+                  "var": "target_partner"
+                },
+                {
+                  "var": "discrimination"
+                },
+                {
+                  "var": "specified_conduct"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 420,
+              "sha256": "b233cd898681120da2b6e6ef9906ad9167cff4623c29818203bc95544e373e0a",
+              "truth_table_rows": 32,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 32,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "exclusion": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:1b7fb79edcb5a817358337beeb434747e9a7672983826a56123023679ab642f1",
+        "section": "21A",
+        "focus": "4",
+        "start": 1994,
+        "end": 2364,
+        "excerpt_sha256": "a0cf72d43b0d51c15027ccfb29d88175e59a184d92995b38a5d25f267f22023b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_only_exclusion",
+            "meaning": "true means the conduct is listed_conduct and is not promotion_transfer_selection, or it is discrimination under section 20",
+            "inputs": [
+              "listed_conduct",
+              "promotion_transfer_selection",
+              "registered_organisation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "listed_conduct",
+                  "value": true
+                },
+                {
+                  "input": "promotion_transfer_selection",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "registered_organisation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the specific sections referenced in L2",
+              "does not model the exact wording of 'discrimination in determining who should be offered promotion or transfer'",
+              "does not model the full legal context of section 20"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2247.3,
+            "prompt_sha256": "67c00e521ee4281deab8498e5f0ca621144c0914812da1b2b1cd919fe82b92ec",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 462,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 133832939,
+            "input_vocabulary": [
+              "listed_conduct",
+              "promotion_transfer_selection",
+              "registered_organisation"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "listed_conduct"
+                    },
+                    {
+                      "not": {
+                        "var": "promotion_transfer_selection"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "var": "registered_organisation"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 370,
+              "sha256": "a0cf72d43b0d51c15027ccfb29d88175e59a184d92995b38a5d25f267f22023b",
+              "truth_table_rows": 8,
+              "true_rows": 5,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "hardship": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:72039db3c4b3485f46206c3e797458b182f1b7cd376cda8670727d76397ed856",
+        "section": "21B",
+        "focus": "",
+        "start": 0,
+        "end": 293,
+        "excerpt_sha256": "d3c136c171a34a3c8674a74a69686e52850629bd0a916e5dac2f7cf5df394341"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_21b_exception",
+            "meaning": "true means the conduct is within the Division and avoiding the discrimination would impose unjustifiable hardship on the discriminator",
+            "inputs": [
+              "within_division",
+              "unjustifiable_hardship"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "within_division",
+                  "value": true
+                },
+                {
+                  "input": "unjustifiable_hardship",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "does not model the definition of 'unjustifiable hardship' or 'within the Division'",
+              "does not model the legal context or intent of the Disability Discrimination Act 1992",
+              "does not model the relationship between the hardship and the nature of the discrimination"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2296.13,
+            "prompt_sha256": "ff86e906f4070a4bf3c64e6fd4f28cf6a42fe751ac7652204a343b3a726a4181",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 395,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 133423518,
+            "input_vocabulary": [
+              "within_division",
+              "unjustifiable_hardship"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "within_division"
+                },
+                {
+                  "var": "unjustifiable_hardship"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 293,
+              "sha256": "d3c136c171a34a3c8674a74a69686e52850629bd0a916e5dac2f7cf5df394341",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

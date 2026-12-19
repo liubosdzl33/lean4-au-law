@@ -1,0 +1,17 @@
+{
+  "model_sha256": "8eae699ea593f0a65189db956913aff2e4a09cac3260f94cc36629272011ecff",
+  "pins_sha256": "b475e08365275b09349ddba4b3e090993b4e14865e78ecc6193dcb299d5e76b1",
+  "cases_sha256": "681c55fff9b082b4ec8aef877e108ef65b35cfc9392ee9b148faa60fc899f58b",
+  "counts": {
+    "division23A": 8,
+    "form48": 8,
+    "relationship23B": 16,
+    "consent23B": 32,
+    "void23B": 128,
+    "saved48": 16,
+    "multipleGrounds48": 128,
+    "interaction23B48": 8
+  },
+  "total": 344,
+  "limits": "Finite checks of selected screens using supplied legal findings. No conclusion about validity under other law or complete section formalisation."
+}

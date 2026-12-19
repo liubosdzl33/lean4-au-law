@@ -1118,6 +1118,11 @@ jobs:
           python3 -m tools.check_disability_commission_functions --check --verify-lean
           python3 -m tools.draft_disability_commission_functions --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+      - name: Check Marriage Act voidness screens
+        run: |
+          python3 -m tools.verify_marriage_void_source
+          python3 -m tools.check_marriage_void --check --verify-lean
+          python3 -m tools.draft_marriage_void --check --verify-lean
       - name: Check disability preliminary provisions
         run: |
           python3 -m tools.verify_disability_preliminary

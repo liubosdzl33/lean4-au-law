@@ -46,6 +46,10 @@ checks selected Act and Rule requirements together.
 The [disability and privacy interaction](disability_privacy_interaction.json)
 checks 2,066 finite cases for selected required disclosures and consent.
 
+The [Marriage Act checks](marriage_void_checks.json) cover selected sections
+23A, 23B and 48, including independent grounds that survive a section 48 saving.
+The checks use supplied legal findings and do not decide validity under all law.
+
 
 
 

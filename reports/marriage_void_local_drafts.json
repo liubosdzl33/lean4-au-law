@@ -1,0 +1,586 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "scope": {
+      "binding": {
+        "source_key": "marriage-act-1961",
+        "version_id": "C2026C00129",
+        "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+        "provision_key": "v3:b130a7e03f503056f4f8737d3e11bac62c90ac15262bac0b7e3f0bc73b32269e",
+        "section": "23A",
+        "focus": "",
+        "start": 0,
+        "end": 355,
+        "excerpt_sha256": "371519d92ce1d6032ff3c5518d0203610a66df34323650f8bc65c6f14dabd262"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_division_applies",
+            "meaning": "true means the Division applies to the marriage",
+            "inputs": [
+              "solemnised_in_australia",
+              "under_part_five",
+              "division_three_part_four"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "solemnised_in_australia",
+                  "value": true
+                },
+                {
+                  "input": "under_part_five",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "division_three_part_four is not modeled as a condition that excludes the Division, only as a condition that excludes the application of this Division"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1812.16,
+            "prompt_sha256": "1b4f822be215fa0579859f610a883103c3220cbd7b62ad8589c89d0899cc2b6b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 466,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 138055180,
+            "input_vocabulary": [
+              "solemnised_in_australia",
+              "under_part_five",
+              "division_three_part_four"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['division_three_part_four']"
+        },
+        {
+          "candidate": {
+            "name": "screen_division_applies",
+            "meaning": "true means the Division applies to the marriage",
+            "inputs": [
+              "solemnised_in_australia",
+              "under_part_five",
+              "division_three_part_four"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "solemnised_in_australia",
+                  "value": true
+                },
+                {
+                  "input": "under_part_five",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "division_three_part_four",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "division_three_part_four is modeled as a condition that excludes the application of this Division"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1528.64,
+            "prompt_sha256": "43338791e4148631b890cccb971b509777fad1a22aee399b5c05dcd1c8c49f6a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 625,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 134,
+            "load_duration_ns": 131186641,
+            "input_vocabulary": [
+              "solemnised_in_australia",
+              "under_part_five",
+              "division_three_part_four"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "solemnised_in_australia"
+                    },
+                    {
+                      "var": "under_part_five"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "var": "division_three_part_four"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 225,
+              "sha256": "0ab19121a28bbd4711fad63f7a6b960c1383aef191518a3e4dab56ff44da131b",
+              "truth_table_rows": 8,
+              "true_rows": 5,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "solemnised_in_australia": false,
+                  "under_part_five": false,
+                  "division_three_part_four": false
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "solemnised_in_australia": true,
+                  "under_part_five": true,
+                  "division_three_part_four": true
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "void": {
+      "binding": {
+        "source_key": "marriage-act-1961",
+        "version_id": "C2026C00129",
+        "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+        "provision_key": "v3:12e928dea5e36b54e5ee579a5f6f1eaba1471730ba77e40d9440f42bb9f0fa37",
+        "section": "23B",
+        "focus": "",
+        "start": 0,
+        "end": 2412,
+        "excerpt_sha256": "971f4d23085670a36b72a085cad5325ee78b4bc78c5e631c815af72a52262bc5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_voidness_under_23b1",
+            "meaning": "true means the marriage is void under subsection 23B(1) of the Marriage Act 1961",
+            "inputs": [
+              "division_applies",
+              "after_commencement",
+              "existing_spouse",
+              "prohibited_relationship",
+              "invalid_under_48",
+              "not_real_consent",
+              "not_marriageable_age"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "division_applies",
+                  "value": true
+                },
+                {
+                  "input": "after_commencement",
+                  "value": true
+                },
+                {
+                  "input": "existing_spouse",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "division_applies",
+                  "value": true
+                },
+                {
+                  "input": "after_commencement",
+                  "value": true
+                },
+                {
+                  "input": "prohibited_relationship",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "division_applies",
+                  "value": true
+                },
+                {
+                  "input": "after_commencement",
+                  "value": true
+                },
+                {
+                  "input": "invalid_under_48",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "division_applies",
+                  "value": true
+                },
+                {
+                  "input": "after_commencement",
+                  "value": true
+                },
+                {
+                  "input": "not_real_consent",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "division_applies",
+                  "value": true
+                },
+                {
+                  "input": "after_commencement",
+                  "value": true
+                },
+                {
+                  "input": "not_marriageable_age",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "does not model the specific conditions under L7, L8, L9 for not_real_consent",
+              "does not model the full scope of prohibited relationships in L12, L13, L14",
+              "does not model the adoption and relationship definitions in L15, L16, L17, L18, L19, L20, L21, L22"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 6630.89,
+            "prompt_sha256": "f204b188836ff53beddb1f5decdfc4ee9d6d86f7ae48c4891f5df978880d3dcc",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1042,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 465,
+            "load_duration_ns": 129604433,
+            "input_vocabulary": [
+              "division_applies",
+              "after_commencement",
+              "existing_spouse",
+              "prohibited_relationship",
+              "invalid_under_48",
+              "not_real_consent",
+              "not_marriageable_age"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "division_applies"
+                    },
+                    {
+                      "var": "after_commencement"
+                    },
+                    {
+                      "var": "existing_spouse"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "division_applies"
+                    },
+                    {
+                      "var": "after_commencement"
+                    },
+                    {
+                      "var": "prohibited_relationship"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "division_applies"
+                    },
+                    {
+                      "var": "after_commencement"
+                    },
+                    {
+                      "var": "invalid_under_48"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "division_applies"
+                    },
+                    {
+                      "var": "after_commencement"
+                    },
+                    {
+                      "var": "not_real_consent"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "division_applies"
+                    },
+                    {
+                      "var": "after_commencement"
+                    },
+                    {
+                      "var": "not_marriageable_age"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 40,
+              "end": 341,
+              "sha256": "c24eed6a9286ea86ca895b00e8eb061c87149f0a686a6fdb53e7a70e3f6dceeb",
+              "truth_table_rows": 128,
+              "true_rows": 31,
+              "line_ids": [
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 128,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "saved_ground": {
+      "binding": {
+        "source_key": "marriage-act-1961",
+        "version_id": "C2026C00129",
+        "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+        "provision_key": "v3:4a86a3bdc4b63b9f99be18b2c6369c4f9a2897a28af7ba8f8042a9425da7f6ad",
+        "section": "48",
+        "focus": "",
+        "start": 0,
+        "end": 1512,
+        "excerpt_sha256": "36b282eefb08c813a22245f1a565d2c9ec6d64a084af1c243e13c26f216de52e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "is_saved_by_48_2_or_48_3",
+            "meaning": "true means the ground of invalidity is saved by 48(2) or 48(3)",
+            "inputs": [
+              "listed_ground",
+              "unauthorised_solemniser",
+              "either_believed_authorised"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "listed_ground",
+                  "value": true
+                },
+                {
+                  "input": "unauthorised_solemniser",
+                  "value": true
+                },
+                {
+                  "input": "either_believed_authorised",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "the subsection does not address all possible grounds of invalidity",
+              "the interpretation of 'listed grounds' is not explicitly defined in the text"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2430.97,
+            "prompt_sha256": "dc66773fd5bbb98974d1c10857d606872c5f191043c965ecec71ef398886091a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 750,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 132748527,
+            "input_vocabulary": [
+              "listed_ground",
+              "unauthorised_solemniser",
+              "either_believed_authorised"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "listed_ground"
+                },
+                {
+                  "var": "unauthorised_solemniser"
+                },
+                {
+                  "var": "either_believed_authorised"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 235,
+              "end": 587,
+              "sha256": "e20dc73691b2b26a6318d34301d2db86e5fcd47ff6b29932530ae0785c2de93a",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L3",
+                "L4",
+                "L5"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "listed_ground": false,
+                  "unauthorised_solemniser": true,
+                  "either_believed_authorised": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "listed_ground": true,
+                  "unauthorised_solemniser": false,
+                  "either_believed_authorised": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "listed_ground": true,
+                  "unauthorised_solemniser": false,
+                  "either_believed_authorised": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "listed_ground": true,
+                  "unauthorised_solemniser": true,
+                  "either_believed_authorised": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "is_saved_by_48_2_or_48_3",
+            "meaning": "true means the ground of invalidity is saved by 48(2) or 48(3)",
+            "inputs": [
+              "listed_ground",
+              "unauthorised_solemniser",
+              "either_believed_authorised"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "listed_ground",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "unauthorised_solemniser",
+                  "value": true
+                },
+                {
+                  "input": "either_believed_authorised",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "the subsection does not address all possible grounds of invalidity",
+              "the interpretation of 'listed grounds' is not explicitly defined in the text"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1943.92,
+            "prompt_sha256": "a51c4441a9e027a3121c3956a115cef6d3be7457b663a6432e7332eb4bc80a7e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1092,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 132295979,
+            "input_vocabulary": [
+              "listed_ground",
+              "unauthorised_solemniser",
+              "either_believed_authorised"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "var": "listed_ground"
+                },
+                {
+                  "and": [
+                    {
+                      "var": "unauthorised_solemniser"
+                    },
+                    {
+                      "var": "either_believed_authorised"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 235,
+              "end": 587,
+              "sha256": "e20dc73691b2b26a6318d34301d2db86e5fcd47ff6b29932530ae0785c2de93a",
+              "truth_table_rows": 8,
+              "true_rows": 5,
+              "line_ids": [
+                "L3",
+                "L4",
+                "L5"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "source_key": "sa-legislation-interpretation-act-2021",
+  "version_id": "20.11.2025",
+  "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+  "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf",
+  "extractor": "pdftotext-layout-clean-v1",
+  "section_sha256": {
+    "37": "6482ff2961323effbf64ba3e7bbc08001b62df233916a22dffa5aebc68ea77e6",
+    "38": "9cc9e934d6ae9ad6eed3ced5fec2c226ccbca52e0d3b221e663890a6755bb701",
+    "39": "05e34bbbc2c4d03d804a12dd75e44cc3d9127d20d445f8a2cdfe5bbbc43d2401",
+    "40": "3bbbbee5cd36854ae8166cf552fc92b1f8d1e170a5dae32f9e20dda85bf372d6",
+    "41": "e92431f26ca6ef926c67478c78094e869eeb573ded1f86e27c78256ef0f97a99",
+    "43": "8366770f7e5c789d63553e273c14c5f4601e4480e7bcfb900d04fb8ce0099744",
+    "44": "7c1ce973091c4bac3aa402395fd094d7b2f2005c2c91b93535d0c55afa52830d",
+    "51": "a8674e4c4133df27b83efd1fb6b40aaedf97b56c341f6967a68bde46cbe4acfb",
+    "52": "f257003c2e778e55ef8c98be6c3315b39a3beadf3d8efde6671bf7e92de5f532",
+    "59": "62ae521e966a94cf4d44f9109eaf45eb32218ef2d370929147d04bf657955899"
+  }
+}

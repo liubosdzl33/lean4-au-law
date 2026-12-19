@@ -1,5 +1,8 @@
 # South Australian legislation interpretation
 
+The [functions and service extension](SA_LEGISLATION_FUNCTIONS.md) covers
+selected rules on appointments, delegation, time, documents and multiple laws.
+
 This is a selected formal model of the [Legislation Interpretation Act 2021](https://www.legislation.sa.gov.au/lz?path=%2FC%2FA%2Flegislation-interpretation-act-2021), authorised version 20 November 2025, checked 17 December 2026. The [official PDF](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf) is pinned by SHA-256 in the [source manifest](../data/manifest_south_australia.json). The [section fingerprints](../data/sa_interpretation_boundaries.json) bind the extracted text to that version. The mutable current PDF URL may change. Verification fails if its bytes change.
 
 The [Lean model](../LeanAuLaw/SouthAustralia/LegislationInterpretation.lean) covers selected conditions in sections 14–16, 19–20, 22, 27 and 28. It represents purpose preference and its criminal-liability limit, legislative power, extrinsic material, excluded editorial material, examples, Crown immunity and commencement. Section 16's list is inclusive. The model does not decide whether material is persuasive or whether an interpretation best achieves a purpose.

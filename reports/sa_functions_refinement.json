@@ -1,0 +1,83 @@
+{
+  "pins": {
+    "base_sha256": "480ffafae1a1a9b2b0a9f7a11ad7eee9ac4b65df633cd952dca4dc01436921f4",
+    "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+    "subsection": "43(9)",
+    "excerpt_sha256": "9e101c2bbf576393c2ecf0a17bf3a43c7c5c21e4c87ee7be241bb201f48d3fbc"
+  },
+  "attempts": [
+    {
+      "candidate": {
+        "name": "screen_inclusion_additional_function",
+        "meaning": "true means the additional function is included in the delegation",
+        "inputs": [
+          "amendment_adds",
+          "made_after_delegation",
+          "all_functions"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "amendment_adds",
+              "value": true
+            },
+            {
+              "input": "made_after_delegation",
+              "value": true
+            },
+            {
+              "input": "all_functions",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the nature of the additional function",
+          "does not model the scope of the delegation",
+          "does not model the legal effect of the amendment"
+        ]
+      },
+      "usage": {
+        "elapsed_ms": 1803.55,
+        "prompt_sha256": "f0476c6575ee2dccaae9a63bf52598df16c8489d80635843d36bc46e908a8627",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 360,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 129017279,
+        "input_vocabulary": [
+          "all_functions",
+          "amendment_adds",
+          "made_after_delegation"
+        ]
+      },
+      "evaluation": {
+        "formula": {
+          "and": [
+            {
+              "var": "amendment_adds"
+            },
+            {
+              "var": "made_after_delegation"
+            },
+            {
+              "var": "all_functions"
+            }
+          ]
+        },
+        "evidence": {
+          "start": 0,
+          "end": 314,
+          "sha256": "9e101c2bbf576393c2ecf0a17bf3a43c7c5c21e4c87ee7be241bb201f48d3fbc",
+          "truth_table_rows": 8,
+          "true_rows": 1
+        },
+        "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_inclusion_additional_function (arg_amendment_adds arg_made_after_delegation arg_all_functions : Bool) : Bool :=\n  (arg_amendment_adds && arg_made_after_delegation && arg_all_functions)\ntheorem candidate_screen_inclusion_additional_function_has_true_case : candidate_screen_inclusion_additional_function true true true = true := by decide\ntheorem candidate_screen_inclusion_additional_function_has_false_case : candidate_screen_inclusion_additional_function false false false = false := by decide\nend LeanAuLawCandidate\n",
+        "assignments": 8,
+        "disagreements": 0,
+        "witnesses": []
+      }
+    }
+  ]
+}

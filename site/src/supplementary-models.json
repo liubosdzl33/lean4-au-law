@@ -606,5 +606,13 @@
     "model_path": "LeanAuLaw/Victoria/InterpretationReferences.lean",
     "label": "Victorian interpretation references and service",
     "short_label": "References"
+  },
+  {
+    "source_key": "sa-legislation-interpretation-act-2021",
+    "version_id": "20.11.2025",
+    "source_pins": "data/sa_functions_source.json",
+    "model_path": "LeanAuLaw/SouthAustralia/LegislationFunctions.lean",
+    "label": "South Australian functions and service",
+    "short_label": "Functions"
   }
 ]

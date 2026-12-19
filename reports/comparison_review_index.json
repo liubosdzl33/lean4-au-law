@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 203,
+    "reports": 204,
     "counted_rows": 1448,
     "assignments": 32077,
     "disagreements": 9736,
     "reports_with_disagreements": 156,
-    "uncounted_rows": 271,
+    "uncounted_rows": 275,
     "unbound_rows": 29,
     "unsupported_containers": 0
   },
@@ -4892,6 +4892,17 @@
           "disagreements": 7
         }
       ],
+      "container": "list"
+    },
+    {
+      "file": "sa_functions_comparisons.json",
+      "sha256": "56ecd94730f812dd0799793ba61d5754f5d33c812ded63255dd9c9de9b8f001f",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 4,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
       "container": "list"
     },
     {

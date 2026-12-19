@@ -1018,6 +1018,15 @@ jobs:
           python3 -m tools.compare_sa_foi_schedule --check --verify-lean
           python3 -m tools.compare_sa_foi --check --verify-lean
           python3 -m tools.compare_sa_foi_review --check --verify-lean
+      - name: Check South Australian functions and service
+        run: |
+          if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          python3 -m tools.verify_sa_functions_source --download
+          python3 -m tools.check_sa_functions --check --verify-source --verify-lean
+          python3 -m tools.draft_sa_functions --check --verify-lean
+          python3 -m tools.compare_sa_functions_drafts --check --verify-lean
+          python3 -m tools.refine_sa_functions_drafts --check --verify-lean
+          lake env lean examples/SaLegislationFunctions.lean
       - name: Check South Australian interpretation rules
         run: |
           python3 -m tools.check_sa_interpretation --check --verify-lean

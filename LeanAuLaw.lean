@@ -806,3 +806,5 @@ import LeanAuLaw.Commonwealth.ActsPowers
 import LeanAuLaw.Victoria.InterpretationPowers
 
 import LeanAuLaw.Victoria.InterpretationReferences
+
+import LeanAuLaw.SouthAustralia.LegislationFunctions

@@ -727,6 +727,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem prosecution_does_not_remove_punishment_bar');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem prosecution_does_not_remove_punishment_bar/).waitFor();
+  await page.goto(base + '#/laws/sa-legislation-interpretation-act-2021%3A20.11.2025');
+  await modelLink(page, 'Functions').click();
+  await page.locator('.source-tabs').getByRole('link', { name: /South Australian functions and service/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem prosecution_and_bar_can_coexist');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem prosecution_and_bar_can_coexist/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

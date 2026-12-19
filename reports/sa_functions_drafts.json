@@ -1,0 +1,350 @@
+{
+  "config": {
+    "source_key": "sa-legislation-interpretation-act-2021",
+    "version_id": "20.11.2025",
+    "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "38": {
+        "task": "Screen performance before commencement.",
+        "inputs": [
+          "passed_or_made",
+          "not_in_operation",
+          "expedient"
+        ]
+      },
+      "43": {
+        "task": "Screen inclusion of an additional delegated function after amendment.",
+        "inputs": [
+          "all_functions",
+          "amendment_adds",
+          "amendment_effective"
+        ]
+      },
+      "51": {
+        "task": "Screen the postal service timing presumption.",
+        "inputs": [
+          "served_by_post",
+          "ordinary_time_known",
+          "contrary_proved"
+        ]
+      },
+      "59": {
+        "task": "Screen the default prosecution and punishment route under multiple laws.",
+        "inputs": [
+          "multiple_laws",
+          "contrary_intention"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "38": {
+      "binding": {
+        "section": "38",
+        "text_sha256": "9cc9e934d6ae9ad6eed3ced5fec2c226ccbca52e0d3b221e663890a6755bb701"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2874.5,
+            "prompt_sha256": "a5d566f522c0c7b97dfa8e42a528d4322805d998ae8cac5596034fcb3d4dadd0",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 524,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 134295121,
+            "input_vocabulary": [
+              "passed_or_made",
+              "not_in_operation",
+              "expedient"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_performance_before_commencement",
+        "meaning": "true means the function may be performed before the provision comes into operation",
+        "inputs": [
+          "passed_or_made",
+          "not_in_operation",
+          "expedient"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "passed_or_made",
+              "value": true
+            },
+            {
+              "input": "not_in_operation",
+              "value": true
+            },
+            {
+              "input": "expedient",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "passed_or_made",
+              "value": true
+            },
+            {
+              "input": "not_in_operation",
+              "value": true
+            },
+            {
+              "input": "expedient",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "passed_or_made",
+              "value": true
+            },
+            {
+              "input": "not_in_operation",
+              "value": true
+            },
+            {
+              "input": "expedient",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the effect of subsection (3) on the appointment or establishment of a body",
+          "does not model the distinction between functions performed and those that take effect upon commencement"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "passed_or_made"
+              },
+              {
+                "var": "not_in_operation"
+              },
+              {
+                "var": "expedient"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "passed_or_made"
+              },
+              {
+                "var": "not_in_operation"
+              },
+              {
+                "var": "expedient"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "passed_or_made"
+              },
+              {
+                "var": "not_in_operation"
+              },
+              {
+                "var": "expedient"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 1095,
+        "sha256": "9cc9e934d6ae9ad6eed3ced5fec2c226ccbca52e0d3b221e663890a6755bb701",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_performance_before_commencement (arg_passed_or_made arg_not_in_operation arg_expedient : Bool) : Bool :=\n  ((arg_passed_or_made && arg_not_in_operation && arg_expedient) || (arg_passed_or_made && arg_not_in_operation && arg_expedient) || (arg_passed_or_made && arg_not_in_operation && arg_expedient))\ntheorem candidate_screen_performance_before_commencement_has_true_case : candidate_screen_performance_before_commencement true true true = true := by decide\ntheorem candidate_screen_performance_before_commencement_has_false_case : candidate_screen_performance_before_commencement false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "43": {
+      "binding": {
+        "section": "43",
+        "text_sha256": "8366770f7e5c789d63553e273c14c5f4601e4480e7bcfb900d04fb8ce0099744"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "error": "ValueError: no source lines meet the evidence span limits"
+        }
+      ]
+    },
+    "51": {
+      "binding": {
+        "section": "51",
+        "text_sha256": "a8674e4c4133df27b83efd1fb6b40aaedf97b56c341f6967a68bde46cbe4acfb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1943.9,
+            "prompt_sha256": "e48c2cf6f03454f6e87ac5cec5be263f944d7b72c9d9f19e1243b021b3190ebf",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 699,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 171,
+            "load_duration_ns": 131587390,
+            "input_vocabulary": [
+              "served_by_post",
+              "ordinary_time_known",
+              "contrary_proved"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_postal_service_timing_presumption",
+        "meaning": "true means the postal service timing presumption applies",
+        "inputs": [
+          "served_by_post",
+          "ordinary_time_known",
+          "contrary_proved"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "served_by_post",
+              "value": true
+            },
+            {
+              "input": "ordinary_time_known",
+              "value": true
+            },
+            {
+              "input": "contrary_proved",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific postal service used",
+          "does not model the method of addressing or prepaying",
+          "does not model the legal definition of 'ordinary course of post'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "served_by_post"
+          },
+          {
+            "var": "ordinary_time_known"
+          },
+          {
+            "not": {
+              "var": "contrary_proved"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 1805,
+        "sha256": "a8674e4c4133df27b83efd1fb6b40aaedf97b56c341f6967a68bde46cbe4acfb",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_postal_service_timing_presumption (arg_served_by_post arg_ordinary_time_known arg_contrary_proved : Bool) : Bool :=\n  (arg_served_by_post && arg_ordinary_time_known && (!arg_contrary_proved))\ntheorem candidate_screen_postal_service_timing_presumption_has_true_case : candidate_screen_postal_service_timing_presumption true true false = true := by decide\ntheorem candidate_screen_postal_service_timing_presumption_has_false_case : candidate_screen_postal_service_timing_presumption false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "59": {
+      "binding": {
+        "section": "59",
+        "text_sha256": "62ae521e966a94cf4d44f9109eaf45eb32218ef2d370929147d04bf657955899"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1663.57,
+            "prompt_sha256": "2463038398bc7f3b73bd73f9b51e0b46ef1f76ba61ebb0555ddc0001e3fb1ade",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 383,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 127536369,
+            "input_vocabulary": [
+              "multiple_laws",
+              "contrary_intention"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_default_prosecution",
+        "meaning": "true means the default prosecution and punishment route is applicable under multiple laws unless a contrary intention is stated",
+        "inputs": [
+          "multiple_laws",
+          "contrary_intention"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "multiple_laws",
+              "value": true
+            },
+            {
+              "input": "contrary_intention",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific Acts involved",
+          "does not model the common law component",
+          "does not model the exact nature of the offence"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "multiple_laws"
+          },
+          {
+            "not": {
+              "var": "contrary_intention"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 370,
+        "sha256": "62ae521e966a94cf4d44f9109eaf45eb32218ef2d370929147d04bf657955899",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_default_prosecution (arg_multiple_laws arg_contrary_intention : Bool) : Bool :=\n  (arg_multiple_laws && (!arg_contrary_intention))\ntheorem candidate_screen_default_prosecution_has_true_case : candidate_screen_default_prosecution true false = true := by decide\ntheorem candidate_screen_default_prosecution_has_false_case : candidate_screen_default_prosecution false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

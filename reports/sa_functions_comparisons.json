@@ -1,0 +1,33 @@
+{
+  "drafts_sha256": "480ffafae1a1a9b2b0a9f7a11ad7eee9ac4b65df633cd952dca4dc01436921f4",
+  "model_sha256": "779afb0fca576601b46fa2fc15c209b1104099c62a735d907767cba0cbc85858",
+  "pins_sha256": "37b1158e44203b21f88f49982222d7c38d2037d3ca075d1a9d23e4c781f97440",
+  "comparisons": [
+    {
+      "section": "38",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "43",
+      "status": "no valid draft"
+    },
+    {
+      "section": "51",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "59",
+      "status": "compared",
+      "assignments": 4,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Selected Boolean screens only. Drafts remain unreviewed."
+}

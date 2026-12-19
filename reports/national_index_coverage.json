@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "index_sha256": "5b3c18862b7554bb759a6299be79419af8fded7296e7853cf8f589e86ce28304",
-  "supplementary_sha256": "1c9c4da3e26ba4c344b29e8f22f109e8852d2a75c31da2404e4d6810db0c43b3",
+  "supplementary_sha256": "2f0b96955765720a1b9520dedb19ed544061b24b3b774e6fd98892e631d6ff5a",
   "indexed_versions": 57,
-  "supplementary_models": 76,
+  "supplementary_models": 77,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -632,7 +632,7 @@
       "official_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf",
       "manifest": "data/manifest_south_australia.json",
       "model_path": "LeanAuLaw/SouthAustralia/LegislationInterpretation.lean",
-      "supplementary_models": 0
+      "supplementary_models": 1
     },
     {
       "key": "tas-acts-interpretation-act-1931",

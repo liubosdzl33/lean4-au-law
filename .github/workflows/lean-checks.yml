@@ -1222,6 +1222,8 @@ jobs:
           python3 -m tools.check_qld_long_leases_conflicts --check --verify-lean
           python3 -m tools.compare_queensland_notice_confidentiality --check --verify-lean
           python3 -m tools.check_qld_notice_confidentiality_conflicts --check --verify-lean
+          python3 -m tools.compare_queensland_community_housing --check --verify-lean
+          python3 -m tools.check_qld_community_housing_conflicts --check --verify-lean
           python3 -m tools.summarize_completion_estimate --check
           python3 -m tools.summarize_strata_benchmark --check
           python3 -m tools.compare_queensland_employing_office --check --verify-lean
@@ -1390,6 +1392,8 @@ jobs:
           python3 tools/draft_queensland.py --source tenancies --long-leases --check
           python3 -m tools.verify_qld_notice_confidentiality
           python3 tools/draft_queensland.py --source tenancies --notice-confidentiality --check
+          python3 -m tools.verify_qld_community_housing
+          python3 tools/draft_queensland.py --source tenancies --community-housing --check
           python3 tools/draft_queensland.py --source tenancies --long-leases --backend strata --model qwen3.8-flash-next-gyro-gyro-s --output reports/qld_tenancies_long_leases_strata_drafts.json --check
           python3 -m tools.verify_qld_employing_office
           python3 tools/draft_queensland.py --source tenancies --employing-office --check

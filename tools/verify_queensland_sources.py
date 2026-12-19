@@ -744,6 +744,16 @@ _governance["headings"].update({
 })
 _notice_confidentiality_sections = ["525", "526", "527", "527A"]
 _governance["pairs"].extend(zip(_notice_confidentiality_sections, _notice_confidentiality_sections[1:]))
+_governance["headings"].update({
+    "527B": "What is a community housing provider",
+    "527C": "Existing State tenancy agreements and community",
+    "527D": "Acceptable behaviour agreements for tenants",
+    "527E": "Application for termination relating to acceptable",
+    "527F": "State may charge bonds and service charges under",
+    "528": "Repeal of Residential Tenancies Act 1994",
+})
+_community_sections = ["527A", "527B", "527C", "527D", "527E", "527F", "528"]
+_governance["pairs"].extend(zip(_community_sections, _community_sections[1:]))
 _lease_sections = ["521", "522", "523", "524", "525"]
 _governance["pairs"].extend(zip(_lease_sections, _lease_sections[1:]))
 _misc_sections = ["515", "516", "517", "518", "519", "519A", "520", "521"]
@@ -825,7 +835,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "416": "to", "417": "includes", "421": "for", "428": "of",
                         "429": "or", "430": "rental", "433": "a", "439": "identity",
                         "454": "serious", "455": "from", "457B": "ch", "481": "Financial", "521": "Hamilton", "522": "Hayman", "523": "Pacific",
-                        "524": "within", "525": "limited", "526": "Residential Services"})
+                        "524": "within", "525": "limited", "526": "Residential Services",
+                        "527C": "community", "527E": "acceptable", "527F": "under"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

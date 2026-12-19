@@ -1,0 +1,15 @@
+{
+  "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+  "version_id": "2026-08-17",
+  "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+  "model_path": "LeanAuLaw/Queensland/CommunityHousing.lean",
+  "extractor": "pdftotext-layout-whitespace-v1",
+  "section_sha256": {
+    "527A": "f59c6ba04ef93720b7c316e51a919575a49ee423e12771033981c83e88aafd47",
+    "527B": "2ac1d924df5ad98a4301a4e1403dfd4e435831ec07e2d1597a24db488dcc56b5",
+    "527C": "1570b48f43458e1667e1228b992716e4c09037f621b3d02cb0964499a7509541",
+    "527D": "e684d053575d638079518c2d1eb410b4699154ed4d0a6eae79b07d3890189b2c",
+    "527E": "f2cb3026027a5dc4800f70536a9a2d4c3a0c49a3f3db57daa56477dd0876dba5",
+    "527F": "8968bba102f87e54bb4a68c45d38de19ea27968a3d50a8f13394793713dc9f22"
+  }
+}

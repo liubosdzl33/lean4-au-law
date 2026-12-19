@@ -999,3 +999,30 @@ python3 tools/draft_queensland.py --source tenancies --notice-confidentiality --
 python3 -m tools.compare_queensland_notice_confidentiality --check --verify-lean
 python3 -m tools.check_qld_notice_confidentiality_conflicts --check --verify-lean
 ```
+
+## Community housing
+
+[CommunityHousing.lean](../LeanAuLaw/Queensland/CommunityHousing.lean) models
+selected rules in sections 527A–527F. The [section pins](../data/qld_community_housing_source.json)
+bind the 17 August 2026 reprint. The model distinguishes funding and service
+provision for a particular tenancy, the 14-day replacement notice threshold,
+the subsequent notice duty, acceptable behaviour agreements and the two
+termination application routes. It also separates State agreement changes
+from the written notice and effective date. Housing classifications,
+prescribed terms, reasonable opinions and practicability are supplied findings.
+
+Five local Qwen3 8B jobs used 4,285 prompt and 1,133 generated tokens over
+15.79 seconds of model-call time. The [restricted comparisons](../reports/qld_community_housing_comparisons.json)
+record three differences across 31 assignments. Section 527E's draft
+requires both termination grounds, and section 527F confuses notice given
+with notice due. The drafts remain unapproved. The
+[interaction report](../reports/qld_community_housing_conflicts.json)
+checks eight scenarios across 88 assignments. Overlap can represent
+coexisting legal effects and does not establish a statutory conflict.
+
+```sh
+python3 -m tools.verify_qld_community_housing
+python3 tools/draft_queensland.py --source tenancies --community-housing --check
+python3 -m tools.compare_queensland_community_housing --check --verify-lean
+python3 -m tools.check_qld_community_housing_conflicts --check --verify-lean
+```

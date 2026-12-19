@@ -1,0 +1,80 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "82621a154810e1f48dae4245057758b3b4994df8377368eb3a331ded8068bc1a",
+  "lean_sha256": "349ddf0e7180d9c4487befe840aec08110b7d7693460d4427e42b08ea09a1cb3",
+  "usage": {
+    "attempts": 5,
+    "missing_usage": 0,
+    "prompt_tokens": 4285,
+    "generated_tokens": 1133,
+    "model_elapsed_ms": 15787.76
+  },
+  "comparisons": [
+    {
+      "section": "527B",
+      "status": "unreviewed",
+      "assumptions": "Funding and provision refer to the same particular tenancy.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "527C",
+      "status": "unreviewed",
+      "assumptions": "The sender is a replacement lessor. The notice states the specified day and purpose.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "527D",
+      "status": "unreviewed",
+      "assumptions": "The lessor is eligible, gives written notice, and bases its opinion on the required tenancy history.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "527E",
+      "status": "unreviewed",
+      "assumptions": "The lessor is eligible and the agreement was required. Failure to enter and breach after entry are exclusive.",
+      "assignments": 3,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "tenant_fails_to_enter_into_agreement": false,
+            "tenant_seriously_or_persistently_breach_5ea39abf": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_fails_to_enter_into_agreement": true,
+            "tenant_seriously_or_persistently_breach_5ea39abf": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "527F",
+      "status": "unreviewed",
+      "assumptions": "Compare whether notice is due after a State change. The draft meaning describes notice given, a different outcome.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "bond_or_service_charge_required": true,
+            "written_notice_given": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ]
+}

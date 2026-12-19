@@ -1,0 +1,410 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "527B": "When is an entity a community housing provider for a particular tenancy?",
+      "527C": "When does a replacement lessor's notice trigger replacement of a State tenancy agreement?",
+      "527D": "When may the lessor require an acceptable behaviour agreement under subsection 527D(4)?",
+      "527E": "When may an eligible lessor apply for termination for breach of an acceptable behaviour agreement?",
+      "527F": "When must the chief executive give written notice of changes to a State tenancy agreement?"
+    }
+  },
+  "drafts": {
+    "527B": {
+      "binding": {
+        "section": "527B",
+        "text_sha256": "1fa5406b09b4f2375ee17cc4667677718f18befe06f6a214678d04813484d066"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2784.49,
+            "prompt_sha256": "336221d3ccd1d54f333e882905fef4dffee99d23c6df7d9578eed869e05715b9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 642,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 131387772
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_community_housing_provider",
+        "meaning": "true means the entity meets both conditions in subsection (a) and (b) for the particular tenancy",
+        "inputs": [
+          "funding_received_housing_act_2003",
+          "providing_community_housing_service"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "funding_received_housing_act_2003",
+              "value": true
+            },
+            {
+              "input": "providing_community_housing_service",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L7",
+        "limitations": [
+          "does not model the distinction between properties (e.g., 1 Smith Street vs 2 Smith Street)",
+          "does not model the temporal aspect of funding receipt and service provision",
+          "does not model the specific nature of the community housing service"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "funding_received_housing_act_2003"
+          },
+          {
+            "var": "providing_community_housing_service"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 159,
+        "end": 423,
+        "sha256": "8c6507ef40b5f609f17a270dbdb696e822ade3a0de2a73cf9ed7182d263e9e49",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_community_housing_provider (arg_funding_received_housing_act_2003 arg_providing_community_housing_service : Bool) : Bool :=\n  (arg_funding_received_housing_act_2003 && arg_providing_community_housing_service)\ntheorem candidate_is_community_housing_provider_has_true_case : candidate_is_community_housing_provider true true = true := by decide\ntheorem candidate_is_community_housing_provider_has_false_case : candidate_is_community_housing_provider false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "527C": {
+      "binding": {
+        "section": "527C",
+        "text_sha256": "279dcf023a38fcb8b24bd34a29e03d580e5d2337e6228a8bf0c89a866304b8be"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4522.38,
+            "prompt_sha256": "2f00b1f9246f0caad74eee4b6973ebc1cdce785127a658eb3520e7bf1e33b70b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1167,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 298,
+            "load_duration_ns": 126650056
+          },
+          "input_renames": {
+            "residential_premises_subject_to_existing_state_tenancy_agreement": "residential_premises_subject_to_existin_89a58b07"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "replacement_lessor_notice_triggers_replacement",
+        "meaning": "true means the replacement lessor has given notice to the State for residential premises subject to an existing State tenancy agreement, stating a day at least 14 days after the notice is given, for termination and replacement of the existing agreement",
+        "inputs": [
+          "notice_given_to_state",
+          "day_stated_at_least_14_days_after",
+          "residential_premises_subject_to_existin_89a58b07",
+          "stating_day_for_termination_and_replacement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given_to_state",
+              "value": true
+            },
+            {
+              "input": "day_stated_at_least_14_days_after",
+              "value": true
+            },
+            {
+              "input": "residential_premises_subject_to_existin_89a58b07",
+              "value": true
+            },
+            {
+              "input": "stating_day_for_termination_and_replacement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5, L6, L7",
+        "limitations": [
+          "the exact day stated in the notice is not modeled",
+          "the content of the notice beyond the stated day is not modeled",
+          "the identity of the replacement lessor is not modeled",
+          "the identity of the tenant is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_to_state"
+          },
+          {
+            "var": "day_stated_at_least_14_days_after"
+          },
+          {
+            "var": "residential_premises_subject_to_existin_89a58b07"
+          },
+          {
+            "var": "stating_day_for_termination_and_replacement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 94,
+        "end": 443,
+        "sha256": "95df2c546f7211d2cc1a04d86b3a1b9e418d394c488639de4a6f294d44afa94d",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_replacement_lessor_notice_triggers_replacement (arg_notice_given_to_state arg_day_stated_at_least_14_days_after arg_residential_premises_subject_to_existin_89a58b07 arg_stating_day_for_termination_and_replacement : Bool) : Bool :=\n  (arg_notice_given_to_state && arg_day_stated_at_least_14_days_after && arg_residential_premises_subject_to_existin_89a58b07 && arg_stating_day_for_termination_and_replacement)\ntheorem candidate_replacement_lessor_notice_triggers_replacement_has_true_case : candidate_replacement_lessor_notice_triggers_replacement true true true true = true := by decide\ntheorem candidate_replacement_lessor_notice_triggers_replacement_has_false_case : candidate_replacement_lessor_notice_triggers_replacement false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "527D": {
+      "binding": {
+        "section": "527D",
+        "text_sha256": "cf153cf297e819dea2ebd497933c51ad8a2ad68f57e8e3241154a95213383351"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3560.44,
+            "prompt_sha256": "fd6ca905e98a2ae6c0f8b8e217baeac46433984ff1036243b6da70ce1fba5ee9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1097,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 262,
+            "load_duration_ns": 134941955
+          },
+          "input_renames": {
+            "has_engaged_or_is_likely_to_engage_in_antisocial_behaviour": "has_engaged_or_is_likely_to_engage_in_a_ad2b04db"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_require_acceptable_behaviour_agreement",
+        "meaning": "true means the lessor has formed an opinion that the tenant or a person allowed on the premises has engaged, or is likely to engage, in antisocial behaviour on the premises or any property adjoining or adjacent to the premises",
+        "inputs": [
+          "has_engaged_or_is_likely_to_engage_in_a_ad2b04db",
+          "on_premises_or_adjoining_property"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "has_engaged_or_is_likely_to_engage_in_a_ad2b04db",
+              "value": true
+            },
+            {
+              "input": "on_premises_or_adjoining_property",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L26, L27, L28, L29, L30",
+        "limitations": [
+          "the opinion must be based on the history of the tenancy or prior tenancy (not modeled)",
+          "the lessor must give notice and information as required (not modeled)",
+          "the agreement must be in writing and comply with the notice terms (not modeled)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "has_engaged_or_is_likely_to_engage_in_a_ad2b04db"
+          },
+          {
+            "var": "on_premises_or_adjoining_property"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1743,
+        "end": 2081,
+        "sha256": "bfb84c334bc2bb54fe5d37d3a8990b8d1bc1fef55aede2ac3fcfbb23da1412d2",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L26",
+          "L27",
+          "L28",
+          "L29",
+          "L30"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_require_acceptable_behaviour_agreement (arg_has_engaged_or_is_likely_to_engage_in_a_ad2b04db arg_on_premises_or_adjoining_property : Bool) : Bool :=\n  (arg_has_engaged_or_is_likely_to_engage_in_a_ad2b04db && arg_on_premises_or_adjoining_property)\ntheorem candidate_may_require_acceptable_behaviour_agreement_has_true_case : candidate_may_require_acceptable_behaviour_agreement true true = true := by decide\ntheorem candidate_may_require_acceptable_behaviour_agreement_has_false_case : candidate_may_require_acceptable_behaviour_agreement false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "527E": {
+      "binding": {
+        "section": "527E",
+        "text_sha256": "6bd4cd97245735df8bbb6f0cab99393a8eb8a91c18fdee89a78c26adee4bde56"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2716.38,
+            "prompt_sha256": "8fe5129f2c1209bf711fd0a0ac7b6a6cb83fa45a6afd4e05c5d7cdd1436ec90b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 622,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 136211484
+          },
+          "input_renames": {
+            "tenant_seriously_or_persistently_breaches_agreement": "tenant_seriously_or_persistently_breach_5ea39abf"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_termination",
+        "meaning": "true means the lessor has a valid ground for termination under subsection (1)",
+        "inputs": [
+          "tenant_fails_to_enter_into_agreement",
+          "tenant_seriously_or_persistently_breach_5ea39abf"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_fails_to_enter_into_agreement",
+              "value": true
+            },
+            {
+              "input": "tenant_seriously_or_persistently_breach_5ea39abf",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L5, L7, L8, L9, L14, L18",
+        "limitations": [
+          "does not model the tribunal's satisfaction process",
+          "does not model the definition of 'acceptable behaviour agreement'",
+          "does not model the definition of 'lessor'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tenant_fails_to_enter_into_agreement"
+          },
+          {
+            "var": "tenant_seriously_or_persistently_breach_5ea39abf"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 81,
+        "end": 1099,
+        "sha256": "474420337418284f2f4fcc70016729c9ece8ce6fb0c6c9476e781ec3ac5da0b1",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L5",
+          "L7",
+          "L8",
+          "L9",
+          "L14",
+          "L18"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_termination (arg_tenant_fails_to_enter_into_agreement arg_tenant_seriously_or_persistently_breach_5ea39abf : Bool) : Bool :=\n  (arg_tenant_fails_to_enter_into_agreement && arg_tenant_seriously_or_persistently_breach_5ea39abf)\ntheorem candidate_may_apply_for_termination_has_true_case : candidate_may_apply_for_termination true true = true := by decide\ntheorem candidate_may_apply_for_termination_has_false_case : candidate_may_apply_for_termination false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "527F": {
+      "binding": {
+        "section": "527F",
+        "text_sha256": "0e47887a7c0189233fb650ffaf8b4137f0909cf3128b6f2f50c572ac07279789"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2204.07,
+            "prompt_sha256": "16282a9236e9aca09227bc42aab6edb478e417fa8c045d5341321f6da9d323d3",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 757,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 134734337
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the chief executive has provided written notice to the tenant of changes to the agreement",
+        "inputs": [
+          "bond_or_service_charge_required",
+          "written_notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "bond_or_service_charge_required",
+              "value": true
+            },
+            {
+              "input": "written_notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L23",
+        "limitations": [
+          "the specific content of the changes is not modeled",
+          "the method of delivery of the notice is not modeled",
+          "the timing of the notice is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "bond_or_service_charge_required"
+          },
+          {
+            "var": "written_notice_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1453,
+        "end": 1519,
+        "sha256": "2c024d1fc45dce2feba456907b628aa7e8097eef2bd3abb0f9a04b4932c0300e",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_bond_or_service_charge_required arg_written_notice_given : Bool) : Bool :=\n  (arg_bond_or_service_charge_required && arg_written_notice_given)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

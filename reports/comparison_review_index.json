@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 217,
-    "counted_rows": 1528,
-    "assignments": 33151,
-    "disagreements": 9962,
-    "reports_with_disagreements": 169,
+    "reports": 218,
+    "counted_rows": 1533,
+    "assignments": 33182,
+    "disagreements": 9965,
+    "reports_with_disagreements": 170,
     "uncounted_rows": 278,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -3206,6 +3206,30 @@
           "label": "118",
           "assignments": 8,
           "disagreements": 4
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_community_housing_comparisons.json",
+      "sha256": "2a6128b2646d42ed1819876a48fd844bc740c9b92e99f07662799403e51715b4",
+      "counted_rows": 5,
+      "assignments": 31,
+      "disagreements": 3,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "527E",
+          "assignments": 3,
+          "disagreements": 2
+        },
+        {
+          "row": 5,
+          "label": "527F",
+          "assignments": 4,
+          "disagreements": 1
         }
       ],
       "container": "list"

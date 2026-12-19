@@ -839,3 +839,5 @@ import LeanAuLaw.Queensland.Miscellaneous
 import LeanAuLaw.Queensland.LongTermLeases
 
 import LeanAuLaw.Queensland.NoticeConfidentiality
+
+import LeanAuLaw.Queensland.CommunityHousing

@@ -1,0 +1,142 @@
+{
+  "model_sha256": "349ddf0e7180d9c4487befe840aec08110b7d7693460d4427e42b08ea09a1cb3",
+  "source_pins_sha256": "d0b5416c47d295a03a16960f012e9bccfe42ea3936ed17b3eec12bf714dff151",
+  "scenarios": [
+    {
+      "scenario": "funding_without_service",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Funding alone does not establish provider status for the tenancy."
+    },
+    {
+      "scenario": "public_and_community_service",
+      "assignments": 8,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Direct State provision excludes the community service classification."
+    },
+    {
+      "scenario": "early_replacement",
+      "assignments": 8,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "A date thirteen days after notice cannot trigger replacement."
+    },
+    {
+      "scenario": "replacement_and_notice_duty",
+      "assignments": 32,
+      "expected": "overlap",
+      "overlaps": 7,
+      "witnesses": [
+        {
+          "applies": true,
+          "day": true,
+          "timely": false,
+          "contents": false,
+          "terms": false
+        },
+        {
+          "applies": true,
+          "day": true,
+          "timely": false,
+          "contents": false,
+          "terms": true
+        },
+        {
+          "applies": true,
+          "day": true,
+          "timely": false,
+          "contents": true,
+          "terms": false
+        },
+        {
+          "applies": true,
+          "day": true,
+          "timely": false,
+          "contents": true,
+          "terms": true
+        }
+      ],
+      "interpretation": "Replacement can take effect while the subsequent notice duty is unmet."
+    },
+    {
+      "scenario": "missing_tribunal_information",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "An agreement has no effect without the required information."
+    },
+    {
+      "scenario": "allowed_person_breach",
+      "assignments": 8,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "effective": true,
+          "stated": true,
+          "allowed": true
+        }
+      ],
+      "interpretation": "A permitted person's stated behaviour can constitute the tenant's breach."
+    },
+    {
+      "scenario": "persistent_without_serious",
+      "assignments": 16,
+      "expected": "overlap",
+      "overlaps": 4,
+      "witnesses": [
+        {
+          "eligible": true,
+          "required": false,
+          "failed": false,
+          "entered": true
+        },
+        {
+          "eligible": true,
+          "required": false,
+          "failed": true,
+          "entered": true
+        },
+        {
+          "eligible": true,
+          "required": true,
+          "failed": false,
+          "entered": true
+        },
+        {
+          "eligible": true,
+          "required": true,
+          "failed": true,
+          "entered": true
+        }
+      ],
+      "interpretation": "Persistent breach can support an application without serious breach."
+    },
+    {
+      "scenario": "service_charge_notice",
+      "assignments": 8,
+      "expected": "overlap",
+      "overlaps": 2,
+      "witnesses": [
+        {
+          "change": true,
+          "bond": false,
+          "charge": true
+        },
+        {
+          "change": true,
+          "bond": true,
+          "charge": true
+        }
+      ],
+      "interpretation": "A service charge can trigger written notice without a bond."
+    }
+  ],
+  "limits": "Selected supplied findings only. Overlap does not establish a legal conflict."
+}

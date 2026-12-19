@@ -1,0 +1,30 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00553",
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/CorporateReportDisclosures.lean",
+  "extractor_version": 5,
+  "sections": {
+    "300": {
+      "provision_key": "v3:c7c4388d5813487aba2244a5dccd22c9ee2fea48727fbb994143f51d993f61bd",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 300 Annual directors’ report—specific information",
+      "sha256": "0ed2f8314a80a35af3f1e6a3b4264802709ff6b100b5dea623d0182e7a32c857"
+    },
+    "300A": {
+      "provision_key": "v3:eb61e1699fb5fd5e016455b281c62d9a53572f1f9880dbecf0c0e3eef85740a8",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 300A Annual directors’ report—specific information to be provided by listed companies",
+      "sha256": "67063aaa4f9c479137567d3b18e5f7e831249a44a3fc4a30aa1bb4856220da4c"
+    },
+    "300B": {
+      "provision_key": "v3:e772a0935856ac835905a6cf25655643a0e971e81d6e6421b67bf90cef2ee3a8",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 300B Annual directors’ report—companies limited by guarantee",
+      "sha256": "e6b907a693122b53d20c986af28213a3f2633919b5d4a950a6f5e705ab2f4bc4"
+    },
+    "300C": {
+      "provision_key": "v3:37ab7189c9e100882bd3681e9975e94800a6a0cbcafcc95a94142946a8a05583",
+      "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 300C Annual directors’ report—registrable superannuation entities",
+      "sha256": "6bd44f3ff1e0ba7e57843c76dc5a59f7df4f23e91f4900cc17d25d3a4d847228"
+    }
+  }
+}

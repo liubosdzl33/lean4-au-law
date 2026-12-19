@@ -11,8 +11,8 @@ The model screens report requirements, small-company exceptions, content routes,
 signing formalities, general information and listed-entity information. It
 also screens the prejudice and disclosure conditions for omitting specified
 material. The caller supplies annual-report applicability after any full waiver,
-valid directions, classifications and legal findings. Sections 300–300C,
-regulations and special modifications need separate assessment. A complete
+valid directions, classifications and legal findings. The [disclosure model](CORPORATE_REPORT_DISCLOSURES.md)
+covers selected sections 300–300C. Regulations and special modifications need separate assessment. A complete
 screen result does not establish compliance with the entire Act.
 
 ## Reproduce

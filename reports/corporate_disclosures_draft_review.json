@@ -1,0 +1,177 @@
+{
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "model": "qwen3:8b",
+  "results": {
+    "300": {
+      "candidate": "must_include_dividends_details",
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "dividends_paid"
+              },
+              {
+                "var": "distributions_paid"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "dividends_paid"
+              },
+              {
+                "var": "distributions_paid"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "dividends_paid"
+              },
+              {
+                "var": "distributions_paid"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 189,
+        "end": 256,
+        "sha256": "51e8c5cf09e2c8a3659d383bc446ef9d0dc38047ca43f24877477bd1764a824a",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "usage": [
+        {
+          "elapsed_ms": 2669.9,
+          "prompt_sha256": "aea52d0dd66b0daa21ede72fadc024683cd699acb838095f20346c0f2379947a",
+          "prompt_variant": "boolean-v1",
+          "prompt_tokens": 1875,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 188,
+          "load_duration_ns": 130499283
+        }
+      ],
+      "disposition": "rejected for direct adoption",
+      "reason": "The draft requires both dividends and distributions; either can trigger the detail. Report scope and the financial-report exception are also missing.",
+      "disagreements_in_scope": [
+        {
+          "dividends_paid": false,
+          "distributions_paid": true
+        },
+        {
+          "dividends_paid": true,
+          "distributions_paid": false
+        }
+      ]
+    },
+    "300A": {
+      "candidate": "performance_condition_summary",
+      "formula": {
+        "and": [
+          {
+            "var": "performance_condition_summary"
+          },
+          {
+            "var": "remuneration_dependent_on_condition"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 646,
+        "end": 945,
+        "sha256": "22813fb21a097c6a6e5a52eb070f822ee4748d6ffa813f130b1339826252d8ef",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8"
+        ]
+      },
+      "usage": [
+        {
+          "elapsed_ms": 3235.31,
+          "prompt_sha256": "80d0509a379496a54042668e0938e20d0530dbc16c07b923e7b68cfb3ff29bcd",
+          "prompt_variant": "boolean-v1",
+          "prompt_tokens": 1707,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 249,
+          "load_duration_ns": 137940313
+        }
+      ],
+      "disposition": "rejected for direct adoption",
+      "reason": "The proposed input includes the summary it is meant to require, and omits the report scope.",
+      "obligation_activation_disagreements": [
+        {
+          "performance_condition_summary": false,
+          "remuneration_dependent_on_condition": true
+        }
+      ]
+    },
+    "300B": {
+      "candidate": "report_contains_objectives_description",
+      "formula": {
+        "var": "description_of_objectives"
+      },
+      "evidence": {
+        "start": 149,
+        "end": 243,
+        "sha256": "aad34314499f7b5c8765e39f9f77136ad97440f3114d6c66a8d0f8561a6e03e5",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "usage": [
+        {
+          "elapsed_ms": 1793.46,
+          "prompt_sha256": "170b049dbaceb9c90582b638575feaf7325e9fb444c8b7633cf5e74e7d86d72d",
+          "prompt_variant": "boolean-v1",
+          "prompt_tokens": 682,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 149,
+          "load_duration_ns": 140893822
+        }
+      ],
+      "disposition": "rejected for direct adoption",
+      "reason": "The draft repeats the objectives requirement as an input and omits the other content requirements."
+    },
+    "300C": {
+      "candidate": "remuneration_report_heading",
+      "formula": {
+        "and": [
+          {
+            "var": "material_included"
+          },
+          {
+            "var": "heading_used"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 499,
+        "end": 628,
+        "sha256": "bacf005d6221b0f43a3ef8aed7ef8195da8e8a0c5df118d062b4ab7e2cfd7cd6",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "usage": [
+        {
+          "elapsed_ms": 2678.38,
+          "prompt_sha256": "bfdea3bc88b107b4f5e296b51fd613da4eaad3a7e857b7ac8c939c6d0c47132b",
+          "prompt_variant": "boolean-v1",
+          "prompt_tokens": 1288,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 179,
+          "load_duration_ns": 135066052
+        }
+      ],
+      "disposition": "matches selected heading screen only",
+      "reason": "The heading and material screen matches the selected heading requirement. Other section 300C duties remain outside the draft.",
+      "disagreements": []
+    }
+  },
+  "limits": "Unreviewed proposals. Comparisons assume the report and section apply; 300C tests heading and material together."
+}

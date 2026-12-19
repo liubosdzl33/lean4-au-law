@@ -1,0 +1,241 @@
+{
+  "config": {
+    "version": 1,
+    "extractor_version": 5,
+    "source_key": "corporations-act-2001",
+    "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+    "max_chars": 6000,
+    "model": "qwen3:8b",
+    "task": "Identify one explicit Boolean condition stated in this segment. Use only conditions supported by the cited line and list missing context.",
+    "check_lean": true
+  },
+  "drafts": {
+    "300": {
+      "segment": {
+        "id": "f1c13d669aa2a280319511d5137c1aad58ef8888e3f94c4ab8497a937e6d176e",
+        "provision": "300",
+        "provision_key": "v3:c7c4388d5813487aba2244a5dccd22c9ee2fea48727fbb994143f51d993f61bd",
+        "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 300 Annual directors’ report—specific information",
+        "provision_sha256": "0ed2f8314a80a35af3f1e6a3b4264802709ff6b100b5dea623d0182e7a32c857",
+        "start": 0,
+        "end": 5918,
+        "sha256": "dede1c6faad1992ec84fe080e2ffc73841a3258deecaef9859fab175ae4da6a0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2669.9,
+            "prompt_sha256": "aea52d0dd66b0daa21ede72fadc024683cd699acb838095f20346c0f2379947a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1875,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 130499283
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_include_dividends_details",
+        "meaning": "true means the directors’ report must include details of dividends or distributions paid to members during the year",
+        "inputs": [
+          "dividends_paid",
+          "distributions_paid"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "dividends_paid",
+              "value": true
+            },
+            {
+              "input": "distributions_paid",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "dividends_paid",
+              "value": true
+            },
+            {
+              "input": "distributions_paid",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "dividends_paid",
+              "value": true
+            },
+            {
+              "input": "distributions_paid",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the requirement applies only to companies, registered schemes or disclosing entities",
+          "the requirement is subject to subsection (2) which allows exclusion if the details are included in the financial report"
+        ]
+      }
+    },
+    "300A": {
+      "segment": {
+        "id": "6be2f20de50e1cef2fc9e80e33ab928fe7a25ae6ee17cdab658d77c8f5362a26",
+        "provision": "300A",
+        "provision_key": "v3:eb61e1699fb5fd5e016455b281c62d9a53572f1f9880dbecf0c0e3eef85740a8",
+        "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 300A Annual directors’ report—specific information to be provided by listed companies",
+        "provision_sha256": "67063aaa4f9c479137567d3b18e5f7e831249a44a3fc4a30aa1bb4856220da4c",
+        "start": 0,
+        "end": 5952,
+        "sha256": "94b56a677a719c257d632f3dd542e722baed395579a8af15e34a7b7bfeed9c0d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3235.31,
+            "prompt_sha256": "80d0509a379496a54042668e0938e20d0530dbc16c07b923e7b68cfb3ff29bcd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1707,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 249,
+            "load_duration_ns": 137940313
+          }
+        }
+      ],
+      "candidate": {
+        "name": "performance_condition_summary",
+        "meaning": "true means the directors’ report must include a detailed summary of the performance condition that the remuneration of a key management personnel is dependent on",
+        "inputs": [
+          "performance_condition_summary",
+          "remuneration_dependent_on_condition"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "performance_condition_summary",
+              "value": true
+            },
+            {
+              "input": "remuneration_dependent_on_condition",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8",
+        "limitations": [
+          "the specific nature of the performance condition is not modeled",
+          "the reason for choosing the performance condition is not modeled",
+          "the methods used to assess the performance condition are not modeled",
+          "the external factors for comparison are not modeled",
+          "the identity of other companies or indices is not modeled",
+          "the value of options granted and exercised is not modeled",
+          "the duration of contracts and termination terms are not modeled",
+          "the reasons for inaction in response to shareholder concerns are not modeled"
+        ]
+      }
+    },
+    "300B": {
+      "segment": {
+        "id": "15775958ba09a2f46abaae5975ecfbc6a78df969a7308e78b529546f377c9a1c",
+        "provision": "300B",
+        "provision_key": "v3:e772a0935856ac835905a6cf25655643a0e971e81d6e6421b67bf90cef2ee3a8",
+        "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 300B Annual directors’ report—companies limited by guarantee",
+        "provision_sha256": "e6b907a693122b53d20c986af28213a3f2633919b5d4a950a6f5e705ab2f4bc4",
+        "start": 0,
+        "end": 1498,
+        "sha256": "e6b907a693122b53d20c986af28213a3f2633919b5d4a950a6f5e705ab2f4bc4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1793.46,
+            "prompt_sha256": "170b049dbaceb9c90582b638575feaf7325e9fb444c8b7633cf5e74e7d86d72d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 682,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 140893822
+          }
+        }
+      ],
+      "candidate": {
+        "name": "report_contains_objectives_description",
+        "meaning": "true means the directors’ report contains a description of the short and long term objectives of the entity reported on",
+        "inputs": [
+          "description_of_objectives"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "description_of_objectives",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the requirement does not specify what constitutes a sufficient description of objectives",
+          "the condition does not address whether the description is accurate or complete",
+          "the condition does not specify the format or depth of the description"
+        ]
+      }
+    },
+    "300C": {
+      "segment": {
+        "id": "b2397129de1a92599b3f99821ee22b2b9cf7cd54e205bd8e480e17a62710d558",
+        "provision": "300C",
+        "provision_key": "v3:37ab7189c9e100882bd3681e9975e94800a6a0cbcafcc95a94142946a8a05583",
+        "locator": "Chapter 2M — Financial reports, sustainability reports and audit / Part 2M.3 — Financial and sustainability reporting / Division 1 — Annual financial reports, sustainability reports and directors’ reports / section 300C Annual directors’ report—registrable superannuation entities",
+        "provision_sha256": "6bd44f3ff1e0ba7e57843c76dc5a59f7df4f23e91f4900cc17d25d3a4d847228",
+        "start": 0,
+        "end": 3923,
+        "sha256": "6bd44f3ff1e0ba7e57843c76dc5a59f7df4f23e91f4900cc17d25d3a4d847228"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2678.38,
+            "prompt_sha256": "bfdea3bc88b107b4f5e296b51fd613da4eaad3a7e857b7ac8c939c6d0c47132b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1288,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 135066052
+          }
+        }
+      ],
+      "candidate": {
+        "name": "remuneration_report_heading",
+        "meaning": "true means the directors’ report includes the material referred to in subsection (1) under the heading 'Remuneration report'",
+        "inputs": [
+          "material_included",
+          "heading_used"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "material_included",
+              "value": true
+            },
+            {
+              "input": "heading_used",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "the exact content of the 'material' is not modeled",
+          "the definition of 'heading_used' is not explicitly defined in the text",
+          "the conditions for 'material_included' are not fully detailed in the segment"
+        ]
+      }
+    }
+  }
+}

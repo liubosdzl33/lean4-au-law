@@ -1,0 +1,30 @@
+{
+  "model_sha256": "1f8ecf476a3b052648ec7df24089395900a8338268a3e7b8175c567b681fdfd8",
+  "pins_sha256": "e6506ebf82822e3f8346ea75efc15320e0720db7d4c80ef69b0ac65005191b41",
+  "checks": {
+    "scope-300": 128,
+    "scope-300B": 128,
+    "scope-300C": 128,
+    "section300Detail": 16,
+    "remunerationOptionDetail": 32,
+    "nonAuditLocationRequired": 4,
+    "nonWhollyOwnedPublic": 4,
+    "insuranceDetailRequired": 4,
+    "listedAuditStatementValid": 64,
+    "remunerationReportApplies": 16,
+    "externalComparisonDetailsRequired": 4,
+    "securitiesExplanationRequired": 4,
+    "responseComplete": 8,
+    "responseRequired": 128,
+    "indemnity": 1024,
+    "remuneration-core": 8192,
+    "consultant": 2048,
+    "specificComplete": 256,
+    "guaranteeComplete": 1024,
+    "schemeComplete": 64,
+    "rse": 28,
+    "listed-non-audit": 64
+  },
+  "total": 13368,
+  "limits": "Finite reference checks for selected conditions. RSE cases use boundary coverage. Legal findings and prescribed details are inputs."
+}

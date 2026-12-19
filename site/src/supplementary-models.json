@@ -686,5 +686,13 @@
     "model_path": "LeanAuLaw/Commonwealth/CorporateDirectorsReport.lean",
     "label": "Corporate directors reports",
     "short_label": "Directors reports"
+  },
+  {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00553",
+    "source_pins": "data/corporate_report_disclosures_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/CorporateReportDisclosures.lean",
+    "label": "Corporate report disclosures",
+    "short_label": "Disclosures"
   }
 ]

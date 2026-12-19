@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "index_sha256": "5b3c18862b7554bb759a6299be79419af8fded7296e7853cf8f589e86ce28304",
-  "supplementary_sha256": "7139183f0875273c6d43fdd7a0946f1402a5ef9868013cc2d7e9bcddbcf2b9e6",
+  "supplementary_sha256": "0077588ff4b99af678359f223a980788f5ab56f544ad53597fc8cd77d74932ec",
   "indexed_versions": 57,
-  "supplementary_models": 86,
+  "supplementary_models": 87,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -225,7 +225,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub",
       "manifest": "data/campaign_manifests/corporations-act-2001-C2026C00553.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/CorporationsCurrent.lean",
-      "supplementary_models": 4
+      "supplementary_models": 5
     },
     {
       "key": "corporations-regulations-2001",

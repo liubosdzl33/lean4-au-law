@@ -827,3 +827,5 @@ import LeanAuLaw.SouthAustralia.StandardDefinitions
 import LeanAuLaw.SouthAustralia.ProfessionReferences
 
 import LeanAuLaw.Queensland.AuthorityGovernance
+
+import LeanAuLaw.Queensland.AuthorityAdministration

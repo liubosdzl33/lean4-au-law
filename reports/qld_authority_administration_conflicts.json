@@ -1,0 +1,54 @@
+{
+  "limits": "Selected supplied facts only. Overlap does not establish a conflict in legislation.",
+  "model_sha256": "548d595c84dadaacde2d14e7209d119a933f0544a06bc4481430348294be9ea6",
+  "source_pins_sha256": "4d0bab5e831262e5ba77f0929fc9a4e00702cde531f18cfa25bb0f1f4917f290",
+  "scenarios": [
+    {
+      "scenario": "budget_without_approval",
+      "assignments": 2,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "An unapproved amendment has no effect."
+    },
+    {
+      "scenario": "seal_rebuttal",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Proof to the contrary defeats the presumption of proper sealing."
+    },
+    {
+      "scenario": "director_appointment",
+      "assignments": 8,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "A director cannot be appointed chief executive officer."
+    },
+    {
+      "scenario": "valid_direction_without_compliance",
+      "assignments": 16,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "treasurer": true,
+          "bond": true,
+          "consistent": true,
+          "complied": false
+        }
+      ],
+      "interpretation": "A valid direction may be disobeyed. This is a compliance issue."
+    },
+    {
+      "scenario": "outside_activity_without_approval",
+      "assignments": 16,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "The outside activity is assumed to fall within section 488."
+    }
+  ]
+}

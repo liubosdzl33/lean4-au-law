@@ -1,0 +1,140 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "c9226bf972bacd972fbab948a92f5238605d5e80ad72aa1e12c10ceeb6f75226",
+  "lean_sha256": "548d595c84dadaacde2d14e7209d119a933f0544a06bc4481430348294be9ea6",
+  "usage": {
+    "attempts": 11,
+    "missing_usage": 0,
+    "prompt_tokens": 4959,
+    "generated_tokens": 1980,
+    "model_elapsed_ms": 27491.26
+  },
+  "comparisons": [
+    {
+      "section": "482",
+      "status": "unreviewed",
+      "assumptions": "The amendment has been developed, adopted and submitted.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "482A",
+      "status": "unreviewed",
+      "assumptions": "The direction concerns bond banking. Authorised means given by the Treasurer.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "483",
+      "status": "unreviewed",
+      "assumptions": "The question is legal employment authority for a person working under a subsection (1) arrangement.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_person_performing_work_under_arrangement": true,
+            "is_authority_employing_person": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "484",
+      "status": "unreviewed",
+      "assumptions": "No contrary proof is established. Judicial notice is a consequence, not a prerequisite.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "imprint_of_authority_seal_present": true,
+            "judicial_notice_taken": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "485",
+      "status": "unreviewed",
+      "assumptions": "The question concerns the Public Sector Act classification, independently of the other classification.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_unit_of_public_administration": false,
+            "is_prescribed_entity_for_public_sector__688d7dbb": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "486",
+      "status": "unreviewed",
+      "assumptions": "The proposed power is an authority power. The role is a director or officer when true.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "487",
+      "status": "unreviewed",
+      "assumptions": "The proposed CEO appointment is otherwise made by the Governor in Council under the Act.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "488",
+      "status": "unreviewed",
+      "assumptions": "The question asks whether the activity requires board approval, without assuming approval was given.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "paid_employment_outside_duties": false,
+            "active_part_in_business_activities": true,
+            "management_of_corporation_carrying_on_business": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "paid_employment_outside_duties": true,
+            "active_part_in_business_activities": false,
+            "management_of_corporation_carrying_on_business": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "489",
+      "status": "unreviewed",
+      "assumptions": "The Governor in Council is the appointing authority.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "490",
+      "status": "unreviewed",
+      "assumptions": "The actor is the CEO, the power is under the Act, and the recipient is another officer.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

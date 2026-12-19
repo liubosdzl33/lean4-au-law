@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 210 reports, 1487 rows provide numeric counts. 163 reports record disagreements. 29 rows are explicitly unbound. 269 rows lack supported counts and 0 reports use an unsupported container.
+Across 211 reports, 1497 rows provide numeric counts. 164 reports record disagreements. 29 rows are explicitly unbound. 269 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 
@@ -98,6 +98,7 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [privacy_small_business_comparisons.json](privacy_small_business_comparisons.json) | 2 | 3 |
 | [privacy_transparency_comparisons.json](privacy_transparency_comparisons.json) | 3 | 8 |
 | [qld_account_comparisons.json](qld_account_comparisons.json) | 2 | 48 |
+| [qld_authority_administration_comparisons.json](qld_authority_administration_comparisons.json) | 4 | 5 |
 | [qld_bond_comparisons.json](qld_bond_comparisons.json) | 3 | 39 |
 | [qld_compensation_comparisons.json](qld_compensation_comparisons.json) | 1 | 1 |
 | [qld_deposit_comparisons.json](qld_deposit_comparisons.json) | 2 | 10 |

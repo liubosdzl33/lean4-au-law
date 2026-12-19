@@ -1,0 +1,830 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "482": "When does an administration budget amendment have effect?",
+      "482A": "When must the authority comply with a Treasurer's banking direction?",
+      "483": "When is a work arrangement employee employed by the authority?",
+      "484": "When is a document presumed properly sealed?",
+      "485": "When is the authority a prescribed entity under the Public Sector Act?",
+      "486": "To whom may the authority delegate its powers?",
+      "487": "When is a proposed chief executive appointment prohibited?",
+      "488": "When does outside paid employment require board approval?",
+      "489": "When may the Governor in Council appoint an acting chief executive?",
+      "490": "When may the chief executive delegate a power?"
+    }
+  },
+  "drafts": {
+    "482": {
+      "binding": {
+        "section": "482",
+        "text_sha256": "413080c24b1322595a27ef8c09f6305e3d472e58b1acae80d02f07898489641f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1284.06,
+            "prompt_sha256": "39f621f0fc044c5a0cc01765ff3df03fe3db8e99e8bda9cd0fac5d8083f9071c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 390,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 101,
+            "load_duration_ns": 134667045
+          },
+          "candidate": {
+            "name": "amendment_has_effect",
+            "meaning": "true means the amendment is approved by the Minister",
+            "inputs": [
+              "approved_by_minister"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved_by_minister",
+                  "value": true
+                },
+                {
+                  "input": "approved_by_minister",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10",
+            "limitations": [
+              "the timing of submission and approval is not modeled",
+              "the process of development and adoption is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1063.04,
+            "prompt_sha256": "fc43ae159cc7414a58ce37e67e83e91961f30328af50bd40535b7be75fe2bdd3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 540,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 87,
+            "load_duration_ns": 131504441
+          }
+        }
+      ],
+      "candidate": {
+        "name": "amendment_has_effect",
+        "meaning": "true means the amendment is approved by the Minister",
+        "inputs": [
+          "approved_by_minister"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "approved_by_minister",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "the timing of submission and approval is not modeled",
+          "the process of development and adoption is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "approved_by_minister"
+      },
+      "evidence": {
+        "start": 472,
+        "end": 542,
+        "sha256": "c9fe37094c4531a1aed56d07347f452faafbc4f65de72c67da02da1d1ccb14e8",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_amendment_has_effect (arg_approved_by_minister : Bool) : Bool :=\n  arg_approved_by_minister\ntheorem candidate_amendment_has_effect_has_true_case : candidate_amendment_has_effect true = true := by decide\ntheorem candidate_amendment_has_effect_has_false_case : candidate_amendment_has_effect false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "482A": {
+      "binding": {
+        "section": "482A",
+        "text_sha256": "44ea9fad69470eb10299edd1ab8369ae724e754a16832b036644e1bbce047eb4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2765.65,
+            "prompt_sha256": "1dc506a67885c9c6f42bf9780c884e91e04247e78481dddd8debb491dd031f16",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 486,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 131697324
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_comply_with_treasurer_direction",
+        "meaning": "true means the authority is required to follow the Treasurer's direction as per the law",
+        "inputs": [
+          "direction_given",
+          "direction_consistent",
+          "direction_authorised"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "direction_given",
+              "value": true
+            },
+            {
+              "input": "direction_consistent",
+              "value": true
+            },
+            {
+              "input": "direction_authorised",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L13",
+        "limitations": [
+          "the specific content of the direction is not modeled",
+          "the legal consequences of non-compliance are not modeled",
+          "the process for giving the direction is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "direction_given"
+          },
+          {
+            "var": "direction_consistent"
+          },
+          {
+            "var": "direction_authorised"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 183,
+        "end": 798,
+        "sha256": "019c9a1d4bcdcd1adb3bfbb0210a592bca89a7318312a535106c0fe17707df77",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_comply_with_treasurer_direction (arg_direction_given arg_direction_consistent arg_direction_authorised : Bool) : Bool :=\n  (arg_direction_given && arg_direction_consistent && arg_direction_authorised)\ntheorem candidate_must_comply_with_treasurer_direction_has_true_case : candidate_must_comply_with_treasurer_direction true true true = true := by decide\ntheorem candidate_must_comply_with_treasurer_direction_has_false_case : candidate_must_comply_with_treasurer_direction false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "483": {
+      "binding": {
+        "section": "483",
+        "text_sha256": "3ac752a9a5a473da1bc088cfc3f6b5adb242fb15ecbc9a455cc8fd8e1c4c930c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2266.94,
+            "prompt_sha256": "228985c38f599a8d4d07517bf8879d01c0f02647b5ef59f7b2462c0c82f85b01",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 759,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 133536666
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_employee_of_authority",
+        "meaning": "true means the person is employed by the authority",
+        "inputs": [
+          "is_person_performing_work_under_arrangement",
+          "is_authority_employing_person"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_person_performing_work_under_arrangement",
+              "value": true
+            },
+            {
+              "input": "is_authority_employing_person",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L20",
+        "limitations": [
+          "does_not_model_employment_status_of_employing_office",
+          "does_not_model_employment_status_of_other_government_entity",
+          "does_not_model_definition_of_work_performance_arrangement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_person_performing_work_under_arrangement"
+          },
+          {
+            "var": "is_authority_employing_person"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1174,
+        "end": 1232,
+        "sha256": "59dd95156c89ef5f0c99eafa97cd3bad834d5de74d0a280d25a7e1e0a6014d40",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_employee_of_authority (arg_is_person_performing_work_under_arrangement arg_is_authority_employing_person : Bool) : Bool :=\n  (arg_is_person_performing_work_under_arrangement && arg_is_authority_employing_person)\ntheorem candidate_is_employee_of_authority_has_true_case : candidate_is_employee_of_authority true true = true := by decide\ntheorem candidate_is_employee_of_authority_has_false_case : candidate_is_employee_of_authority false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "484": {
+      "binding": {
+        "section": "484",
+        "text_sha256": "3b4f60bd37c12a9b95790192d36dd911e9427d0e0f65ca89f88d596ca34fd424"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2250.72,
+            "prompt_sha256": "c7407329eb3f111ae689f3db39dd9804249aff6c9726d9a3031d2a539871b4c4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 318,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 133364952
+          }
+        }
+      ],
+      "candidate": {
+        "name": "document_presumed_properly_sealed",
+        "meaning": "true means the document is presumed to have been properly sealed",
+        "inputs": [
+          "imprint_of_authority_seal_present",
+          "judicial_notice_taken"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "imprint_of_authority_seal_present",
+              "value": true
+            },
+            {
+              "input": "judicial_notice_taken",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L2",
+        "limitations": [
+          "the contrary is proved",
+          "the authority’s seal is not clearly identifiable",
+          "the document is not a legal document requiring sealing"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "imprint_of_authority_seal_present"
+          },
+          {
+            "var": "judicial_notice_taken"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 14,
+        "end": 235,
+        "sha256": "c58ae3cf59adc3ea251324f81760625dc6053181e054a201ca7ea5d1fafcc629",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_document_presumed_properly_sealed (arg_imprint_of_authority_seal_present arg_judicial_notice_taken : Bool) : Bool :=\n  (arg_imprint_of_authority_seal_present && arg_judicial_notice_taken)\ntheorem candidate_document_presumed_properly_sealed_has_true_case : candidate_document_presumed_properly_sealed true true = true := by decide\ntheorem candidate_document_presumed_properly_sealed_has_false_case : candidate_document_presumed_properly_sealed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "485": {
+      "binding": {
+        "section": "485",
+        "text_sha256": "9f913ad6f9d2bdf126a86b48294b183b71077b56a0005c992519cc6e0971e16d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2880.79,
+            "prompt_sha256": "de122f735132374c648c3f7eddf48ca0e721fd8cdb75d9297bd308b6ae6bf15b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 352,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 228,
+            "load_duration_ns": 139702330
+          },
+          "input_renames": {
+            "is_prescribed_entity_for_public_sector_act_2022_section_25_definition_prescribed_entity_paragraph_c": "is_prescribed_entity_for_public_sector__688d7dbb"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_authority_prescribed_entity",
+        "meaning": "true means the authority is a prescribed entity for the Public Sector Act 2022, section 25, definition prescribed entity, paragraph (c).",
+        "inputs": [
+          "is_unit_of_public_administration",
+          "is_prescribed_entity_for_public_sector__688d7dbb"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_unit_of_public_administration",
+              "value": true
+            },
+            {
+              "input": "is_prescribed_entity_for_public_sector__688d7dbb",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "the definition of 'unit of public administration' under the Crime and Corruption Act 2001 is not modeled",
+          "the criteria for being a 'prescribed entity' under the Public Sector Act 2022 are not fully modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_unit_of_public_administration"
+          },
+          {
+            "var": "is_prescribed_entity_for_public_sector__688d7dbb"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 188,
+        "end": 260,
+        "sha256": "68d946ccb9440bda7b54946b41d69dfc9753444e3f61cc52c0537998124fe476",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_authority_prescribed_entity (arg_is_unit_of_public_administration arg_is_prescribed_entity_for_public_sector__688d7dbb : Bool) : Bool :=\n  (arg_is_unit_of_public_administration && arg_is_prescribed_entity_for_public_sector__688d7dbb)\ntheorem candidate_is_authority_prescribed_entity_has_true_case : candidate_is_authority_prescribed_entity true true = true := by decide\ntheorem candidate_is_authority_prescribed_entity_has_false_case : candidate_is_authority_prescribed_entity false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "486": {
+      "binding": {
+        "section": "486",
+        "text_sha256": "b2f20e45094cb19cb9e6507e53a5a9e5e1b405ba6e296e0382eb8d786ef1298b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2234.24,
+            "prompt_sha256": "0e379154a008d6f7cb40a0ce7dcaad9b0df5b69cfb9324e9758dfdf7d3e1cfc5",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 302,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 171,
+            "load_duration_ns": 131632891
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_delegate_to_director_or_officer",
+        "meaning": "true means the authority is permitted to delegate its powers to a director or an officer of the authority",
+        "inputs": [
+          "delegation_allowed",
+          "director_or_officer"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "delegation_allowed",
+              "value": true
+            },
+            {
+              "input": "director_or_officer",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "does not model the specific conditions under which delegation is permitted or prohibited",
+          "does not model the scope of the authority's powers",
+          "does not model the consequences of delegation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "delegation_allowed"
+          },
+          {
+            "var": "director_or_officer"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 20,
+        "end": 131,
+        "sha256": "9975354f51b0ff00da36200a14728333754a128fe5ccd4e363e3e128ab94e0cc",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_delegate_to_director_or_officer (arg_delegation_allowed arg_director_or_officer : Bool) : Bool :=\n  (arg_delegation_allowed && arg_director_or_officer)\ntheorem candidate_can_delegate_to_director_or_officer_has_true_case : candidate_can_delegate_to_director_or_officer true true = true := by decide\ntheorem candidate_can_delegate_to_director_or_officer_has_false_case : candidate_can_delegate_to_director_or_officer false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "487": {
+      "binding": {
+        "section": "487",
+        "text_sha256": "7a006315dcd147befd3c7641f7f6ad56d0ab973da6f1286abae56377c0e834a0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2399.42,
+            "prompt_sha256": "656c18fe3552c332798afd102a9be98451e38f7106ca89ec0160cb76e0f91647",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 577,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 163,
+            "load_duration_ns": 132888773
+          }
+        }
+      ],
+      "candidate": {
+        "name": "proposed_ceo_appointment_prohibited",
+        "meaning": "true means the appointment of a director as chief executive officer is not allowed",
+        "inputs": [
+          "director_appointed",
+          "ceo_appointment"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "director_appointed",
+              "value": true
+            },
+            {
+              "input": "ceo_appointment",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L8",
+        "limitations": [
+          "does not model the legal process of appointment",
+          "does not model the role of the Governor in Council",
+          "does not model the conditions for remuneration"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "director_appointed"
+          },
+          {
+            "var": "ceo_appointment"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 125,
+        "end": 437,
+        "sha256": "8029734a518ce6b95fcdb0a44de6e69cb27fa3c82473c368efc74209e42a80c3",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_proposed_ceo_appointment_prohibited (arg_director_appointed arg_ceo_appointment : Bool) : Bool :=\n  (arg_director_appointed && arg_ceo_appointment)\ntheorem candidate_proposed_ceo_appointment_prohibited_has_true_case : candidate_proposed_ceo_appointment_prohibited true true = true := by decide\ntheorem candidate_proposed_ceo_appointment_prohibited_has_false_case : candidate_proposed_ceo_appointment_prohibited false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "488": {
+      "binding": {
+        "section": "488",
+        "text_sha256": "240baed76794ff7dd80a5be3660c30219ee8834dddaadfcd4f2ab805666e50ef"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4022.56,
+            "prompt_sha256": "0dc74049a7295ddcb63d729b2ee359bcd73120b02ed0dd8ed433316fddd0418b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 366,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 249,
+            "load_duration_ns": 134760004
+          }
+        }
+      ],
+      "candidate": {
+        "name": "requires_board_approval_for_paid_employment",
+        "meaning": "true means the chief executive officer is engaged in paid employment outside the duties of the office or actively taking part in the activities of a business or managing a corporation carrying on business",
+        "inputs": [
+          "paid_employment_outside_duties",
+          "active_part_in_business_activities",
+          "management_of_corporation_carrying_on_business"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "paid_employment_outside_duties",
+              "value": true
+            },
+            {
+              "input": "active_part_in_business_activities",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "management_of_corporation_carrying_on_business",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L5, L7, L8",
+        "limitations": [
+          "does not model the nature or extent of the employment or business activities",
+          "does not model the board’s approval process or its conditions",
+          "does not model the consequences of not obtaining approval"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "paid_employment_outside_duties"
+              },
+              {
+                "var": "active_part_in_business_activities"
+              }
+            ]
+          },
+          {
+            "var": "management_of_corporation_carrying_on_business"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 468,
+        "sha256": "240baed76794ff7dd80a5be3660c30219ee8834dddaadfcd4f2ab805666e50ef",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L5",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_requires_board_approval_for_paid_employment (arg_paid_employment_outside_duties arg_active_part_in_business_activities arg_management_of_corporation_carrying_on_business : Bool) : Bool :=\n  ((arg_paid_employment_outside_duties && arg_active_part_in_business_activities) || arg_management_of_corporation_carrying_on_business)\ntheorem candidate_requires_board_approval_for_paid_employment_has_true_case : candidate_requires_board_approval_for_paid_employment false false true = true := by decide\ntheorem candidate_requires_board_approval_for_paid_employment_has_false_case : candidate_requires_board_approval_for_paid_employment false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "489": {
+      "binding": {
+        "section": "489",
+        "text_sha256": "f7527564b0017801614f26d171e2a1785f1391b47a0b7c5f8bea8ebfe12d2031"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4031.83,
+            "prompt_sha256": "eb2591177b127dc016d0748b1a9e760adaeb5e7fa6fb561786feb96114e70136",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 387,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 275,
+            "load_duration_ns": 130116664
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_appoint_acting_ceo",
+        "meaning": "true means the Governor in Council has the authority to appoint an acting chief executive officer under the conditions specified in the subsection.",
+        "inputs": [
+          "eligible_for_appointment",
+          "vacancy_exists",
+          "absent_from_duty",
+          "cannot_perform_duties"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "eligible_for_appointment",
+              "value": true
+            },
+            {
+              "input": "vacancy_exists",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "eligible_for_appointment",
+              "value": true
+            },
+            {
+              "input": "absent_from_duty",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "eligible_for_appointment",
+              "value": true
+            },
+            {
+              "input": "cannot_perform_duties",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L5, L6, L7, L8",
+        "limitations": [
+          "The subsection does not specify the duration of the acting appointment.",
+          "It does not define 'eligible for appointment' beyond the general eligibility criteria.",
+          "It does not clarify the process for determining absence from duty or inability to perform duties."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "eligible_for_appointment"
+              },
+              {
+                "var": "vacancy_exists"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "eligible_for_appointment"
+              },
+              {
+                "var": "absent_from_duty"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "eligible_for_appointment"
+              },
+              {
+                "var": "cannot_perform_duties"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 42,
+        "end": 529,
+        "sha256": "1ff41d49cb607d5e53a48b0066fa17ea6d1cf3ac503218d5fe01b4afe05eed16",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L5",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_appoint_acting_ceo (arg_eligible_for_appointment arg_vacancy_exists arg_absent_from_duty arg_cannot_perform_duties : Bool) : Bool :=\n  ((arg_eligible_for_appointment && arg_vacancy_exists) || (arg_eligible_for_appointment && arg_absent_from_duty) || (arg_eligible_for_appointment && arg_cannot_perform_duties))\ntheorem candidate_can_appoint_acting_ceo_has_true_case : candidate_can_appoint_acting_ceo true false false true = true := by decide\ntheorem candidate_can_appoint_acting_ceo_has_false_case : candidate_can_appoint_acting_ceo false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "490": {
+      "binding": {
+        "section": "490",
+        "text_sha256": "ebe2a06d4e41e545915b05303e84523eb1789a60dc6584814743ce38d47b6428"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2292.01,
+            "prompt_sha256": "1a254836326902d9ae6be059e7647cacbb50731001c5b6f7e345ce0f2965bd5b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 482,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 127425338
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_delegate_power",
+        "meaning": "true means the chief executive officer is authorized to transfer their powers under the Act to another officer",
+        "inputs": [
+          "is_chief_executive_officer",
+          "is_appropriately_qualified"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_chief_executive_officer",
+              "value": true
+            },
+            {
+              "input": "is_appropriately_qualified",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L11",
+        "limitations": [
+          "does not model the specific qualifications required for delegation",
+          "does not model the requirement for the officer to be 'appropriately qualified' as defined",
+          "does not model the context of the Act or the authority's structure"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_chief_executive_officer"
+          },
+          {
+            "var": "is_appropriately_qualified"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 49,
+        "end": 760,
+        "sha256": "c2cc6642bee2bda64a947b3819792460beb918a1ef2ba0d231a56995e436af63",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_delegate_power (arg_is_chief_executive_officer arg_is_appropriately_qualified : Bool) : Bool :=\n  (arg_is_chief_executive_officer && arg_is_appropriately_qualified)\ntheorem candidate_can_delegate_power_has_true_case : candidate_can_delegate_power true true = true := by decide\ntheorem candidate_can_delegate_power_has_false_case : candidate_can_delegate_power false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

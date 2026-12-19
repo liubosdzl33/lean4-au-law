@@ -39,3 +39,11 @@ intentional overlaps and the limits of the supplied findings. Reproduce it
 with `python3 -m tools.check_qld_governance_conflicts --check --verify-lean`
 after building Lean. The [draft comparisons](../reports/qld_governance_comparisons.json)
 measure candidate differences separately from legislative interactions.
+
+The [authority administration interaction report](../reports/qld_authority_administration_conflicts.json)
+checks selected budget, seal, appointment, direction and outside-activity
+rules in the Queensland tenancy Act. A valid direction and a failure to
+comply can coexist. The report records this expected overlap separately
+from the [local draft comparisons](../reports/qld_authority_administration_comparisons.json).
+Run `python3 -m tools.check_qld_authority_administration_conflicts --check --verify-lean`
+after building Lean to reproduce the configured checks.

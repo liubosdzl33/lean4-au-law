@@ -710,5 +710,13 @@
     "model_path": "LeanAuLaw/Queensland/AuthorityGovernance.lean",
     "label": "Authority and board governance",
     "short_label": "Governance"
+  },
+  {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_pins": "data/qld_authority_administration_source.json",
+    "model_path": "LeanAuLaw/Queensland/AuthorityAdministration.lean",
+    "label": "Authority finances and administration",
+    "short_label": "Administration"
   }
 ]

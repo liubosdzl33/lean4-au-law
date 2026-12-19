@@ -697,6 +697,18 @@ _governance["headings"].update({
 _governance_sections = [str(n) for n in range(465, 481)]
 _governance["pairs"].extend(zip(_governance_sections, _governance_sections[1:]))
 
+_governance["headings"].update({
+    "481": "Authority is statutory body for Statutory Bodies Financial",
+    "482": "Administration budget", "482A": "Banking arrangements for rental bond account",
+    "483": "Authority may enter into work performance arrangements", "484": "Seal",
+    "485": "Application of certain Acts", "486": "Delegation",
+    "487": "Chief executive officer", "488": "Chief executive officer not to engage in other paid",
+    "489": "Acting chief executive officer", "490": "Delegation by chief executive officer",
+    "491": "Establishment of employing office",
+})
+_financial_sections = ["480", "481", "482", "482A", *map(str, range(483, 492))]
+_governance["pairs"].extend(zip(_financial_sections, _financial_sections[1:]))
+
 
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
@@ -770,7 +782,7 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "396AA": "requiring", "396B": "after", "396C": "after", "406": "not",
                         "416": "to", "417": "includes", "421": "for", "428": "of",
                         "429": "or", "430": "rental", "433": "a", "439": "identity",
-                        "454": "serious", "455": "from", "457B": "ch"})
+                        "454": "serious", "455": "from", "457B": "ch", "481": "Financial"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

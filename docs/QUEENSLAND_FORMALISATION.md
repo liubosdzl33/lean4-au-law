@@ -803,3 +803,37 @@ python3 -m tools.check_qld_governance_conflicts --check --verify-lean
 
 Omit `--check` from the draft command to generate missing drafts using the
 shared local model lock. The stored drafts remain unapproved.
+
+## Authority finances and administration
+
+[AuthorityAdministration.lean](../LeanAuLaw/Queensland/AuthorityAdministration.lean)
+covers selected rules in sections 480–490 of the pinned 17 August 2026
+reprint. It separates budget submission from ministerial approval, banking
+directions from compliance, work arrangements from employment, and seal
+presumptions from contrary proof. It also models delegation, executive
+appointments, outside activities and acting appointments. The
+[section pins](../data/qld_authority_administration_source.json) bind these
+screens to the official PDF. External statutory classifications, eligibility,
+calendar durations and appropriate qualifications remain supplied findings.
+
+Ten local Qwen3 8B drafts took 11 attempts, using 4,959 prompt tokens and
+1,980 generated tokens, with 27.49 seconds of model-call time. The
+[restricted comparisons](../reports/qld_authority_administration_comparisons.json)
+found five differences in 56 hypothetical assignments. These concern
+employment under an arrangement, the seal presumption, statutory
+classification and outside activity. Some assignments vary facts fixed by
+the Act to test extra draft conditions. Draft disagreements remain unapproved
+and do not establish conflicts in legislation.
+
+The [interaction report](../reports/qld_authority_administration_conflicts.json)
+checks five scenarios across 46 assignments. A valid direction can coexist
+with noncompliance, which is an expected overlap. The other configured
+effects are disjoint. These checks do not establish the absence of other
+conflicts or decide the legal consequence of every procedural breach.
+
+```sh
+python3 -m tools.verify_qld_authority_administration
+python3 tools/draft_queensland.py --source tenancies --authority-administration --check
+python3 -m tools.compare_queensland_authority_administration --check --verify-lean
+python3 -m tools.check_qld_authority_administration_conflicts --check --verify-lean
+```

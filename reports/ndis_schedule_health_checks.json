@@ -1,0 +1,16 @@
+{
+  "model_sha256": "305b7de20e02e1b9b8b37a8e2d793aa5530965591ebedb83ade27e0f26635ee4",
+  "pins_sha256": "871648dfbc23d098dd584dcdace86a0fcb30d44c05c3198288a2da5aa4fa06df",
+  "cases_sha256": "bd515a130b36647b38b8f1f26158e5ba8ceaf7a3e1742a2488aae7908e9846a5",
+  "counts": {
+    "consideration72": 8,
+    "fundingLimit71": 4,
+    "exclusion75c": 8,
+    "duty73": 1,
+    "description74": 512,
+    "exclusion75": 512,
+    "healthScreen": 512
+  },
+  "total": 1557,
+  "limits": "Selected Schedule 1 health screens use supplied clinical and legal findings. An overlap requires review. No final NDIS entitlement or other-system duty is inferred."
+}

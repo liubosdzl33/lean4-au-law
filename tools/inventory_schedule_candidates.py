@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import posixpath
 import re
+import subprocess
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
@@ -17,6 +18,7 @@ from tools.run_segment_campaign import DEFAULT_INBOX, DEFAULT_MANIFEST, discover
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "reports/commonwealth_schedule_candidates.json"
 HEADING = re.compile(r"^Schedule(?:\s+(\d+[A-Z]*))?(?:\s*[—–-]\s*.+)?$", re.I)
+PDF_HEADING = re.compile(r"^\s*Schedule\s+(\d+[A-Z]*)\b(?:\s+|\s*[—–-]\s*)(.*)$", re.I)
 
 
 def spine_documents(payload):
@@ -59,7 +61,15 @@ def extract(payload):
                 paragraphs = paragraphs[repeated:]
                 repeated = 0
             elif repeated is None and any(role.startswith("TOC") for role, _ in paragraphs):
-                finish("document_boundary_unresolved")
+                last_toc = max(i for i, (role, _) in enumerate(paragraphs) if role.startswith("TOC"))
+                paragraphs = paragraphs[last_toc + 1:]
+                first_role = paragraphs[0][0] if paragraphs else ""
+                if first_role == "ActHead1":
+                    finish("next_document_top_level_heading")
+                elif first_role.startswith("ENotesHeading"):
+                    finish("next_document_endnotes")
+                else:
+                    finish("document_boundary_unresolved")
         for index, (role, text) in enumerate(paragraphs):
             if current is not None and index == repeated and text == current["heading"]:
                 current["heading_occurrences"] += 1
@@ -81,6 +91,47 @@ def extract(payload):
 def canonical_digest(value):
     data = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     return sha256(data).hexdigest()
+
+
+def pdf_pages(payload):
+    result = subprocess.run(["pdftotext", "-layout", "-", "-"], input=payload,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+    pages = result.stdout.decode("utf-8").split("\f")
+    return pages[:-1] if pages and not pages[-1].strip() else pages
+
+
+def extract_pdf_pages(pages):
+    """Find layout candidates, retaining page furniture for source review."""
+    lines = [(page, line) for page, content in enumerate(pages, 1) for line in content.splitlines()]
+    headings = []
+    for i, (page, line) in enumerate(lines):
+        match = PDF_HEADING.match(line)
+        if not match or re.match(r"(?:to|of|in|under)\b", match[2].strip(), re.I):
+            continue
+        # Table-of-contents entries commonly end with a right-aligned page
+        # number on the heading or the next wrapped line.
+        nearby = [line]
+        for next_page, following in lines[i + 1:i + 3]:
+            if next_page == page and following.strip():
+                nearby.append(following)
+            else:
+                break
+        if any(re.search(r"\s{3,}\d+\s*$", part) for part in nearby):
+            continue
+        headings.append((i, page, match[1].upper(), line.strip()))
+    candidates = []
+    for pos, (start, page, label, heading) in enumerate(headings):
+        end = headings[pos + 1][0] if pos + 1 < len(headings) else len(lines)
+        boundary = "next_pdf_heading" if pos + 1 < len(headings) else "end_of_pdf"
+        for i in range(start + 1, end):
+            if re.fullmatch(r"\s*Endnotes\s*", lines[i][1], re.I):
+                end, boundary = i, "pdf_endnotes"
+                break
+        body = [dict(role="pdf_layout_line", page=p, text=line) for p, line in lines[start + 1:end]]
+        candidates.append(dict(label=label, heading=heading, heading_occurrences=1,
+                               start_page=page, end_page=lines[end - 1][0] if end > start else page,
+                               paragraphs=body, end_boundary=boundary))
+    return candidates
 
 
 def schedule_segments(source, candidate, max_chars):
@@ -106,13 +157,15 @@ def build(selected=None, extract_dir=None, max_chars=6000):
     for source in sorted(sources, key=lambda s: (s["key"], s["version_id"])):
         row = dict(key=source["key"], version=source["version_id"], source_sha256=source["sha256"],
                    format=source["format"], candidates=[])
-        if source["format"] != "epub":
-            row["status"] = "pdf_not_scanned"
-        else:
+        if source["format"] in ("epub", "pdf"):
             payload = fetch_payload(source)
             if sha256(payload).hexdigest() != source["sha256"]:
                 raise ValueError("source hash differs: " + source["key"])
-            candidates = extract(payload)
+            if source["format"] == "pdf":
+                row["extraction"] = "pdf-layout-v1"
+                candidates = extract_pdf_pages(pdf_pages(payload))
+            else:
+                candidates = extract(payload)
             row["status"] = "candidate_headings_found" if candidates else "no_candidate_heading"
             labels = set()
             for index, candidate in enumerate(candidates):
@@ -121,10 +174,13 @@ def build(selected=None, extract_dir=None, max_chars=6000):
                     raise ValueError("duplicate schedule label: " + source["key"] + " " + label)
                 labels.add(label)
                 digest = canonical_digest(candidate)
-                row["candidates"].append(dict(label=label, heading=candidate["heading"],
+                entry = dict(label=label, heading=candidate["heading"],
                     paragraphs=len(candidate["paragraphs"]), sha256=digest,
                     heading_occurrences=candidate["heading_occurrences"],
-                    end_boundary=candidate["end_boundary"]))
+                    end_boundary=candidate["end_boundary"])
+                if source["format"] == "pdf":
+                    entry.update(start_page=candidate["start_page"], end_page=candidate["end_page"])
+                row["candidates"].append(entry)
                 if extract_dir:
                     for component in (source["key"], source["version_id"], label):
                         if not re.fullmatch(r"[A-Za-z0-9_-]+", component):
@@ -136,10 +192,12 @@ def build(selected=None, extract_dir=None, max_chars=6000):
                         segment_version="schedule-candidate-v1", max_chars=max_chars,
                         segments=schedule_segments(source, candidate, max_chars),
                         **candidate), ensure_ascii=False, indent=2) + "\n")
+        else:
+            raise ValueError("unsupported source format: " + source["format"])
         rows.append(row)
-    return dict(sources=rows, limits="EPUB ActHead1 schedule candidates and paragraph text only. "
-                "No detected heading does not prove absence of schedules. Tables, images, other "
-                "heading styles and PDF sources require separate review. Candidate hashes include "
+    return dict(sources=rows, limits="EPUB ActHead1 and PDF layout schedule candidates only. "
+                "No detected heading does not prove absence of schedules. Tables, images, page furniture, "
+                "other heading styles and boundaries require separate review. Candidate hashes include "
                 "paragraph roles and boundary metadata. No legal rules are certified.")
 
 

@@ -1,0 +1,431 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "consideration": {
+      "binding": {
+        "source_key": "ndis-supports-for-participants-rules-2013",
+        "version_id": "F2025C00323",
+        "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+        "provision_key": "pdf-layout-v1:7.2:e4e91a3686472a3eae130b3e67ee9478d3024b4957a28487bed4cb66319e0a9c",
+        "section": "7.2",
+        "focus": "",
+        "start": 0,
+        "end": 215,
+        "excerpt_sha256": "e4e91a3686472a3eae130b3e67ee9478d3024b4957a28487bed4cb66319e0a9c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_compliance_with_7_2",
+            "meaning": "true means the CEO has decided the support is more appropriately provided or funded by the NDIS or another service system, and the Schedule considerations have been taken into account.",
+            "inputs": [
+              "ceo_deciding_comparison",
+              "considerations_taken"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "ceo_deciding_comparison",
+                  "value": true
+                },
+                {
+                  "input": "considerations_taken",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the specific considerations listed in the Schedule.",
+              "Does not model the content of the support or the service system being considered."
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2449.96,
+            "prompt_sha256": "cd63111a8f9b6b852d9ad26867260368c311cd963bff9c941a74bd5faac7ee35",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 388,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 126486948,
+            "input_vocabulary": [
+              "ceo_deciding_comparison",
+              "considerations_taken"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "ceo_deciding_comparison"
+                },
+                {
+                  "var": "considerations_taken"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 215,
+              "sha256": "e4e91a3686472a3eae130b3e67ee9478d3024b4957a28487bed4cb66319e0a9c",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "ceo_deciding_comparison": false,
+                  "considerations_taken": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "ceo_deciding_comparison": false,
+                  "considerations_taken": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "screen_compliance_with_7_2",
+            "meaning": "true means the CEO is deciding whether the support is more appropriately provided or funded by the NDIS or another service system, and the Schedule considerations have been taken into account.",
+            "inputs": [
+              "ceo_deciding_comparison",
+              "considerations_taken"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "ceo_deciding_comparison",
+                  "value": true
+                },
+                {
+                  "input": "considerations_taken",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the specific considerations listed in the Schedule.",
+              "Does not model the content of the support or the service system being considered."
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1584.3,
+            "prompt_sha256": "0be05ed439146fecc5937a7c13a0ea8b717fd31d57664de637f22742de258b52",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 612,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 148,
+            "load_duration_ns": 126268555,
+            "input_vocabulary": [
+              "ceo_deciding_comparison",
+              "considerations_taken"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "ceo_deciding_comparison"
+                },
+                {
+                  "var": "considerations_taken"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 215,
+              "sha256": "e4e91a3686472a3eae130b3e67ee9478d3024b4957a28487bed4cb66319e0a9c",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "ceo_deciding_comparison": false,
+                  "considerations_taken": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "ceo_deciding_comparison": false,
+                  "considerations_taken": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "health_responsibility": {
+      "binding": {
+        "source_key": "ndis-supports-for-participants-rules-2013",
+        "version_id": "F2025C00323",
+        "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+        "provision_key": "pdf-layout-v1:7.4:b5fb038921870cac2636f54f46f77cf36629eb57fa84a6f7ad24bb6f4f9d5c9e",
+        "section": "7.4",
+        "focus": "",
+        "start": 0,
+        "end": 514,
+        "excerpt_sha256": "b5fb038921870cac2636f54f46f77cf36629eb57fa84a6f7ad24bb6f4f9d5c9e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_7_4_positive_health_responsibility",
+            "meaning": "true means the support relates to the person's ongoing functional impairment and enables activities of daily living",
+            "inputs": [
+              "related_ongoing_impairment",
+              "enables_daily_living"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "related_ongoing_impairment",
+                  "value": true
+                },
+                {
+                  "input": "enables_daily_living",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the requirement for clinically trained or qualified health practitioners",
+              "does not model the requirement for supports to be integrally linked to community living and participation in education and employment"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2278.58,
+            "prompt_sha256": "1df31ecfa8f8ceb3d813ea6b2be0f40098b90e035805c19d34005ed629417389",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 438,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 141131348,
+            "input_vocabulary": [
+              "related_ongoing_impairment",
+              "enables_daily_living"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "related_ongoing_impairment"
+                },
+                {
+                  "var": "enables_daily_living"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 282,
+              "sha256": "50e6da1aea873469125e428811a4a05743daf3253cfe7481636a8f76e74a8b13",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "health_time_limited": {
+      "binding": {
+        "source_key": "ndis-supports-for-participants-rules-2013",
+        "version_id": "F2025C00323",
+        "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+        "provision_key": "pdf-layout-v1:7.5:c6deb05547e563ce0fee42d250447336cc9aa28bf34d73aeb27408e1c2eb6784",
+        "section": "7.5",
+        "focus": "",
+        "start": 0,
+        "end": 1404,
+        "excerpt_sha256": "c6deb05547e563ce0fee42d250447336cc9aa28bf34d73aeb27408e1c2eb6784"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "exclusion_for_time_limited_goal_oriented_services",
+            "meaning": "true means the service is time-limited, goal-oriented, and meets the condition in (c)(i) or (c)(ii)",
+            "inputs": [
+              "time_limited_goal_oriented",
+              "predominant_health_treatment",
+              "post_event_functional_aim"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "time_limited_goal_oriented",
+                  "value": true
+                },
+                {
+                  "input": "predominant_health_treatment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "time_limited_goal_oriented",
+                  "value": true
+                },
+                {
+                  "input": "post_event_functional_aim",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11",
+            "limitations": [
+              "does not model the distinction between health treatment and disability-related support",
+              "does not model the intent of the NDIS in funding or excluding services"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2815.51,
+            "prompt_sha256": "00f7fa4702a1f011f652b486376847c78e4b6dc19e0c63e57beda62dc5d6cc62",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 691,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 125167457,
+            "input_vocabulary": [
+              "time_limited_goal_oriented",
+              "predominant_health_treatment",
+              "post_event_functional_aim"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "candidate": {
+            "name": "exclusion_for_time_limited_services",
+            "meaning": "true means the service is time-limited, goal-oriented, and meets the condition in (c)(i) or (c)(ii)",
+            "inputs": [
+              "time_limited_goal_oriented",
+              "predominant_health_treatment",
+              "post_event_functional_aim"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "time_limited_goal_oriented",
+                  "value": true
+                },
+                {
+                  "input": "predominant_health_treatment",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "time_limited_goal_oriented",
+                  "value": true
+                },
+                {
+                  "input": "post_event_functional_aim",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11",
+            "limitations": [
+              "does not model the distinction between health treatment and disability-related support",
+              "does not model the intent of the NDIS in funding or excluding services"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3626.44,
+            "prompt_sha256": "8b3a007d49471e4d28671818f3972fb8011df339993dd9b8a4f8c000b24730a2",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 906,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 126338155,
+            "input_vocabulary": [
+              "time_limited_goal_oriented",
+              "predominant_health_treatment",
+              "post_event_functional_aim"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "time_limited_goal_oriented"
+                    },
+                    {
+                      "var": "predominant_health_treatment"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "time_limited_goal_oriented"
+                    },
+                    {
+                      "var": "post_event_functional_aim"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 609,
+              "end": 828,
+              "sha256": "cbcab7c838732391a5d061a4f231bf3f791c1c3ebbbeb3dcc92f766c0b9c0704",
+              "truth_table_rows": 8,
+              "true_rows": 3,
+              "line_ids": [
+                "L9",
+                "L10",
+                "L11"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

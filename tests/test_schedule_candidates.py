@@ -35,6 +35,23 @@ class ScheduleCandidateTests(unittest.TestCase):
         self.assertEqual(rows[0]["end_boundary"], "document_boundary_unresolved")
         self.assertEqual(len(rows[0]["paragraphs"]), 1)
 
+    def test_next_document_resolves_boundary_after_toc(self):
+        for role, boundary in (("ActHead1", "next_document_top_level_heading"),
+                               ("ENotesHeading1", "next_document_endnotes")):
+            rows = self.extract(document(("ActHead1", "Schedule 1 — Example"), ("body", "First")),
+                                document(("TOC1", "Other"), (role, "Next")))
+            self.assertEqual(rows[0]["end_boundary"], boundary)
+            self.assertEqual(len(rows[0]["paragraphs"]), 1)
+
+    def test_pdf_layout_excludes_toc_and_keeps_page_locations(self):
+        pages = ["Schedule 1 Example\n                     14\nEndnotes             21",
+                 "Schedule 1 Example\n7.1  First line\n", "continued\nEndnotes\nOther text"]
+        rows = schedules.extract_pdf_pages(pages)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["start_page"], rows[0]["end_page"], rows[0]["end_boundary"]),
+                         (2, 3, "pdf_endnotes"))
+        self.assertIn("continued", [p["text"] for p in rows[0]["paragraphs"]])
+
     def test_distinct_schedules(self):
         rows = self.extract(document(("ActHead1", "Schedule 1A — First"), ("body", "One"),
                                      ("ActHead1", "Schedule 2 — Second"), ("body", "Two")))

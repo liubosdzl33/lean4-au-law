@@ -54,6 +54,10 @@ and test their interaction with the age ground in section 23B.
 The [minor-consent checks](marriage_consent_checks.json) cover selected
 sections 13–14 and Schedule 1, including the separate section 48 saving.
 
+The [NDIS Schedule 1 health checks](ndis_schedule_health_checks.json) flag
+overlapping positive and exclusion findings for review. They do not determine
+funding entitlement or impose duties on another service system.
+
 
 
 

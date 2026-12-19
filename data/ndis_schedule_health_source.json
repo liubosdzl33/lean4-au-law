@@ -1,0 +1,40 @@
+{
+  "source_key": "ndis-supports-for-participants-rules-2013",
+  "version_id": "F2025C00323",
+  "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+  "source_url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
+  "model_path": "LeanAuLaw/Commonwealth/NDISScheduleHealth.lean",
+  "extractor": "pdf-layout-v1",
+  "provisions": {
+    "7.1": {
+      "provision_key": "pdf-layout-v1:7.1:5513851b0cdd6161c78d96dc01dc0c1c9733bf79ba42504d8f4a1bbf75d42404",
+      "text_sha256": "5513851b0cdd6161c78d96dc01dc0c1c9733bf79ba42504d8f4a1bbf75d42404",
+      "start_page": 14,
+      "end_page": 14
+    },
+    "7.2": {
+      "provision_key": "pdf-layout-v1:7.2:e4e91a3686472a3eae130b3e67ee9478d3024b4957a28487bed4cb66319e0a9c",
+      "text_sha256": "e4e91a3686472a3eae130b3e67ee9478d3024b4957a28487bed4cb66319e0a9c",
+      "start_page": 14,
+      "end_page": 14
+    },
+    "7.3": {
+      "provision_key": "pdf-layout-v1:7.3:bfae3af91c99569d0515ee6abe0b3fd78cfba269e54c4039f2a6b2a862bd95ba",
+      "text_sha256": "bfae3af91c99569d0515ee6abe0b3fd78cfba269e54c4039f2a6b2a862bd95ba",
+      "start_page": 14,
+      "end_page": 14
+    },
+    "7.4": {
+      "provision_key": "pdf-layout-v1:7.4:b5fb038921870cac2636f54f46f77cf36629eb57fa84a6f7ad24bb6f4f9d5c9e",
+      "text_sha256": "b5fb038921870cac2636f54f46f77cf36629eb57fa84a6f7ad24bb6f4f9d5c9e",
+      "start_page": 14,
+      "end_page": 14
+    },
+    "7.5": {
+      "provision_key": "pdf-layout-v1:7.5:c6deb05547e563ce0fee42d250447336cc9aa28bf34d73aeb27408e1c2eb6784",
+      "text_sha256": "c6deb05547e563ce0fee42d250447336cc9aa28bf34d73aeb27408e1c2eb6784",
+      "start_page": 14,
+      "end_page": 15
+    }
+  }
+}

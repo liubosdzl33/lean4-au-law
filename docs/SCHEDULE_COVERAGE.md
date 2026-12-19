@@ -3,19 +3,24 @@
 The ordinary section extractor identifies section headings. Schedules can
 contain separate tables and can repeat section numbers. They need their own
 source bindings and review. The [schedule inventory](../reports/commonwealth_schedule_candidates.json)
-scans the pinned Commonwealth sources for candidate EPUB schedule headings.
+scans the pinned Commonwealth sources for candidate EPUB and PDF schedule headings.
 
-The current inventory covers 51 pinned source versions. It found 102
-candidate schedules in 28 sources. Twenty sources had no recognised heading
-and three PDF sources were not scanned. Six candidates ended at an
-unresolved document boundary. These counts describe the extractor's
-findings, not the complete statutory schedule inventory.
+The current inventory covers 51 pinned source versions. It found 103
+candidate schedules in 29 sources. Twenty-two sources had no recognised
+heading. All three PDF sources were scanned, with one candidate in the
+NDIS Supports Rules. These counts describe extractor findings, not a
+complete statutory schedule inventory.
 
-The extractor preserves paragraph and table-cell order within recognised
-headings. Repeated headings across EPUB documents are joined when
-recognised. Other heading styles, images, tables without paragraph text,
-PDFs and document boundaries can require manual review. A candidate hash
-does not establish complete extraction or legal fidelity.
+The EPUB extractor preserves paragraph and table-cell order within
+recognised headings. Repeated headings across documents are joined when
+recognised. A document beginning after its contents list with a top-level
+heading or endnotes provides a boundary. The PDF extractor records page
+locations and retains layout lines, including page furniture. It uses
+`pdftotext -layout` and a conservative heading heuristic.
+
+Other heading styles, images, tables without paragraph text and ambiguous
+boundaries require review. A candidate hash does not establish complete
+extraction or legal fidelity. PDF headings can span multiple lines.
 
 ## Inspect and export
 

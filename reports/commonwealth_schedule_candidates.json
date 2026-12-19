@@ -404,9 +404,9 @@
           "label": "2A",
           "heading": "Schedule 2A — Forms of transfer of Division 3 securities",
           "paragraphs": 288,
-          "sha256": "414c3ba6282412e8b47d6d2d2f0c8bc8ba6bfa375b73656150363b12fcca0357",
+          "sha256": "5847654664fe1076bd531b78610aff0f0f1fdddae46862934684e55cd797ef3c",
           "heading_occurrences": 1,
-          "end_boundary": "document_boundary_unresolved"
+          "end_boundary": "next_document_top_level_heading"
         },
         {
           "label": "3",
@@ -620,9 +620,9 @@
           "label": "13",
           "heading": "Schedule 13 — Transition to Part 3 of the Insolvency Practice Schedule (Corporations)",
           "paragraphs": 138,
-          "sha256": "c69671d7f3e1d05506d625cfd60f63454853ee4f04bcf4e414e2e2e57377a9a3",
+          "sha256": "379664a21d6920d232c64433b9a037d8beec864cc01b7ea5260c258ad905f609",
           "heading_occurrences": 1,
-          "end_boundary": "document_boundary_unresolved"
+          "end_boundary": "next_document_endnotes"
         }
       ],
       "status": "candidate_headings_found"
@@ -899,7 +899,8 @@
       "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
       "format": "pdf",
       "candidates": [],
-      "status": "pdf_not_scanned"
+      "extraction": "pdf-layout-v1",
+      "status": "no_candidate_heading"
     },
     {
       "key": "health-insurance-act-1973",
@@ -976,9 +977,9 @@
           "label": "1",
           "heading": "Schedule 1 — Classes of visa",
           "paragraphs": 5306,
-          "sha256": "cb31c86298eb05aadbd1b0249c019efdefba43204ae23513ba4e5bf685152f45",
+          "sha256": "72abec10c70634363ee5f45d7a965d210622cc297ce26cd634eb6f01551dd876",
           "heading_occurrences": 1,
-          "end_boundary": "document_boundary_unresolved"
+          "end_boundary": "next_document_top_level_heading"
         },
         {
           "label": "2",
@@ -1056,9 +1057,9 @@
           "label": "13",
           "heading": "Schedule 13 — Transitional arrangements",
           "paragraphs": 1757,
-          "sha256": "1a1980f97ac00449a5e48899dde8283bd93d2378a98c854433f1c71bf5f65d8f",
+          "sha256": "783bb414e19ccad4b4084df97d4fd5aa6f3bf292a46af1330c492d6d1a4887e7",
           "heading_occurrences": 1,
-          "end_boundary": "document_boundary_unresolved"
+          "end_boundary": "next_document_endnotes"
         }
       ],
       "status": "candidate_headings_found"
@@ -1084,8 +1085,20 @@
       "version": "F2025C00323",
       "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
       "format": "pdf",
-      "candidates": [],
-      "status": "pdf_not_scanned"
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 Considerations relating to whether supports are",
+          "paragraphs": 361,
+          "sha256": "a1b68d5dfefdc3b115b80bb0a236cdc4d4b32465f5a92bff51e6305609145d65",
+          "heading_occurrences": 1,
+          "end_boundary": "pdf_endnotes",
+          "start_page": 14,
+          "end_page": 20
+        }
+      ],
+      "extraction": "pdf-layout-v1",
+      "status": "candidate_headings_found"
     },
     {
       "key": "ombudsman-act-1976",
@@ -1187,9 +1200,9 @@
           "label": "1A",
           "heading": "Schedule 1A — Savings and transitional provisions",
           "paragraphs": 842,
-          "sha256": "3a505e6403f75d1406bb2d12ad38d3e477f642735a4f2d585b7435d2ff6de2f9",
+          "sha256": "d4a161afe65823e893f61a2fae48a54432379765e941d04c8b4c686d19d6fbed",
           "heading_occurrences": 1,
-          "end_boundary": "document_boundary_unresolved"
+          "end_boundary": "next_document_endnotes"
         }
       ],
       "status": "candidate_headings_found"
@@ -1233,7 +1246,8 @@
       "source_sha256": "0f4b17c8d3276fe07c3e01c1f708be7908e35838ebea2110f68445c17c7ca321",
       "format": "pdf",
       "candidates": [],
-      "status": "pdf_not_scanned"
+      "extraction": "pdf-layout-v1",
+      "status": "no_candidate_heading"
     },
     {
       "key": "taxation-administration-act-1953",
@@ -1245,13 +1259,13 @@
           "label": "1",
           "heading": "Schedule 1 — Collection and recovery of income tax and other liabilities",
           "paragraphs": 16240,
-          "sha256": "29525cf7f3256f2492060bfb7027e8e4598fc3b73fe423e3f9e899952beeaf92",
+          "sha256": "f9a37323cb899922cdc424ae9c5f02c0a99c6e311883a146e7acbf2723217758",
           "heading_occurrences": 3,
-          "end_boundary": "document_boundary_unresolved"
+          "end_boundary": "next_document_endnotes"
         }
       ],
       "status": "candidate_headings_found"
     }
   ],
-  "limits": "EPUB ActHead1 schedule candidates and paragraph text only. No detected heading does not prove absence of schedules. Tables, images, other heading styles and PDF sources require separate review. Candidate hashes include paragraph roles and boundary metadata. No legal rules are certified."
+  "limits": "EPUB ActHead1 and PDF layout schedule candidates only. No detected heading does not prove absence of schedules. Tables, images, page furniture, other heading styles and boundaries require separate review. Candidate hashes include paragraph roles and boundary metadata. No legal rules are certified."
 }

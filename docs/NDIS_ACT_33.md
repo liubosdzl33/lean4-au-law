@@ -86,3 +86,7 @@ Witnesses exercise statement content,
 support-description alternatives, approval timing, the section 34 approval
 gate, Agency-managed funding, and the recording rule. This remains a partial
 model of section 33.
+
+The [Schedule 1 health model](NDIS_SCHEDULE_HEALTH.md) covers selected
+service-system considerations in the Supports Rules. It does not establish
+a participant's funding entitlement.

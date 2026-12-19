@@ -1118,8 +1118,9 @@ jobs:
           python3 -m tools.check_disability_commission_functions --check --verify-lean
           python3 -m tools.draft_disability_commission_functions --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
-      - name: Check Marriage Act screens
+      - name: Check Marriage Act and NDIS schedule screens
         run: |
+          if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
           python3 -m tools.verify_marriage_void_source
           python3 -m tools.check_marriage_void --check --verify-lean
           python3 -m tools.draft_marriage_void --check --verify-lean
@@ -1128,6 +1129,10 @@ jobs:
           python3 -m tools.draft_marriage_age --check --verify-lean
           python3 -m tools.verify_marriage_consent_source
           python3 -m tools.inventory_schedule_candidates --source marriage-act-1961 --check
+          python3 -m tools.inventory_schedule_candidates --source ndis-supports-for-participants-rules-2013 --check
+          python3 -m tools.verify_ndis_schedule_health_source
+          python3 -m tools.check_ndis_schedule_health --check --verify-lean
+          python3 -m tools.draft_ndis_schedule_health --check --verify-lean
           python3 -m tools.check_marriage_consent --check --verify-lean
           python3 -m tools.draft_marriage_consent --check --verify-lean
       - name: Check disability preliminary provisions

@@ -16,7 +16,8 @@
     "after_checkpoint": "reports/consumer_schedule_2_local_campaign.jsonl",
     "worker": {"backend": "ollama", "model": "qwen3:8b"},
     "jobs": [
-      {"source": "social-security-administration-act-1999", "version": "C2026C00442", "schedule": "5", "segmentation": "epub-clause-v2", "output": "reports/ss_admin_schedule_5_local_v2.jsonl"}
+      {"source": "social-security-administration-act-1999", "version": "C2026C00442", "schedule": "5", "segmentation": "epub-clause-v2", "output": "reports/ss_admin_schedule_5_local_v2.jsonl"},
+      {"source": "family-law-act-1975", "version": "C2025C00341", "schedule": "1", "segmentation": "fixed", "output": "reports/family_law_schedule_1_local_v1.jsonl"}
     ]
   }
 }

@@ -1,0 +1,208 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "168",
+  "provision_key": "v3:952c9205c954e514bffd50904227f44ac3842bacd42d9ee4e63bfec9ff475e0e",
+  "provision_sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "168": {
+      "start": 0,
+      "end": 1482,
+      "sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07"
+    },
+    "168(1)": {
+      "start": 28,
+      "end": 447,
+      "sha256": "a6e7af8d61e19cd4031341531891ca8f4bb17a113cada2ea8c802f60487db3f0"
+    },
+    "168(2A)": {
+      "start": 510,
+      "end": 1114,
+      "sha256": "fdb01258614cbaecd9423e57f3be02a4c241d84a988c0260b429a7ed9ea8bb40"
+    },
+    "168(2B)": {
+      "start": 1115,
+      "end": 1276,
+      "sha256": "030a407de58be3fc1dd30e25da19c38ef9d6711fa1b908a0ef95284fae9ffccb"
+    },
+    "168(3)": {
+      "start": 1277,
+      "end": 1482,
+      "sha256": "b84aa08da1dcc3f9845ee51346cd1a53c8cbf14d5d6a89988eeefb8fb93d29e1"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_pricing_practices_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "physicalForce",
+        "undueHarassment",
+        "undueCoercion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "physicalForce"
+          },
+          {
+            "var": "undueHarassment"
+          },
+          {
+            "var": "undueCoercion"
+          }
+        ]
+      },
+      "review_note": "Any one of the supplied conduct findings satisfies the conduct limb.",
+      "passage_ids": [
+        "168(1)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_connection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supply",
+        "goodsServicesPayment",
+        "landTransaction",
+        "landPayment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "supply"
+          },
+          {
+            "var": "goodsServicesPayment"
+          },
+          {
+            "var": "landTransaction"
+          },
+          {
+            "var": "landPayment"
+          }
+        ]
+      },
+      "review_note": "Screens the four connections in subsection 1(b), including the stated possible transactions.",
+      "passage_ids": [
+        "168(1)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_harassment_screen",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "conduct",
+        "connection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conduct"
+          },
+          {
+            "var": "connection"
+          }
+        ]
+      },
+      "review_note": "Both the conduct and connection limbs are required.",
+      "passage_ids": [
+        "168(1)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_other_provisions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "landConnection",
+        "otherProvisionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "landConnection"
+          },
+          {
+            "var": "otherProvisionApplies"
+          }
+        ]
+      },
+      "review_note": "The land limbs do not displace other provisions of this Part. Their independent application is supplied.",
+      "passage_ids": [
+        "168(3)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_benefit_168",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "For a corporate offender with determinable attributable benefit, the maximum uses the greater of $100 million and three times that benefit.",
+      "passage_ids": [
+        "168(2A)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_turnover_168",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "For a corporate offender without determinable attributable benefit, the maximum uses the greater of $100 million and 30% of adjusted breach-period turnover.",
+      "passage_ids": [
+        "168(2A)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_individual_168",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for an offender other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "168(2B)"
+      ]
+    }
+  ]
+}

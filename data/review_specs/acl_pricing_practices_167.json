@@ -1,0 +1,161 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "167",
+  "provision_key": "v3:bf8276e076929c11a99858539b8533b6f3ac653a50fd717a1d7e902ac6168359",
+  "provision_sha256": "62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "167": {
+      "start": 0,
+      "end": 1410,
+      "sha256": "62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280"
+    },
+    "167(1)": {
+      "start": 21,
+      "end": 589,
+      "sha256": "1611d03c5f5e83a9000ce8c5d23e3ed4c7317e85211f0c480633bb5a68a121e4"
+    },
+    "167(3)": {
+      "start": 652,
+      "end": 1255,
+      "sha256": "785db86243cf1c0a8d9b7e7f9316150962d89dfdd6378f218f95d4b0a701ca6b"
+    },
+    "167(4)": {
+      "start": 1256,
+      "end": 1410,
+      "sha256": "8da019c6e1ce635a0f5c46beb5f308bd978408a75b6b416b9e21c5481ae20c4a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_pricing_practices_benefit_route",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "names",
+        "assistance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "names"
+          },
+          {
+            "var": "assistance"
+          }
+        ]
+      },
+      "review_note": "The promised benefit is in return for prospective customer names or other assistance supplying consumers.",
+      "passage_ids": [
+        "167(1)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_referral_screen",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "inducesConsumer",
+        "goodsOrServices",
+        "postContractBenefit",
+        "benefitForReferral",
+        "postContractContingency"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "inducesConsumer"
+          },
+          {
+            "var": "goodsOrServices"
+          },
+          {
+            "var": "postContractBenefit"
+          },
+          {
+            "var": "benefitForReferral"
+          },
+          {
+            "var": "postContractContingency"
+          }
+        ]
+      },
+      "review_note": "Screens inducement by a promised rebate, commission or other benefit contingent on an event after the contract. The benefit must be for names or assistance.",
+      "passage_ids": [
+        "167(1)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_benefit_167",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "For a corporate offender with determinable attributable benefit, the maximum uses the greater of $100 million and three times that benefit.",
+      "passage_ids": [
+        "167(3)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_turnover_167",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "For a corporate offender without determinable attributable benefit, the maximum uses the greater of $100 million and 30% of adjusted breach-period turnover.",
+      "passage_ids": [
+        "167(3)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_individual_167",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for an offender other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "167(4)"
+      ]
+    }
+  ]
+}

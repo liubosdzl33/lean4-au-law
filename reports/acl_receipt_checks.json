@@ -8,7 +8,7 @@
     "acl_receipt_103.json": "907a6f4d87af7a83478bf83e4c7c951409e77b853922869139534b5ece6d9ed1"
   },
   "model_sha256": "16a7cc80368bd3d5c88898f3926d9dd7b20d61c1067dd4e3664fc461688595fb",
-  "generated_sha256": "8244ae25baef341dd5c4ceedf6f2f1a419ece9da6026f44bf051a36f02c12ddd",
+  "generated_sha256": "a726224603c7dc857512b1df65a5a4ba1a2de5dbb1ba84bed0bc23744cc0720c",
   "cases": {
     "refund": 4,
     "debt": 8,

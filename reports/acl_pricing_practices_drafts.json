@@ -1,0 +1,552 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "166_3": {
+        "task": "Evaluate the single price exception. Name single_price_exception.",
+        "inputs": [
+          "single_figure",
+          "prominent",
+          "shipping_disclosure"
+        ]
+      },
+      "166_6": {
+        "task": "Evaluate the periodic services exception to the prominence comparison. Name periodic_exception.",
+        "inputs": [
+          "services",
+          "term_supply",
+          "periodic_payments",
+          "also_goods",
+          "goods_related"
+        ]
+      },
+      "167_1": {
+        "task": "Evaluate the referral selling offence. Name referral_screen.",
+        "inputs": [
+          "trade",
+          "induces_consumer",
+          "goods_or_services",
+          "post_contract_benefit",
+          "benefit_for_referral",
+          "post_contract_contingency"
+        ]
+      },
+      "168_1": {
+        "task": "Evaluate the conduct limb. Name conduct.",
+        "inputs": [
+          "physical_force",
+          "undue_harassment",
+          "undue_coercion"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "166_3": {
+      "binding": {
+        "section": "166",
+        "focus": "3",
+        "start": 834,
+        "end": 1407,
+        "sha256": "a9e9fd993f87ad9d1c4d7d48ba314c26d824aea9ccbb1995731951fb7ef0239e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2378.08,
+            "prompt_sha256": "c86f2ef87dac2d846bcce030446b8767d4a6f14e32567d5acafd2d93177af4c1",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 437,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 135299270,
+            "input_vocabulary": [
+              "single_figure",
+              "prominent",
+              "shipping_disclosure"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "single_price_exception",
+        "meaning": "true means the single price exception applies under subsection 3 of section 166",
+        "inputs": [
+          "single_figure",
+          "prominent",
+          "shipping_disclosure"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "single_figure",
+              "value": true
+            },
+            {
+              "input": "prominent",
+              "value": true
+            },
+            {
+              "input": "shipping_disclosure",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "the absence of a charge for shipping is not modeled",
+          "the knowledge of the minimum shipping charge is not modeled as a separate condition",
+          "the requirement to specify the minimum shipping charge is not modeled as a separate condition"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "single_figure"
+          },
+          {
+            "var": "prominent"
+          },
+          {
+            "var": "shipping_disclosure"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 54,
+        "end": 342,
+        "sha256": "f20819ae0d5c34a3e45566e0e40c43e687c1e04f0369f1a8c0fa7b57dd736882",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_single_price_exception (arg_single_figure arg_prominent arg_shipping_disclosure : Bool) : Bool :=\n  (arg_single_figure && arg_prominent && arg_shipping_disclosure)\ntheorem candidate_single_price_exception_has_true_case : candidate_single_price_exception true true true = true := by decide\ntheorem candidate_single_price_exception_has_false_case : candidate_single_price_exception false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "166_6": {
+      "binding": {
+        "section": "166",
+        "focus": "6",
+        "start": 1770,
+        "end": 2188,
+        "sha256": "1576743f68e7a212e5a0bc12711045ca9e270188dff569ccbd80a598a24cdbfa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3363.93,
+            "prompt_sha256": "c2709fc37e23bf1a0dd75e184c2bcb12eeebde051e052d0745e93e62d820d1e4",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 267,
+            "load_duration_ns": 138324247,
+            "input_vocabulary": [
+              "services",
+              "term_supply",
+              "periodic_payments",
+              "also_goods",
+              "goods_related"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "periodic_exception",
+        "meaning": "true means the periodic services exception applies to the prominence comparison",
+        "inputs": [
+          "term_supply",
+          "periodic_payments",
+          "also_goods",
+          "goods_related",
+          "services"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_supply",
+              "value": true
+            },
+            {
+              "input": "periodic_payments",
+              "value": true
+            },
+            {
+              "input": "also_goods",
+              "value": true
+            },
+            {
+              "input": "goods_related",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "term_supply",
+              "value": true
+            },
+            {
+              "input": "periodic_payments",
+              "value": true
+            },
+            {
+              "input": "also_goods",
+              "value": false
+            },
+            {
+              "input": "services",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the legal interpretation of 'directly related' in subsection (4) of section 166",
+          "Does not model the context of 'prominence comparison' from subsection (5)",
+          "Does not model the full legal framework of section 166"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "term_supply"
+              },
+              {
+                "var": "periodic_payments"
+              },
+              {
+                "var": "also_goods"
+              },
+              {
+                "var": "goods_related"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "term_supply"
+              },
+              {
+                "var": "periodic_payments"
+              },
+              {
+                "not": {
+                  "var": "also_goods"
+                }
+              },
+              {
+                "var": "services"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 297,
+        "sha256": "fa5ef672a4a9b2b57197fe8bb4ed5478ed493d2ba9a94459290d852c941a7ec6",
+        "truth_table_rows": 32,
+        "true_rows": 4,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_periodic_exception (arg_term_supply arg_periodic_payments arg_also_goods arg_goods_related arg_services : Bool) : Bool :=\n  ((arg_term_supply && arg_periodic_payments && arg_also_goods && arg_goods_related) || (arg_term_supply && arg_periodic_payments && (!arg_also_goods) && arg_services))\ntheorem candidate_periodic_exception_has_true_case : candidate_periodic_exception true true false false true = true := by decide\ntheorem candidate_periodic_exception_has_false_case : candidate_periodic_exception false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "167_1": {
+      "binding": {
+        "section": "167",
+        "focus": "1",
+        "start": 21,
+        "end": 590,
+        "sha256": "0b7bf51c8659a3938ca7ce1155234a1ca66b24ac17a222e4d873ea2591f37fb4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4804.06,
+            "prompt_sha256": "df56046ea72bf45591d342d41a8d74f6eef84b47cbfd21873d36e400c6dc554a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 436,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 288,
+            "load_duration_ns": 132627469,
+            "input_vocabulary": [
+              "trade",
+              "induces_consumer",
+              "goods_or_services",
+              "post_contract_benefit",
+              "benefit_for_referral",
+              "post_contract_contingency"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "referral_screen",
+        "meaning": "true means the representation of a post-contract benefit is contingent on a post-contract contingency and the inducement involves assisting in supply.",
+        "inputs": [
+          "trade",
+          "induces_consumer",
+          "goods_or_services",
+          "post_contract_benefit",
+          "post_contract_contingency",
+          "benefit_for_referral"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade",
+              "value": true
+            },
+            {
+              "input": "induces_consumer",
+              "value": true
+            },
+            {
+              "input": "goods_or_services",
+              "value": true
+            },
+            {
+              "input": "post_contract_benefit",
+              "value": true
+            },
+            {
+              "input": "post_contract_contingency",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "benefit_for_referral",
+              "value": true
+            },
+            {
+              "input": "post_contract_contingency",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the nature of the benefit (rebate, commission, other benefit).",
+          "Does not model the specific event that the benefit is contingent on.",
+          "Does not model the exact form of assistance (giving names or otherwise assisting)."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "trade"
+              },
+              {
+                "var": "induces_consumer"
+              },
+              {
+                "var": "goods_or_services"
+              },
+              {
+                "var": "post_contract_benefit"
+              },
+              {
+                "var": "post_contract_contingency"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "benefit_for_referral"
+              },
+              {
+                "var": "post_contract_contingency"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 356,
+        "sha256": "a1010cec81583eacafb8cbcd3f6aa7327791938fb0347dfc8b0013cca2c1b20a",
+        "truth_table_rows": 64,
+        "true_rows": 17,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_referral_screen (arg_trade arg_induces_consumer arg_goods_or_services arg_post_contract_benefit arg_post_contract_contingency arg_benefit_for_referral : Bool) : Bool :=\n  ((arg_trade && arg_induces_consumer && arg_goods_or_services && arg_post_contract_benefit && arg_post_contract_contingency) || (arg_benefit_for_referral && arg_post_contract_contingency))\ntheorem candidate_referral_screen_has_true_case : candidate_referral_screen false false false false true true = true := by decide\ntheorem candidate_referral_screen_has_false_case : candidate_referral_screen false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "168_1": {
+      "binding": {
+        "section": "168",
+        "focus": "1",
+        "start": 28,
+        "end": 448,
+        "sha256": "761c79a24820cf48404f08959f947826e04996beaae46a969a5c4cb79daebd79"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2669.53,
+            "prompt_sha256": "4ed8d6937d2ff090cafe60c6d982109a0210bca0137e089d917ed0312c323f64",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 416,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 228,
+            "load_duration_ns": 130446536,
+            "input_vocabulary": [
+              "physical_force",
+              "undue_harassment",
+              "undue_coercion"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "conduct",
+        "meaning": "true means the conduct involves the use of physical force, undue harassment, or undue coercion in connection with specified commercial activities",
+        "inputs": [
+          "physical_force",
+          "undue_harassment",
+          "undue_coercion"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "physical_force",
+              "value": true
+            },
+            {
+              "input": "undue_harassment",
+              "value": true
+            },
+            {
+              "input": "undue_coercion",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "physical_force",
+              "value": true
+            },
+            {
+              "input": "undue_harassment",
+              "value": true
+            },
+            {
+              "input": "undue_coercion",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "physical_force",
+              "value": true
+            },
+            {
+              "input": "undue_harassment",
+              "value": true
+            },
+            {
+              "input": "undue_coercion",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "the connection to specified commercial activities is not modeled",
+          "the legal intent and reasonableness are not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "physical_force"
+              },
+              {
+                "var": "undue_harassment"
+              },
+              {
+                "var": "undue_coercion"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "physical_force"
+              },
+              {
+                "var": "undue_harassment"
+              },
+              {
+                "var": "undue_coercion"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "physical_force"
+              },
+              {
+                "var": "undue_harassment"
+              },
+              {
+                "var": "undue_coercion"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 36,
+        "end": 108,
+        "sha256": "bc44f2c7c5f1b759054941732f315ba9b6adb40755ffae265eb8a7092940e6b4",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_conduct (arg_physical_force arg_undue_harassment arg_undue_coercion : Bool) : Bool :=\n  ((arg_physical_force && arg_undue_harassment && arg_undue_coercion) || (arg_physical_force && arg_undue_harassment && arg_undue_coercion) || (arg_physical_force && arg_undue_harassment && arg_undue_coercion))\ntheorem candidate_conduct_has_true_case : candidate_conduct true true true = true := by decide\ntheorem candidate_conduct_has_false_case : candidate_conduct false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -32999,6 +32999,114 @@
               "sha256": "c567ddf47efaa5e0ffaa5e6fb964b73c79feb99480fc64b1f194d45392f4ff4e"
             }
           }
+        },
+        "166": {
+          "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+          "text_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+          "passages": {
+            "166": {
+              "start": 0,
+              "end": 3008,
+              "sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3"
+            },
+            "166(1)": {
+              "start": 58,
+              "end": 664,
+              "sha256": "ae2fb97c3d894144893f3d72a9e77b8bf5a06c9f8a2b96321b17093f4a7653ed"
+            },
+            "166(2)": {
+              "start": 665,
+              "end": 833,
+              "sha256": "b9d09650a8123856f945e2d5b13019d3694b2f075e490d27f28f359cef6b7f33"
+            },
+            "166(3)": {
+              "start": 834,
+              "end": 1406,
+              "sha256": "d83bbf9db3026261942536785ba99de93eced96f25bdb254401b5cf848c8bbca"
+            },
+            "166(4)": {
+              "start": 1407,
+              "end": 1503,
+              "sha256": "a8a7056dc8833880a6ca27959b7b4a2f2d3ae82f29aa790f3cde8e5687a5c4a5"
+            },
+            "166(5)": {
+              "start": 1504,
+              "end": 1769,
+              "sha256": "9203ada7dfa69b8233fc5fb8a0cab3edd1bc386133a8b69f384fea1ca3af34ec"
+            },
+            "166(6)": {
+              "start": 1770,
+              "end": 2187,
+              "sha256": "8e944a170743d8b5e067551c73a43e3c3af4a4ea8d494b8f1f935d0e8184ddb9"
+            },
+            "166(8)": {
+              "start": 2250,
+              "end": 2853,
+              "sha256": "64d2e54e4e93a86cc22b34232f74f61436f8ec4d449d739f8783364328e1ec44"
+            },
+            "166(9)": {
+              "start": 2854,
+              "end": 3008,
+              "sha256": "fcb5f7dc9a0f9994a8c534a0212c02bee5a478b5252679c7bacefd2aae00bccd"
+            }
+          }
+        },
+        "167": {
+          "provision_key": "v3:bf8276e076929c11a99858539b8533b6f3ac653a50fd717a1d7e902ac6168359",
+          "text_sha256": "62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280",
+          "passages": {
+            "167": {
+              "start": 0,
+              "end": 1410,
+              "sha256": "62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280"
+            },
+            "167(1)": {
+              "start": 21,
+              "end": 589,
+              "sha256": "1611d03c5f5e83a9000ce8c5d23e3ed4c7317e85211f0c480633bb5a68a121e4"
+            },
+            "167(3)": {
+              "start": 652,
+              "end": 1255,
+              "sha256": "785db86243cf1c0a8d9b7e7f9316150962d89dfdd6378f218f95d4b0a701ca6b"
+            },
+            "167(4)": {
+              "start": 1256,
+              "end": 1410,
+              "sha256": "8da019c6e1ce635a0f5c46beb5f308bd978408a75b6b416b9e21c5481ae20c4a"
+            }
+          }
+        },
+        "168": {
+          "provision_key": "v3:952c9205c954e514bffd50904227f44ac3842bacd42d9ee4e63bfec9ff475e0e",
+          "text_sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07",
+          "passages": {
+            "168": {
+              "start": 0,
+              "end": 1482,
+              "sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07"
+            },
+            "168(1)": {
+              "start": 28,
+              "end": 447,
+              "sha256": "a6e7af8d61e19cd4031341531891ca8f4bb17a113cada2ea8c802f60487db3f0"
+            },
+            "168(2A)": {
+              "start": 510,
+              "end": 1114,
+              "sha256": "fdb01258614cbaecd9423e57f3be02a4c241d84a988c0260b429a7ed9ea8bb40"
+            },
+            "168(2B)": {
+              "start": 1115,
+              "end": 1276,
+              "sha256": "030a407de58be3fc1dd30e25da19c38ef9d6711fa1b908a0ef95284fae9ffccb"
+            },
+            "168(3)": {
+              "start": 1277,
+              "end": 1482,
+              "sha256": "b84aa08da1dcc3f9845ee51346cd1a53c8cbf14d5d6a89988eeefb8fb93d29e1"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -35576,6 +35684,75 @@
         ],
         "acl_entries_pricing_individual_fine": [
           "165(1)"
+        ],
+        "acl_pricing_practices_representation": [
+          "166(1)"
+        ],
+        "acl_pricing_practices_shipping_may_be_omitted": [
+          "166(2)"
+        ],
+        "acl_pricing_practices_shipping_disclosure": [
+          "166(3)"
+        ],
+        "acl_pricing_practices_single_price_exception": [
+          "166(3)"
+        ],
+        "acl_pricing_practices_corporate_only": [
+          "166(4)"
+        ],
+        "acl_pricing_practices_prominence_floor": [
+          "166(5)"
+        ],
+        "acl_pricing_practices_periodic_exception": [
+          "166(6)"
+        ],
+        "acl_pricing_practices_offence_screen": [
+          "166(1)"
+        ],
+        "acl_pricing_practices_benefit_166": [
+          "166(8)"
+        ],
+        "acl_pricing_practices_turnover_166": [
+          "166(8)"
+        ],
+        "acl_pricing_practices_individual_166": [
+          "166(9)"
+        ],
+        "acl_pricing_practices_benefit_route": [
+          "167(1)"
+        ],
+        "acl_pricing_practices_referral_screen": [
+          "167(1)"
+        ],
+        "acl_pricing_practices_benefit_167": [
+          "167(3)"
+        ],
+        "acl_pricing_practices_turnover_167": [
+          "167(3)"
+        ],
+        "acl_pricing_practices_individual_167": [
+          "167(4)"
+        ],
+        "acl_pricing_practices_conduct": [
+          "168(1)"
+        ],
+        "acl_pricing_practices_connection": [
+          "168(1)"
+        ],
+        "acl_pricing_practices_harassment_screen": [
+          "168(1)"
+        ],
+        "acl_pricing_practices_other_provisions": [
+          "168(3)"
+        ],
+        "acl_pricing_practices_benefit_168": [
+          "168(2A)"
+        ],
+        "acl_pricing_practices_turnover_168": [
+          "168(2A)"
+        ],
+        "acl_pricing_practices_individual_168": [
+          "168(2B)"
         ]
       }
     },

@@ -1,0 +1,37 @@
+{
+  "evidence_sha256": "e8c37e709ab544a382120b8a76c403b04aa81131c1bf15882446afa48b73c899",
+  "specs_sha256": {
+    "acl_pricing_practices_166.json": "a7671796fd35c930ee81ca74c081d0b6b509184c3df4ec2371c1bc202b08c3a4",
+    "acl_pricing_practices_167.json": "4ae3b15396e6bacd5736b4c555de9e998d78faa8ab41ab431320ce370b005d2d",
+    "acl_pricing_practices_168.json": "e9289644076143f80436fbdd49b2e0d517a49a9cda6fc7ed1e390445249abd03"
+  },
+  "model_sha256": "ea89fa9c043cb3b32419e29bbfa24d32b77d00ec1f058410a52e287a93064973",
+  "generated_sha256": "a726224603c7dc857512b1df65a5a4ba1a2de5dbb1ba84bed0bc23744cc0720c",
+  "cases": {
+    "representation": 16,
+    "shipping_may_be_omitted": 4,
+    "shipping_disclosure": 16,
+    "single_price_exception": 8,
+    "corporate_only": 2,
+    "prominence_floor": 2,
+    "periodic_exception": 32,
+    "offence_screen": 8,
+    "benefit_route": 4,
+    "referral_screen": 64,
+    "conduct": 8,
+    "connection": 16,
+    "harassment_screen": 4,
+    "other_provisions": 4,
+    "benefit_166": 4,
+    "turnover_166": 4,
+    "individual_166": 2,
+    "benefit_167": 4,
+    "turnover_167": 4,
+    "individual_167": 2,
+    "benefit_168": 4,
+    "turnover_168": 4,
+    "individual_168": 2
+  },
+  "assignments": 218,
+  "limits": "Selected ACL sections 166–168. Classifications, offence findings and penalty inputs are supplied."
+}

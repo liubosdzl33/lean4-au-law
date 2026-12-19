@@ -1,0 +1,324 @@
+{
+  "drafts_sha256": "7c4f0ecd4cc357a3ed57aad473c8bbb487474785a0944196b566374f8a7b9bfc",
+  "model_sha256": "ea89fa9c043cb3b32419e29bbfa24d32b77d00ec1f058410a52e287a93064973",
+  "checks_sha256": "f6595e0cad1b48b28e05da2239ab9be8bb4d5ca0b66ea8b1592e3081c665b026",
+  "comparisons": [
+    {
+      "section": "166_3",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 437,
+        "generated_tokens": 182,
+        "elapsed_ms": 2378.08,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "166_6",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "services": false,
+            "term_supply": true,
+            "periodic_payments": true,
+            "also_goods": true,
+            "goods_related": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 400,
+        "generated_tokens": 267,
+        "elapsed_ms": 3363.93,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "167_1",
+      "status": "compared",
+      "cases": 64,
+      "disagreements": 16,
+      "witnesses": [
+        {
+          "inputs": {
+            "trade": false,
+            "induces_consumer": false,
+            "goods_or_services": false,
+            "post_contract_benefit": false,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": false,
+            "induces_consumer": false,
+            "goods_or_services": false,
+            "post_contract_benefit": true,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": false,
+            "induces_consumer": false,
+            "goods_or_services": true,
+            "post_contract_benefit": false,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": false,
+            "induces_consumer": false,
+            "goods_or_services": true,
+            "post_contract_benefit": true,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": false,
+            "induces_consumer": true,
+            "goods_or_services": false,
+            "post_contract_benefit": false,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": false,
+            "induces_consumer": true,
+            "goods_or_services": false,
+            "post_contract_benefit": true,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": false,
+            "induces_consumer": true,
+            "goods_or_services": true,
+            "post_contract_benefit": false,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": false,
+            "induces_consumer": true,
+            "goods_or_services": true,
+            "post_contract_benefit": true,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "induces_consumer": false,
+            "goods_or_services": false,
+            "post_contract_benefit": false,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "induces_consumer": false,
+            "goods_or_services": false,
+            "post_contract_benefit": true,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "induces_consumer": false,
+            "goods_or_services": true,
+            "post_contract_benefit": false,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "induces_consumer": false,
+            "goods_or_services": true,
+            "post_contract_benefit": true,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "induces_consumer": true,
+            "goods_or_services": false,
+            "post_contract_benefit": false,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "induces_consumer": true,
+            "goods_or_services": false,
+            "post_contract_benefit": true,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "induces_consumer": true,
+            "goods_or_services": true,
+            "post_contract_benefit": false,
+            "benefit_for_referral": true,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "induces_consumer": true,
+            "goods_or_services": true,
+            "post_contract_benefit": true,
+            "benefit_for_referral": false,
+            "post_contract_contingency": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 436,
+        "generated_tokens": 288,
+        "elapsed_ms": 4804.06,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "168_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "physical_force": false,
+            "undue_harassment": false,
+            "undue_coercion": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "physical_force": false,
+            "undue_harassment": true,
+            "undue_coercion": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "physical_force": false,
+            "undue_harassment": true,
+            "undue_coercion": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "physical_force": true,
+            "undue_harassment": false,
+            "undue_coercion": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "physical_force": true,
+            "undue_harassment": false,
+            "undue_coercion": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "physical_force": true,
+            "undue_harassment": true,
+            "undue_coercion": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 416,
+        "generated_tokens": 228,
+        "elapsed_ms": 2669.53,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

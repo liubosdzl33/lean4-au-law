@@ -782,3 +782,4 @@ import LeanAuLaw.Commonwealth.ConsumerSupplyOffences
 import LeanAuLaw.Commonwealth.ConsumerProviderAndSupply
 
 import LeanAuLaw.Commonwealth.ConsumerEntriesAndPricing
+import LeanAuLaw.Commonwealth.ConsumerPricingPractices

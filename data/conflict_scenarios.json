@@ -57166,6 +57166,470 @@
       },
       "expect": "disjoint",
       "interpretation": "The corporate and individual fixed fine routes are mutually exclusive."
+    },
+    {
+      "id": "acl-pricing-practices-shipping",
+      "variables": [
+        "goods",
+        "omitted",
+        "known",
+        "specified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_shipping_disclosure",
+          "inputs": {
+            "goods": {
+              "var": "goods"
+            },
+            "sendingOmitted": {
+              "var": "omitted"
+            },
+            "minimumKnown": {
+              "var": "known"
+            },
+            "minimumSpecified": {
+              "var": "specified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "goods"
+          },
+          {
+            "var": "omitted"
+          },
+          {
+            "var": "known"
+          },
+          {
+            "not": {
+              "var": "specified"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Required minimum shipping disclosure cannot comply when the known minimum is omitted."
+    },
+    {
+      "id": "acl-pricing-practices-corporate",
+      "variables": [
+        "raw",
+        "exception",
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_offence_screen",
+          "inputs": {
+            "representation": {
+              "var": "raw"
+            },
+            "singlePriceException": {
+              "var": "exception"
+            },
+            "corporateOnly": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "corporate"
+      },
+      "expect": "disjoint",
+      "interpretation": "A corporate-only representation is excluded from the section 166 screen."
+    },
+    {
+      "id": "acl-pricing-practices-periodic",
+      "variables": [
+        "services",
+        "term",
+        "periodic",
+        "goods",
+        "related",
+        "floor"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_periodic_exception",
+          "inputs": {
+            "services": {
+              "var": "services"
+            },
+            "termSupply": {
+              "var": "term"
+            },
+            "periodicPayments": {
+              "var": "periodic"
+            },
+            "alsoGoods": {
+              "var": "goods"
+            },
+            "goodsDirectlyRelated": {
+              "var": "related"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_pricing_practices_prominence_floor",
+            "inputs": {
+              "atLeastMostProminent": {
+                "var": "floor"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A qualifying periodic contract can be outside the comparison requirement even below the comparison floor."
+    },
+    {
+      "id": "acl-pricing-practices-unrelated-goods",
+      "variables": [
+        "services",
+        "term",
+        "periodic",
+        "goods",
+        "related"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_periodic_exception",
+          "inputs": {
+            "services": {
+              "var": "services"
+            },
+            "termSupply": {
+              "var": "term"
+            },
+            "periodicPayments": {
+              "var": "periodic"
+            },
+            "alsoGoods": {
+              "var": "goods"
+            },
+            "goodsDirectlyRelated": {
+              "var": "related"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "goods"
+          },
+          {
+            "not": {
+              "var": "related"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Unrelated goods prevent the periodic services exception."
+    },
+    {
+      "id": "acl-pricing-practices-referral",
+      "variables": [
+        "trade",
+        "induced",
+        "goods",
+        "post",
+        "benefit",
+        "contingent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_referral_screen",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "inducesConsumer": {
+              "var": "induced"
+            },
+            "goodsOrServices": {
+              "var": "goods"
+            },
+            "postContractBenefit": {
+              "var": "post"
+            },
+            "benefitForReferral": {
+              "var": "benefit"
+            },
+            "postContractContingency": {
+              "var": "contingent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "contingent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The referral offence screen requires a post-contract contingency."
+    },
+    {
+      "id": "acl-pricing-practices-conduct",
+      "variables": [
+        "force",
+        "harassment",
+        "coercion",
+        "connection"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_harassment_screen",
+          "inputs": {
+            "conduct": {
+              "rule": {
+                "id": "acl_pricing_practices_conduct",
+                "inputs": {
+                  "physicalForce": {
+                    "var": "force"
+                  },
+                  "undueHarassment": {
+                    "var": "harassment"
+                  },
+                  "undueCoercion": {
+                    "var": "coercion"
+                  }
+                }
+              }
+            },
+            "connection": {
+              "var": "connection"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "force"
+            }
+          },
+          {
+            "not": {
+              "var": "harassment"
+            }
+          },
+          {
+            "not": {
+              "var": "coercion"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The conduct limb requires at least one supplied finding."
+    },
+    {
+      "id": "acl-pricing-practices-connection",
+      "variables": [
+        "conduct",
+        "supply",
+        "goods",
+        "land",
+        "payment"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_harassment_screen",
+          "inputs": {
+            "conduct": {
+              "var": "conduct"
+            },
+            "connection": {
+              "rule": {
+                "id": "acl_pricing_practices_connection",
+                "inputs": {
+                  "supply": {
+                    "var": "supply"
+                  },
+                  "goodsServicesPayment": {
+                    "var": "goods"
+                  },
+                  "landTransaction": {
+                    "var": "land"
+                  },
+                  "landPayment": {
+                    "var": "payment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "supply"
+            }
+          },
+          {
+            "not": {
+              "var": "goods"
+            }
+          },
+          {
+            "not": {
+              "var": "land"
+            }
+          },
+          {
+            "not": {
+              "var": "payment"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The offence screen requires a connection under section 168(1)(b)."
+    },
+    {
+      "id": "acl-pricing-practices-preserved",
+      "variables": [
+        "land",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_other_provisions",
+          "inputs": {
+            "landConnection": {
+              "var": "land"
+            },
+            "otherProvisionApplies": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "land"
+      },
+      "expect": "overlap",
+      "interpretation": "The land connection can coexist with the independently established application of another provision."
+    },
+    {
+      "id": "acl-pricing-practices-penalty-166",
+      "variables": [
+        "corporate",
+        "benefit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_benefit_166",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            },
+            "benefitDetermined": {
+              "var": "benefit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_pricing_practices_turnover_166",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            },
+            "benefitDetermined": {
+              "var": "benefit"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The determinable-benefit and turnover corporate penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-pricing-practices-penalty-167",
+      "variables": [
+        "corporate",
+        "benefit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_benefit_167",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            },
+            "benefitDetermined": {
+              "var": "benefit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_pricing_practices_turnover_167",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            },
+            "benefitDetermined": {
+              "var": "benefit"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The determinable-benefit and turnover corporate penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-pricing-practices-penalty-168",
+      "variables": [
+        "corporate",
+        "benefit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_pricing_practices_benefit_168",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            },
+            "benefitDetermined": {
+              "var": "benefit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_pricing_practices_turnover_168",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            },
+            "benefitDetermined": {
+              "var": "benefit"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The determinable-benefit and turnover corporate penalty branches are mutually exclusive."
     }
   ]
 }

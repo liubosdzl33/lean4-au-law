@@ -17737,6 +17737,453 @@ theorem acl_entries_pricing_individual_fine_depends_on_bodyCorporate :
 theorem acl_entries_pricing_individual_fine_rejecting_assignment :
     acl_entries_pricing_individual_fine true = false := rfl
 
+/- Reviewed on 2026-12-19. Screens a part-price representation in connection with qualifying household supply or promotion in trade or commerce.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_representation (trade householdSupply householdPromotion partConsideration : Bool) : Bool :=
+  (trade && (householdSupply || householdPromotion) && partConsideration)
+theorem acl_pricing_practices_representation_satisfying_assignment :
+    acl_pricing_practices_representation true false true true = true := rfl
+theorem acl_pricing_practices_representation_depends_on_trade :
+    (acl_pricing_practices_representation false false true true = false) ∧
+      acl_pricing_practices_representation true false true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_representation_depends_on_householdSupply :
+    (acl_pricing_practices_representation true false false true = false) ∧
+      acl_pricing_practices_representation true true false true = true := by constructor <;> rfl
+theorem acl_pricing_practices_representation_depends_on_householdPromotion :
+    (acl_pricing_practices_representation true false false true = false) ∧
+      acl_pricing_practices_representation true false true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_representation_depends_on_partConsideration :
+    (acl_pricing_practices_representation true false true false = false) ∧
+      acl_pricing_practices_representation true false true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_representation_rejecting_assignment :
+    acl_pricing_practices_representation false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A charge for sending goods may be excluded from the single price.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_shipping_may_be_omitted (goods sendingCharge : Bool) : Bool :=
+  (goods && sendingCharge)
+theorem acl_pricing_practices_shipping_may_be_omitted_satisfying_assignment :
+    acl_pricing_practices_shipping_may_be_omitted true true = true := rfl
+theorem acl_pricing_practices_shipping_may_be_omitted_depends_on_goods :
+    (acl_pricing_practices_shipping_may_be_omitted false true = false) ∧
+      acl_pricing_practices_shipping_may_be_omitted true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_shipping_may_be_omitted_depends_on_sendingCharge :
+    (acl_pricing_practices_shipping_may_be_omitted true false = false) ∧
+      acl_pricing_practices_shipping_may_be_omitted true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_shipping_may_be_omitted_rejecting_assignment :
+    acl_pricing_practices_shipping_may_be_omitted false false = false := rfl
+
+/- Reviewed on 2026-12-19. When a sending charge is omitted for goods and its required minimum is known at representation time, that minimum must be specified.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_shipping_disclosure (goods sendingOmitted minimumKnown minimumSpecified : Bool) : Bool :=
+  ((!goods) || (!sendingOmitted) || (!minimumKnown) || minimumSpecified)
+theorem acl_pricing_practices_shipping_disclosure_satisfying_assignment :
+    acl_pricing_practices_shipping_disclosure false false false false = true := rfl
+theorem acl_pricing_practices_shipping_disclosure_depends_on_goods :
+    (acl_pricing_practices_shipping_disclosure false true true false = true) ∧
+      acl_pricing_practices_shipping_disclosure true true true false = false := by constructor <;> rfl
+theorem acl_pricing_practices_shipping_disclosure_depends_on_sendingOmitted :
+    (acl_pricing_practices_shipping_disclosure true false true false = true) ∧
+      acl_pricing_practices_shipping_disclosure true true true false = false := by constructor <;> rfl
+theorem acl_pricing_practices_shipping_disclosure_depends_on_minimumKnown :
+    (acl_pricing_practices_shipping_disclosure true true false false = true) ∧
+      acl_pricing_practices_shipping_disclosure true true true false = false := by constructor <;> rfl
+theorem acl_pricing_practices_shipping_disclosure_depends_on_minimumSpecified :
+    (acl_pricing_practices_shipping_disclosure true true true false = false) ∧
+      acl_pricing_practices_shipping_disclosure true true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_shipping_disclosure_rejecting_assignment :
+    acl_pricing_practices_shipping_disclosure true true true false = false := rfl
+
+/- Reviewed on 2026-12-19. The exception requires a prominent single figure and any required minimum sending-charge disclosure.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_single_price_exception (singleFigure prominent shippingDisclosure : Bool) : Bool :=
+  (singleFigure && prominent && shippingDisclosure)
+theorem acl_pricing_practices_single_price_exception_satisfying_assignment :
+    acl_pricing_practices_single_price_exception true true true = true := rfl
+theorem acl_pricing_practices_single_price_exception_depends_on_singleFigure :
+    (acl_pricing_practices_single_price_exception false true true = false) ∧
+      acl_pricing_practices_single_price_exception true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_single_price_exception_depends_on_prominent :
+    (acl_pricing_practices_single_price_exception true false true = false) ∧
+      acl_pricing_practices_single_price_exception true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_single_price_exception_depends_on_shippingDisclosure :
+    (acl_pricing_practices_single_price_exception true true false = false) ∧
+      acl_pricing_practices_single_price_exception true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_single_price_exception_rejecting_assignment :
+    acl_pricing_practices_single_price_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A representation made exclusively to a body corporate is excluded.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_corporate_only (exclusivelyCorporate : Bool) : Bool :=
+  exclusivelyCorporate
+theorem acl_pricing_practices_corporate_only_satisfying_assignment :
+    acl_pricing_practices_corporate_only true = true := rfl
+theorem acl_pricing_practices_corporate_only_depends_on_exclusivelyCorporate :
+    (acl_pricing_practices_corporate_only false = false) ∧
+      acl_pricing_practices_corporate_only true = true := by constructor <;> rfl
+theorem acl_pricing_practices_corporate_only_rejecting_assignment :
+    acl_pricing_practices_corporate_only false = false := rfl
+
+/- Reviewed on 2026-12-19. The single price must be at least as prominent as the most prominent part when subsection 5 applies. This is a necessary condition.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_prominence_floor (atLeastMostProminent : Bool) : Bool :=
+  atLeastMostProminent
+theorem acl_pricing_practices_prominence_floor_satisfying_assignment :
+    acl_pricing_practices_prominence_floor true = true := rfl
+theorem acl_pricing_practices_prominence_floor_depends_on_atLeastMostProminent :
+    (acl_pricing_practices_prominence_floor false = false) ∧
+      acl_pricing_practices_prominence_floor true = true := by constructor <;> rfl
+theorem acl_pricing_practices_prominence_floor_rejecting_assignment :
+    acl_pricing_practices_prominence_floor false = false := rfl
+
+/- Reviewed on 2026-12-19. The subsection 5 comparison does not apply to qualifying periodic service contracts; any supplied goods must be directly related.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_periodic_exception (services termSupply periodicPayments alsoGoods goodsDirectlyRelated : Bool) : Bool :=
+  (services && termSupply && periodicPayments && ((!alsoGoods) || goodsDirectlyRelated))
+theorem acl_pricing_practices_periodic_exception_satisfying_assignment :
+    acl_pricing_practices_periodic_exception true true true false false = true := rfl
+theorem acl_pricing_practices_periodic_exception_depends_on_services :
+    (acl_pricing_practices_periodic_exception false true true false false = false) ∧
+      acl_pricing_practices_periodic_exception true true true false false = true := by constructor <;> rfl
+theorem acl_pricing_practices_periodic_exception_depends_on_termSupply :
+    (acl_pricing_practices_periodic_exception true false true false false = false) ∧
+      acl_pricing_practices_periodic_exception true true true false false = true := by constructor <;> rfl
+theorem acl_pricing_practices_periodic_exception_depends_on_periodicPayments :
+    (acl_pricing_practices_periodic_exception true true false false false = false) ∧
+      acl_pricing_practices_periodic_exception true true true false false = true := by constructor <;> rfl
+theorem acl_pricing_practices_periodic_exception_depends_on_alsoGoods :
+    (acl_pricing_practices_periodic_exception true true true false false = true) ∧
+      acl_pricing_practices_periodic_exception true true true true false = false := by constructor <;> rfl
+theorem acl_pricing_practices_periodic_exception_depends_on_goodsDirectlyRelated :
+    (acl_pricing_practices_periodic_exception true true true true false = false) ∧
+      acl_pricing_practices_periodic_exception true true true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_periodic_exception_rejecting_assignment :
+    acl_pricing_practices_periodic_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Screens subsection 1 subject to the exceptions in subsections 3 and 4. Prominence must be assessed with subsections 5 and 6.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_offence_screen (representation singlePriceException corporateOnly : Bool) : Bool :=
+  (representation && (!singlePriceException) && (!corporateOnly))
+theorem acl_pricing_practices_offence_screen_satisfying_assignment :
+    acl_pricing_practices_offence_screen true false false = true := rfl
+theorem acl_pricing_practices_offence_screen_depends_on_representation :
+    (acl_pricing_practices_offence_screen false false false = false) ∧
+      acl_pricing_practices_offence_screen true false false = true := by constructor <;> rfl
+theorem acl_pricing_practices_offence_screen_depends_on_singlePriceException :
+    (acl_pricing_practices_offence_screen true false false = true) ∧
+      acl_pricing_practices_offence_screen true true false = false := by constructor <;> rfl
+theorem acl_pricing_practices_offence_screen_depends_on_corporateOnly :
+    (acl_pricing_practices_offence_screen true false false = true) ∧
+      acl_pricing_practices_offence_screen true false true = false := by constructor <;> rfl
+theorem acl_pricing_practices_offence_screen_rejecting_assignment :
+    acl_pricing_practices_offence_screen false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a corporate offender with determinable attributable benefit, the maximum uses the greater of $100 million and three times that benefit.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_benefit_166 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_pricing_practices_benefit_166_satisfying_assignment :
+    acl_pricing_practices_benefit_166 true true = true := rfl
+theorem acl_pricing_practices_benefit_166_depends_on_bodyCorporate :
+    (acl_pricing_practices_benefit_166 false true = false) ∧
+      acl_pricing_practices_benefit_166 true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_benefit_166_depends_on_benefitDetermined :
+    (acl_pricing_practices_benefit_166 true false = false) ∧
+      acl_pricing_practices_benefit_166 true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_benefit_166_rejecting_assignment :
+    acl_pricing_practices_benefit_166 false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a corporate offender without determinable attributable benefit, the maximum uses the greater of $100 million and 30% of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_turnover_166 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_pricing_practices_turnover_166_satisfying_assignment :
+    acl_pricing_practices_turnover_166 true false = true := rfl
+theorem acl_pricing_practices_turnover_166_depends_on_bodyCorporate :
+    (acl_pricing_practices_turnover_166 false false = false) ∧
+      acl_pricing_practices_turnover_166 true false = true := by constructor <;> rfl
+theorem acl_pricing_practices_turnover_166_depends_on_benefitDetermined :
+    (acl_pricing_practices_turnover_166 true false = true) ∧
+      acl_pricing_practices_turnover_166 true true = false := by constructor <;> rfl
+theorem acl_pricing_practices_turnover_166_rejecting_assignment :
+    acl_pricing_practices_turnover_166 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for an offender other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3. -/
+def acl_pricing_practices_individual_166 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_pricing_practices_individual_166_satisfying_assignment :
+    acl_pricing_practices_individual_166 false = true := rfl
+theorem acl_pricing_practices_individual_166_depends_on_bodyCorporate :
+    (acl_pricing_practices_individual_166 false = true) ∧
+      acl_pricing_practices_individual_166 true = false := by constructor <;> rfl
+theorem acl_pricing_practices_individual_166_rejecting_assignment :
+    acl_pricing_practices_individual_166 true = false := rfl
+
+/- Reviewed on 2026-12-19. The promised benefit is in return for prospective customer names or other assistance supplying consumers.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 167 Referral selling / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280. -/
+def acl_pricing_practices_benefit_route (names assistance : Bool) : Bool :=
+  (names || assistance)
+theorem acl_pricing_practices_benefit_route_satisfying_assignment :
+    acl_pricing_practices_benefit_route false true = true := rfl
+theorem acl_pricing_practices_benefit_route_depends_on_names :
+    (acl_pricing_practices_benefit_route false false = false) ∧
+      acl_pricing_practices_benefit_route true false = true := by constructor <;> rfl
+theorem acl_pricing_practices_benefit_route_depends_on_assistance :
+    (acl_pricing_practices_benefit_route false false = false) ∧
+      acl_pricing_practices_benefit_route false true = true := by constructor <;> rfl
+theorem acl_pricing_practices_benefit_route_rejecting_assignment :
+    acl_pricing_practices_benefit_route false false = false := rfl
+
+/- Reviewed on 2026-12-19. Screens inducement by a promised rebate, commission or other benefit contingent on an event after the contract. The benefit must be for names or assistance.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 167 Referral selling / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280. -/
+def acl_pricing_practices_referral_screen (trade inducesConsumer goodsOrServices postContractBenefit benefitForReferral postContractContingency : Bool) : Bool :=
+  (trade && inducesConsumer && goodsOrServices && postContractBenefit && benefitForReferral && postContractContingency)
+theorem acl_pricing_practices_referral_screen_satisfying_assignment :
+    acl_pricing_practices_referral_screen true true true true true true = true := rfl
+theorem acl_pricing_practices_referral_screen_depends_on_trade :
+    (acl_pricing_practices_referral_screen false true true true true true = false) ∧
+      acl_pricing_practices_referral_screen true true true true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_referral_screen_depends_on_inducesConsumer :
+    (acl_pricing_practices_referral_screen true false true true true true = false) ∧
+      acl_pricing_practices_referral_screen true true true true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_referral_screen_depends_on_goodsOrServices :
+    (acl_pricing_practices_referral_screen true true false true true true = false) ∧
+      acl_pricing_practices_referral_screen true true true true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_referral_screen_depends_on_postContractBenefit :
+    (acl_pricing_practices_referral_screen true true true false true true = false) ∧
+      acl_pricing_practices_referral_screen true true true true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_referral_screen_depends_on_benefitForReferral :
+    (acl_pricing_practices_referral_screen true true true true false true = false) ∧
+      acl_pricing_practices_referral_screen true true true true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_referral_screen_depends_on_postContractContingency :
+    (acl_pricing_practices_referral_screen true true true true true false = false) ∧
+      acl_pricing_practices_referral_screen true true true true true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_referral_screen_rejecting_assignment :
+    acl_pricing_practices_referral_screen false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a corporate offender with determinable attributable benefit, the maximum uses the greater of $100 million and three times that benefit.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 167 Referral selling / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280. -/
+def acl_pricing_practices_benefit_167 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_pricing_practices_benefit_167_satisfying_assignment :
+    acl_pricing_practices_benefit_167 true true = true := rfl
+theorem acl_pricing_practices_benefit_167_depends_on_bodyCorporate :
+    (acl_pricing_practices_benefit_167 false true = false) ∧
+      acl_pricing_practices_benefit_167 true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_benefit_167_depends_on_benefitDetermined :
+    (acl_pricing_practices_benefit_167 true false = false) ∧
+      acl_pricing_practices_benefit_167 true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_benefit_167_rejecting_assignment :
+    acl_pricing_practices_benefit_167 false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a corporate offender without determinable attributable benefit, the maximum uses the greater of $100 million and 30% of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 167 Referral selling / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280. -/
+def acl_pricing_practices_turnover_167 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_pricing_practices_turnover_167_satisfying_assignment :
+    acl_pricing_practices_turnover_167 true false = true := rfl
+theorem acl_pricing_practices_turnover_167_depends_on_bodyCorporate :
+    (acl_pricing_practices_turnover_167 false false = false) ∧
+      acl_pricing_practices_turnover_167 true false = true := by constructor <;> rfl
+theorem acl_pricing_practices_turnover_167_depends_on_benefitDetermined :
+    (acl_pricing_practices_turnover_167 true false = true) ∧
+      acl_pricing_practices_turnover_167 true true = false := by constructor <;> rfl
+theorem acl_pricing_practices_turnover_167_rejecting_assignment :
+    acl_pricing_practices_turnover_167 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for an offender other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 167 Referral selling / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280. -/
+def acl_pricing_practices_individual_167 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_pricing_practices_individual_167_satisfying_assignment :
+    acl_pricing_practices_individual_167 false = true := rfl
+theorem acl_pricing_practices_individual_167_depends_on_bodyCorporate :
+    (acl_pricing_practices_individual_167 false = true) ∧
+      acl_pricing_practices_individual_167 true = false := by constructor <;> rfl
+theorem acl_pricing_practices_individual_167_rejecting_assignment :
+    acl_pricing_practices_individual_167 true = false := rfl
+
+/- Reviewed on 2026-12-19. Any one of the supplied conduct findings satisfies the conduct limb.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07. -/
+def acl_pricing_practices_conduct (physicalForce undueHarassment undueCoercion : Bool) : Bool :=
+  (physicalForce || undueHarassment || undueCoercion)
+theorem acl_pricing_practices_conduct_satisfying_assignment :
+    acl_pricing_practices_conduct false false true = true := rfl
+theorem acl_pricing_practices_conduct_depends_on_physicalForce :
+    (acl_pricing_practices_conduct false false false = false) ∧
+      acl_pricing_practices_conduct true false false = true := by constructor <;> rfl
+theorem acl_pricing_practices_conduct_depends_on_undueHarassment :
+    (acl_pricing_practices_conduct false false false = false) ∧
+      acl_pricing_practices_conduct false true false = true := by constructor <;> rfl
+theorem acl_pricing_practices_conduct_depends_on_undueCoercion :
+    (acl_pricing_practices_conduct false false false = false) ∧
+      acl_pricing_practices_conduct false false true = true := by constructor <;> rfl
+theorem acl_pricing_practices_conduct_rejecting_assignment :
+    acl_pricing_practices_conduct false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Screens the four connections in subsection 1(b), including the stated possible transactions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07. -/
+def acl_pricing_practices_connection (supply goodsServicesPayment landTransaction landPayment : Bool) : Bool :=
+  (supply || goodsServicesPayment || landTransaction || landPayment)
+theorem acl_pricing_practices_connection_satisfying_assignment :
+    acl_pricing_practices_connection false false false true = true := rfl
+theorem acl_pricing_practices_connection_depends_on_supply :
+    (acl_pricing_practices_connection false false false false = false) ∧
+      acl_pricing_practices_connection true false false false = true := by constructor <;> rfl
+theorem acl_pricing_practices_connection_depends_on_goodsServicesPayment :
+    (acl_pricing_practices_connection false false false false = false) ∧
+      acl_pricing_practices_connection false true false false = true := by constructor <;> rfl
+theorem acl_pricing_practices_connection_depends_on_landTransaction :
+    (acl_pricing_practices_connection false false false false = false) ∧
+      acl_pricing_practices_connection false false true false = true := by constructor <;> rfl
+theorem acl_pricing_practices_connection_depends_on_landPayment :
+    (acl_pricing_practices_connection false false false false = false) ∧
+      acl_pricing_practices_connection false false false true = true := by constructor <;> rfl
+theorem acl_pricing_practices_connection_rejecting_assignment :
+    acl_pricing_practices_connection false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Both the conduct and connection limbs are required.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07. -/
+def acl_pricing_practices_harassment_screen (conduct connection : Bool) : Bool :=
+  (conduct && connection)
+theorem acl_pricing_practices_harassment_screen_satisfying_assignment :
+    acl_pricing_practices_harassment_screen true true = true := rfl
+theorem acl_pricing_practices_harassment_screen_depends_on_conduct :
+    (acl_pricing_practices_harassment_screen false true = false) ∧
+      acl_pricing_practices_harassment_screen true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_harassment_screen_depends_on_connection :
+    (acl_pricing_practices_harassment_screen true false = false) ∧
+      acl_pricing_practices_harassment_screen true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_harassment_screen_rejecting_assignment :
+    acl_pricing_practices_harassment_screen false false = false := rfl
+
+/- Reviewed on 2026-12-19. The land limbs do not displace other provisions of this Part. Their independent application is supplied.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07. -/
+def acl_pricing_practices_other_provisions (landConnection otherProvisionApplies : Bool) : Bool :=
+  (landConnection && otherProvisionApplies)
+theorem acl_pricing_practices_other_provisions_satisfying_assignment :
+    acl_pricing_practices_other_provisions true true = true := rfl
+theorem acl_pricing_practices_other_provisions_depends_on_landConnection :
+    (acl_pricing_practices_other_provisions false true = false) ∧
+      acl_pricing_practices_other_provisions true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_other_provisions_depends_on_otherProvisionApplies :
+    (acl_pricing_practices_other_provisions true false = false) ∧
+      acl_pricing_practices_other_provisions true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_other_provisions_rejecting_assignment :
+    acl_pricing_practices_other_provisions false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a corporate offender with determinable attributable benefit, the maximum uses the greater of $100 million and three times that benefit.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07. -/
+def acl_pricing_practices_benefit_168 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_pricing_practices_benefit_168_satisfying_assignment :
+    acl_pricing_practices_benefit_168 true true = true := rfl
+theorem acl_pricing_practices_benefit_168_depends_on_bodyCorporate :
+    (acl_pricing_practices_benefit_168 false true = false) ∧
+      acl_pricing_practices_benefit_168 true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_benefit_168_depends_on_benefitDetermined :
+    (acl_pricing_practices_benefit_168 true false = false) ∧
+      acl_pricing_practices_benefit_168 true true = true := by constructor <;> rfl
+theorem acl_pricing_practices_benefit_168_rejecting_assignment :
+    acl_pricing_practices_benefit_168 false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a corporate offender without determinable attributable benefit, the maximum uses the greater of $100 million and 30% of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07. -/
+def acl_pricing_practices_turnover_168 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_pricing_practices_turnover_168_satisfying_assignment :
+    acl_pricing_practices_turnover_168 true false = true := rfl
+theorem acl_pricing_practices_turnover_168_depends_on_bodyCorporate :
+    (acl_pricing_practices_turnover_168 false false = false) ∧
+      acl_pricing_practices_turnover_168 true false = true := by constructor <;> rfl
+theorem acl_pricing_practices_turnover_168_depends_on_benefitDetermined :
+    (acl_pricing_practices_turnover_168 true false = true) ∧
+      acl_pricing_practices_turnover_168 true true = false := by constructor <;> rfl
+theorem acl_pricing_practices_turnover_168_rejecting_assignment :
+    acl_pricing_practices_turnover_168 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for an offender other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07. -/
+def acl_pricing_practices_individual_168 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_pricing_practices_individual_168_satisfying_assignment :
+    acl_pricing_practices_individual_168 false = true := rfl
+theorem acl_pricing_practices_individual_168_depends_on_bodyCorporate :
+    (acl_pricing_practices_individual_168 false = true) ∧
+      acl_pricing_practices_individual_168 true = false := by constructor <;> rfl
+theorem acl_pricing_practices_individual_168_rejecting_assignment :
+    acl_pricing_practices_individual_168 true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -27924,5 +28371,281 @@ theorem acl_entries_pricing_individual_fine_input_assignments_are_distinct : (bo
 theorem acl_entries_pricing_individual_fine_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_entries_pricing_individual_fine_truth_table_true_count : booleanTrueCount acl_entries_pricing_individual_fine_truth_table = 1 := by decide
 theorem acl_entries_pricing_individual_fine_truth_table_false_count : booleanFalseCount acl_entries_pricing_individual_fine_truth_table = 1 := by decide
+
+def acl_pricing_practices_representation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, householdSupply, householdPromotion, partConsideration] =>
+        acl_pricing_practices_representation trade householdSupply householdPromotion partConsideration
+    | _ => false)
+theorem acl_pricing_practices_representation_truth_table_row_count : acl_pricing_practices_representation_truth_table.length = 16 := by simp [acl_pricing_practices_representation_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_representation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_pricing_practices_representation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_pricing_practices_representation_truth_table_true_count : booleanTrueCount acl_pricing_practices_representation_truth_table = 3 := by decide
+theorem acl_pricing_practices_representation_truth_table_false_count : booleanFalseCount acl_pricing_practices_representation_truth_table = 13 := by decide
+
+def acl_pricing_practices_shipping_may_be_omitted_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [goods, sendingCharge] =>
+        acl_pricing_practices_shipping_may_be_omitted goods sendingCharge
+    | _ => false)
+theorem acl_pricing_practices_shipping_may_be_omitted_truth_table_row_count : acl_pricing_practices_shipping_may_be_omitted_truth_table.length = 4 := by simp [acl_pricing_practices_shipping_may_be_omitted_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_shipping_may_be_omitted_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_pricing_practices_shipping_may_be_omitted_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_pricing_practices_shipping_may_be_omitted_truth_table_true_count : booleanTrueCount acl_pricing_practices_shipping_may_be_omitted_truth_table = 1 := by decide
+theorem acl_pricing_practices_shipping_may_be_omitted_truth_table_false_count : booleanFalseCount acl_pricing_practices_shipping_may_be_omitted_truth_table = 3 := by decide
+
+def acl_pricing_practices_shipping_disclosure_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [goods, sendingOmitted, minimumKnown, minimumSpecified] =>
+        acl_pricing_practices_shipping_disclosure goods sendingOmitted minimumKnown minimumSpecified
+    | _ => false)
+theorem acl_pricing_practices_shipping_disclosure_truth_table_row_count : acl_pricing_practices_shipping_disclosure_truth_table.length = 16 := by simp [acl_pricing_practices_shipping_disclosure_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_shipping_disclosure_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_pricing_practices_shipping_disclosure_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_pricing_practices_shipping_disclosure_truth_table_true_count : booleanTrueCount acl_pricing_practices_shipping_disclosure_truth_table = 15 := by decide
+theorem acl_pricing_practices_shipping_disclosure_truth_table_false_count : booleanFalseCount acl_pricing_practices_shipping_disclosure_truth_table = 1 := by decide
+
+def acl_pricing_practices_single_price_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [singleFigure, prominent, shippingDisclosure] =>
+        acl_pricing_practices_single_price_exception singleFigure prominent shippingDisclosure
+    | _ => false)
+theorem acl_pricing_practices_single_price_exception_truth_table_row_count : acl_pricing_practices_single_price_exception_truth_table.length = 8 := by simp [acl_pricing_practices_single_price_exception_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_single_price_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_pricing_practices_single_price_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_pricing_practices_single_price_exception_truth_table_true_count : booleanTrueCount acl_pricing_practices_single_price_exception_truth_table = 1 := by decide
+theorem acl_pricing_practices_single_price_exception_truth_table_false_count : booleanFalseCount acl_pricing_practices_single_price_exception_truth_table = 7 := by decide
+
+def acl_pricing_practices_corporate_only_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exclusivelyCorporate] =>
+        acl_pricing_practices_corporate_only exclusivelyCorporate
+    | _ => false)
+theorem acl_pricing_practices_corporate_only_truth_table_row_count : acl_pricing_practices_corporate_only_truth_table.length = 2 := by simp [acl_pricing_practices_corporate_only_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_corporate_only_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_pricing_practices_corporate_only_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_pricing_practices_corporate_only_truth_table_true_count : booleanTrueCount acl_pricing_practices_corporate_only_truth_table = 1 := by decide
+theorem acl_pricing_practices_corporate_only_truth_table_false_count : booleanFalseCount acl_pricing_practices_corporate_only_truth_table = 1 := by decide
+
+def acl_pricing_practices_prominence_floor_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [atLeastMostProminent] =>
+        acl_pricing_practices_prominence_floor atLeastMostProminent
+    | _ => false)
+theorem acl_pricing_practices_prominence_floor_truth_table_row_count : acl_pricing_practices_prominence_floor_truth_table.length = 2 := by simp [acl_pricing_practices_prominence_floor_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_prominence_floor_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_pricing_practices_prominence_floor_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_pricing_practices_prominence_floor_truth_table_true_count : booleanTrueCount acl_pricing_practices_prominence_floor_truth_table = 1 := by decide
+theorem acl_pricing_practices_prominence_floor_truth_table_false_count : booleanFalseCount acl_pricing_practices_prominence_floor_truth_table = 1 := by decide
+
+def acl_pricing_practices_periodic_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [services, termSupply, periodicPayments, alsoGoods, goodsDirectlyRelated] =>
+        acl_pricing_practices_periodic_exception services termSupply periodicPayments alsoGoods goodsDirectlyRelated
+    | _ => false)
+theorem acl_pricing_practices_periodic_exception_truth_table_row_count : acl_pricing_practices_periodic_exception_truth_table.length = 32 := by simp [acl_pricing_practices_periodic_exception_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_periodic_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_pricing_practices_periodic_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_pricing_practices_periodic_exception_truth_table_true_count : booleanTrueCount acl_pricing_practices_periodic_exception_truth_table = 3 := by decide
+theorem acl_pricing_practices_periodic_exception_truth_table_false_count : booleanFalseCount acl_pricing_practices_periodic_exception_truth_table = 29 := by decide
+
+def acl_pricing_practices_offence_screen_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [representation, singlePriceException, corporateOnly] =>
+        acl_pricing_practices_offence_screen representation singlePriceException corporateOnly
+    | _ => false)
+theorem acl_pricing_practices_offence_screen_truth_table_row_count : acl_pricing_practices_offence_screen_truth_table.length = 8 := by simp [acl_pricing_practices_offence_screen_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_offence_screen_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_pricing_practices_offence_screen_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_pricing_practices_offence_screen_truth_table_true_count : booleanTrueCount acl_pricing_practices_offence_screen_truth_table = 1 := by decide
+theorem acl_pricing_practices_offence_screen_truth_table_false_count : booleanFalseCount acl_pricing_practices_offence_screen_truth_table = 7 := by decide
+
+def acl_pricing_practices_benefit_166_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_pricing_practices_benefit_166 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_pricing_practices_benefit_166_truth_table_row_count : acl_pricing_practices_benefit_166_truth_table.length = 4 := by simp [acl_pricing_practices_benefit_166_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_benefit_166_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_pricing_practices_benefit_166_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_pricing_practices_benefit_166_truth_table_true_count : booleanTrueCount acl_pricing_practices_benefit_166_truth_table = 1 := by decide
+theorem acl_pricing_practices_benefit_166_truth_table_false_count : booleanFalseCount acl_pricing_practices_benefit_166_truth_table = 3 := by decide
+
+def acl_pricing_practices_turnover_166_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_pricing_practices_turnover_166 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_pricing_practices_turnover_166_truth_table_row_count : acl_pricing_practices_turnover_166_truth_table.length = 4 := by simp [acl_pricing_practices_turnover_166_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_turnover_166_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_pricing_practices_turnover_166_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_pricing_practices_turnover_166_truth_table_true_count : booleanTrueCount acl_pricing_practices_turnover_166_truth_table = 1 := by decide
+theorem acl_pricing_practices_turnover_166_truth_table_false_count : booleanFalseCount acl_pricing_practices_turnover_166_truth_table = 3 := by decide
+
+def acl_pricing_practices_individual_166_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_pricing_practices_individual_166 bodyCorporate
+    | _ => false)
+theorem acl_pricing_practices_individual_166_truth_table_row_count : acl_pricing_practices_individual_166_truth_table.length = 2 := by simp [acl_pricing_practices_individual_166_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_individual_166_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_pricing_practices_individual_166_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_pricing_practices_individual_166_truth_table_true_count : booleanTrueCount acl_pricing_practices_individual_166_truth_table = 1 := by decide
+theorem acl_pricing_practices_individual_166_truth_table_false_count : booleanFalseCount acl_pricing_practices_individual_166_truth_table = 1 := by decide
+
+def acl_pricing_practices_benefit_route_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [names, assistance] =>
+        acl_pricing_practices_benefit_route names assistance
+    | _ => false)
+theorem acl_pricing_practices_benefit_route_truth_table_row_count : acl_pricing_practices_benefit_route_truth_table.length = 4 := by simp [acl_pricing_practices_benefit_route_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_benefit_route_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_pricing_practices_benefit_route_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_pricing_practices_benefit_route_truth_table_true_count : booleanTrueCount acl_pricing_practices_benefit_route_truth_table = 3 := by decide
+theorem acl_pricing_practices_benefit_route_truth_table_false_count : booleanFalseCount acl_pricing_practices_benefit_route_truth_table = 1 := by decide
+
+def acl_pricing_practices_referral_screen_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [trade, inducesConsumer, goodsOrServices, postContractBenefit, benefitForReferral, postContractContingency] =>
+        acl_pricing_practices_referral_screen trade inducesConsumer goodsOrServices postContractBenefit benefitForReferral postContractContingency
+    | _ => false)
+theorem acl_pricing_practices_referral_screen_truth_table_row_count : acl_pricing_practices_referral_screen_truth_table.length = 64 := by simp [acl_pricing_practices_referral_screen_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_referral_screen_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_pricing_practices_referral_screen_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_pricing_practices_referral_screen_truth_table_true_count : booleanTrueCount acl_pricing_practices_referral_screen_truth_table = 1 := by decide
+theorem acl_pricing_practices_referral_screen_truth_table_false_count : booleanFalseCount acl_pricing_practices_referral_screen_truth_table = 63 := by decide
+
+def acl_pricing_practices_benefit_167_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_pricing_practices_benefit_167 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_pricing_practices_benefit_167_truth_table_row_count : acl_pricing_practices_benefit_167_truth_table.length = 4 := by simp [acl_pricing_practices_benefit_167_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_benefit_167_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_pricing_practices_benefit_167_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_pricing_practices_benefit_167_truth_table_true_count : booleanTrueCount acl_pricing_practices_benefit_167_truth_table = 1 := by decide
+theorem acl_pricing_practices_benefit_167_truth_table_false_count : booleanFalseCount acl_pricing_practices_benefit_167_truth_table = 3 := by decide
+
+def acl_pricing_practices_turnover_167_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_pricing_practices_turnover_167 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_pricing_practices_turnover_167_truth_table_row_count : acl_pricing_practices_turnover_167_truth_table.length = 4 := by simp [acl_pricing_practices_turnover_167_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_turnover_167_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_pricing_practices_turnover_167_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_pricing_practices_turnover_167_truth_table_true_count : booleanTrueCount acl_pricing_practices_turnover_167_truth_table = 1 := by decide
+theorem acl_pricing_practices_turnover_167_truth_table_false_count : booleanFalseCount acl_pricing_practices_turnover_167_truth_table = 3 := by decide
+
+def acl_pricing_practices_individual_167_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_pricing_practices_individual_167 bodyCorporate
+    | _ => false)
+theorem acl_pricing_practices_individual_167_truth_table_row_count : acl_pricing_practices_individual_167_truth_table.length = 2 := by simp [acl_pricing_practices_individual_167_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_individual_167_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_pricing_practices_individual_167_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_pricing_practices_individual_167_truth_table_true_count : booleanTrueCount acl_pricing_practices_individual_167_truth_table = 1 := by decide
+theorem acl_pricing_practices_individual_167_truth_table_false_count : booleanFalseCount acl_pricing_practices_individual_167_truth_table = 1 := by decide
+
+def acl_pricing_practices_conduct_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [physicalForce, undueHarassment, undueCoercion] =>
+        acl_pricing_practices_conduct physicalForce undueHarassment undueCoercion
+    | _ => false)
+theorem acl_pricing_practices_conduct_truth_table_row_count : acl_pricing_practices_conduct_truth_table.length = 8 := by simp [acl_pricing_practices_conduct_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_conduct_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_pricing_practices_conduct_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_pricing_practices_conduct_truth_table_true_count : booleanTrueCount acl_pricing_practices_conduct_truth_table = 7 := by decide
+theorem acl_pricing_practices_conduct_truth_table_false_count : booleanFalseCount acl_pricing_practices_conduct_truth_table = 1 := by decide
+
+def acl_pricing_practices_connection_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supply, goodsServicesPayment, landTransaction, landPayment] =>
+        acl_pricing_practices_connection supply goodsServicesPayment landTransaction landPayment
+    | _ => false)
+theorem acl_pricing_practices_connection_truth_table_row_count : acl_pricing_practices_connection_truth_table.length = 16 := by simp [acl_pricing_practices_connection_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_connection_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_pricing_practices_connection_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_pricing_practices_connection_truth_table_true_count : booleanTrueCount acl_pricing_practices_connection_truth_table = 15 := by decide
+theorem acl_pricing_practices_connection_truth_table_false_count : booleanFalseCount acl_pricing_practices_connection_truth_table = 1 := by decide
+
+def acl_pricing_practices_harassment_screen_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [conduct, connection] =>
+        acl_pricing_practices_harassment_screen conduct connection
+    | _ => false)
+theorem acl_pricing_practices_harassment_screen_truth_table_row_count : acl_pricing_practices_harassment_screen_truth_table.length = 4 := by simp [acl_pricing_practices_harassment_screen_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_harassment_screen_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_pricing_practices_harassment_screen_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_pricing_practices_harassment_screen_truth_table_true_count : booleanTrueCount acl_pricing_practices_harassment_screen_truth_table = 1 := by decide
+theorem acl_pricing_practices_harassment_screen_truth_table_false_count : booleanFalseCount acl_pricing_practices_harassment_screen_truth_table = 3 := by decide
+
+def acl_pricing_practices_other_provisions_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [landConnection, otherProvisionApplies] =>
+        acl_pricing_practices_other_provisions landConnection otherProvisionApplies
+    | _ => false)
+theorem acl_pricing_practices_other_provisions_truth_table_row_count : acl_pricing_practices_other_provisions_truth_table.length = 4 := by simp [acl_pricing_practices_other_provisions_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_other_provisions_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_pricing_practices_other_provisions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_pricing_practices_other_provisions_truth_table_true_count : booleanTrueCount acl_pricing_practices_other_provisions_truth_table = 1 := by decide
+theorem acl_pricing_practices_other_provisions_truth_table_false_count : booleanFalseCount acl_pricing_practices_other_provisions_truth_table = 3 := by decide
+
+def acl_pricing_practices_benefit_168_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_pricing_practices_benefit_168 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_pricing_practices_benefit_168_truth_table_row_count : acl_pricing_practices_benefit_168_truth_table.length = 4 := by simp [acl_pricing_practices_benefit_168_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_benefit_168_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_pricing_practices_benefit_168_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_pricing_practices_benefit_168_truth_table_true_count : booleanTrueCount acl_pricing_practices_benefit_168_truth_table = 1 := by decide
+theorem acl_pricing_practices_benefit_168_truth_table_false_count : booleanFalseCount acl_pricing_practices_benefit_168_truth_table = 3 := by decide
+
+def acl_pricing_practices_turnover_168_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_pricing_practices_turnover_168 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_pricing_practices_turnover_168_truth_table_row_count : acl_pricing_practices_turnover_168_truth_table.length = 4 := by simp [acl_pricing_practices_turnover_168_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_turnover_168_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_pricing_practices_turnover_168_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_pricing_practices_turnover_168_truth_table_true_count : booleanTrueCount acl_pricing_practices_turnover_168_truth_table = 1 := by decide
+theorem acl_pricing_practices_turnover_168_truth_table_false_count : booleanFalseCount acl_pricing_practices_turnover_168_truth_table = 3 := by decide
+
+def acl_pricing_practices_individual_168_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_pricing_practices_individual_168 bodyCorporate
+    | _ => false)
+theorem acl_pricing_practices_individual_168_truth_table_row_count : acl_pricing_practices_individual_168_truth_table.length = 2 := by simp [acl_pricing_practices_individual_168_truth_table, booleanAssignments_length]
+theorem acl_pricing_practices_individual_168_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_pricing_practices_individual_168_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_pricing_practices_individual_168_truth_table_true_count : booleanTrueCount acl_pricing_practices_individual_168_truth_table = 1 := by decide
+theorem acl_pricing_practices_individual_168_truth_table_false_count : booleanFalseCount acl_pricing_practices_individual_168_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

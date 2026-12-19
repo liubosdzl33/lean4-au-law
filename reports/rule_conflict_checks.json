@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "0e43b90a7b33b2ee2f2c729695858a39437cd91486da164c9477daf3fed6b7e9",
+  "scenarios_sha256": "7da3473ae8f3202a9de0499ed926654613e60370b2e1b45836ef488d6efe1897",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -34791,6 +34791,281 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "165",
           "sha256": "ca439fa93b0c7972b1417b2511d3f963e18e26f9e6182424f95de3e632ced3f6"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-shipping",
+      "interpretation": "Required minimum shipping disclosure cannot comply when the known minimum is omitted.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 15,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_shipping_disclosure",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "166",
+          "sha256": "28c61b9a9dd972a5898b35360298f6e3e09e75a6bbe00e674850ec95a750ad81"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-corporate",
+      "interpretation": "A corporate-only representation is excluded from the section 166 screen.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_offence_screen",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "166",
+          "sha256": "9e13026dc53a0e37eb6f2d155037a0d3cf9a3dafed4ad6fca69f24ca2e9c995f"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-periodic",
+      "interpretation": "A qualifying periodic contract can be outside the comparison requirement even below the comparison floor.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 6,
+      "barred": 32,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "services": true,
+          "term": true,
+          "periodic": true,
+          "goods": false,
+          "related": false,
+          "floor": false
+        },
+        {
+          "services": true,
+          "term": true,
+          "periodic": true,
+          "goods": false,
+          "related": true,
+          "floor": false
+        },
+        {
+          "services": true,
+          "term": true,
+          "periodic": true,
+          "goods": true,
+          "related": true,
+          "floor": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_periodic_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "166",
+          "sha256": "d67f5b2fe14924e284c7b15b0d7c143beeffbaba421d5a934eeea79fe956c855"
+        },
+        {
+          "id": "acl_pricing_practices_prominence_floor",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "166",
+          "sha256": "f913e2fe83b174cd52c152aa4983f3287b90e9e12e093d625e3861c3ab93bd61"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-unrelated-goods",
+      "interpretation": "Unrelated goods prevent the periodic services exception.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_periodic_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "166",
+          "sha256": "d67f5b2fe14924e284c7b15b0d7c143beeffbaba421d5a934eeea79fe956c855"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-referral",
+      "interpretation": "The referral offence screen requires a post-contract contingency.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_referral_screen",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "167",
+          "sha256": "57142041e998d4731e1b3daaedb81fb15e47aa53aecd8c07b59efe5a32a5aee2"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-conduct",
+      "interpretation": "The conduct limb requires at least one supplied finding.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_conduct",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "168",
+          "sha256": "688eb08b8c37146e43972a2df22b0e1b458c8b31265613ca3accdca3f54d61c9"
+        },
+        {
+          "id": "acl_pricing_practices_harassment_screen",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "168",
+          "sha256": "eb763bec11fd692db4d2a5baa0060a837f21d87dec4e3467dc4ca7a849dfa4d5"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-connection",
+      "interpretation": "The offence screen requires a connection under section 168(1)(b).",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 15,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_connection",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "168",
+          "sha256": "6f03dda779093941b2088c5ead7e70084c2441c49ad8505a57fc58c1ad572840"
+        },
+        {
+          "id": "acl_pricing_practices_harassment_screen",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "168",
+          "sha256": "eb763bec11fd692db4d2a5baa0060a837f21d87dec4e3467dc4ca7a849dfa4d5"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-preserved",
+      "interpretation": "The land connection can coexist with the independently established application of another provision.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "land": true,
+          "other": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_other_provisions",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "168",
+          "sha256": "2e390ab29021b079ba02863cbfbeffe1d6a21099a0a30754642c69417f92b90c"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-penalty-166",
+      "interpretation": "The determinable-benefit and turnover corporate penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_benefit_166",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "166",
+          "sha256": "e223ce5ae0a3bf3e3ae1505dc4d015a67139392ee994f6df5fa31b767015a557"
+        },
+        {
+          "id": "acl_pricing_practices_turnover_166",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "166",
+          "sha256": "39b9116e8b1b006bbb21c96a6f69e3cd1726d21f13e353af65b43001bb62d4eb"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-penalty-167",
+      "interpretation": "The determinable-benefit and turnover corporate penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_benefit_167",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "167",
+          "sha256": "d5c8ff21108c15c65bc1060ec99f2907d4641764c7e5c4d4d850af8690574d00"
+        },
+        {
+          "id": "acl_pricing_practices_turnover_167",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "167",
+          "sha256": "e45af079a30f7c24783222bd8385bebf75c5b7f2f9f09c0178568774ce65756a"
+        }
+      ]
+    },
+    {
+      "id": "acl-pricing-practices-penalty-168",
+      "interpretation": "The determinable-benefit and turnover corporate penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_pricing_practices_benefit_168",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "168",
+          "sha256": "f5a0b7daf3eb0d8ac917486892fe3d43b651748e8ad0929088c3a24ab00eca80"
+        },
+        {
+          "id": "acl_pricing_practices_turnover_168",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "168",
+          "sha256": "3dedf47ee963628333b9d862df843227b1c0b490fdfcba986f656ff415ed893a"
         }
       ]
     }

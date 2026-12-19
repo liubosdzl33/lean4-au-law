@@ -576,6 +576,13 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/tax_loss_calc.json --output reports/tax_loss_calculation_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/tax_loss_calc_checkpoint.json,reports/candidates/tax_loss_calc --batch reports/tax_loss_calc_retry_checkpoint.json,reports/candidates/tax_loss_calc_retry --output reports/tax_loss_calculation_usage.json --check
           for candidate in reports/candidates/tax_loss_calc/*.lean reports/candidates/tax_loss_calc_retry/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
+      - name: Check consumer pricing practices
+        run: |
+          python3 -m tools.check_acl_pricing_practices --check --verify-source --verify-lean
+          python3 -m tools.draft_acl_pricing_practices --check --verify-lean
+          python3 -m tools.compare_acl_pricing_practices_drafts --check --verify-lean
+          python3 -m tools.compile_reviewed_dnf --rule acl_pricing_practices_periodic_exception --rule acl_pricing_practices_referral_screen --rule acl_pricing_practices_conduct --output reports/acl_pricing_practices_dnf.json --lean-output examples/GeneratedPricingPracticesDnf.lean --check --verify-lean
+          lake env lean examples/ConsumerPricingPractices.lean
       - name: Check consumer entries and pricing
         run: |
           python3 -m tools.check_acl_entries_pricing --check --verify-source --verify-lean

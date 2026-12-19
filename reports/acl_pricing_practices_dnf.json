@@ -1,0 +1,123 @@
+{
+  "rules": [
+    {
+      "id": "acl_pricing_practices_periodic_exception",
+      "rule_sha256": "d67f5b2fe14924e284c7b15b0d7c143beeffbaba421d5a934eeea79fe956c855",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "inputs": [
+        "services",
+        "termSupply",
+        "periodicPayments",
+        "alsoGoods",
+        "goodsDirectlyRelated"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "services"
+              },
+              {
+                "var": "termSupply"
+              },
+              {
+                "var": "periodicPayments"
+              },
+              {
+                "var": "goodsDirectlyRelated"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "services"
+              },
+              {
+                "var": "termSupply"
+              },
+              {
+                "var": "periodicPayments"
+              },
+              {
+                "not": {
+                  "var": "alsoGoods"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 32
+    },
+    {
+      "id": "acl_pricing_practices_referral_screen",
+      "rule_sha256": "57142041e998d4731e1b3daaedb81fb15e47aa53aecd8c07b59efe5a32a5aee2",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "167",
+      "provision_key": "v3:bf8276e076929c11a99858539b8533b6f3ac653a50fd717a1d7e902ac6168359",
+      "inputs": [
+        "trade",
+        "inducesConsumer",
+        "goodsOrServices",
+        "postContractBenefit",
+        "benefitForReferral",
+        "postContractContingency"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "inducesConsumer"
+          },
+          {
+            "var": "goodsOrServices"
+          },
+          {
+            "var": "postContractBenefit"
+          },
+          {
+            "var": "benefitForReferral"
+          },
+          {
+            "var": "postContractContingency"
+          }
+        ]
+      },
+      "assignments": 64
+    },
+    {
+      "id": "acl_pricing_practices_conduct",
+      "rule_sha256": "688eb08b8c37146e43972a2df22b0e1b458c8b31265613ca3accdca3f54d61c9",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "168",
+      "provision_key": "v3:952c9205c954e514bffd50904227f44ac3842bacd42d9ee4e63bfec9ff475e0e",
+      "inputs": [
+        "physicalForce",
+        "undueHarassment",
+        "undueCoercion"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "var": "undueCoercion"
+          },
+          {
+            "var": "undueHarassment"
+          },
+          {
+            "var": "physicalForce"
+          }
+        ]
+      },
+      "assignments": 8
+    }
+  ],
+  "lean_sha256": "516ab31b31fcbf1ebc78eabf3ce3857e7dc1ecada7fa7d7f05f6ac9ffc55ba74",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

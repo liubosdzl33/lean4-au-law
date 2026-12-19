@@ -1,0 +1,348 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "166",
+  "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+  "provision_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "166": {
+      "start": 0,
+      "end": 3008,
+      "sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3"
+    },
+    "166(1)": {
+      "start": 58,
+      "end": 664,
+      "sha256": "ae2fb97c3d894144893f3d72a9e77b8bf5a06c9f8a2b96321b17093f4a7653ed"
+    },
+    "166(2)": {
+      "start": 665,
+      "end": 833,
+      "sha256": "b9d09650a8123856f945e2d5b13019d3694b2f075e490d27f28f359cef6b7f33"
+    },
+    "166(3)": {
+      "start": 834,
+      "end": 1406,
+      "sha256": "d83bbf9db3026261942536785ba99de93eced96f25bdb254401b5cf848c8bbca"
+    },
+    "166(4)": {
+      "start": 1407,
+      "end": 1503,
+      "sha256": "a8a7056dc8833880a6ca27959b7b4a2f2d3ae82f29aa790f3cde8e5687a5c4a5"
+    },
+    "166(5)": {
+      "start": 1504,
+      "end": 1769,
+      "sha256": "9203ada7dfa69b8233fc5fb8a0cab3edd1bc386133a8b69f384fea1ca3af34ec"
+    },
+    "166(6)": {
+      "start": 1770,
+      "end": 2187,
+      "sha256": "8e944a170743d8b5e067551c73a43e3c3af4a4ea8d494b8f1f935d0e8184ddb9"
+    },
+    "166(8)": {
+      "start": 2250,
+      "end": 2853,
+      "sha256": "64d2e54e4e93a86cc22b34232f74f61436f8ec4d449d739f8783364328e1ec44"
+    },
+    "166(9)": {
+      "start": 2854,
+      "end": 3008,
+      "sha256": "fcb5f7dc9a0f9994a8c534a0212c02bee5a478b5252679c7bacefd2aae00bccd"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_pricing_practices_representation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "householdSupply",
+        "householdPromotion",
+        "partConsideration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "or": [
+              {
+                "var": "householdSupply"
+              },
+              {
+                "var": "householdPromotion"
+              }
+            ]
+          },
+          {
+            "var": "partConsideration"
+          }
+        ]
+      },
+      "review_note": "Screens a part-price representation in connection with qualifying household supply or promotion in trade or commerce.",
+      "passage_ids": [
+        "166(1)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_shipping_may_be_omitted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "goods",
+        "sendingCharge"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods"
+          },
+          {
+            "var": "sendingCharge"
+          }
+        ]
+      },
+      "review_note": "A charge for sending goods may be excluded from the single price.",
+      "passage_ids": [
+        "166(2)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_shipping_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "goods",
+        "sendingOmitted",
+        "minimumKnown",
+        "minimumSpecified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "goods"
+            }
+          },
+          {
+            "not": {
+              "var": "sendingOmitted"
+            }
+          },
+          {
+            "not": {
+              "var": "minimumKnown"
+            }
+          },
+          {
+            "var": "minimumSpecified"
+          }
+        ]
+      },
+      "review_note": "When a sending charge is omitted for goods and its required minimum is known at representation time, that minimum must be specified.",
+      "passage_ids": [
+        "166(3)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_single_price_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "singleFigure",
+        "prominent",
+        "shippingDisclosure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "singleFigure"
+          },
+          {
+            "var": "prominent"
+          },
+          {
+            "var": "shippingDisclosure"
+          }
+        ]
+      },
+      "review_note": "The exception requires a prominent single figure and any required minimum sending-charge disclosure.",
+      "passage_ids": [
+        "166(3)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_corporate_only",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "exclusivelyCorporate"
+      ],
+      "formula": {
+        "var": "exclusivelyCorporate"
+      },
+      "review_note": "A representation made exclusively to a body corporate is excluded.",
+      "passage_ids": [
+        "166(4)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_prominence_floor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "atLeastMostProminent"
+      ],
+      "formula": {
+        "var": "atLeastMostProminent"
+      },
+      "review_note": "The single price must be at least as prominent as the most prominent part when subsection 5 applies. This is a necessary condition.",
+      "passage_ids": [
+        "166(5)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_periodic_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "services",
+        "termSupply",
+        "periodicPayments",
+        "alsoGoods",
+        "goodsDirectlyRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "services"
+          },
+          {
+            "var": "termSupply"
+          },
+          {
+            "var": "periodicPayments"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "alsoGoods"
+                }
+              },
+              {
+                "var": "goodsDirectlyRelated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The subsection 5 comparison does not apply to qualifying periodic service contracts; any supplied goods must be directly related.",
+      "passage_ids": [
+        "166(6)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_offence_screen",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "representation",
+        "singlePriceException",
+        "corporateOnly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representation"
+          },
+          {
+            "not": {
+              "var": "singlePriceException"
+            }
+          },
+          {
+            "not": {
+              "var": "corporateOnly"
+            }
+          }
+        ]
+      },
+      "review_note": "Screens subsection 1 subject to the exceptions in subsections 3 and 4. Prominence must be assessed with subsections 5 and 6.",
+      "passage_ids": [
+        "166(1)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_benefit_166",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "For a corporate offender with determinable attributable benefit, the maximum uses the greater of $100 million and three times that benefit.",
+      "passage_ids": [
+        "166(8)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_turnover_166",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "For a corporate offender without determinable attributable benefit, the maximum uses the greater of $100 million and 30% of adjusted breach-period turnover.",
+      "passage_ids": [
+        "166(8)"
+      ]
+    },
+    {
+      "id": "acl_pricing_practices_individual_166",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for an offender other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "166(9)"
+      ]
+    }
+  ]
+}

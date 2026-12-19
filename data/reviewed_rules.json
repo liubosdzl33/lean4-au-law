@@ -232018,6 +232018,660 @@
       "excerpt_sha256": "4a4d00f82712b27a392568a20ec7a06f007bd0da9d0c94edf03e6ae7165ee226",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 165 Multiple pricing / subsection (1)"
+    },
+    {
+      "id": "acl_pricing_practices_representation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Screens a part-price representation in connection with qualifying household supply or promotion in trade or commerce.",
+      "boolean_inputs": [
+        "trade",
+        "householdSupply",
+        "householdPromotion",
+        "partConsideration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "or": [
+              {
+                "var": "householdSupply"
+              },
+              {
+                "var": "householdPromotion"
+              }
+            ]
+          },
+          {
+            "var": "partConsideration"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (1)"
+    },
+    {
+      "id": "acl_pricing_practices_shipping_may_be_omitted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A charge for sending goods may be excluded from the single price.",
+      "boolean_inputs": [
+        "goods",
+        "sendingCharge"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods"
+          },
+          {
+            "var": "sendingCharge"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (2)"
+    },
+    {
+      "id": "acl_pricing_practices_shipping_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When a sending charge is omitted for goods and its required minimum is known at representation time, that minimum must be specified.",
+      "boolean_inputs": [
+        "goods",
+        "sendingOmitted",
+        "minimumKnown",
+        "minimumSpecified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "goods"
+            }
+          },
+          {
+            "not": {
+              "var": "sendingOmitted"
+            }
+          },
+          {
+            "not": {
+              "var": "minimumKnown"
+            }
+          },
+          {
+            "var": "minimumSpecified"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (3)"
+    },
+    {
+      "id": "acl_pricing_practices_single_price_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception requires a prominent single figure and any required minimum sending-charge disclosure.",
+      "boolean_inputs": [
+        "singleFigure",
+        "prominent",
+        "shippingDisclosure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "singleFigure"
+          },
+          {
+            "var": "prominent"
+          },
+          {
+            "var": "shippingDisclosure"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (3)"
+    },
+    {
+      "id": "acl_pricing_practices_corporate_only",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A representation made exclusively to a body corporate is excluded.",
+      "boolean_inputs": [
+        "exclusivelyCorporate"
+      ],
+      "formula": {
+        "var": "exclusivelyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (4)"
+    },
+    {
+      "id": "acl_pricing_practices_prominence_floor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The single price must be at least as prominent as the most prominent part when subsection 5 applies. This is a necessary condition.",
+      "boolean_inputs": [
+        "atLeastMostProminent"
+      ],
+      "formula": {
+        "var": "atLeastMostProminent"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (5)"
+    },
+    {
+      "id": "acl_pricing_practices_periodic_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subsection 5 comparison does not apply to qualifying periodic service contracts; any supplied goods must be directly related.",
+      "boolean_inputs": [
+        "services",
+        "termSupply",
+        "periodicPayments",
+        "alsoGoods",
+        "goodsDirectlyRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "services"
+          },
+          {
+            "var": "termSupply"
+          },
+          {
+            "var": "periodicPayments"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "alsoGoods"
+                }
+              },
+              {
+                "var": "goodsDirectlyRelated"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (6)"
+    },
+    {
+      "id": "acl_pricing_practices_offence_screen",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Screens subsection 1 subject to the exceptions in subsections 3 and 4. Prominence must be assessed with subsections 5 and 6.",
+      "boolean_inputs": [
+        "representation",
+        "singlePriceException",
+        "corporateOnly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representation"
+          },
+          {
+            "not": {
+              "var": "singlePriceException"
+            }
+          },
+          {
+            "not": {
+              "var": "corporateOnly"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (1)"
+    },
+    {
+      "id": "acl_pricing_practices_benefit_166",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a corporate offender with determinable attributable benefit, the maximum uses the greater of $100 million and three times that benefit.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (8)"
+    },
+    {
+      "id": "acl_pricing_practices_turnover_166",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a corporate offender without determinable attributable benefit, the maximum uses the greater of $100 million and 30% of adjusted breach-period turnover.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (8)"
+    },
+    {
+      "id": "acl_pricing_practices_individual_166",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The maximum fine for an offender other than a body corporate is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "166",
+      "provision_key": "v3:8b8d2936a568d3da88c3ca907fb9e23fe1cf5586c8e5575f546f8b95a516a596",
+      "extractor_version": 5,
+      "excerpt_sha256": "34cce39bd8a78c7310941cfed609a6cc9008854d3b397cb880800f0b6dd772b3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 4 — Pricing / section 166 Single price to be specified in certain circumstances / subsection (9)"
+    },
+    {
+      "id": "acl_pricing_practices_benefit_route",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The promised benefit is in return for prospective customer names or other assistance supplying consumers.",
+      "boolean_inputs": [
+        "names",
+        "assistance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "names"
+          },
+          {
+            "var": "assistance"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "167",
+      "provision_key": "v3:bf8276e076929c11a99858539b8533b6f3ac653a50fd717a1d7e902ac6168359",
+      "extractor_version": 5,
+      "excerpt_sha256": "62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 167 Referral selling / subsection (1)"
+    },
+    {
+      "id": "acl_pricing_practices_referral_screen",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Screens inducement by a promised rebate, commission or other benefit contingent on an event after the contract. The benefit must be for names or assistance.",
+      "boolean_inputs": [
+        "trade",
+        "inducesConsumer",
+        "goodsOrServices",
+        "postContractBenefit",
+        "benefitForReferral",
+        "postContractContingency"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "inducesConsumer"
+          },
+          {
+            "var": "goodsOrServices"
+          },
+          {
+            "var": "postContractBenefit"
+          },
+          {
+            "var": "benefitForReferral"
+          },
+          {
+            "var": "postContractContingency"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "167",
+      "provision_key": "v3:bf8276e076929c11a99858539b8533b6f3ac653a50fd717a1d7e902ac6168359",
+      "extractor_version": 5,
+      "excerpt_sha256": "62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 167 Referral selling / subsection (1)"
+    },
+    {
+      "id": "acl_pricing_practices_benefit_167",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a corporate offender with determinable attributable benefit, the maximum uses the greater of $100 million and three times that benefit.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "167",
+      "provision_key": "v3:bf8276e076929c11a99858539b8533b6f3ac653a50fd717a1d7e902ac6168359",
+      "extractor_version": 5,
+      "excerpt_sha256": "62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 167 Referral selling / subsection (3)"
+    },
+    {
+      "id": "acl_pricing_practices_turnover_167",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a corporate offender without determinable attributable benefit, the maximum uses the greater of $100 million and 30% of adjusted breach-period turnover.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "167",
+      "provision_key": "v3:bf8276e076929c11a99858539b8533b6f3ac653a50fd717a1d7e902ac6168359",
+      "extractor_version": 5,
+      "excerpt_sha256": "62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 167 Referral selling / subsection (3)"
+    },
+    {
+      "id": "acl_pricing_practices_individual_167",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The maximum fine for an offender other than a body corporate is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "167",
+      "provision_key": "v3:bf8276e076929c11a99858539b8533b6f3ac653a50fd717a1d7e902ac6168359",
+      "extractor_version": 5,
+      "excerpt_sha256": "62a18e4ce26c7fd42230c9af3ca8248a108959af338be2adcc8fd9182e8b4280",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 167 Referral selling / subsection (4)"
+    },
+    {
+      "id": "acl_pricing_practices_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Any one of the supplied conduct findings satisfies the conduct limb.",
+      "boolean_inputs": [
+        "physicalForce",
+        "undueHarassment",
+        "undueCoercion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "physicalForce"
+          },
+          {
+            "var": "undueHarassment"
+          },
+          {
+            "var": "undueCoercion"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "168",
+      "provision_key": "v3:952c9205c954e514bffd50904227f44ac3842bacd42d9ee4e63bfec9ff475e0e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (1)"
+    },
+    {
+      "id": "acl_pricing_practices_connection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Screens the four connections in subsection 1(b), including the stated possible transactions.",
+      "boolean_inputs": [
+        "supply",
+        "goodsServicesPayment",
+        "landTransaction",
+        "landPayment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "supply"
+          },
+          {
+            "var": "goodsServicesPayment"
+          },
+          {
+            "var": "landTransaction"
+          },
+          {
+            "var": "landPayment"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "168",
+      "provision_key": "v3:952c9205c954e514bffd50904227f44ac3842bacd42d9ee4e63bfec9ff475e0e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (1)"
+    },
+    {
+      "id": "acl_pricing_practices_harassment_screen",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Both the conduct and connection limbs are required.",
+      "boolean_inputs": [
+        "conduct",
+        "connection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conduct"
+          },
+          {
+            "var": "connection"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "168",
+      "provision_key": "v3:952c9205c954e514bffd50904227f44ac3842bacd42d9ee4e63bfec9ff475e0e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (1)"
+    },
+    {
+      "id": "acl_pricing_practices_other_provisions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The land limbs do not displace other provisions of this Part. Their independent application is supplied.",
+      "boolean_inputs": [
+        "landConnection",
+        "otherProvisionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "landConnection"
+          },
+          {
+            "var": "otherProvisionApplies"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "168",
+      "provision_key": "v3:952c9205c954e514bffd50904227f44ac3842bacd42d9ee4e63bfec9ff475e0e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (3)"
+    },
+    {
+      "id": "acl_pricing_practices_benefit_168",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a corporate offender with determinable attributable benefit, the maximum uses the greater of $100 million and three times that benefit.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "168",
+      "provision_key": "v3:952c9205c954e514bffd50904227f44ac3842bacd42d9ee4e63bfec9ff475e0e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (2A)"
+    },
+    {
+      "id": "acl_pricing_practices_turnover_168",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a corporate offender without determinable attributable benefit, the maximum uses the greater of $100 million and 30% of adjusted breach-period turnover.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "168",
+      "provision_key": "v3:952c9205c954e514bffd50904227f44ac3842bacd42d9ee4e63bfec9ff475e0e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (2A)"
+    },
+    {
+      "id": "acl_pricing_practices_individual_168",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The maximum fine for an offender other than a body corporate is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "168",
+      "provision_key": "v3:952c9205c954e514bffd50904227f44ac3842bacd42d9ee4e63bfec9ff475e0e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (2B)"
     }
   ]
 }

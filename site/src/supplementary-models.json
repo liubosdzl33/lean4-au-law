@@ -474,6 +474,14 @@
   {
     "source_key": "competition-consumer-act-2010",
     "version_id": "C2026C00486",
+    "source_pins": "data/acl_pricing_practices_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerPricingPractices.lean",
+    "label": "Consumer pricing practices",
+    "short_label": "Price rules"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
     "source_pins": "data/acl_entries_pricing_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ConsumerEntriesAndPricing.lean",
     "label": "Consumer entries and pricing",

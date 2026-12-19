@@ -1,0 +1,479 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "age": {
+      "binding": {
+        "source_key": "marriage-act-1961",
+        "version_id": "C2026C00129",
+        "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+        "provision_key": "v3:b568b485a001d7255699f45b80cb95976b4534994aee41044b66fab7aecef7fa",
+        "section": "11",
+        "focus": "",
+        "start": 0,
+        "end": 122,
+        "excerpt_sha256": "7e3e12089af246b2239ebcd5adfe5f7ddccd2c89216df3ebed02f550a34ec440"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "marriageable_age",
+            "meaning": "true means the person is of marriageable age for this marriage under section 11 subject to section 12.",
+            "inputs": [
+              "at_least_eighteen",
+              "effective_order_for_this_marriage"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "at_least_eighteen",
+                  "value": true
+                },
+                {
+                  "input": "effective_order_for_this_marriage",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "section 12 provisions are not modeled",
+              "the legal effect of an effective order is not fully modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1801.75,
+            "prompt_sha256": "d775a949e2cc453d9e241d39597948940ddba57e2f01af7473c59e293da9249f",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 382,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 135398121,
+            "input_vocabulary": [
+              "at_least_eighteen",
+              "effective_order_for_this_marriage"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "at_least_eighteen"
+                },
+                {
+                  "var": "effective_order_for_this_marriage"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 122,
+              "sha256": "7e3e12089af246b2239ebcd5adfe5f7ddccd2c89216df3ebed02f550a34ec440",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "at_least_eighteen": false,
+                  "effective_order_for_this_marriage": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "at_least_eighteen": true,
+                  "effective_order_for_this_marriage": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "marriageable_age",
+            "meaning": "true means the person is of marriageable age for this marriage under section 11 subject to section 12.",
+            "inputs": [
+              "at_least_eighteen",
+              "effective_order_for_this_marriage"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "at_least_eighteen",
+                  "value": true
+                },
+                {
+                  "input": "effective_order_for_this_marriage",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "section 12 provisions are not modeled",
+              "the legal effect of an effective order is not fully modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1528.83,
+            "prompt_sha256": "6c3172f8deacba4a29a4d70fbd00c458328f55986cecf5cf18a2797de5bdf646",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 596,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 130,
+            "load_duration_ns": 137613447,
+            "input_vocabulary": [
+              "at_least_eighteen",
+              "effective_order_for_this_marriage"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "at_least_eighteen"
+                },
+                {
+                  "var": "effective_order_for_this_marriage"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 122,
+              "sha256": "7e3e12089af246b2239ebcd5adfe5f7ddccd2c89216df3ebed02f550a34ec440",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "at_least_eighteen": false,
+                  "effective_order_for_this_marriage": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "at_least_eighteen": true,
+                  "effective_order_for_this_marriage": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "application": {
+      "binding": {
+        "source_key": "marriage-act-1961",
+        "version_id": "C2026C00129",
+        "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+        "provision_key": "v3:3aef0188b235a62568e09187830572803ff4aee1b3ebc39585facecd92e1e574",
+        "section": "12",
+        "focus": "",
+        "start": 0,
+        "end": 1763,
+        "excerpt_sha256": "90e3be4b25f8c797a74b0f4d9fc8e7ccaa1c89a2be4faa4ade098457d1f74c56"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_eligibility",
+            "meaning": "true means the applicant is eligible to apply under subsection 12(1) based on age and the other person's marriageable age",
+            "inputs": [
+              "at_least_sixteen",
+              "under_eighteen",
+              "other_marriageable"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "at_least_sixteen",
+                  "value": true
+                },
+                {
+                  "input": "under_eighteen",
+                  "value": false
+                },
+                {
+                  "input": "other_marriageable",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "does not model the exceptional circumstances requirement",
+              "does not model the discretion of the Judge or magistrate",
+              "does not model the 3-month time limit for marriage"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2224.1,
+            "prompt_sha256": "414b51ae9e3ab4998ce84d38ff461e6d69a0e8c6135581d2d7c9c3e4d46e225c",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 771,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 132654029,
+            "input_vocabulary": [
+              "at_least_sixteen",
+              "under_eighteen",
+              "other_marriageable"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "at_least_sixteen"
+                },
+                {
+                  "not": {
+                    "var": "under_eighteen"
+                  }
+                },
+                {
+                  "var": "other_marriageable"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 90,
+              "end": 598,
+              "sha256": "465a8b6ae6f39c08c58aae94037ca42ad8856389feaa2d8061d0a117da4953f9",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "at_least_sixteen": true,
+                  "under_eighteen": false,
+                  "other_marriageable": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "at_least_sixteen": true,
+                  "under_eighteen": true,
+                  "other_marriageable": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "screen_eligibility",
+            "meaning": "true means the applicant is eligible to apply under subsection 12(1) based on age and the other person's marriageable age",
+            "inputs": [
+              "at_least_sixteen",
+              "under_eighteen",
+              "other_marriageable"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "at_least_sixteen",
+                  "value": true
+                },
+                {
+                  "input": "under_eighteen",
+                  "value": false
+                },
+                {
+                  "input": "other_marriageable",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "does not model the exceptional circumstances requirement",
+              "does not model the discretion of the Judge or magistrate",
+              "does not model the 3-month time limit for marriage"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1879.74,
+            "prompt_sha256": "20b78d54c034f1e73b2a3afff8e9234670c8b2d9d1c3a2544fcff9f42926d9d4",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1031,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 127166338,
+            "input_vocabulary": [
+              "at_least_sixteen",
+              "under_eighteen",
+              "other_marriageable"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "at_least_sixteen"
+                },
+                {
+                  "not": {
+                    "var": "under_eighteen"
+                  }
+                },
+                {
+                  "var": "other_marriageable"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 90,
+              "end": 598,
+              "sha256": "465a8b6ae6f39c08c58aae94037ca42ad8856389feaa2d8061d0a117da4953f9",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "at_least_sixteen": true,
+                  "under_eighteen": false,
+                  "other_marriageable": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "at_least_sixteen": true,
+                  "under_eighteen": true,
+                  "other_marriageable": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "order_discretion": {
+      "binding": {
+        "source_key": "marriage-act-1961",
+        "version_id": "C2026C00129",
+        "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+        "provision_key": "v3:3aef0188b235a62568e09187830572803ff4aee1b3ebc39585facecd92e1e574",
+        "section": "12",
+        "focus": "",
+        "start": 0,
+        "end": 1763,
+        "excerpt_sha256": "90e3be4b25f8c797a74b0f4d9fc8e7ccaa1c89a2be4faa4ade098457d1f74c56"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "judge_may_make_order",
+            "meaning": "true means the judge is satisfied that the applicant is at least 16 and the circumstances are so exceptional and unusual as to justify the order",
+            "inputs": [
+              "satisfied_at_least_sixteen",
+              "satisfied_exceptional_unusual"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "satisfied_at_least_sixteen",
+                  "value": true
+                },
+                {
+                  "input": "satisfied_exceptional_unusual",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "discretion of the judge is not modeled",
+              "the requirement to hold an inquiry is not modeled",
+              "the effect of the order over time is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2078.69,
+            "prompt_sha256": "3f8cee355b976a3ebb0faf879fda85196eb4bdfae54f502a1d1b302d7346bfe9",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 777,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 125597969,
+            "input_vocabulary": [
+              "satisfied_at_least_sixteen",
+              "satisfied_exceptional_unusual"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "satisfied_at_least_sixteen"
+                },
+                {
+                  "var": "satisfied_exceptional_unusual"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 399,
+              "end": 702,
+              "sha256": "dedb96dbbc0da77b84b85e47465f56ed1081cd18ae3040603650acc15a3119b6",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L3",
+                "L4",
+                "L5"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

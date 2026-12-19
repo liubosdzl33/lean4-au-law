@@ -672,6 +672,7 @@ import LeanAuLaw.Commonwealth.LegislationRegistration
 import LeanAuLaw.Commonwealth.SocialSecurityAdministrationCommencement
 import LeanAuLaw.Commonwealth.MarriageCommencement
 import LeanAuLaw.Commonwealth.MarriageVoid
+import LeanAuLaw.Commonwealth.MarriageAge
 import LeanAuLaw.Commonwealth.AgedCarePreliminary
 import LeanAuLaw.Commonwealth.AgedCareDelivery
 import LeanAuLaw.Commonwealth.AgedCareGovernance

@@ -1,0 +1,16 @@
+{
+  "model_sha256": "a4fdca63da661cdbfb24584bea699ea6c2071186ad9135c0eaa6a91b48b5f1a9",
+  "pins_sha256": "8e53a9dd0860bf4a6f3bbd8e83c38943a7d87bfbb8f03fbac243231e6a08af7c",
+  "cases_sha256": "1fbef1b38152369f6ff248226bf9c799d1e76268a05afaeba010a0e5daaf2d66",
+  "counts": {
+    "application12": 14,
+    "age11": 14,
+    "order12": 8,
+    "inquiry12": 16,
+    "decision12": 48,
+    "refusal19": 3,
+    "interaction23B": 128
+  },
+  "total": 231,
+  "limits": "Finite screens use supplied judicial, timing and order-validity findings. The calendar deadline and actual exercise of discretion require evidence."
+}

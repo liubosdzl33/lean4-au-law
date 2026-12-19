@@ -49,6 +49,8 @@ checks 2,066 finite cases for selected required disclosures and consent.
 The [Marriage Act checks](marriage_void_checks.json) cover selected sections
 23A, 23B and 48, including independent grounds that survive a section 48 saving.
 The checks use supplied legal findings and do not decide validity under all law.
+The [marriageable-age checks](marriage_age_checks.json) add sections 11 and 12
+and test their interaction with the age ground in section 23B.
 
 
 

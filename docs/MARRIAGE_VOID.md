@@ -38,3 +38,7 @@ python3 -m tools.verify_marriage_void_source
 python3 -m tools.check_marriage_void --check --verify-lean
 python3 -m tools.draft_marriage_void --check --verify-lean
 ```
+
+The [marriageable-age model](../LeanAuLaw/Commonwealth/MarriageAge.lean)
+adds sections 11 and 12 and connects the age finding to section 23B(1)(e).
+See the [age checks and limitations](MARRIAGE_AGE.md).

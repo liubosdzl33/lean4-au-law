@@ -1,0 +1,346 @@
+{
+  "drafts_sha256": "a38cca14091bda58a7333a133a3ef8c3182ecafe57cf87cbd59daa585a268cc2",
+  "model_sha256": "bd7eefa0b2dd19de44940a12e09983547e4987d85669a6b03560227573d6814f",
+  "checks_sha256": "c28075a2590e42cb2d67c663e68cd758466cb7a33395c24573a88c81ee0e53ba",
+  "comparisons": [
+    {
+      "section": "130_1",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 490,
+        "generated_tokens": 218,
+        "elapsed_ms": 2626.64,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "131_1",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 484,
+        "generated_tokens": 176,
+        "elapsed_ms": 2455.86,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "131_2",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 14,
+      "witnesses": [
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": false,
+            "specified_law_required": false,
+            "code_required_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": false,
+            "specified_law_required": true,
+            "code_required_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": false,
+            "specified_law_required": true,
+            "code_required_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": true,
+            "specified_law_required": false,
+            "code_required_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": true,
+            "specified_law_required": false,
+            "code_required_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": true,
+            "specified_law_required": true,
+            "code_required_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": true,
+            "specified_law_required": true,
+            "code_required_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": false,
+            "specified_law_required": false,
+            "code_required_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": false,
+            "specified_law_required": false,
+            "code_required_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": false,
+            "specified_law_required": true,
+            "code_required_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": false,
+            "specified_law_required": true,
+            "code_required_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": true,
+            "specified_law_required": false,
+            "code_required_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": true,
+            "specified_law_required": false,
+            "code_required_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": true,
+            "specified_law_required": true,
+            "code_required_applicable": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 481,
+        "generated_tokens": 227,
+        "elapsed_ms": 3908.81,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "132_2",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 14,
+      "witnesses": [
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": false,
+            "specified_law_required": false,
+            "code_notified_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": false,
+            "specified_law_required": true,
+            "code_notified_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": false,
+            "specified_law_required": true,
+            "code_notified_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": true,
+            "specified_law_required": false,
+            "code_notified_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": true,
+            "specified_law_required": false,
+            "code_notified_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": true,
+            "specified_law_required": true,
+            "code_notified_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": false,
+            "very_unlikely": true,
+            "specified_law_required": true,
+            "code_notified_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": false,
+            "specified_law_required": false,
+            "code_notified_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": false,
+            "specified_law_required": false,
+            "code_notified_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": false,
+            "specified_law_required": true,
+            "code_notified_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": false,
+            "specified_law_required": true,
+            "code_notified_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": true,
+            "specified_law_required": false,
+            "code_notified_applicable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": true,
+            "specified_law_required": false,
+            "code_notified_applicable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "clearly_not_caused": true,
+            "very_unlikely": true,
+            "specified_law_required": true,
+            "code_notified_applicable": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 498,
+        "generated_tokens": 245,
+        "elapsed_ms": 3339.66,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

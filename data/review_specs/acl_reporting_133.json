@@ -1,0 +1,140 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "133",
+  "provision_key": "v3:bb0b10e0b9c426f0d25f6fd826078ea84a224c3ce94ca952e99464315a5e9e52",
+  "provision_sha256": "9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "133": {
+      "start": 0,
+      "end": 770,
+      "sha256": "9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_reporting_insurance_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "insuranceContract",
+        "recallSuppliedOrProposed",
+        "possibleDefectLiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "insuranceContract"
+          },
+          {
+            "or": [
+              {
+                "var": "recallSuppliedOrProposed"
+              },
+              {
+                "var": "possibleDefectLiability"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The insurance contract must relate to recall of supplied or proposed goods or liability for possible defects in those goods.",
+      "passage_ids": [
+        "133"
+      ]
+    },
+    {
+      "id": "acl_reporting_recipient",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "responsibleMinister",
+        "regulator",
+        "publicServicePerson",
+        "authorityOfficer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "regulator"
+          },
+          {
+            "var": "publicServicePerson"
+          },
+          {
+            "var": "authorityOfficer"
+          }
+        ]
+      },
+      "review_note": "Information may be given to any recipient specified in section 133.",
+      "passage_ids": [
+        "133"
+      ]
+    },
+    {
+      "id": "acl_reporting_liability_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "coveredContract",
+        "informationGivenToRecipient",
+        "liabilityBefore",
+        "liabilityAfter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "coveredContract"
+                },
+                {
+                  "var": "informationGivenToRecipient"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "liabilityBefore"
+                    }
+                  },
+                  {
+                    "var": "liabilityAfter"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "liabilityAfter"
+                    }
+                  },
+                  {
+                    "var": "liabilityBefore"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Insurer liability is unchanged solely by giving the information; other causes are outside this comparison.",
+      "passage_ids": [
+        "133"
+      ]
+    }
+  ]
+}

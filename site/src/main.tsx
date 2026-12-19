@@ -77,7 +77,7 @@ function Header({ path, onSearch, theme, onTheme }: { path: string; onSearch: ()
 function Footer() {
   return <footer className="footer"><div className="footer-inner">
     <div><a href="#/" className="footer-brand"><Mark/> Lean4 AU Law</a><p>Source-linked research in formal methods.</p></div>
-    <div className="footer-links"><a href={docHref('sources')}>Sources & attribution</a><a href={docHref('contributing')}>Contribute</a><a href={repo}>GitHub <Icon name="external" size={14}/></a></div>
+    <div className="footer-links"><a href={docHref('sources')}>Sources</a><a href={docHref('contributing')}>Contribute</a><a href={repo}>GitHub <Icon name="external" size={14}/></a></div>
     <p className="footer-note">Unofficial research software. Consult official legislation for authoritative text. This portal does not provide legal advice.</p>
   </div></footer>;
 }
@@ -255,14 +255,14 @@ function Home({ section }: { section: string | null }) {
             <div><dt>Local matrix</dt><dd>{matrix.models} model tags across {matrix.sources} sources</dd></div>
           </dl>
           <p>JSON parsing measures output format. The benchmark also records a Luna CLI comparison with different usage accounting.</p>
-          <a className="text-link" href={docHref('benchmark')}>Model notes <Icon name="arrow" size={16}/></a>
+          <a className="text-link" href={docHref('benchmark')}>Models <Icon name="arrow" size={16}/></a>
         </div>
       </div>
     </section>
     <ExamplePreview/>
     <section id="posters" className="poster-section page-width">
       <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> VISUAL GUIDES</div><h2>Project posters</h2></div>
-        <a className="text-link" href={docHref('posters-readme')}>Poster guide <Icon name="arrow" size={17}/></a>
+        <a className="text-link" href={docHref('posters-readme')}>Posters <Icon name="arrow" size={17}/></a>
       </div>
       <div className="poster-grid">
         {[
@@ -329,16 +329,16 @@ type GuidePath = {
 const guidePaths: GuidePath[] = [
     { title: 'Tutorials', description: 'Learn by following a worked example.', icon: 'book',
       slug: 'tutorials', audience: 'New readers', outcome: 'Trace a provision from its official text to a selected Lean definition and experiment with hypothetical findings.',
-      links: [['Try example', 'walkthrough'], ['Portal tutorial', 'portal_tutorial'], ['Hearsay model', 'civil_hearsay'], ['Posters', 'posters-readme']] },
+      links: [['Try it', 'walkthrough'], ['Tutorial', 'portal_tutorial'], ['Hearsay', 'civil_hearsay'], ['Posters', 'posters-readme']] },
     { title: 'How-to guides', description: 'Complete a practical task in the repository.', icon: 'terminal',
       slug: 'how-to', audience: 'Developers and contributors', outcome: 'Build the portal, reproduce the checks and prepare a source-linked contribution.',
-      links: [['Build & publish', 'portal_how_to'], ['Checks guide', 'reproduce'], ['Contribute', 'contributing']] },
+      links: [['Build', 'portal_how_to'], ['Checks', 'reproduce'], ['Contribute', 'contributing']] },
     { title: 'Reference', description: 'Look up sources, reports and project details.', icon: 'layers',
       slug: 'reference', audience: 'Readers looking up evidence', outcome: 'Find recorded law versions, source attribution and the definitions used in coverage reports.',
-      links: [['Laws', 'law-index'], ['Portal reference', 'portal_reference'], ['Template credits', 'portal_template'], ['Sources', 'sources'], ['Coverage', 'formalization_gap']] },
+      links: [['Laws', 'law-index'], ['Portal', 'portal_reference'], ['Credits', 'portal_template'], ['Sources', 'sources'], ['Coverage', 'formalization_gap']] },
     { title: 'Explanation', description: 'Understand the choices behind the project.', icon: 'chart',
       slug: 'explanation', audience: 'Researchers and reviewers', outcome: 'Understand how source versions, interpretations, proofs and conflict checks fit together.',
-      links: [['Portal explanation', 'portal_explanation'], ['Reader guide', 'portal_reader_guide'], ['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
+      links: [['Overview', 'portal_explanation'], ['Guide', 'portal_reader_guide'], ['Conflicts', 'conflict_checks'], ['Projects', 'related_work']] },
 ];
 function guideLink(id: string) { return id === 'walkthrough' ? '#/learn' : id === 'law-index' ? '#/laws' : docHref(id); }
 const docsSections = [
@@ -407,7 +407,7 @@ function DocsIntro({ section }: { section: string | null }) {
         <a className="guide-path-link" href={'#/guide/' + path.slug}>Guide <Icon name="arrow" size={15}/><span className="sr-only"> for {path.title}</span></a>
       </section>)}</div>
       <p className="docs-intro-note">Use the documentation index to browse all project guides and reports.</p>
-      <p className="docs-intro-note"><a className="text-link" href={docHref('portal_reader_guide')}>Reader guide <Icon name="arrow" size={16}/></a></p>
+      <p className="docs-intro-note"><a className="text-link" href={docHref('portal_reader_guide')}>Guide <Icon name="arrow" size={16}/></a></p>
     </section>
     <section id="evidence-guide" className="block docs-detail-block">
       <div className="overline">READING THE EVIDENCE</div>
@@ -475,7 +475,7 @@ function DocsPage({ id, section }: { id?: string; section: string | null }) {
   }, [section]);
   return <div className="docs-layout page-width">
     <aside className={mobileNav ? 'docs-sidebar expanded' : 'docs-sidebar'}>
-      <button className="sidebar-toggle" onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav}>Docs index <Icon name={mobileNav ? 'close' : 'menu'} size={17}/></button>
+      <button className="sidebar-toggle" onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav}>Index <Icon name={mobileNav ? 'close' : 'menu'} size={17}/></button>
       <div className="sidebar-inner">
         <div className="overline">DOCUMENTATION</div>
         <label className="sidebar-search"><Icon name="search" size={17}/><input value={filter} onChange={e => setFilter(e.target.value)} placeholder="Filter documents" aria-label="Filter documents"/></label>
@@ -530,7 +530,7 @@ function Benchmarks() {
       <button key={k} className={sort === k ? 'chosen' : ''} onClick={() => setSort(k)}>{['Time', 'Valid JSON', 'Model'][i]}</button>)}</div>
     <div className="table-scroll"><table><thead><tr><th>Model</th><th>Valid JSON</th><th>Calls</th><th>Seconds</th></tr></thead>
       <tbody>{sorted.map(r => <tr key={r.model}><td><code>{r.model}</code></td><td>{r.valid_json}/{r.samples}</td><td>{r.calls}</td><td>{(r.elapsed_ms.sum / 1000).toFixed(2)}</td></tr>)}</tbody></table></div>
-    <p><a className="text-link" href={docHref('benchmark')}>Model notes <Icon name="arrow" size={17}/></a></p>
+    <p><a className="text-link" href={docHref('benchmark')}>Models <Icon name="arrow" size={17}/></a></p>
   </div>;
 }
 function Coverage() {
@@ -552,7 +552,7 @@ function Coverage() {
       <code>{s.headings_with_matching_rules}/{s.extracted_headings}</code>
     </div>)}</div>
     <p><a className="text-link" href={docHref('reports-comparison_review_index')}>Draft review</a></p>
-    <p><a className="text-link" href={docHref('formalization_gap')}>Coverage notes <Icon name="arrow" size={17}/></a></p>
+    <p><a className="text-link" href={docHref('formalization_gap')}>Coverage <Icon name="arrow" size={17}/></a></p>
   </div>;
 }
 function App() {

@@ -13582,6 +13582,495 @@ theorem acl_notice_voluntary_notice_contents_depends_on_statesBan :
 theorem acl_notice_voluntary_notice_contents_rejecting_assignment :
     acl_notice_voluntary_notice_contents false false false false false false false false false = false := rfl
 
+/- Reviewed on 2026-12-19. The responsible Minister may publish a written online notice with either or both specified goods statements.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 4 — Safety warning notices / section 129 Safety warning notices about consumer goods and product related services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a1e3ec0744fa598186e3beafed49d92eab806c9ae7cff0e567bfa84b1cb0ae32. -/
+def acl_reporting_goods_warning (responsibleMinister writtenOnline specifiedInvestigationStatement specifiedRiskWarning : Bool) : Bool :=
+  (responsibleMinister && writtenOnline && (specifiedInvestigationStatement || specifiedRiskWarning))
+theorem acl_reporting_goods_warning_satisfying_assignment :
+    acl_reporting_goods_warning true true false true = true := rfl
+theorem acl_reporting_goods_warning_depends_on_responsibleMinister :
+    (acl_reporting_goods_warning false true false true = false) ∧
+      acl_reporting_goods_warning true true false true = true := by constructor <;> rfl
+theorem acl_reporting_goods_warning_depends_on_writtenOnline :
+    (acl_reporting_goods_warning true false false true = false) ∧
+      acl_reporting_goods_warning true true false true = true := by constructor <;> rfl
+theorem acl_reporting_goods_warning_depends_on_specifiedInvestigationStatement :
+    (acl_reporting_goods_warning true true false false = false) ∧
+      acl_reporting_goods_warning true true true false = true := by constructor <;> rfl
+theorem acl_reporting_goods_warning_depends_on_specifiedRiskWarning :
+    (acl_reporting_goods_warning true true false false = false) ∧
+      acl_reporting_goods_warning true true false true = true := by constructor <;> rfl
+theorem acl_reporting_goods_warning_rejecting_assignment :
+    acl_reporting_goods_warning false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The responsible Minister may publish a written online notice with either or both specified services statements.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 4 — Safety warning notices / section 129 Safety warning notices about consumer goods and product related services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a1e3ec0744fa598186e3beafed49d92eab806c9ae7cff0e567bfa84b1cb0ae32. -/
+def acl_reporting_services_warning (responsibleMinister writtenOnline specifiedInvestigationStatement specifiedRiskWarning : Bool) : Bool :=
+  (responsibleMinister && writtenOnline && (specifiedInvestigationStatement || specifiedRiskWarning))
+theorem acl_reporting_services_warning_satisfying_assignment :
+    acl_reporting_services_warning true true false true = true := rfl
+theorem acl_reporting_services_warning_depends_on_responsibleMinister :
+    (acl_reporting_services_warning false true false true = false) ∧
+      acl_reporting_services_warning true true false true = true := by constructor <;> rfl
+theorem acl_reporting_services_warning_depends_on_writtenOnline :
+    (acl_reporting_services_warning true false false true = false) ∧
+      acl_reporting_services_warning true true false true = true := by constructor <;> rfl
+theorem acl_reporting_services_warning_depends_on_specifiedInvestigationStatement :
+    (acl_reporting_services_warning true true false false = false) ∧
+      acl_reporting_services_warning true true true false = true := by constructor <;> rfl
+theorem acl_reporting_services_warning_depends_on_specifiedRiskWarning :
+    (acl_reporting_services_warning true true false false = false) ∧
+      acl_reporting_services_warning true true false true = true := by constructor <;> rfl
+theorem acl_reporting_services_warning_rejecting_assignment :
+    acl_reporting_services_warning false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The issuing Minister must announce results after completion unless one of the specified notices has been published or issued.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 4 — Safety warning notices / section 130 Announcement of the results of an investigation etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a67ee72c345e7c372479a493e7012f254dba718e104fd0fad33600622a9ba9ac. -/
+def acl_reporting_announcement_duty (issuerOfNotice investigationCompleted proposedBan proposedRecall notice132J : Bool) : Bool :=
+  (issuerOfNotice && investigationCompleted && (!proposedBan) && (!proposedRecall) && (!notice132J))
+theorem acl_reporting_announcement_duty_satisfying_assignment :
+    acl_reporting_announcement_duty true true false false false = true := rfl
+theorem acl_reporting_announcement_duty_depends_on_issuerOfNotice :
+    (acl_reporting_announcement_duty false true false false false = false) ∧
+      acl_reporting_announcement_duty true true false false false = true := by constructor <;> rfl
+theorem acl_reporting_announcement_duty_depends_on_investigationCompleted :
+    (acl_reporting_announcement_duty true false false false false = false) ∧
+      acl_reporting_announcement_duty true true false false false = true := by constructor <;> rfl
+theorem acl_reporting_announcement_duty_depends_on_proposedBan :
+    (acl_reporting_announcement_duty true true false false false = true) ∧
+      acl_reporting_announcement_duty true true true false false = false := by constructor <;> rfl
+theorem acl_reporting_announcement_duty_depends_on_proposedRecall :
+    (acl_reporting_announcement_duty true true false false false = true) ∧
+      acl_reporting_announcement_duty true true false true false = false := by constructor <;> rfl
+theorem acl_reporting_announcement_duty_depends_on_notice132J :
+    (acl_reporting_announcement_duty true true false false false = true) ∧
+      acl_reporting_announcement_duty true true false false true = false := by constructor <;> rfl
+theorem acl_reporting_announcement_duty_rejecting_assignment :
+    acl_reporting_announcement_duty false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A required results announcement must be made as soon as practicable by written notice published online.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 4 — Safety warning notices / section 130 Announcement of the results of an investigation etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a67ee72c345e7c372479a493e7012f254dba718e104fd0fad33600622a9ba9ac. -/
+def acl_reporting_announcement_complies (duty asSoonPracticable writtenOnline statesResults : Bool) : Bool :=
+  ((!duty) || (asSoonPracticable && writtenOnline && statesResults))
+theorem acl_reporting_announcement_complies_satisfying_assignment :
+    acl_reporting_announcement_complies false false false false = true := rfl
+theorem acl_reporting_announcement_complies_depends_on_duty :
+    (acl_reporting_announcement_complies false false false false = true) ∧
+      acl_reporting_announcement_complies true false false false = false := by constructor <;> rfl
+theorem acl_reporting_announcement_complies_depends_on_asSoonPracticable :
+    (acl_reporting_announcement_complies true false true true = false) ∧
+      acl_reporting_announcement_complies true true true true = true := by constructor <;> rfl
+theorem acl_reporting_announcement_complies_depends_on_writtenOnline :
+    (acl_reporting_announcement_complies true true false true = false) ∧
+      acl_reporting_announcement_complies true true true true = true := by constructor <;> rfl
+theorem acl_reporting_announcement_complies_depends_on_statesResults :
+    (acl_reporting_announcement_complies true true true false = false) ∧
+      acl_reporting_announcement_complies true true true true = true := by constructor <;> rfl
+theorem acl_reporting_announcement_complies_rejecting_assignment :
+    acl_reporting_announcement_complies true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The results notice may state whether action is proposed and, if proposed, what action.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 4 — Safety warning notices / section 130 Announcement of the results of an investigation etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a67ee72c345e7c372479a493e7012f254dba718e104fd0fad33600622a9ba9ac. -/
+def acl_reporting_action_detail (noticeUnderOne statesWhetherAction proposed statesProposedAction : Bool) : Bool :=
+  (noticeUnderOne && (statesWhetherAction || (proposed && statesProposedAction)))
+theorem acl_reporting_action_detail_satisfying_assignment :
+    acl_reporting_action_detail true false true true = true := rfl
+theorem acl_reporting_action_detail_depends_on_noticeUnderOne :
+    (acl_reporting_action_detail false false true true = false) ∧
+      acl_reporting_action_detail true false true true = true := by constructor <;> rfl
+theorem acl_reporting_action_detail_depends_on_statesWhetherAction :
+    (acl_reporting_action_detail true false false false = false) ∧
+      acl_reporting_action_detail true true false false = true := by constructor <;> rfl
+theorem acl_reporting_action_detail_depends_on_proposed :
+    (acl_reporting_action_detail true false false true = false) ∧
+      acl_reporting_action_detail true false true true = true := by constructor <;> rfl
+theorem acl_reporting_action_detail_depends_on_statesProposedAction :
+    (acl_reporting_action_detail true false true false = false) ∧
+      acl_reporting_action_detail true false true true = true := by constructor <;> rfl
+theorem acl_reporting_action_detail_rejecting_assignment :
+    acl_reporting_action_detail false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier must be aware of the serious event and hold or be aware of the specified causal opinion concerning use or foreseeable misuse of the relevant goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1. -/
+def acl_reporting_goods_trigger (tradeSupply awareSeriousEvent supplierConsiders awareOtherConsiders : Bool) : Bool :=
+  (tradeSupply && awareSeriousEvent && (supplierConsiders || awareOtherConsiders))
+theorem acl_reporting_goods_trigger_satisfying_assignment :
+    acl_reporting_goods_trigger true true false true = true := rfl
+theorem acl_reporting_goods_trigger_depends_on_tradeSupply :
+    (acl_reporting_goods_trigger false true false true = false) ∧
+      acl_reporting_goods_trigger true true false true = true := by constructor <;> rfl
+theorem acl_reporting_goods_trigger_depends_on_awareSeriousEvent :
+    (acl_reporting_goods_trigger true false false true = false) ∧
+      acl_reporting_goods_trigger true true false true = true := by constructor <;> rfl
+theorem acl_reporting_goods_trigger_depends_on_supplierConsiders :
+    (acl_reporting_goods_trigger true true false false = false) ∧
+      acl_reporting_goods_trigger true true true false = true := by constructor <;> rfl
+theorem acl_reporting_goods_trigger_depends_on_awareOtherConsiders :
+    (acl_reporting_goods_trigger true true false false = false) ∧
+      acl_reporting_goods_trigger true true false true = true := by constructor <;> rfl
+theorem acl_reporting_goods_trigger_rejecting_assignment :
+    acl_reporting_goods_trigger false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified causal, statutory notification or applicable code exception excludes subsection (1). The code condition follows this section’s wording.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1. -/
+def acl_reporting_goods_exception (clearlyNotCaused veryUnlikely specifiedLawRequired codeRequiredAndApplicable : Bool) : Bool :=
+  (clearlyNotCaused || veryUnlikely || specifiedLawRequired || codeRequiredAndApplicable)
+theorem acl_reporting_goods_exception_satisfying_assignment :
+    acl_reporting_goods_exception false false false true = true := rfl
+theorem acl_reporting_goods_exception_depends_on_clearlyNotCaused :
+    (acl_reporting_goods_exception false false false false = false) ∧
+      acl_reporting_goods_exception true false false false = true := by constructor <;> rfl
+theorem acl_reporting_goods_exception_depends_on_veryUnlikely :
+    (acl_reporting_goods_exception false false false false = false) ∧
+      acl_reporting_goods_exception false true false false = true := by constructor <;> rfl
+theorem acl_reporting_goods_exception_depends_on_specifiedLawRequired :
+    (acl_reporting_goods_exception false false false false = false) ∧
+      acl_reporting_goods_exception false false true false = true := by constructor <;> rfl
+theorem acl_reporting_goods_exception_depends_on_codeRequiredAndApplicable :
+    (acl_reporting_goods_exception false false false false = false) ∧
+      acl_reporting_goods_exception false false false true = true := by constructor <;> rfl
+theorem acl_reporting_goods_exception_rejecting_assignment :
+    acl_reporting_goods_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The reporting duty applies when the trigger is met and no subsection (2) exception applies.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1. -/
+def acl_reporting_goods_duty (triggered excepted : Bool) : Bool :=
+  (triggered && (!excepted))
+theorem acl_reporting_goods_duty_satisfying_assignment :
+    acl_reporting_goods_duty true false = true := rfl
+theorem acl_reporting_goods_duty_depends_on_triggered :
+    (acl_reporting_goods_duty false false = false) ∧
+      acl_reporting_goods_duty true false = true := by constructor <;> rfl
+theorem acl_reporting_goods_duty_depends_on_excepted :
+    (acl_reporting_goods_duty true false = true) ∧
+      acl_reporting_goods_duty true true = false := by constructor <;> rfl
+theorem acl_reporting_goods_duty_rejecting_assignment :
+    acl_reporting_goods_duty false false = false := rfl
+
+/- Reviewed on 2026-12-19. A required notice must be given in writing to the Commonwealth Minister within two days of becoming so aware.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1. -/
+def acl_reporting_goods_notice (duty writtenToCommonwealth compliant withinTwoDays : Bool) : Bool :=
+  ((!duty) || (writtenToCommonwealth && compliant && withinTwoDays))
+theorem acl_reporting_goods_notice_satisfying_assignment :
+    acl_reporting_goods_notice false false false false = true := rfl
+theorem acl_reporting_goods_notice_depends_on_duty :
+    (acl_reporting_goods_notice false false false false = true) ∧
+      acl_reporting_goods_notice true false false false = false := by constructor <;> rfl
+theorem acl_reporting_goods_notice_depends_on_writtenToCommonwealth :
+    (acl_reporting_goods_notice true false true true = false) ∧
+      acl_reporting_goods_notice true true true true = true := by constructor <;> rfl
+theorem acl_reporting_goods_notice_depends_on_compliant :
+    (acl_reporting_goods_notice true true false true = false) ∧
+      acl_reporting_goods_notice true true true true = true := by constructor <;> rfl
+theorem acl_reporting_goods_notice_depends_on_withinTwoDays :
+    (acl_reporting_goods_notice true true true false = false) ∧
+      acl_reporting_goods_notice true true true true = true := by constructor <;> rfl
+theorem acl_reporting_goods_notice_rejecting_assignment :
+    acl_reporting_goods_notice true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Identify the goods and include the specified information to the extent known when notice is given.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1. -/
+def acl_reporting_goods_contents (identifiesGoods knownSupplyDetails includesSupplyDetails knownCircumstances includesCircumstances knownNature includesNature knownAction includesAction : Bool) : Bool :=
+  (identifiesGoods && ((!knownSupplyDetails) || includesSupplyDetails) && ((!knownCircumstances) || includesCircumstances) && ((!knownNature) || includesNature) && ((!knownAction) || includesAction))
+theorem acl_reporting_goods_contents_satisfying_assignment :
+    acl_reporting_goods_contents true false false false false false false false false = true := rfl
+theorem acl_reporting_goods_contents_depends_on_identifiesGoods :
+    (acl_reporting_goods_contents false false false false false false false false false = false) ∧
+      acl_reporting_goods_contents true false false false false false false false false = true := by constructor <;> rfl
+theorem acl_reporting_goods_contents_depends_on_knownSupplyDetails :
+    (acl_reporting_goods_contents true false false false false false false false false = true) ∧
+      acl_reporting_goods_contents true true false false false false false false false = false := by constructor <;> rfl
+theorem acl_reporting_goods_contents_depends_on_includesSupplyDetails :
+    (acl_reporting_goods_contents true true false false false false false false false = false) ∧
+      acl_reporting_goods_contents true true true false false false false false false = true := by constructor <;> rfl
+theorem acl_reporting_goods_contents_depends_on_knownCircumstances :
+    (acl_reporting_goods_contents true false false false false false false false false = true) ∧
+      acl_reporting_goods_contents true false false true false false false false false = false := by constructor <;> rfl
+theorem acl_reporting_goods_contents_depends_on_includesCircumstances :
+    (acl_reporting_goods_contents true false false true false false false false false = false) ∧
+      acl_reporting_goods_contents true false false true true false false false false = true := by constructor <;> rfl
+theorem acl_reporting_goods_contents_depends_on_knownNature :
+    (acl_reporting_goods_contents true false false false false false false false false = true) ∧
+      acl_reporting_goods_contents true false false false false true false false false = false := by constructor <;> rfl
+theorem acl_reporting_goods_contents_depends_on_includesNature :
+    (acl_reporting_goods_contents true false false false false true false false false = false) ∧
+      acl_reporting_goods_contents true false false false false true true false false = true := by constructor <;> rfl
+theorem acl_reporting_goods_contents_depends_on_knownAction :
+    (acl_reporting_goods_contents true false false false false false false false false = true) ∧
+      acl_reporting_goods_contents true false false false false false false true false = false := by constructor <;> rfl
+theorem acl_reporting_goods_contents_depends_on_includesAction :
+    (acl_reporting_goods_contents true false false false false false false true false = false) ∧
+      acl_reporting_goods_contents true false false false false false false true true = true := by constructor <;> rfl
+theorem acl_reporting_goods_contents_rejecting_assignment :
+    acl_reporting_goods_contents false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Giving the notice is not to be treated as an admission of liability for the matters specified in subsection (6).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1. -/
+def acl_reporting_goods_no_admission (noticeGiven treatedAsAdmissionFromNoticeAlone : Bool) : Bool :=
+  ((!noticeGiven) || (!treatedAsAdmissionFromNoticeAlone))
+theorem acl_reporting_goods_no_admission_satisfying_assignment :
+    acl_reporting_goods_no_admission false false = true := rfl
+theorem acl_reporting_goods_no_admission_depends_on_noticeGiven :
+    (acl_reporting_goods_no_admission false true = true) ∧
+      acl_reporting_goods_no_admission true true = false := by constructor <;> rfl
+theorem acl_reporting_goods_no_admission_depends_on_treatedAsAdmissionFromNoticeAlone :
+    (acl_reporting_goods_no_admission true false = true) ∧
+      acl_reporting_goods_no_admission true true = false := by constructor <;> rfl
+theorem acl_reporting_goods_no_admission_rejecting_assignment :
+    acl_reporting_goods_no_admission true true = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier must be aware of the serious event and hold or be aware of the specified causal opinion concerning use or foreseeable misuse of the relevant goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419. -/
+def acl_reporting_services_trigger (tradeSupply awareSeriousEvent supplierConsiders awareOtherConsiders : Bool) : Bool :=
+  (tradeSupply && awareSeriousEvent && (supplierConsiders || awareOtherConsiders))
+theorem acl_reporting_services_trigger_satisfying_assignment :
+    acl_reporting_services_trigger true true false true = true := rfl
+theorem acl_reporting_services_trigger_depends_on_tradeSupply :
+    (acl_reporting_services_trigger false true false true = false) ∧
+      acl_reporting_services_trigger true true false true = true := by constructor <;> rfl
+theorem acl_reporting_services_trigger_depends_on_awareSeriousEvent :
+    (acl_reporting_services_trigger true false false true = false) ∧
+      acl_reporting_services_trigger true true false true = true := by constructor <;> rfl
+theorem acl_reporting_services_trigger_depends_on_supplierConsiders :
+    (acl_reporting_services_trigger true true false false = false) ∧
+      acl_reporting_services_trigger true true true false = true := by constructor <;> rfl
+theorem acl_reporting_services_trigger_depends_on_awareOtherConsiders :
+    (acl_reporting_services_trigger true true false false = false) ∧
+      acl_reporting_services_trigger true true false true = true := by constructor <;> rfl
+theorem acl_reporting_services_trigger_rejecting_assignment :
+    acl_reporting_services_trigger false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified causal, statutory notification or applicable code exception excludes subsection (1). The code condition follows this section’s wording.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419. -/
+def acl_reporting_services_exception (clearlyNotCaused veryUnlikely specifiedLawRequired codeNotifiedAndApplicable : Bool) : Bool :=
+  (clearlyNotCaused || veryUnlikely || specifiedLawRequired || codeNotifiedAndApplicable)
+theorem acl_reporting_services_exception_satisfying_assignment :
+    acl_reporting_services_exception false false false true = true := rfl
+theorem acl_reporting_services_exception_depends_on_clearlyNotCaused :
+    (acl_reporting_services_exception false false false false = false) ∧
+      acl_reporting_services_exception true false false false = true := by constructor <;> rfl
+theorem acl_reporting_services_exception_depends_on_veryUnlikely :
+    (acl_reporting_services_exception false false false false = false) ∧
+      acl_reporting_services_exception false true false false = true := by constructor <;> rfl
+theorem acl_reporting_services_exception_depends_on_specifiedLawRequired :
+    (acl_reporting_services_exception false false false false = false) ∧
+      acl_reporting_services_exception false false true false = true := by constructor <;> rfl
+theorem acl_reporting_services_exception_depends_on_codeNotifiedAndApplicable :
+    (acl_reporting_services_exception false false false false = false) ∧
+      acl_reporting_services_exception false false false true = true := by constructor <;> rfl
+theorem acl_reporting_services_exception_rejecting_assignment :
+    acl_reporting_services_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The reporting duty applies when the trigger is met and no subsection (2) exception applies.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419. -/
+def acl_reporting_services_duty (triggered excepted : Bool) : Bool :=
+  (triggered && (!excepted))
+theorem acl_reporting_services_duty_satisfying_assignment :
+    acl_reporting_services_duty true false = true := rfl
+theorem acl_reporting_services_duty_depends_on_triggered :
+    (acl_reporting_services_duty false false = false) ∧
+      acl_reporting_services_duty true false = true := by constructor <;> rfl
+theorem acl_reporting_services_duty_depends_on_excepted :
+    (acl_reporting_services_duty true false = true) ∧
+      acl_reporting_services_duty true true = false := by constructor <;> rfl
+theorem acl_reporting_services_duty_rejecting_assignment :
+    acl_reporting_services_duty false false = false := rfl
+
+/- Reviewed on 2026-12-19. A required notice must be given in writing to the Commonwealth Minister within two days of becoming so aware.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419. -/
+def acl_reporting_services_notice (duty writtenToCommonwealth compliant withinTwoDays : Bool) : Bool :=
+  ((!duty) || (writtenToCommonwealth && compliant && withinTwoDays))
+theorem acl_reporting_services_notice_satisfying_assignment :
+    acl_reporting_services_notice false false false false = true := rfl
+theorem acl_reporting_services_notice_depends_on_duty :
+    (acl_reporting_services_notice false false false false = true) ∧
+      acl_reporting_services_notice true false false false = false := by constructor <;> rfl
+theorem acl_reporting_services_notice_depends_on_writtenToCommonwealth :
+    (acl_reporting_services_notice true false true true = false) ∧
+      acl_reporting_services_notice true true true true = true := by constructor <;> rfl
+theorem acl_reporting_services_notice_depends_on_compliant :
+    (acl_reporting_services_notice true true false true = false) ∧
+      acl_reporting_services_notice true true true true = true := by constructor <;> rfl
+theorem acl_reporting_services_notice_depends_on_withinTwoDays :
+    (acl_reporting_services_notice true true true false = false) ∧
+      acl_reporting_services_notice true true true true = true := by constructor <;> rfl
+theorem acl_reporting_services_notice_rejecting_assignment :
+    acl_reporting_services_notice true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Identify both the services and related goods and include the specified information to the extent known when notice is given.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419. -/
+def acl_reporting_services_contents (identifiesServices identifiesGoods knownSupplyDetails includesSupplyDetails knownCircumstances includesCircumstances knownNature includesNature knownAction includesAction : Bool) : Bool :=
+  (identifiesServices && identifiesGoods && ((!knownSupplyDetails) || includesSupplyDetails) && ((!knownCircumstances) || includesCircumstances) && ((!knownNature) || includesNature) && ((!knownAction) || includesAction))
+theorem acl_reporting_services_contents_satisfying_assignment :
+    acl_reporting_services_contents true true false false false false false false false false = true := rfl
+theorem acl_reporting_services_contents_depends_on_identifiesServices :
+    (acl_reporting_services_contents false true false false false false false false false false = false) ∧
+      acl_reporting_services_contents true true false false false false false false false false = true := by constructor <;> rfl
+theorem acl_reporting_services_contents_depends_on_identifiesGoods :
+    (acl_reporting_services_contents true false false false false false false false false false = false) ∧
+      acl_reporting_services_contents true true false false false false false false false false = true := by constructor <;> rfl
+theorem acl_reporting_services_contents_depends_on_knownSupplyDetails :
+    (acl_reporting_services_contents true true false false false false false false false false = true) ∧
+      acl_reporting_services_contents true true true false false false false false false false = false := by constructor <;> rfl
+theorem acl_reporting_services_contents_depends_on_includesSupplyDetails :
+    (acl_reporting_services_contents true true true false false false false false false false = false) ∧
+      acl_reporting_services_contents true true true true false false false false false false = true := by constructor <;> rfl
+theorem acl_reporting_services_contents_depends_on_knownCircumstances :
+    (acl_reporting_services_contents true true false false false false false false false false = true) ∧
+      acl_reporting_services_contents true true false false true false false false false false = false := by constructor <;> rfl
+theorem acl_reporting_services_contents_depends_on_includesCircumstances :
+    (acl_reporting_services_contents true true false false true false false false false false = false) ∧
+      acl_reporting_services_contents true true false false true true false false false false = true := by constructor <;> rfl
+theorem acl_reporting_services_contents_depends_on_knownNature :
+    (acl_reporting_services_contents true true false false false false false false false false = true) ∧
+      acl_reporting_services_contents true true false false false false true false false false = false := by constructor <;> rfl
+theorem acl_reporting_services_contents_depends_on_includesNature :
+    (acl_reporting_services_contents true true false false false false true false false false = false) ∧
+      acl_reporting_services_contents true true false false false false true true false false = true := by constructor <;> rfl
+theorem acl_reporting_services_contents_depends_on_knownAction :
+    (acl_reporting_services_contents true true false false false false false false false false = true) ∧
+      acl_reporting_services_contents true true false false false false false false true false = false := by constructor <;> rfl
+theorem acl_reporting_services_contents_depends_on_includesAction :
+    (acl_reporting_services_contents true true false false false false false false true false = false) ∧
+      acl_reporting_services_contents true true false false false false false false true true = true := by constructor <;> rfl
+theorem acl_reporting_services_contents_rejecting_assignment :
+    acl_reporting_services_contents false false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Giving the notice is not to be treated as an admission of liability for the matters specified in subsection (6).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419. -/
+def acl_reporting_services_no_admission (noticeGiven treatedAsAdmissionFromNoticeAlone : Bool) : Bool :=
+  ((!noticeGiven) || (!treatedAsAdmissionFromNoticeAlone))
+theorem acl_reporting_services_no_admission_satisfying_assignment :
+    acl_reporting_services_no_admission false false = true := rfl
+theorem acl_reporting_services_no_admission_depends_on_noticeGiven :
+    (acl_reporting_services_no_admission false true = true) ∧
+      acl_reporting_services_no_admission true true = false := by constructor <;> rfl
+theorem acl_reporting_services_no_admission_depends_on_treatedAsAdmissionFromNoticeAlone :
+    (acl_reporting_services_no_admission true false = true) ∧
+      acl_reporting_services_no_admission true true = false := by constructor <;> rfl
+theorem acl_reporting_services_no_admission_rejecting_assignment :
+    acl_reporting_services_no_admission true true = false := rfl
+
+/- Reviewed on 2026-12-19. The insurance contract must relate to recall of supplied or proposed goods or liability for possible defects in those goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 6 — Miscellaneous / section 133 Liability under a contract of insurance.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519. -/
+def acl_reporting_insurance_scope (insuranceContract recallSuppliedOrProposed possibleDefectLiability : Bool) : Bool :=
+  (insuranceContract && (recallSuppliedOrProposed || possibleDefectLiability))
+theorem acl_reporting_insurance_scope_satisfying_assignment :
+    acl_reporting_insurance_scope true false true = true := rfl
+theorem acl_reporting_insurance_scope_depends_on_insuranceContract :
+    (acl_reporting_insurance_scope false false true = false) ∧
+      acl_reporting_insurance_scope true false true = true := by constructor <;> rfl
+theorem acl_reporting_insurance_scope_depends_on_recallSuppliedOrProposed :
+    (acl_reporting_insurance_scope true false false = false) ∧
+      acl_reporting_insurance_scope true true false = true := by constructor <;> rfl
+theorem acl_reporting_insurance_scope_depends_on_possibleDefectLiability :
+    (acl_reporting_insurance_scope true false false = false) ∧
+      acl_reporting_insurance_scope true false true = true := by constructor <;> rfl
+theorem acl_reporting_insurance_scope_rejecting_assignment :
+    acl_reporting_insurance_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Information may be given to any recipient specified in section 133.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 6 — Miscellaneous / section 133 Liability under a contract of insurance.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519. -/
+def acl_reporting_recipient (responsibleMinister regulator publicServicePerson authorityOfficer : Bool) : Bool :=
+  (responsibleMinister || regulator || publicServicePerson || authorityOfficer)
+theorem acl_reporting_recipient_satisfying_assignment :
+    acl_reporting_recipient false false false true = true := rfl
+theorem acl_reporting_recipient_depends_on_responsibleMinister :
+    (acl_reporting_recipient false false false false = false) ∧
+      acl_reporting_recipient true false false false = true := by constructor <;> rfl
+theorem acl_reporting_recipient_depends_on_regulator :
+    (acl_reporting_recipient false false false false = false) ∧
+      acl_reporting_recipient false true false false = true := by constructor <;> rfl
+theorem acl_reporting_recipient_depends_on_publicServicePerson :
+    (acl_reporting_recipient false false false false = false) ∧
+      acl_reporting_recipient false false true false = true := by constructor <;> rfl
+theorem acl_reporting_recipient_depends_on_authorityOfficer :
+    (acl_reporting_recipient false false false false = false) ∧
+      acl_reporting_recipient false false false true = true := by constructor <;> rfl
+theorem acl_reporting_recipient_rejecting_assignment :
+    acl_reporting_recipient false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Insurer liability is unchanged solely by giving the information; other causes are outside this comparison.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 6 — Miscellaneous / section 133 Liability under a contract of insurance.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519. -/
+def acl_reporting_liability_preserved (coveredContract informationGivenToRecipient liabilityBefore liabilityAfter : Bool) : Bool :=
+  ((!(coveredContract && informationGivenToRecipient)) || (((!liabilityBefore) || liabilityAfter) && ((!liabilityAfter) || liabilityBefore)))
+theorem acl_reporting_liability_preserved_satisfying_assignment :
+    acl_reporting_liability_preserved false false false false = true := rfl
+theorem acl_reporting_liability_preserved_depends_on_coveredContract :
+    (acl_reporting_liability_preserved false true false true = true) ∧
+      acl_reporting_liability_preserved true true false true = false := by constructor <;> rfl
+theorem acl_reporting_liability_preserved_depends_on_informationGivenToRecipient :
+    (acl_reporting_liability_preserved true false false true = true) ∧
+      acl_reporting_liability_preserved true true false true = false := by constructor <;> rfl
+theorem acl_reporting_liability_preserved_depends_on_liabilityBefore :
+    (acl_reporting_liability_preserved true true false false = true) ∧
+      acl_reporting_liability_preserved true true true false = false := by constructor <;> rfl
+theorem acl_reporting_liability_preserved_depends_on_liabilityAfter :
+    (acl_reporting_liability_preserved true true false false = true) ∧
+      acl_reporting_liability_preserved true true false true = false := by constructor <;> rfl
+theorem acl_reporting_liability_preserved_rejecting_assignment :
+    acl_reporting_liability_preserved true true false true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -21429,5 +21918,245 @@ theorem acl_notice_voluntary_notice_contents_input_assignments_are_distinct : (b
 theorem acl_notice_voluntary_notice_contents_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
 theorem acl_notice_voluntary_notice_contents_truth_table_true_count : booleanTrueCount acl_notice_voluntary_notice_contents_truth_table = 81 := by decide
 theorem acl_notice_voluntary_notice_contents_truth_table_false_count : booleanFalseCount acl_notice_voluntary_notice_contents_truth_table = 431 := by decide
+
+def acl_reporting_goods_warning_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [responsibleMinister, writtenOnline, specifiedInvestigationStatement, specifiedRiskWarning] =>
+        acl_reporting_goods_warning responsibleMinister writtenOnline specifiedInvestigationStatement specifiedRiskWarning
+    | _ => false)
+theorem acl_reporting_goods_warning_truth_table_row_count : acl_reporting_goods_warning_truth_table.length = 16 := by simp [acl_reporting_goods_warning_truth_table, booleanAssignments_length]
+theorem acl_reporting_goods_warning_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_goods_warning_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_goods_warning_truth_table_true_count : booleanTrueCount acl_reporting_goods_warning_truth_table = 3 := by decide
+theorem acl_reporting_goods_warning_truth_table_false_count : booleanFalseCount acl_reporting_goods_warning_truth_table = 13 := by decide
+
+def acl_reporting_services_warning_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [responsibleMinister, writtenOnline, specifiedInvestigationStatement, specifiedRiskWarning] =>
+        acl_reporting_services_warning responsibleMinister writtenOnline specifiedInvestigationStatement specifiedRiskWarning
+    | _ => false)
+theorem acl_reporting_services_warning_truth_table_row_count : acl_reporting_services_warning_truth_table.length = 16 := by simp [acl_reporting_services_warning_truth_table, booleanAssignments_length]
+theorem acl_reporting_services_warning_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_services_warning_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_services_warning_truth_table_true_count : booleanTrueCount acl_reporting_services_warning_truth_table = 3 := by decide
+theorem acl_reporting_services_warning_truth_table_false_count : booleanFalseCount acl_reporting_services_warning_truth_table = 13 := by decide
+
+def acl_reporting_announcement_duty_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [issuerOfNotice, investigationCompleted, proposedBan, proposedRecall, notice132J] =>
+        acl_reporting_announcement_duty issuerOfNotice investigationCompleted proposedBan proposedRecall notice132J
+    | _ => false)
+theorem acl_reporting_announcement_duty_truth_table_row_count : acl_reporting_announcement_duty_truth_table.length = 32 := by simp [acl_reporting_announcement_duty_truth_table, booleanAssignments_length]
+theorem acl_reporting_announcement_duty_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_reporting_announcement_duty_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_reporting_announcement_duty_truth_table_true_count : booleanTrueCount acl_reporting_announcement_duty_truth_table = 1 := by decide
+theorem acl_reporting_announcement_duty_truth_table_false_count : booleanFalseCount acl_reporting_announcement_duty_truth_table = 31 := by decide
+
+def acl_reporting_announcement_complies_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [duty, asSoonPracticable, writtenOnline, statesResults] =>
+        acl_reporting_announcement_complies duty asSoonPracticable writtenOnline statesResults
+    | _ => false)
+theorem acl_reporting_announcement_complies_truth_table_row_count : acl_reporting_announcement_complies_truth_table.length = 16 := by simp [acl_reporting_announcement_complies_truth_table, booleanAssignments_length]
+theorem acl_reporting_announcement_complies_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_announcement_complies_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_announcement_complies_truth_table_true_count : booleanTrueCount acl_reporting_announcement_complies_truth_table = 9 := by decide
+theorem acl_reporting_announcement_complies_truth_table_false_count : booleanFalseCount acl_reporting_announcement_complies_truth_table = 7 := by decide
+
+def acl_reporting_action_detail_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [noticeUnderOne, statesWhetherAction, proposed, statesProposedAction] =>
+        acl_reporting_action_detail noticeUnderOne statesWhetherAction proposed statesProposedAction
+    | _ => false)
+theorem acl_reporting_action_detail_truth_table_row_count : acl_reporting_action_detail_truth_table.length = 16 := by simp [acl_reporting_action_detail_truth_table, booleanAssignments_length]
+theorem acl_reporting_action_detail_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_action_detail_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_action_detail_truth_table_true_count : booleanTrueCount acl_reporting_action_detail_truth_table = 5 := by decide
+theorem acl_reporting_action_detail_truth_table_false_count : booleanFalseCount acl_reporting_action_detail_truth_table = 11 := by decide
+
+def acl_reporting_goods_trigger_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, awareSeriousEvent, supplierConsiders, awareOtherConsiders] =>
+        acl_reporting_goods_trigger tradeSupply awareSeriousEvent supplierConsiders awareOtherConsiders
+    | _ => false)
+theorem acl_reporting_goods_trigger_truth_table_row_count : acl_reporting_goods_trigger_truth_table.length = 16 := by simp [acl_reporting_goods_trigger_truth_table, booleanAssignments_length]
+theorem acl_reporting_goods_trigger_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_goods_trigger_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_goods_trigger_truth_table_true_count : booleanTrueCount acl_reporting_goods_trigger_truth_table = 3 := by decide
+theorem acl_reporting_goods_trigger_truth_table_false_count : booleanFalseCount acl_reporting_goods_trigger_truth_table = 13 := by decide
+
+def acl_reporting_goods_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [clearlyNotCaused, veryUnlikely, specifiedLawRequired, codeRequiredAndApplicable] =>
+        acl_reporting_goods_exception clearlyNotCaused veryUnlikely specifiedLawRequired codeRequiredAndApplicable
+    | _ => false)
+theorem acl_reporting_goods_exception_truth_table_row_count : acl_reporting_goods_exception_truth_table.length = 16 := by simp [acl_reporting_goods_exception_truth_table, booleanAssignments_length]
+theorem acl_reporting_goods_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_goods_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_goods_exception_truth_table_true_count : booleanTrueCount acl_reporting_goods_exception_truth_table = 15 := by decide
+theorem acl_reporting_goods_exception_truth_table_false_count : booleanFalseCount acl_reporting_goods_exception_truth_table = 1 := by decide
+
+def acl_reporting_goods_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [triggered, excepted] =>
+        acl_reporting_goods_duty triggered excepted
+    | _ => false)
+theorem acl_reporting_goods_duty_truth_table_row_count : acl_reporting_goods_duty_truth_table.length = 4 := by simp [acl_reporting_goods_duty_truth_table, booleanAssignments_length]
+theorem acl_reporting_goods_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_reporting_goods_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_reporting_goods_duty_truth_table_true_count : booleanTrueCount acl_reporting_goods_duty_truth_table = 1 := by decide
+theorem acl_reporting_goods_duty_truth_table_false_count : booleanFalseCount acl_reporting_goods_duty_truth_table = 3 := by decide
+
+def acl_reporting_goods_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [duty, writtenToCommonwealth, compliant, withinTwoDays] =>
+        acl_reporting_goods_notice duty writtenToCommonwealth compliant withinTwoDays
+    | _ => false)
+theorem acl_reporting_goods_notice_truth_table_row_count : acl_reporting_goods_notice_truth_table.length = 16 := by simp [acl_reporting_goods_notice_truth_table, booleanAssignments_length]
+theorem acl_reporting_goods_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_goods_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_goods_notice_truth_table_true_count : booleanTrueCount acl_reporting_goods_notice_truth_table = 9 := by decide
+theorem acl_reporting_goods_notice_truth_table_false_count : booleanFalseCount acl_reporting_goods_notice_truth_table = 7 := by decide
+
+def acl_reporting_goods_contents_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [identifiesGoods, knownSupplyDetails, includesSupplyDetails, knownCircumstances, includesCircumstances, knownNature, includesNature, knownAction, includesAction] =>
+        acl_reporting_goods_contents identifiesGoods knownSupplyDetails includesSupplyDetails knownCircumstances includesCircumstances knownNature includesNature knownAction includesAction
+    | _ => false)
+theorem acl_reporting_goods_contents_truth_table_row_count : acl_reporting_goods_contents_truth_table.length = 512 := by simp [acl_reporting_goods_contents_truth_table, booleanAssignments_length]
+theorem acl_reporting_goods_contents_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem acl_reporting_goods_contents_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem acl_reporting_goods_contents_truth_table_true_count : booleanTrueCount acl_reporting_goods_contents_truth_table = 81 := by decide
+theorem acl_reporting_goods_contents_truth_table_false_count : booleanFalseCount acl_reporting_goods_contents_truth_table = 431 := by decide
+
+def acl_reporting_goods_no_admission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeGiven, treatedAsAdmissionFromNoticeAlone] =>
+        acl_reporting_goods_no_admission noticeGiven treatedAsAdmissionFromNoticeAlone
+    | _ => false)
+theorem acl_reporting_goods_no_admission_truth_table_row_count : acl_reporting_goods_no_admission_truth_table.length = 4 := by simp [acl_reporting_goods_no_admission_truth_table, booleanAssignments_length]
+theorem acl_reporting_goods_no_admission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_reporting_goods_no_admission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_reporting_goods_no_admission_truth_table_true_count : booleanTrueCount acl_reporting_goods_no_admission_truth_table = 3 := by decide
+theorem acl_reporting_goods_no_admission_truth_table_false_count : booleanFalseCount acl_reporting_goods_no_admission_truth_table = 1 := by decide
+
+def acl_reporting_services_trigger_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, awareSeriousEvent, supplierConsiders, awareOtherConsiders] =>
+        acl_reporting_services_trigger tradeSupply awareSeriousEvent supplierConsiders awareOtherConsiders
+    | _ => false)
+theorem acl_reporting_services_trigger_truth_table_row_count : acl_reporting_services_trigger_truth_table.length = 16 := by simp [acl_reporting_services_trigger_truth_table, booleanAssignments_length]
+theorem acl_reporting_services_trigger_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_services_trigger_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_services_trigger_truth_table_true_count : booleanTrueCount acl_reporting_services_trigger_truth_table = 3 := by decide
+theorem acl_reporting_services_trigger_truth_table_false_count : booleanFalseCount acl_reporting_services_trigger_truth_table = 13 := by decide
+
+def acl_reporting_services_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [clearlyNotCaused, veryUnlikely, specifiedLawRequired, codeNotifiedAndApplicable] =>
+        acl_reporting_services_exception clearlyNotCaused veryUnlikely specifiedLawRequired codeNotifiedAndApplicable
+    | _ => false)
+theorem acl_reporting_services_exception_truth_table_row_count : acl_reporting_services_exception_truth_table.length = 16 := by simp [acl_reporting_services_exception_truth_table, booleanAssignments_length]
+theorem acl_reporting_services_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_services_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_services_exception_truth_table_true_count : booleanTrueCount acl_reporting_services_exception_truth_table = 15 := by decide
+theorem acl_reporting_services_exception_truth_table_false_count : booleanFalseCount acl_reporting_services_exception_truth_table = 1 := by decide
+
+def acl_reporting_services_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [triggered, excepted] =>
+        acl_reporting_services_duty triggered excepted
+    | _ => false)
+theorem acl_reporting_services_duty_truth_table_row_count : acl_reporting_services_duty_truth_table.length = 4 := by simp [acl_reporting_services_duty_truth_table, booleanAssignments_length]
+theorem acl_reporting_services_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_reporting_services_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_reporting_services_duty_truth_table_true_count : booleanTrueCount acl_reporting_services_duty_truth_table = 1 := by decide
+theorem acl_reporting_services_duty_truth_table_false_count : booleanFalseCount acl_reporting_services_duty_truth_table = 3 := by decide
+
+def acl_reporting_services_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [duty, writtenToCommonwealth, compliant, withinTwoDays] =>
+        acl_reporting_services_notice duty writtenToCommonwealth compliant withinTwoDays
+    | _ => false)
+theorem acl_reporting_services_notice_truth_table_row_count : acl_reporting_services_notice_truth_table.length = 16 := by simp [acl_reporting_services_notice_truth_table, booleanAssignments_length]
+theorem acl_reporting_services_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_services_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_services_notice_truth_table_true_count : booleanTrueCount acl_reporting_services_notice_truth_table = 9 := by decide
+theorem acl_reporting_services_notice_truth_table_false_count : booleanFalseCount acl_reporting_services_notice_truth_table = 7 := by decide
+
+def acl_reporting_services_contents_truth_table : List Bool :=
+  (booleanAssignments 10).map (fun inputs =>
+    match inputs with
+    | [identifiesServices, identifiesGoods, knownSupplyDetails, includesSupplyDetails, knownCircumstances, includesCircumstances, knownNature, includesNature, knownAction, includesAction] =>
+        acl_reporting_services_contents identifiesServices identifiesGoods knownSupplyDetails includesSupplyDetails knownCircumstances includesCircumstances knownNature includesNature knownAction includesAction
+    | _ => false)
+theorem acl_reporting_services_contents_truth_table_row_count : acl_reporting_services_contents_truth_table.length = 1024 := by simp [acl_reporting_services_contents_truth_table, booleanAssignments_length]
+theorem acl_reporting_services_contents_input_assignments_are_distinct : (booleanAssignments 10).Nodup := booleanAssignments_nodup 10
+theorem acl_reporting_services_contents_input_rows_have_expected_width : (booleanAssignments 10).all (fun row => row.length == 10) = true := booleanAssignments_width_all 10
+theorem acl_reporting_services_contents_truth_table_true_count : booleanTrueCount acl_reporting_services_contents_truth_table = 81 := by decide
+theorem acl_reporting_services_contents_truth_table_false_count : booleanFalseCount acl_reporting_services_contents_truth_table = 943 := by decide
+
+def acl_reporting_services_no_admission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeGiven, treatedAsAdmissionFromNoticeAlone] =>
+        acl_reporting_services_no_admission noticeGiven treatedAsAdmissionFromNoticeAlone
+    | _ => false)
+theorem acl_reporting_services_no_admission_truth_table_row_count : acl_reporting_services_no_admission_truth_table.length = 4 := by simp [acl_reporting_services_no_admission_truth_table, booleanAssignments_length]
+theorem acl_reporting_services_no_admission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_reporting_services_no_admission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_reporting_services_no_admission_truth_table_true_count : booleanTrueCount acl_reporting_services_no_admission_truth_table = 3 := by decide
+theorem acl_reporting_services_no_admission_truth_table_false_count : booleanFalseCount acl_reporting_services_no_admission_truth_table = 1 := by decide
+
+def acl_reporting_insurance_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [insuranceContract, recallSuppliedOrProposed, possibleDefectLiability] =>
+        acl_reporting_insurance_scope insuranceContract recallSuppliedOrProposed possibleDefectLiability
+    | _ => false)
+theorem acl_reporting_insurance_scope_truth_table_row_count : acl_reporting_insurance_scope_truth_table.length = 8 := by simp [acl_reporting_insurance_scope_truth_table, booleanAssignments_length]
+theorem acl_reporting_insurance_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_reporting_insurance_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_reporting_insurance_scope_truth_table_true_count : booleanTrueCount acl_reporting_insurance_scope_truth_table = 3 := by decide
+theorem acl_reporting_insurance_scope_truth_table_false_count : booleanFalseCount acl_reporting_insurance_scope_truth_table = 5 := by decide
+
+def acl_reporting_recipient_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [responsibleMinister, regulator, publicServicePerson, authorityOfficer] =>
+        acl_reporting_recipient responsibleMinister regulator publicServicePerson authorityOfficer
+    | _ => false)
+theorem acl_reporting_recipient_truth_table_row_count : acl_reporting_recipient_truth_table.length = 16 := by simp [acl_reporting_recipient_truth_table, booleanAssignments_length]
+theorem acl_reporting_recipient_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_recipient_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_recipient_truth_table_true_count : booleanTrueCount acl_reporting_recipient_truth_table = 15 := by decide
+theorem acl_reporting_recipient_truth_table_false_count : booleanFalseCount acl_reporting_recipient_truth_table = 1 := by decide
+
+def acl_reporting_liability_preserved_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [coveredContract, informationGivenToRecipient, liabilityBefore, liabilityAfter] =>
+        acl_reporting_liability_preserved coveredContract informationGivenToRecipient liabilityBefore liabilityAfter
+    | _ => false)
+theorem acl_reporting_liability_preserved_truth_table_row_count : acl_reporting_liability_preserved_truth_table.length = 16 := by simp [acl_reporting_liability_preserved_truth_table, booleanAssignments_length]
+theorem acl_reporting_liability_preserved_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_reporting_liability_preserved_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_reporting_liability_preserved_truth_table_true_count : booleanTrueCount acl_reporting_liability_preserved_truth_table = 14 := by decide
+theorem acl_reporting_liability_preserved_truth_table_false_count : booleanFalseCount acl_reporting_liability_preserved_truth_table = 2 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

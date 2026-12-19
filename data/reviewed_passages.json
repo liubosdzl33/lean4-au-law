@@ -31675,6 +31675,141 @@
               "sha256": "a9ee1c62667107b9672cf861ac619a9f50f9b662c2706cb8148a8cdc93b45375"
             }
           }
+        },
+        "129": {
+          "provision_key": "v3:66a014e44843356dd8d8e0a9bef8a9ed0e576243a02dbbf79b9af7e2c56c23d7",
+          "text_sha256": "a1e3ec0744fa598186e3beafed49d92eab806c9ae7cff0e567bfa84b1cb0ae32",
+          "passages": {
+            "129": {
+              "start": 0,
+              "end": 1281,
+              "sha256": "a1e3ec0744fa598186e3beafed49d92eab806c9ae7cff0e567bfa84b1cb0ae32"
+            },
+            "129(1)": {
+              "start": 77,
+              "end": 579,
+              "sha256": "ab6943162eaa5ba047f457097205d36afe96fb0bd8f7adfe7c2d63b78a9335bb"
+            },
+            "129(2)": {
+              "start": 580,
+              "end": 1281,
+              "sha256": "b52126760e8647142af5219607a3ab725606eb9386b3a88bbe9d9279d71e5999"
+            }
+          }
+        },
+        "130": {
+          "provision_key": "v3:dddd037951337cc50aefb8dc32b94ac00d91674247bee7fcc1a8749567287eec",
+          "text_sha256": "a67ee72c345e7c372479a493e7012f254dba718e104fd0fad33600622a9ba9ac",
+          "passages": {
+            "130": {
+              "start": 0,
+              "end": 1054,
+              "sha256": "a67ee72c345e7c372479a493e7012f254dba718e104fd0fad33600622a9ba9ac"
+            },
+            "130(1)": {
+              "start": 57,
+              "end": 739,
+              "sha256": "062736a039a4cab568f4111f61ef81f3fbe97512f00f477d46e262d47d644bb0"
+            },
+            "130(2)": {
+              "start": 740,
+              "end": 1054,
+              "sha256": "fc679613ac526dcdce01a97679ec2bc24ba7b57bc514c27034e081b7ddfb9a92"
+            }
+          }
+        },
+        "131": {
+          "provision_key": "v3:76f2754413107599a6bf20ff8672b4f444cbf578256445db74ac691da186aefc",
+          "text_sha256": "22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1",
+          "passages": {
+            "131": {
+              "start": 0,
+              "end": 2975,
+              "sha256": "22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1"
+            },
+            "131(1)": {
+              "start": 108,
+              "end": 865,
+              "sha256": "37dd381700358bb0619384748186497ad9ffa321bbe6e787170bfea54223ea18"
+            },
+            "131(2)": {
+              "start": 866,
+              "end": 1628,
+              "sha256": "ff72bc3d7513b539a20f43fbb6a83091575d4bc8b7c039984ff67a0d192b6cf0"
+            },
+            "131(3)": {
+              "start": 1629,
+              "end": 1776,
+              "sha256": "ded9106f84afa902d025cc6f37ca0d4cb542d62f32a4ffbd3003ba0e19695d33"
+            },
+            "131(4)": {
+              "start": 1777,
+              "end": 2127,
+              "sha256": "8a515a451b8deec1503402fd6f1b3f5c869404e7dc247ff0c45aa561d852e6f3"
+            },
+            "131(5)": {
+              "start": 2128,
+              "end": 2737,
+              "sha256": "7e84509dc23625d5a184791e0a468dc633204bf1e72f21467a5ec1f537f5304b"
+            },
+            "131(6)": {
+              "start": 2738,
+              "end": 2975,
+              "sha256": "988f507b2a09d6426ad31feceb33463fce8924f8921458ca080c601d8a24129f"
+            }
+          }
+        },
+        "132": {
+          "provision_key": "v3:97f6d8395c684e435d4485a3714c11defd64ce2bddc6042e3e6e78aaa26085a9",
+          "text_sha256": "abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419",
+          "passages": {
+            "132": {
+              "start": 0,
+              "end": 3149,
+              "sha256": "abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419"
+            },
+            "132(1)": {
+              "start": 118,
+              "end": 943,
+              "sha256": "1dd343337a15e4d2587ead8c7285e26f1e9046e29e8d0fbce39dff2d602a04cf"
+            },
+            "132(2)": {
+              "start": 944,
+              "end": 1755,
+              "sha256": "61e718c59cede6b736d72f3c3635c4b37c1ab53ec41e7e8215dc40ebaf81bfcb"
+            },
+            "132(3)": {
+              "start": 1756,
+              "end": 1944,
+              "sha256": "dd445a9411226ac37d923980b9ac635d55d13655adf26ad378d740c4e4ecf426"
+            },
+            "132(4)": {
+              "start": 1945,
+              "end": 2297,
+              "sha256": "53e88befd099322e542a32e7be236e5e8d1019fe53681cc7025ff3f4d48b90a6"
+            },
+            "132(5)": {
+              "start": 2298,
+              "end": 2845,
+              "sha256": "80d1a1c59797cc8a4498d9c5872400e6bc41acdcb34267cd3d1641331fddc149"
+            },
+            "132(6)": {
+              "start": 2846,
+              "end": 3149,
+              "sha256": "ad4e6526114d28299ec45d0a0f24fc259049eb50a14ce0c0f3f414fc3cabe1ba"
+            }
+          }
+        },
+        "133": {
+          "provision_key": "v3:bb0b10e0b9c426f0d25f6fd826078ea84a224c3ce94ca952e99464315a5e9e52",
+          "text_sha256": "9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519",
+          "passages": {
+            "133": {
+              "start": 0,
+              "end": 770,
+              "sha256": "9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -33663,6 +33798,66 @@
         ],
         "acl_notice_voluntary_notice_contents": [
           "128(7)"
+        ],
+        "acl_reporting_goods_warning": [
+          "129(1)"
+        ],
+        "acl_reporting_services_warning": [
+          "129(2)"
+        ],
+        "acl_reporting_announcement_duty": [
+          "130(1)"
+        ],
+        "acl_reporting_announcement_complies": [
+          "130(1)"
+        ],
+        "acl_reporting_action_detail": [
+          "130(2)"
+        ],
+        "acl_reporting_goods_trigger": [
+          "131(1)"
+        ],
+        "acl_reporting_goods_exception": [
+          "131(2)"
+        ],
+        "acl_reporting_goods_duty": [
+          "131(1)"
+        ],
+        "acl_reporting_goods_notice": [
+          "131(1)"
+        ],
+        "acl_reporting_goods_contents": [
+          "131(5)"
+        ],
+        "acl_reporting_goods_no_admission": [
+          "131(6)"
+        ],
+        "acl_reporting_services_trigger": [
+          "132(1)"
+        ],
+        "acl_reporting_services_exception": [
+          "132(2)"
+        ],
+        "acl_reporting_services_duty": [
+          "132(1)"
+        ],
+        "acl_reporting_services_notice": [
+          "132(1)"
+        ],
+        "acl_reporting_services_contents": [
+          "132(5)"
+        ],
+        "acl_reporting_services_no_admission": [
+          "132(6)"
+        ],
+        "acl_reporting_insurance_scope": [
+          "133"
+        ],
+        "acl_reporting_recipient": [
+          "133"
+        ],
+        "acl_reporting_liability_preserved": [
+          "133"
         ]
       }
     },

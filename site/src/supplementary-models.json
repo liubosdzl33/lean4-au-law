@@ -398,5 +398,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerRecallDuties.lean",
     "label": "Consumer recall duties",
     "short_label": "Recall duties"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_reporting_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerSafetyReporting.lean",
+    "label": "Consumer safety reporting",
+    "short_label": "Safety reports"
   }
 ]

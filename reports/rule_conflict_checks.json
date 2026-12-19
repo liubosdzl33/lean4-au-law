@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "0e92a3c8f965dfc59489b6c43cb7a54793f2d986a32e2d687b11518119604417",
+  "scenarios_sha256": "00250197ab5b5e144d6fa869b81b42cb1674640afd0dcc1eb226ee20ab699beb",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -32878,6 +32878,138 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "124",
           "sha256": "65fc295bf76604ee0c891a633ae1ab3ad509336dc0db775e02e3f962f58f4272"
+        }
+      ]
+    },
+    {
+      "id": "acl-reporting-announcement-proposed-recall",
+      "interpretation": "A proposed recall notice excludes the section 130(1) announcement duty.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_reporting_announcement_duty",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "130",
+          "sha256": "c8d1ae3c9a8972fc3ae998214afdee82ab90e51a057bddb8fca45452479bfbd1"
+        }
+      ]
+    },
+    {
+      "id": "acl-reporting-goods-exception",
+      "interpretation": "A specified applicable code requiring notification excludes the goods duty under section 131(2)(d).",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 3,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_reporting_goods_duty",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "131",
+          "sha256": "d8b103e155c31cbfb33bd8d35021822b2b63aa3cd2e1f0edc46de7f59e45d1e6"
+        },
+        {
+          "id": "acl_reporting_goods_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "131",
+          "sha256": "a930cb607c170c76dd92a7c1e46192986d3c640c8bc1b8db0db821cac7a92654"
+        },
+        {
+          "id": "acl_reporting_goods_trigger",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "131",
+          "sha256": "c6f200c80f552ebe04082d5e0ad80c4a7a51ab22594ae038b70997b9ff44e00c"
+        }
+      ]
+    },
+    {
+      "id": "acl-reporting-code-distinction",
+      "interpretation": "For the same supplied facts, the services code exception requires notification already made.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 30,
+      "barred": 0,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_reporting_goods_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "131",
+          "sha256": "a930cb607c170c76dd92a7c1e46192986d3c640c8bc1b8db0db821cac7a92654"
+        },
+        {
+          "id": "acl_reporting_services_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "132",
+          "sha256": "8216a06e5c5c9ed84538ec5879c280a142155e5560a2decfb84a6ffed27c7f5b"
+        }
+      ]
+    },
+    {
+      "id": "acl-reporting-services-duty",
+      "interpretation": "A section 132(2) exception removes the section 132(1) duty.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_reporting_services_duty",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "132",
+          "sha256": "7eae99e30ad00a32da88162c51a1c0e7164bd8e36efcd64cfed4e6ad6242317d"
+        }
+      ]
+    },
+    {
+      "id": "acl-reporting-no-admission",
+      "interpretation": "Giving a section 131 notice alone cannot be treated as a liability admission.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_reporting_goods_no_admission",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "131",
+          "sha256": "b0f99708c70ac248d1160483c41cd776473ce763d36f708c4e9ae440203af131"
+        }
+      ]
+    },
+    {
+      "id": "acl-reporting-insurance-preservation",
+      "interpretation": "Section 133 preserves insurer liability against change solely from the specified information.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 14,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_reporting_liability_preserved",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "133",
+          "sha256": "002df191fe59f51d067b5a0a851e9295c31a161d4652d00ec889f13ead68ba82"
         }
       ]
     }

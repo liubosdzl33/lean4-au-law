@@ -225781,6 +225781,838 @@
       "excerpt_sha256": "7eca53208d26bd4255be2c73030e56433c76027e9de67c9af135df02d4252302",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Voluntary recall of consumer goods / section 128 Notification requirements for a voluntary recall of consumer goods / subsection (7)"
+    },
+    {
+      "id": "acl_reporting_goods_warning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The responsible Minister may publish a written online notice with either or both specified goods statements.",
+      "boolean_inputs": [
+        "responsibleMinister",
+        "writtenOnline",
+        "specifiedInvestigationStatement",
+        "specifiedRiskWarning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "writtenOnline"
+          },
+          {
+            "or": [
+              {
+                "var": "specifiedInvestigationStatement"
+              },
+              {
+                "var": "specifiedRiskWarning"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "129",
+      "provision_key": "v3:66a014e44843356dd8d8e0a9bef8a9ed0e576243a02dbbf79b9af7e2c56c23d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1e3ec0744fa598186e3beafed49d92eab806c9ae7cff0e567bfa84b1cb0ae32",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 4 — Safety warning notices / section 129 Safety warning notices about consumer goods and product related services / subsection (1)"
+    },
+    {
+      "id": "acl_reporting_services_warning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The responsible Minister may publish a written online notice with either or both specified services statements.",
+      "boolean_inputs": [
+        "responsibleMinister",
+        "writtenOnline",
+        "specifiedInvestigationStatement",
+        "specifiedRiskWarning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "writtenOnline"
+          },
+          {
+            "or": [
+              {
+                "var": "specifiedInvestigationStatement"
+              },
+              {
+                "var": "specifiedRiskWarning"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "129",
+      "provision_key": "v3:66a014e44843356dd8d8e0a9bef8a9ed0e576243a02dbbf79b9af7e2c56c23d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1e3ec0744fa598186e3beafed49d92eab806c9ae7cff0e567bfa84b1cb0ae32",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 4 — Safety warning notices / section 129 Safety warning notices about consumer goods and product related services / subsection (2)"
+    },
+    {
+      "id": "acl_reporting_announcement_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The issuing Minister must announce results after completion unless one of the specified notices has been published or issued.",
+      "boolean_inputs": [
+        "issuerOfNotice",
+        "investigationCompleted",
+        "proposedBan",
+        "proposedRecall",
+        "notice132J"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "issuerOfNotice"
+          },
+          {
+            "var": "investigationCompleted"
+          },
+          {
+            "not": {
+              "var": "proposedBan"
+            }
+          },
+          {
+            "not": {
+              "var": "proposedRecall"
+            }
+          },
+          {
+            "not": {
+              "var": "notice132J"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "130",
+      "provision_key": "v3:dddd037951337cc50aefb8dc32b94ac00d91674247bee7fcc1a8749567287eec",
+      "extractor_version": 5,
+      "excerpt_sha256": "a67ee72c345e7c372479a493e7012f254dba718e104fd0fad33600622a9ba9ac",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 4 — Safety warning notices / section 130 Announcement of the results of an investigation etc. / subsection (1)"
+    },
+    {
+      "id": "acl_reporting_announcement_complies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A required results announcement must be made as soon as practicable by written notice published online.",
+      "boolean_inputs": [
+        "duty",
+        "asSoonPracticable",
+        "writtenOnline",
+        "statesResults"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "asSoonPracticable"
+              },
+              {
+                "var": "writtenOnline"
+              },
+              {
+                "var": "statesResults"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "130",
+      "provision_key": "v3:dddd037951337cc50aefb8dc32b94ac00d91674247bee7fcc1a8749567287eec",
+      "extractor_version": 5,
+      "excerpt_sha256": "a67ee72c345e7c372479a493e7012f254dba718e104fd0fad33600622a9ba9ac",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 4 — Safety warning notices / section 130 Announcement of the results of an investigation etc. / subsection (1)"
+    },
+    {
+      "id": "acl_reporting_action_detail",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The results notice may state whether action is proposed and, if proposed, what action.",
+      "boolean_inputs": [
+        "noticeUnderOne",
+        "statesWhetherAction",
+        "proposed",
+        "statesProposedAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeUnderOne"
+          },
+          {
+            "or": [
+              {
+                "var": "statesWhetherAction"
+              },
+              {
+                "and": [
+                  {
+                    "var": "proposed"
+                  },
+                  {
+                    "var": "statesProposedAction"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "130",
+      "provision_key": "v3:dddd037951337cc50aefb8dc32b94ac00d91674247bee7fcc1a8749567287eec",
+      "extractor_version": 5,
+      "excerpt_sha256": "a67ee72c345e7c372479a493e7012f254dba718e104fd0fad33600622a9ba9ac",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 4 — Safety warning notices / section 130 Announcement of the results of an investigation etc. / subsection (2)"
+    },
+    {
+      "id": "acl_reporting_goods_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier must be aware of the serious event and hold or be aware of the specified causal opinion concerning use or foreseeable misuse of the relevant goods.",
+      "boolean_inputs": [
+        "tradeSupply",
+        "awareSeriousEvent",
+        "supplierConsiders",
+        "awareOtherConsiders"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "awareSeriousEvent"
+          },
+          {
+            "or": [
+              {
+                "var": "supplierConsiders"
+              },
+              {
+                "var": "awareOtherConsiders"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "131",
+      "provision_key": "v3:76f2754413107599a6bf20ff8672b4f444cbf578256445db74ac691da186aefc",
+      "extractor_version": 5,
+      "excerpt_sha256": "22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (1)"
+    },
+    {
+      "id": "acl_reporting_goods_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified causal, statutory notification or applicable code exception excludes subsection (1). The code condition follows this section’s wording.",
+      "boolean_inputs": [
+        "clearlyNotCaused",
+        "veryUnlikely",
+        "specifiedLawRequired",
+        "codeRequiredAndApplicable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "clearlyNotCaused"
+          },
+          {
+            "var": "veryUnlikely"
+          },
+          {
+            "var": "specifiedLawRequired"
+          },
+          {
+            "var": "codeRequiredAndApplicable"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "131",
+      "provision_key": "v3:76f2754413107599a6bf20ff8672b4f444cbf578256445db74ac691da186aefc",
+      "extractor_version": 5,
+      "excerpt_sha256": "22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (2)"
+    },
+    {
+      "id": "acl_reporting_goods_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The reporting duty applies when the trigger is met and no subsection (2) exception applies.",
+      "boolean_inputs": [
+        "triggered",
+        "excepted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "triggered"
+          },
+          {
+            "not": {
+              "var": "excepted"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "131",
+      "provision_key": "v3:76f2754413107599a6bf20ff8672b4f444cbf578256445db74ac691da186aefc",
+      "extractor_version": 5,
+      "excerpt_sha256": "22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (1)"
+    },
+    {
+      "id": "acl_reporting_goods_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A required notice must be given in writing to the Commonwealth Minister within two days of becoming so aware.",
+      "boolean_inputs": [
+        "duty",
+        "writtenToCommonwealth",
+        "compliant",
+        "withinTwoDays"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "writtenToCommonwealth"
+              },
+              {
+                "var": "compliant"
+              },
+              {
+                "var": "withinTwoDays"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "131",
+      "provision_key": "v3:76f2754413107599a6bf20ff8672b4f444cbf578256445db74ac691da186aefc",
+      "extractor_version": 5,
+      "excerpt_sha256": "22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (1)"
+    },
+    {
+      "id": "acl_reporting_goods_contents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Identify the goods and include the specified information to the extent known when notice is given.",
+      "boolean_inputs": [
+        "identifiesGoods",
+        "knownSupplyDetails",
+        "includesSupplyDetails",
+        "knownCircumstances",
+        "includesCircumstances",
+        "knownNature",
+        "includesNature",
+        "knownAction",
+        "includesAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifiesGoods"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownSupplyDetails"
+                }
+              },
+              {
+                "var": "includesSupplyDetails"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownCircumstances"
+                }
+              },
+              {
+                "var": "includesCircumstances"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownNature"
+                }
+              },
+              {
+                "var": "includesNature"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownAction"
+                }
+              },
+              {
+                "var": "includesAction"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "131",
+      "provision_key": "v3:76f2754413107599a6bf20ff8672b4f444cbf578256445db74ac691da186aefc",
+      "extractor_version": 5,
+      "excerpt_sha256": "22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (5)"
+    },
+    {
+      "id": "acl_reporting_goods_no_admission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Giving the notice is not to be treated as an admission of liability for the matters specified in subsection (6).",
+      "boolean_inputs": [
+        "noticeGiven",
+        "treatedAsAdmissionFromNoticeAlone"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "noticeGiven"
+            }
+          },
+          {
+            "not": {
+              "var": "treatedAsAdmissionFromNoticeAlone"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "131",
+      "provision_key": "v3:76f2754413107599a6bf20ff8672b4f444cbf578256445db74ac691da186aefc",
+      "extractor_version": 5,
+      "excerpt_sha256": "22f1b7ce12f36f9414f3b1430d52a408bcbada3d36895e1994fc45c75250a8a1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 131 Suppliers to report consumer goods associated with the death or serious injury or illness of any person / subsection (6)"
+    },
+    {
+      "id": "acl_reporting_services_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier must be aware of the serious event and hold or be aware of the specified causal opinion concerning use or foreseeable misuse of the relevant goods.",
+      "boolean_inputs": [
+        "tradeSupply",
+        "awareSeriousEvent",
+        "supplierConsiders",
+        "awareOtherConsiders"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "awareSeriousEvent"
+          },
+          {
+            "or": [
+              {
+                "var": "supplierConsiders"
+              },
+              {
+                "var": "awareOtherConsiders"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "132",
+      "provision_key": "v3:97f6d8395c684e435d4485a3714c11defd64ce2bddc6042e3e6e78aaa26085a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (1)"
+    },
+    {
+      "id": "acl_reporting_services_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified causal, statutory notification or applicable code exception excludes subsection (1). The code condition follows this section’s wording.",
+      "boolean_inputs": [
+        "clearlyNotCaused",
+        "veryUnlikely",
+        "specifiedLawRequired",
+        "codeNotifiedAndApplicable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "clearlyNotCaused"
+          },
+          {
+            "var": "veryUnlikely"
+          },
+          {
+            "var": "specifiedLawRequired"
+          },
+          {
+            "var": "codeNotifiedAndApplicable"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "132",
+      "provision_key": "v3:97f6d8395c684e435d4485a3714c11defd64ce2bddc6042e3e6e78aaa26085a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (2)"
+    },
+    {
+      "id": "acl_reporting_services_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The reporting duty applies when the trigger is met and no subsection (2) exception applies.",
+      "boolean_inputs": [
+        "triggered",
+        "excepted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "triggered"
+          },
+          {
+            "not": {
+              "var": "excepted"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "132",
+      "provision_key": "v3:97f6d8395c684e435d4485a3714c11defd64ce2bddc6042e3e6e78aaa26085a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (1)"
+    },
+    {
+      "id": "acl_reporting_services_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A required notice must be given in writing to the Commonwealth Minister within two days of becoming so aware.",
+      "boolean_inputs": [
+        "duty",
+        "writtenToCommonwealth",
+        "compliant",
+        "withinTwoDays"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "writtenToCommonwealth"
+              },
+              {
+                "var": "compliant"
+              },
+              {
+                "var": "withinTwoDays"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "132",
+      "provision_key": "v3:97f6d8395c684e435d4485a3714c11defd64ce2bddc6042e3e6e78aaa26085a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (1)"
+    },
+    {
+      "id": "acl_reporting_services_contents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Identify both the services and related goods and include the specified information to the extent known when notice is given.",
+      "boolean_inputs": [
+        "identifiesServices",
+        "identifiesGoods",
+        "knownSupplyDetails",
+        "includesSupplyDetails",
+        "knownCircumstances",
+        "includesCircumstances",
+        "knownNature",
+        "includesNature",
+        "knownAction",
+        "includesAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifiesServices"
+          },
+          {
+            "var": "identifiesGoods"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownSupplyDetails"
+                }
+              },
+              {
+                "var": "includesSupplyDetails"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownCircumstances"
+                }
+              },
+              {
+                "var": "includesCircumstances"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownNature"
+                }
+              },
+              {
+                "var": "includesNature"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownAction"
+                }
+              },
+              {
+                "var": "includesAction"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "132",
+      "provision_key": "v3:97f6d8395c684e435d4485a3714c11defd64ce2bddc6042e3e6e78aaa26085a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (5)"
+    },
+    {
+      "id": "acl_reporting_services_no_admission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Giving the notice is not to be treated as an admission of liability for the matters specified in subsection (6).",
+      "boolean_inputs": [
+        "noticeGiven",
+        "treatedAsAdmissionFromNoticeAlone"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "noticeGiven"
+            }
+          },
+          {
+            "not": {
+              "var": "treatedAsAdmissionFromNoticeAlone"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "132",
+      "provision_key": "v3:97f6d8395c684e435d4485a3714c11defd64ce2bddc6042e3e6e78aaa26085a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 5 — Consumer goods, or product related services, associated with death or serious injury or illness / section 132 Suppliers to report product related services associated with the death or serious injury or illness of any person / subsection (6)"
+    },
+    {
+      "id": "acl_reporting_insurance_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The insurance contract must relate to recall of supplied or proposed goods or liability for possible defects in those goods.",
+      "boolean_inputs": [
+        "insuranceContract",
+        "recallSuppliedOrProposed",
+        "possibleDefectLiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "insuranceContract"
+          },
+          {
+            "or": [
+              {
+                "var": "recallSuppliedOrProposed"
+              },
+              {
+                "var": "possibleDefectLiability"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "133",
+      "provision_key": "v3:bb0b10e0b9c426f0d25f6fd826078ea84a224c3ce94ca952e99464315a5e9e52",
+      "extractor_version": 5,
+      "excerpt_sha256": "9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 6 — Miscellaneous / section 133 Liability under a contract of insurance"
+    },
+    {
+      "id": "acl_reporting_recipient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Information may be given to any recipient specified in section 133.",
+      "boolean_inputs": [
+        "responsibleMinister",
+        "regulator",
+        "publicServicePerson",
+        "authorityOfficer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "regulator"
+          },
+          {
+            "var": "publicServicePerson"
+          },
+          {
+            "var": "authorityOfficer"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "133",
+      "provision_key": "v3:bb0b10e0b9c426f0d25f6fd826078ea84a224c3ce94ca952e99464315a5e9e52",
+      "extractor_version": 5,
+      "excerpt_sha256": "9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 6 — Miscellaneous / section 133 Liability under a contract of insurance"
+    },
+    {
+      "id": "acl_reporting_liability_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Insurer liability is unchanged solely by giving the information; other causes are outside this comparison.",
+      "boolean_inputs": [
+        "coveredContract",
+        "informationGivenToRecipient",
+        "liabilityBefore",
+        "liabilityAfter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "coveredContract"
+                },
+                {
+                  "var": "informationGivenToRecipient"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "liabilityBefore"
+                    }
+                  },
+                  {
+                    "var": "liabilityAfter"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "liabilityAfter"
+                    }
+                  },
+                  {
+                    "var": "liabilityBefore"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "133",
+      "provision_key": "v3:bb0b10e0b9c426f0d25f6fd826078ea84a224c3ce94ca952e99464315a5e9e52",
+      "extractor_version": 5,
+      "excerpt_sha256": "9ed3d32bdc13de9e2680c4dede0bf9d2a295b72208f1b5a2cc712487d305e519",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 6 — Miscellaneous / section 133 Liability under a contract of insurance"
     }
   ]
 }

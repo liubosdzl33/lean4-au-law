@@ -1,0 +1,66 @@
+{
+  "rules": [
+    {
+      "id": "acl_reporting_goods_exception",
+      "rule_sha256": "a930cb607c170c76dd92a7c1e46192986d3c640c8bc1b8db0db821cac7a92654",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "131",
+      "provision_key": "v3:76f2754413107599a6bf20ff8672b4f444cbf578256445db74ac691da186aefc",
+      "inputs": [
+        "clearlyNotCaused",
+        "veryUnlikely",
+        "specifiedLawRequired",
+        "codeRequiredAndApplicable"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "var": "codeRequiredAndApplicable"
+          },
+          {
+            "var": "specifiedLawRequired"
+          },
+          {
+            "var": "veryUnlikely"
+          },
+          {
+            "var": "clearlyNotCaused"
+          }
+        ]
+      },
+      "assignments": 16
+    },
+    {
+      "id": "acl_reporting_services_exception",
+      "rule_sha256": "8216a06e5c5c9ed84538ec5879c280a142155e5560a2decfb84a6ffed27c7f5b",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "132",
+      "provision_key": "v3:97f6d8395c684e435d4485a3714c11defd64ce2bddc6042e3e6e78aaa26085a9",
+      "inputs": [
+        "clearlyNotCaused",
+        "veryUnlikely",
+        "specifiedLawRequired",
+        "codeNotifiedAndApplicable"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "var": "codeNotifiedAndApplicable"
+          },
+          {
+            "var": "specifiedLawRequired"
+          },
+          {
+            "var": "veryUnlikely"
+          },
+          {
+            "var": "clearlyNotCaused"
+          }
+        ]
+      },
+      "assignments": 16
+    }
+  ],
+  "lean_sha256": "4f4d133cf80e984d3149e505be1ed005432a5f2120a0d8aad38b0b16f757dc55",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

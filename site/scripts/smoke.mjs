@@ -281,7 +281,7 @@ try {
   await page.reload();
   await page.getByRole('heading', { name: 'From source to proof' }).waitFor();
   await docsSections.getByRole('link', { name: 'Contributing' }).click();
-  await page.getByRole('link', { name: 'Build', exact: true }).waitFor();
+  await page.locator('#maintainer-guide').getByRole('link', { name: 'Build', exact: true }).waitFor();
   await docsSections.getByRole('link', { name: 'Guide paths' }).click();
   for (const name of ['Tutorials', 'How-to guides', 'Reference', 'Explanation']) {
     await page.getByRole('heading', { name, exact: true }).waitFor();
@@ -297,7 +297,7 @@ try {
     await page.getByRole('link', { name: 'All docs' }).click();
   }
   await page.goto(base + '#/guide/reference');
-  await page.getByRole('link', { name: 'Template credits' }).click();
+  await page.getByRole('link', { name: 'Credits' }).click();
   await page.getByRole('heading', { name: 'Portal template and design provenance', exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Verify the retained files' }).waitFor();
   await page.goto(base + '#/guide/reference');
@@ -352,8 +352,8 @@ try {
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def discountEligible/).waitFor();
   await page.goto(base + '#/docs');
-  await page.getByRole('link', { name: 'Tutorial', exact: true }).waitFor();
-  await page.locator('.doc-article').getByRole('link', { name: 'Build & publish' }).click();
+  await page.locator('#first-steps').getByRole('link', { name: 'Tutorial', exact: true }).waitFor();
+  await page.locator('#maintainer-guide').getByRole('link', { name: 'Build', exact: true }).click();
   await page.getByRole('heading', { name: 'Build and publish the portal' }).waitFor();
   const outline = page.getByRole('navigation', { name: 'On this page' });
   await outline.getByRole('link', { name: 'Publish with GitHub Pages' }).click();
@@ -543,6 +543,14 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem twoDayBoundary');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem twoDayBoundary/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  const reportingLink = page.locator('.supplementary-models .text-link').filter({ hasText: 'Safety reports' });
+  assert.equal(await reportingLink.innerText(), 'Safety reports →');
+  await reportingLink.click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer safety reporting/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem codeRequirementDiffers');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem codeRequirementDiffers/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();
@@ -551,7 +559,7 @@ try {
   await page.goto(base + '#/coverage');
   await page.getByRole('button', { name: 'Toggle navigation' }).click();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Docs' }).click();
-  await page.getByRole('button', { name: 'Docs index' }).click();
+  await page.getByRole('button', { name: 'Index' }).click();
   await page.getByRole('textbox', { name: 'Filter documents' }).fill('business records');
   await page.getByRole('complementary').getByRole('link', { name: 'Business records', exact: true }).click();
   await page.getByRole('heading', { name: 'Business records', exact: true }).waitFor();

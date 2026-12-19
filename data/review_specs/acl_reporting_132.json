@@ -1,0 +1,283 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "132",
+  "provision_key": "v3:97f6d8395c684e435d4485a3714c11defd64ce2bddc6042e3e6e78aaa26085a9",
+  "provision_sha256": "abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "132": {
+      "start": 0,
+      "end": 3149,
+      "sha256": "abb1c4cd31d8e679148ae08ebfba5efa63ea2fc277af6c9341b083afb2b65419"
+    },
+    "132(1)": {
+      "start": 118,
+      "end": 943,
+      "sha256": "1dd343337a15e4d2587ead8c7285e26f1e9046e29e8d0fbce39dff2d602a04cf"
+    },
+    "132(2)": {
+      "start": 944,
+      "end": 1755,
+      "sha256": "61e718c59cede6b736d72f3c3635c4b37c1ab53ec41e7e8215dc40ebaf81bfcb"
+    },
+    "132(3)": {
+      "start": 1756,
+      "end": 1944,
+      "sha256": "dd445a9411226ac37d923980b9ac635d55d13655adf26ad378d740c4e4ecf426"
+    },
+    "132(4)": {
+      "start": 1945,
+      "end": 2297,
+      "sha256": "53e88befd099322e542a32e7be236e5e8d1019fe53681cc7025ff3f4d48b90a6"
+    },
+    "132(5)": {
+      "start": 2298,
+      "end": 2845,
+      "sha256": "80d1a1c59797cc8a4498d9c5872400e6bc41acdcb34267cd3d1641331fddc149"
+    },
+    "132(6)": {
+      "start": 2846,
+      "end": 3149,
+      "sha256": "ad4e6526114d28299ec45d0a0f24fc259049eb50a14ce0c0f3f414fc3cabe1ba"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_reporting_services_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeSupply",
+        "awareSeriousEvent",
+        "supplierConsiders",
+        "awareOtherConsiders"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "awareSeriousEvent"
+          },
+          {
+            "or": [
+              {
+                "var": "supplierConsiders"
+              },
+              {
+                "var": "awareOtherConsiders"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The supplier must be aware of the serious event and hold or be aware of the specified causal opinion concerning use or foreseeable misuse of the relevant goods.",
+      "passage_ids": [
+        "132(1)"
+      ]
+    },
+    {
+      "id": "acl_reporting_services_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "clearlyNotCaused",
+        "veryUnlikely",
+        "specifiedLawRequired",
+        "codeNotifiedAndApplicable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "clearlyNotCaused"
+          },
+          {
+            "var": "veryUnlikely"
+          },
+          {
+            "var": "specifiedLawRequired"
+          },
+          {
+            "var": "codeNotifiedAndApplicable"
+          }
+        ]
+      },
+      "review_note": "The specified causal, statutory notification or applicable code exception excludes subsection (1). The code condition follows this section’s wording.",
+      "passage_ids": [
+        "132(2)"
+      ]
+    },
+    {
+      "id": "acl_reporting_services_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "triggered",
+        "excepted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "triggered"
+          },
+          {
+            "not": {
+              "var": "excepted"
+            }
+          }
+        ]
+      },
+      "review_note": "The reporting duty applies when the trigger is met and no subsection (2) exception applies.",
+      "passage_ids": [
+        "132(1)"
+      ]
+    },
+    {
+      "id": "acl_reporting_services_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "duty",
+        "writtenToCommonwealth",
+        "compliant",
+        "withinTwoDays"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "writtenToCommonwealth"
+              },
+              {
+                "var": "compliant"
+              },
+              {
+                "var": "withinTwoDays"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A required notice must be given in writing to the Commonwealth Minister within two days of becoming so aware.",
+      "passage_ids": [
+        "132(1)"
+      ]
+    },
+    {
+      "id": "acl_reporting_services_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "identifiesServices",
+        "identifiesGoods",
+        "knownSupplyDetails",
+        "includesSupplyDetails",
+        "knownCircumstances",
+        "includesCircumstances",
+        "knownNature",
+        "includesNature",
+        "knownAction",
+        "includesAction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifiesServices"
+          },
+          {
+            "var": "identifiesGoods"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownSupplyDetails"
+                }
+              },
+              {
+                "var": "includesSupplyDetails"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownCircumstances"
+                }
+              },
+              {
+                "var": "includesCircumstances"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownNature"
+                }
+              },
+              {
+                "var": "includesNature"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "knownAction"
+                }
+              },
+              {
+                "var": "includesAction"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Identify both the services and related goods and include the specified information to the extent known when notice is given.",
+      "passage_ids": [
+        "132(5)"
+      ]
+    },
+    {
+      "id": "acl_reporting_services_no_admission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "noticeGiven",
+        "treatedAsAdmissionFromNoticeAlone"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "noticeGiven"
+            }
+          },
+          {
+            "not": {
+              "var": "treatedAsAdmissionFromNoticeAlone"
+            }
+          }
+        ]
+      },
+      "review_note": "Giving the notice is not to be treated as an admission of liability for the matters specified in subsection (6).",
+      "passage_ids": [
+        "132(6)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "130_1": {
+        "task": "When must the issuing Minister announce investigation results? Include the specified notice exceptions. Name the rule announcement_duty.",
+        "inputs": [
+          "issuer_of_notice",
+          "investigation_completed",
+          "proposed_ban",
+          "proposed_recall",
+          "notice_132j"
+        ]
+      },
+      "131_1": {
+        "task": "When is the goods reporting trigger met before subsection 2 exceptions? Include whether supply is in trade. Name the rule goods_trigger.",
+        "inputs": [
+          "trade_supply",
+          "aware_serious_event",
+          "supplier_considers",
+          "aware_other_considers"
+        ]
+      },
+      "131_2": {
+        "task": "Which alternative circumstances exclude subsection 1 for goods? Name the rule goods_exception.",
+        "inputs": [
+          "clearly_not_caused",
+          "very_unlikely",
+          "specified_law_required",
+          "code_required_applicable"
+        ]
+      },
+      "132_2": {
+        "task": "Which alternative circumstances exclude subsection 1 for services? Distinguish a code notification already made. Name the rule services_exception.",
+        "inputs": [
+          "clearly_not_caused",
+          "very_unlikely",
+          "specified_law_required",
+          "code_notified_applicable"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "130_1": {
+      "binding": {
+        "section": "130",
+        "focus": "1",
+        "start": 57,
+        "end": 740,
+        "sha256": "ce46dc2c84f363043e55e5775ef91d9b8a8073fe07d9c92f4c8d6182799e7461"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2626.64,
+            "prompt_sha256": "201cb49b08b97131dab6d68c709d129e22013bdd550b34f847e3dd14a4a9c882",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 490,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 131857221,
+            "input_vocabulary": [
+              "issuer_of_notice",
+              "investigation_completed",
+              "proposed_ban",
+              "proposed_recall",
+              "notice_132j"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "announcement_duty",
+        "meaning": "true means the responsible Minister must announce investigation results",
+        "inputs": [
+          "investigation_completed",
+          "issuer_of_notice",
+          "proposed_ban",
+          "proposed_recall",
+          "notice_132j"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "investigation_completed",
+              "value": true
+            },
+            {
+              "input": "issuer_of_notice",
+              "value": true
+            },
+            {
+              "input": "proposed_ban",
+              "value": false
+            },
+            {
+              "input": "proposed_recall",
+              "value": false
+            },
+            {
+              "input": "notice_132j",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the timing of the announcement",
+          "does not model the content of the notice",
+          "does not model the definition of 'consumer goods' or 'product related services'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "investigation_completed"
+          },
+          {
+            "var": "issuer_of_notice"
+          },
+          {
+            "not": {
+              "var": "proposed_ban"
+            }
+          },
+          {
+            "not": {
+              "var": "proposed_recall"
+            }
+          },
+          {
+            "not": {
+              "var": "notice_132j"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 246,
+        "sha256": "2f215162aa1c62a612afcfec34a807fe1eaba20c40a07c50a8634fb10cc0b524",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_announcement_duty (arg_investigation_completed arg_issuer_of_notice arg_proposed_ban arg_proposed_recall arg_notice_132j : Bool) : Bool :=\n  (arg_investigation_completed && arg_issuer_of_notice && (!arg_proposed_ban) && (!arg_proposed_recall) && (!arg_notice_132j))\ntheorem candidate_announcement_duty_has_true_case : candidate_announcement_duty true true false false false = true := by decide\ntheorem candidate_announcement_duty_has_false_case : candidate_announcement_duty false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "131_1": {
+      "binding": {
+        "section": "131",
+        "focus": "1",
+        "start": 108,
+        "end": 866,
+        "sha256": "b710dac351c165e8068338ec68e3a5ac4914de46a3e232c7a20f6505efe8e2a4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2455.86,
+            "prompt_sha256": "fbbe7d7052e13c1ace1556df1a9769ca1b00e8158cb54ac65247bdc3a744dd59",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 484,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 133762912,
+            "input_vocabulary": [
+              "trade_supply",
+              "aware_serious_event",
+              "supplier_considers",
+              "aware_other_considers"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "goods_trigger",
+        "meaning": "true means the goods reporting trigger is met before subsection 2 exceptions",
+        "inputs": [
+          "trade_supply",
+          "aware_serious_event",
+          "supplier_considers",
+          "aware_other_considers"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "aware_serious_event",
+              "value": true
+            },
+            {
+              "input": "supplier_considers",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "aware_serious_event",
+              "value": true
+            },
+            {
+              "input": "aware_other_considers",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "the condition of subsection 2 exceptions is not modeled",
+          "the timing of becoming aware is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "trade_supply"
+              },
+              {
+                "var": "aware_serious_event"
+              },
+              {
+                "var": "supplier_considers"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "trade_supply"
+              },
+              {
+                "var": "aware_serious_event"
+              },
+              {
+                "var": "aware_other_considers"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 8,
+        "end": 334,
+        "sha256": "68537eb22dd6f587b3c3944ac1011568e265d5df6945d758a43e889ac81c3aa7",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_goods_trigger (arg_trade_supply arg_aware_serious_event arg_supplier_considers arg_aware_other_considers : Bool) : Bool :=\n  ((arg_trade_supply && arg_aware_serious_event && arg_supplier_considers) || (arg_trade_supply && arg_aware_serious_event && arg_aware_other_considers))\ntheorem candidate_goods_trigger_has_true_case : candidate_goods_trigger true true false true = true := by decide\ntheorem candidate_goods_trigger_has_false_case : candidate_goods_trigger false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "131_2": {
+      "binding": {
+        "section": "131",
+        "focus": "2",
+        "start": 866,
+        "end": 1629,
+        "sha256": "236d1c3a1be16db5f27ec58f05c7f34038d729d83de37976dc0c50bb3ba5adc0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3908.81,
+            "prompt_sha256": "098026b041cfc62235a5bc09780b5ec538327b5bae5266e6d358cfef312087ff",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 481,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 227,
+            "load_duration_ns": 138859501,
+            "input_vocabulary": [
+              "clearly_not_caused",
+              "very_unlikely",
+              "specified_law_required",
+              "code_required_applicable"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "goods_exception",
+        "meaning": "true means the conditions in any_of exclude subsection 1 for goods",
+        "inputs": [
+          "clearly_not_caused",
+          "very_unlikely",
+          "specified_law_required",
+          "code_required_applicable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "clearly_not_caused",
+              "value": true
+            },
+            {
+              "input": "very_unlikely",
+              "value": true
+            },
+            {
+              "input": "specified_law_required",
+              "value": true
+            },
+            {
+              "input": "code_required_applicable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the conditions in subsection (1) are not explicitly listed and are not modeled",
+          "the interpretation of 'clearly not caused' and 'very unlikely' is not quantified in the source",
+          "the application of 'industry code of practice' is not fully modeled in terms of its effect on the exception"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "clearly_not_caused"
+          },
+          {
+            "var": "very_unlikely"
+          },
+          {
+            "var": "specified_law_required"
+          },
+          {
+            "var": "code_required_applicable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 309,
+        "sha256": "87e7a4e4f677131200ec368c3503263d3b3f313d42863b7b229aecfbd4c35846",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_goods_exception (arg_clearly_not_caused arg_very_unlikely arg_specified_law_required arg_code_required_applicable : Bool) : Bool :=\n  (arg_clearly_not_caused && arg_very_unlikely && arg_specified_law_required && arg_code_required_applicable)\ntheorem candidate_goods_exception_has_true_case : candidate_goods_exception true true true true = true := by decide\ntheorem candidate_goods_exception_has_false_case : candidate_goods_exception false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "132_2": {
+      "binding": {
+        "section": "132",
+        "focus": "2",
+        "start": 944,
+        "end": 1756,
+        "sha256": "95bfa96149fbfbd8ca8b5af1710f154483dd9a3b48f4fae08671a6dd64aa4470"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3339.66,
+            "prompt_sha256": "1505378b0132c9f0bfaebb452ede5ecadc641edcf92e0f208d1604d959f8a26c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 498,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 245,
+            "load_duration_ns": 136857721,
+            "input_vocabulary": [
+              "clearly_not_caused",
+              "very_unlikely",
+              "specified_law_required",
+              "code_notified_applicable"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "services_exception",
+        "meaning": "true means the condition in subsection 1 is excluded for services",
+        "inputs": [
+          "clearly_not_caused",
+          "very_unlikely",
+          "specified_law_required",
+          "code_notified_applicable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "clearly_not_caused",
+              "value": true
+            },
+            {
+              "input": "very_unlikely",
+              "value": true
+            },
+            {
+              "input": "specified_law_required",
+              "value": true
+            },
+            {
+              "input": "code_notified_applicable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the condition of 'code_notified_applicable' requires both L6 and L7 to be satisfied, but only L6 is referenced here",
+          "the 'specified_law_required' refers to a law specified in the regulations, but the exact law is not modeled",
+          "the 'code_notified_applicable' depends on an industry code of practice, but the specific code is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "clearly_not_caused"
+          },
+          {
+            "var": "very_unlikely"
+          },
+          {
+            "var": "specified_law_required"
+          },
+          {
+            "var": "code_notified_applicable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 367,
+        "sha256": "5d068f0d22a5474fd10cea36526bd5ac270f9bfc01bcc907d6a2e9da3ec8155f",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_services_exception (arg_clearly_not_caused arg_very_unlikely arg_specified_law_required arg_code_notified_applicable : Bool) : Bool :=\n  (arg_clearly_not_caused && arg_very_unlikely && arg_specified_law_required && arg_code_notified_applicable)\ntheorem candidate_services_exception_has_true_case : candidate_services_exception true true true true = true := by decide\ntheorem candidate_services_exception_has_false_case : candidate_services_exception false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

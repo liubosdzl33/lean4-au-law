@@ -1,0 +1,36 @@
+{
+  "evidence_sha256": "96a96486b0ecd334d56e8897423f7d9514a21228cf8ed393efb8d70ecd4eddc6",
+  "specs_sha256": {
+    "acl_reporting_129.json": "984d9a107f59aa07f0e03f92e5ee3535ca9038e5c900a2353a618445aa1d8ba9",
+    "acl_reporting_130.json": "fb37de94515053062ef26cddff47ce1238722352c7499d6e1d86f8698c84fcbe",
+    "acl_reporting_131.json": "86e745a605606b50513a8bae816474c1a039572128907fe63229f62c691635f7",
+    "acl_reporting_132.json": "12308ba344a2256669d3e410641e69bfc6e8176a126761686c19d7e915693992",
+    "acl_reporting_133.json": "79f73ef707f04d7e7db2d09b98cb71bb566d3bc1076d65584f316f8d90e2dfba"
+  },
+  "model_sha256": "bd7eefa0b2dd19de44940a12e09983547e4987d85669a6b03560227573d6814f",
+  "generated_sha256": "4026358c291f29231126cd18333ca2c6d9983c6fb4585fe88c4a9f78ef0e69e5",
+  "cases": {
+    "goods_warning": 16,
+    "services_warning": 16,
+    "announcement_duty": 32,
+    "announcement_complies": 16,
+    "action_detail": 16,
+    "goods_trigger": 16,
+    "goods_exception": 16,
+    "goods_duty": 4,
+    "goods_notice": 16,
+    "goods_contents": 512,
+    "goods_no_admission": 4,
+    "services_trigger": 16,
+    "services_exception": 16,
+    "services_duty": 4,
+    "services_notice": 16,
+    "services_contents": 1024,
+    "services_no_admission": 4,
+    "insurance_scope": 8,
+    "recipient": 16,
+    "liability_preserved": 16
+  },
+  "assignments": 1784,
+  "limits": "Selected ACL sections 129–133. Legal findings, knowledge and notice timing are supplied."
+}

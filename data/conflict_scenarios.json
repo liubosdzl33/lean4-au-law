@@ -53960,6 +53960,305 @@
       },
       "expect": "disjoint",
       "interpretation": "A supplier undertaking cannot satisfy the cost duty while necessary transport remains unpaid."
+    },
+    {
+      "id": "acl-reporting-announcement-proposed-recall",
+      "variables": [
+        "issuer",
+        "complete",
+        "ban",
+        "recall",
+        "notice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_reporting_announcement_duty",
+          "inputs": {
+            "issuerOfNotice": {
+              "var": "issuer"
+            },
+            "investigationCompleted": {
+              "var": "complete"
+            },
+            "proposedBan": {
+              "var": "ban"
+            },
+            "proposedRecall": {
+              "var": "recall"
+            },
+            "notice132J": {
+              "var": "notice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "recall"
+      },
+      "expect": "disjoint",
+      "interpretation": "A proposed recall notice excludes the section 130(1) announcement duty."
+    },
+    {
+      "id": "acl-reporting-goods-exception",
+      "variables": [
+        "trade",
+        "aware",
+        "own",
+        "other",
+        "clear",
+        "unlikely",
+        "law",
+        "code"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_reporting_goods_duty",
+          "inputs": {
+            "triggered": {
+              "rule": {
+                "id": "acl_reporting_goods_trigger",
+                "inputs": {
+                  "tradeSupply": {
+                    "var": "trade"
+                  },
+                  "awareSeriousEvent": {
+                    "var": "aware"
+                  },
+                  "supplierConsiders": {
+                    "var": "own"
+                  },
+                  "awareOtherConsiders": {
+                    "var": "other"
+                  }
+                }
+              }
+            },
+            "excepted": {
+              "rule": {
+                "id": "acl_reporting_goods_exception",
+                "inputs": {
+                  "clearlyNotCaused": {
+                    "var": "clear"
+                  },
+                  "veryUnlikely": {
+                    "var": "unlikely"
+                  },
+                  "specifiedLawRequired": {
+                    "var": "law"
+                  },
+                  "codeRequiredAndApplicable": {
+                    "var": "code"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "code"
+      },
+      "expect": "disjoint",
+      "interpretation": "A specified applicable code requiring notification excludes the goods duty under section 131(2)(d)."
+    },
+    {
+      "id": "acl-reporting-code-distinction",
+      "variables": [
+        "clear",
+        "unlikely",
+        "law",
+        "required",
+        "notified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_reporting_goods_exception",
+          "inputs": {
+            "clearlyNotCaused": {
+              "var": "clear"
+            },
+            "veryUnlikely": {
+              "var": "unlikely"
+            },
+            "specifiedLawRequired": {
+              "var": "law"
+            },
+            "codeRequiredAndApplicable": {
+              "var": "required"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_reporting_services_exception",
+              "inputs": {
+                "clearlyNotCaused": {
+                  "var": "clear"
+                },
+                "veryUnlikely": {
+                  "var": "unlikely"
+                },
+                "specifiedLawRequired": {
+                  "var": "law"
+                },
+                "codeNotifiedAndApplicable": {
+                  "var": "notified"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "var": "notified"
+            }
+          },
+          {
+            "not": {
+              "var": "clear"
+            }
+          },
+          {
+            "not": {
+              "var": "unlikely"
+            }
+          },
+          {
+            "not": {
+              "var": "law"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "For the same supplied facts, the services code exception requires notification already made."
+    },
+    {
+      "id": "acl-reporting-services-duty",
+      "variables": [
+        "trigger",
+        "excepted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_reporting_services_duty",
+          "inputs": {
+            "triggered": {
+              "var": "trigger"
+            },
+            "excepted": {
+              "var": "excepted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excepted"
+      },
+      "expect": "disjoint",
+      "interpretation": "A section 132(2) exception removes the section 132(1) duty."
+    },
+    {
+      "id": "acl-reporting-no-admission",
+      "variables": [
+        "given",
+        "admission"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_reporting_goods_no_admission",
+          "inputs": {
+            "noticeGiven": {
+              "var": "given"
+            },
+            "treatedAsAdmissionFromNoticeAlone": {
+              "var": "admission"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "given"
+          },
+          {
+            "var": "admission"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Giving a section 131 notice alone cannot be treated as a liability admission."
+    },
+    {
+      "id": "acl-reporting-insurance-preservation",
+      "variables": [
+        "covered",
+        "given",
+        "before",
+        "after"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_reporting_liability_preserved",
+          "inputs": {
+            "coveredContract": {
+              "var": "covered"
+            },
+            "informationGivenToRecipient": {
+              "var": "given"
+            },
+            "liabilityBefore": {
+              "var": "before"
+            },
+            "liabilityAfter": {
+              "var": "after"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "covered"
+          },
+          {
+            "var": "given"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "before"
+                  },
+                  {
+                    "not": {
+                      "var": "after"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "before"
+                    }
+                  },
+                  {
+                    "var": "after"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 133 preserves insurer liability against change solely from the specified information."
     }
   ]
 }

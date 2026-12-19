@@ -149,6 +149,9 @@ def markdown(entries):
             title = e["title"].replace("|", "\\|")
             official = f"[{e['version']}]({e['official_url']})"
             model = (f"[{e['status']}]({e['model_path']})" if e["model_path"] else "Not yet indexed")
+            if (e["key"], e["version"]) == ("marriage-act-1961", "C2026C00129"):
+                model = ("[Commencement](LeanAuLaw/Commonwealth/MarriageCommencement.lean)"
+                         " · [Voidness and solemnisation](docs/MARRIAGE_VOID.md)")
             if (e["jurisdiction"] != "Commonwealth" or e["status"] in {"Selected Lean model", "Version-bridged selected rules"}) and e["structure_path"] and e["structure_path"] != e["model_path"]:
                 model += f" · [Source structure]({e['structure_path']})"
             if (e["key"], e["version"]) in pilots:

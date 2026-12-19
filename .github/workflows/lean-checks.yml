@@ -1177,6 +1177,10 @@ jobs:
           python3 -m tools.check_fair_work_commission_transitions --check --verify-lean
           python3 -m tools.verify_fair_work_amendment_application
           python3 -m tools.check_fair_work_amendment_application --check --verify-lean
+          python3 -m tools.verify_fair_work_remuneration_transitions
+          python3 -m tools.check_fair_work_remuneration_transitions --check --verify-lean
+          python3 -m tools.verify_fair_work_workplace_transitions
+          python3 -m tools.check_fair_work_workplace_transitions --check --verify-lean
           python3 -m tools.run_schedule_campaign --source fair-work-act-2009 --version C2026C00355 --schedule 1 --segmentation epub-clause --output reports/fair_work_schedule_1_clause58_retry_probe.jsonl --model qwen3:8b --check --verify-lean
           python3 -m tools.verify_ndis_transport_justice_source
           python3 -m tools.check_ndis_transport_justice --check --verify-lean

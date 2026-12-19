@@ -906,6 +906,22 @@
   {
     "source_key": "fair-work-act-2009",
     "version_id": "C2026C00355",
+    "source_pins": "data/fair_work_remuneration_transitions_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FairWorkRemunerationTransitions.lean",
+    "label": "Fair Work remuneration transitions",
+    "short_label": "Remuneration transitions"
+  },
+  {
+    "source_key": "fair-work-act-2009",
+    "version_id": "C2026C00355",
+    "source_pins": "data/fair_work_workplace_transitions_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FairWorkWorkplaceTransitions.lean",
+    "label": "Fair Work workplace transitions",
+    "short_label": "Workplace transitions"
+  },
+  {
+    "source_key": "fair-work-act-2009",
+    "version_id": "C2026C00355",
     "source_pins": "data/fair_work_default_fund_source.json",
     "model_path": "LeanAuLaw/Commonwealth/FairWorkDefaultFundTransitions.lean",
     "label": "Fair Work default fund transitions",

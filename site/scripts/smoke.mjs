@@ -879,6 +879,8 @@ try {
     ['fair-work-act-2009%3AC2026C00355', 'Schedule transitions', 'FairWorkScheduleTransitions'],
     ['fair-work-act-2009%3AC2026C00355', 'Commission transitions', 'FairWorkCommissionTransitions'],
     ['fair-work-act-2009%3AC2026C00355', 'Amendment application', 'FairWorkAmendmentApplication'],
+    ['fair-work-act-2009%3AC2026C00355', 'Remuneration transitions', 'FairWorkRemunerationTransitions'],
+    ['fair-work-act-2009%3AC2026C00355', 'Workplace transitions', 'FairWorkWorkplaceTransitions'],
     ['fair-work-act-2009%3AC2026C00355', 'Default fund transitions', 'FairWorkDefaultFundTransitions'],
     ['fair-work-act-2009%3AC2026C00355', 'Enterprise transitions', 'FairWorkEnterpriseTransitions'],
     ['ndis-supports-for-participants-rules-2013%3AF2025C00323', 'NDIS education', 'NDISScheduleEducation'],

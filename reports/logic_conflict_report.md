@@ -39,6 +39,20 @@ distinguish event types and timing for further Schedule 3 clauses. The model
 also records the prior-election exception, regulation savings and complaint
 route. The exact commencement instant remains unresolved for clauses 6 and 18.
 
+## Fair Work remuneration and pay secrecy transitions
+
+The [transition checks](fair_work_remuneration_transition_checks.json)
+cover selected Schedule 1 clauses 57–59. They distinguish a proceeding on
+foot at commencement from a matter arising after commencement, and a prior
+contract's variation route from immediate application. The model uses supplied
+legal classifications and calendar boundaries. No contradiction is established.
+
+The [workplace transition checks](fair_work_workplace_transition_checks.json)
+cover selected Schedule 1 clauses 60–63. The model identifies conduct for
+which the former Part is saved. It distinguishes contract timing and
+the Commission's discretionary variation power. It does not determine
+whether particular conduct meets the legal definition.
+
 ## FOI secrecy and requester access
 
 The [section 38 checks](foi_secrecy_schedule_checks.json) cover the indexed

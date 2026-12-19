@@ -1,0 +1,20 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+  "schedule": "1",
+  "candidate_sha256": "2a5f300b024416eeb8ec29301b061e99c342de62b20e90801fd43f80365410c1",
+  "model_path": "LeanAuLaw/Commonwealth/FairWorkRemunerationTransitions.lean",
+  "clauses": {
+    "57": {
+      "text_sha256": "7fb4831811977964ec4d8c571c6c62d60d5c8df68deb546a06a5325c1ac91d11"
+    },
+    "58": {
+      "text_sha256": "320f9c45feb9fdae364dc9d176d0b22d2be0f27b7548b6880139b002bb1e1da0"
+    },
+    "59": {
+      "text_sha256": "27d4870d78f5b0af30f44b995b122a9b946781eeeef0145f743b36b434d5b106"
+    }
+  }
+}

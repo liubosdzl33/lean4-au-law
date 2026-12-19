@@ -1,0 +1,14 @@
+{
+  "assignments": [
+    {
+      "source": "marriage-act-1961",
+      "version": "C2026C00129",
+      "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+      "model": "qwen3.8-flash-next-gyro-gyro-s",
+      "worker": {
+        "backend": "strata",
+        "api_base": "http://127.0.0.1:18382/v1"
+      }
+    }
+  ]
+}

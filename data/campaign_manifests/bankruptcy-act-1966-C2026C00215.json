@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-20",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-20. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "bankruptcy-act-1966",
+      "title": "Bankruptcy Act 1966",
+      "series_id": "C1966A00033",
+      "version_id": "C2026C00215",
+      "version_date": "2026-05-21",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub",
+      "sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd"
+    }
+  ],
+  "purpose": "One current in-force Commonwealth law pinned for gradual local extraction and proposal; not legal interpretation or verified Lean."
+}

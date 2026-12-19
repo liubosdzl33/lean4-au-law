@@ -52,11 +52,11 @@ def read_token(filename=None):
 
 
 def request_json(base, path, body=None, timeout=600, *, token_file=None, allow_private=False,
-                 unauthenticated_probe=False):
+                 unauthenticated_probe=False, use_token=True):
     base = endpoint(base, allow_private=allow_private)
     if path not in ("/models", "/chat/completions"):
         raise ValueError("unsupported worker API path")
-    token = None if unauthenticated_probe else read_token(token_file)
+    token = None if unauthenticated_probe or not use_token else read_token(token_file)
     if unauthenticated_probe and (path != "/models" or body is not None):
         raise ValueError("unauthenticated probes may only request models without a token")
     if urlsplit(base).hostname != "127.0.0.1" and not token and not unauthenticated_probe:

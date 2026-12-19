@@ -180,8 +180,9 @@ def process_source(manifest: Path, source: dict, state: Path, model: str, max_ch
                "--source-key", source["key"], "--max-chars", str(max_chars), "--drafts", str(checkpoint),
                "--model", model, "--max-new", str(max_new), "--check-lean"]
     if worker:
-        command.extend(["--backend", worker["backend"], "--api-base", worker["api_base"],
-                        "--idle-worker-config", str(idle_config)])
+        command.extend(["--backend", worker["backend"], "--api-base", worker["api_base"]])
+        if idle_config:
+            command.extend(["--idle-worker-config", str(idle_config.resolve())])
     if not current:
         subprocess.run(command, cwd=ROOT, check=True)
     summary = checkpoint_summary(checkpoint, source, model, max_chars, worker)
@@ -253,7 +254,7 @@ def main() -> int:
     parser.add_argument("--state-dir", type=Path, default=Path(os.environ.get(
         "XDG_STATE_HOME", str(Path.home() / ".local/state"))) / "lean-au-law/segment-campaign")
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--backend", choices=("ollama", "splash"), default="ollama")
+    parser.add_argument("--backend", choices=("ollama", "strata", "splash"), default="ollama")
     parser.add_argument("--api-base")
     parser.add_argument("--idle-worker-config", type=Path)
     parser.add_argument("--max-chars", type=int, default=6000)
@@ -265,14 +266,18 @@ def main() -> int:
     parser.add_argument("--status", action="store_true", help="read checkpoint usage without model calls")
     args = parser.parse_args()
     worker = None
-    if args.backend == "splash":
-        if not args.api_base or not args.idle_worker_config or not args.idle_worker_config.is_file():
-            parser.error("Splash campaign requires --api-base and an existing --idle-worker-config")
+    if args.backend in ("strata", "splash"):
+        if not args.api_base:
+            parser.error("remote campaign requires --api-base")
+        if args.backend == "splash" and (not args.idle_worker_config or not args.idle_worker_config.is_file()):
+            parser.error("Splash campaign requires an existing --idle-worker-config")
+        if args.backend == "strata" and args.idle_worker_config:
+            parser.error("--idle-worker-config requires --backend splash")
         from tools.worker_http import endpoint
         endpoint(args.api_base)
         worker = {"backend": args.backend, "api_base": args.api_base}
     elif args.api_base or args.idle_worker_config:
-        parser.error("worker options require --backend splash")
+        parser.error("worker options require a remote backend")
     if not 100 <= args.max_chars <= 12000 or args.max_new < 1 or args.poll_seconds < 30:
         parser.error("invalid character, segment or polling limit")
     if args.watch and args.retry_failed:

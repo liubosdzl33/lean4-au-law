@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import laws from '../../data/law_index.json';
-import { additionalModels, compactModelLabel, docHref, draftBundle, repo, sourceHref, versionBridge } from './content';
+import { additionalModels, compactModelLabel, docHref, draftBundle, initialPilot, repo, sourceHref, versionBridge } from './content';
 
 const jurisdictions = [...new Set(laws.map(law => law.jurisdiction))];
 const statuses = [...new Set(laws.map(law => law.status))];
@@ -23,6 +23,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
     const extras = additionalModels(law.key, law.version);
     const bundle = draftBundle(law.key, law.version);
     const bridge = versionBridge(law.key, law.version);
+    const pilot = initialPilot(law.key, law.version);
     return <article className="page-width feature-page law-detail">
       <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span><a href="#/laws">Law index</a><span>/</span> Source record</div>
       <div className="eyebrow"><span className="pixel-dot"/> {law.jurisdiction} · SOURCE RECORD</div>
@@ -40,7 +41,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
             {law.register_url !== law.official_url && <a className="text-link" href={law.register_url} target="_blank" rel="noreferrer">Publisher ↗</a>}</div>
         </section>
         <section className="data-card"><span className="overline">02 · FORMAL MODEL</span><h2>Lean representation</h2>
-          <p>{law.status === 'Source structure only' ? 'This file records extracted source headings. Some instruments also include provisional local citation candidates.' : law.model_path ? 'Inspect the definitions and proofs for the selected provisions in this file.' : 'This version has no indexed Lean model yet.'}</p>
+          <p>{law.status.startsWith('Source structure') ? 'This file records extracted source headings. Some instruments also include provisional local citation candidates.' : law.model_path ? 'Inspect the definitions and proofs for the selected provisions in this file.' : 'This version has no indexed Lean model yet.'}</p>
           <div className="walk-links">
             {law.model_path && <a className="text-link" href={sourceHref(law.key, law.version, 'model')}>Model →</a>}
             {law.structure_path && <a className="text-link" href={sourceHref(law.key, law.version, 'structure')}>Structure →</a>}
@@ -49,6 +50,14 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
           </div>
         </section>
       </div>
+      {pilot && <section className="data-card supplementary-models">
+        <span className="overline">PILOT DRAFTS</span><h2>Initial Lean drafts</h2>
+        <p>{pilot.records.filter(record => record.status === 'unreviewed').length} unreviewed drafts from {pilot.model}. These cover a small selection of the law.</p>
+        <div className="walk-links">
+          <a className="text-link" href={repo + '/tree/main/proposals/initial-pilots/' + law.key + '-' + law.version} target="_blank" rel="noreferrer">Browse drafts ↗</a>
+          <a className="text-link" href={repo + '/blob/main/reports/initial_law_pilots.json'} target="_blank" rel="noreferrer">Usage report ↗</a>
+        </div>
+      </section>}
       {bundle && <section className="data-card supplementary-models">
         <span className="overline">DRAFT EVIDENCE</span><h2>Lean draft bundle</h2>
         <p>{bundle.exported_unreviewed.toLocaleString()} unreviewed drafts and {bundle.not_exported.toLocaleString()} unexported segments. Legal interpretation remains subject to review.</p>

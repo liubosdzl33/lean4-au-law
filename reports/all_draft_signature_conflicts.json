@@ -11,12 +11,16 @@
     {
       "path": "reports/version_bridges.json",
       "sha256": "2ab6e04996f8cd7cdca08bee6c077ac1b53a44d6cc7b15d69a23d926394c4f28"
+    },
+    {
+      "path": "reports/initial_law_pilots.json",
+      "sha256": "83dc4d5088433dd7c8b0afc395323a44734ca1ae7013f066d41e95270d93271d"
     }
   ],
-  "source_versions": 40,
-  "signatures": 26900,
-  "cross_source_pairs": 22466,
-  "equivalent_pairs": 22027,
+  "source_versions": 43,
+  "signatures": 26906,
+  "cross_source_pairs": 22488,
+  "equivalent_pairs": 22049,
   "differing_pairs": 439,
   "differences": [
     {

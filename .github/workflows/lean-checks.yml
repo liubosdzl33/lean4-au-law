@@ -1022,6 +1022,8 @@ jobs:
           python3 -m tools.check_release_order_scopes --check --verify-lean
           python3 -m tools.check_ordinary_income_routes --check --verify-lean
           python3 -m tools.build_version_bridges --check --verify-lean
+          python3 -m tools.report_initial_pilots --check
+          for file in proposals/initial-pilots/*/*.lean; do lake env lean "$file"; done
       - name: Check Fair Work guaranteed earnings
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/fw_guarantee_*.json

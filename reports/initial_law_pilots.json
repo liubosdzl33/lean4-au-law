@@ -1,0 +1,266 @@
+{
+  "scope": "Three initial segments per law. Drafts remain unreviewed. Timings are client request elapsed times, excluding Lean and queue waits.",
+  "pilots": [
+    {
+      "source": "bankruptcy-act-1966",
+      "version": "C2026C00215",
+      "model": "qwen3:8b",
+      "worker": null,
+      "bundle_manifest_sha256": "5042948ea428824034b6d4ffa5b09aa3980be1a4ccca15882f1c7cc484cd18ad",
+      "checkpoint_sha256": "46bd287e8f8f506a218a22e9146506e9379ce403d10ee41575acd4bb116538a4",
+      "records": [
+        {
+          "segment": "99597b7d409188c3449fc0350d0186c20e5567d2febc2d3b625759905466c268",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1487.18,
+                "prompt_sha256": "bdfaa9247fe616513b29405d7bc0c97acb850fd7db122e1571f4374b3d83ac9a",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 283,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 125,
+                "load_duration_ns": 132844743
+              }
+            }
+          ]
+        },
+        {
+          "segment": "6b201f356d0c391eb79f58a24faf1043b3f639c826facf7788c49f5cd78ae024",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1456.58,
+                "prompt_sha256": "be82fef96fd3203d101ae0e44b9318b6366a4e67fb8b583ad8f09c41adc0edd8",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 285,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 110,
+                "load_duration_ns": 133593166
+              }
+            }
+          ]
+        },
+        {
+          "segment": "e06b859c5e77669b9ba17d9e5dc09b44680259bdc6a1865ceace736b6fda83e0",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2366.56,
+                "prompt_sha256": "cf52c6831eb67ac156bb16585195f467823a7d65d335782cb5b56d7a2d1c5791",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 445,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 217,
+                "load_duration_ns": 131759718
+              }
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "attempts": 3,
+        "prompt_tokens": 1013,
+        "generated_tokens": 452,
+        "elapsed_ms": 5310.32,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "source": "social-security-administration-act-1999",
+      "version": "C2026C00442",
+      "model": "qwen3:8b",
+      "worker": null,
+      "bundle_manifest_sha256": "f0d8298102573bc2bd3282dae8e9c14099b611daf956026648849ec373db24c6",
+      "checkpoint_sha256": "70003e7187a37fd46cbaa4e1cdb9e9e3914791bbb40ce67194a8f462f7f19acb",
+      "records": [
+        {
+          "segment": "88161e51c0dc2d1823958f9483620a8f5fef74b7da301703b8c8e7d17e9f8ef1",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1606.06,
+                "prompt_sha256": "9b9c5118b9b13338ffbf76357147dfac2dcd1d8e0fc706308f18f707e40bc991",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 290,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 137,
+                "load_duration_ns": 132084724
+              }
+            }
+          ]
+        },
+        {
+          "segment": "dc471d1e0b3f201347b958db8702a82e24d2fa565b984579f6a56d80d7a2bff7",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2094.54,
+                "prompt_sha256": "715781f3df29d86421b1517fa58545aff42e6810dcd889c28c366899a1b3b716",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 353,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 169,
+                "load_duration_ns": 131892321
+              },
+              "error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2128.0,
+                "prompt_sha256": "8178d6c69a712deeddf8080495b71a38ca865a384d2604c62b2031de01060a6d",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 370,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 148,
+                "load_duration_ns": 132316328
+              }
+            }
+          ]
+        },
+        {
+          "segment": "dce7aaa23296e89f7097a639a3e84c6e06532d658c0b5de63b6031bf51e39bf3",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1549.11,
+                "prompt_sha256": "f250601bbfaac3983792574a9c33ea81af90b6f30c9773609120e4e116d00681",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 296,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 139,
+                "load_duration_ns": 133623758
+              }
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "attempts": 4,
+        "prompt_tokens": 1309,
+        "generated_tokens": 593,
+        "elapsed_ms": 7377.71,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "source": "marriage-act-1961",
+      "version": "C2026C00129",
+      "model": "qwen3.8-flash-next-gyro-gyro-s",
+      "worker": {
+        "backend": "strata",
+        "api_base": "http://127.0.0.1:18382/v1"
+      },
+      "bundle_manifest_sha256": "76658ffe4a02c3120dafcf543bdbdf5aef6b63bfbc609d0b0b83243c75dc27be",
+      "checkpoint_sha256": "0e8783265c1e7985385491e205911500a120addd805af7a847c5fe5a0c687823",
+      "records": [
+        {
+          "segment": "968afff4d92e6b82933639eff915fd2fc07b9e300b6dc4575e7b249d02cd0b9b",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 38052.01,
+                "prompt_sha256": "71fcdf6bf82870fe562ebdc3805790525579d4061b9ec2c69c40b0574b24aed4",
+                "prompt_variant": "boolean-strata-v2",
+                "backend": "strata",
+                "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+                "prompt_tokens": 535,
+                "prompt_cached_tokens": 0,
+                "generated_tokens": 197,
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 535,
+                  "prompt_ms": 6508.4,
+                  "prompt_per_token_ms": 12.165,
+                  "prompt_per_second": 82.2,
+                  "predicted_n": 197,
+                  "predicted_ms": 12203.9,
+                  "predicted_per_token_ms": 61.949,
+                  "predicted_per_second": 16.1,
+                  "draft_n": 125,
+                  "draft_n_accepted": 119
+                }
+              }
+            }
+          ]
+        },
+        {
+          "segment": "f78d858efbb607d303498e748dd3892be2b9affa914784373878e00f9eb90e73",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 20994.9,
+                "prompt_sha256": "880548dd374f345d356527699743be1f048bb73599da62dbd8d09715b4c8191e",
+                "prompt_variant": "boolean-strata-v2",
+                "backend": "strata",
+                "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+                "prompt_tokens": 600,
+                "prompt_cached_tokens": 0,
+                "generated_tokens": 250,
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 600,
+                  "prompt_ms": 6067.8,
+                  "prompt_per_token_ms": 10.113,
+                  "prompt_per_second": 98.9,
+                  "predicted_n": 250,
+                  "predicted_ms": 14865.6,
+                  "predicted_per_token_ms": 59.462,
+                  "predicted_per_second": 16.8,
+                  "draft_n": 195,
+                  "draft_n_accepted": 165
+                }
+              }
+            }
+          ]
+        },
+        {
+          "segment": "1a2297ea20df0a53ea17eb122f12cde1c654dd0198cb7c4020fc97c89255f9f5",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 23753.08,
+                "prompt_sha256": "d50bb3d06128f65a9eb607418e8c664fdcc980ff0480f16bbf9f63afae6a0f02",
+                "prompt_variant": "boolean-strata-v2",
+                "backend": "strata",
+                "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+                "prompt_tokens": 644,
+                "prompt_cached_tokens": 0,
+                "generated_tokens": 283,
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 644,
+                  "prompt_ms": 6328.7,
+                  "prompt_per_token_ms": 9.827,
+                  "prompt_per_second": 101.8,
+                  "predicted_n": 283,
+                  "predicted_ms": 17365.6,
+                  "predicted_per_token_ms": 61.363,
+                  "predicted_per_second": 16.3,
+                  "draft_n": 206,
+                  "draft_n_accepted": 190
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "attempts": 3,
+        "prompt_tokens": 1779,
+        "generated_tokens": 730,
+        "elapsed_ms": 82799.99,
+        "attempts_without_usage": 0
+      }
+    }
+  ]
+}

@@ -31,6 +31,7 @@ USER_AGENT = "lean-au-law-source-intake/0.1 (one-title, hash-pinned)"
 MAX_SOURCE_BYTES = 64 * 1024 * 1024
 SELECT = "titleId,start,end,isCurrent,isLatest,status,registerId,registeredAt,compilationNumber"
 FORMATS = ("epub", "pdf")
+TRANSIENT_HTTP = {429, 502, 503, 504}
 
 import sys
 sys.path.insert(0, str(ROOT))
@@ -63,17 +64,39 @@ def atomic_write_json(path: Path, value: dict) -> None:
     atomic_write_bytes(path, payload)
 
 
+def read_register_response(request, timeout, limit):
+    """Retry transient failures under the shared Register request rate limit."""
+    for attempt in range(3):
+        wait_for_register_slot()
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                body = response.read(limit + 1)
+                return body, response.geturl(), response.status, response.headers
+        except HTTPError as exc:
+            if exc.code not in TRANSIENT_HTTP or attempt == 2:
+                raise
+            retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
+            if retry_after.isdigit() and int(retry_after) > 120:
+                raise
+            delay = max(10 * 2 ** attempt, int(retry_after) if retry_after.isdigit() else 0)
+            exc.close()
+        except (TimeoutError, URLError) as exc:
+            if attempt == 2:
+                raise
+            delay = 10 * 2 ** attempt
+        time.sleep(delay)
+    raise AssertionError("unreachable")
+
+
 def request_json(url: str) -> dict:
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.netloc != "api.prod.legislation.gov.au":
         raise RuntimeError(f"refusing unexpected Federal Register API URL: {url}")
-    wait_for_register_slot()
     request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-    with urlopen(request, timeout=60) as response:
-        final = urlparse(response.geturl())
-        if response.status != 200 or final.scheme != "https" or final.netloc != parsed.netloc:
-            raise RuntimeError("Federal Register API returned an unexpected status or redirect")
-        body = response.read(4 * 1024 * 1024 + 1)
+    body, final_url, status, _ = read_register_response(request, 60, 4 * 1024 * 1024)
+    final = urlparse(final_url)
+    if status != 200 or final.scheme != "https" or final.netloc != parsed.netloc:
+        raise RuntimeError("Federal Register API returned an unexpected status or redirect")
     if len(body) > 4 * 1024 * 1024:
         raise RuntimeError("version metadata response exceeded 4 MiB")
     result = json.loads(body)
@@ -178,14 +201,12 @@ def download_source(series_id: str, version_date: str, formats: tuple[str, ...])
             f"{version_date}/text/original/{source_format}"
         )
         request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-        wait_for_register_slot()
         try:
-            with urlopen(request, timeout=90) as response:
-                final = urlparse(response.geturl())
-                if response.status != 200 or final.scheme != "https" or final.hostname != "www.legislation.gov.au":
-                    raise RuntimeError("source request returned an unexpected status or redirect")
-                payload = response.read(MAX_SOURCE_BYTES + 1)
-                content_type = response.headers.get("Content-Type", "").split(";", 1)[0].lower()
+            payload, final_url, status, headers = read_register_response(request, 90, MAX_SOURCE_BYTES)
+            final = urlparse(final_url)
+            if status != 200 or final.scheme != "https" or final.hostname != "www.legislation.gov.au":
+                raise RuntimeError("source request returned an unexpected status or redirect")
+            content_type = headers.get("Content-Type", "").split(";", 1)[0].lower()
         except HTTPError as exc:
             if exc.code == 404:
                 continue

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 
-from tools.estimate_segment_campaign import estimate, read_snapshot
+from tools.estimate_segment_campaign import estimate, read_assignments, read_snapshot
 
 
 def snapshot(hour, success, failed, segments=100):
@@ -65,6 +65,23 @@ class EstimateTests(unittest.TestCase):
     def test_rejects_changed_segment_plan(self):
         with self.assertRaises(ValueError):
             estimate(snapshot(0, 10, 1), snapshot(2, 20, 1, segments=101))
+
+    def test_worker_assignment_changes_require_a_new_baseline(self):
+        current = snapshot(2, 20, 1)
+        current["sources"][0].update(worker_model="remote", worker_backend="strata")
+        with self.assertRaisesRegex(ValueError, "worker assignment changed"):
+            estimate(snapshot(0, 10, 1), current)
+
+    def test_assignments_bind_exact_source_hash(self):
+        source = {"key": "example", "version_id": "v1", "sha256": "a" * 64}
+        assignment = {"source": "example", "version": "v1", "source_sha256": "a" * 64,
+                      "model": "remote", "worker": {"backend": "strata", "api_base": "http://127.0.0.1:18382/v1"}}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "assignments.json"
+            path.write_text(json.dumps({"assignments": [assignment]}))
+            self.assertIn(("example", "v1"), read_assignments(path, [source]))
+            with self.assertRaises(ValueError):
+                read_assignments(path, [{**source, "sha256": "b" * 64}])
 
     def test_rejects_invalid_added_source(self):
         current = snapshot(2, 20, 1)

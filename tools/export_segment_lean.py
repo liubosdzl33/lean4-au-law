@@ -156,7 +156,7 @@ def snapshot_checkpoint(checkpoint, destination=None):
     return checksum.hexdigest()
 
 
-def write_bundle(destination, source, checkpoint, model, max_chars, limit, shard_size, schema=SCHEMA):
+def write_bundle(destination, source, checkpoint, model, max_chars, limit, shard_size, schema=SCHEMA, worker=None):
     if destination.exists():
         raise ValueError("output already exists; choose a new directory")
     # Copy once so a live append cannot change the data being validated.
@@ -166,7 +166,7 @@ def write_bundle(destination, source, checkpoint, model, max_chars, limit, shard
         snapshot = tmp / "checkpoint.jsonl"
         checkpoint_hash = snapshot_checkpoint(checkpoint, snapshot)
         provisions = load_provisions(source)
-        drafts, incomplete = read_drafts(snapshot, source, provisions, model, max_chars)
+        drafts, incomplete = read_drafts(snapshot, source, provisions, model, max_chars, worker)
         if incomplete:
             raise ValueError("checkpoint is incomplete")
         records = select_records(source, provisions, drafts, max_chars, limit)
@@ -193,6 +193,8 @@ def write_bundle(destination, source, checkpoint, model, max_chars, limit, shard
                         available_unreviewed=sum(r["status"] == "unreviewed" for r in drafts.values()),
                         failed=sum(r["status"] == "failed" for r in drafts.values()),
                         records=len(records), shards=shards)
+        if worker:
+            manifest["worker"] = worker
         (bundle / "manifest.json").write_bytes(encoded(manifest))
         verify_bundle(bundle, source, verify_source=False, verify_lean=False)
         bundle.rename(destination)
@@ -208,6 +210,13 @@ def verify_bundle(directory, source, *, verify_source=False, verify_lean=False, 
             or manifest["segment_version"] != VERSION or manifest["task"] != TASK
             or manifest["selection"] != "source-order-even-spread-v1"):
         raise ValueError("bundle source or configuration differs")
+    worker = manifest.get("worker")
+    if worker is not None:
+        from tools.worker_http import endpoint
+        if (not isinstance(worker, dict) or set(worker) != {"backend", "api_base"}
+                or worker["backend"] not in ("strata", "splash")):
+            raise ValueError("invalid worker metadata")
+        endpoint(worker["api_base"], allow_private=True)
     max_chars, shard_size = manifest["max_chars"], manifest["shard_size"]
     if type(max_chars) is not int or not 100 <= max_chars <= 12000 or type(shard_size) is not int or not 1 <= shard_size <= 256:
         raise ValueError("invalid bundle limits")
@@ -269,7 +278,8 @@ def verify_bundle(directory, source, *, verify_source=False, verify_lean=False, 
             if snapshot_checkpoint(checkpoint, snapshot) != manifest["checkpoint_sha256"]:
                 raise ValueError("checkpoint hash differs")
             provisions = load_provisions(source)
-            drafts, incomplete = read_drafts(snapshot, source, provisions, manifest["model"], max_chars)
+            drafts, incomplete = read_drafts(snapshot, source, provisions, manifest["model"], max_chars,
+                                              manifest.get("worker"))
             if incomplete or sum(r["status"] == "unreviewed" for r in drafts.values()) != manifest["available_unreviewed"]:
                 raise ValueError("checkpoint counts differ")
             if sum(r["status"] == "failed" for r in drafts.values()) != manifest["failed"]:
@@ -291,6 +301,8 @@ def main():
         if command == "export":
             p.add_argument("--checkpoint", type=Path, required=True)
             p.add_argument("--model", default="qwen3:8b")
+            p.add_argument("--backend", choices=("ollama", "strata", "splash"), default="ollama")
+            p.add_argument("--api-base")
             p.add_argument("--max-chars", type=int, default=6000)
             p.add_argument("--limit", type=int, help="evenly spread sample; omit to export all successful drafts")
             p.add_argument("--shard-size", type=int, default=64)
@@ -306,8 +318,15 @@ def main():
         if (not 100 <= args.max_chars <= 12000 or not 1 <= args.shard_size <= 256
                 or (args.limit is not None and args.limit < 1)):
             parser.error("invalid export limits")
+        worker = None
+        if args.backend != "ollama":
+            if not args.api_base:
+                parser.error("remote export requires --api-base")
+            worker = {"backend": args.backend, "api_base": args.api_base}
+        elif args.api_base:
+            parser.error("--api-base requires a remote backend")
         write_bundle(args.output, source, args.checkpoint, args.model, args.max_chars, args.limit, args.shard_size,
-                     TRUTH_TABLE_SCHEMA if args.truth_table else SCHEMA)
+                     TRUTH_TABLE_SCHEMA if args.truth_table else SCHEMA, worker)
         print("Exported unreviewed proposals to", args.output)
     else:
         count = verify_bundle(args.output, source, verify_source=args.verify_source,

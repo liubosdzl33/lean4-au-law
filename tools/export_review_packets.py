@@ -21,13 +21,15 @@ from tools.source_files import configured_source_dir, default_source_cache_dir, 
 
 
 def read_drafts(path: Path, source: dict, provisions: list[dict], model: str,
-                max_chars: int) -> tuple[dict, bool]:
+                max_chars: int, worker=None) -> tuple[dict, bool]:
     """Validate a live checkpoint snapshot; ignore only an unfinished final line."""
     expected = {s["id"]: (s, p["text"]) for p in provisions
                 for s in make_segments(source, p, max_chars)}
     config = {"version": VERSION, "extractor_version": 5, "source_key": source["key"],
               "source_sha256": source["sha256"], "max_chars": max_chars, "model": model,
               "task": TASK, "check_lean": True}
+    if worker:
+        config["worker"] = worker
     latest, incomplete = {}, False
     with path.open(encoding="utf-8") as handle:
         if json.loads(handle.readline()) != {"config": config}:

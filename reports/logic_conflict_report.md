@@ -1,20 +1,20 @@
 # Preliminary Australian law logic conflict check
 
-## December 20 draft signature comparison
-
-The [combined draft comparison](all_draft_signature_conflicts.json) covers 40
-source versions, including the two exact-text bridges. It compares 22,466
-cross-source pairs with identical gate and input names. Of these, 439 have
-different Boolean behavior and 101 involve a bridged version. The report
-records a witness for each difference. Names can be reused for different legal
-questions, and the underlying drafts remain unreviewed. These are leads for
-review, with no established legal contradictions.
-
 **Prepared:** 18 December 2026, with corporate meeting and NT commencement pilots
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
+
+## December 20 draft signature comparison
+
+The [combined draft comparison](all_draft_signature_conflicts.json) covers 43
+source versions, including two exact-text bridges and three initial pilots. It compares 22,488
+cross-source pairs with identical gate and input names. Of these, 439 have
+different Boolean behavior and 101 involve a bridged version. The report
+records a witness for each difference. Names can be reused for different legal
+questions, and the underlying drafts remain unreviewed. These are leads for
+review, with no established legal contradictions.
 
 The [GST adjustments report](gst_adjustments_conflicts.md) checks adjustment directions, bad debts and transitions.
 The [GST returns and payments report](gst_returns_payments_conflicts.md) checks deadlines and refund routes.

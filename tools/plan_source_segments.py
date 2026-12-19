@@ -124,7 +124,7 @@ def draft_segment(source: dict, provision: dict, segment: dict, model: str,
     excerpt = provision["text"][segment["start"]:segment["end"]]
     attempts = []
     feedback = ""
-    if backend == "splash":
+    if backend in ("strata", "splash"):
         from tools.strata_api import acquire_lock
         lock = acquire_lock(api_base)
     else:
@@ -137,8 +137,8 @@ def draft_segment(source: dict, provision: dict, segment: dict, model: str,
                     context_label=f"characters {segment['start']}–{segment['end']}",
                     backend=backend, **({"api_base": api_base} if api_base else {}))
             except Exception as exc:
-                if backend == "splash":
-                    raise RuntimeError(f"Splash request failed ({type(exc).__name__}); checkpoint preserved") from exc
+                if backend in ("strata", "splash"):
+                    raise RuntimeError(f"Worker request failed ({type(exc).__name__}); checkpoint preserved") from exc
                 attempts.append({"error": f"{type(exc).__name__}: {exc}"})
                 break
             try:
@@ -174,7 +174,7 @@ def main() -> int:
     parser.add_argument("--provision-key", help="limit drafting to a stable provision key")
     parser.add_argument("--check-drafts", action="store_true", help="verify the checkpoint without generating drafts")
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--backend", choices=("ollama", "splash"), default="ollama")
+    parser.add_argument("--backend", choices=("ollama", "strata", "splash"), default="ollama")
     parser.add_argument("--api-base", help="verified worker HTTP /v1 endpoint")
     parser.add_argument("--idle-worker-config", type=Path, help="pinned SSH Mac idle configuration")
     parser.add_argument("--max-new", type=int, default=1)
@@ -182,24 +182,30 @@ def main() -> int:
     parser.add_argument("--max-retry-rounds", type=int, help="cap retries per failed segment")
     parser.add_argument("--check-lean", action="store_true")
     args = parser.parse_args()
-    if args.backend == "splash":
-        if not args.api_base or not args.idle_worker_config or not args.idle_worker_config.is_file():
-            parser.error("Splash drafting requires --api-base and an existing --idle-worker-config")
+    if args.backend in ("strata", "splash"):
+        if not args.api_base:
+            parser.error("remote drafting requires --api-base")
         from tools.worker_http import endpoint
         endpoint(args.api_base)
-        from tools.mac_idle_gate import validate_worker_route
-        try:
-            validate_worker_route(args.idle_worker_config, args.api_base)
-        except (OSError, ValueError, TypeError) as exc:
-            parser.error(str(exc))
-        os.environ["LEAN_AU_LAW_IDLE_WORKER_CONFIG"] = str(args.idle_worker_config.resolve())
+        if args.backend == "splash":
+            if not args.idle_worker_config or not args.idle_worker_config.is_file():
+                parser.error("Splash drafting requires an existing --idle-worker-config")
+            from tools.mac_idle_gate import validate_worker_route
+            try:
+                validate_worker_route(args.idle_worker_config, args.api_base)
+            except (OSError, ValueError, TypeError) as exc:
+                parser.error(str(exc))
+            os.environ["LEAN_AU_LAW_IDLE_WORKER_CONFIG"] = str(args.idle_worker_config.resolve())
+        elif args.idle_worker_config:
+            parser.error("--idle-worker-config requires --backend splash")
         if args.drafts and not args.check_drafts:
             from tools.worker_http import request_json
-            models = request_json(args.api_base, "/models", timeout=20)["data"]
+            models = request_json(args.api_base, "/models", timeout=20,
+                                  use_token=args.backend == "splash")["data"]
             if args.model not in {item["id"] for item in models}:
                 parser.error("requested model is not advertised by the worker")
     elif args.api_base or args.idle_worker_config:
-        parser.error("worker options require --backend splash")
+        parser.error("worker options require a remote backend")
     if (not 100 <= args.max_chars <= 12000 or args.max_new < 1
             or (args.max_retry_rounds is not None and args.max_retry_rounds < 1)):
         parser.error("invalid character or job limit")

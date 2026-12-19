@@ -156,6 +156,22 @@ It uses a separate inference lock and the same source and Lean validation
 as the local runner. Keep output files separate from Ollama drafts. Do not
 run competing jobs on the same GPU. Drafts remain unreviewed.
 
+## Assigned Commonwealth campaign
+
+The primary workstation assigns the Marriage Act to the Strata GPU. The
+[assignment](../data/worker_assignments.json) pins the source hash, model and
+endpoint. The [secondary service](../ops/systemd/lean-au-law-strata-campaign.service)
+uses that model and the [primary drop-in](../ops/systemd/segment-campaign-strata-assignment.conf)
+excludes the same law. Install the drop-in only when the secondary service is
+configured. Check both services with `systemctl --user status` and their logs
+with `journalctl --user -u SERVICE_NAME`.
+
+The remote campaign has its own checkpoint namespace. The [pilot evidence](../reports/initial_law_pilots.json)
+records measured usage. Include remote checkpoints in a fresh estimate with
+`--worker-assignments data/worker_assignments.json`. If assignments change for
+a previously active source, choose a new baseline. Checkpoint counts remain
+unreviewed until their legal meaning has been reviewed.
+
 ## Two MacBooks
 
 Set up each Mac separately. In System Settings, open General → Sharing →

@@ -1,0 +1,69 @@
+{
+  "baseline_sha256": "69c7026f38d5e46566a513eae682995f55905f2ab6ff20545790b2298a688bfc",
+  "current_sha256": "80f20b6266f2fb700b80478d15f0ba40a306ed27013c407d3dcf7ad86b5be6ea",
+  "scope": "Pinned Commonwealth segment campaign only, not all Australian law.",
+  "observed_at_utc": "2026-12-19T15:40:59.393551+00:00",
+  "baseline_utc": "2026-12-18T17:52:32.690313+00:00",
+  "sources": 49,
+  "expected_segments": 45390,
+  "unreviewed": 39021,
+  "failed": 3623,
+  "pending": 2746,
+  "observed_hours": 21.807417566111113,
+  "baseline_cohort_sources": 40,
+  "added_sources": [
+    {
+      "source": "a-new-tax-system-family-assistance-act-1999",
+      "version": "C2026C00559"
+    },
+    {
+      "source": "a-new-tax-system-family-assistance-administration-act-1999",
+      "version": "C2026C00541"
+    },
+    {
+      "source": "australian-citizenship-act-2007",
+      "version": "C2026C00236"
+    },
+    {
+      "source": "bankruptcy-act-1966",
+      "version": "C2026C00215"
+    },
+    {
+      "source": "copyright-act-1968",
+      "version": "C2026C00138"
+    },
+    {
+      "source": "disability-discrimination-act-1992",
+      "version": "C2026C00456"
+    },
+    {
+      "source": "health-insurance-act-1973",
+      "version": "C2026C00491"
+    },
+    {
+      "source": "marriage-act-1961",
+      "version": "C2026C00129"
+    },
+    {
+      "source": "social-security-administration-act-1999",
+      "version": "C2026C00442"
+    }
+  ],
+  "net_new_successes": 6779,
+  "net_new_failures": -40,
+  "net_reused_first_pass": 2754,
+  "segments_per_hour": 309.02329354542445,
+  "first_pass_hours_remaining": 8.886061527903415,
+  "first_pass_finish_utc": "2026-12-20T00:34:09.215051+00:00",
+  "full_formalisation_eta": null,
+  "limits": [
+    "Projection assumes the observed net rate continues with uninterrupted service.",
+    "Failed segments, retries, legal review and formalization are not included in the finish estimate.",
+    "The queue is not an inventory of all Australian law. Counts are source segments, not verified rules.",
+    "Rates use only source versions present in the baseline. Added sources contribute to remaining work.",
+    "Retries can change net success and failure counts; rates are approximate.",
+    "No measured national semantic review or formalisation rate is available.",
+    "A first-pass finish includes failed attempts and unreviewed drafts.",
+    "Additional GPU throughput is excluded until measured on representative work."
+  ]
+}

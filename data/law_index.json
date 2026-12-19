@@ -130,6 +130,19 @@
     "manifest": "data/manifest_reviewed_rules.json"
   },
   {
+    "key": "bankruptcy-act-1966",
+    "title": "Bankruptcy Act 1966",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00215",
+    "date": "2026-05-21",
+    "official_url": "https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceBankruptcyAct1966.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceBankruptcyAct1966.lean",
+    "status": "Source structure and unreviewed pilots",
+    "manifest": "data/campaign_manifests/bankruptcy-act-1966-C2026C00215.json"
+  },
+  {
     "key": "biosecurity-act-2015",
     "title": "Biosecurity Act 2015",
     "jurisdiction": "Commonwealth",
@@ -468,6 +481,19 @@
     "manifest": "data/campaign_manifests/legislation-act-2003-C2019C00084.json"
   },
   {
+    "key": "marriage-act-1961",
+    "title": "Marriage Act 1961",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00129",
+    "date": "2026-03-28",
+    "official_url": "https://www.legislation.gov.au/C1961A00012/2026-03-28/2026-03-28/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C1961A00012/2026-03-28/2026-03-28/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceMarriageAct1961.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceMarriageAct1961.lean",
+    "status": "Source structure and unreviewed pilots",
+    "manifest": "data/campaign_manifests/marriage-act-1961-C2026C00129.json"
+  },
+  {
     "key": "migration-act-1958",
     "title": "Migration Act 1958",
     "jurisdiction": "Commonwealth",
@@ -583,6 +609,19 @@
     "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourcePublicGovernancePerformanceAndAccountabilityRule2014.lean",
     "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/public-governance-reporting-C2026C00499.json"
+  },
+  {
+    "key": "social-security-administration-act-1999",
+    "title": "Social Security (Administration) Act 1999",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00442",
+    "date": "2026-09-19",
+    "official_url": "https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSocialSecurityAdministrationAct1999.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSocialSecurityAdministrationAct1999.lean",
+    "status": "Source structure and unreviewed pilots",
+    "manifest": "data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json"
   },
   {
     "key": "social-security-act-1991",

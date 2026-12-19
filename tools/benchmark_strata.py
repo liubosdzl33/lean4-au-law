@@ -43,7 +43,7 @@ def request(base, model, prompt, timeout, disable_thinking, engine="strata"):
         else:
             body["chat_template_kwargs"] = {"enable_thinking": False}
     start = time.perf_counter()
-    result = request_json(base, "/chat/completions", body, timeout)
+    result = request_json(base, "/chat/completions", body, timeout, use_token=engine == "splash")
     elapsed = round((time.perf_counter() - start) * 1000, 2)
     choice = result["choices"][0]
     message = choice["message"]

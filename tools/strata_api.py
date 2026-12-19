@@ -38,5 +38,5 @@ def chat(base, model, messages, max_tokens, timeout=900, *, engine="strata"):
         body.pop("chat_template_kwargs")
         body["reasoning_effort"] = "none"
     start = time.perf_counter()
-    result = request_json(base, "/chat/completions", body, timeout)
+    result = request_json(base, "/chat/completions", body, timeout, use_token=engine == "splash")
     return result, round((time.perf_counter() - start) * 1000, 2)

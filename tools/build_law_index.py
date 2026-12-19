@@ -48,6 +48,7 @@ def build():
         selected = read(ROOT / path)
         selected_models[(selected["source_key"], selected["version_id"])] = selected
     bridge = read(ROOT / "reports/corporations_version_bridge.json")["newer"]
+    pilots = {(p["source"], p["version"]): p for p in read(ROOT / "reports/initial_law_pilots.json")["pilots"]}
     entries = {}
 
     def add(source, jurisdiction, manifest, priority=False):
@@ -85,6 +86,8 @@ def build():
         structure = structural.get(identity)
         if model is None and structure:
             model, status = structure, "Source structure only"
+        if status == "Source structure only" and identity in pilots:
+            status = "Source structure and unreviewed pilots"
         if structure and not (ROOT / structure).is_file():
             raise ValueError(f"Missing structural file {structure}")
         if model and not (ROOT / model).is_file():
@@ -123,6 +126,7 @@ def build():
 
 
 def markdown(entries):
+    pilots = {(p["source"], p["version"]) for p in read(ROOT / "reports/initial_law_pilots.json")["pilots"]}
     lines = [BEGIN, "", "## Indexed laws", "",
              "Each row links the official version recorded in the repository to the available",
              "Lean representation. Source structure records identify extracted headings.",
@@ -144,6 +148,8 @@ def markdown(entries):
             model = (f"[{e['status']}]({e['model_path']})" if e["model_path"] else "Not yet indexed")
             if (e["jurisdiction"] != "Commonwealth" or e["status"] in {"Selected Lean model", "Version-bridged selected rules"}) and e["structure_path"] and e["structure_path"] != e["model_path"]:
                 model += f" · [Source structure]({e['structure_path']})"
+            if (e["key"], e["version"]) in pilots:
+                model += f" · [Pilot drafts](proposals/initial-pilots/{e['key']}-{e['version']})"
             lines.append(f"| {title} | {official} | {model} |")
         lines.append("")
     return "\n".join(lines + [END])

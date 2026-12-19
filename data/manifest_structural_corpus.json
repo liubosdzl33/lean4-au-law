@@ -8,6 +8,7 @@
     "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json": "dc906f445b07da7965322f6480137f1faa749db77ac5ea9b298a482d1344689d",
     "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
     "data/campaign_manifests/banking-act-1959-C2026C00104.json": "2b1ec1ac88baabd2329a7eefb9867538400fdf3e6d85995a70e51e1c8be3938f",
+    "data/campaign_manifests/bankruptcy-act-1966-C2026C00215.json": "661791f7a1de1a8164968b698ad7b077504fc64895863a6f3250f16cd308be30",
     "data/campaign_manifests/commonwealth-and-biosecurity.json": "a472d01e493ee49e01d7b6a826aea0d737b1a6aeefea9b33578492ca0988bdbf",
     "data/campaign_manifests/commonwealth-electoral-act-1918-C2026C00260.json": "6caf5128987ab431713ef50dd6862e99be71ffe5aaef20ed5afced864f88e98b",
     "data/campaign_manifests/commonwealth-of-australia-constitution-act-C2013Q00005.json": "09efc460a002e38b167a6ec2167fb99e90bf558f3e335c683a7fad121f95735d",
@@ -28,11 +29,14 @@
     "data/campaign_manifests/income-tax-assessment-act-1997-C2026C00558.json": "cd8a0081e06cda944df0dff3767583b33dfd6b6cf9771c59798b67ce65b01b31",
     "data/campaign_manifests/judiciary-act-1903-C2024C00864.json": "a3e3eac86c00f082925c4a3accf8e90b4fd2469c84b1308ada9f59af0bdb22cd",
     "data/campaign_manifests/legislation-act-2003-C2019C00084.json": "a9f2d5f00d20c5a35c521e0b2724589622f33878fdf40369e08484dab6ea1a85",
+    "data/campaign_manifests/marriage-act-1961-C2026C00129.json": "dee72a080e03bc52cc4a0a17c4a538bf9bc0bcbc7c12fcf3a6dc1e269cd84249",
+    "data/campaign_manifests/migration-act-1958-C2026C00522.json": "09021ef1bd10f1294b2702386055e1654de4511f562b657cb11184e20e1e4df9",
     "data/campaign_manifests/national-health-act-1953-C2026C00540.json": "c8a70d9990f65a606d1b5006cfaef72bf8087098fe8859cf3089eca345e935df",
     "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json": "feef4154cd6e946f4d7c68dc4b16fe2a988d071fc00e6733965f89eda08b8703",
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
     "data/campaign_manifests/public-governance-reporting-C2026C00499.json": "6e594ca6184643ee7ab87a47838673d208cf9f54106f99cb20aef7bda657d799",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
+    "data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json": "d1df23ebd770d66a18a71fc4a951ad91f3d87207ab8b6829d747d3270a2626d7",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51"
   },
   "sources": [
@@ -457,6 +461,20 @@
       "module_name": "SourceAustralianCitizenshipAct2007"
     },
     {
+      "key": "bankruptcy-act-1966",
+      "title": "Bankruptcy Act 1966",
+      "series_id": "C1966A00033",
+      "version_id": "C2026C00215",
+      "version_date": "2026-05-21",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub",
+      "sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
+      "origin_manifest": "data/campaign_manifests/bankruptcy-act-1966-C2026C00215.json",
+      "module_name": "SourceBankruptcyAct1966"
+    },
+    {
       "key": "biosecurity-act-2015",
       "title": "Biosecurity Act 2015",
       "series_id": "C2015A00061",
@@ -628,6 +646,20 @@
       "module_name": "SourceLegislationAct2003"
     },
     {
+      "key": "marriage-act-1961",
+      "title": "Marriage Act 1961",
+      "series_id": "C1961A00012",
+      "version_id": "C2026C00129",
+      "version_date": "2026-03-28",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1961A00012/2026-03-28/2026-03-28/text/original/epub",
+      "sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+      "origin_manifest": "data/campaign_manifests/marriage-act-1961-C2026C00129.json",
+      "module_name": "SourceMarriageAct1961"
+    },
+    {
       "key": "national-health-act-1953",
       "title": "National Health Act 1953",
       "series_id": "C1953A00095",
@@ -684,6 +716,20 @@
       "sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d",
       "origin_manifest": "data/campaign_manifests/public-governance-reporting-C2026C00499.json",
       "module_name": "SourcePublicGovernancePerformanceAndAccountabilityRule2014"
+    },
+    {
+      "key": "social-security-administration-act-1999",
+      "title": "Social Security (Administration) Act 1999",
+      "series_id": "C2004A00580",
+      "version_id": "C2026C00442",
+      "version_date": "2026-09-19",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub",
+      "sha256": "1fa501502e5277e287c711c46c509eee9a1e4c8be610438b5b9d7ff3426d83c1",
+      "origin_manifest": "data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json",
+      "module_name": "SourceSocialSecurityAdministrationAct1999"
     }
   ],
   "limits": "Pinned versions from reviewed and campaign manifests. Presence does not imply substantive formalisation."

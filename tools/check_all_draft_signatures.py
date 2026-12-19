@@ -9,6 +9,7 @@ from tools.check_draft_signature_conflicts import compare
 from tools.check_truth_table_bundles import ROOT, REPORT as PRIMARY
 from tools.export_campaign_batch import INDEX as ADDITIONAL
 from tools.build_version_bridges import REPORT as BRIDGES
+from tools.report_initial_pilots import REPORT as PILOTS
 from tools.propose_boolean_rule import validate_candidate
 
 REPORT = ROOT / "reports/all_draft_signature_conflicts.json"
@@ -21,11 +22,16 @@ def digest(data):
 def build():
     groups, sources = defaultdict(list), set()
     indexes = []
-    for index_path in (PRIMARY, ADDITIONAL, BRIDGES):
+    for index_path in (PRIMARY, ADDITIONAL, BRIDGES, PILOTS):
         data = index_path.read_bytes()
         indexes.append(dict(path=str(index_path.relative_to(ROOT)), sha256=digest(data)))
         bridged = index_path == BRIDGES
-        for entry in json.loads(data)["bridges" if bridged else "bundles"]:
+        entries = json.loads(data)["bridges" if bridged else "pilots" if index_path == PILOTS else "bundles"]
+        for entry in entries:
+            if index_path == PILOTS:
+                entry = dict(source=entry["source"], version=entry["version"],
+                             bundle=f"proposals/initial-pilots/{entry['source']}-{entry['version']}",
+                             manifest_sha256=entry["bundle_manifest_sha256"])
             identity = (entry["source"], entry["destination" if bridged else "version"])
             if identity in sources:
                 raise ValueError("duplicate source version")

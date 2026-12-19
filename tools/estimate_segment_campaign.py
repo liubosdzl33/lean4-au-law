@@ -29,6 +29,25 @@ def read_snapshot(path: Path) -> dict:
     return {**data, "sources": rows}
 
 
+def read_assignments(path, sources):
+    """Resolve explicit worker assignments against the pinned source identities."""
+    from tools.worker_http import endpoint
+    known = {(s["key"], s["version_id"]): s for s in sources}
+    assignments = {}
+    for entry in json.loads(path.read_text())["assignments"]:
+        identity = entry["source"], entry["version"]
+        if identity in assignments or identity not in known or known[identity]["sha256"] != entry["source_sha256"]:
+            raise ValueError(f"invalid or duplicate worker assignment: {identity}")
+        worker = entry["worker"]
+        if set(worker) != {"backend", "api_base"} or worker["backend"] not in ("strata", "splash"):
+            raise ValueError("invalid worker assignment")
+        endpoint(worker["api_base"], allow_private=True)
+        if not isinstance(entry["model"], str) or not entry["model"]:
+            raise ValueError("invalid assigned model")
+        assignments[identity] = entry
+    return assignments
+
+
 def estimate(baseline: dict, current: dict) -> dict:
     """Measure the common cohort and include newly added sources in remaining work.
 
@@ -65,6 +84,10 @@ def estimate(baseline: dict, current: dict) -> dict:
         if key in added:
             continue
         prior = before[key]
+        if ((prior.get("worker_model", "qwen3:8b"), prior.get("worker_backend", "ollama")) !=
+                (row.get("worker_model", "qwen3:8b"), row.get("worker_backend", "ollama"))
+                and prior["unreviewed"] + prior["failed"]):
+            raise ValueError("worker assignment changed for a source with baseline activity")
         previous_segments = prior.get("segments", prior.get("segments_expected"))
         if previous_segments is not None and previous_segments != row["segments"]:
             raise ValueError("segment plan changed for a baseline source")
@@ -120,15 +143,26 @@ def main() -> None:
     parser.add_argument("--state-dir", type=Path, default=Path(os.environ.get(
         "XDG_STATE_HOME", str(Path.home() / ".local/state"))) / "lean-au-law/segment-campaign")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--worker-assignments", type=Path,
+                        help="include explicitly assigned remote checkpoints in the snapshot")
     args = parser.parse_args()
     rows = []
-    for _, source in discover([DEFAULT_MANIFEST, *sorted(DEFAULT_INBOX.glob("*.json"))]):
+    sources = [s for _, s in discover([DEFAULT_MANIFEST, *sorted(DEFAULT_INBOX.glob("*.json"))])]
+    assignments = read_assignments(args.worker_assignments, sources) if args.worker_assignments else {}
+    for source in sources:
         plan = summarize(source, load_provisions(source), 6000)
-        row = activity(args.state_dir, source, "qwen3:8b", 6000)
+        assigned = assignments.get((source["key"], source["version_id"]))
+        row = (activity(args.state_dir, source, assigned["model"], 6000, assigned["worker"]) if assigned
+               else activity(args.state_dir, source, "qwen3:8b", 6000))
+        if assigned:
+            row.update(worker_model=assigned["model"], worker_backend=assigned["worker"]["backend"])
         rows.append({**row, "segments": plan["segments"]})
     current = {"observed_at_utc": datetime.now(timezone.utc).isoformat(), "sources": rows}
     report = estimate(read_snapshot(args.baseline), current)
     report["settings"] = {"model": "qwen3:8b", "max_chars": 6000}
+    if args.worker_assignments:
+        from hashlib import sha256
+        report["settings"]["worker_assignments_sha256"] = sha256(args.worker_assignments.read_bytes()).hexdigest()
     report["sources_detail"] = rows
     result = json.dumps(report, indent=2) + "\n"
     if args.output:

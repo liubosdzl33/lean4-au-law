@@ -29,6 +29,7 @@ import LeanAuLaw.Commonwealth.Generated.Structure.SourceANewTaxSystemFamilyAssis
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceAdministrativeDecisionsJudicialReviewAct1977
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceAdministrativeReviewTribunalAct2024
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceAustralianCitizenshipAct2007
+import LeanAuLaw.Commonwealth.Generated.Structure.SourceBankruptcyAct1966
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceBiosecurityAct2015
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceCommonwealthElectoralAct1918
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceCopyrightAct1968
@@ -41,10 +42,12 @@ import LeanAuLaw.Commonwealth.Generated.Structure.SourceGoodsAndServicesTaxAct19
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceHealthInsuranceAct1973
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceIncomeTaxAssessmentAct1997VC2026C00558
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceLegislationAct2003
+import LeanAuLaw.Commonwealth.Generated.Structure.SourceMarriageAct1961
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceNationalHealthAct1953
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceOmbudsmanAct1976
 import LeanAuLaw.Commonwealth.Generated.Structure.SourcePublicGovernancePerformanceAndAccountabilityAct2013
 import LeanAuLaw.Commonwealth.Generated.Structure.SourcePublicGovernancePerformanceAndAccountabilityRule2014
+import LeanAuLaw.Commonwealth.Generated.Structure.SourceSocialSecurityAdministrationAct1999
 
 namespace LeanAuLaw.Commonwealth.StructuralCorpus
 def instruments : Array LeanAuLaw.InstrumentStructure := #[
@@ -78,6 +81,7 @@ def instruments : Array LeanAuLaw.InstrumentStructure := #[
   LeanAuLaw.Commonwealth.Structure.SourceAdministrativeDecisionsJudicialReviewAct1977.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceAdministrativeReviewTribunalAct2024.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceAustralianCitizenshipAct2007.instrument,
+  LeanAuLaw.Commonwealth.Structure.SourceBankruptcyAct1966.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceBiosecurityAct2015.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceCommonwealthElectoralAct1918.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceCopyrightAct1968.instrument,
@@ -90,10 +94,12 @@ def instruments : Array LeanAuLaw.InstrumentStructure := #[
   LeanAuLaw.Commonwealth.Structure.SourceHealthInsuranceAct1973.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceIncomeTaxAssessmentAct1997VC2026C00558.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceLegislationAct2003.instrument,
+  LeanAuLaw.Commonwealth.Structure.SourceMarriageAct1961.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceNationalHealthAct1953.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceOmbudsmanAct1976.instrument,
   LeanAuLaw.Commonwealth.Structure.SourcePublicGovernancePerformanceAndAccountabilityAct2013.instrument,
-  LeanAuLaw.Commonwealth.Structure.SourcePublicGovernancePerformanceAndAccountabilityRule2014.instrument
+  LeanAuLaw.Commonwealth.Structure.SourcePublicGovernancePerformanceAndAccountabilityRule2014.instrument,
+  LeanAuLaw.Commonwealth.Structure.SourceSocialSecurityAdministrationAct1999.instrument
 ]
 def withCandidates : Array (LeanAuLaw.InstrumentStructure × Array LeanAuLaw.LocalReferenceCandidate) := #[
   (LeanAuLaw.Commonwealth.Structure.SourceActsInterpretationAct1901.instrument, LeanAuLaw.Commonwealth.Structure.SourceActsInterpretationAct1901.localCandidates),
@@ -126,6 +132,7 @@ def withCandidates : Array (LeanAuLaw.InstrumentStructure × Array LeanAuLaw.Loc
   (LeanAuLaw.Commonwealth.Structure.SourceAdministrativeDecisionsJudicialReviewAct1977.instrument, LeanAuLaw.Commonwealth.Structure.SourceAdministrativeDecisionsJudicialReviewAct1977.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceAdministrativeReviewTribunalAct2024.instrument, LeanAuLaw.Commonwealth.Structure.SourceAdministrativeReviewTribunalAct2024.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceAustralianCitizenshipAct2007.instrument, LeanAuLaw.Commonwealth.Structure.SourceAustralianCitizenshipAct2007.localCandidates),
+  (LeanAuLaw.Commonwealth.Structure.SourceBankruptcyAct1966.instrument, LeanAuLaw.Commonwealth.Structure.SourceBankruptcyAct1966.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceBiosecurityAct2015.instrument, LeanAuLaw.Commonwealth.Structure.SourceBiosecurityAct2015.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceCommonwealthElectoralAct1918.instrument, LeanAuLaw.Commonwealth.Structure.SourceCommonwealthElectoralAct1918.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceCopyrightAct1968.instrument, LeanAuLaw.Commonwealth.Structure.SourceCopyrightAct1968.localCandidates),
@@ -138,9 +145,11 @@ def withCandidates : Array (LeanAuLaw.InstrumentStructure × Array LeanAuLaw.Loc
   (LeanAuLaw.Commonwealth.Structure.SourceHealthInsuranceAct1973.instrument, LeanAuLaw.Commonwealth.Structure.SourceHealthInsuranceAct1973.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceIncomeTaxAssessmentAct1997VC2026C00558.instrument, LeanAuLaw.Commonwealth.Structure.SourceIncomeTaxAssessmentAct1997VC2026C00558.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceLegislationAct2003.instrument, LeanAuLaw.Commonwealth.Structure.SourceLegislationAct2003.localCandidates),
+  (LeanAuLaw.Commonwealth.Structure.SourceMarriageAct1961.instrument, LeanAuLaw.Commonwealth.Structure.SourceMarriageAct1961.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceNationalHealthAct1953.instrument, LeanAuLaw.Commonwealth.Structure.SourceNationalHealthAct1953.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceOmbudsmanAct1976.instrument, LeanAuLaw.Commonwealth.Structure.SourceOmbudsmanAct1976.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourcePublicGovernancePerformanceAndAccountabilityAct2013.instrument, LeanAuLaw.Commonwealth.Structure.SourcePublicGovernancePerformanceAndAccountabilityAct2013.localCandidates),
-  (LeanAuLaw.Commonwealth.Structure.SourcePublicGovernancePerformanceAndAccountabilityRule2014.instrument, LeanAuLaw.Commonwealth.Structure.SourcePublicGovernancePerformanceAndAccountabilityRule2014.localCandidates)
+  (LeanAuLaw.Commonwealth.Structure.SourcePublicGovernancePerformanceAndAccountabilityRule2014.instrument, LeanAuLaw.Commonwealth.Structure.SourcePublicGovernancePerformanceAndAccountabilityRule2014.localCandidates),
+  (LeanAuLaw.Commonwealth.Structure.SourceSocialSecurityAdministrationAct1999.instrument, LeanAuLaw.Commonwealth.Structure.SourceSocialSecurityAdministrationAct1999.localCandidates)
 ]
 end LeanAuLaw.Commonwealth.StructuralCorpus

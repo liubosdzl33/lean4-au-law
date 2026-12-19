@@ -76,6 +76,8 @@ class WorkerHTTPTests(unittest.TestCase):
                     chat(base, "model", [{"role": "user", "content": "test"}], 10, engine="splash")
                     self.assertEqual(seen[0][0], "Bearer test-secret")
                     self.assertEqual(seen[0][1]["reasoning_effort"], "none")
+                    chat(base, "model", [{"role": "user", "content": "test"}], 10, engine="strata")
+                    self.assertIsNone(seen[1][0])
                     with self.assertRaises(ValueError):
                         request_json(base, "/models")
         finally:

@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "3edf92f019ce87baf184209ef2473688de00ad41f1d435c8dc5f6d2c1addd3a4",
+  "manifest_sha256": "4e16d644c1221b6d8ab4add2ae70dd7629af19dce163dd4c5243e0f8191e7f95",
   "extractor_version": 5,
   "sources": [
     {
@@ -4049,6 +4049,141 @@
       }
     },
     {
+      "source_key": "bankruptcy-act-1966",
+      "version_id": "C2026C00215",
+      "source_sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
+      "counts": {
+        "no_local_label": 33,
+        "one_local_label": 491,
+        "qualified_unresolved": 52,
+        "relative_plural_or_subdivision": 491
+      },
+      "examples": {
+        "no_local_label": [
+          {
+            "origin_key": "v3:4ea7f878e55736f94c159cdde4585cc7987de2834c41aceb60372b442e1571b0",
+            "origin_label": "5",
+            "offset": 14278,
+            "citation": "section 137.1",
+            "label": "137.1",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:c4d2de8d6f721c10d34c5fd77a685c2ef655c5e9adfe2bbda5fd1c23324059ea",
+            "origin_label": "109",
+            "offset": 491,
+            "citation": "section 70",
+            "label": "70",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:dd4390f1ac3977515145aeb92a851a518ee039e02c7a44bbdeb796e366e279c7",
+            "origin_label": "139ZIG",
+            "offset": 2507,
+            "citation": "section 260",
+            "label": "260",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "one_local_label": [
+          {
+            "origin_key": "v3:4ea7f878e55736f94c159cdde4585cc7987de2834c41aceb60372b442e1571b0",
+            "origin_label": "5",
+            "offset": 655,
+            "citation": "section 185ZB",
+            "label": "185zb",
+            "local_label_matches": [
+              "v3:0ca010d548cbfa9cb823337a5a7fdd11b1fbdb39f28bedcd0fc4c220d90af1cb"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:4ea7f878e55736f94c159cdde4585cc7987de2834c41aceb60372b442e1571b0",
+            "origin_label": "5",
+            "offset": 717,
+            "citation": "section 185ZC",
+            "label": "185zc",
+            "local_label_matches": [
+              "v3:4eb51da61a7cfc8d127b1301b85417922b11e27ee96ad5b0a90f190fba2d663a"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:4ea7f878e55736f94c159cdde4585cc7987de2834c41aceb60372b442e1571b0",
+            "origin_label": "5",
+            "offset": 869,
+            "citation": "section 6D",
+            "label": "6d",
+            "local_label_matches": [
+              "v3:62dabf28f03a2d398c704603bc5df4edc8c9207ffc2de838e4a76625fca4ed85"
+            ],
+            "match_count": 1
+          }
+        ],
+        "qualified_unresolved": [
+          {
+            "origin_key": "v3:acf89b130e8a40736578ef2797de77e51f1ac624bc0c41a57c344e234fafdf0f",
+            "origin_label": "4",
+            "offset": 211,
+            "citation": "section 7",
+            "label": "7",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:acf89b130e8a40736578ef2797de77e51f1ac624bc0c41a57c344e234fafdf0f",
+            "origin_label": "4",
+            "offset": 482,
+            "citation": "section 5",
+            "label": "5",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:4ea7f878e55736f94c159cdde4585cc7987de2834c41aceb60372b442e1571b0",
+            "origin_label": "5",
+            "offset": 3509,
+            "citation": "section 338",
+            "label": "338",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "relative_plural_or_subdivision": [
+          {
+            "origin_key": "v3:4ea7f878e55736f94c159cdde4585cc7987de2834c41aceb60372b442e1571b0",
+            "origin_label": "5",
+            "offset": 5702,
+            "citation": "subsection 185C(1)",
+            "label": "185c",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:4ea7f878e55736f94c159cdde4585cc7987de2834c41aceb60372b442e1571b0",
+            "origin_label": "5",
+            "offset": 7448,
+            "citation": "subsection 129A(2)",
+            "label": "129a",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:4ea7f878e55736f94c159cdde4585cc7987de2834c41aceb60372b442e1571b0",
+            "origin_label": "5",
+            "offset": 11810,
+            "citation": "subsection 17B(1)",
+            "label": "17b",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ]
+      }
+    },
+    {
       "source_key": "biosecurity-act-2015",
       "version_id": "C2026C00403",
       "source_sha256": "0ee036a04e471d50f327e0e61f9b645ae79089234a88edec17ca72310db35f0d",
@@ -5604,6 +5739,111 @@
       }
     },
     {
+      "source_key": "marriage-act-1961",
+      "version_id": "C2026C00129",
+      "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+      "counts": {
+        "one_local_label": 88,
+        "qualified_unresolved": 19,
+        "relative_plural_or_subdivision": 67
+      },
+      "examples": {
+        "one_local_label": [
+          {
+            "origin_key": "v3:48b526363dee8ffc807d0461e8d9049fc65f602a014e1e968298301530dbe208",
+            "origin_label": "2",
+            "offset": 57,
+            "citation": "section 9",
+            "label": "9",
+            "local_label_matches": [
+              "v3:93fd2b9d6203013b9f56762cc79e455233cf8d64412faea5538a50677360ee2f"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:48b526363dee8ffc807d0461e8d9049fc65f602a014e1e968298301530dbe208",
+            "origin_label": "2",
+            "offset": 91,
+            "citation": "section 120",
+            "label": "120",
+            "local_label_matches": [
+              "v3:f490c28bc2f8e5c4030ae8b0a938c59cfc5832eb5129846821372512ce6ab075"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:7b8fcbff0fd31ee87acaa3c85f83e820b5a0c41ca3868cd0ba63c951eb85ef72",
+            "origin_label": "5",
+            "offset": 1141,
+            "citation": "section 71A",
+            "label": "71a",
+            "local_label_matches": [
+              "v3:4727089b5ad79b3964bf319fa7543ff590764d004fcddd05c4705721a30ae69b"
+            ],
+            "match_count": 1
+          }
+        ],
+        "qualified_unresolved": [
+          {
+            "origin_key": "v3:7b8fcbff0fd31ee87acaa3c85f83e820b5a0c41ca3868cd0ba63c951eb85ef72",
+            "origin_label": "5",
+            "offset": 1712,
+            "citation": "section 41",
+            "label": "41",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:0708ee2a115fb5ba5f1a26fe57a22e3b2140f8df27772fabe4e2b4de21980136",
+            "origin_label": "23",
+            "offset": 126,
+            "citation": "section 13",
+            "label": "13",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:12e928dea5e36b54e5ee579a5f6f1eaba1471730ba77e40d9440f42bb9f0fa37",
+            "origin_label": "23B",
+            "offset": 129,
+            "citation": "section 13",
+            "label": "13",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "relative_plural_or_subdivision": [
+          {
+            "origin_key": "v3:48b526363dee8ffc807d0461e8d9049fc65f602a014e1e968298301530dbe208",
+            "origin_label": "2",
+            "offset": 19,
+            "citation": "Sections 1",
+            "label": "1",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:48b526363dee8ffc807d0461e8d9049fc65f602a014e1e968298301530dbe208",
+            "origin_label": "2",
+            "offset": 40,
+            "citation": "subsection 5(1)",
+            "label": "5",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:7b8fcbff0fd31ee87acaa3c85f83e820b5a0c41ca3868cd0ba63c951eb85ef72",
+            "origin_label": "5",
+            "offset": 1233,
+            "citation": "subsection 39FA(1)",
+            "label": "39fa",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ]
+      }
+    },
+    {
       "source_key": "national-health-act-1953",
       "version_id": "C2026C00540",
       "source_sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4",
@@ -6151,14 +6391,188 @@
           }
         ]
       }
+    },
+    {
+      "source_key": "social-security-administration-act-1999",
+      "version_id": "C2026C00442",
+      "source_sha256": "1fa501502e5277e287c711c46c509eee9a1e4c8be610438b5b9d7ff3426d83c1",
+      "counts": {
+        "multiple_local_labels": 18,
+        "no_local_label": 38,
+        "one_local_label": 669,
+        "qualified_unresolved": 97,
+        "relative_plural_or_subdivision": 517
+      },
+      "examples": {
+        "multiple_local_labels": [
+          {
+            "origin_key": "v3:ce033b39688847e9aa3d6b9d4572a94c90f23b4d3fe273de2606de7de0010474",
+            "origin_label": "13",
+            "offset": 4381,
+            "citation": "section 18",
+            "label": "18",
+            "local_label_matches": [
+              "v3:d421eaee3303c008c40e1b7b074e9366d98568e0b3929ed09715b2e43ca63ecf",
+              "v3:4951935fbbfd73e33f42db8b6b3909d35a0fa458008afcb7097eb1f366aa6ede"
+            ],
+            "match_count": 2
+          },
+          {
+            "origin_key": "v3:062c54a29b859d021df775aa9d91f5aecd48d2d9144a6fd320008fd2a4fb1c12",
+            "origin_label": "30A",
+            "offset": 19,
+            "citation": "section 29",
+            "label": "29",
+            "local_label_matches": [
+              "v3:1689d7bfc7cf8e8c453b82f7f39289c9c429d9cc92142e1c05c0a30cad53ef7c",
+              "v3:763c44a61d1148314a46a4eeba3b90c3b8e43f1e168c6edba8b8cd58d1f1779d"
+            ],
+            "match_count": 2
+          },
+          {
+            "origin_key": "v3:e665e935722c95b71716b43be88a22fef58048d8013e07bb5805d74fadb634ab",
+            "origin_label": "31",
+            "offset": 52,
+            "citation": "section 29",
+            "label": "29",
+            "local_label_matches": [
+              "v3:1689d7bfc7cf8e8c453b82f7f39289c9c429d9cc92142e1c05c0a30cad53ef7c",
+              "v3:763c44a61d1148314a46a4eeba3b90c3b8e43f1e168c6edba8b8cd58d1f1779d"
+            ],
+            "match_count": 2
+          }
+        ],
+        "no_local_label": [
+          {
+            "origin_key": "v3:0fbc0b5b13620c23d93895a1af33fc3d1b4f2244620b8ea6ff25667433e5f721",
+            "origin_label": "12F",
+            "offset": 118,
+            "citation": "section 954B",
+            "label": "954b",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:8e7a9f9747f5990c2ed03af6110763bdbb996a698900880672acc5775daad0ad",
+            "origin_label": "47",
+            "offset": 106,
+            "citation": "section 864A",
+            "label": "864a",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:cf50826aa39c76e54a817f5aa0f7c01b120f795bd5fc7bb49396ab76f12c8ccb",
+            "origin_label": "51",
+            "offset": 1250,
+            "citation": "section 1158",
+            "label": "1158",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "one_local_label": [
+          {
+            "origin_key": "v3:56f844eed971a4f5e9c784d9d6252fbeaf3d66029db611fd71d1c53cefe54692",
+            "origin_label": "2",
+            "offset": 110,
+            "citation": "section 257",
+            "label": "257",
+            "local_label_matches": [
+              "v3:ac177a819f6cf20dd0295c8a53d4057a15db0956fae8b559f507b64da53196e6"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:56f844eed971a4f5e9c784d9d6252fbeaf3d66029db611fd71d1c53cefe54692",
+            "origin_label": "2",
+            "offset": 191,
+            "citation": "Section 54",
+            "label": "54",
+            "local_label_matches": [
+              "v3:cf263ead852202889573ea8c53cd56ab556ef908e80a353253e2eb5b1cceafe7"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:097af63c8b96457d95c35d96b3d1b0c567d429462b63a41cdf66e3dea662000e",
+            "origin_label": "3",
+            "offset": 559,
+            "citation": "section 243",
+            "label": "243",
+            "local_label_matches": [
+              "v3:d81ab3d454e1bc3c617122902623e1f652a7ea9d3618c61863a12a6147ac119c"
+            ],
+            "match_count": 1
+          }
+        ],
+        "qualified_unresolved": [
+          {
+            "origin_key": "v3:f61082fe9c17fefad433ea1c49a345840051997bdefca91256fd37d2e5e9fce9",
+            "origin_label": "5",
+            "offset": 314,
+            "citation": "section 28A",
+            "label": "28a",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:481113ae6a110f438c2906e2d5aa5e56e3ae8ef1eb556a4d985b3c01b461135e",
+            "origin_label": "15A",
+            "offset": 568,
+            "citation": "section 953",
+            "label": "953",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:481113ae6a110f438c2906e2d5aa5e56e3ae8ef1eb556a4d985b3c01b461135e",
+            "origin_label": "15A",
+            "offset": 1404,
+            "citation": "section 953",
+            "label": "953",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "relative_plural_or_subdivision": [
+          {
+            "origin_key": "v3:7200ea1e044ac655e48007ee4393070f728ef768cbf07715cb96599ead22f054",
+            "origin_label": "6A",
+            "offset": 374,
+            "citation": "subsection 3(2)",
+            "label": "3",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:7200ea1e044ac655e48007ee4393070f728ef768cbf07715cb96599ead22f054",
+            "origin_label": "6A",
+            "offset": 513,
+            "citation": "subsection 202(1)",
+            "label": "202",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:a4ab80a782f6ecde250c28d6b6167d7351e65f017388d3a81e57a95eefbce4d1",
+            "origin_label": "11",
+            "offset": 532,
+            "citation": "subsection 1061ZJA(3)",
+            "label": "1061zja",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ]
+      }
     }
   ],
   "counts": {
-    "multiple_local_labels": 1571,
-    "no_local_label": 16796,
-    "one_local_label": 28494,
-    "qualified_unresolved": 7138,
-    "relative_plural_or_subdivision": 46660
+    "multiple_local_labels": 1589,
+    "no_local_label": 16867,
+    "one_local_label": 29742,
+    "qualified_unresolved": 7306,
+    "relative_plural_or_subdivision": 47735
   },
   "limits": "Lexical candidates only. A local label match does not establish instrument identity, subdivision, or legal correctness. Qualified and relative references require further resolution."
 }

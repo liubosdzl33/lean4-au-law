@@ -9,6 +9,7 @@ import primaryBundles from '../../reports/truth_table_bundle_index.json';
 import additionalBundles from '../../reports/additional_truth_table_index.json';
 import matched from '../../reports/matched_ollama_luna_comparison.json';
 import bridges from '../../reports/version_bridges.json';
+import initialPilots from '../../reports/initial_law_pilots.json';
 
 export type Doc = (typeof documents)[number];
 export const docs = documents;
@@ -26,6 +27,10 @@ export function draftBundle(key: string, version: string) {
 
 export function versionBridge(key: string, version: string) {
   return bridges.bridges.find(bridge => bridge.source === key && bridge.destination === version);
+}
+
+export function initialPilot(key: string, version: string) {
+  return initialPilots.pilots.find(pilot => pilot.source === key && pilot.version === version);
 }
 
 export function asset(path: string): string {

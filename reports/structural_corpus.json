@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "3edf92f019ce87baf184209ef2473688de00ad41f1d435c8dc5f6d2c1addd3a4",
+  "manifest_sha256": "4e16d644c1221b6d8ab4add2ae70dd7629af19dce163dd4c5243e0f8191e7f95",
   "extractor_version": 5,
   "sources": [
     {
@@ -333,6 +333,17 @@
       "lean_sha256": "3cc0bd5dc60a04a1800cd040038f1a5402e7020391fb6f388e870d696cfc687d"
     },
     {
+      "source_key": "bankruptcy-act-1966",
+      "version_id": "C2026C00215",
+      "source_sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
+      "extractor_version": 5,
+      "heading_candidates": 678,
+      "local_label_candidates": 491,
+      "reference_candidates": 1067,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceBankruptcyAct1966.lean",
+      "lean_sha256": "983aacbb1fd2b1f4142d09f0ee03e88a96a0170e667d17fdaea3885a4f307cdc"
+    },
+    {
       "source_key": "biosecurity-act-2015",
       "version_id": "C2026C00403",
       "source_sha256": "0ee036a04e471d50f327e0e61f9b645ae79089234a88edec17ca72310db35f0d",
@@ -465,6 +476,17 @@
       "lean_sha256": "4ed3bf7fe095dede383adb2f7d493562e10a7aac30c05b03f463aedd78b4a758"
     },
     {
+      "source_key": "marriage-act-1961",
+      "version_id": "C2026C00129",
+      "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+      "extractor_version": 5,
+      "heading_candidates": 149,
+      "local_label_candidates": 88,
+      "reference_candidates": 174,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceMarriageAct1961.lean",
+      "lean_sha256": "3cf638e69ef9c3176b0bb21b0450e157e4269617bd2cc8615e76c4259ff4d1cb"
+    },
+    {
       "source_key": "national-health-act-1953",
       "version_id": "C2026C00540",
       "source_sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4",
@@ -507,10 +529,21 @@
       "reference_candidates": 304,
       "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourcePublicGovernancePerformanceAndAccountabilityRule2014.lean",
       "lean_sha256": "ee28f221b31b7177bd1aa89d7319d8c257414bf3321639394bc96ef71531851f"
+    },
+    {
+      "source_key": "social-security-administration-act-1999",
+      "version_id": "C2026C00442",
+      "source_sha256": "1fa501502e5277e287c711c46c509eee9a1e4c8be610438b5b9d7ff3426d83c1",
+      "extractor_version": 5,
+      "heading_candidates": 637,
+      "local_label_candidates": 669,
+      "reference_candidates": 1339,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSocialSecurityAdministrationAct1999.lean",
+      "lean_sha256": "f656f332a03e1e27f16bacc949de16f3ada18c97e10849cb34da41ccda73f5a2"
     }
   ],
-  "heading_candidates": 42854,
-  "local_label_candidates": 28494,
-  "reference_candidates": 100659,
+  "heading_candidates": 44318,
+  "local_label_candidates": 29742,
+  "reference_candidates": 103239,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

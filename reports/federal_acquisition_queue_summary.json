@@ -24,6 +24,7 @@
     "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json": "dc906f445b07da7965322f6480137f1faa749db77ac5ea9b298a482d1344689d",
     "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
     "data/campaign_manifests/banking-act-1959-C2026C00104.json": "2b1ec1ac88baabd2329a7eefb9867538400fdf3e6d85995a70e51e1c8be3938f",
+    "data/campaign_manifests/bankruptcy-act-1966-C2026C00215.json": "661791f7a1de1a8164968b698ad7b077504fc64895863a6f3250f16cd308be30",
     "data/campaign_manifests/commonwealth-and-biosecurity.json": "a472d01e493ee49e01d7b6a826aea0d737b1a6aeefea9b33578492ca0988bdbf",
     "data/campaign_manifests/commonwealth-electoral-act-1918-C2026C00260.json": "6caf5128987ab431713ef50dd6862e99be71ffe5aaef20ed5afced864f88e98b",
     "data/campaign_manifests/commonwealth-of-australia-constitution-act-C2013Q00005.json": "09efc460a002e38b167a6ec2167fb99e90bf558f3e335c683a7fad121f95735d",
@@ -44,11 +45,14 @@
     "data/campaign_manifests/income-tax-assessment-act-1997-C2026C00558.json": "cd8a0081e06cda944df0dff3767583b33dfd6b6cf9771c59798b67ce65b01b31",
     "data/campaign_manifests/judiciary-act-1903-C2024C00864.json": "a3e3eac86c00f082925c4a3accf8e90b4fd2469c84b1308ada9f59af0bdb22cd",
     "data/campaign_manifests/legislation-act-2003-C2019C00084.json": "a9f2d5f00d20c5a35c521e0b2724589622f33878fdf40369e08484dab6ea1a85",
+    "data/campaign_manifests/marriage-act-1961-C2026C00129.json": "dee72a080e03bc52cc4a0a17c4a538bf9bc0bcbc7c12fcf3a6dc1e269cd84249",
+    "data/campaign_manifests/migration-act-1958-C2026C00522.json": "09021ef1bd10f1294b2702386055e1654de4511f562b657cb11184e20e1e4df9",
     "data/campaign_manifests/national-health-act-1953-C2026C00540.json": "c8a70d9990f65a606d1b5006cfaef72bf8087098fe8859cf3089eca345e935df",
     "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json": "feef4154cd6e946f4d7c68dc4b16fe2a988d071fc00e6733965f89eda08b8703",
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
     "data/campaign_manifests/public-governance-reporting-C2026C00499.json": "6e594ca6184643ee7ab87a47838673d208cf9f54106f99cb20aef7bda657d799",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
+    "data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json": "d1df23ebd770d66a18a71fc4a951ad91f3d87207ab8b6829d747d3270a2626d7",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51",
     "data/reviewed_rules.json": "d0c960e2272ead9694c55ea246f0815112b449902d113b3315dd9f41648965cd"
   },
@@ -67,17 +71,17 @@
   "stage_counts": {
     "current_version_missing": 27,
     "has_reviewed_rules": 18,
-    "pinned_needs_review": 16,
+    "pinned_needs_review": 19,
     "registered_version_missing": 269,
-    "source_pin_missing": 51367,
+    "source_pin_missing": 51364,
     "title_metadata_missing": 54
   },
   "collection_stage_counts": {
     "Act": {
       "has_reviewed_rules": 15,
-      "pinned_needs_review": 16,
+      "pinned_needs_review": 19,
       "registered_version_missing": 141,
-      "source_pin_missing": 4627
+      "source_pin_missing": 4624
     },
     "AdministrativeArrangementsOrder": {
       "source_pin_missing": 1
@@ -112,9 +116,9 @@
   },
   "principal_act_stage_counts": {
     "has_reviewed_rules": 15,
-    "pinned_needs_review": 16,
+    "pinned_needs_review": 19,
     "registered_version_missing": 17,
-    "source_pin_missing": 1216
+    "source_pin_missing": 1213
   },
   "first_queue_rows": [
     {
@@ -185,6 +189,54 @@
           "key": "national-health-act-1953",
           "version_id": "C2026C00540",
           "sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C1961A00012",
+      "titles": [
+        "Marriage Act 1961"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00129",
+          "start": "2026-03-28T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "marriage-act-1961",
+          "version_id": "C2026C00129",
+          "sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C1966A00033",
+      "titles": [
+        "Bankruptcy Act 1966"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00215",
+          "start": "2026-05-21T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "bankruptcy-act-1966",
+          "version_id": "C2026C00215",
+          "sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd"
         }
       ],
       "reviewed_rule_count": 0
@@ -281,6 +333,30 @@
           "key": "a-new-tax-system-family-assistance-administration-act-1999",
           "version_id": "C2026C00541",
           "sha256": "a17d2ed8e3eb15c678baf926ec858f39fb938b290d7a46acb64837688a4d521c"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C2004A00580",
+      "titles": [
+        "Social Security (Administration) Act 1999"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00442",
+          "start": "2026-09-19T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "social-security-administration-act-1999",
+          "version_id": "C2026C00442",
+          "sha256": "1fa501502e5277e287c711c46c509eee9a1e4c8be610438b5b9d7ff3426d83c1"
         }
       ],
       "reviewed_rule_count": 0
@@ -524,78 +600,6 @@
         }
       ],
       "reviewed_rule_count": 119
-    },
-    {
-      "title_id": "C1903A00006",
-      "titles": [
-        "Judiciary Act 1903"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2024C00864",
-          "start": "2024-12-11T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "judiciary-act-1903",
-          "version_id": "C2024C00864",
-          "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
-        }
-      ],
-      "reviewed_rule_count": 131
-    },
-    {
-      "title_id": "C1914A00012",
-      "titles": [
-        "Crimes Act 1914"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00528",
-          "start": "2026-12-06T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "crimes-act-1914",
-          "version_id": "C2026C00528",
-          "sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633"
-        }
-      ],
-      "reviewed_rule_count": 10
-    },
-    {
-      "title_id": "C1953A00001",
-      "titles": [
-        "Taxation Administration Act 1953"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00516",
-          "start": "2026-11-27T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "taxation-administration-act-1953",
-          "version_id": "C2026C00516",
-          "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
-        }
-      ],
-      "reviewed_rule_count": 78
     }
   ],
   "limits": [

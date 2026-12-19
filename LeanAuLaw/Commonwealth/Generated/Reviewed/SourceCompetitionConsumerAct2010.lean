@@ -18943,6 +18943,486 @@ theorem acl_agreement_offences_individual_174_depends_on_bodyCorporate :
 theorem acl_agreement_offences_individual_174_rejecting_assignment :
     acl_agreement_offences_individual_174 true = false := rfl
 
+/- Reviewed on 2026-12-19. State total consideration if ascertainable when made, or the method of calculation otherwise.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_consideration (ascertainable totalStated calculationStated : Bool) : Bool :=
+  ((ascertainable && totalStated) || ((!ascertainable) && calculationStated))
+theorem acl_agreement_documents_consideration_satisfying_assignment :
+    acl_agreement_documents_consideration false false true = true := rfl
+theorem acl_agreement_documents_consideration_depends_on_ascertainable :
+    (acl_agreement_documents_consideration false false true = true) ∧
+      acl_agreement_documents_consideration true false true = false := by constructor <;> rfl
+theorem acl_agreement_documents_consideration_depends_on_totalStated :
+    (acl_agreement_documents_consideration true false false = false) ∧
+      acl_agreement_documents_consideration true true false = true := by constructor <;> rfl
+theorem acl_agreement_documents_consideration_depends_on_calculationStated :
+    (acl_agreement_documents_consideration false false false = false) ∧
+      acl_agreement_documents_consideration false false true = true := by constructor <;> rfl
+theorem acl_agreement_documents_consideration_rejecting_assignment :
+    acl_agreement_documents_consideration false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Set out all terms, the required consideration information and any postal or delivery charges.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_terms (allTerms consideration chargesStated : Bool) : Bool :=
+  (allTerms && consideration && chargesStated)
+theorem acl_agreement_documents_terms_satisfying_assignment :
+    acl_agreement_documents_terms true true true = true := rfl
+theorem acl_agreement_documents_terms_depends_on_allTerms :
+    (acl_agreement_documents_terms false true true = false) ∧
+      acl_agreement_documents_terms true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_terms_depends_on_consideration :
+    (acl_agreement_documents_terms true false true = false) ∧
+      acl_agreement_documents_terms true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_terms_depends_on_chargesStated :
+    (acl_agreement_documents_terms true true false = false) ∧
+      acl_agreement_documents_terms true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_terms_rejecting_assignment :
+    acl_agreement_documents_terms false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The front-page notice must conspicuously and prominently state the termination right and prescribed information and meet other prescribed requirements.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_front_notice (frontPage rightProminent prescribedProminent otherRequirements : Bool) : Bool :=
+  (frontPage && rightProminent && prescribedProminent && otherRequirements)
+theorem acl_agreement_documents_front_notice_satisfying_assignment :
+    acl_agreement_documents_front_notice true true true true = true := rfl
+theorem acl_agreement_documents_front_notice_depends_on_frontPage :
+    (acl_agreement_documents_front_notice false true true true = false) ∧
+      acl_agreement_documents_front_notice true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_front_notice_depends_on_rightProminent :
+    (acl_agreement_documents_front_notice true false true true = false) ∧
+      acl_agreement_documents_front_notice true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_front_notice_depends_on_prescribedProminent :
+    (acl_agreement_documents_front_notice true true false true = false) ∧
+      acl_agreement_documents_front_notice true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_front_notice_depends_on_otherRequirements :
+    (acl_agreement_documents_front_notice true true true false = false) ∧
+      acl_agreement_documents_front_notice true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_front_notice_rejecting_assignment :
+    acl_agreement_documents_front_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An accompanying notice must be usable for termination and meet prescribed requirements.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_termination_notice (accompanies usable prescribedCompliant : Bool) : Bool :=
+  (accompanies && usable && prescribedCompliant)
+theorem acl_agreement_documents_termination_notice_satisfying_assignment :
+    acl_agreement_documents_termination_notice true true true = true := rfl
+theorem acl_agreement_documents_termination_notice_depends_on_accompanies :
+    (acl_agreement_documents_termination_notice false true true = false) ∧
+      acl_agreement_documents_termination_notice true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_termination_notice_depends_on_usable :
+    (acl_agreement_documents_termination_notice true false true = false) ∧
+      acl_agreement_documents_termination_notice true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_termination_notice_depends_on_prescribedCompliant :
+    (acl_agreement_documents_termination_notice true true false = false) ∧
+      acl_agreement_documents_termination_notice true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_termination_notice_rejecting_assignment :
+    acl_agreement_documents_termination_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-19. State the ABN if held, or the ACN if there is no ABN and an ACN is held.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_identifier (hasABN abnStated hasACN acnStated : Bool) : Bool :=
+  ((hasABN && abnStated) || ((!hasABN) && ((!hasACN) || acnStated)))
+theorem acl_agreement_documents_identifier_satisfying_assignment :
+    acl_agreement_documents_identifier false false false false = true := rfl
+theorem acl_agreement_documents_identifier_depends_on_hasABN :
+    (acl_agreement_documents_identifier false false false false = true) ∧
+      acl_agreement_documents_identifier true false false false = false := by constructor <;> rfl
+theorem acl_agreement_documents_identifier_depends_on_abnStated :
+    (acl_agreement_documents_identifier true false false false = false) ∧
+      acl_agreement_documents_identifier true true false false = true := by constructor <;> rfl
+theorem acl_agreement_documents_identifier_depends_on_hasACN :
+    (acl_agreement_documents_identifier false false false false = true) ∧
+      acl_agreement_documents_identifier false false true false = false := by constructor <;> rfl
+theorem acl_agreement_documents_identifier_depends_on_acnStated :
+    (acl_agreement_documents_identifier false false true false = false) ∧
+      acl_agreement_documents_identifier false false true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_identifier_rejecting_assignment :
+    acl_agreement_documents_identifier false false true false = false := rfl
+
+/- Reviewed on 2026-12-19. State the business address excluding a post box, or the residential address if there is no business address.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_address (hasBusinessAddress businessNonPOBox residentialStated : Bool) : Bool :=
+  ((hasBusinessAddress && businessNonPOBox) || ((!hasBusinessAddress) && residentialStated))
+theorem acl_agreement_documents_address_satisfying_assignment :
+    acl_agreement_documents_address false false true = true := rfl
+theorem acl_agreement_documents_address_depends_on_hasBusinessAddress :
+    (acl_agreement_documents_address false false true = true) ∧
+      acl_agreement_documents_address true false true = false := by constructor <;> rfl
+theorem acl_agreement_documents_address_depends_on_businessNonPOBox :
+    (acl_agreement_documents_address true false false = false) ∧
+      acl_agreement_documents_address true true false = true := by constructor <;> rfl
+theorem acl_agreement_documents_address_depends_on_residentialStated :
+    (acl_agreement_documents_address false false false = false) ∧
+      acl_agreement_documents_address false false true = true := by constructor <;> rfl
+theorem acl_agreement_documents_address_rejecting_assignment :
+    acl_agreement_documents_address false false false = false := rfl
+
+/- Reviewed on 2026-12-19. State the email address and fax number where held.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_contacts (hasEmail emailStated hasFax faxStated : Bool) : Bool :=
+  (((!hasEmail) || emailStated) && ((!hasFax) || faxStated))
+theorem acl_agreement_documents_contacts_satisfying_assignment :
+    acl_agreement_documents_contacts false false false false = true := rfl
+theorem acl_agreement_documents_contacts_depends_on_hasEmail :
+    (acl_agreement_documents_contacts false false false false = true) ∧
+      acl_agreement_documents_contacts true false false false = false := by constructor <;> rfl
+theorem acl_agreement_documents_contacts_depends_on_emailStated :
+    (acl_agreement_documents_contacts true false false false = false) ∧
+      acl_agreement_documents_contacts true true false false = true := by constructor <;> rfl
+theorem acl_agreement_documents_contacts_depends_on_hasFax :
+    (acl_agreement_documents_contacts false false false false = true) ∧
+      acl_agreement_documents_contacts false false true false = false := by constructor <;> rfl
+theorem acl_agreement_documents_contacts_depends_on_faxStated :
+    (acl_agreement_documents_contacts false false true false = false) ∧
+      acl_agreement_documents_contacts false false true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_contacts_rejecting_assignment :
+    acl_agreement_documents_contacts false false true false = false := rfl
+
+/- Reviewed on 2026-12-19. Supplier details must be set out conspicuously and prominently in full, including applicable identifiers and contact details.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_supplier_details (prominentFull nameStated identifier address contacts : Bool) : Bool :=
+  (prominentFull && nameStated && identifier && address && contacts)
+theorem acl_agreement_documents_supplier_details_satisfying_assignment :
+    acl_agreement_documents_supplier_details true true true true true = true := rfl
+theorem acl_agreement_documents_supplier_details_depends_on_prominentFull :
+    (acl_agreement_documents_supplier_details false true true true true = false) ∧
+      acl_agreement_documents_supplier_details true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_supplier_details_depends_on_nameStated :
+    (acl_agreement_documents_supplier_details true false true true true = false) ∧
+      acl_agreement_documents_supplier_details true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_supplier_details_depends_on_identifier :
+    (acl_agreement_documents_supplier_details true true false true true = false) ∧
+      acl_agreement_documents_supplier_details true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_supplier_details_depends_on_address :
+    (acl_agreement_documents_supplier_details true true true false true = false) ∧
+      acl_agreement_documents_supplier_details true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_supplier_details_depends_on_contacts :
+    (acl_agreement_documents_supplier_details true true true true false = false) ∧
+      acl_agreement_documents_supplier_details true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_supplier_details_rejecting_assignment :
+    acl_agreement_documents_supplier_details false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The document is clearly printed or typewritten, with handwritten amendments permitted.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_printing (clearlyPrinted typewritten : Bool) : Bool :=
+  (clearlyPrinted || typewritten)
+theorem acl_agreement_documents_printing_satisfying_assignment :
+    acl_agreement_documents_printing false true = true := rfl
+theorem acl_agreement_documents_printing_depends_on_clearlyPrinted :
+    (acl_agreement_documents_printing false false = false) ∧
+      acl_agreement_documents_printing true false = true := by constructor <;> rfl
+theorem acl_agreement_documents_printing_depends_on_typewritten :
+    (acl_agreement_documents_printing false false = false) ∧
+      acl_agreement_documents_printing false true = true := by constructor <;> rfl
+theorem acl_agreement_documents_printing_rejecting_assignment :
+    acl_agreement_documents_printing false false = false := rfl
+
+/- Reviewed on 2026-12-19. The document must be transparent under the document definition in section 2.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_transparent (documentTransparent : Bool) : Bool :=
+  documentTransparent
+theorem acl_agreement_documents_transparent_satisfying_assignment :
+    acl_agreement_documents_transparent true = true := rfl
+theorem acl_agreement_documents_transparent_depends_on_documentTransparent :
+    (acl_agreement_documents_transparent false = false) ∧
+      acl_agreement_documents_transparent true = true := by constructor <;> rfl
+theorem acl_agreement_documents_transparent_rejecting_assignment :
+    acl_agreement_documents_transparent false = false := rfl
+
+/- Reviewed on 2026-12-19. All six requirements apply to the agreement or, for telephone negotiation, the agreement document.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_compliance (terms frontNotice terminationNotice supplierDetails printing transparent : Bool) : Bool :=
+  (terms && frontNotice && terminationNotice && supplierDetails && printing && transparent)
+theorem acl_agreement_documents_compliance_satisfying_assignment :
+    acl_agreement_documents_compliance true true true true true true = true := rfl
+theorem acl_agreement_documents_compliance_depends_on_terms :
+    (acl_agreement_documents_compliance false true true true true true = false) ∧
+      acl_agreement_documents_compliance true true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_compliance_depends_on_frontNotice :
+    (acl_agreement_documents_compliance true false true true true true = false) ∧
+      acl_agreement_documents_compliance true true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_compliance_depends_on_terminationNotice :
+    (acl_agreement_documents_compliance true true false true true true = false) ∧
+      acl_agreement_documents_compliance true true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_compliance_depends_on_supplierDetails :
+    (acl_agreement_documents_compliance true true true false true true = false) ∧
+      acl_agreement_documents_compliance true true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_compliance_depends_on_printing :
+    (acl_agreement_documents_compliance true true true true false true = false) ∧
+      acl_agreement_documents_compliance true true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_compliance_depends_on_transparent :
+    (acl_agreement_documents_compliance true true true true true false = false) ∧
+      acl_agreement_documents_compliance true true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_compliance_rejecting_assignment :
+    acl_agreement_documents_compliance false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier under an unsolicited consumer agreement meets the screen if the applicable document fails the requirements.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_offence_175 (supplierUnderAgreement complies : Bool) : Bool :=
+  (supplierUnderAgreement && (!complies))
+theorem acl_agreement_documents_offence_175_satisfying_assignment :
+    acl_agreement_documents_offence_175 true false = true := rfl
+theorem acl_agreement_documents_offence_175_depends_on_supplierUnderAgreement :
+    (acl_agreement_documents_offence_175 false false = false) ∧
+      acl_agreement_documents_offence_175 true false = true := by constructor <;> rfl
+theorem acl_agreement_documents_offence_175_depends_on_complies :
+    (acl_agreement_documents_offence_175 true false = true) ∧
+      acl_agreement_documents_offence_175 true true = false := by constructor <;> rfl
+theorem acl_agreement_documents_offence_175_rejecting_assignment :
+    acl_agreement_documents_offence_175 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_corporate_175 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_agreement_documents_corporate_175_satisfying_assignment :
+    acl_agreement_documents_corporate_175 true = true := rfl
+theorem acl_agreement_documents_corporate_175_depends_on_bodyCorporate :
+    (acl_agreement_documents_corporate_175 false = false) ∧
+      acl_agreement_documents_corporate_175 true = true := by constructor <;> rfl
+theorem acl_agreement_documents_corporate_175_rejecting_assignment :
+    acl_agreement_documents_corporate_175 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38. -/
+def acl_agreement_documents_individual_175 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_agreement_documents_individual_175_satisfying_assignment :
+    acl_agreement_documents_individual_175 false = true := rfl
+theorem acl_agreement_documents_individual_175_depends_on_bodyCorporate :
+    (acl_agreement_documents_individual_175 false = true) ∧
+      acl_agreement_documents_individual_175 true = false := by constructor <;> rfl
+theorem acl_agreement_documents_individual_175_rejecting_assignment :
+    acl_agreement_documents_individual_175 true = false := rfl
+
+/- Reviewed on 2026-12-19. A signatory business address must not be a post box; use the residential address if no business address exists.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12. -/
+def acl_agreement_documents_signatory_address (hasBusinessAddress businessNonPOBox residentialStated : Bool) : Bool :=
+  ((hasBusinessAddress && businessNonPOBox) || ((!hasBusinessAddress) && residentialStated))
+theorem acl_agreement_documents_signatory_address_satisfying_assignment :
+    acl_agreement_documents_signatory_address false false true = true := rfl
+theorem acl_agreement_documents_signatory_address_depends_on_hasBusinessAddress :
+    (acl_agreement_documents_signatory_address false false true = true) ∧
+      acl_agreement_documents_signatory_address true false true = false := by constructor <;> rfl
+theorem acl_agreement_documents_signatory_address_depends_on_businessNonPOBox :
+    (acl_agreement_documents_signatory_address true false false = false) ∧
+      acl_agreement_documents_signatory_address true true false = true := by constructor <;> rfl
+theorem acl_agreement_documents_signatory_address_depends_on_residentialStated :
+    (acl_agreement_documents_signatory_address false false false = false) ∧
+      acl_agreement_documents_signatory_address false false true = true := by constructor <;> rfl
+theorem acl_agreement_documents_signatory_address_rejecting_assignment :
+    acl_agreement_documents_signatory_address false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A person signing on the supplier behalf must be identified by role, name, address and any email address.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12. -/
+def acl_agreement_documents_signatory_details (roleStated nameStated addressStated hasEmail emailStated : Bool) : Bool :=
+  (roleStated && nameStated && addressStated && ((!hasEmail) || emailStated))
+theorem acl_agreement_documents_signatory_details_satisfying_assignment :
+    acl_agreement_documents_signatory_details true true true false false = true := rfl
+theorem acl_agreement_documents_signatory_details_depends_on_roleStated :
+    (acl_agreement_documents_signatory_details false true true false false = false) ∧
+      acl_agreement_documents_signatory_details true true true false false = true := by constructor <;> rfl
+theorem acl_agreement_documents_signatory_details_depends_on_nameStated :
+    (acl_agreement_documents_signatory_details true false true false false = false) ∧
+      acl_agreement_documents_signatory_details true true true false false = true := by constructor <;> rfl
+theorem acl_agreement_documents_signatory_details_depends_on_addressStated :
+    (acl_agreement_documents_signatory_details true true false false false = false) ∧
+      acl_agreement_documents_signatory_details true true true false false = true := by constructor <;> rfl
+theorem acl_agreement_documents_signatory_details_depends_on_hasEmail :
+    (acl_agreement_documents_signatory_details true true true false false = true) ∧
+      acl_agreement_documents_signatory_details true true true true false = false := by constructor <;> rfl
+theorem acl_agreement_documents_signatory_details_depends_on_emailStated :
+    (acl_agreement_documents_signatory_details true true true true false = false) ∧
+      acl_agreement_documents_signatory_details true true true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_signatory_details_rejecting_assignment :
+    acl_agreement_documents_signatory_details false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The consumer must sign. If a representative signs for the supplier, the required details must be stated.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12. -/
+def acl_agreement_documents_signature_compliance (consumerSigned supplierRepresentativeSigned detailsCompliant : Bool) : Bool :=
+  (consumerSigned && ((!supplierRepresentativeSigned) || detailsCompliant))
+theorem acl_agreement_documents_signature_compliance_satisfying_assignment :
+    acl_agreement_documents_signature_compliance true false false = true := rfl
+theorem acl_agreement_documents_signature_compliance_depends_on_consumerSigned :
+    (acl_agreement_documents_signature_compliance false false false = false) ∧
+      acl_agreement_documents_signature_compliance true false false = true := by constructor <;> rfl
+theorem acl_agreement_documents_signature_compliance_depends_on_supplierRepresentativeSigned :
+    (acl_agreement_documents_signature_compliance true false false = true) ∧
+      acl_agreement_documents_signature_compliance true true false = false := by constructor <;> rfl
+theorem acl_agreement_documents_signature_compliance_depends_on_detailsCompliant :
+    (acl_agreement_documents_signature_compliance true true false = false) ∧
+      acl_agreement_documents_signature_compliance true true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_signature_compliance_rejecting_assignment :
+    acl_agreement_documents_signature_compliance false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier meets the screen for a non-telephone agreement that fails the additional requirements.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12. -/
+def acl_agreement_documents_offence_176 (supplierUnderAgreement telephone complies : Bool) : Bool :=
+  (supplierUnderAgreement && (!telephone) && (!complies))
+theorem acl_agreement_documents_offence_176_satisfying_assignment :
+    acl_agreement_documents_offence_176 true false false = true := rfl
+theorem acl_agreement_documents_offence_176_depends_on_supplierUnderAgreement :
+    (acl_agreement_documents_offence_176 false false false = false) ∧
+      acl_agreement_documents_offence_176 true false false = true := by constructor <;> rfl
+theorem acl_agreement_documents_offence_176_depends_on_telephone :
+    (acl_agreement_documents_offence_176 true false false = true) ∧
+      acl_agreement_documents_offence_176 true true false = false := by constructor <;> rfl
+theorem acl_agreement_documents_offence_176_depends_on_complies :
+    (acl_agreement_documents_offence_176 true false false = true) ∧
+      acl_agreement_documents_offence_176 true false true = false := by constructor <;> rfl
+theorem acl_agreement_documents_offence_176_rejecting_assignment :
+    acl_agreement_documents_offence_176 false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12. -/
+def acl_agreement_documents_corporate_176 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_agreement_documents_corporate_176_satisfying_assignment :
+    acl_agreement_documents_corporate_176 true = true := rfl
+theorem acl_agreement_documents_corporate_176_depends_on_bodyCorporate :
+    (acl_agreement_documents_corporate_176 false = false) ∧
+      acl_agreement_documents_corporate_176 true = true := by constructor <;> rfl
+theorem acl_agreement_documents_corporate_176_rejecting_assignment :
+    acl_agreement_documents_corporate_176 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12. -/
+def acl_agreement_documents_individual_176 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_agreement_documents_individual_176_satisfying_assignment :
+    acl_agreement_documents_individual_176 false = true := rfl
+theorem acl_agreement_documents_individual_176_depends_on_bodyCorporate :
+    (acl_agreement_documents_individual_176 false = true) ∧
+      acl_agreement_documents_individual_176 true = false := by constructor <;> rfl
+theorem acl_agreement_documents_individual_176_rejecting_assignment :
+    acl_agreement_documents_individual_176 true = false := rfl
+
+/- Reviewed on 2026-12-19. Each amendment requires signatures of both parties.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 177 Requirements for amendments of unsolicited consumer agreements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab. -/
+def acl_agreement_documents_both_signed (consumerSigned supplierSigned : Bool) : Bool :=
+  (consumerSigned && supplierSigned)
+theorem acl_agreement_documents_both_signed_satisfying_assignment :
+    acl_agreement_documents_both_signed true true = true := rfl
+theorem acl_agreement_documents_both_signed_depends_on_consumerSigned :
+    (acl_agreement_documents_both_signed false true = false) ∧
+      acl_agreement_documents_both_signed true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_both_signed_depends_on_supplierSigned :
+    (acl_agreement_documents_both_signed true false = false) ∧
+      acl_agreement_documents_both_signed true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_both_signed_rejecting_assignment :
+    acl_agreement_documents_both_signed false false = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier meets the screen if any amendment lacks both parties signatures.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 177 Requirements for amendments of unsolicited consumer agreements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab. -/
+def acl_agreement_documents_offence_177 (supplierUnderAgreement unsignedAmendment : Bool) : Bool :=
+  (supplierUnderAgreement && unsignedAmendment)
+theorem acl_agreement_documents_offence_177_satisfying_assignment :
+    acl_agreement_documents_offence_177 true true = true := rfl
+theorem acl_agreement_documents_offence_177_depends_on_supplierUnderAgreement :
+    (acl_agreement_documents_offence_177 false true = false) ∧
+      acl_agreement_documents_offence_177 true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_offence_177_depends_on_unsignedAmendment :
+    (acl_agreement_documents_offence_177 true false = false) ∧
+      acl_agreement_documents_offence_177 true true = true := by constructor <;> rfl
+theorem acl_agreement_documents_offence_177_rejecting_assignment :
+    acl_agreement_documents_offence_177 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 177 Requirements for amendments of unsolicited consumer agreements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab. -/
+def acl_agreement_documents_corporate_177 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_agreement_documents_corporate_177_satisfying_assignment :
+    acl_agreement_documents_corporate_177 true = true := rfl
+theorem acl_agreement_documents_corporate_177_depends_on_bodyCorporate :
+    (acl_agreement_documents_corporate_177 false = false) ∧
+      acl_agreement_documents_corporate_177 true = true := by constructor <;> rfl
+theorem acl_agreement_documents_corporate_177_rejecting_assignment :
+    acl_agreement_documents_corporate_177 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 177 Requirements for amendments of unsolicited consumer agreements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab. -/
+def acl_agreement_documents_individual_177 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_agreement_documents_individual_177_satisfying_assignment :
+    acl_agreement_documents_individual_177 false = true := rfl
+theorem acl_agreement_documents_individual_177_depends_on_bodyCorporate :
+    (acl_agreement_documents_individual_177 false = true) ∧
+      acl_agreement_documents_individual_177 true = false := by constructor <;> rfl
+theorem acl_agreement_documents_individual_177_rejecting_assignment :
+    acl_agreement_documents_individual_177 true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -29874,5 +30354,293 @@ theorem acl_agreement_offences_individual_174_input_assignments_are_distinct : (
 theorem acl_agreement_offences_individual_174_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_agreement_offences_individual_174_truth_table_true_count : booleanTrueCount acl_agreement_offences_individual_174_truth_table = 1 := by decide
 theorem acl_agreement_offences_individual_174_truth_table_false_count : booleanFalseCount acl_agreement_offences_individual_174_truth_table = 1 := by decide
+
+def acl_agreement_documents_consideration_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ascertainable, totalStated, calculationStated] =>
+        acl_agreement_documents_consideration ascertainable totalStated calculationStated
+    | _ => false)
+theorem acl_agreement_documents_consideration_truth_table_row_count : acl_agreement_documents_consideration_truth_table.length = 8 := by simp [acl_agreement_documents_consideration_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_consideration_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_documents_consideration_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_documents_consideration_truth_table_true_count : booleanTrueCount acl_agreement_documents_consideration_truth_table = 4 := by decide
+theorem acl_agreement_documents_consideration_truth_table_false_count : booleanFalseCount acl_agreement_documents_consideration_truth_table = 4 := by decide
+
+def acl_agreement_documents_terms_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [allTerms, consideration, chargesStated] =>
+        acl_agreement_documents_terms allTerms consideration chargesStated
+    | _ => false)
+theorem acl_agreement_documents_terms_truth_table_row_count : acl_agreement_documents_terms_truth_table.length = 8 := by simp [acl_agreement_documents_terms_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_terms_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_documents_terms_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_documents_terms_truth_table_true_count : booleanTrueCount acl_agreement_documents_terms_truth_table = 1 := by decide
+theorem acl_agreement_documents_terms_truth_table_false_count : booleanFalseCount acl_agreement_documents_terms_truth_table = 7 := by decide
+
+def acl_agreement_documents_front_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [frontPage, rightProminent, prescribedProminent, otherRequirements] =>
+        acl_agreement_documents_front_notice frontPage rightProminent prescribedProminent otherRequirements
+    | _ => false)
+theorem acl_agreement_documents_front_notice_truth_table_row_count : acl_agreement_documents_front_notice_truth_table.length = 16 := by simp [acl_agreement_documents_front_notice_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_front_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_agreement_documents_front_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_agreement_documents_front_notice_truth_table_true_count : booleanTrueCount acl_agreement_documents_front_notice_truth_table = 1 := by decide
+theorem acl_agreement_documents_front_notice_truth_table_false_count : booleanFalseCount acl_agreement_documents_front_notice_truth_table = 15 := by decide
+
+def acl_agreement_documents_termination_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [accompanies, usable, prescribedCompliant] =>
+        acl_agreement_documents_termination_notice accompanies usable prescribedCompliant
+    | _ => false)
+theorem acl_agreement_documents_termination_notice_truth_table_row_count : acl_agreement_documents_termination_notice_truth_table.length = 8 := by simp [acl_agreement_documents_termination_notice_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_termination_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_documents_termination_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_documents_termination_notice_truth_table_true_count : booleanTrueCount acl_agreement_documents_termination_notice_truth_table = 1 := by decide
+theorem acl_agreement_documents_termination_notice_truth_table_false_count : booleanFalseCount acl_agreement_documents_termination_notice_truth_table = 7 := by decide
+
+def acl_agreement_documents_identifier_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [hasABN, abnStated, hasACN, acnStated] =>
+        acl_agreement_documents_identifier hasABN abnStated hasACN acnStated
+    | _ => false)
+theorem acl_agreement_documents_identifier_truth_table_row_count : acl_agreement_documents_identifier_truth_table.length = 16 := by simp [acl_agreement_documents_identifier_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_identifier_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_agreement_documents_identifier_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_agreement_documents_identifier_truth_table_true_count : booleanTrueCount acl_agreement_documents_identifier_truth_table = 10 := by decide
+theorem acl_agreement_documents_identifier_truth_table_false_count : booleanFalseCount acl_agreement_documents_identifier_truth_table = 6 := by decide
+
+def acl_agreement_documents_address_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [hasBusinessAddress, businessNonPOBox, residentialStated] =>
+        acl_agreement_documents_address hasBusinessAddress businessNonPOBox residentialStated
+    | _ => false)
+theorem acl_agreement_documents_address_truth_table_row_count : acl_agreement_documents_address_truth_table.length = 8 := by simp [acl_agreement_documents_address_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_address_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_documents_address_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_documents_address_truth_table_true_count : booleanTrueCount acl_agreement_documents_address_truth_table = 4 := by decide
+theorem acl_agreement_documents_address_truth_table_false_count : booleanFalseCount acl_agreement_documents_address_truth_table = 4 := by decide
+
+def acl_agreement_documents_contacts_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [hasEmail, emailStated, hasFax, faxStated] =>
+        acl_agreement_documents_contacts hasEmail emailStated hasFax faxStated
+    | _ => false)
+theorem acl_agreement_documents_contacts_truth_table_row_count : acl_agreement_documents_contacts_truth_table.length = 16 := by simp [acl_agreement_documents_contacts_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_contacts_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_agreement_documents_contacts_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_agreement_documents_contacts_truth_table_true_count : booleanTrueCount acl_agreement_documents_contacts_truth_table = 9 := by decide
+theorem acl_agreement_documents_contacts_truth_table_false_count : booleanFalseCount acl_agreement_documents_contacts_truth_table = 7 := by decide
+
+def acl_agreement_documents_supplier_details_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [prominentFull, nameStated, identifier, address, contacts] =>
+        acl_agreement_documents_supplier_details prominentFull nameStated identifier address contacts
+    | _ => false)
+theorem acl_agreement_documents_supplier_details_truth_table_row_count : acl_agreement_documents_supplier_details_truth_table.length = 32 := by simp [acl_agreement_documents_supplier_details_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_supplier_details_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_agreement_documents_supplier_details_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_agreement_documents_supplier_details_truth_table_true_count : booleanTrueCount acl_agreement_documents_supplier_details_truth_table = 1 := by decide
+theorem acl_agreement_documents_supplier_details_truth_table_false_count : booleanFalseCount acl_agreement_documents_supplier_details_truth_table = 31 := by decide
+
+def acl_agreement_documents_printing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [clearlyPrinted, typewritten] =>
+        acl_agreement_documents_printing clearlyPrinted typewritten
+    | _ => false)
+theorem acl_agreement_documents_printing_truth_table_row_count : acl_agreement_documents_printing_truth_table.length = 4 := by simp [acl_agreement_documents_printing_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_printing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_agreement_documents_printing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_agreement_documents_printing_truth_table_true_count : booleanTrueCount acl_agreement_documents_printing_truth_table = 3 := by decide
+theorem acl_agreement_documents_printing_truth_table_false_count : booleanFalseCount acl_agreement_documents_printing_truth_table = 1 := by decide
+
+def acl_agreement_documents_transparent_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [documentTransparent] =>
+        acl_agreement_documents_transparent documentTransparent
+    | _ => false)
+theorem acl_agreement_documents_transparent_truth_table_row_count : acl_agreement_documents_transparent_truth_table.length = 2 := by simp [acl_agreement_documents_transparent_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_transparent_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_documents_transparent_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_documents_transparent_truth_table_true_count : booleanTrueCount acl_agreement_documents_transparent_truth_table = 1 := by decide
+theorem acl_agreement_documents_transparent_truth_table_false_count : booleanFalseCount acl_agreement_documents_transparent_truth_table = 1 := by decide
+
+def acl_agreement_documents_compliance_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [terms, frontNotice, terminationNotice, supplierDetails, printing, transparent] =>
+        acl_agreement_documents_compliance terms frontNotice terminationNotice supplierDetails printing transparent
+    | _ => false)
+theorem acl_agreement_documents_compliance_truth_table_row_count : acl_agreement_documents_compliance_truth_table.length = 64 := by simp [acl_agreement_documents_compliance_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_compliance_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_agreement_documents_compliance_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_agreement_documents_compliance_truth_table_true_count : booleanTrueCount acl_agreement_documents_compliance_truth_table = 1 := by decide
+theorem acl_agreement_documents_compliance_truth_table_false_count : booleanFalseCount acl_agreement_documents_compliance_truth_table = 63 := by decide
+
+def acl_agreement_documents_offence_175_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [supplierUnderAgreement, complies] =>
+        acl_agreement_documents_offence_175 supplierUnderAgreement complies
+    | _ => false)
+theorem acl_agreement_documents_offence_175_truth_table_row_count : acl_agreement_documents_offence_175_truth_table.length = 4 := by simp [acl_agreement_documents_offence_175_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_offence_175_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_agreement_documents_offence_175_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_agreement_documents_offence_175_truth_table_true_count : booleanTrueCount acl_agreement_documents_offence_175_truth_table = 1 := by decide
+theorem acl_agreement_documents_offence_175_truth_table_false_count : booleanFalseCount acl_agreement_documents_offence_175_truth_table = 3 := by decide
+
+def acl_agreement_documents_corporate_175_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_documents_corporate_175 bodyCorporate
+    | _ => false)
+theorem acl_agreement_documents_corporate_175_truth_table_row_count : acl_agreement_documents_corporate_175_truth_table.length = 2 := by simp [acl_agreement_documents_corporate_175_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_corporate_175_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_documents_corporate_175_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_documents_corporate_175_truth_table_true_count : booleanTrueCount acl_agreement_documents_corporate_175_truth_table = 1 := by decide
+theorem acl_agreement_documents_corporate_175_truth_table_false_count : booleanFalseCount acl_agreement_documents_corporate_175_truth_table = 1 := by decide
+
+def acl_agreement_documents_individual_175_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_documents_individual_175 bodyCorporate
+    | _ => false)
+theorem acl_agreement_documents_individual_175_truth_table_row_count : acl_agreement_documents_individual_175_truth_table.length = 2 := by simp [acl_agreement_documents_individual_175_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_individual_175_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_documents_individual_175_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_documents_individual_175_truth_table_true_count : booleanTrueCount acl_agreement_documents_individual_175_truth_table = 1 := by decide
+theorem acl_agreement_documents_individual_175_truth_table_false_count : booleanFalseCount acl_agreement_documents_individual_175_truth_table = 1 := by decide
+
+def acl_agreement_documents_signatory_address_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [hasBusinessAddress, businessNonPOBox, residentialStated] =>
+        acl_agreement_documents_signatory_address hasBusinessAddress businessNonPOBox residentialStated
+    | _ => false)
+theorem acl_agreement_documents_signatory_address_truth_table_row_count : acl_agreement_documents_signatory_address_truth_table.length = 8 := by simp [acl_agreement_documents_signatory_address_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_signatory_address_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_documents_signatory_address_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_documents_signatory_address_truth_table_true_count : booleanTrueCount acl_agreement_documents_signatory_address_truth_table = 4 := by decide
+theorem acl_agreement_documents_signatory_address_truth_table_false_count : booleanFalseCount acl_agreement_documents_signatory_address_truth_table = 4 := by decide
+
+def acl_agreement_documents_signatory_details_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [roleStated, nameStated, addressStated, hasEmail, emailStated] =>
+        acl_agreement_documents_signatory_details roleStated nameStated addressStated hasEmail emailStated
+    | _ => false)
+theorem acl_agreement_documents_signatory_details_truth_table_row_count : acl_agreement_documents_signatory_details_truth_table.length = 32 := by simp [acl_agreement_documents_signatory_details_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_signatory_details_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_agreement_documents_signatory_details_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_agreement_documents_signatory_details_truth_table_true_count : booleanTrueCount acl_agreement_documents_signatory_details_truth_table = 3 := by decide
+theorem acl_agreement_documents_signatory_details_truth_table_false_count : booleanFalseCount acl_agreement_documents_signatory_details_truth_table = 29 := by decide
+
+def acl_agreement_documents_signature_compliance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consumerSigned, supplierRepresentativeSigned, detailsCompliant] =>
+        acl_agreement_documents_signature_compliance consumerSigned supplierRepresentativeSigned detailsCompliant
+    | _ => false)
+theorem acl_agreement_documents_signature_compliance_truth_table_row_count : acl_agreement_documents_signature_compliance_truth_table.length = 8 := by simp [acl_agreement_documents_signature_compliance_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_signature_compliance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_documents_signature_compliance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_documents_signature_compliance_truth_table_true_count : booleanTrueCount acl_agreement_documents_signature_compliance_truth_table = 3 := by decide
+theorem acl_agreement_documents_signature_compliance_truth_table_false_count : booleanFalseCount acl_agreement_documents_signature_compliance_truth_table = 5 := by decide
+
+def acl_agreement_documents_offence_176_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierUnderAgreement, telephone, complies] =>
+        acl_agreement_documents_offence_176 supplierUnderAgreement telephone complies
+    | _ => false)
+theorem acl_agreement_documents_offence_176_truth_table_row_count : acl_agreement_documents_offence_176_truth_table.length = 8 := by simp [acl_agreement_documents_offence_176_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_offence_176_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_documents_offence_176_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_documents_offence_176_truth_table_true_count : booleanTrueCount acl_agreement_documents_offence_176_truth_table = 1 := by decide
+theorem acl_agreement_documents_offence_176_truth_table_false_count : booleanFalseCount acl_agreement_documents_offence_176_truth_table = 7 := by decide
+
+def acl_agreement_documents_corporate_176_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_documents_corporate_176 bodyCorporate
+    | _ => false)
+theorem acl_agreement_documents_corporate_176_truth_table_row_count : acl_agreement_documents_corporate_176_truth_table.length = 2 := by simp [acl_agreement_documents_corporate_176_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_corporate_176_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_documents_corporate_176_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_documents_corporate_176_truth_table_true_count : booleanTrueCount acl_agreement_documents_corporate_176_truth_table = 1 := by decide
+theorem acl_agreement_documents_corporate_176_truth_table_false_count : booleanFalseCount acl_agreement_documents_corporate_176_truth_table = 1 := by decide
+
+def acl_agreement_documents_individual_176_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_documents_individual_176 bodyCorporate
+    | _ => false)
+theorem acl_agreement_documents_individual_176_truth_table_row_count : acl_agreement_documents_individual_176_truth_table.length = 2 := by simp [acl_agreement_documents_individual_176_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_individual_176_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_documents_individual_176_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_documents_individual_176_truth_table_true_count : booleanTrueCount acl_agreement_documents_individual_176_truth_table = 1 := by decide
+theorem acl_agreement_documents_individual_176_truth_table_false_count : booleanFalseCount acl_agreement_documents_individual_176_truth_table = 1 := by decide
+
+def acl_agreement_documents_both_signed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consumerSigned, supplierSigned] =>
+        acl_agreement_documents_both_signed consumerSigned supplierSigned
+    | _ => false)
+theorem acl_agreement_documents_both_signed_truth_table_row_count : acl_agreement_documents_both_signed_truth_table.length = 4 := by simp [acl_agreement_documents_both_signed_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_both_signed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_agreement_documents_both_signed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_agreement_documents_both_signed_truth_table_true_count : booleanTrueCount acl_agreement_documents_both_signed_truth_table = 1 := by decide
+theorem acl_agreement_documents_both_signed_truth_table_false_count : booleanFalseCount acl_agreement_documents_both_signed_truth_table = 3 := by decide
+
+def acl_agreement_documents_offence_177_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [supplierUnderAgreement, unsignedAmendment] =>
+        acl_agreement_documents_offence_177 supplierUnderAgreement unsignedAmendment
+    | _ => false)
+theorem acl_agreement_documents_offence_177_truth_table_row_count : acl_agreement_documents_offence_177_truth_table.length = 4 := by simp [acl_agreement_documents_offence_177_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_offence_177_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_agreement_documents_offence_177_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_agreement_documents_offence_177_truth_table_true_count : booleanTrueCount acl_agreement_documents_offence_177_truth_table = 1 := by decide
+theorem acl_agreement_documents_offence_177_truth_table_false_count : booleanFalseCount acl_agreement_documents_offence_177_truth_table = 3 := by decide
+
+def acl_agreement_documents_corporate_177_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_documents_corporate_177 bodyCorporate
+    | _ => false)
+theorem acl_agreement_documents_corporate_177_truth_table_row_count : acl_agreement_documents_corporate_177_truth_table.length = 2 := by simp [acl_agreement_documents_corporate_177_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_corporate_177_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_documents_corporate_177_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_documents_corporate_177_truth_table_true_count : booleanTrueCount acl_agreement_documents_corporate_177_truth_table = 1 := by decide
+theorem acl_agreement_documents_corporate_177_truth_table_false_count : booleanFalseCount acl_agreement_documents_corporate_177_truth_table = 1 := by decide
+
+def acl_agreement_documents_individual_177_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_documents_individual_177 bodyCorporate
+    | _ => false)
+theorem acl_agreement_documents_individual_177_truth_table_row_count : acl_agreement_documents_individual_177_truth_table.length = 2 := by simp [acl_agreement_documents_individual_177_truth_table, booleanAssignments_length]
+theorem acl_agreement_documents_individual_177_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_documents_individual_177_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_documents_individual_177_truth_table_true_count : booleanTrueCount acl_agreement_documents_individual_177_truth_table = 1 := by decide
+theorem acl_agreement_documents_individual_177_truth_table_false_count : booleanFalseCount acl_agreement_documents_individual_177_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

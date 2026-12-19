@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "25506f2a0bb473831b09db0d1e16739d2f0d1071853529c12fbb2131e87a5683",
+  "scenarios_sha256": "478818f63613d7a25774d6c2e51466ba4705df2f7145ae77b1d6dd271f9d1ad7",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -35667,6 +35667,271 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "174",
           "sha256": "c6877a4ca67a5a2ee61db78bd45a299d3775f0d2d5b9e6cf81d2a83ca8ea863d"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-consideration",
+      "interpretation": "An ascertainable total must be stated.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_consideration",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "175",
+          "sha256": "87e9b1180df4480c70b23ddf64d8a01065ae716803dabdd72e7aae880de71d9a"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-calculation",
+      "interpretation": "An unascertainable total requires the calculation method.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_consideration",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "175",
+          "sha256": "87e9b1180df4480c70b23ddf64d8a01065ae716803dabdd72e7aae880de71d9a"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-abn",
+      "interpretation": "An ACN cannot replace a held but unstated ABN.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 10,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_identifier",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "175",
+          "sha256": "e9b5026dd16682b046bff3e3a7076f2ead6f2b2e1e2f19e44052b921e21c5a40"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-acn",
+      "interpretation": "An ACN must be stated when held without an ABN.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 10,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_identifier",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "175",
+          "sha256": "e9b5026dd16682b046bff3e3a7076f2ead6f2b2e1e2f19e44052b921e21c5a40"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-address",
+      "interpretation": "A residential address does not replace an invalid business address.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_address",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "175",
+          "sha256": "31dee904f0b3eddb173107046332f34b0ebea192926fd23659ca508f741821d5"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-email",
+      "interpretation": "A held email address must be stated.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 9,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_contacts",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "175",
+          "sha256": "ee5025d69ebf09315473ea3efe16c641a9ad185390393df2e19ac6fcfce2961b"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-front",
+      "interpretation": "The termination-right notice belongs on the front page.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_front_notice",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "175",
+          "sha256": "af2fbe4cd313d879107a9556910b355194941ae818b4d6ff78ce52b896812f4f"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-transparency",
+      "interpretation": "A document must be transparent to satisfy section 175.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_compliance",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "175",
+          "sha256": "bcc055ae2eb95b05b2138411455b55be95fd1908dfd44e9eb8d788ddd11ab538"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-signature",
+      "interpretation": "A representative signature requires the stated details.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_signature_compliance",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "176",
+          "sha256": "f629bf290cc00d6900df299a8fb131edd3000092d708fe87243ed6e1add6e5cb"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-amendment",
+      "interpretation": "Both parties must sign each amendment.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_both_signed",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "177",
+          "sha256": "7fbccfba6664247533b84c4834703f40c882c5bfa4364c83c505e78070a3384f"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-penalty-175",
+      "interpretation": "Corporate and non-corporate penalties are separate branches.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_corporate_175",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "175",
+          "sha256": "d28a1b6e66f6422a69ec223a58f5bcf9ea3ac5ce29bf0632290e88ffcf124a6a"
+        },
+        {
+          "id": "acl_agreement_documents_individual_175",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "175",
+          "sha256": "4f5d8265490dd19a178440e210ebc53470c99838ff969878120704ffbab526c0"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-penalty-176",
+      "interpretation": "Corporate and non-corporate penalties are separate branches.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_corporate_176",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "176",
+          "sha256": "021ba0584b4ece6542a886ad6945e7ed62f56e41b6d04a8162465057fc9d73e9"
+        },
+        {
+          "id": "acl_agreement_documents_individual_176",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "176",
+          "sha256": "389a81b2614388c52e65b61b7f5f0b1aaa13e1e5ef93990373c8e6c295ae7f03"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreement-documents-penalty-177",
+      "interpretation": "Corporate and non-corporate penalties are separate branches.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_documents_corporate_177",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "177",
+          "sha256": "684e08eaf696a0b6af8e36a68c7b36376f4be287c698e6cd4ea82198fa3af396"
+        },
+        {
+          "id": "acl_agreement_documents_individual_177",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "177",
+          "sha256": "aedb9d5067a723bd30f5b3c96e8c3ee07007c07ec45bc4c3a69ca1d1836fffaa"
         }
       ]
     }

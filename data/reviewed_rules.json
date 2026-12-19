@@ -233796,6 +233796,760 @@
       "excerpt_sha256": "fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_consideration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State total consideration if ascertainable when made, or the method of calculation otherwise.",
+      "boolean_inputs": [
+        "ascertainable",
+        "totalStated",
+        "calculationStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "ascertainable"
+              },
+              {
+                "var": "totalStated"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ascertainable"
+                }
+              },
+              {
+                "var": "calculationStated"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Set out all terms, the required consideration information and any postal or delivery charges.",
+      "boolean_inputs": [
+        "allTerms",
+        "consideration",
+        "chargesStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allTerms"
+          },
+          {
+            "var": "consideration"
+          },
+          {
+            "var": "chargesStated"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_front_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The front-page notice must conspicuously and prominently state the termination right and prescribed information and meet other prescribed requirements.",
+      "boolean_inputs": [
+        "frontPage",
+        "rightProminent",
+        "prescribedProminent",
+        "otherRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "frontPage"
+          },
+          {
+            "var": "rightProminent"
+          },
+          {
+            "var": "prescribedProminent"
+          },
+          {
+            "var": "otherRequirements"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_termination_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An accompanying notice must be usable for termination and meet prescribed requirements.",
+      "boolean_inputs": [
+        "accompanies",
+        "usable",
+        "prescribedCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accompanies"
+          },
+          {
+            "var": "usable"
+          },
+          {
+            "var": "prescribedCompliant"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_identifier",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State the ABN if held, or the ACN if there is no ABN and an ACN is held.",
+      "boolean_inputs": [
+        "hasABN",
+        "abnStated",
+        "hasACN",
+        "acnStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "hasABN"
+              },
+              {
+                "var": "abnStated"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "hasABN"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "hasACN"
+                    }
+                  },
+                  {
+                    "var": "acnStated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_address",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State the business address excluding a post box, or the residential address if there is no business address.",
+      "boolean_inputs": [
+        "hasBusinessAddress",
+        "businessNonPOBox",
+        "residentialStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "hasBusinessAddress"
+              },
+              {
+                "var": "businessNonPOBox"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "hasBusinessAddress"
+                }
+              },
+              {
+                "var": "residentialStated"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_contacts",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State the email address and fax number where held.",
+      "boolean_inputs": [
+        "hasEmail",
+        "emailStated",
+        "hasFax",
+        "faxStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasEmail"
+                }
+              },
+              {
+                "var": "emailStated"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasFax"
+                }
+              },
+              {
+                "var": "faxStated"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_supplier_details",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Supplier details must be set out conspicuously and prominently in full, including applicable identifiers and contact details.",
+      "boolean_inputs": [
+        "prominentFull",
+        "nameStated",
+        "identifier",
+        "address",
+        "contacts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prominentFull"
+          },
+          {
+            "var": "nameStated"
+          },
+          {
+            "var": "identifier"
+          },
+          {
+            "var": "address"
+          },
+          {
+            "var": "contacts"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_printing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The document is clearly printed or typewritten, with handwritten amendments permitted.",
+      "boolean_inputs": [
+        "clearlyPrinted",
+        "typewritten"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "clearlyPrinted"
+          },
+          {
+            "var": "typewritten"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_transparent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The document must be transparent under the document definition in section 2.",
+      "boolean_inputs": [
+        "documentTransparent"
+      ],
+      "formula": {
+        "var": "documentTransparent"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All six requirements apply to the agreement or, for telephone negotiation, the agreement document.",
+      "boolean_inputs": [
+        "terms",
+        "frontNotice",
+        "terminationNotice",
+        "supplierDetails",
+        "printing",
+        "transparent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terms"
+          },
+          {
+            "var": "frontNotice"
+          },
+          {
+            "var": "terminationNotice"
+          },
+          {
+            "var": "supplierDetails"
+          },
+          {
+            "var": "printing"
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_offence_175",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier under an unsolicited consumer agreement meets the screen if the applicable document fails the requirements.",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "complies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "not": {
+              "var": "complies"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_corporate_175",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_individual_175",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 175 Requirements for all unsolicited consumer agreements etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_signatory_address",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A signatory business address must not be a post box; use the residential address if no business address exists.",
+      "boolean_inputs": [
+        "hasBusinessAddress",
+        "businessNonPOBox",
+        "residentialStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "hasBusinessAddress"
+              },
+              {
+                "var": "businessNonPOBox"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "hasBusinessAddress"
+                }
+              },
+              {
+                "var": "residentialStated"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "176",
+      "provision_key": "v3:eb16eee6f5a9afd15b2351fa39028646b83e61da2bd68ef9c6ff7f6b19f100be",
+      "extractor_version": 5,
+      "excerpt_sha256": "91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_signatory_details",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person signing on the supplier behalf must be identified by role, name, address and any email address.",
+      "boolean_inputs": [
+        "roleStated",
+        "nameStated",
+        "addressStated",
+        "hasEmail",
+        "emailStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "roleStated"
+          },
+          {
+            "var": "nameStated"
+          },
+          {
+            "var": "addressStated"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasEmail"
+                }
+              },
+              {
+                "var": "emailStated"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "176",
+      "provision_key": "v3:eb16eee6f5a9afd15b2351fa39028646b83e61da2bd68ef9c6ff7f6b19f100be",
+      "extractor_version": 5,
+      "excerpt_sha256": "91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_signature_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The consumer must sign. If a representative signs for the supplier, the required details must be stated.",
+      "boolean_inputs": [
+        "consumerSigned",
+        "supplierRepresentativeSigned",
+        "detailsCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerSigned"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "supplierRepresentativeSigned"
+                }
+              },
+              {
+                "var": "detailsCompliant"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "176",
+      "provision_key": "v3:eb16eee6f5a9afd15b2351fa39028646b83e61da2bd68ef9c6ff7f6b19f100be",
+      "extractor_version": 5,
+      "excerpt_sha256": "91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_offence_176",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier meets the screen for a non-telephone agreement that fails the additional requirements.",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "telephone",
+        "complies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "not": {
+              "var": "telephone"
+            }
+          },
+          {
+            "not": {
+              "var": "complies"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "176",
+      "provision_key": "v3:eb16eee6f5a9afd15b2351fa39028646b83e61da2bd68ef9c6ff7f6b19f100be",
+      "extractor_version": 5,
+      "excerpt_sha256": "91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_corporate_176",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "176",
+      "provision_key": "v3:eb16eee6f5a9afd15b2351fa39028646b83e61da2bd68ef9c6ff7f6b19f100be",
+      "extractor_version": 5,
+      "excerpt_sha256": "91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_individual_176",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "176",
+      "provision_key": "v3:eb16eee6f5a9afd15b2351fa39028646b83e61da2bd68ef9c6ff7f6b19f100be",
+      "extractor_version": 5,
+      "excerpt_sha256": "91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 176 Additional requirements for unsolicited consumer agreements not negotiated by telephone / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_both_signed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each amendment requires signatures of both parties.",
+      "boolean_inputs": [
+        "consumerSigned",
+        "supplierSigned"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerSigned"
+          },
+          {
+            "var": "supplierSigned"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "177",
+      "provision_key": "v3:b57ede5e7a1a4ebeb9f582f631c813f26e493c7aa046d6d7789b92833360876c",
+      "extractor_version": 5,
+      "excerpt_sha256": "68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 177 Requirements for amendments of unsolicited consumer agreements / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_offence_177",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier meets the screen if any amendment lacks both parties signatures.",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "unsignedAmendment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "unsignedAmendment"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "177",
+      "provision_key": "v3:b57ede5e7a1a4ebeb9f582f631c813f26e493c7aa046d6d7789b92833360876c",
+      "extractor_version": 5,
+      "excerpt_sha256": "68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 177 Requirements for amendments of unsolicited consumer agreements / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_corporate_177",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "177",
+      "provision_key": "v3:b57ede5e7a1a4ebeb9f582f631c813f26e493c7aa046d6d7789b92833360876c",
+      "extractor_version": 5,
+      "excerpt_sha256": "68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 177 Requirements for amendments of unsolicited consumer agreements / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_documents_individual_177",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "177",
+      "provision_key": "v3:b57ede5e7a1a4ebeb9f582f631c813f26e493c7aa046d6d7789b92833360876c",
+      "extractor_version": 5,
+      "excerpt_sha256": "68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 177 Requirements for amendments of unsolicited consumer agreements / subsection (1)"
     }
   ]
 }

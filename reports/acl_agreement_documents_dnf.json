@@ -1,0 +1,147 @@
+{
+  "rules": [
+    {
+      "id": "acl_agreement_documents_identifier",
+      "rule_sha256": "e9b5026dd16682b046bff3e3a7076f2ead6f2b2e1e2f19e44052b921e21c5a40",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "inputs": [
+        "hasABN",
+        "abnStated",
+        "hasACN",
+        "acnStated"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "abnStated"
+              },
+              {
+                "var": "acnStated"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "hasABN"
+                }
+              },
+              {
+                "not": {
+                  "var": "hasACN"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "hasABN"
+              },
+              {
+                "var": "abnStated"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "hasABN"
+                }
+              },
+              {
+                "var": "acnStated"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 16
+    },
+    {
+      "id": "acl_agreement_documents_signature_compliance",
+      "rule_sha256": "f629bf290cc00d6900df299a8fb131edd3000092d708fe87243ed6e1add6e5cb",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "176",
+      "provision_key": "v3:eb16eee6f5a9afd15b2351fa39028646b83e61da2bd68ef9c6ff7f6b19f100be",
+      "inputs": [
+        "consumerSigned",
+        "supplierRepresentativeSigned",
+        "detailsCompliant"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "consumerSigned"
+              },
+              {
+                "var": "detailsCompliant"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "consumerSigned"
+              },
+              {
+                "not": {
+                  "var": "supplierRepresentativeSigned"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 8
+    },
+    {
+      "id": "acl_agreement_documents_compliance",
+      "rule_sha256": "bcc055ae2eb95b05b2138411455b55be95fd1908dfd44e9eb8d788ddd11ab538",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "175",
+      "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+      "inputs": [
+        "terms",
+        "frontNotice",
+        "terminationNotice",
+        "supplierDetails",
+        "printing",
+        "transparent"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "terms"
+          },
+          {
+            "var": "frontNotice"
+          },
+          {
+            "var": "terminationNotice"
+          },
+          {
+            "var": "supplierDetails"
+          },
+          {
+            "var": "printing"
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "assignments": 64
+    }
+  ],
+  "lean_sha256": "e805ed42e89b49a98e3c3c2741af37dc519cf030fe7a8c032f38e633edd4d2ea",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

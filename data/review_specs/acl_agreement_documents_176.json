@@ -1,0 +1,215 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "176",
+  "provision_key": "v3:eb16eee6f5a9afd15b2351fa39028646b83e61da2bd68ef9c6ff7f6b19f100be",
+  "provision_sha256": "91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "176": {
+      "start": 0,
+      "end": 981,
+      "sha256": "91088ee1fb49eea48408d633bfe0b3925d655b5d075e40f15f1d2b1d2be36f12"
+    },
+    "176(1)": {
+      "start": 92,
+      "end": 865,
+      "sha256": "018c3440739e89f79dbd623559b56ce365a14c4069a79ef604f7c97d4f1b25d4"
+    },
+    "176(1)(a)": {
+      "start": 271,
+      "end": 340,
+      "sha256": "c4ec4ccb12b9b9b0f88bb65e855a86a5e6f2b4531f9c9b22451beaeabfd9034b"
+    },
+    "176(1)(b)": {
+      "start": 341,
+      "end": 755,
+      "sha256": "7257f77bc9e9e0faa7e4c2b06ee3a829134b8c607ce809cd8baaea41b5107361"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_agreement_documents_signatory_address",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "hasBusinessAddress",
+        "businessNonPOBox",
+        "residentialStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "hasBusinessAddress"
+              },
+              {
+                "var": "businessNonPOBox"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "hasBusinessAddress"
+                }
+              },
+              {
+                "var": "residentialStated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A signatory business address must not be a post box; use the residential address if no business address exists.",
+      "passage_ids": [
+        "176(1)",
+        "176(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_signatory_details",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "roleStated",
+        "nameStated",
+        "addressStated",
+        "hasEmail",
+        "emailStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "roleStated"
+          },
+          {
+            "var": "nameStated"
+          },
+          {
+            "var": "addressStated"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasEmail"
+                }
+              },
+              {
+                "var": "emailStated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A person signing on the supplier behalf must be identified by role, name, address and any email address.",
+      "passage_ids": [
+        "176(1)",
+        "176(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_signature_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "consumerSigned",
+        "supplierRepresentativeSigned",
+        "detailsCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerSigned"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "supplierRepresentativeSigned"
+                }
+              },
+              {
+                "var": "detailsCompliant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The consumer must sign. If a representative signs for the supplier, the required details must be stated.",
+      "passage_ids": [
+        "176(1)",
+        "176(1)(a)",
+        "176(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_offence_176",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "telephone",
+        "complies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "not": {
+              "var": "telephone"
+            }
+          },
+          {
+            "not": {
+              "var": "complies"
+            }
+          }
+        ]
+      },
+      "review_note": "The supplier meets the screen for a non-telephone agreement that fails the additional requirements.",
+      "passage_ids": [
+        "176(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_corporate_176",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $50,000.",
+      "passage_ids": [
+        "176(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_individual_176",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "passage_ids": [
+        "176(1)"
+      ]
+    }
+  ]
+}

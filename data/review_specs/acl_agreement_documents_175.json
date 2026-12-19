@@ -1,0 +1,497 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "175",
+  "provision_key": "v3:f0d2bcdddfcd417dbd5dafd93b169e889d015a2d5d864552d7074827db317342",
+  "provision_sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "175": {
+      "start": 0,
+      "end": 2107,
+      "sha256": "1a2ed65d8631f6eeac8e51bc621b52ed59561738ba7ce822a1b922a19ae7ff38"
+    },
+    "175(1)": {
+      "start": 62,
+      "end": 2053,
+      "sha256": "c158dea4cc018056091983fbaeec6fe3b3a9e60b577c9780d005c750375c8817"
+    },
+    "175(1)(a)": {
+      "start": 279,
+      "end": 632,
+      "sha256": "ee8c4580bb5c42d42dccc2094a7ec244c6927cc97454216eec60f140bbf882ff"
+    },
+    "175(1)(b)": {
+      "start": 633,
+      "end": 1044,
+      "sha256": "9bd3e4a69ab864265534044c3e83eabb32da531607f8fe494398900124ea897a"
+    },
+    "175(1)(c)": {
+      "start": 1045,
+      "end": 1259,
+      "sha256": "fb33a67c79933bc65a7a1f9de66d78e3daf8597d774c22a5ffb42f990f6c412d"
+    },
+    "175(1)(d)": {
+      "start": 1260,
+      "end": 1779,
+      "sha256": "66271658386a5d165cdd97d0b75bfd191b0cb01005ac3b631af9821e71c802cc"
+    },
+    "175(1)(e)": {
+      "start": 1780,
+      "end": 1915,
+      "sha256": "d25e8357541f41f60972dec8bc575db5e754fc49beec121e9f9040fe2d606e0b"
+    },
+    "175(1)(f)": {
+      "start": 1916,
+      "end": 1943,
+      "sha256": "60f49e94ba1b6c8d2d0da09b437c931f1de1cfbe9ccf75d6daffe1491afb55b2"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_agreement_documents_consideration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ascertainable",
+        "totalStated",
+        "calculationStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "ascertainable"
+              },
+              {
+                "var": "totalStated"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ascertainable"
+                }
+              },
+              {
+                "var": "calculationStated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "State total consideration if ascertainable when made, or the method of calculation otherwise.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(a)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "allTerms",
+        "consideration",
+        "chargesStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allTerms"
+          },
+          {
+            "var": "consideration"
+          },
+          {
+            "var": "chargesStated"
+          }
+        ]
+      },
+      "review_note": "Set out all terms, the required consideration information and any postal or delivery charges.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(a)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_front_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "frontPage",
+        "rightProminent",
+        "prescribedProminent",
+        "otherRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "frontPage"
+          },
+          {
+            "var": "rightProminent"
+          },
+          {
+            "var": "prescribedProminent"
+          },
+          {
+            "var": "otherRequirements"
+          }
+        ]
+      },
+      "review_note": "The front-page notice must conspicuously and prominently state the termination right and prescribed information and meet other prescribed requirements.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_termination_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "accompanies",
+        "usable",
+        "prescribedCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accompanies"
+          },
+          {
+            "var": "usable"
+          },
+          {
+            "var": "prescribedCompliant"
+          }
+        ]
+      },
+      "review_note": "An accompanying notice must be usable for termination and meet prescribed requirements.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(c)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_identifier",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "hasABN",
+        "abnStated",
+        "hasACN",
+        "acnStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "hasABN"
+              },
+              {
+                "var": "abnStated"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "hasABN"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "hasACN"
+                    }
+                  },
+                  {
+                    "var": "acnStated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "State the ABN if held, or the ACN if there is no ABN and an ACN is held.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(d)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_address",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "hasBusinessAddress",
+        "businessNonPOBox",
+        "residentialStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "hasBusinessAddress"
+              },
+              {
+                "var": "businessNonPOBox"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "hasBusinessAddress"
+                }
+              },
+              {
+                "var": "residentialStated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "State the business address excluding a post box, or the residential address if there is no business address.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(d)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_contacts",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "hasEmail",
+        "emailStated",
+        "hasFax",
+        "faxStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasEmail"
+                }
+              },
+              {
+                "var": "emailStated"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "hasFax"
+                }
+              },
+              {
+                "var": "faxStated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "State the email address and fax number where held.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(d)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_supplier_details",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "prominentFull",
+        "nameStated",
+        "identifier",
+        "address",
+        "contacts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prominentFull"
+          },
+          {
+            "var": "nameStated"
+          },
+          {
+            "var": "identifier"
+          },
+          {
+            "var": "address"
+          },
+          {
+            "var": "contacts"
+          }
+        ]
+      },
+      "review_note": "Supplier details must be set out conspicuously and prominently in full, including applicable identifiers and contact details.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(d)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_printing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "clearlyPrinted",
+        "typewritten"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "clearlyPrinted"
+          },
+          {
+            "var": "typewritten"
+          }
+        ]
+      },
+      "review_note": "The document is clearly printed or typewritten, with handwritten amendments permitted.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(e)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_transparent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "documentTransparent"
+      ],
+      "formula": {
+        "var": "documentTransparent"
+      },
+      "review_note": "The document must be transparent under the document definition in section 2.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(f)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "terms",
+        "frontNotice",
+        "terminationNotice",
+        "supplierDetails",
+        "printing",
+        "transparent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terms"
+          },
+          {
+            "var": "frontNotice"
+          },
+          {
+            "var": "terminationNotice"
+          },
+          {
+            "var": "supplierDetails"
+          },
+          {
+            "var": "printing"
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "review_note": "All six requirements apply to the agreement or, for telephone negotiation, the agreement document.",
+      "passage_ids": [
+        "175(1)",
+        "175(1)(a)",
+        "175(1)(b)",
+        "175(1)(c)",
+        "175(1)(d)",
+        "175(1)(e)",
+        "175(1)(f)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_offence_175",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "complies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "not": {
+              "var": "complies"
+            }
+          }
+        ]
+      },
+      "review_note": "The supplier under an unsolicited consumer agreement meets the screen if the applicable document fails the requirements.",
+      "passage_ids": [
+        "175(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_corporate_175",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $50,000.",
+      "passage_ids": [
+        "175(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_individual_175",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "passage_ids": [
+        "175(1)"
+      ]
+    }
+  ]
+}

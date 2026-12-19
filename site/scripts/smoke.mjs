@@ -633,6 +633,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem recontactBoundary');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem recontactBoundary/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  await page.locator('.supplementary-models .text-link').filter({ hasText: /^Documents →$/ }).click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer agreement documents/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem abnTakesPriority');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem abnTakesPriority/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

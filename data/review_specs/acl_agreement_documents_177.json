@@ -1,0 +1,102 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "177",
+  "provision_key": "v3:b57ede5e7a1a4ebeb9f582f631c813f26e493c7aa046d6d7789b92833360876c",
+  "provision_sha256": "68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "177": {
+      "start": 0,
+      "end": 390,
+      "sha256": "68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab"
+    },
+    "177(1)": {
+      "start": 67,
+      "end": 336,
+      "sha256": "c9cb1b9aa0d3895245586083a906aefdb033011457123b9d724a95a2c36b7289"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_agreement_documents_both_signed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "consumerSigned",
+        "supplierSigned"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerSigned"
+          },
+          {
+            "var": "supplierSigned"
+          }
+        ]
+      },
+      "review_note": "Each amendment requires signatures of both parties.",
+      "passage_ids": [
+        "177(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_offence_177",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "unsignedAmendment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "unsignedAmendment"
+          }
+        ]
+      },
+      "review_note": "The supplier meets the screen if any amendment lacks both parties signatures.",
+      "passage_ids": [
+        "177(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_corporate_177",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $50,000.",
+      "passage_ids": [
+        "177(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_documents_individual_177",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "passage_ids": [
+        "177(1)"
+      ]
+    }
+  ]
+}

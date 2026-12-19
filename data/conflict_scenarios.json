@@ -58528,6 +58528,480 @@
       },
       "expect": "disjoint",
       "interpretation": "Corporate and non-corporate penalties are separate branches."
+    },
+    {
+      "id": "acl-agreement-documents-consideration",
+      "variables": [
+        "ascertainable",
+        "total",
+        "calculation"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_consideration",
+          "inputs": {
+            "ascertainable": {
+              "var": "ascertainable"
+            },
+            "totalStated": {
+              "var": "total"
+            },
+            "calculationStated": {
+              "var": "calculation"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "ascertainable"
+          },
+          {
+            "not": {
+              "var": "total"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An ascertainable total must be stated."
+    },
+    {
+      "id": "acl-agreement-documents-calculation",
+      "variables": [
+        "ascertainable",
+        "total",
+        "calculation"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_consideration",
+          "inputs": {
+            "ascertainable": {
+              "var": "ascertainable"
+            },
+            "totalStated": {
+              "var": "total"
+            },
+            "calculationStated": {
+              "var": "calculation"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "ascertainable"
+            }
+          },
+          {
+            "not": {
+              "var": "calculation"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An unascertainable total requires the calculation method."
+    },
+    {
+      "id": "acl-agreement-documents-abn",
+      "variables": [
+        "abn",
+        "stated",
+        "acn",
+        "acnStated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_identifier",
+          "inputs": {
+            "hasABN": {
+              "var": "abn"
+            },
+            "abnStated": {
+              "var": "stated"
+            },
+            "hasACN": {
+              "var": "acn"
+            },
+            "acnStated": {
+              "var": "acnStated"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "abn"
+          },
+          {
+            "not": {
+              "var": "stated"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An ACN cannot replace a held but unstated ABN."
+    },
+    {
+      "id": "acl-agreement-documents-acn",
+      "variables": [
+        "abn",
+        "stated",
+        "acn",
+        "acnStated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_identifier",
+          "inputs": {
+            "hasABN": {
+              "var": "abn"
+            },
+            "abnStated": {
+              "var": "stated"
+            },
+            "hasACN": {
+              "var": "acn"
+            },
+            "acnStated": {
+              "var": "acnStated"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "abn"
+            }
+          },
+          {
+            "var": "acn"
+          },
+          {
+            "not": {
+              "var": "acnStated"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An ACN must be stated when held without an ABN."
+    },
+    {
+      "id": "acl-agreement-documents-address",
+      "variables": [
+        "business",
+        "valid",
+        "residential"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_address",
+          "inputs": {
+            "hasBusinessAddress": {
+              "var": "business"
+            },
+            "businessNonPOBox": {
+              "var": "valid"
+            },
+            "residentialStated": {
+              "var": "residential"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "business"
+          },
+          {
+            "not": {
+              "var": "valid"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A residential address does not replace an invalid business address."
+    },
+    {
+      "id": "acl-agreement-documents-email",
+      "variables": [
+        "email",
+        "stated",
+        "fax",
+        "faxStated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_contacts",
+          "inputs": {
+            "hasEmail": {
+              "var": "email"
+            },
+            "emailStated": {
+              "var": "stated"
+            },
+            "hasFax": {
+              "var": "fax"
+            },
+            "faxStated": {
+              "var": "faxStated"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "email"
+          },
+          {
+            "not": {
+              "var": "stated"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A held email address must be stated."
+    },
+    {
+      "id": "acl-agreement-documents-front",
+      "variables": [
+        "front",
+        "right",
+        "prescribed",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_front_notice",
+          "inputs": {
+            "frontPage": {
+              "var": "front"
+            },
+            "rightProminent": {
+              "var": "right"
+            },
+            "prescribedProminent": {
+              "var": "prescribed"
+            },
+            "otherRequirements": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "front"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The termination-right notice belongs on the front page."
+    },
+    {
+      "id": "acl-agreement-documents-transparency",
+      "variables": [
+        "terms",
+        "front",
+        "notice",
+        "details",
+        "print",
+        "transparent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_compliance",
+          "inputs": {
+            "terms": {
+              "var": "terms"
+            },
+            "frontNotice": {
+              "var": "front"
+            },
+            "terminationNotice": {
+              "var": "notice"
+            },
+            "supplierDetails": {
+              "var": "details"
+            },
+            "printing": {
+              "var": "print"
+            },
+            "transparent": {
+              "var": "transparent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "transparent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A document must be transparent to satisfy section 175."
+    },
+    {
+      "id": "acl-agreement-documents-signature",
+      "variables": [
+        "consumer",
+        "rep",
+        "details"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_signature_compliance",
+          "inputs": {
+            "consumerSigned": {
+              "var": "consumer"
+            },
+            "supplierRepresentativeSigned": {
+              "var": "rep"
+            },
+            "detailsCompliant": {
+              "var": "details"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "rep"
+          },
+          {
+            "not": {
+              "var": "details"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A representative signature requires the stated details."
+    },
+    {
+      "id": "acl-agreement-documents-amendment",
+      "variables": [
+        "consumer",
+        "supplier"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_both_signed",
+          "inputs": {
+            "consumerSigned": {
+              "var": "consumer"
+            },
+            "supplierSigned": {
+              "var": "supplier"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "consumer"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Both parties must sign each amendment."
+    },
+    {
+      "id": "acl-agreement-documents-penalty-175",
+      "variables": [
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_corporate_175",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_agreement_documents_individual_175",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalties are separate branches."
+    },
+    {
+      "id": "acl-agreement-documents-penalty-176",
+      "variables": [
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_corporate_176",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_agreement_documents_individual_176",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalties are separate branches."
+    },
+    {
+      "id": "acl-agreement-documents-penalty-177",
+      "variables": [
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_documents_corporate_177",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_agreement_documents_individual_177",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalties are separate branches."
     }
   ]
 }

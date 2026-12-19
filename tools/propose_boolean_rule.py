@@ -106,7 +106,11 @@ def focused_span(text: str, focus: str) -> tuple[int, int]:
     # Roman numerals without additional structural evidence.
     if match[2] in {"i", "v", "x"} or chr(ord(match[2]) + 1) in {"i", "v", "x"}:
         raise ValueError(f"paragraph {focus} has an ambiguous Roman numeral boundary")
-    paragraphs = list(re.finditer(r"^\(([a-z])\) ", text[start:end], re.MULTILINE))
+    # Penalty paragraphs can restart at (a) within a numbered subsection.
+    # Exclude that block when resolving the operative paragraphs.
+    penalty = re.search(r"^Penalty(?:[ \t]*:|[ \t]*$)", text[start:end], re.MULTILINE)
+    paragraph_end = start + penalty.start() if penalty else end
+    paragraphs = list(re.finditer(r"^\(([a-z])\) ", text[start:paragraph_end], re.MULTILINE))
     selected = [p for p in paragraphs if p[1] == match[2]]
     if len(selected) != 1:
         raise ValueError(f"paragraph {focus} is not unique")
@@ -122,7 +126,7 @@ def focused_span(text: str, focus: str) -> tuple[int, int]:
     next_matches = [p for p in later if p[1] == next_letter]
     if len(next_matches) > 1 or (later and not next_matches):
         raise ValueError(f"paragraph boundary after {focus} is ambiguous")
-    return start + paragraph.start(), start + next_matches[0].start() if next_matches else end
+    return start + paragraph.start(), start + next_matches[0].start() if next_matches else paragraph_end
 
 
 def source_focused_span(text: str, focus: str, source: dict, provision: dict,

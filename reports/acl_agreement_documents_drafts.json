@@ -1,0 +1,422 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "175_1a": {
+        "task": "Evaluate consideration disclosure. Name consideration.",
+        "inputs": [
+          "ascertainable",
+          "total_stated",
+          "calculation_stated"
+        ]
+      },
+      "175_1d": {
+        "task": "Evaluate the supplier identifier requirement. Name identifier.",
+        "inputs": [
+          "has_abn",
+          "abn_stated",
+          "has_acn",
+          "acn_stated"
+        ]
+      },
+      "176_1": {
+        "task": "Evaluate signature compliance. Name signature_compliance.",
+        "inputs": [
+          "consumer_signed",
+          "representative_signed",
+          "details_compliant"
+        ]
+      },
+      "177_1": {
+        "task": "Evaluate the amendment offence. Name offence_177.",
+        "inputs": [
+          "supplier_under_agreement",
+          "unsigned_amendment"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "175_1a": {
+      "binding": {
+        "section": "175",
+        "focus": "1(a)",
+        "start": 279,
+        "end": 633,
+        "sha256": "3155e87b07c7c1df5a1404ff1c609a49319a541c437dbc511871649de81ed5d5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2613.21,
+            "prompt_sha256": "278455de3ddb5d9fe9a8debf6ce439c342c68136a031e9347b5ac751bb81d404",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 375,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 214,
+            "load_duration_ns": 139461979,
+            "input_vocabulary": [
+              "ascertainable",
+              "total_stated",
+              "calculation_stated"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "consideration",
+        "meaning": "the total consideration to be paid or provided by the consumer under the agreement is stated or the method to calculate it is stated when it is not ascertainable",
+        "inputs": [
+          "total_stated",
+          "calculation_stated",
+          "ascertainable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "total_stated",
+              "value": true
+            },
+            {
+              "input": "ascertainable",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "calculation_stated",
+              "value": true
+            },
+            {
+              "input": "ascertainable",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "whether the total consideration is ascertainable is not explicitly defined in the source",
+          "the phrase 'in full' may imply additional requirements not modeled",
+          "the term 'agreement' is not defined in the source"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "total_stated"
+              },
+              {
+                "var": "ascertainable"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "calculation_stated"
+              },
+              {
+                "not": {
+                  "var": "ascertainable"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 71,
+        "end": 353,
+        "sha256": "55e4e98c91209977c046ca4355206c1db35c0c0a8daba3bd11ad4f680b009905",
+        "truth_table_rows": 8,
+        "true_rows": 4,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_consideration (arg_total_stated arg_calculation_stated arg_ascertainable : Bool) : Bool :=\n  ((arg_total_stated && arg_ascertainable) || (arg_calculation_stated && (!arg_ascertainable)))\ntheorem candidate_consideration_has_true_case : candidate_consideration false true false = true := by decide\ntheorem candidate_consideration_has_false_case : candidate_consideration false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "175_1d": {
+      "binding": {
+        "section": "175",
+        "focus": "1(d)",
+        "start": 1260,
+        "end": 1780,
+        "sha256": "7d69d11da4bdef666da888f2edd5f80e6258dc942bddd3e60ee5845b58352b26"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2451.88,
+            "prompt_sha256": "79f899c515d64365821a9f1f1011906f32b4a603649e8376e854ff18a74397a4",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 452,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 135293332,
+            "input_vocabulary": [
+              "has_abn",
+              "abn_stated",
+              "has_acn",
+              "acn_stated"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "supplier_identifier_required",
+        "meaning": "the supplier must provide their identifier as required by subsection 1(d) of section 175",
+        "inputs": [
+          "has_abn",
+          "abn_stated",
+          "has_acn",
+          "acn_stated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "has_abn",
+              "value": true
+            },
+            {
+              "input": "abn_stated",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "has_acn",
+              "value": true
+            },
+            {
+              "input": "acn_stated",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the requirement to provide business address or email/fax",
+          "does not model the condition for providing ACN when ABN is not present"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "has_abn"
+              },
+              {
+                "var": "abn_stated"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "has_acn"
+              },
+              {
+                "var": "acn_stated"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 143,
+        "sha256": "ec385cb879e1487fd273ee11d94cecdffe553d721212d87e14d742680669105f",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_supplier_identifier_required (arg_has_abn arg_abn_stated arg_has_acn arg_acn_stated : Bool) : Bool :=\n  ((arg_has_abn && arg_abn_stated) || (arg_has_acn && arg_acn_stated))\ntheorem candidate_supplier_identifier_required_has_true_case : candidate_supplier_identifier_required false false true true = true := by decide\ntheorem candidate_supplier_identifier_required_has_false_case : candidate_supplier_identifier_required false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "176_1": {
+      "binding": {
+        "section": "176",
+        "focus": "1",
+        "start": 92,
+        "end": 866,
+        "sha256": "18ccfbdcf8b5018da51295bb0acbab38a30986b421161ca366023955ce72fdf2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1961.2,
+            "prompt_sha256": "c805af2247c905e55fe7247483606329d7ed398e2b1065839389e44f49abbb27",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 501,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 129781588,
+            "input_vocabulary": [
+              "consumer_signed",
+              "representative_signed",
+              "details_compliant"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "signature_compliance",
+        "meaning": "true means the agreement is signed by the consumer or by a representative with full details as required",
+        "inputs": [
+          "consumer_signed",
+          "representative_signed",
+          "details_compliant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consumer_signed",
+              "value": true
+            },
+            {
+              "input": "representative_signed",
+              "value": true
+            },
+            {
+              "input": "details_compliant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the requirement for the agreement to be unsolicited",
+          "does not model the requirement for the agreement to be negotiated without telephone",
+          "does not model the penalty structure"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consumer_signed"
+          },
+          {
+            "var": "representative_signed"
+          },
+          {
+            "var": "details_compliant"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 419,
+        "sha256": "e5226b6a56205e12128767030f22f7ff0b2ae9cea0aaf26526cc48f595646363",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_signature_compliance (arg_consumer_signed arg_representative_signed arg_details_compliant : Bool) : Bool :=\n  (arg_consumer_signed && arg_representative_signed && arg_details_compliant)\ntheorem candidate_signature_compliance_has_true_case : candidate_signature_compliance true true true = true := by decide\ntheorem candidate_signature_compliance_has_false_case : candidate_signature_compliance false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "177_1": {
+      "binding": {
+        "section": "177",
+        "focus": "1",
+        "start": 67,
+        "end": 337,
+        "sha256": "4941f932cb4ffe0a5c66b6cf1292cad049e2d65fb0c74ad78d537d8fba9d606a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2460.01,
+            "prompt_sha256": "217e8de9a01a8a020c136da8fe60fb9e4ecf17b8d4031d622d877a2dc9a92e22",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 373,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 133635120,
+            "input_vocabulary": [
+              "supplier_under_agreement",
+              "unsigned_amendment"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "offence_177",
+        "meaning": "true means the supplier under an unsolicited consumer agreement has not signed an amendment with the other party",
+        "inputs": [
+          "supplier_under_agreement",
+          "unsigned_amendment"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supplier_under_agreement",
+              "value": true
+            },
+            {
+              "input": "unsigned_amendment",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the subsection does not specify the nature of the amendment",
+          "the subsection does not specify the consequences beyond the penalty",
+          "the subsection does not specify the definition of 'amendment'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_under_agreement"
+          },
+          {
+            "var": "unsigned_amendment"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 159,
+        "sha256": "686e3b9fb79fce262d6919e29658a30f44b9460f0ed329b7f05552ea00bfd01c",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_offence_177 (arg_supplier_under_agreement arg_unsigned_amendment : Bool) : Bool :=\n  (arg_supplier_under_agreement && arg_unsigned_amendment)\ntheorem candidate_offence_177_has_true_case : candidate_offence_177 true true = true := by decide\ntheorem candidate_offence_177_has_false_case : candidate_offence_177 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

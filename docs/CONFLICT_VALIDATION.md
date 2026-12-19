@@ -38,11 +38,14 @@ the legislation is free of conflicts. Reproduce after building Lean with
 
 ## Northern Territory evidence
 
-The [NT Evidence Act report](../reports/nt_evidence_checks.json) records 386
+The [NT Evidence Act report](../reports/nt_evidence_checks.json) records 418
 finite comparisons. Its 256 combined admission cases distinguish an available
 discretion from a decision to refuse and from mandatory bars under sections
 137 and 138(1). Lean proves that either modeled mandatory bar excludes the
-selected admission conditions. Sections 59–62 add checks for hearsay,
+selected admission conditions. Sections 57–58 distinguish conditional
+relevance findings, use of act evidence for a common-purpose finding, and
+reasonable inferences from documents or things. These permissions do not
+establish that a finding is true. Sections 59–62 add checks for hearsay,
 non-hearsay-purpose exceptions, competency limits and personal knowledge.
 The selected interactions include 32 combinations of sections 59 and 60 and
 32 combinations of sections 60 and 61. Sections 140–142 use separately supplied

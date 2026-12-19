@@ -1,10 +1,14 @@
 {
-  "model_sha256": "83fdef99f165d5643244ff2d68fe0e679a7ce9fb0b7d7e9561e5c041a869e3bf",
-  "pins_sha256": "ac0b68ad28e691f1ab6909a00a97f4e33c7f81be33112ada7c0424b20bf5ba0a",
-  "cases_sha256": "3fe3bbb9a2c9d84a9d0ef7fa41d28f3b73a242624ad326758255f5650b2bbf61",
+  "model_sha256": "7722aaed8d1726d52db5fd60987e03575ef2e77138e612602fe9c4ecd1b9ca39",
+  "pins_sha256": "ae3231406f668f7af4466c9db48fd5c48fdb416609c84e05d7648948f195aa7d",
+  "cases_sha256": "8500eaf3da69a314cce46f9a670b469a01af1b9a92d76eb991a8866336828440",
   "counts": {
     "default_admission": 4,
     "admissibility_proof": 4,
+    "provisional_relevance_57": 16,
+    "common_purpose_57": 4,
+    "examination_58": 4,
+    "inference_58": 8,
     "hearsay_59": 8,
     "non_hearsay_purpose_60": 8,
     "competency_61": 8,
@@ -20,6 +24,6 @@
     "proof_standards": 6,
     "selected_admission_interactions": 256
   },
-  "total": 386,
+  "total": 418,
   "limits": "Finite comparisons use supplied relevance, balancing and discretionary decisions. Other admissibility routes and exclusions remain external."
 }

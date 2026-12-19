@@ -13,6 +13,7 @@ KEY = "nt-evidence-national-uniform-legislation-act-2011"
 MANIFEST = ROOT / "data/manifest_northern_territory.json"
 PINS = ROOT / "data/nt_evidence_source.json"
 HEADINGS = {"55": "Relevant evidence", "56": "Relevant evidence to be admissible",
+            "57": "Provisional relevance", "58": "Inferences as to relevance",
             "59": "The hearsay rule – exclusion of hearsay evidence",
             "60": "Exception – evidence relevant for a non-hearsay purpose",
             "61": "Exceptions to the hearsay rule dependant on competency",

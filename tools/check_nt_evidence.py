@@ -28,12 +28,23 @@ def cases():
                   "prosecutionProved, defendantCaseProved, admissibilityFactsProved, "
                   "excludedUnder59, section60Disapplies, section61BarsPartUse, competencePresumedUnder61, "
                   "personalKnowledgeUnder62, personalKnowledgeFor66A, section60FactUseUnder61, "
-                  "hearsayObstacleAfter60]")
+                  "hearsayObstacleAfter60, mayFindRelevantUnder57, mayUseActEvidenceUnder57, "
+                  "mayExamineUnder58, mayInferFromItemUnder58]")
         lines.append(f"example : {'' if expected else '¬ '}({expression}) := {tactic}")
     for relevant, otherwise in product((False, True), repeat=2):
         add("default_admission", f"admissibleUnder56 {b(relevant)} {b(otherwise)}", relevant and not otherwise)
         add("admissibility_proof", f"admissibilityFactsProved {b(otherwise)} {b(relevant)}",
             not otherwise and relevant)
+    for party, depends, now, later in product((False, True), repeat=4):
+        expression = f"mayFindRelevantUnder57 {b(party)} {b(depends)} {b(now)} {b(later)}"
+        add("provisional_relevance_57", expression, party and depends and (now or later))
+    for act, depends in product((False, True), repeat=2):
+        add("common_purpose_57", f"mayUseActEvidenceUnder57 {b(act)} {b(depends)}", act and depends)
+    for item, question in product((False, True), repeat=2):
+        add("examination_58", f"mayExamineUnder58 {b(item)} {b(question)}", item and question)
+    for item, question, reasonable in product((False, True), repeat=3):
+        expression = f"mayInferFromItemUnder58 {b(item)} {b(question)} {b(reasonable)}"
+        add("inference_58", expression, item and question and reasonable)
     for previous, assertion, regulated in product((False, True), repeat=3):
         add("hearsay_59", f"excludedUnder59 {b(previous)} {b(assertion)} {b(regulated)}",
             previous and assertion and not regulated)

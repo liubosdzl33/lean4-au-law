@@ -1,5 +1,5 @@
 /-! Northern Territory Evidence (National Uniform Legislation) Act 2011,
-REPE033, as in force at 1 July 2026. Sections 55, 56, 59–62, 135–138 and 140–142.
+REPE033, as in force at 1 July 2026. Sections 55–62, 135–138 and 140–142.
 Source SHA-256 838c9119f357c46d3140e10b1756d7d240a81a1cfc2b11a3054ba07617725383.
 Judicial findings, balancing and other statutory exceptions are supplied.
 Section 138 is represented only by subsection (1), with its factual and
@@ -14,6 +14,29 @@ def relevant (couldRationallyAffectProbabilityOfFactInIssue : Prop) : Prop :=
 An alternative route under another provision is outside this predicate. -/
 def admissibleUnder56 (isRelevant otherwiseProvidedByAct : Prop) : Prop :=
   isRelevant ∧ ¬ otherwiseProvidedByAct
+
+/-- Section 57(1) permits a finding of relevance where it depends on another
+finding reasonably open now, or subject to later evidence making it open.
+The latter input includes the condition attached to the finding. -/
+def mayFindRelevantUnder57 (partyAdduced dependsOnOtherFinding reasonablyOpenNow
+    subjectToLaterEvidenceMakingOpen : Prop) : Prop :=
+  partyAdduced ∧ dependsOnOtherFinding ∧ (reasonablyOpenNow ∨ subjectToLaterEvidenceMakingOpen)
+
+/-- Section 57(2) permits use of the act evidence itself when relevance depends
+on a finding that the actor and another person had or acted in furtherance
+of a common purpose. The finding need not have been made. -/
+def mayUseActEvidenceUnder57 (evidenceOfAct relevanceDependsOnCommonPurpose : Prop) : Prop :=
+  evidenceOfAct ∧ relevanceDependsOnCommonPurpose
+
+/-- Section 58(1) permits examining a document or thing when its relevance is
+in question. -/
+def mayExamineUnder58 (documentOrThing relevanceQuestion : Prop) : Prop :=
+  documentOrThing ∧ relevanceQuestion
+
+/-- A reasonable inference from that document or thing may concern its
+authenticity or identity. Section 58(2) preserves other proper sources. -/
+def mayInferFromItemUnder58 (documentOrThing relevanceQuestion reasonableInferenceFromItem : Prop) : Prop :=
+  mayExamineUnder58 documentOrThing relevanceQuestion ∧ reasonableInferenceFromItem
 
 /- Section 59(1) concerns proof of an intended asserted fact. The extent of
 the evidentiary effect under regulations for a qualifying certificate or
@@ -125,5 +148,15 @@ theorem regulatedDocumentOutsideSection59 (previous asserted : Prop) :
 theorem section60RemovesSection59Obstacle (previous asserted regulated otherPurpose criminal : Prop)
     (h : section60Disapplies previous otherPurpose criminal) :
     ¬ hearsayObstacleAfter60 previous asserted regulated otherPurpose criminal := fun x => x.2 h
+
+theorem provisionalFindingCanBeConditional (later : Prop) (h : later) :
+    mayFindRelevantUnder57 True True False later := ⟨True.intro, True.intro, Or.inr h⟩
+
+theorem inferenceRequiresReasonableness (item question : Prop) :
+    ¬ mayInferFromItemUnder58 item question False := fun h => h.2
+
+theorem permissionAloneDoesNotEstablishAdmission (otherwise : Prop) :
+    mayFindRelevantUnder57 True True False True ∧ ¬ admissibleUnder56 False otherwise := by
+  exact ⟨⟨True.intro, True.intro, Or.inr True.intro⟩, fun h => h.1⟩
 
 end LeanAuLaw.NorthernTerritory.EvidenceAct2011

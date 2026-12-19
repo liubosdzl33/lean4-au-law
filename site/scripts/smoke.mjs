@@ -503,9 +503,16 @@ try {
   await page.getByRole('button', { name: 'Use light theme' }).click();
   await page.goto(base + '#/benchmarks');
   await page.getByRole('heading', { name: 'Model benchmarks' }).waitFor();
+  await page.getByRole('heading', { name: 'Qwen · Strata' }).waitFor();
+  await page.getByRole('heading', { name: 'Qwen3 8B · Ollama' }).waitFor();
   await page.getByRole('button', { name: 'JSON', exact: true }).click();
   assert.equal(await page.getByRole('button', { name: 'JSON', exact: true }).getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('tbody tr').count(), 14);
+  await page.goto(base + '#/laws/' + encodeURIComponent('income-tax-assessment-act-1997:C2026C00471'));
+  await page.getByRole('heading', { name: 'Lean draft bundle' }).waitFor();
+  assert.match(await page.getByRole('link', { name: 'Browse drafts' }).getAttribute('href'),
+    /income-tax-assessment-act-1997-C2026C00471-truth-table/);
+  assert.match(await page.getByRole('link', { name: 'Bundle manifest' }).getAttribute('href'), /manifest\.json$/);
   await page.goto(base + '#/coverage');
   await page.getByRole('link', { name: 'Reviews' }).click();
   await page.getByRole('heading', { name: 'Draft review index' }).waitFor();

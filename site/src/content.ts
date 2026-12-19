@@ -5,6 +5,9 @@ import comparison from '../../reports/luna_local_comparison.json';
 import manifest from '../../data/manifest_reviewed_rules.json';
 import supplementaryModels from './supplementary-models.json';
 import laws from '../../data/law_index.json';
+import primaryBundles from '../../reports/truth_table_bundle_index.json';
+import additionalBundles from '../../reports/additional_truth_table_index.json';
+import matched from '../../reports/matched_ollama_luna_comparison.json';
 
 export type Doc = (typeof documents)[number];
 export const docs = documents;
@@ -13,6 +16,12 @@ export const docByPath = new Map(docs.map(d => [d.path, d]));
 export const repo = 'https://github.com/liubosdzl33/lean4-au-law';
 export const sourceTitles = new Map(manifest.sources.map(s => [s.key, s.title]));
 export { gap, matrix, comparison };
+export { matched };
+
+export function draftBundle(key: string, version: string) {
+  return [...primaryBundles.bundles, ...additionalBundles.bundles]
+    .find(bundle => bundle.source === key && bundle.version === version);
+}
 
 export function asset(path: string): string {
   return new URL(path, document.baseURI).href;

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { asset, comparison, docById, docHref, docs, gap, matrix, repo, searchDocs, searchLaws, sourceHref, sourceTitles, type Doc } from './content';
+import { asset, comparison, docById, docHref, docs, gap, matched, matrix, repo, searchDocs, searchLaws, sourceHref, sourceTitles, type Doc } from './content';
 import example from './generated-walkthrough.json';
 import './vendor/law-firm-bootstrap.css';
 import './vendor/law-firm-layout.css';
@@ -513,20 +513,22 @@ function Benchmarks() {
   const [sort, setSort] = useState<'model' | 'valid_json' | 'elapsed_ms'>('elapsed_ms');
   const sorted = [...matrix.results].sort((a, b) => sort === 'model' ? a.model.localeCompare(b.model) :
     sort === 'valid_json' ? b.valid_json - a.valid_json : a.elapsed_ms.sum - b.elapsed_ms.sum);
-  const q = comparison.totals.qwen3_8b;
-  const l = comparison.totals.luna_cli;
+  const q = matched.totals.ollama;
+  const s = matched.totals.strata;
+  const l = matched.totals.luna;
   return <div className="page-width feature-page">
     <div className="eyebrow"><span className="pixel-dot"/> METHODS & EVIDENCE</div><h1>Model benchmarks</h1>
     <p className="page-lead">Measured runs on ten pinned Commonwealth source excerpts. Compare the recorded usage and timing, then inspect the underlying evidence.</p>
-    <div className="bench-cards">
-      {[{ name: 'Qwen3 8B · local', ms: q.elapsed_ms, input: q.prompt_tokens, output: q.generated_tokens },
+    <div className="bench-cards matched-bench-cards">
+      {[{ name: 'Qwen3 8B · Ollama', ms: q.elapsed_ms, input: q.prompt_tokens, output: q.generated_tokens },
+        { name: 'Qwen · Strata', ms: s.elapsed_ms, input: s.prompt_tokens, output: s.generated_tokens },
         { name: 'Luna · Codex CLI', ms: l.elapsed_ms, input: l.input_tokens, output: l.output_tokens }].map(x =>
         <div className="data-card" key={x.name}><span className="overline">TEN EXCERPTS</span><h2>{x.name}</h2>
           <strong className="big-number">{(x.ms / 1000).toFixed(2)}s</strong><p>Recorded elapsed time</p>
           <div className="token-line"><span>{x.input.toLocaleString()} input</span><span>{x.output.toLocaleString()} output tokens</span></div>
         </div>)}
     </div>
-    <div className="notice"><Icon name="chart"/><p>CLI time includes startup and agent overhead. Tokenization and settings differ. The requested Luna model name does not attest the backend revision. Valid JSON does not establish legal accuracy.</p></div>
+    <div className="notice"><Icon name="chart"/><p>All three runs use matching source prompts. CLI time includes startup and agent overhead. Tokenization and settings differ. The requested Luna model name does not attest the backend revision. Valid JSON does not establish legal accuracy. <a href={repo + '/blob/main/reports/matched_ollama_luna_comparison.json'}>Comparison evidence ↗</a></p></div>
     <div className="section-heading"><div><span className="overline">LOCAL MATRIX</span><h2>Installed model snapshot</h2></div></div>
     <div className="sort-row"><span>Sort by</span>{(['elapsed_ms', 'valid_json', 'model'] as const).map((k, i) =>
       <button key={k} className={sort === k ? 'chosen' : ''} aria-pressed={sort === k}

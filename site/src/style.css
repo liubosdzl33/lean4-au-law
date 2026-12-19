@@ -193,6 +193,7 @@ kbd { border: 1px solid var(--line); padding: 1px 5px; border-radius: 3px; backg
 .feature-page { padding-block: clamp(38px, 5vw, 70px); }
 .feature-page .page-lead { margin-bottom: 27px; }
 .bench-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.matched-bench-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .data-card { background: var(--surface); border: 1px solid var(--line); padding: 22px; }
 .data-card h2 { font-size: 1.35rem; margin: 6px 0 10px; }
 .big-number { display: block; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.06em; line-height: 1.2; }
@@ -257,7 +258,7 @@ kbd { border: 1px solid var(--line); padding: 1px 5px; border-radius: 3px; backg
   .metric { min-height: 45px; padding-left: 10px; }
   .metric:nth-child(2) { border-left: 0; padding-left: 0; }
   .metric span { font-size: .75rem; line-height: 1.25; }
-  .explore-grid, .method, .bench-cards { grid-template-columns: 1fr; }
+  .explore-grid, .method, .bench-cards, .matched-bench-cards { grid-template-columns: 1fr; }
   .explore-card { min-height: 150px; }
   .method { gap: 22px; padding-block: 35px; }
   .docs-layout { display: block; }

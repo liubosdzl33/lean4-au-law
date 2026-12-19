@@ -21,6 +21,7 @@
     "data/campaign_manifests/a-new-tax-system-family-assistance-administration-act-1999-C2026C00541.json": "3bfc5b4b5b4cbcea86ac2daf23a3f04b051c28b2af4df1d3f868a86a97aea1c6",
     "data/campaign_manifests/administrative-decisions-judicial-review-act-1977-C2026C00448.json": "ee4487867b1e5553a9a4c972ba39825caa843921b1b8bf69ed207f6438458990",
     "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json": "6a2bca1185bcc7e233894261f0811e59ba73013c24f014cd57ed35cee9f0e8ee",
+    "data/campaign_manifests/aged-care-act-2024-C2026C00490.json": "20860d5675b9870385d5046d775884367d556b683bde8b6def0d08bb8e09ed48",
     "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json": "dc906f445b07da7965322f6480137f1faa749db77ac5ea9b298a482d1344689d",
     "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
     "data/campaign_manifests/banking-act-1959-C2026C00104.json": "2b1ec1ac88baabd2329a7eefb9867538400fdf3e6d85995a70e51e1c8be3938f",
@@ -53,6 +54,7 @@
     "data/campaign_manifests/public-governance-reporting-C2026C00499.json": "6e594ca6184643ee7ab87a47838673d208cf9f54106f99cb20aef7bda657d799",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
     "data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json": "d1df23ebd770d66a18a71fc4a951ad91f3d87207ab8b6829d747d3270a2626d7",
+    "data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json": "27d8a1520015431561765a004388dab26e5e6f94d1ea132f53c28c01ba79a21a",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51",
     "data/reviewed_rules.json": "d0c960e2272ead9694c55ea246f0815112b449902d113b3315dd9f41648965cd"
   },
@@ -71,17 +73,17 @@
   "stage_counts": {
     "current_version_missing": 27,
     "has_reviewed_rules": 18,
-    "pinned_needs_review": 19,
+    "pinned_needs_review": 21,
     "registered_version_missing": 269,
-    "source_pin_missing": 51364,
+    "source_pin_missing": 51362,
     "title_metadata_missing": 54
   },
   "collection_stage_counts": {
     "Act": {
       "has_reviewed_rules": 15,
-      "pinned_needs_review": 19,
+      "pinned_needs_review": 21,
       "registered_version_missing": 141,
-      "source_pin_missing": 4624
+      "source_pin_missing": 4622
     },
     "AdministrativeArrangementsOrder": {
       "source_pin_missing": 1
@@ -116,9 +118,9 @@
   },
   "principal_act_stage_counts": {
     "has_reviewed_rules": 15,
-    "pinned_needs_review": 19,
+    "pinned_needs_review": 21,
     "registered_version_missing": 17,
-    "source_pin_missing": 1213
+    "source_pin_missing": 1211
   },
   "first_queue_rows": [
     {
@@ -458,6 +460,30 @@
       "reviewed_rule_count": 0
     },
     {
+      "title_id": "C2004A04402",
+      "titles": [
+        "Superannuation Guarantee (Administration) Act 1992"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00272",
+          "start": "2026-07-01T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "superannuation-guarantee-administration-act-1992",
+          "version_id": "C2026C00272",
+          "sha256": "0f4b17c8d3276fe07c3e01c1f708be7908e35838ebea2110f68445c17c7ca321"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
       "title_id": "C2004A04426",
       "titles": [
         "Disability Discrimination Act 1992"
@@ -576,30 +602,6 @@
         }
       ],
       "reviewed_rule_count": 0
-    },
-    {
-      "title_id": "C1901A00002",
-      "titles": [
-        "Acts Interpretation Act 1901"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00117",
-          "start": "2026-03-28T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "acts-interpretation-act-1901",
-          "version_id": "C2026C00117",
-          "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
-        }
-      ],
-      "reviewed_rule_count": 119
     }
   ],
   "limits": [

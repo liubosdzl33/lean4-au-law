@@ -1,0 +1,16 @@
+{
+  "source_key": "social-security-administration-act-1999",
+  "version_id": "C2026C00442",
+  "source_sha256": "1fa501502e5277e287c711c46c509eee9a1e4c8be610438b5b9d7ff3426d83c1",
+  "source_url": "https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/SocialSecurityAdministrationCommencement.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "2": {
+      "locator": "Part 1 — Preliminary / section 2 Commencement",
+      "provision_key": "v3:56f844eed971a4f5e9c784d9d6252fbeaf3d66029db611fd71d1c53cefe54692",
+      "text_sha256": "44a437cdeaf4aad1b6c3752b177b6c3c8c9dd6f0829542d37ba43024bfa0d79e",
+      "text": "2 Commencement\n(1) Subject to subsections (2) and (3), this Act commences on 20 March 2000.\n(2) This Part and section 257 commence on the day on which this Act receives the Royal Assent.\n(3) Section 54 commences on 1 July 2000."
+    }
+  }
+}

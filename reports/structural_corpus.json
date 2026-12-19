@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "4e16d644c1221b6d8ab4add2ae70dd7629af19dce163dd4c5243e0f8191e7f95",
+  "manifest_sha256": "1579c68726d5173b4d7e32d7c372906aacb73e7832eacd8f69fa69de16e8edeb",
   "extractor_version": 5,
   "sources": [
     {
@@ -322,6 +322,17 @@
       "lean_sha256": "af68f7603ce953441b1e45e2cbc8acd78a88cbac5341dee4afbb45defe216b6f"
     },
     {
+      "source_key": "aged-care-act-2024",
+      "version_id": "C2026C00490",
+      "source_sha256": "1a3b1177b780a4e75c3602c5672a0fec780fcdc1633e4159d631f070225b4ad4",
+      "extractor_version": 5,
+      "heading_candidates": 637,
+      "local_label_candidates": 651,
+      "reference_candidates": 1356,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAgedCareAct2024.lean",
+      "lean_sha256": "81428c8dc76eb355b34fb58203ffd7ac5e0be9b8287edaa3db2b4b420ffb9b2e"
+    },
+    {
       "source_key": "australian-citizenship-act-2007",
       "version_id": "C2026C00236",
       "source_sha256": "3898b168c9362a51b8327a3d518de44fd1ab29979959a098af19263eb298f228",
@@ -540,10 +551,21 @@
       "reference_candidates": 1339,
       "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSocialSecurityAdministrationAct1999.lean",
       "lean_sha256": "f656f332a03e1e27f16bacc949de16f3ada18c97e10849cb34da41ccda73f5a2"
+    },
+    {
+      "source_key": "superannuation-guarantee-administration-act-1992",
+      "version_id": "C2026C00272",
+      "source_sha256": "0f4b17c8d3276fe07c3e01c1f708be7908e35838ebea2110f68445c17c7ca321",
+      "extractor_version": 5,
+      "heading_candidates": 112,
+      "local_label_candidates": 34,
+      "reference_candidates": 98,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSuperannuationGuaranteeAdministrationAct1992.lean",
+      "lean_sha256": "a36acab3f89e1ba05cf360fe0c8f182b59037a02a7aa333681794dc8b22342bd"
     }
   ],
-  "heading_candidates": 44318,
-  "local_label_candidates": 29742,
-  "reference_candidates": 103239,
+  "heading_candidates": 45067,
+  "local_label_candidates": 30427,
+  "reference_candidates": 104693,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

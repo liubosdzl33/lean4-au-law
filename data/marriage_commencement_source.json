@@ -1,0 +1,16 @@
+{
+  "source_key": "marriage-act-1961",
+  "version_id": "C2026C00129",
+  "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+  "source_url": "https://www.legislation.gov.au/C1961A00012/2026-03-28/2026-03-28/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/MarriageCommencement.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "2": {
+      "locator": "Part I — Preliminary / section 2 Commencement",
+      "provision_key": "v3:48b526363dee8ffc807d0461e8d9049fc65f602a014e1e968298301530dbe208",
+      "text_sha256": "ecfcb3d5d106ffff5901481c0a511537b7d9ba34973da8744e8b78eefda6cf2d",
+      "text": "2 Commencement\n(1) Sections 1, 2 and 3, subsection 5(1), section 9, Parts III and VIII and section 120 shall come into operation on the day on which this Act receives the Royal Assent.\n(2) The remaining provisions of this Act shall come into operation on a date to be fixed by Proclamation."
+    }
+  }
+}

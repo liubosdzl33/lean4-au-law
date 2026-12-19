@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-20",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-20. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "aged-care-act-2024",
+      "title": "Aged Care Act 2024",
+      "series_id": "C2024A00104",
+      "version_id": "C2026C00490",
+      "version_date": "2026-10-31",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2024A00104/2026-10-31/2026-10-31/text/original/epub",
+      "sha256": "1a3b1177b780a4e75c3602c5672a0fec780fcdc1633e4159d631f070225b4ad4"
+    }
+  ],
+  "purpose": "One current in-force Commonwealth law pinned for gradual local extraction and proposal; not legal interpretation or verified Lean."
+}

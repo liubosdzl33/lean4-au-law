@@ -38,6 +38,11 @@ jobs:
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/copyright-act-1968-C2026C00138.json --key copyright-act-1968
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json --key disability-discrimination-act-1992
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/privacy-act-1988-C2026C00555.json --key privacy-act-1988
+          python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/bankruptcy-act-1966-C2026C00215.json --key bankruptcy-act-1966
+          python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/marriage-act-1961-C2026C00129.json --key marriage-act-1961
+          python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json --key social-security-administration-act-1999
+          python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/aged-care-act-2024-C2026C00490.json --key aged-care-act-2024
+          python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json --key superannuation-guarantee-administration-act-1992
       - name: Check Corporations Act related-party classification
         run: |
           python3 -m tools.check_corporate_related_party --check --verify-lean
@@ -1022,8 +1027,11 @@ jobs:
           python3 -m tools.check_release_order_scopes --check --verify-lean
           python3 -m tools.check_ordinary_income_routes --check --verify-lean
           python3 -m tools.build_version_bridges --check --verify-lean
-          python3 -m tools.report_initial_pilots --check
-          for file in proposals/initial-pilots/*/*.lean; do lake env lean "$file"; done
+          if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          python3 -m tools.report_initial_pilots --check --verify-source --verify-lean
+          python3 -m tools.review_initial_pilots check
+          python3 -m tools.check_commencement_models --verify-source --verify-lean
+          python3 -m tools.audit_draft_boolean_quality
       - name: Check Fair Work guaranteed earnings
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/fw_guarantee_*.json

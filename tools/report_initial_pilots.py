@@ -15,6 +15,8 @@ SPECS = (
     ("social-security-administration-act-1999", "C2026C00442", "qwen3:8b", None),
     ("marriage-act-1961", "C2026C00129", "qwen3.8-flash-next-gyro-gyro-s",
      {"backend": "strata", "api_base": "http://127.0.0.1:18382/v1"}),
+    ("aged-care-act-2024", "C2026C00490", "qwen3:8b", None),
+    ("superannuation-guarantee-administration-act-1992", "C2026C00272", "qwen3:8b", None),
 )
 
 
@@ -22,12 +24,12 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def bundle_data(key, version):
+def bundle_data(key, version, *, verify_source=False, verify_lean=False):
     source = find_source(ROOT / f"data/campaign_manifests/{key}-{version}.json", key, version)
     directory = ROOT / f"proposals/initial-pilots/{key}-{version}"
     raw = (directory / "manifest.json").read_bytes()
     manifest = json.loads(raw)
-    verify_bundle(directory, source)
+    verify_bundle(directory, source, verify_source=verify_source, verify_lean=verify_lean)
     segments = [json.loads(line)["segment"]["id"] for shard in manifest["shards"]
                 for line in (directory / (shard["stem"] + ".jsonl")).read_text().splitlines()]
     return source, manifest, digest(raw), segments
@@ -44,8 +46,16 @@ def totals(records):
 
 def capture(state):
     rows = []
+    previous = ({(p["source"], p["version"]): p for p in json.loads(REPORT.read_text())["pilots"]}
+                if REPORT.exists() else {})
     for key, version, model, worker in SPECS:
         source, manifest, manifest_hash, segments = bundle_data(key, version)
+        if (key, version) in previous:
+            row = previous[key, version]
+            if row["bundle_manifest_sha256"] != manifest_hash or row["model"] != model or row["worker"] != worker:
+                raise ValueError(f"previous pilot evidence differs: {key}")
+            rows.append(row)
+            continue
         raw = checkpoint_path(state, source, model, 6000, worker).read_bytes()
         if digest(raw) != manifest["checkpoint_sha256"]:
             raise ValueError(f"checkpoint changed since export: {key}")
@@ -64,15 +74,16 @@ def capture(state):
         if set(segments) != {r["segment"] for r in records if r["status"] == "unreviewed"}:
             raise ValueError("pilot exported segments differ")
         rows.append(row)
-    return dict(scope="Three initial segments per law. Drafts remain unreviewed. Timings are client request elapsed times, excluding Lean and queue waits.",
+    return dict(scope="Up to three initial segments per law. Drafts remain unreviewed. Timings are client request elapsed times, excluding Lean and queue waits.",
                 pilots=rows)
 
 
-def check(report):
+def check(report, *, verify_source=False, verify_lean=False):
     if len(report["pilots"]) != len(SPECS):
         raise ValueError("pilot count differs")
     for row, (key, version, model, worker) in zip(report["pilots"], SPECS, strict=True):
-        _, manifest, manifest_hash, segments = bundle_data(key, version)
+        _, manifest, manifest_hash, segments = bundle_data(key, version, verify_source=verify_source,
+                                                           verify_lean=verify_lean)
         if ((row["source"], row["version"], row["model"], row["worker"]) != (key, version, model, worker)
                 or row["bundle_manifest_sha256"] != manifest_hash
                 or row["checkpoint_sha256"] != manifest["checkpoint_sha256"]
@@ -87,6 +98,8 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--capture", action="store_true")
     mode.add_argument("--check", action="store_true")
+    parser.add_argument("--verify-source", action="store_true")
+    parser.add_argument("--verify-lean", action="store_true")
     parser.add_argument("--state-dir", type=Path, default=Path(os.environ.get(
         "XDG_STATE_HOME", str(Path.home() / ".local/state"))) / "lean-au-law/segment-campaign")
     args = parser.parse_args()
@@ -95,7 +108,7 @@ def main():
         check(report)
         REPORT.write_text(json.dumps(report, indent=2) + "\n")
     else:
-        check(json.loads(REPORT.read_text()))
+        check(json.loads(REPORT.read_text()), verify_source=args.verify_source, verify_lean=args.verify_lean)
     print("PASS: initial pilot evidence")
 
 

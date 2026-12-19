@@ -1,5 +1,5 @@
 {
-  "scope": "Three initial segments per law. Drafts remain unreviewed. Timings are client request elapsed times, excluding Lean and queue waits.",
+  "scope": "Up to three initial segments per law. Drafts remain unreviewed. Timings are client request elapsed times, excluding Lean and queue waits.",
   "pilots": [
     {
       "source": "bankruptcy-act-1966",
@@ -259,6 +259,167 @@
         "prompt_tokens": 1779,
         "generated_tokens": 730,
         "elapsed_ms": 82799.99,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "source": "aged-care-act-2024",
+      "version": "C2026C00490",
+      "model": "qwen3:8b",
+      "worker": null,
+      "bundle_manifest_sha256": "c42e0ee5f3a6598316d4c8dae619875b3311817fd6d7a6bcbbf7a7feaf711010",
+      "checkpoint_sha256": "aabd45ffc40d9b950b87d29a3578be3a4f66aef1c59c988e24c56adcdf507e05",
+      "records": [
+        {
+          "segment": "da2a5c7b6846d203200feaefa9352b24a8d5168cc0cdde2e09ae032e300eb30b",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1573.93,
+                "prompt_sha256": "0d41a52c0e3fae26392d8b0b21dae85d3112809bd9b3f319e767178a362b8441",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 289,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 136,
+                "load_duration_ns": 137929834
+              }
+            }
+          ]
+        },
+        {
+          "segment": "3989e83362d4a3a602c1bccf73dd84091f153730d097b17b3a71be72ea644db0",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2359.72,
+                "prompt_sha256": "111837fdcc6ee85aca8681d3d7fc2338c3a33a5595667ee3cad957b60b5a2bc0",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 557,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 191,
+                "load_duration_ns": 138713596
+              }
+            }
+          ]
+        },
+        {
+          "segment": "1f075096bf584471298b525e3a188f6e4aabb71768ed168b7d1bbd3e9a1575f6",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2168.74,
+                "prompt_sha256": "b0139f89afc4650cb4f507be4dc0abe9f24b93bcf5ae09d7371813d96c6e8c5c",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 315,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 145,
+                "load_duration_ns": 137208928
+              }
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "attempts": 3,
+        "prompt_tokens": 1161,
+        "generated_tokens": 472,
+        "elapsed_ms": 6102.39,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "source": "superannuation-guarantee-administration-act-1992",
+      "version": "C2026C00272",
+      "model": "qwen3:8b",
+      "worker": null,
+      "bundle_manifest_sha256": "708a8cef971149d1a9b211b8a72e6fa36887f1a122ebaba6f51da54973e58862",
+      "checkpoint_sha256": "48ea9828598dda69f5aaeee2b2ebd8f0022e93797b6c76a4498e7912c12c520a",
+      "records": [
+        {
+          "segment": "4bc012f92a728b81ae6c7b817f6743a5cc2fdbc50c8bbfd3a39ea9ea6b803720",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1888.71,
+                "prompt_sha256": "23bdde6426a35708406c6f394ad2c559d2b5ae2cd7da2ffa91c92b631382223a",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 298,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 123,
+                "load_duration_ns": 141236227
+              },
+              "error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1372.43,
+                "prompt_sha256": "48ba570b3035f4eeda4d9017246fa0fb138b54e3001708be9e9d0b78aa61cbbb",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 315,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 125,
+                "load_duration_ns": 139252949
+              },
+              "error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2366.24,
+                "prompt_sha256": "4d654b9b5317cd9a4db9bb2ae927832a3518d9e2b30849fc9406779af1e059d0",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 318,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 190,
+                "load_duration_ns": 138725352
+              },
+              "error": "inputs must be distinct short lowercase identifiers"
+            }
+          ]
+        },
+        {
+          "segment": "c95d1062b00b0183a1d17fd0c23e8b14d3a399a50220e69c2c05bbb8bf5cb202",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1924.11,
+                "prompt_sha256": "46e55991ee396a551060795d2b3096b84dafd24a89427399ebb2df36adc16b33",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 289,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 139,
+                "load_duration_ns": 135733349
+              }
+            }
+          ]
+        },
+        {
+          "segment": "fe2b9fbd8d02d7182d5c98738f1dbff29c40ba73888045783e8b3a027fc30c69",
+          "status": "unreviewed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3510.58,
+                "prompt_sha256": "a07189d92d3e84b8fe9f5a703fe4c1112b66ecd311bf7957f453a9b8a701736f",
+                "prompt_variant": "boolean-v1",
+                "prompt_tokens": 332,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 272,
+                "load_duration_ns": 132771369
+              }
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "attempts": 5,
+        "prompt_tokens": 1552,
+        "generated_tokens": 849,
+        "elapsed_ms": 11062.07,
         "attempts_without_usage": 0
       }
     }

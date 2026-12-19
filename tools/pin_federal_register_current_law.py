@@ -31,7 +31,7 @@ USER_AGENT = "lean-au-law-source-intake/0.1 (one-title, hash-pinned)"
 MAX_SOURCE_BYTES = 64 * 1024 * 1024
 SELECT = "titleId,start,end,isCurrent,isLatest,status,registerId,registeredAt,compilationNumber"
 FORMATS = ("epub", "pdf")
-TRANSIENT_HTTP = {429, 502, 503, 504}
+TRANSIENT_HTTP = {429, 500, 502, 503, 504}
 
 import sys
 sys.path.insert(0, str(ROOT))

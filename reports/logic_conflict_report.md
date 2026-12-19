@@ -8,13 +8,19 @@ Australian legislation.
 
 ## December 20 draft signature comparison
 
-The [combined draft comparison](all_draft_signature_conflicts.json) covers 43
-source versions, including two exact-text bridges and three initial pilots. It compares 22,488
+The [combined draft comparison](all_draft_signature_conflicts.json) covers 45
+source versions, including two exact-text bridges and five initial pilots. It compares 22,490
 cross-source pairs with identical gate and input names. Of these, 439 have
 different Boolean behavior and 101 involve a bridged version. The report
 records a witness for each difference. Names can be reused for different legal
 questions, and the underlying drafts remain unreviewed. These are leads for
 review, with no established legal contradictions.
+
+The [Boolean quality audit](draft_boolean_quality.json) also flags 3,056
+drafts with duplicate or subsumed clauses. The [pilot review notes](initial_pilot_review_notes.md)
+record examples where the local model's review missed a source condition.
+The source-bound commencement models cover selected provisions of the
+Marriage Act and Social Security (Administration) Act only.
 
 The [GST adjustments report](gst_adjustments_conflicts.md) checks adjustment directions, bad debts and transitions.
 The [GST returns and payments report](gst_returns_payments_conflicts.md) checks deadlines and refund routes.

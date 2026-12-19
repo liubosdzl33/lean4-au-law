@@ -1,0 +1,27 @@
+{
+  "config": {
+    "version": 1,
+    "model": "qwen3:8b",
+    "targets_sha256": "ea4a57ff278edf7257ca763744feec4b8af8159d7c9578dd9aa9311b9e151c9a",
+    "selection_sha256": "7c6076f2be08d95d9f42d29a05dec5e70c342f66a84644dc11447d6aba5f1b4c"
+  },
+  "selected": 9,
+  "recorded": 9,
+  "verdicts": {
+    "supported_as_narrow": 7,
+    "missing_condition": 2,
+    "wrong_polarity": 0,
+    "unsupported_condition": 0,
+    "scope_unclear": 0,
+    "insufficient_context": 0,
+    "uncertain": 0
+  },
+  "failed": 0,
+  "usage": {
+    "attempts_with_usage": 9,
+    "prompt_tokens": 3490,
+    "generated_tokens": 1106,
+    "elapsed_ms": 15396.04
+  },
+  "limits": "Local model assessments are unreviewed. The reviewer shares a model family with the drafts. No rule is approved or promoted."
+}

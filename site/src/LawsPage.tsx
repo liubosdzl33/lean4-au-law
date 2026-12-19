@@ -56,6 +56,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
         <div className="walk-links">
           <a className="text-link" href={repo + '/tree/main/proposals/initial-pilots/' + law.key + '-' + law.version} target="_blank" rel="noreferrer">Browse drafts ↗</a>
           <a className="text-link" href={repo + '/blob/main/reports/initial_law_pilots.json'} target="_blank" rel="noreferrer">Usage report ↗</a>
+          <a className="text-link" href={repo + '/blob/main/reports/initial_pilot_review_notes.md'} target="_blank" rel="noreferrer">Review notes ↗</a>
         </div>
       </section>}
       {bundle && <section className="data-card supplementary-models">

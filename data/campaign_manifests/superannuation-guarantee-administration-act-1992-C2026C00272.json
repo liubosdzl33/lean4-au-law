@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-20",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-20. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "superannuation-guarantee-administration-act-1992",
+      "title": "Superannuation Guarantee (Administration) Act 1992",
+      "series_id": "C2004A04402",
+      "version_id": "C2026C00272",
+      "version_date": "2026-07-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "pdf",
+      "url": "https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf",
+      "sha256": "0f4b17c8d3276fe07c3e01c1f708be7908e35838ebea2110f68445c17c7ca321"
+    }
+  ],
+  "purpose": "One current in-force Commonwealth law pinned for gradual local extraction and proposal; not legal interpretation or verified Lean."
+}

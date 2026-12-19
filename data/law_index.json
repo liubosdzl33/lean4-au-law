@@ -91,6 +91,19 @@
     "manifest": "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json"
   },
   {
+    "key": "aged-care-act-2024",
+    "title": "Aged Care Act 2024",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00490",
+    "date": "2026-10-31",
+    "official_url": "https://www.legislation.gov.au/C2024A00104/2026-10-31/2026-10-31/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2024A00104/2026-10-31/2026-10-31/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAgedCareAct2024.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAgedCareAct2024.lean",
+    "status": "Source structure and unreviewed pilots",
+    "manifest": "data/campaign_manifests/aged-care-act-2024-C2026C00490.json"
+  },
+  {
     "key": "australian-citizenship-act-2007",
     "title": "Australian Citizenship Act 2007",
     "jurisdiction": "Commonwealth",
@@ -488,9 +501,9 @@
     "date": "2026-03-28",
     "official_url": "https://www.legislation.gov.au/C1961A00012/2026-03-28/2026-03-28/text/original/epub",
     "register_url": "https://www.legislation.gov.au/C1961A00012/2026-03-28/2026-03-28/text/original/epub",
-    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceMarriageAct1961.lean",
+    "model_path": "LeanAuLaw/Commonwealth/MarriageCommencement.lean",
     "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceMarriageAct1961.lean",
-    "status": "Source structure and unreviewed pilots",
+    "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/marriage-act-1961-C2026C00129.json"
   },
   {
@@ -618,9 +631,9 @@
     "date": "2026-09-19",
     "official_url": "https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub",
     "register_url": "https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub",
-    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSocialSecurityAdministrationAct1999.lean",
+    "model_path": "LeanAuLaw/Commonwealth/SocialSecurityAdministrationCommencement.lean",
     "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSocialSecurityAdministrationAct1999.lean",
-    "status": "Source structure and unreviewed pilots",
+    "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json"
   },
   {
@@ -635,6 +648,19 @@
     "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSocialSecurityAct1991.lean",
     "status": "Source-linked rules",
     "manifest": "data/manifest_reviewed_rules.json"
+  },
+  {
+    "key": "superannuation-guarantee-administration-act-1992",
+    "title": "Superannuation Guarantee (Administration) Act 1992",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00272",
+    "date": "2026-07-01",
+    "official_url": "https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf",
+    "register_url": "https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf",
+    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSuperannuationGuaranteeAdministrationAct1992.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceSuperannuationGuaranteeAdministrationAct1992.lean",
+    "status": "Source structure and unreviewed pilots",
+    "manifest": "data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json"
   },
   {
     "key": "taxation-administration-act-1953",

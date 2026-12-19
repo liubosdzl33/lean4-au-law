@@ -1,0 +1,24 @@
+{
+  "observed_at_utc": "2026-12-19T15:51:57.922334+00:00",
+  "title_id": "C2004A03872",
+  "request_url": "https://api.prod.legislation.gov.au/v1/Versions?$filter=titleId+eq+'C2004A03872'+and+isCurrent+eq+true+and+status+eq+'InForce'&$select=titleId,start,end,isCurrent,isLatest,status,registerId,registeredAt,compilationNumber&$orderby=start+desc,registerId&$top=20&$count=true",
+  "response": {
+    "@odata.context": "http://api.prod.legislation.gov.au/v1/$metadata#Versions(titleId,start,end,isCurrent,isLatest,status,registerId,registeredAt,compilationNumber)",
+    "@odata.count": 1,
+    "value": [
+      {
+        "titleId": "C2004A03872",
+        "start": "2026-12-18T00:00:00",
+        "end": "2027-07-01T00:00:00",
+        "isCurrent": true,
+        "isLatest": false,
+        "status": "InForce",
+        "registerId": null,
+        "registeredAt": null,
+        "compilationNumber": null
+      }
+    ]
+  },
+  "eligible_registered_latest": 0,
+  "decision": "No source pinned without one registered latest current version"
+}

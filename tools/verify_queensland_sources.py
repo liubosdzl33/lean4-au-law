@@ -709,6 +709,16 @@ _governance["headings"].update({
 _financial_sections = ["480", "481", "482", "482A", *map(str, range(483, 492))]
 _governance["pairs"].extend(zip(_financial_sections, _financial_sections[1:]))
 
+_governance["headings"].update({
+    "492": "Employing office represents the State", "493": "Functions of employing office",
+    "494": "Appointment of executive officer", "495": "Executive officer acting for employing office",
+    "496": "Delegation by executive officer", "497": "Employing office may employ staff",
+    "498": "Employing office may enter into work performance", "499": "Employing office is statutory body",
+    "500": "Application of Crime and Corruption Act 2001", "501": "Application of ch 12",
+})
+_office_sections = list(map(str, range(491, 502)))
+_governance["pairs"].extend(zip(_office_sections, _office_sections[1:]))
+
 
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)

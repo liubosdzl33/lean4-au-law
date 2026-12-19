@@ -1,0 +1,149 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "976834e993b275964300666b194c3a2ba071eb54034d301daa75b4bbb82aac12",
+  "lean_sha256": "22e7a451b694460ab4a220551d3be5be291ede032bf0460da7e0d5e51290a35b",
+  "usage": {
+    "attempts": 11,
+    "missing_usage": 0,
+    "prompt_tokens": 5072,
+    "generated_tokens": 1940,
+    "model_elapsed_ms": 24082.81
+  },
+  "comparisons": [
+    {
+      "section": "491",
+      "status": "unreviewed",
+      "assumptions": "The statute fixes the office and authority as distinct entities. The supplied flag cannot change that identity.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_employing_office_separate_entity_fro_8008751c": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "492",
+      "status": "unreviewed",
+      "assumptions": "The subject is the employing office. Its statutory status does not depend on a separate finding.",
+      "assignments": 4,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "employing_office_represents_state": false,
+            "status_privileges_immunities_state": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "employing_office_represents_state": false,
+            "status_privileges_immunities_state": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "employing_office_represents_state": true,
+            "status_privileges_immunities_state": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "493",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "494",
+      "status": "unreviewed",
+      "assumptions": "The proposed appointment is of the employing office's executive officer and is outside the Public Sector Act.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "495",
+      "status": "unreviewed",
+      "assumptions": "The combined flag covers acting in the office's name or for it.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "496",
+      "status": "unreviewed",
+      "assumptions": "The actor is the executive officer, the power is under the Act, and the recipient is another office officer.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "497",
+      "status": "unreviewed",
+      "assumptions": "The terms comply with any relevant industrial instrument. The hypothetical concerns office employees.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "498",
+      "status": "unreviewed",
+      "assumptions": "The work is for the authority or other government entity under the arrangement.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "499",
+      "status": "unreviewed",
+      "assumptions": "Executive receipt is assumed to coincide with office receipt. Each document has its own duty, as soon as practicable.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "500",
+      "status": "unreviewed",
+      "assumptions": "The subject is the employing office. Section 500 fixes its status under the named Act.",
+      "assignments": 4,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_unit_of_public_administration": false,
+            "is_under_crime_and_corruption_act": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_unit_of_public_administration": false,
+            "is_under_crime_and_corruption_act": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_unit_of_public_administration": true,
+            "is_under_crime_and_corruption_act": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ]
+}

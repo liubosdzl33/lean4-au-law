@@ -1,0 +1,90 @@
+{
+  "limits": "Selected supplied facts only. Overlap does not establish a conflict in legislation.",
+  "model_sha256": "22e7a451b694460ab4a220551d3be5be291ede032bf0460da7e0d5e51290a35b",
+  "authority_sha256": "548d595c84dadaacde2d14e7209d119a933f0544a06bc4481430348294be9ea6",
+  "source_pins_sha256": "f2d6bf20cf96cafac75bc389415ee856d93707a9d81e52daad4b85781c8b2572",
+  "scenarios": [
+    {
+      "scenario": "office_vs_other_employment",
+      "assignments": 2,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "A person working under the arrangement remains an office employee and cannot be employed by the other entity."
+    },
+    {
+      "scenario": "employment_prohibition_and_office_status",
+      "assignments": 2,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "under_arrangement": true
+        }
+      ],
+      "interpretation": "Both consequences apply to the same work arrangement."
+    },
+    {
+      "scenario": "industrial_instrument",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Terms subject to a relevant industrial instrument must comply with it."
+    },
+    {
+      "scenario": "unqualified_delegation",
+      "assignments": 8,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Qualification is assessed for the particular power."
+    },
+    {
+      "scenario": "different_recipients",
+      "assignments": 4,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "office_officer": true,
+          "authority_officer": true
+        }
+      ],
+      "interpretation": "The two delegators have distinct recipient tests. A person may satisfy both only if the supplied roles do."
+    },
+    {
+      "scenario": "annual_vs_comments",
+      "assignments": 16,
+      "expected": "overlap",
+      "overlaps": 9,
+      "witnesses": [
+        {
+          "office_received": false,
+          "executive_received": false,
+          "annual_timely": false,
+          "comments_timely": false
+        },
+        {
+          "office_received": false,
+          "executive_received": false,
+          "annual_timely": false,
+          "comments_timely": true
+        },
+        {
+          "office_received": false,
+          "executive_received": false,
+          "annual_timely": true,
+          "comments_timely": false
+        },
+        {
+          "office_received": false,
+          "executive_received": false,
+          "annual_timely": true,
+          "comments_timely": true
+        }
+      ],
+      "interpretation": "Annual material and comments have distinct receipt triggers. Both duties may be satisfied."
+    }
+  ]
+}

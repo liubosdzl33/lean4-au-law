@@ -194,6 +194,13 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem director_cannot_be_ceo');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem director_cannot_be_ceo/).waitFor();
+  await page.goto(base + '#/laws/' + encodeURIComponent('qld-residential-tenancies-rooming-accommodation-act-2008:2026-08-17'));
+  const employingOffice = page.getByRole('link', { name: 'Lean — Residential tenancies employing office', exact: true });
+  assert.equal(await employingOffice.innerText(), 'Employing office');
+  await employingOffice.click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem arrangement_does_not_transfer_employment');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem arrangement_does_not_transfer_employment/).waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();

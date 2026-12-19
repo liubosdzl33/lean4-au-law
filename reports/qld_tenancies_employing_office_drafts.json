@@ -1,0 +1,797 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "491": "Is the employing office the same entity as the authority?",
+      "492": "When does the employing office have the State's privileges?",
+      "493": "When may the employing office make arrangements with another government entity?",
+      "494": "How must the executive officer be appointed?",
+      "495": "When is an executive officer's act attributed to the employing office?",
+      "496": "When may the executive officer delegate a power?",
+      "497": "When may the employing office decide staff employment terms?",
+      "498": "When is a person working under an arrangement employed by the employing office?",
+      "499": "When must the executive officer consider the annual statements and auditor's report?",
+      "500": "What is the employing office's status under the Crime and Corruption Act?"
+    }
+  },
+  "drafts": {
+    "491": {
+      "binding": {
+        "section": "491",
+        "text_sha256": "64167a047d03df4d3582cc712700e5cea20a70c45dce31fb250339b4f8866b02"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1445.42,
+            "prompt_sha256": "de501aed33fd3559d5233f01d798bfa3b42bd68f75c4f414a90e52fbad3cd86e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 348,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 112,
+            "load_duration_ns": 130085046
+          },
+          "input_renames": {
+            "is_employing_office_separate_entity_from_authority": "is_employing_office_separate_entity_fro_8008751c"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_employing_office_same_entity_as_authority",
+        "meaning": "true means the employing office and the authority are the same entity",
+        "inputs": [
+          "is_employing_office_separate_entity_fro_8008751c"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_employing_office_separate_entity_fro_8008751c",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "the legal status of 'entity' is not modeled",
+          "the definition of 'authority' is not modeled"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "is_employing_office_separate_entity_fro_8008751c"
+        }
+      },
+      "evidence": {
+        "start": 268,
+        "end": 341,
+        "sha256": "406ecf5a64a8121e348f3b77b57ae799e8b94604565fd1039c98d46f5067f62e",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_employing_office_same_entity_as_authority (arg_is_employing_office_separate_entity_fro_8008751c : Bool) : Bool :=\n  (!arg_is_employing_office_separate_entity_fro_8008751c)\ntheorem candidate_is_employing_office_same_entity_as_authority_has_true_case : candidate_is_employing_office_same_entity_as_authority false = true := by decide\ntheorem candidate_is_employing_office_same_entity_as_authority_has_false_case : candidate_is_employing_office_same_entity_as_authority true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "492": {
+      "binding": {
+        "section": "492",
+        "text_sha256": "926039894347e10f5fff5206f0173074b94d39e8323ed0c19a1dcd9d51f3b2f0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2412.89,
+            "prompt_sha256": "b18c8c9ce2ed66522f78c00c75ce44232e7e07530d440fe71e71c233e0eac527",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 319,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 132901234
+          }
+        }
+      ],
+      "candidate": {
+        "name": "has_state_privileges",
+        "meaning": "true means the employing office has the status, privileges and immunities of the State",
+        "inputs": [
+          "employing_office_represents_state",
+          "status_privileges_immunities_state"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "employing_office_represents_state",
+              "value": true
+            },
+            {
+              "input": "status_privileges_immunities_state",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4",
+        "limitations": [
+          "does not model the relationship between the employing office and the State beyond the stated privileges",
+          "does not model the implications of having State privileges in legal contexts"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "employing_office_represents_state"
+          },
+          {
+            "var": "status_privileges_immunities_state"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 47,
+        "end": 235,
+        "sha256": "4232876122f80965d70f736c1992abe9ff2e642b5ce97bc3ef0f92245e5a1f49",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_has_state_privileges (arg_employing_office_represents_state arg_status_privileges_immunities_state : Bool) : Bool :=\n  (arg_employing_office_represents_state && arg_status_privileges_immunities_state)\ntheorem candidate_has_state_privileges_has_true_case : candidate_has_state_privileges true true = true := by decide\ntheorem candidate_has_state_privileges_has_false_case : candidate_has_state_privileges false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "493": {
+      "binding": {
+        "section": "493",
+        "text_sha256": "017bcae171956e35ca5e96f9007a8ac84c80776f6c93a3b4b18621f9ee417d79"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2226.18,
+            "prompt_sha256": "86fbe775893ede78eca9309bae1a4d334951b3afe00214f455d0cbb8f2433574",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 593,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 132647989
+          },
+          "original_name": "can_enter_work_performance_arrangement_with_other_government_entity",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_493",
+        "meaning": "true means the employing office is permitted to make arrangements with another government entity under the conditions specified in the Act",
+        "inputs": [
+          "section_493_subsection_1",
+          "section_493_subsection_3"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "section_493_subsection_1",
+              "value": true
+            },
+            {
+              "input": "section_493_subsection_3",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L19",
+        "limitations": [
+          "the arrangement must be under section 498",
+          "the other government entity must not be the authority",
+          "the functions must be incidental to the main functions listed in subsection (1)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "section_493_subsection_1"
+          },
+          {
+            "var": "section_493_subsection_3"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1120,
+        "end": 1194,
+        "sha256": "41c03c0bc8c518aeca10369affe28a527bdd98e3a58404621ce9c7b9a8dc4ae0",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_493 (arg_section_493_subsection_1 arg_section_493_subsection_3 : Bool) : Bool :=\n  (arg_section_493_subsection_1 && arg_section_493_subsection_3)\ntheorem candidate_qld_section_493_has_true_case : candidate_qld_section_493 true true = true := by decide\ntheorem candidate_qld_section_493_has_false_case : candidate_qld_section_493 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "494": {
+      "binding": {
+        "section": "494",
+        "text_sha256": "05455809d8fe8a7f2268e37e885ade55830fe55aa2122a3324fe88e943c76a57"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1969.21,
+            "prompt_sha256": "e1b0bb90cb872af19ed10ffe9c83b641362d9cd945dcde31492709503b7b8a17",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 344,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 131800164
+          },
+          "original_name": "executive_officer_appointed_by_governor_in_council",
+          "name_normalized": true,
+          "candidate": {
+            "name": "qld_section_494",
+            "meaning": "true means the executive officer is appointed by the Governor in Council as per the Act",
+            "inputs": [
+              "appointed_by_governor_in_council"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "appointed_by_governor_in_council",
+                  "value": true
+                },
+                {
+                  "input": "section_494",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4",
+            "limitations": [
+              "does not model the legal authority of the Governor in Council",
+              "does not model the exclusivity of appointment under this Act",
+              "does not model the role or responsibilities of the executive officer"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2180.43,
+            "prompt_sha256": "5184b41ad5029ac45cce66c7df892692069a47bbc9cdcf4e1da35520314bcf67",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 532,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 133440912
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_494",
+        "meaning": "true means the executive officer is appointed by the Governor in Council under this Act",
+        "inputs": [
+          "appointed_by_governor_in_council",
+          "appointed_under_this_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "appointed_by_governor_in_council",
+              "value": true
+            },
+            {
+              "input": "appointed_under_this_act",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "appointed_by_governor_in_council",
+              "value": true
+            },
+            {
+              "input": "appointed_under_this_act",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "does not model the legal authority of the Governor in Council",
+          "does not model the exclusivity of appointment under this Act",
+          "does not model the role or responsibilities of the executive officer"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "appointed_by_governor_in_council"
+              },
+              {
+                "var": "appointed_under_this_act"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "appointed_by_governor_in_council"
+              },
+              {
+                "var": "appointed_under_this_act"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 119,
+        "end": 287,
+        "sha256": "00a276df93d729b61faff47fc918a40c15acdfc962ff8e102bceee41205dfeb6",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_494 (arg_appointed_by_governor_in_council arg_appointed_under_this_act : Bool) : Bool :=\n  ((arg_appointed_by_governor_in_council && arg_appointed_under_this_act) || (arg_appointed_by_governor_in_council && arg_appointed_under_this_act))\ntheorem candidate_qld_section_494_has_true_case : candidate_qld_section_494 true true = true := by decide\ntheorem candidate_qld_section_494_has_false_case : candidate_qld_section_494 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "495": {
+      "binding": {
+        "section": "495",
+        "text_sha256": "ac5618b08543c3e822396e6e5b8fb18f762bb21a81bde11531363066951e3015"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2483.2,
+            "prompt_sha256": "7825414369b791f56bc18e86d7ca1a0552bf797e6b0c08d8bf1d7a802102f3b7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 334,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 133904029
+          }
+        }
+      ],
+      "candidate": {
+        "name": "executive_act_attributed",
+        "meaning": "true means the executive officer's act is taken to have been done by the employing office",
+        "inputs": [
+          "executive_officer_act",
+          "in_name_or_for_employing_office"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "executive_officer_act",
+              "value": true
+            },
+            {
+              "input": "in_name_or_for_employing_office",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4",
+        "limitations": [
+          "does not model the definition of 'executive officer'",
+          "does not model the definition of 'employing office'",
+          "does not model the context or scope of the act",
+          "does not model the legal consequences of the attribution"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "executive_officer_act"
+          },
+          {
+            "var": "in_name_or_for_employing_office"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 128,
+        "end": 273,
+        "sha256": "fe41f7ea02647f2b2e2606acda6a24bb3682dcbd5bc777eadd2b9b27b46fca54",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_executive_act_attributed (arg_executive_officer_act arg_in_name_or_for_employing_office : Bool) : Bool :=\n  (arg_executive_officer_act && arg_in_name_or_for_employing_office)\ntheorem candidate_executive_act_attributed_has_true_case : candidate_executive_act_attributed true true = true := by decide\ntheorem candidate_executive_act_attributed_has_false_case : candidate_executive_act_attributed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "496": {
+      "binding": {
+        "section": "496",
+        "text_sha256": "d7401aafc56b7f555a3d98dd1a293b19d1183932e1e7f5f040b29d050a4abf0c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2273.63,
+            "prompt_sha256": "44d50a317d55ee8c691ff38fb8a93478314b01630c198d9b98ae605cd51d9267",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 450,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 131408467
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_delegate_power",
+        "meaning": "true means the executive officer is authorized to transfer their powers to another officer under the conditions of this section",
+        "inputs": [
+          "is_executive_officer",
+          "is_appropriately_qualified"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_executive_officer",
+              "value": true
+            },
+            {
+              "input": "is_appropriately_qualified",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L11, L12",
+        "limitations": [
+          "does not model the specific qualifications required for 'appropriately qualified'",
+          "does not model the context of 'employing office'",
+          "does not model the legal authority of the executive officer"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_executive_officer"
+          },
+          {
+            "var": "is_appropriately_qualified"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 43,
+        "end": 824,
+        "sha256": "b0f81647d731f82fc652767d4fe5675669a6bbf82bf5641b8caa006425b5f26c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_delegate_power (arg_is_executive_officer arg_is_appropriately_qualified : Bool) : Bool :=\n  (arg_is_executive_officer && arg_is_appropriately_qualified)\ntheorem candidate_can_delegate_power_has_true_case : candidate_can_delegate_power true true = true := by decide\ntheorem candidate_can_delegate_power_has_false_case : candidate_can_delegate_power false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "497": {
+      "binding": {
+        "section": "497",
+        "text_sha256": "df26559f684fc829872bf710cfcbf7eac3dc01595cc0f48b449066e2ecd946a9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1935.9,
+            "prompt_sha256": "76e59c7f965b093ceefa2ca8f00a7a306426c0906b156aa55b360fc3be7c163b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 408,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 143,
+            "load_duration_ns": 133272029
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_decide_terms",
+        "meaning": "true means the employing office has the authority to determine the terms of employment of its employees",
+        "inputs": [
+          "employing_office_exists",
+          "employees_under_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "employing_office_exists",
+              "value": true
+            },
+            {
+              "input": "employees_under_act",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L9",
+        "limitations": [
+          "subject_to_industrial_instrument",
+          "excludes_public_sector_act"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "employing_office_exists"
+          },
+          {
+            "var": "employees_under_act"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 213,
+        "end": 498,
+        "sha256": "169f05ffd27b5603d9bcf6092533860d1856577e18d7c3ca0737c50551412fe4",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_decide_terms (arg_employing_office_exists arg_employees_under_act : Bool) : Bool :=\n  (arg_employing_office_exists && arg_employees_under_act)\ntheorem candidate_may_decide_terms_has_true_case : candidate_may_decide_terms true true = true := by decide\ntheorem candidate_may_decide_terms_has_false_case : candidate_may_decide_terms false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "498": {
+      "binding": {
+        "section": "498",
+        "text_sha256": "78ac0466b809f370a5937ad0aee20933a46bd2af357f75cb42f7c4c3cce662b8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2362.47,
+            "prompt_sha256": "b5483da169e1e21fec6c4c5f6ab671e84b1d59adb8404cf8b516d858988fbd04",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 787,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 136414352
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_person_employed_by_employing_office",
+        "meaning": "true means the person is an employee of the employing office",
+        "inputs": [
+          "is_person_performing_work_under_arrangement",
+          "is_arrangement_entered_under_subsection_1"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_person_performing_work_under_arrangement",
+              "value": true
+            },
+            {
+              "input": "is_arrangement_entered_under_subsection_1",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L27, L29",
+        "limitations": [
+          "does not model the nature of the work performed",
+          "does not model the definition of 'employing office'",
+          "does not model the definition of 'person'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_person_performing_work_under_arrangement"
+          },
+          {
+            "var": "is_arrangement_entered_under_subsection_1"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1499,
+        "end": 1671,
+        "sha256": "e9735063646a38a0eab420d0c5b642c87003740ba2820a963251248c4971b39d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L27",
+          "L29"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_person_employed_by_employing_office (arg_is_person_performing_work_under_arrangement arg_is_arrangement_entered_under_subsection_1 : Bool) : Bool :=\n  (arg_is_person_performing_work_under_arrangement && arg_is_arrangement_entered_under_subsection_1)\ntheorem candidate_is_person_employed_by_employing_office_has_true_case : candidate_is_person_employed_by_employing_office true true = true := by decide\ntheorem candidate_is_person_employed_by_employing_office_has_false_case : candidate_is_person_employed_by_employing_office false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "499": {
+      "binding": {
+        "section": "499",
+        "text_sha256": "a0df861e2cc7d6b005edd83c134e4b4440e8b7322303f52dc44718917a0aa783"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2613.88,
+            "prompt_sha256": "8e98b0f43680fb786382bf162e882fb3ca1c6971683b7756d669c7c38f2dba71",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 627,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 228,
+            "load_duration_ns": 130743285
+          }
+        }
+      ],
+      "candidate": {
+        "name": "consider_annual_statements",
+        "meaning": "true means the executive officer must consider the annual financial statements and the auditor-general’s report as soon as practicable after they are received by the employing office",
+        "inputs": [
+          "executive_officer_receives_annual_statements",
+          "auditor_general_report_received"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "executive_officer_receives_annual_statements",
+              "value": true
+            },
+            {
+              "input": "auditor_general_report_received",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L12, L13, L14, L15, L16, L22, L23",
+        "limitations": [
+          "does not model the definition of 'statutory body' or 'executive officer'",
+          "does not model the conditions under which the Financial Accountability Act 2009 applies",
+          "does not model the requirement to consider observations, suggestions or comments"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "executive_officer_receives_annual_statements"
+          },
+          {
+            "var": "auditor_general_report_received"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 566,
+        "end": 1582,
+        "sha256": "f1de2cb9575a1219d5f7ef8b05046b81eb6d0c0ead2eee0cde6fa176f5db880d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L12",
+          "L13",
+          "L14",
+          "L15",
+          "L16",
+          "L22",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_consider_annual_statements (arg_executive_officer_receives_annual_statements arg_auditor_general_report_received : Bool) : Bool :=\n  (arg_executive_officer_receives_annual_statements && arg_auditor_general_report_received)\ntheorem candidate_consider_annual_statements_has_true_case : candidate_consider_annual_statements true true = true := by decide\ntheorem candidate_consider_annual_statements_has_false_case : candidate_consider_annual_statements false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "500": {
+      "binding": {
+        "section": "500",
+        "text_sha256": "500d47a210fa80478dd23463bb40ece87f3bfcd56629574c50262a037e66eb49"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2179.6,
+            "prompt_sha256": "7b1075cb56c561f719154c5a63be2c76ceedb94a28bdda8ecd06d778b07356ea",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 330,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 132714049
+          },
+          "original_name": "is_employing_office_under_crime_and_corruption_act",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_500",
+        "meaning": "true means the employing office is a unit of public administration under the Crime and Corruption Act 2001",
+        "inputs": [
+          "is_unit_of_public_administration",
+          "is_under_crime_and_corruption_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_unit_of_public_administration",
+              "value": true
+            },
+            {
+              "input": "is_under_crime_and_corruption_act",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "does not model the definition of 'unit of public administration'",
+          "does not model the full scope of the Crime and Corruption Act 2001",
+          "does not model the relationship between the employing office and other statutory obligations"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_unit_of_public_administration"
+          },
+          {
+            "var": "is_under_crime_and_corruption_act"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 130,
+        "end": 178,
+        "sha256": "09970ed53b92fd4ec999bd8414b902f64e6b49cf5d5d269c0855abee38302278",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_500 (arg_is_unit_of_public_administration arg_is_under_crime_and_corruption_act : Bool) : Bool :=\n  (arg_is_unit_of_public_administration && arg_is_under_crime_and_corruption_act)\ntheorem candidate_qld_section_500_has_true_case : candidate_qld_section_500 true true = true := by decide\ntheorem candidate_qld_section_500_has_false_case : candidate_qld_section_500 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

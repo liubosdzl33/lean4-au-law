@@ -837,3 +837,35 @@ python3 tools/draft_queensland.py --source tenancies --authority-administration 
 python3 -m tools.compare_queensland_authority_administration --check --verify-lean
 python3 -m tools.check_qld_authority_administration_conflicts --check --verify-lean
 ```
+
+## Residential Tenancies Employing Office
+
+[EmployingOffice.lean](../LeanAuLaw/Queensland/EmployingOffice.lean)
+models selected rules in sections 491–500 of the pinned 17 August 2026
+reprint. The office is separate from the authority. The model covers
+executive appointment and attribution, delegation, staff terms, work
+arrangements and financial reporting duties. It reuses the authority's
+power-specific qualification test. The [section pins](../data/qld_employing_office_source.json)
+bind the model to the official PDF.
+
+Ten local Qwen3 8B drafts took 11 attempts, using 5,072 prompt tokens and
+1,940 generated tokens over 24.08 seconds of model-call time. The
+[restricted comparisons](../reports/qld_employing_office_comparisons.json)
+found seven differences in 34 hypothetical assignments. Sections 491, 492
+and 500 contain fixed statutory classifications, so some assignments
+deliberately vary facts that the Act fixes. Section 493 produced no
+comparable factual findings. The section 499 comparison assumes executive
+receipt coincides with office receipt. These drafts remain unapproved.
+
+The [interaction report](../reports/qld_employing_office_conflicts.json)
+checks six scenarios across 36 assignments. It records the intended
+coexistence of office employment and the prohibition on employment by the
+other entity. Recipient roles and reporting receipts are supplied findings.
+The report does not establish the absence of other legal conflicts.
+
+```sh
+python3 -m tools.verify_qld_employing_office
+python3 tools/draft_queensland.py --source tenancies --employing-office --check
+python3 -m tools.compare_queensland_employing_office --check --verify-lean
+python3 -m tools.check_qld_employing_office_conflicts --check --verify-lean
+```

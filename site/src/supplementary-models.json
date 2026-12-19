@@ -718,5 +718,13 @@
     "model_path": "LeanAuLaw/Queensland/AuthorityAdministration.lean",
     "label": "Authority finances and administration",
     "short_label": "Administration"
+  },
+  {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_pins": "data/qld_employing_office_source.json",
+    "model_path": "LeanAuLaw/Queensland/EmployingOffice.lean",
+    "label": "Residential tenancies employing office",
+    "short_label": "Employing office"
   }
 ]

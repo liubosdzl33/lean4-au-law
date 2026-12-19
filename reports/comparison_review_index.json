@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 211,
-    "counted_rows": 1497,
-    "assignments": 32537,
-    "disagreements": 9790,
-    "reports_with_disagreements": 164,
-    "uncounted_rows": 269,
+    "reports": 212,
+    "counted_rows": 1506,
+    "assignments": 32571,
+    "disagreements": 9797,
+    "reports_with_disagreements": 165,
+    "uncounted_rows": 270,
     "unbound_rows": 29,
     "unsupported_containers": 0
   },
@@ -3392,6 +3392,36 @@
           "label": "218",
           "assignments": 8,
           "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_employing_office_comparisons.json",
+      "sha256": "e323a75811ef25006afc3391d01b50395d8ccf217f3b919648ed8d03343d5198",
+      "counted_rows": 9,
+      "assignments": 34,
+      "disagreements": 7,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "491",
+          "assignments": 2,
+          "disagreements": 1
+        },
+        {
+          "row": 2,
+          "label": "492",
+          "assignments": 4,
+          "disagreements": 3
+        },
+        {
+          "row": 10,
+          "label": "500",
+          "assignments": 4,
+          "disagreements": 3
         }
       ],
       "container": "list"

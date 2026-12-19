@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "index_sha256": "d373d0fc72a5a64e1eef06f38fe9eb7f9932db3e4e45048aa6115995eaf7a700",
-  "supplementary_sha256": "9371bfa90c6a34e374ae4706a8e5831aec47e154734f41ffe83e2146cf585f10",
+  "supplementary_sha256": "1d751a2914271be45cf2172cd2879802a00a77a47ae832e29497ef0ae6532571",
   "indexed_versions": 61,
-  "supplementary_models": 90,
+  "supplementary_models": 91,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -610,7 +610,7 @@
       "official_url": "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073",
       "manifest": "data/manifest_queensland.json",
       "model_path": "LeanAuLaw/Queensland/ResidentialTenanciesAndRoomingAccommodationAct2008.lean",
-      "supplementary_models": 2
+      "supplementary_models": 3
     },
     {
       "key": "sa-criminal-law-consolidation-act-1935",

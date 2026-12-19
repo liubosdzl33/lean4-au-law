@@ -47,3 +47,9 @@ comply can coexist. The report records this expected overlap separately
 from the [local draft comparisons](../reports/qld_authority_administration_comparisons.json).
 Run `python3 -m tools.check_qld_authority_administration_conflicts --check --verify-lean`
 after building Lean to reproduce the configured checks.
+
+The [employing office interaction report](../reports/qld_employing_office_conflicts.json)
+checks the office's employment and delegation rules alongside the
+authority's rules. It records expected overlaps and supplied assumptions.
+The [draft comparisons](../reports/qld_employing_office_comparisons.json)
+are separate from these interaction checks.

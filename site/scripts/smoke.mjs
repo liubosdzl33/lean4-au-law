@@ -373,7 +373,9 @@ try {
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def discountEligible/).waitFor();
   await page.goto(base + '#/docs');
-  await page.locator('#first-steps').getByRole('link', { name: 'Tutorial', exact: true }).waitFor();
+  const learn = page.locator('#first-steps').getByRole('link', { name: 'Learn with the tutorial' });
+  assert.equal((await learn.innerText()).trim(), 'Learn');
+  assert.equal(await learn.getAttribute('href'), '#/learn');
   await page.locator('#maintainer-guide').getByRole('link', { name: 'Build', exact: true }).click();
   await page.getByRole('heading', { name: 'Build and publish the portal' }).waitFor();
   const outline = page.getByRole('navigation', { name: 'On this page' });

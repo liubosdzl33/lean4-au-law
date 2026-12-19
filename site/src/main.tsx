@@ -97,7 +97,7 @@ function ExamplePreview() {
       <p>Evidence Act 1995, section 64(2) supplies a useful example of a civil hearsay route. Try hypothetical findings and inspect the selected rule.</p>
       <div className="walk-links">
         <a className="text-link" href={example.source.url}>Law text <Icon name="external" size={16}/></a>
-        <a className="text-link" href="#/learn">Tutorial <Icon name="arrow" size={17}/></a>
+        <a className="text-link" href="#/learn" aria-label="Learn with the tutorial">Learn <Icon name="arrow" size={17}/></a>
       </div>
     </div>
     <div className="example-panel">
@@ -127,7 +127,7 @@ function SourceTrail() {
     <div className="section-heading"><div>
       <div className="eyebrow"><span className="pixel-dot"/> SOURCE TO LEAN</div>
       <h2 id="source-trail-heading">Follow one provision</h2>
-    </div><a className="text-link" href="#/learn">Try it <Icon name="arrow" size={17}/></a></div>
+    </div><a className="text-link" href="#/learn" aria-label="Try the example">Try <Icon name="arrow" size={17}/></a></div>
     <p className="trail-intro">Lean 4 is a proof assistant that checks mathematical statements about a formal model. Follow these links to see how one selected legal provision is represented.</p>
     <ol className="trail-stages">{stages.map((stage, i) => <li key={stage.label}>
       <span className="trail-number" aria-hidden="true">0{i + 1}</span>
@@ -163,7 +163,7 @@ function Home({ section }: { section: string | null }) {
               <a className="button primary" href="#/laws">Laws <Icon name="arrow" size={19}/></a>
               <a className="button secondary" href="#/docs"><Icon name="book" size={18}/> Docs</a>
             </div>
-            <a className="text-link hero-tutorial-link" href="#/learn">Tutorial <Icon name="arrow" size={17}/></a>
+            <a className="text-link hero-tutorial-link" href="#/learn" aria-label="Learn with the tutorial">Learn <Icon name="arrow" size={17}/></a>
           </div>
           <div className="col-sm-6 atlas-figure-wrap">
             <figure className="art-frame">
@@ -231,7 +231,7 @@ function Home({ section }: { section: string | null }) {
         <div><div className="eyebrow"><span className="pixel-dot"/> THE METHOD</div><h2>From legislation<br/>to a checked model</h2>
           <p>Lean checks claims about an encoded model. Reviewing the official text, its context and the model’s assumptions remains essential.</p>
           <div className="walk-links">
-            <a className="text-link" href="#/learn">Try it <Icon name="arrow" size={17}/></a>
+            <a className="text-link" href="#/learn" aria-label="Try the example">Try <Icon name="arrow" size={17}/></a>
             <a className="text-link" href={docHref('conflict_checks')}>Conflicts <Icon name="arrow" size={17}/></a>
           </div>
         </div>
@@ -329,7 +329,7 @@ type GuidePath = {
 const guidePaths: GuidePath[] = [
     { title: 'Tutorials', description: 'Learn by following a worked example.', icon: 'book',
       slug: 'tutorials', audience: 'New readers', outcome: 'Trace a provision from its official text to a selected Lean definition and experiment with hypothetical findings.',
-      links: [['Try it', 'walkthrough'], ['Tutorial', 'portal_tutorial'], ['Hearsay', 'civil_hearsay'], ['Posters', 'posters-readme']] },
+      links: [['Try', 'walkthrough'], ['Tutorial', 'portal_tutorial'], ['Hearsay', 'civil_hearsay'], ['Posters', 'posters-readme']] },
     { title: 'How-to guides', description: 'Complete a practical task in the repository.', icon: 'terminal',
       slug: 'how-to', audience: 'Developers and contributors', outcome: 'Build the portal, reproduce the checks and prepare a source-linked contribution.',
       links: [['Build', 'portal_how_to'], ['Checks', 'reproduce'], ['Contribute', 'contributing']] },
@@ -396,7 +396,7 @@ function DocsIntro({ section }: { section: string | null }) {
         <h2>Follow a provision into Lean</h2>
         <p>See an official source, try a small rule and inspect its Lean definition. The example covers one selected provision.</p>
       </div>
-      <a className="button primary" href="#/learn">Tutorial <Icon name="arrow" size={18}/></a>
+      <a className="button primary" href="#/learn" aria-label="Learn with the tutorial">Learn <Icon name="arrow" size={18}/></a>
     </section>
     <section id="guide-paths" className="block">
       <div className="docs-path-heading"><h2>Choose a guide</h2><p>Diátaxis organises the material by what you want to do.</p></div>

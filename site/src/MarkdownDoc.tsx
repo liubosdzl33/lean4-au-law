@@ -95,7 +95,7 @@ export default function MarkdownDoc({ doc, section }: { doc: Doc; section: strin
     if (!content) return;
     if (section) requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView());
   }, [content, section]);
-  if (error) return <p>Could not load this document. <a href={repo + '/blob/main/' + doc.path}>Read it on GitHub</a>.</p>;
+  if (error) return <p>Could not load this document. <a href={repo + '/blob/main/' + doc.path}>GitHub</a>.</p>;
   if (content === null) return <p>Loading document…</p>;
   return <div className={headings.length ? 'document-reading-layout' : undefined}>
     {!!headings.length && <DocumentOutline headings={headings} doc={doc}/>}

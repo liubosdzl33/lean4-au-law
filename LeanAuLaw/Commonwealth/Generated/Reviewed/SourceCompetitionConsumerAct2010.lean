@@ -11617,6 +11617,486 @@ theorem acl_receipt_repair_power_depends_on_noticeAboutConsumerRepair :
 theorem acl_receipt_repair_power_rejecting_assignment :
     acl_receipt_repair_power false false = false := rfl
 
+/- Reviewed on 2026-12-19. The Commonwealth Minister may make a standard by written notice for the injury-prevention purpose for one or both kinds.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c. -/
+def acl_standard_make (minister writtenNotice injuryPurpose goodsKind servicesKind : Bool) : Bool :=
+  (minister && writtenNotice && injuryPurpose && (goodsKind || servicesKind))
+theorem acl_standard_make_satisfying_assignment :
+    acl_standard_make true true true false true = true := rfl
+theorem acl_standard_make_depends_on_minister :
+    (acl_standard_make false true true false true = false) ∧
+      acl_standard_make true true true false true = true := by constructor <;> rfl
+theorem acl_standard_make_depends_on_writtenNotice :
+    (acl_standard_make true false true false true = false) ∧
+      acl_standard_make true true true false true = true := by constructor <;> rfl
+theorem acl_standard_make_depends_on_injuryPurpose :
+    (acl_standard_make true true false false true = false) ∧
+      acl_standard_make true true true false true = true := by constructor <;> rfl
+theorem acl_standard_make_depends_on_goodsKind :
+    (acl_standard_make true true true false false = false) ∧
+      acl_standard_make true true true true false = true := by constructor <;> rfl
+theorem acl_standard_make_depends_on_servicesKind :
+    (acl_standard_make true true true false false = false) ∧
+      acl_standard_make true true true false true = true := by constructor <;> rfl
+theorem acl_standard_make_rejecting_assignment :
+    acl_standard_make false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The listed matters are illustrative. Other matters require a finding of power under subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c. -/
+def acl_standard_goods_matter (goodsStandard listedMatter otherWithinPower : Bool) : Bool :=
+  (goodsStandard && (listedMatter || otherWithinPower))
+theorem acl_standard_goods_matter_satisfying_assignment :
+    acl_standard_goods_matter true false true = true := rfl
+theorem acl_standard_goods_matter_depends_on_goodsStandard :
+    (acl_standard_goods_matter false false true = false) ∧
+      acl_standard_goods_matter true false true = true := by constructor <;> rfl
+theorem acl_standard_goods_matter_depends_on_listedMatter :
+    (acl_standard_goods_matter true false false = false) ∧
+      acl_standard_goods_matter true true false = true := by constructor <;> rfl
+theorem acl_standard_goods_matter_depends_on_otherWithinPower :
+    (acl_standard_goods_matter true false false = false) ∧
+      acl_standard_goods_matter true false true = true := by constructor <;> rfl
+theorem acl_standard_goods_matter_rejecting_assignment :
+    acl_standard_goods_matter false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The list for services is illustrative and does not limit subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c. -/
+def acl_standard_services_matter (servicesStandard listedMatter otherWithinPower : Bool) : Bool :=
+  (servicesStandard && (listedMatter || otherWithinPower))
+theorem acl_standard_services_matter_satisfying_assignment :
+    acl_standard_services_matter true false true = true := rfl
+theorem acl_standard_services_matter_depends_on_servicesStandard :
+    (acl_standard_services_matter false false true = false) ∧
+      acl_standard_services_matter true false true = true := by constructor <;> rfl
+theorem acl_standard_services_matter_depends_on_listedMatter :
+    (acl_standard_services_matter true false false = false) ∧
+      acl_standard_services_matter true true false = true := by constructor <;> rfl
+theorem acl_standard_services_matter_depends_on_otherWithinPower :
+    (acl_standard_services_matter true false false = false) ∧
+      acl_standard_services_matter true false true = true := by constructor <;> rfl
+theorem acl_standard_services_matter_rejecting_assignment :
+    acl_standard_services_matter false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A standard may address incidental or related matters concerning prevention or reduction of injury risk.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c. -/
+def acl_standard_incidental (standard incidentalOrRelated injuryPrevention : Bool) : Bool :=
+  (standard && incidentalOrRelated && injuryPrevention)
+theorem acl_standard_incidental_satisfying_assignment :
+    acl_standard_incidental true true true = true := rfl
+theorem acl_standard_incidental_depends_on_standard :
+    (acl_standard_incidental false true true = false) ∧
+      acl_standard_incidental true true true = true := by constructor <;> rfl
+theorem acl_standard_incidental_depends_on_incidentalOrRelated :
+    (acl_standard_incidental true false true = false) ∧
+      acl_standard_incidental true true true = true := by constructor <;> rfl
+theorem acl_standard_incidental_depends_on_injuryPrevention :
+    (acl_standard_incidental true true false = false) ∧
+      acl_standard_incidental true true true = true := by constructor <;> rfl
+theorem acl_standard_incidental_rejecting_assignment :
+    acl_standard_incidental false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A standard may incorporate another instrument or writing at a particular time or from time to time, with or without modification.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c. -/
+def acl_standard_incorporate (standard otherInstrument fixedTime fromTimeToTime : Bool) : Bool :=
+  (standard && otherInstrument && (fixedTime || fromTimeToTime))
+theorem acl_standard_incorporate_satisfying_assignment :
+    acl_standard_incorporate true true false true = true := rfl
+theorem acl_standard_incorporate_depends_on_standard :
+    (acl_standard_incorporate false true false true = false) ∧
+      acl_standard_incorporate true true false true = true := by constructor <;> rfl
+theorem acl_standard_incorporate_depends_on_otherInstrument :
+    (acl_standard_incorporate true false false true = false) ∧
+      acl_standard_incorporate true true false true = true := by constructor <;> rfl
+theorem acl_standard_incorporate_depends_on_fixedTime :
+    (acl_standard_incorporate true true false false = false) ∧
+      acl_standard_incorporate true true true false = true := by constructor <;> rfl
+theorem acl_standard_incorporate_depends_on_fromTimeToTime :
+    (acl_standard_incorporate true true false false = false) ∧
+      acl_standard_incorporate true true false true = true := by constructor <;> rfl
+theorem acl_standard_incorporate_rejecting_assignment :
+    acl_standard_incorporate false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An incorporated instrument prepared or approved by an Australian or international standards body permits provision on matters it deals with.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c. -/
+def acl_standard_standards_body (incorporated preparedOrApprovedByStandardsBody matterInInstrument : Bool) : Bool :=
+  (incorporated && preparedOrApprovedByStandardsBody && matterInInstrument)
+theorem acl_standard_standards_body_satisfying_assignment :
+    acl_standard_standards_body true true true = true := rfl
+theorem acl_standard_standards_body_depends_on_incorporated :
+    (acl_standard_standards_body false true true = false) ∧
+      acl_standard_standards_body true true true = true := by constructor <;> rfl
+theorem acl_standard_standards_body_depends_on_preparedOrApprovedByStandardsBody :
+    (acl_standard_standards_body true false true = false) ∧
+      acl_standard_standards_body true true true = true := by constructor <;> rfl
+theorem acl_standard_standards_body_depends_on_matterInInstrument :
+    (acl_standard_standards_body true true false = false) ∧
+      acl_standard_standards_body true true true = true := by constructor <;> rfl
+theorem acl_standard_standards_body_rejecting_assignment :
+    acl_standard_standards_body false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Trade supply is prohibited where the applicable consumer-goods safety standard is in force and the goods fail it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a. -/
+def acl_standard_goods_bar (tradeSupply standardInForce noncompliant : Bool) : Bool :=
+  (tradeSupply && standardInForce && noncompliant)
+theorem acl_standard_goods_bar_satisfying_assignment :
+    acl_standard_goods_bar true true true = true := rfl
+theorem acl_standard_goods_bar_depends_on_tradeSupply :
+    (acl_standard_goods_bar false true true = false) ∧
+      acl_standard_goods_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_goods_bar_depends_on_standardInForce :
+    (acl_standard_goods_bar true false true = false) ∧
+      acl_standard_goods_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_goods_bar_depends_on_noncompliant :
+    (acl_standard_goods_bar true true false = false) ∧
+      acl_standard_goods_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_goods_bar_rejecting_assignment :
+    acl_standard_goods_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A trade offer for supply other than export is prohibited where subsection (1) prohibits supply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a. -/
+def acl_standard_offer_bar (tradeOffer otherThanExport supplyProhibited : Bool) : Bool :=
+  (tradeOffer && otherThanExport && supplyProhibited)
+theorem acl_standard_offer_bar_satisfying_assignment :
+    acl_standard_offer_bar true true true = true := rfl
+theorem acl_standard_offer_bar_depends_on_tradeOffer :
+    (acl_standard_offer_bar false true true = false) ∧
+      acl_standard_offer_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_offer_bar_depends_on_otherThanExport :
+    (acl_standard_offer_bar true false true = false) ∧
+      acl_standard_offer_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_offer_bar_depends_on_supplyProhibited :
+    (acl_standard_offer_bar true true false = false) ∧
+      acl_standard_offer_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_offer_bar_rejecting_assignment :
+    acl_standard_offer_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Manufacture, possession or control in or for trade is prohibited where subsection (1) prohibits supply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a. -/
+def acl_standard_possession_bar (tradePurpose manufacturePossessControl supplyProhibited : Bool) : Bool :=
+  (tradePurpose && manufacturePossessControl && supplyProhibited)
+theorem acl_standard_possession_bar_satisfying_assignment :
+    acl_standard_possession_bar true true true = true := rfl
+theorem acl_standard_possession_bar_depends_on_tradePurpose :
+    (acl_standard_possession_bar false true true = false) ∧
+      acl_standard_possession_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_possession_bar_depends_on_manufacturePossessControl :
+    (acl_standard_possession_bar true false true = false) ∧
+      acl_standard_possession_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_possession_bar_depends_on_supplyProhibited :
+    (acl_standard_possession_bar true true false = false) ∧
+      acl_standard_possession_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_possession_bar_rejecting_assignment :
+    acl_standard_possession_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. In Part 5-2 proceedings for subsection (3), the defendant must prove the conduct was not for supply other than export.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a. -/
+def acl_standard_defence (partFiveTwo subsectionThree provenNotDomesticSupplyPurpose : Bool) : Bool :=
+  (partFiveTwo && subsectionThree && provenNotDomesticSupplyPurpose)
+theorem acl_standard_defence_satisfying_assignment :
+    acl_standard_defence true true true = true := rfl
+theorem acl_standard_defence_depends_on_partFiveTwo :
+    (acl_standard_defence false true true = false) ∧
+      acl_standard_defence true true true = true := by constructor <;> rfl
+theorem acl_standard_defence_depends_on_subsectionThree :
+    (acl_standard_defence true false true = false) ∧
+      acl_standard_defence true true true = true := by constructor <;> rfl
+theorem acl_standard_defence_depends_on_provenNotDomesticSupplyPurpose :
+    (acl_standard_defence true true false = false) ∧
+      acl_standard_defence true true true = true := by constructor <;> rfl
+theorem acl_standard_defence_rejecting_assignment :
+    acl_standard_defence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The export exception requires written application and approval by written notice to the person.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a. -/
+def acl_standard_export_approval (writtenApplication ministerWrittenApproval : Bool) : Bool :=
+  (writtenApplication && ministerWrittenApproval)
+theorem acl_standard_export_approval_satisfying_assignment :
+    acl_standard_export_approval true true = true := rfl
+theorem acl_standard_export_approval_depends_on_writtenApplication :
+    (acl_standard_export_approval false true = false) ∧
+      acl_standard_export_approval true true = true := by constructor <;> rfl
+theorem acl_standard_export_approval_depends_on_ministerWrittenApproval :
+    (acl_standard_export_approval true false = false) ∧
+      acl_standard_export_approval true true = true := by constructor <;> rfl
+theorem acl_standard_export_approval_rejecting_assignment :
+    acl_standard_export_approval false false = false := rfl
+
+/- Reviewed on 2026-12-19. Trade export of goods prohibited from supply requires the application and written approval in subsection (5).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a. -/
+def acl_standard_export_bar (tradeExport supplyProhibited approvalConditions : Bool) : Bool :=
+  (tradeExport && supplyProhibited && (!approvalConditions))
+theorem acl_standard_export_bar_satisfying_assignment :
+    acl_standard_export_bar true true false = true := rfl
+theorem acl_standard_export_bar_depends_on_tradeExport :
+    (acl_standard_export_bar false true false = false) ∧
+      acl_standard_export_bar true true false = true := by constructor <;> rfl
+theorem acl_standard_export_bar_depends_on_supplyProhibited :
+    (acl_standard_export_bar true false false = false) ∧
+      acl_standard_export_bar true true false = true := by constructor <;> rfl
+theorem acl_standard_export_bar_depends_on_approvalConditions :
+    (acl_standard_export_bar true true false = true) ∧
+      acl_standard_export_bar true true true = false := by constructor <;> rfl
+theorem acl_standard_export_bar_rejecting_assignment :
+    acl_standard_export_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. After approval, a statement of particulars must be tabled in each House within seven sitting days of that House.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a. -/
+def acl_standard_tabling (approval statementParticulars tabledInHouse withinSevenSittingDays : Bool) : Bool :=
+  ((!approval) || (statementParticulars && tabledInHouse && withinSevenSittingDays))
+theorem acl_standard_tabling_satisfying_assignment :
+    acl_standard_tabling false false false false = true := rfl
+theorem acl_standard_tabling_depends_on_approval :
+    (acl_standard_tabling false false false false = true) ∧
+      acl_standard_tabling true false false false = false := by constructor <;> rfl
+theorem acl_standard_tabling_depends_on_statementParticulars :
+    (acl_standard_tabling true false true true = false) ∧
+      acl_standard_tabling true true true true = true := by constructor <;> rfl
+theorem acl_standard_tabling_depends_on_tabledInHouse :
+    (acl_standard_tabling true true false true = false) ∧
+      acl_standard_tabling true true true true = true := by constructor <;> rfl
+theorem acl_standard_tabling_depends_on_withinSevenSittingDays :
+    (acl_standard_tabling true true true false = false) ∧
+      acl_standard_tabling true true true true = true := by constructor <;> rfl
+theorem acl_standard_tabling_rejecting_assignment :
+    acl_standard_tabling true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For this Schedule, causation is deemed where the specified cause and compliant-goods counterfactual are established.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a. -/
+def acl_standard_goods_causation (contraveningSupply loss defectOrDanger foreseeableUse informationContraryStandard noLossIfCompliant : Bool) : Bool :=
+  (contraveningSupply && loss && (defectOrDanger || foreseeableUse || informationContraryStandard) && noLossIfCompliant)
+theorem acl_standard_goods_causation_satisfying_assignment :
+    acl_standard_goods_causation true true false false true true = true := rfl
+theorem acl_standard_goods_causation_depends_on_contraveningSupply :
+    (acl_standard_goods_causation false true false false true true = false) ∧
+      acl_standard_goods_causation true true false false true true = true := by constructor <;> rfl
+theorem acl_standard_goods_causation_depends_on_loss :
+    (acl_standard_goods_causation true false false false true true = false) ∧
+      acl_standard_goods_causation true true false false true true = true := by constructor <;> rfl
+theorem acl_standard_goods_causation_depends_on_defectOrDanger :
+    (acl_standard_goods_causation true true false false false true = false) ∧
+      acl_standard_goods_causation true true true false false true = true := by constructor <;> rfl
+theorem acl_standard_goods_causation_depends_on_foreseeableUse :
+    (acl_standard_goods_causation true true false false false true = false) ∧
+      acl_standard_goods_causation true true false true false true = true := by constructor <;> rfl
+theorem acl_standard_goods_causation_depends_on_informationContraryStandard :
+    (acl_standard_goods_causation true true false false false true = false) ∧
+      acl_standard_goods_causation true true false false true true = true := by constructor <;> rfl
+theorem acl_standard_goods_causation_depends_on_noLossIfCompliant :
+    (acl_standard_goods_causation true true false false true false = false) ∧
+      acl_standard_goods_causation true true false false true true = true := by constructor <;> rfl
+theorem acl_standard_goods_causation_rejecting_assignment :
+    acl_standard_goods_causation false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Trade supply of product related services is prohibited where the applicable standard is in force and the services fail it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 107 Supplying etc. product related services that do not comply with safety standards / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5c7860726182b1946658bc8761e40b2c785bfc101de8c4fc6da754160d579e5f. -/
+def acl_standard_services_bar (tradeSupply standardInForce noncompliant : Bool) : Bool :=
+  (tradeSupply && standardInForce && noncompliant)
+theorem acl_standard_services_bar_satisfying_assignment :
+    acl_standard_services_bar true true true = true := rfl
+theorem acl_standard_services_bar_depends_on_tradeSupply :
+    (acl_standard_services_bar false true true = false) ∧
+      acl_standard_services_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_services_bar_depends_on_standardInForce :
+    (acl_standard_services_bar true false true = false) ∧
+      acl_standard_services_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_services_bar_depends_on_noncompliant :
+    (acl_standard_services_bar true true false = false) ∧
+      acl_standard_services_bar true true true = true := by constructor <;> rfl
+theorem acl_standard_services_bar_rejecting_assignment :
+    acl_standard_services_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A trade offer for services prohibited from supply by subsection (1) is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 107 Supplying etc. product related services that do not comply with safety standards / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5c7860726182b1946658bc8761e40b2c785bfc101de8c4fc6da754160d579e5f. -/
+def acl_standard_services_offer (tradeOffer supplyProhibited : Bool) : Bool :=
+  (tradeOffer && supplyProhibited)
+theorem acl_standard_services_offer_satisfying_assignment :
+    acl_standard_services_offer true true = true := rfl
+theorem acl_standard_services_offer_depends_on_tradeOffer :
+    (acl_standard_services_offer false true = false) ∧
+      acl_standard_services_offer true true = true := by constructor <;> rfl
+theorem acl_standard_services_offer_depends_on_supplyProhibited :
+    (acl_standard_services_offer true false = false) ∧
+      acl_standard_services_offer true true = true := by constructor <;> rfl
+theorem acl_standard_services_offer_rejecting_assignment :
+    acl_standard_services_offer false false = false := rfl
+
+/- Reviewed on 2026-12-19. For the goods-related causes the goods must result from the services. The information cause and counterfactual are separate conditions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 107 Supplying etc. product related services that do not comply with safety standards / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5c7860726182b1946658bc8761e40b2c785bfc101de8c4fc6da754160d579e5f. -/
+def acl_standard_services_causation (contraveningSupply loss resultingGoods defectOrDanger foreseeableUse informationContraryStandard noLossIfCompliant : Bool) : Bool :=
+  (contraveningSupply && loss && ((resultingGoods && (defectOrDanger || foreseeableUse)) || informationContraryStandard) && noLossIfCompliant)
+theorem acl_standard_services_causation_satisfying_assignment :
+    acl_standard_services_causation true true false false false true true = true := rfl
+theorem acl_standard_services_causation_depends_on_contraveningSupply :
+    (acl_standard_services_causation false true false false false true true = false) ∧
+      acl_standard_services_causation true true false false false true true = true := by constructor <;> rfl
+theorem acl_standard_services_causation_depends_on_loss :
+    (acl_standard_services_causation true false false false false true true = false) ∧
+      acl_standard_services_causation true true false false false true true = true := by constructor <;> rfl
+theorem acl_standard_services_causation_depends_on_resultingGoods :
+    (acl_standard_services_causation true true false false true false true = false) ∧
+      acl_standard_services_causation true true true false true false true = true := by constructor <;> rfl
+theorem acl_standard_services_causation_depends_on_defectOrDanger :
+    (acl_standard_services_causation true true true false false false true = false) ∧
+      acl_standard_services_causation true true true true false false true = true := by constructor <;> rfl
+theorem acl_standard_services_causation_depends_on_foreseeableUse :
+    (acl_standard_services_causation true true true false false false true = false) ∧
+      acl_standard_services_causation true true true false true false true = true := by constructor <;> rfl
+theorem acl_standard_services_causation_depends_on_informationContraryStandard :
+    (acl_standard_services_causation true true false false false false true = false) ∧
+      acl_standard_services_causation true true false false false true true = true := by constructor <;> rfl
+theorem acl_standard_services_causation_depends_on_noLossIfCompliant :
+    (acl_standard_services_causation true true false false false true false = false) ∧
+      acl_standard_services_causation true true false false false true true = true := by constructor <;> rfl
+theorem acl_standard_services_causation_rejecting_assignment :
+    acl_standard_services_causation false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The standard must be in force and specify at least two alternative sets for the standard or part of it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 108 Requirements relating to alternative methods of complying / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14. -/
+def acl_standard_applies (standardInForce atLeastTwoAlternatives : Bool) : Bool :=
+  (standardInForce && atLeastTwoAlternatives)
+theorem acl_standard_applies_satisfying_assignment :
+    acl_standard_applies true true = true := rfl
+theorem acl_standard_applies_depends_on_standardInForce :
+    (acl_standard_applies false true = false) ∧
+      acl_standard_applies true true = true := by constructor <;> rfl
+theorem acl_standard_applies_depends_on_atLeastTwoAlternatives :
+    (acl_standard_applies true false = false) ∧
+      acl_standard_applies true true = true := by constructor <;> rfl
+theorem acl_standard_applies_rejecting_assignment :
+    acl_standard_applies false false = false := rfl
+
+/- Reviewed on 2026-12-19. A written regulator request triggers the written nomination duty for past, present or intended trade supply or offer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 108 Requirements relating to alternative methods of complying / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14. -/
+def acl_standard_request_duty (sectionApplies tradePast tradePresent tradeIntended writtenRequest : Bool) : Bool :=
+  (sectionApplies && (tradePast || tradePresent || tradeIntended) && writtenRequest)
+theorem acl_standard_request_duty_satisfying_assignment :
+    acl_standard_request_duty true false false true true = true := rfl
+theorem acl_standard_request_duty_depends_on_sectionApplies :
+    (acl_standard_request_duty false false false true true = false) ∧
+      acl_standard_request_duty true false false true true = true := by constructor <;> rfl
+theorem acl_standard_request_duty_depends_on_tradePast :
+    (acl_standard_request_duty true false false false true = false) ∧
+      acl_standard_request_duty true true false false true = true := by constructor <;> rfl
+theorem acl_standard_request_duty_depends_on_tradePresent :
+    (acl_standard_request_duty true false false false true = false) ∧
+      acl_standard_request_duty true false true false true = true := by constructor <;> rfl
+theorem acl_standard_request_duty_depends_on_tradeIntended :
+    (acl_standard_request_duty true false false false true = false) ∧
+      acl_standard_request_duty true false false true true = true := by constructor <;> rfl
+theorem acl_standard_request_duty_depends_on_writtenRequest :
+    (acl_standard_request_duty true false false true false = false) ∧
+      acl_standard_request_duty true false false true true = true := by constructor <;> rfl
+theorem acl_standard_request_duty_rejecting_assignment :
+    acl_standard_request_duty false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A person subject to the request must give the regulator a written notice nominating one set within the specified period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 108 Requirements relating to alternative methods of complying / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14. -/
+def acl_standard_response (duty writtenNotice nominatesOne withinSpecifiedPeriod : Bool) : Bool :=
+  ((!duty) || (writtenNotice && nominatesOne && withinSpecifiedPeriod))
+theorem acl_standard_response_satisfying_assignment :
+    acl_standard_response false false false false = true := rfl
+theorem acl_standard_response_depends_on_duty :
+    (acl_standard_response false false false false = true) ∧
+      acl_standard_response true false false false = false := by constructor <;> rfl
+theorem acl_standard_response_depends_on_writtenNotice :
+    (acl_standard_response true false true true = false) ∧
+      acl_standard_response true true true true = true := by constructor <;> rfl
+theorem acl_standard_response_depends_on_nominatesOne :
+    (acl_standard_response true true false true = false) ∧
+      acl_standard_response true true true true = true := by constructor <;> rfl
+theorem acl_standard_response_depends_on_withinSpecifiedPeriod :
+    (acl_standard_response true true true false = false) ∧
+      acl_standard_response true true true true = true := by constructor <;> rfl
+theorem acl_standard_response_rejecting_assignment :
+    acl_standard_response true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Past or present trade supply or offer and nomination by any means must coincide with failure of the nominated set.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 108 Requirements relating to alternative methods of complying / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14. -/
+def acl_standard_nomination_breach (sectionApplies tradePast tradePresent nominated noncompliantWithNominated : Bool) : Bool :=
+  (sectionApplies && (tradePast || tradePresent) && nominated && noncompliantWithNominated)
+theorem acl_standard_nomination_breach_satisfying_assignment :
+    acl_standard_nomination_breach true false true true true = true := rfl
+theorem acl_standard_nomination_breach_depends_on_sectionApplies :
+    (acl_standard_nomination_breach false false true true true = false) ∧
+      acl_standard_nomination_breach true false true true true = true := by constructor <;> rfl
+theorem acl_standard_nomination_breach_depends_on_tradePast :
+    (acl_standard_nomination_breach true false false true true = false) ∧
+      acl_standard_nomination_breach true true false true true = true := by constructor <;> rfl
+theorem acl_standard_nomination_breach_depends_on_tradePresent :
+    (acl_standard_nomination_breach true false false true true = false) ∧
+      acl_standard_nomination_breach true false true true true = true := by constructor <;> rfl
+theorem acl_standard_nomination_breach_depends_on_nominated :
+    (acl_standard_nomination_breach true false true false true = false) ∧
+      acl_standard_nomination_breach true false true true true = true := by constructor <;> rfl
+theorem acl_standard_nomination_breach_depends_on_noncompliantWithNominated :
+    (acl_standard_nomination_breach true false true true false = false) ∧
+      acl_standard_nomination_breach true false true true true = true := by constructor <;> rfl
+theorem acl_standard_nomination_breach_rejecting_assignment :
+    acl_standard_nomination_breach false false false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -18408,5 +18888,257 @@ theorem acl_receipt_repair_power_input_assignments_are_distinct : (booleanAssign
 theorem acl_receipt_repair_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem acl_receipt_repair_power_truth_table_true_count : booleanTrueCount acl_receipt_repair_power_truth_table = 1 := by decide
 theorem acl_receipt_repair_power_truth_table_false_count : booleanFalseCount acl_receipt_repair_power_truth_table = 3 := by decide
+
+def acl_standard_make_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [minister, writtenNotice, injuryPurpose, goodsKind, servicesKind] =>
+        acl_standard_make minister writtenNotice injuryPurpose goodsKind servicesKind
+    | _ => false)
+theorem acl_standard_make_truth_table_row_count : acl_standard_make_truth_table.length = 32 := by simp [acl_standard_make_truth_table, booleanAssignments_length]
+theorem acl_standard_make_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_standard_make_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_standard_make_truth_table_true_count : booleanTrueCount acl_standard_make_truth_table = 3 := by decide
+theorem acl_standard_make_truth_table_false_count : booleanFalseCount acl_standard_make_truth_table = 29 := by decide
+
+def acl_standard_goods_matter_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [goodsStandard, listedMatter, otherWithinPower] =>
+        acl_standard_goods_matter goodsStandard listedMatter otherWithinPower
+    | _ => false)
+theorem acl_standard_goods_matter_truth_table_row_count : acl_standard_goods_matter_truth_table.length = 8 := by simp [acl_standard_goods_matter_truth_table, booleanAssignments_length]
+theorem acl_standard_goods_matter_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_standard_goods_matter_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_standard_goods_matter_truth_table_true_count : booleanTrueCount acl_standard_goods_matter_truth_table = 3 := by decide
+theorem acl_standard_goods_matter_truth_table_false_count : booleanFalseCount acl_standard_goods_matter_truth_table = 5 := by decide
+
+def acl_standard_services_matter_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [servicesStandard, listedMatter, otherWithinPower] =>
+        acl_standard_services_matter servicesStandard listedMatter otherWithinPower
+    | _ => false)
+theorem acl_standard_services_matter_truth_table_row_count : acl_standard_services_matter_truth_table.length = 8 := by simp [acl_standard_services_matter_truth_table, booleanAssignments_length]
+theorem acl_standard_services_matter_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_standard_services_matter_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_standard_services_matter_truth_table_true_count : booleanTrueCount acl_standard_services_matter_truth_table = 3 := by decide
+theorem acl_standard_services_matter_truth_table_false_count : booleanFalseCount acl_standard_services_matter_truth_table = 5 := by decide
+
+def acl_standard_incidental_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [standard, incidentalOrRelated, injuryPrevention] =>
+        acl_standard_incidental standard incidentalOrRelated injuryPrevention
+    | _ => false)
+theorem acl_standard_incidental_truth_table_row_count : acl_standard_incidental_truth_table.length = 8 := by simp [acl_standard_incidental_truth_table, booleanAssignments_length]
+theorem acl_standard_incidental_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_standard_incidental_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_standard_incidental_truth_table_true_count : booleanTrueCount acl_standard_incidental_truth_table = 1 := by decide
+theorem acl_standard_incidental_truth_table_false_count : booleanFalseCount acl_standard_incidental_truth_table = 7 := by decide
+
+def acl_standard_incorporate_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [standard, otherInstrument, fixedTime, fromTimeToTime] =>
+        acl_standard_incorporate standard otherInstrument fixedTime fromTimeToTime
+    | _ => false)
+theorem acl_standard_incorporate_truth_table_row_count : acl_standard_incorporate_truth_table.length = 16 := by simp [acl_standard_incorporate_truth_table, booleanAssignments_length]
+theorem acl_standard_incorporate_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_standard_incorporate_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_standard_incorporate_truth_table_true_count : booleanTrueCount acl_standard_incorporate_truth_table = 3 := by decide
+theorem acl_standard_incorporate_truth_table_false_count : booleanFalseCount acl_standard_incorporate_truth_table = 13 := by decide
+
+def acl_standard_standards_body_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [incorporated, preparedOrApprovedByStandardsBody, matterInInstrument] =>
+        acl_standard_standards_body incorporated preparedOrApprovedByStandardsBody matterInInstrument
+    | _ => false)
+theorem acl_standard_standards_body_truth_table_row_count : acl_standard_standards_body_truth_table.length = 8 := by simp [acl_standard_standards_body_truth_table, booleanAssignments_length]
+theorem acl_standard_standards_body_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_standard_standards_body_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_standard_standards_body_truth_table_true_count : booleanTrueCount acl_standard_standards_body_truth_table = 1 := by decide
+theorem acl_standard_standards_body_truth_table_false_count : booleanFalseCount acl_standard_standards_body_truth_table = 7 := by decide
+
+def acl_standard_goods_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, standardInForce, noncompliant] =>
+        acl_standard_goods_bar tradeSupply standardInForce noncompliant
+    | _ => false)
+theorem acl_standard_goods_bar_truth_table_row_count : acl_standard_goods_bar_truth_table.length = 8 := by simp [acl_standard_goods_bar_truth_table, booleanAssignments_length]
+theorem acl_standard_goods_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_standard_goods_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_standard_goods_bar_truth_table_true_count : booleanTrueCount acl_standard_goods_bar_truth_table = 1 := by decide
+theorem acl_standard_goods_bar_truth_table_false_count : booleanFalseCount acl_standard_goods_bar_truth_table = 7 := by decide
+
+def acl_standard_offer_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeOffer, otherThanExport, supplyProhibited] =>
+        acl_standard_offer_bar tradeOffer otherThanExport supplyProhibited
+    | _ => false)
+theorem acl_standard_offer_bar_truth_table_row_count : acl_standard_offer_bar_truth_table.length = 8 := by simp [acl_standard_offer_bar_truth_table, booleanAssignments_length]
+theorem acl_standard_offer_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_standard_offer_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_standard_offer_bar_truth_table_true_count : booleanTrueCount acl_standard_offer_bar_truth_table = 1 := by decide
+theorem acl_standard_offer_bar_truth_table_false_count : booleanFalseCount acl_standard_offer_bar_truth_table = 7 := by decide
+
+def acl_standard_possession_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradePurpose, manufacturePossessControl, supplyProhibited] =>
+        acl_standard_possession_bar tradePurpose manufacturePossessControl supplyProhibited
+    | _ => false)
+theorem acl_standard_possession_bar_truth_table_row_count : acl_standard_possession_bar_truth_table.length = 8 := by simp [acl_standard_possession_bar_truth_table, booleanAssignments_length]
+theorem acl_standard_possession_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_standard_possession_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_standard_possession_bar_truth_table_true_count : booleanTrueCount acl_standard_possession_bar_truth_table = 1 := by decide
+theorem acl_standard_possession_bar_truth_table_false_count : booleanFalseCount acl_standard_possession_bar_truth_table = 7 := by decide
+
+def acl_standard_defence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [partFiveTwo, subsectionThree, provenNotDomesticSupplyPurpose] =>
+        acl_standard_defence partFiveTwo subsectionThree provenNotDomesticSupplyPurpose
+    | _ => false)
+theorem acl_standard_defence_truth_table_row_count : acl_standard_defence_truth_table.length = 8 := by simp [acl_standard_defence_truth_table, booleanAssignments_length]
+theorem acl_standard_defence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_standard_defence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_standard_defence_truth_table_true_count : booleanTrueCount acl_standard_defence_truth_table = 1 := by decide
+theorem acl_standard_defence_truth_table_false_count : booleanFalseCount acl_standard_defence_truth_table = 7 := by decide
+
+def acl_standard_export_approval_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writtenApplication, ministerWrittenApproval] =>
+        acl_standard_export_approval writtenApplication ministerWrittenApproval
+    | _ => false)
+theorem acl_standard_export_approval_truth_table_row_count : acl_standard_export_approval_truth_table.length = 4 := by simp [acl_standard_export_approval_truth_table, booleanAssignments_length]
+theorem acl_standard_export_approval_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_standard_export_approval_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_standard_export_approval_truth_table_true_count : booleanTrueCount acl_standard_export_approval_truth_table = 1 := by decide
+theorem acl_standard_export_approval_truth_table_false_count : booleanFalseCount acl_standard_export_approval_truth_table = 3 := by decide
+
+def acl_standard_export_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeExport, supplyProhibited, approvalConditions] =>
+        acl_standard_export_bar tradeExport supplyProhibited approvalConditions
+    | _ => false)
+theorem acl_standard_export_bar_truth_table_row_count : acl_standard_export_bar_truth_table.length = 8 := by simp [acl_standard_export_bar_truth_table, booleanAssignments_length]
+theorem acl_standard_export_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_standard_export_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_standard_export_bar_truth_table_true_count : booleanTrueCount acl_standard_export_bar_truth_table = 1 := by decide
+theorem acl_standard_export_bar_truth_table_false_count : booleanFalseCount acl_standard_export_bar_truth_table = 7 := by decide
+
+def acl_standard_tabling_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [approval, statementParticulars, tabledInHouse, withinSevenSittingDays] =>
+        acl_standard_tabling approval statementParticulars tabledInHouse withinSevenSittingDays
+    | _ => false)
+theorem acl_standard_tabling_truth_table_row_count : acl_standard_tabling_truth_table.length = 16 := by simp [acl_standard_tabling_truth_table, booleanAssignments_length]
+theorem acl_standard_tabling_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_standard_tabling_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_standard_tabling_truth_table_true_count : booleanTrueCount acl_standard_tabling_truth_table = 9 := by decide
+theorem acl_standard_tabling_truth_table_false_count : booleanFalseCount acl_standard_tabling_truth_table = 7 := by decide
+
+def acl_standard_goods_causation_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [contraveningSupply, loss, defectOrDanger, foreseeableUse, informationContraryStandard, noLossIfCompliant] =>
+        acl_standard_goods_causation contraveningSupply loss defectOrDanger foreseeableUse informationContraryStandard noLossIfCompliant
+    | _ => false)
+theorem acl_standard_goods_causation_truth_table_row_count : acl_standard_goods_causation_truth_table.length = 64 := by simp [acl_standard_goods_causation_truth_table, booleanAssignments_length]
+theorem acl_standard_goods_causation_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_standard_goods_causation_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_standard_goods_causation_truth_table_true_count : booleanTrueCount acl_standard_goods_causation_truth_table = 7 := by decide
+theorem acl_standard_goods_causation_truth_table_false_count : booleanFalseCount acl_standard_goods_causation_truth_table = 57 := by decide
+
+def acl_standard_services_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, standardInForce, noncompliant] =>
+        acl_standard_services_bar tradeSupply standardInForce noncompliant
+    | _ => false)
+theorem acl_standard_services_bar_truth_table_row_count : acl_standard_services_bar_truth_table.length = 8 := by simp [acl_standard_services_bar_truth_table, booleanAssignments_length]
+theorem acl_standard_services_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_standard_services_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_standard_services_bar_truth_table_true_count : booleanTrueCount acl_standard_services_bar_truth_table = 1 := by decide
+theorem acl_standard_services_bar_truth_table_false_count : booleanFalseCount acl_standard_services_bar_truth_table = 7 := by decide
+
+def acl_standard_services_offer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [tradeOffer, supplyProhibited] =>
+        acl_standard_services_offer tradeOffer supplyProhibited
+    | _ => false)
+theorem acl_standard_services_offer_truth_table_row_count : acl_standard_services_offer_truth_table.length = 4 := by simp [acl_standard_services_offer_truth_table, booleanAssignments_length]
+theorem acl_standard_services_offer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_standard_services_offer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_standard_services_offer_truth_table_true_count : booleanTrueCount acl_standard_services_offer_truth_table = 1 := by decide
+theorem acl_standard_services_offer_truth_table_false_count : booleanFalseCount acl_standard_services_offer_truth_table = 3 := by decide
+
+def acl_standard_services_causation_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [contraveningSupply, loss, resultingGoods, defectOrDanger, foreseeableUse, informationContraryStandard, noLossIfCompliant] =>
+        acl_standard_services_causation contraveningSupply loss resultingGoods defectOrDanger foreseeableUse informationContraryStandard noLossIfCompliant
+    | _ => false)
+theorem acl_standard_services_causation_truth_table_row_count : acl_standard_services_causation_truth_table.length = 128 := by simp [acl_standard_services_causation_truth_table, booleanAssignments_length]
+theorem acl_standard_services_causation_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_standard_services_causation_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_standard_services_causation_truth_table_true_count : booleanTrueCount acl_standard_services_causation_truth_table = 11 := by decide
+theorem acl_standard_services_causation_truth_table_false_count : booleanFalseCount acl_standard_services_causation_truth_table = 117 := by decide
+
+def acl_standard_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [standardInForce, atLeastTwoAlternatives] =>
+        acl_standard_applies standardInForce atLeastTwoAlternatives
+    | _ => false)
+theorem acl_standard_applies_truth_table_row_count : acl_standard_applies_truth_table.length = 4 := by simp [acl_standard_applies_truth_table, booleanAssignments_length]
+theorem acl_standard_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_standard_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_standard_applies_truth_table_true_count : booleanTrueCount acl_standard_applies_truth_table = 1 := by decide
+theorem acl_standard_applies_truth_table_false_count : booleanFalseCount acl_standard_applies_truth_table = 3 := by decide
+
+def acl_standard_request_duty_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, tradePast, tradePresent, tradeIntended, writtenRequest] =>
+        acl_standard_request_duty sectionApplies tradePast tradePresent tradeIntended writtenRequest
+    | _ => false)
+theorem acl_standard_request_duty_truth_table_row_count : acl_standard_request_duty_truth_table.length = 32 := by simp [acl_standard_request_duty_truth_table, booleanAssignments_length]
+theorem acl_standard_request_duty_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_standard_request_duty_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_standard_request_duty_truth_table_true_count : booleanTrueCount acl_standard_request_duty_truth_table = 7 := by decide
+theorem acl_standard_request_duty_truth_table_false_count : booleanFalseCount acl_standard_request_duty_truth_table = 25 := by decide
+
+def acl_standard_response_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [duty, writtenNotice, nominatesOne, withinSpecifiedPeriod] =>
+        acl_standard_response duty writtenNotice nominatesOne withinSpecifiedPeriod
+    | _ => false)
+theorem acl_standard_response_truth_table_row_count : acl_standard_response_truth_table.length = 16 := by simp [acl_standard_response_truth_table, booleanAssignments_length]
+theorem acl_standard_response_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_standard_response_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_standard_response_truth_table_true_count : booleanTrueCount acl_standard_response_truth_table = 9 := by decide
+theorem acl_standard_response_truth_table_false_count : booleanFalseCount acl_standard_response_truth_table = 7 := by decide
+
+def acl_standard_nomination_breach_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, tradePast, tradePresent, nominated, noncompliantWithNominated] =>
+        acl_standard_nomination_breach sectionApplies tradePast tradePresent nominated noncompliantWithNominated
+    | _ => false)
+theorem acl_standard_nomination_breach_truth_table_row_count : acl_standard_nomination_breach_truth_table.length = 32 := by simp [acl_standard_nomination_breach_truth_table, booleanAssignments_length]
+theorem acl_standard_nomination_breach_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_standard_nomination_breach_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_standard_nomination_breach_truth_table_true_count : booleanTrueCount acl_standard_nomination_breach_truth_table = 3 := by decide
+theorem acl_standard_nomination_breach_truth_table_false_count : booleanFalseCount acl_standard_nomination_breach_truth_table = 29 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

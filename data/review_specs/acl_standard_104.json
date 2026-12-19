@@ -1,0 +1,239 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "104",
+  "provision_key": "v3:7fac92098bb3e5f736e96f37adcf6c20ceb1e1b5f8a06cbf3fd58023ff1635b7",
+  "provision_sha256": "1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "104": {
+      "start": 0,
+      "end": 2264,
+      "sha256": "1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c"
+    },
+    "104(1)": {
+      "start": 76,
+      "end": 355,
+      "sha256": "03fe89a0f0481a1b476d9e4b6f1edc674877dbf6f707c0c91ed8e29e97d18e45"
+    },
+    "104(2)": {
+      "start": 356,
+      "end": 959,
+      "sha256": "c8b47200a3f011633600b60e2edbfda732ab366776e9ab5d354e9138bb372dda"
+    },
+    "104(3)": {
+      "start": 960,
+      "end": 1483,
+      "sha256": "5e20911f4c9f87712ad4dd6cae96311d623973f7d57d05276f366a7d622f1640"
+    },
+    "104(4)": {
+      "start": 1484,
+      "end": 1614,
+      "sha256": "446167d5b2aa369a08a1ef87cfb68f43d667c82c312741ca6a7b46f02b38d83c"
+    },
+    "104(5)": {
+      "start": 1615,
+      "end": 1936,
+      "sha256": "3ac5e79f18644ec63cd40765e39fe3ef010a37ee4f9724f1bebe7b35bb0b6fb3"
+    },
+    "104(6)": {
+      "start": 1937,
+      "end": 2264,
+      "sha256": "a92b8ab12c7bb67410b2fae58192b63ba798092e87650f31f47afb7a8048c699"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_standard_make",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "minister",
+        "writtenNotice",
+        "injuryPurpose",
+        "goodsKind",
+        "servicesKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "injuryPurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "goodsKind"
+              },
+              {
+                "var": "servicesKind"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Commonwealth Minister may make a standard by written notice for the injury-prevention purpose for one or both kinds.",
+      "passage_ids": [
+        "104(1)"
+      ]
+    },
+    {
+      "id": "acl_standard_goods_matter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "goodsStandard",
+        "listedMatter",
+        "otherWithinPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goodsStandard"
+          },
+          {
+            "or": [
+              {
+                "var": "listedMatter"
+              },
+              {
+                "var": "otherWithinPower"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The listed matters are illustrative. Other matters require a finding of power under subsection (1).",
+      "passage_ids": [
+        "104(2)"
+      ]
+    },
+    {
+      "id": "acl_standard_services_matter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "servicesStandard",
+        "listedMatter",
+        "otherWithinPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "servicesStandard"
+          },
+          {
+            "or": [
+              {
+                "var": "listedMatter"
+              },
+              {
+                "var": "otherWithinPower"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The list for services is illustrative and does not limit subsection (1).",
+      "passage_ids": [
+        "104(3)"
+      ]
+    },
+    {
+      "id": "acl_standard_incidental",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "standard",
+        "incidentalOrRelated",
+        "injuryPrevention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standard"
+          },
+          {
+            "var": "incidentalOrRelated"
+          },
+          {
+            "var": "injuryPrevention"
+          }
+        ]
+      },
+      "review_note": "A standard may address incidental or related matters concerning prevention or reduction of injury risk.",
+      "passage_ids": [
+        "104(4)"
+      ]
+    },
+    {
+      "id": "acl_standard_incorporate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "standard",
+        "otherInstrument",
+        "fixedTime",
+        "fromTimeToTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standard"
+          },
+          {
+            "var": "otherInstrument"
+          },
+          {
+            "or": [
+              {
+                "var": "fixedTime"
+              },
+              {
+                "var": "fromTimeToTime"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A standard may incorporate another instrument or writing at a particular time or from time to time, with or without modification.",
+      "passage_ids": [
+        "104(5)"
+      ]
+    },
+    {
+      "id": "acl_standard_standards_body",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "incorporated",
+        "preparedOrApprovedByStandardsBody",
+        "matterInInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incorporated"
+          },
+          {
+            "var": "preparedOrApprovedByStandardsBody"
+          },
+          {
+            "var": "matterInInstrument"
+          }
+        ]
+      },
+      "review_note": "An incorporated instrument prepared or approved by an Australian or international standards body permits provision on matters it deals with.",
+      "passage_ids": [
+        "104(6)"
+      ]
+    }
+  ]
+}

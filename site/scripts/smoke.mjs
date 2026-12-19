@@ -503,6 +503,14 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem thresholdAutomatic');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem thresholdAutomatic/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  const standardsLink = page.locator('.supplementary-models .text-link').filter({ hasText: 'Standards' });
+  assert.equal(await standardsLink.innerText(), 'Standards →');
+  await standardsLink.click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer safety standards/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem nominationRequiresPastOrPresent');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem nominationRequiresPastOrPresent/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

@@ -222729,6 +222729,742 @@
       "excerpt_sha256": "a327e9a498aa1c882c99072979dbad3dcda324ce3665907b2d21af5d2b4d2573",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 103 Repairers must comply with prescribed requirements / subsection (1)"
+    },
+    {
+      "id": "acl_standard_make",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth Minister may make a standard by written notice for the injury-prevention purpose for one or both kinds.",
+      "boolean_inputs": [
+        "minister",
+        "writtenNotice",
+        "injuryPurpose",
+        "goodsKind",
+        "servicesKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "injuryPurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "goodsKind"
+              },
+              {
+                "var": "servicesKind"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "104",
+      "provision_key": "v3:7fac92098bb3e5f736e96f37adcf6c20ceb1e1b5f8a06cbf3fd58023ff1635b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (1)"
+    },
+    {
+      "id": "acl_standard_goods_matter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed matters are illustrative. Other matters require a finding of power under subsection (1).",
+      "boolean_inputs": [
+        "goodsStandard",
+        "listedMatter",
+        "otherWithinPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goodsStandard"
+          },
+          {
+            "or": [
+              {
+                "var": "listedMatter"
+              },
+              {
+                "var": "otherWithinPower"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "104",
+      "provision_key": "v3:7fac92098bb3e5f736e96f37adcf6c20ceb1e1b5f8a06cbf3fd58023ff1635b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (2)"
+    },
+    {
+      "id": "acl_standard_services_matter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The list for services is illustrative and does not limit subsection (1).",
+      "boolean_inputs": [
+        "servicesStandard",
+        "listedMatter",
+        "otherWithinPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "servicesStandard"
+          },
+          {
+            "or": [
+              {
+                "var": "listedMatter"
+              },
+              {
+                "var": "otherWithinPower"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "104",
+      "provision_key": "v3:7fac92098bb3e5f736e96f37adcf6c20ceb1e1b5f8a06cbf3fd58023ff1635b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (3)"
+    },
+    {
+      "id": "acl_standard_incidental",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A standard may address incidental or related matters concerning prevention or reduction of injury risk.",
+      "boolean_inputs": [
+        "standard",
+        "incidentalOrRelated",
+        "injuryPrevention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standard"
+          },
+          {
+            "var": "incidentalOrRelated"
+          },
+          {
+            "var": "injuryPrevention"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "104",
+      "provision_key": "v3:7fac92098bb3e5f736e96f37adcf6c20ceb1e1b5f8a06cbf3fd58023ff1635b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (4)"
+    },
+    {
+      "id": "acl_standard_incorporate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A standard may incorporate another instrument or writing at a particular time or from time to time, with or without modification.",
+      "boolean_inputs": [
+        "standard",
+        "otherInstrument",
+        "fixedTime",
+        "fromTimeToTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standard"
+          },
+          {
+            "var": "otherInstrument"
+          },
+          {
+            "or": [
+              {
+                "var": "fixedTime"
+              },
+              {
+                "var": "fromTimeToTime"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "104",
+      "provision_key": "v3:7fac92098bb3e5f736e96f37adcf6c20ceb1e1b5f8a06cbf3fd58023ff1635b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (5)"
+    },
+    {
+      "id": "acl_standard_standards_body",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An incorporated instrument prepared or approved by an Australian or international standards body permits provision on matters it deals with.",
+      "boolean_inputs": [
+        "incorporated",
+        "preparedOrApprovedByStandardsBody",
+        "matterInInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incorporated"
+          },
+          {
+            "var": "preparedOrApprovedByStandardsBody"
+          },
+          {
+            "var": "matterInInstrument"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "104",
+      "provision_key": "v3:7fac92098bb3e5f736e96f37adcf6c20ceb1e1b5f8a06cbf3fd58023ff1635b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services / subsection (6)"
+    },
+    {
+      "id": "acl_standard_goods_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trade supply is prohibited where the applicable consumer-goods safety standard is in force and the goods fail it.",
+      "boolean_inputs": [
+        "tradeSupply",
+        "standardInForce",
+        "noncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "noncompliant"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "106",
+      "provision_key": "v3:d10a720e706adbf9c401ce33cd5e486a3ab4567583429beccfb383955a6a91ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (1)"
+    },
+    {
+      "id": "acl_standard_offer_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A trade offer for supply other than export is prohibited where subsection (1) prohibits supply.",
+      "boolean_inputs": [
+        "tradeOffer",
+        "otherThanExport",
+        "supplyProhibited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOffer"
+          },
+          {
+            "var": "otherThanExport"
+          },
+          {
+            "var": "supplyProhibited"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "106",
+      "provision_key": "v3:d10a720e706adbf9c401ce33cd5e486a3ab4567583429beccfb383955a6a91ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (2)"
+    },
+    {
+      "id": "acl_standard_possession_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Manufacture, possession or control in or for trade is prohibited where subsection (1) prohibits supply.",
+      "boolean_inputs": [
+        "tradePurpose",
+        "manufacturePossessControl",
+        "supplyProhibited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradePurpose"
+          },
+          {
+            "var": "manufacturePossessControl"
+          },
+          {
+            "var": "supplyProhibited"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "106",
+      "provision_key": "v3:d10a720e706adbf9c401ce33cd5e486a3ab4567583429beccfb383955a6a91ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (3)"
+    },
+    {
+      "id": "acl_standard_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In Part 5-2 proceedings for subsection (3), the defendant must prove the conduct was not for supply other than export.",
+      "boolean_inputs": [
+        "partFiveTwo",
+        "subsectionThree",
+        "provenNotDomesticSupplyPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partFiveTwo"
+          },
+          {
+            "var": "subsectionThree"
+          },
+          {
+            "var": "provenNotDomesticSupplyPurpose"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "106",
+      "provision_key": "v3:d10a720e706adbf9c401ce33cd5e486a3ab4567583429beccfb383955a6a91ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (4)"
+    },
+    {
+      "id": "acl_standard_export_approval",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The export exception requires written application and approval by written notice to the person.",
+      "boolean_inputs": [
+        "writtenApplication",
+        "ministerWrittenApproval"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenApplication"
+          },
+          {
+            "var": "ministerWrittenApproval"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "106",
+      "provision_key": "v3:d10a720e706adbf9c401ce33cd5e486a3ab4567583429beccfb383955a6a91ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (5)"
+    },
+    {
+      "id": "acl_standard_export_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trade export of goods prohibited from supply requires the application and written approval in subsection (5).",
+      "boolean_inputs": [
+        "tradeExport",
+        "supplyProhibited",
+        "approvalConditions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeExport"
+          },
+          {
+            "var": "supplyProhibited"
+          },
+          {
+            "not": {
+              "var": "approvalConditions"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "106",
+      "provision_key": "v3:d10a720e706adbf9c401ce33cd5e486a3ab4567583429beccfb383955a6a91ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (5)"
+    },
+    {
+      "id": "acl_standard_tabling",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After approval, a statement of particulars must be tabled in each House within seven sitting days of that House.",
+      "boolean_inputs": [
+        "approval",
+        "statementParticulars",
+        "tabledInHouse",
+        "withinSevenSittingDays"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "approval"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "statementParticulars"
+              },
+              {
+                "var": "tabledInHouse"
+              },
+              {
+                "var": "withinSevenSittingDays"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "106",
+      "provision_key": "v3:d10a720e706adbf9c401ce33cd5e486a3ab4567583429beccfb383955a6a91ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (6)"
+    },
+    {
+      "id": "acl_standard_goods_causation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For this Schedule, causation is deemed where the specified cause and compliant-goods counterfactual are established.",
+      "boolean_inputs": [
+        "contraveningSupply",
+        "loss",
+        "defectOrDanger",
+        "foreseeableUse",
+        "informationContraryStandard",
+        "noLossIfCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contraveningSupply"
+          },
+          {
+            "var": "loss"
+          },
+          {
+            "or": [
+              {
+                "var": "defectOrDanger"
+              },
+              {
+                "var": "foreseeableUse"
+              },
+              {
+                "var": "informationContraryStandard"
+              }
+            ]
+          },
+          {
+            "var": "noLossIfCompliant"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "106",
+      "provision_key": "v3:d10a720e706adbf9c401ce33cd5e486a3ab4567583429beccfb383955a6a91ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c3160bc5323a89d6a3720b8b91ba854859d479260f6900e2adedfd8ac83e55a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 106 Supplying etc. consumer goods that do not comply with safety standards / subsection (7)"
+    },
+    {
+      "id": "acl_standard_services_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trade supply of product related services is prohibited where the applicable standard is in force and the services fail it.",
+      "boolean_inputs": [
+        "tradeSupply",
+        "standardInForce",
+        "noncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "noncompliant"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "107",
+      "provision_key": "v3:912dba62bd09dd96acdb6c6b40886156170bba97f1889ac12261e8b17254be59",
+      "extractor_version": 5,
+      "excerpt_sha256": "5c7860726182b1946658bc8761e40b2c785bfc101de8c4fc6da754160d579e5f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 107 Supplying etc. product related services that do not comply with safety standards / subsection (1)"
+    },
+    {
+      "id": "acl_standard_services_offer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A trade offer for services prohibited from supply by subsection (1) is prohibited.",
+      "boolean_inputs": [
+        "tradeOffer",
+        "supplyProhibited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOffer"
+          },
+          {
+            "var": "supplyProhibited"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "107",
+      "provision_key": "v3:912dba62bd09dd96acdb6c6b40886156170bba97f1889ac12261e8b17254be59",
+      "extractor_version": 5,
+      "excerpt_sha256": "5c7860726182b1946658bc8761e40b2c785bfc101de8c4fc6da754160d579e5f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 107 Supplying etc. product related services that do not comply with safety standards / subsection (2)"
+    },
+    {
+      "id": "acl_standard_services_causation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the goods-related causes the goods must result from the services. The information cause and counterfactual are separate conditions.",
+      "boolean_inputs": [
+        "contraveningSupply",
+        "loss",
+        "resultingGoods",
+        "defectOrDanger",
+        "foreseeableUse",
+        "informationContraryStandard",
+        "noLossIfCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contraveningSupply"
+          },
+          {
+            "var": "loss"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "resultingGoods"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "defectOrDanger"
+                      },
+                      {
+                        "var": "foreseeableUse"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "informationContraryStandard"
+              }
+            ]
+          },
+          {
+            "var": "noLossIfCompliant"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "107",
+      "provision_key": "v3:912dba62bd09dd96acdb6c6b40886156170bba97f1889ac12261e8b17254be59",
+      "extractor_version": 5,
+      "excerpt_sha256": "5c7860726182b1946658bc8761e40b2c785bfc101de8c4fc6da754160d579e5f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 107 Supplying etc. product related services that do not comply with safety standards / subsection (3)"
+    },
+    {
+      "id": "acl_standard_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The standard must be in force and specify at least two alternative sets for the standard or part of it.",
+      "boolean_inputs": [
+        "standardInForce",
+        "atLeastTwoAlternatives"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "atLeastTwoAlternatives"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "108",
+      "provision_key": "v3:8d8636a21d05aa3445f25ca6474d5a97bc98415bae328b199beb8136bd530825",
+      "extractor_version": 5,
+      "excerpt_sha256": "c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 108 Requirements relating to alternative methods of complying / subsection (1)"
+    },
+    {
+      "id": "acl_standard_request_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written regulator request triggers the written nomination duty for past, present or intended trade supply or offer.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "tradePast",
+        "tradePresent",
+        "tradeIntended",
+        "writtenRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "or": [
+              {
+                "var": "tradePast"
+              },
+              {
+                "var": "tradePresent"
+              },
+              {
+                "var": "tradeIntended"
+              }
+            ]
+          },
+          {
+            "var": "writtenRequest"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "108",
+      "provision_key": "v3:8d8636a21d05aa3445f25ca6474d5a97bc98415bae328b199beb8136bd530825",
+      "extractor_version": 5,
+      "excerpt_sha256": "c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 108 Requirements relating to alternative methods of complying / subsection (2)"
+    },
+    {
+      "id": "acl_standard_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person subject to the request must give the regulator a written notice nominating one set within the specified period.",
+      "boolean_inputs": [
+        "duty",
+        "writtenNotice",
+        "nominatesOne",
+        "withinSpecifiedPeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "writtenNotice"
+              },
+              {
+                "var": "nominatesOne"
+              },
+              {
+                "var": "withinSpecifiedPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "108",
+      "provision_key": "v3:8d8636a21d05aa3445f25ca6474d5a97bc98415bae328b199beb8136bd530825",
+      "extractor_version": 5,
+      "excerpt_sha256": "c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 108 Requirements relating to alternative methods of complying / subsection (2)"
+    },
+    {
+      "id": "acl_standard_nomination_breach",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Past or present trade supply or offer and nomination by any means must coincide with failure of the nominated set.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "tradePast",
+        "tradePresent",
+        "nominated",
+        "noncompliantWithNominated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "or": [
+              {
+                "var": "tradePast"
+              },
+              {
+                "var": "tradePresent"
+              }
+            ]
+          },
+          {
+            "var": "nominated"
+          },
+          {
+            "var": "noncompliantWithNominated"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "108",
+      "provision_key": "v3:8d8636a21d05aa3445f25ca6474d5a97bc98415bae328b199beb8136bd530825",
+      "extractor_version": 5,
+      "excerpt_sha256": "c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 108 Requirements relating to alternative methods of complying / subsection (3)"
     }
   ]
 }

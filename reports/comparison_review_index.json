@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 172,
-    "counted_rows": 1335,
-    "assignments": 29343,
+    "reports": 173,
+    "counted_rows": 1339,
+    "assignments": 29423,
     "disagreements": 9535,
     "reports_with_disagreements": 135,
     "uncounted_rows": 260,
@@ -63,6 +63,17 @@
           "disagreements": 2
         }
       ],
+      "container": "list"
+    },
+    {
+      "file": "acl_standard_comparisons.json",
+      "sha256": "f6b998d1aa3e02f02e3ff3bab98b9b4d62e91c5dddcea32c41f9bc4b2985a0ae",
+      "counted_rows": 4,
+      "assignments": 80,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
       "container": "list"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "758c99e933e762fd654f8d29f6d9e9731c6b3d50e719e616607539ecf2ea88e1",
+  "scenarios_sha256": "2e3fca4c3cd84a2014e23d138df269cbed206d7aa9128b6d550802f4507ef208",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -32392,6 +32392,100 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "101",
           "sha256": "974738e897cb10960f4c2bffdd99c6199e75ea58af32daeb1bb4ce25b875b38c"
+        }
+      ]
+    },
+    {
+      "id": "acl-standard-compliant-goods",
+      "interpretation": "Goods compliant with the supplied standard cannot satisfy the selected section 106(1) prohibition.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_standard_goods_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "106",
+          "sha256": "0246a5aa3f0266f3975d2da0e92508f3fbef14ea93ad085b964c0eddc3254faa"
+        }
+      ]
+    },
+    {
+      "id": "acl-standard-approved-export",
+      "interpretation": "The section 106(5) export prohibition is excluded when both approval conditions hold.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_standard_export_approval",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "106",
+          "sha256": "8c807f8909b841f7d5e86cd0c5bf7d8db4c107d2e19df00b5713cd085152dbe3"
+        },
+        {
+          "id": "acl_standard_export_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "106",
+          "sha256": "73267e6275cf081ff8cbd7d442c0f55e9542c41449e476c018612486ece1dc51"
+        }
+      ]
+    },
+    {
+      "id": "acl-standard-intention-only",
+      "interpretation": "Intention alone can trigger a written request but cannot establish the past or present conduct in section 108(3).",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 4,
+      "barred": 12,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_standard_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "108",
+          "sha256": "b9d3b6acd85fb4710134c4e7ad80920c19b1b86e5f86b3b87f9a5da2b64c910c"
+        },
+        {
+          "id": "acl_standard_nomination_breach",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "108",
+          "sha256": "949c06715225a6d5a03a4f5c368d00c0b9fdff777ea64639dd1241f55b7fe12f"
+        },
+        {
+          "id": "acl_standard_request_duty",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "108",
+          "sha256": "5f52661893bf164a9fd384cb2ff4ff671f43a676a04a0bea83b0b0100ece4f1d"
+        }
+      ]
+    },
+    {
+      "id": "acl-standard-services-counterfactual",
+      "interpretation": "The section 107(3) deeming rule requires that loss would not have occurred with compliant services.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 11,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_standard_services_causation",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "107",
+          "sha256": "f845a5a2d2a802b051c54035162c47cfbf064869d540894dfd60d4c5dae1c90d"
         }
       ]
     }

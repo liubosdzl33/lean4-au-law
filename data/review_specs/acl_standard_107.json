@@ -1,0 +1,139 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "107",
+  "provision_key": "v3:912dba62bd09dd96acdb6c6b40886156170bba97f1889ac12261e8b17254be59",
+  "provision_sha256": "5c7860726182b1946658bc8761e40b2c785bfc101de8c4fc6da754160d579e5f",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "107": {
+      "start": 0,
+      "end": 1375,
+      "sha256": "5c7860726182b1946658bc8761e40b2c785bfc101de8c4fc6da754160d579e5f"
+    },
+    "107(1)": {
+      "start": 85,
+      "end": 382,
+      "sha256": "b0437eb8485e8dd61933ac76efb81cf85d1e42b2ee156d45da264298e49e38b0"
+    },
+    "107(2)": {
+      "start": 383,
+      "end": 603,
+      "sha256": "998fca1c7c5ea82bc6d8f76b4cf7d453e6ef47c3175240eff4b53b3538659e0d"
+    },
+    "107(3)": {
+      "start": 604,
+      "end": 1375,
+      "sha256": "52bea7db627621d94e67d1d5f366d82ebda01a538cf06f366f24897248eb0d32"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_standard_services_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeSupply",
+        "standardInForce",
+        "noncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "noncompliant"
+          }
+        ]
+      },
+      "review_note": "Trade supply of product related services is prohibited where the applicable standard is in force and the services fail it.",
+      "passage_ids": [
+        "107(1)"
+      ]
+    },
+    {
+      "id": "acl_standard_services_offer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tradeOffer",
+        "supplyProhibited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOffer"
+          },
+          {
+            "var": "supplyProhibited"
+          }
+        ]
+      },
+      "review_note": "A trade offer for services prohibited from supply by subsection (1) is prohibited.",
+      "passage_ids": [
+        "107(2)"
+      ]
+    },
+    {
+      "id": "acl_standard_services_causation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "contraveningSupply",
+        "loss",
+        "resultingGoods",
+        "defectOrDanger",
+        "foreseeableUse",
+        "informationContraryStandard",
+        "noLossIfCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contraveningSupply"
+          },
+          {
+            "var": "loss"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "resultingGoods"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "defectOrDanger"
+                      },
+                      {
+                        "var": "foreseeableUse"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "informationContraryStandard"
+              }
+            ]
+          },
+          {
+            "var": "noLossIfCompliant"
+          }
+        ]
+      },
+      "review_note": "For the goods-related causes the goods must result from the services. The information cause and counterfactual are separate conditions.",
+      "passage_ids": [
+        "107(3)"
+      ]
+    }
+  ]
+}

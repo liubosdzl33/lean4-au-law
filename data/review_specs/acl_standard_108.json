@@ -1,0 +1,172 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "108",
+  "provision_key": "v3:8d8636a21d05aa3445f25ca6474d5a97bc98415bae328b199beb8136bd530825",
+  "provision_sha256": "c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "108": {
+      "start": 0,
+      "end": 1667,
+      "sha256": "c218e9c9588beab634ab7fb11125884e84a664664e0fb895de2c9e5a524f5d14"
+    },
+    "108(1)": {
+      "start": 62,
+      "end": 340,
+      "sha256": "5b4c107859398e616bfed1164135b9986d3a0d7674beb251d00cdfcb1167ba9f"
+    },
+    "108(2)": {
+      "start": 341,
+      "end": 1105,
+      "sha256": "074c48045f27e87d697a0c9f425498f9f239e73b0301e48670b9ec454cd78ce0"
+    },
+    "108(3)": {
+      "start": 1106,
+      "end": 1667,
+      "sha256": "93ffdbf4e04ea596ed12a83fcb9e6c51bbde35adf1b63910b1632aee355f9ffa"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_standard_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "standardInForce",
+        "atLeastTwoAlternatives"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "atLeastTwoAlternatives"
+          }
+        ]
+      },
+      "review_note": "The standard must be in force and specify at least two alternative sets for the standard or part of it.",
+      "passage_ids": [
+        "108(1)"
+      ]
+    },
+    {
+      "id": "acl_standard_request_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "tradePast",
+        "tradePresent",
+        "tradeIntended",
+        "writtenRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "or": [
+              {
+                "var": "tradePast"
+              },
+              {
+                "var": "tradePresent"
+              },
+              {
+                "var": "tradeIntended"
+              }
+            ]
+          },
+          {
+            "var": "writtenRequest"
+          }
+        ]
+      },
+      "review_note": "A written regulator request triggers the written nomination duty for past, present or intended trade supply or offer.",
+      "passage_ids": [
+        "108(2)"
+      ]
+    },
+    {
+      "id": "acl_standard_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "duty",
+        "writtenNotice",
+        "nominatesOne",
+        "withinSpecifiedPeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "writtenNotice"
+              },
+              {
+                "var": "nominatesOne"
+              },
+              {
+                "var": "withinSpecifiedPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A person subject to the request must give the regulator a written notice nominating one set within the specified period.",
+      "passage_ids": [
+        "108(2)"
+      ]
+    },
+    {
+      "id": "acl_standard_nomination_breach",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "sectionApplies",
+        "tradePast",
+        "tradePresent",
+        "nominated",
+        "noncompliantWithNominated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "or": [
+              {
+                "var": "tradePast"
+              },
+              {
+                "var": "tradePresent"
+              }
+            ]
+          },
+          {
+            "var": "nominated"
+          },
+          {
+            "var": "noncompliantWithNominated"
+          }
+        ]
+      },
+      "review_note": "Past or present trade supply or offer and nomination by any means must coincide with failure of the nominated set.",
+      "passage_ids": [
+        "108(3)"
+      ]
+    }
+  ]
+}

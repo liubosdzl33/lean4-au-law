@@ -52922,6 +52922,227 @@
       },
       "expect": "overlap",
       "interpretation": "A transparent itemised bill can still be charged for in breach of section 101(4)."
+    },
+    {
+      "id": "acl-standard-compliant-goods",
+      "variables": [
+        "trade",
+        "standard",
+        "noncompliant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_standard_goods_bar",
+          "inputs": {
+            "tradeSupply": {
+              "var": "trade"
+            },
+            "standardInForce": {
+              "var": "standard"
+            },
+            "noncompliant": {
+              "var": "noncompliant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noncompliant"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Goods compliant with the supplied standard cannot satisfy the selected section 106(1) prohibition."
+    },
+    {
+      "id": "acl-standard-approved-export",
+      "variables": [
+        "trade",
+        "prohibited",
+        "application",
+        "approval"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_standard_export_bar",
+          "inputs": {
+            "tradeExport": {
+              "var": "trade"
+            },
+            "supplyProhibited": {
+              "var": "prohibited"
+            },
+            "approvalConditions": {
+              "rule": {
+                "id": "acl_standard_export_approval",
+                "inputs": {
+                  "writtenApplication": {
+                    "var": "application"
+                  },
+                  "ministerWrittenApproval": {
+                    "var": "approval"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_standard_export_approval",
+          "inputs": {
+            "writtenApplication": {
+              "var": "application"
+            },
+            "ministerWrittenApproval": {
+              "var": "approval"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 106(5) export prohibition is excluded when both approval conditions hold."
+    },
+    {
+      "id": "acl-standard-intention-only",
+      "variables": [
+        "standard",
+        "alternatives",
+        "past",
+        "present",
+        "intended",
+        "request",
+        "nominated",
+        "noncompliant"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_standard_request_duty",
+              "inputs": {
+                "sectionApplies": {
+                  "rule": {
+                    "id": "acl_standard_applies",
+                    "inputs": {
+                      "standardInForce": {
+                        "var": "standard"
+                      },
+                      "atLeastTwoAlternatives": {
+                        "var": "alternatives"
+                      }
+                    }
+                  }
+                },
+                "tradePast": {
+                  "var": "past"
+                },
+                "tradePresent": {
+                  "var": "present"
+                },
+                "tradeIntended": {
+                  "var": "intended"
+                },
+                "writtenRequest": {
+                  "var": "request"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "var": "past"
+            }
+          },
+          {
+            "not": {
+              "var": "present"
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_standard_nomination_breach",
+          "inputs": {
+            "sectionApplies": {
+              "rule": {
+                "id": "acl_standard_applies",
+                "inputs": {
+                  "standardInForce": {
+                    "var": "standard"
+                  },
+                  "atLeastTwoAlternatives": {
+                    "var": "alternatives"
+                  }
+                }
+              }
+            },
+            "tradePast": {
+              "var": "past"
+            },
+            "tradePresent": {
+              "var": "present"
+            },
+            "nominated": {
+              "var": "nominated"
+            },
+            "noncompliantWithNominated": {
+              "var": "noncompliant"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Intention alone can trigger a written request but cannot establish the past or present conduct in section 108(3)."
+    },
+    {
+      "id": "acl-standard-services-counterfactual",
+      "variables": [
+        "supply",
+        "loss",
+        "result",
+        "defect",
+        "use",
+        "information",
+        "counterfactual"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_standard_services_causation",
+          "inputs": {
+            "contraveningSupply": {
+              "var": "supply"
+            },
+            "loss": {
+              "var": "loss"
+            },
+            "resultingGoods": {
+              "var": "result"
+            },
+            "defectOrDanger": {
+              "var": "defect"
+            },
+            "foreseeableUse": {
+              "var": "use"
+            },
+            "informationContraryStandard": {
+              "var": "information"
+            },
+            "noLossIfCompliant": {
+              "var": "counterfactual"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "counterfactual"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 107(3) deeming rule requires that loss would not have occurred with compliant services."
     }
   ]
 }

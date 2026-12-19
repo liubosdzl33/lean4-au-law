@@ -1,0 +1,846 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "104_1": {
+        "task": "When may the Commonwealth Minister make a safety standard? Name the rule make_standard.",
+        "inputs": [
+          "minister",
+          "written_notice",
+          "injury_purpose",
+          "goods_kind",
+          "services_kind"
+        ]
+      },
+      "106_1": {
+        "task": "When is trade supply of consumer goods prohibited by this subsection? Name the rule goods_bar.",
+        "inputs": [
+          "trade_supply",
+          "standard_in_force",
+          "noncompliant"
+        ]
+      },
+      "107_1": {
+        "task": "When is trade supply of product related services prohibited? Name the rule services_bar.",
+        "inputs": [
+          "trade_supply",
+          "standard_in_force",
+          "noncompliant"
+        ]
+      },
+      "108_3": {
+        "task": "When does the nomination contravention apply? Name the rule nomination_breach.",
+        "inputs": [
+          "section_applies",
+          "trade_past",
+          "trade_present",
+          "nominated",
+          "noncompliant_with_nominated"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "104_1": {
+      "binding": {
+        "section": "104",
+        "focus": "1",
+        "start": 76,
+        "end": 356,
+        "sha256": "fbd444b5a7ce7f982bc77b71472d34ae35bd971d0f0c1ad93c88a554034ab932"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4514.6,
+            "prompt_sha256": "9dcdf6557a7eef0205ce911187711bf3972414950a0a074c1c06853d79155bc1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 353,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 322,
+            "load_duration_ns": 130867381,
+            "input_vocabulary": [
+              "minister",
+              "written_notice",
+              "injury_purpose",
+              "goods_kind",
+              "services_kind"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "make_standard",
+        "meaning": "true means the Commonwealth Minister may make a safety standard",
+        "inputs": [
+          "minister",
+          "written_notice",
+          "injury_purpose",
+          "goods_kind",
+          "services_kind"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "minister",
+              "value": true
+            },
+            {
+              "input": "written_notice",
+              "value": true
+            },
+            {
+              "input": "injury_purpose",
+              "value": true
+            },
+            {
+              "input": "goods_kind",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "minister",
+              "value": true
+            },
+            {
+              "input": "written_notice",
+              "value": true
+            },
+            {
+              "input": "injury_purpose",
+              "value": true
+            },
+            {
+              "input": "services_kind",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "minister",
+              "value": true
+            },
+            {
+              "input": "written_notice",
+              "value": true
+            },
+            {
+              "input": "injury_purpose",
+              "value": true
+            },
+            {
+              "input": "goods_kind",
+              "value": true
+            },
+            {
+              "input": "services_kind",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the standard must be for preventing or reducing the risk of injury",
+          "the standard must be for goods or services of a particular kind",
+          "the Minister must issue the standard by written notice"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "minister"
+              },
+              {
+                "var": "written_notice"
+              },
+              {
+                "var": "injury_purpose"
+              },
+              {
+                "var": "goods_kind"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "minister"
+              },
+              {
+                "var": "written_notice"
+              },
+              {
+                "var": "injury_purpose"
+              },
+              {
+                "var": "services_kind"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "minister"
+              },
+              {
+                "var": "written_notice"
+              },
+              {
+                "var": "injury_purpose"
+              },
+              {
+                "var": "goods_kind"
+              },
+              {
+                "var": "services_kind"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 279,
+        "sha256": "03fe89a0f0481a1b476d9e4b6f1edc674877dbf6f707c0c91ed8e29e97d18e45",
+        "truth_table_rows": 32,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_make_standard (arg_minister arg_written_notice arg_injury_purpose arg_goods_kind arg_services_kind : Bool) : Bool :=\n  ((arg_minister && arg_written_notice && arg_injury_purpose && arg_goods_kind) || (arg_minister && arg_written_notice && arg_injury_purpose && arg_services_kind) || (arg_minister && arg_written_notice && arg_injury_purpose && arg_goods_kind && arg_services_kind))\ntheorem candidate_make_standard_has_true_case : candidate_make_standard true true true false true = true := by decide\ntheorem candidate_make_standard_has_false_case : candidate_make_standard false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "106_1": {
+      "binding": {
+        "section": "106",
+        "focus": "1",
+        "start": 75,
+        "end": 368,
+        "sha256": "253222c9e0bee8647cc5a8cf0b72ae36a37a14bfde220ee880a6853489592432"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1825.26,
+            "prompt_sha256": "ee9e9990a513790ecbd2199b79c6cc06949e4f7c28f96a425257f9b78920704d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 365,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 131464748,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliant"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_bar",
+            "meaning": "true means trade supply of consumer goods is prohibited",
+            "inputs": [
+              "standard_in_force",
+              "noncompliant"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "noncompliant",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "does not model the definition of 'consumer goods' or 'safety standard'",
+              "does not model the requirement that the standard must be for 'consumer goods of that kind'",
+              "does not model the requirement that the supply must be 'in trade or commerce'"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1570.45,
+            "prompt_sha256": "ef95b1c2776e2bec9dbdc9e07bffabb6feb93d5826b7b6a8313b9b89029a4490",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 519,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 135,
+            "load_duration_ns": 137808012,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliant"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_bar",
+            "meaning": "true means trade supply of consumer goods is prohibited",
+            "inputs": [
+              "standard_in_force",
+              "noncompliant"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "noncompliant",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "does not model the definition of 'consumer goods' or 'safety standard'",
+              "does not model the requirement that the standard must be for 'consumer goods of that kind'",
+              "does not model the requirement that the supply must be 'in trade or commerce'"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2143.77,
+            "prompt_sha256": "f3f6791d77672e9dd0b156e0fc96225760ed760a6f50722b236765a070fd2695",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 399,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 136795690,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliant"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "goods_bar",
+        "meaning": "trade_supply is true when a person supplies consumer goods in trade or commerce, and the goods are prohibited under this subsection.",
+        "inputs": [
+          "trade_supply",
+          "standard_in_force",
+          "noncompliant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "standard_in_force",
+              "value": true
+            },
+            {
+              "input": "noncompliant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the definition of 'consumer goods' or 'safety standard'.",
+          "Does not model the definition of 'in force' or 'comply'.",
+          "Does not model the consequences of contravention beyond the penalty note."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_supply"
+          },
+          {
+            "var": "standard_in_force"
+          },
+          {
+            "var": "noncompliant"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 211,
+        "sha256": "254b1a7aca9ac35b3cb2b389593ee0f0c30d4b6bebb7e800f372ca8bcf4e3540",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_goods_bar (arg_trade_supply arg_standard_in_force arg_noncompliant : Bool) : Bool :=\n  (arg_trade_supply && arg_standard_in_force && arg_noncompliant)\ntheorem candidate_goods_bar_has_true_case : candidate_goods_bar true true true = true := by decide\ntheorem candidate_goods_bar_has_false_case : candidate_goods_bar false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "107_1": {
+      "binding": {
+        "section": "107",
+        "focus": "1",
+        "start": 85,
+        "end": 383,
+        "sha256": "278903a070dd1ee0b0137100667f72d23eecae7d2375e08b3466b71e1e949743"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1882.17,
+            "prompt_sha256": "92b56eb995d2c097db265e3f688b0ee10133e5d45e0e84c3dea9075a700ca30a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 362,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 163,
+            "load_duration_ns": 131079265,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliant"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "services_bar",
+            "meaning": "trade_supply is prohibited when the conditions in subsection 1 are met",
+            "inputs": [
+              "standard_in_force",
+              "noncompliant"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "noncompliant",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "Does not model the definition of 'product related services of particular kind'",
+              "Does not model the definition of 'safety standard'",
+              "Does not model the definition of 'in trade or commerce'"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1480.05,
+            "prompt_sha256": "92b4140aec63b67c80ca5e9a71884c2efe321ee8bc33ca2642ef3ae02b533d11",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 507,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 140,
+            "load_duration_ns": 139425135,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliant"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "services_bar",
+            "meaning": "trade_supply is prohibited when a safety standard is in force and the services do not comply with it",
+            "inputs": [
+              "standard_in_force",
+              "noncompliant"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "noncompliant",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "Does not model the definition of 'product related services of particular kind'",
+              "Does not model the definition of 'safety standard'",
+              "Does not model the definition of 'in trade or commerce'"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2274.9,
+            "prompt_sha256": "3cb5a78f211e22fc508916ef74375f790bdf420520c3f081f7ca722cbe0ddd62",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 396,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 134852952,
+            "input_vocabulary": [
+              "trade_supply",
+              "standard_in_force",
+              "noncompliant"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "services_bar",
+        "meaning": "trade supply is prohibited when a safety standard is in force and the services do not comply with it",
+        "inputs": [
+          "trade_supply",
+          "standard_in_force",
+          "noncompliant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "standard_in_force",
+              "value": true
+            },
+            {
+              "input": "noncompliant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the 'pecuniary penalty' consequence",
+          "does not model the 'note' clarification about penalties",
+          "does not model the 'contravention' terminology"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_supply"
+          },
+          {
+            "var": "standard_in_force"
+          },
+          {
+            "var": "noncompliant"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 216,
+        "sha256": "42a39f46cc8a79429a0db25b5bc4639de239d5a2dc7339461f31d1f6eb8ceb6c",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_services_bar (arg_trade_supply arg_standard_in_force arg_noncompliant : Bool) : Bool :=\n  (arg_trade_supply && arg_standard_in_force && arg_noncompliant)\ntheorem candidate_services_bar_has_true_case : candidate_services_bar true true true = true := by decide\ntheorem candidate_services_bar_has_false_case : candidate_services_bar false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "108_3": {
+      "binding": {
+        "section": "108",
+        "focus": "3",
+        "start": 1106,
+        "end": 1667,
+        "sha256": "93ffdbf4e04ea596ed12a83fcb9e6c51bbde35adf1b63910b1632aee355f9ffa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4130.78,
+            "prompt_sha256": "bfe33204bfb8ab5f71e4cb1718c9c28ee713bea923930d7214084a11a1608018",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 446,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 231,
+            "load_duration_ns": 136516110,
+            "input_vocabulary": [
+              "section_applies",
+              "trade_past",
+              "trade_present",
+              "nominated",
+              "noncompliant_with_nominated"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['section_applies']",
+          "candidate": {
+            "name": "nomination_breach",
+            "meaning": "true means the nomination contravention applies",
+            "inputs": [
+              "section_applies",
+              "trade_past",
+              "trade_present",
+              "nominated",
+              "noncompliant_with_nominated"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "trade_past",
+                  "value": true
+                },
+                {
+                  "input": "nominated",
+                  "value": true
+                },
+                {
+                  "input": "noncompliant_with_nominated",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "trade_present",
+                  "value": true
+                },
+                {
+                  "input": "nominated",
+                  "value": true
+                },
+                {
+                  "input": "noncompliant_with_nominated",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the subsection does not address the intent or knowledge of the person",
+              "the definition of 'trade or commerce' is not modeled",
+              "the definition of 'requirements' is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2197.94,
+            "prompt_sha256": "e2a3affd3af5dcba1e14dffb5198ae667c7e2402189fd33e5c9a2bc13a2ed5ed",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 666,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 137101406,
+            "input_vocabulary": [
+              "section_applies",
+              "trade_past",
+              "trade_present",
+              "nominated",
+              "noncompliant_with_nominated"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "nomination_breach",
+            "meaning": "true means the nomination contravention applies",
+            "inputs": [
+              "trade_past",
+              "trade_present",
+              "nominated",
+              "noncompliant_with_nominated"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "trade_past",
+                  "value": true
+                },
+                {
+                  "input": "nominated",
+                  "value": true
+                },
+                {
+                  "input": "noncompliant_with_nominated",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "trade_present",
+                  "value": true
+                },
+                {
+                  "input": "nominated",
+                  "value": true
+                },
+                {
+                  "input": "noncompliant_with_nominated",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the subsection does not address the intent or knowledge of the person",
+              "the definition of 'trade or commerce' is not modeled",
+              "the definition of 'requirements' is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3889.47,
+            "prompt_sha256": "22f328965ff1493fb302e5dedc05225a849205e2f97b8be3410073f733eceb11",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 488,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 303,
+            "load_duration_ns": 150737899,
+            "input_vocabulary": [
+              "section_applies",
+              "trade_past",
+              "trade_present",
+              "nominated",
+              "noncompliant_with_nominated"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "nomination_breach",
+        "meaning": "true means the nomination contravention applies",
+        "inputs": [
+          "section_applies",
+          "trade_past",
+          "trade_present",
+          "nominated",
+          "noncompliant_with_nominated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "section_applies",
+              "value": true
+            },
+            {
+              "input": "trade_past",
+              "value": true
+            },
+            {
+              "input": "nominated",
+              "value": true
+            },
+            {
+              "input": "noncompliant_with_nominated",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "section_applies",
+              "value": true
+            },
+            {
+              "input": "trade_present",
+              "value": true
+            },
+            {
+              "input": "nominated",
+              "value": true
+            },
+            {
+              "input": "noncompliant_with_nominated",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exact legal interpretation of 'trade or commerce' in subsection (2) of section 108",
+          "does not model the definition of 'requirements' or 'set of requirements' in subsection (2) of section 108",
+          "does not model the definition of 'supply' or 'offer for supply' in subsection (2) of section 108"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "section_applies"
+              },
+              {
+                "var": "trade_past"
+              },
+              {
+                "var": "nominated"
+              },
+              {
+                "var": "noncompliant_with_nominated"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "section_applies"
+              },
+              {
+                "var": "trade_present"
+              },
+              {
+                "var": "nominated"
+              },
+              {
+                "var": "noncompliant_with_nominated"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 158,
+        "sha256": "e67bd14e0c8bd3e96ac26fe868e041b03e040aff5a49604617ad9e77c1de2502",
+        "truth_table_rows": 32,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_nomination_breach (arg_section_applies arg_trade_past arg_trade_present arg_nominated arg_noncompliant_with_nominated : Bool) : Bool :=\n  ((arg_section_applies && arg_trade_past && arg_nominated && arg_noncompliant_with_nominated) || (arg_section_applies && arg_trade_present && arg_nominated && arg_noncompliant_with_nominated))\ntheorem candidate_nomination_breach_has_true_case : candidate_nomination_breach true false true true true = true := by decide\ntheorem candidate_nomination_breach_has_false_case : candidate_nomination_breach false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

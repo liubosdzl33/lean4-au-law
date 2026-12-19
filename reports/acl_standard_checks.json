@@ -1,0 +1,36 @@
+{
+  "evidence_sha256": "264be463e28888b44e561c3b93298d5b547724fcbe61b4d2f1fbc419c38ff9d4",
+  "specs_sha256": {
+    "acl_standard_104.json": "7e0594415281719a4efc513c42b5cb33330ccefdfbd0d5738a9a827c0f4e6fab",
+    "acl_standard_106.json": "7a0c9e4200947d0c2d44f75a9b4a5a7030bce0ad8357f4a8dded3d081da15816",
+    "acl_standard_107.json": "c93782390c1391907a33ed15366dd8ff69df3c956a95a57c39c02a17fd84f4b9",
+    "acl_standard_108.json": "c1198a3ee7c5a57e6fddc9901dd7bcd1e2c431e83513c350f2db77df73127c3c"
+  },
+  "model_sha256": "672347efaff331c3be66c57c02de0c2007134f8bc9bf658d7c375b15a4d57b53",
+  "generated_sha256": "d1e58a5b8bf1eab26605d95fb2eb52378fd2d1baee645032f3ad66b2fd613d0e",
+  "cases": {
+    "make": 32,
+    "goods_matter": 8,
+    "services_matter": 8,
+    "incidental": 8,
+    "incorporate": 16,
+    "standards_body": 8,
+    "goods_bar": 8,
+    "offer_bar": 8,
+    "possession_bar": 8,
+    "defence": 8,
+    "export_approval": 4,
+    "export_bar": 8,
+    "tabling": 16,
+    "goods_causation": 64,
+    "services_bar": 8,
+    "services_offer": 4,
+    "services_causation": 128,
+    "applies": 4,
+    "request_duty": 32,
+    "response": 16,
+    "nomination_breach": 32
+  },
+  "assignments": 428,
+  "limits": "Selected ACL sections 104, 106–108. Legal classifications, standards and causal findings are supplied."
+}

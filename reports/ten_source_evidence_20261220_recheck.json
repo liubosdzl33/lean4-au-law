@@ -1,0 +1,1845 @@
+{
+  "created_at_utc": "2026-12-19T23:50:07.914655+00:00",
+  "matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
+  "ledger_sha256": "d0c960e2272ead9694c55ea246f0815112b449902d113b3315dd9f41648965cd",
+  "luna_report_sha256": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb",
+  "shared_account_quota_observation": {
+    "path": "reports/luna_usage_observation.json",
+    "sha256": "cbd4d0da7a6a5e278bd6368271992a902515bc4ea8a81c08495c6a1d48b55fed",
+    "scope": "shared account window, not Luna-specific"
+  },
+  "sources": [
+    {
+      "key": "governor-general-act-1974",
+      "title": "Governor-General Act 1974",
+      "version_id": "C2026C00257",
+      "version_date": "2026-07-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "pdf",
+      "source_url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 428854,
+        "analysis_ms": 552.85,
+        "heading_candidates": 68,
+        "reference_candidates": 120,
+        "sample_hash_matches": true
+      },
+      "baseline_prepare_ms": 621.28,
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+      "provision": "4AA(1)",
+      "excerpt_chars": 972,
+      "excerpt_truncated": false,
+      "campaign_pin_matches": true,
+      "reviewed_rules_with_same_excerpt_hash": [],
+      "boundary_normalized_match": null,
+      "related_rules_in_same_section": [
+        "governor_general_section_4aa_1_scope",
+        "governor_general_4aa_death_without_spouse",
+        "governor_general_4aa_death_with_spouse",
+        "governor_general_4aa_payment_fallback",
+        "governor_general_4aa_appropriation"
+      ],
+      "missing_generated_definitions": [],
+      "pilot_theorems": [
+        "shared_condition_equals_distributed_condition",
+        "qwen3_8b_candidate_has_counterexample",
+        "qwen3_4b_candidate_has_counterexample"
+      ],
+      "local_models": [
+        {
+          "model": "deepseek-r1:7b",
+          "attempts": 3,
+          "parseable_json": 0,
+          "version_citations": 0,
+          "elapsed_ms": 24224.96,
+          "prompt_tokens": 1404,
+          "generated_tokens": 1819
+        },
+        {
+          "model": "finance-agent:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 16463.38,
+          "prompt_tokens": 478,
+          "generated_tokens": 250
+        },
+        {
+          "model": "finance-clean:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 16419.71,
+          "prompt_tokens": 478,
+          "generated_tokens": 250
+        },
+        {
+          "model": "gemma2:9b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 28001.61,
+          "prompt_tokens": 493,
+          "generated_tokens": 204
+        },
+        {
+          "model": "llama3.1:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 6024.23,
+          "prompt_tokens": 430,
+          "generated_tokens": 128
+        },
+        {
+          "model": "mistral:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 7232.99,
+          "prompt_tokens": 530,
+          "generated_tokens": 431
+        },
+        {
+          "model": "phi4:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 26655.34,
+          "prompt_tokens": 431,
+          "generated_tokens": 178
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 23883.11,
+          "prompt_tokens": 478,
+          "generated_tokens": 215
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 6094.75,
+          "prompt_tokens": 478,
+          "generated_tokens": 196
+        },
+        {
+          "model": "qwen2.5:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 19241.31,
+          "prompt_tokens": 478,
+          "generated_tokens": 183
+        },
+        {
+          "model": "qwen2.5:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 6324.09,
+          "prompt_tokens": 478,
+          "generated_tokens": 195
+        },
+        {
+          "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 16019.43,
+          "prompt_tokens": 478,
+          "generated_tokens": 250
+        },
+        {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 4136.45,
+          "prompt_tokens": 478,
+          "generated_tokens": 270
+        },
+        {
+          "model": "qwen3:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 1,
+          "elapsed_ms": 1940.09,
+          "prompt_tokens": 486,
+          "generated_tokens": 183
+        }
+      ],
+      "luna": {
+        "run": {
+          "requested_model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 19735,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 254,
+            "reasoning_output_tokens": 50
+          },
+          "elapsed_ms": 10451.17,
+          "events_sha256": "c24ac51bd5dc770c010007bf732bd08188437f65af854744a0c94bac18295812"
+        },
+        "usage_before": null,
+        "usage_after": null
+      }
+    },
+    {
+      "key": "acts-interpretation-act-1901",
+      "title": "Acts Interpretation Act 1901",
+      "version_id": "C2026C00117",
+      "version_date": "2026-03-28",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "pdf",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/pdf",
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 537652,
+        "analysis_ms": 86.0,
+        "heading_candidates": 150,
+        "reference_candidates": 140,
+        "sample_hash_matches": true
+      },
+      "baseline_prepare_ms": 161.87,
+      "source_sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
+      "excerpt_sha256": "b8e94e2cc2eb96fe022300979676e8a2bc5e94d59b48c626a6cf918a5e3f5f8c",
+      "provision": "15AA",
+      "excerpt_chars": 357,
+      "excerpt_truncated": false,
+      "campaign_pin_matches": true,
+      "reviewed_rules_with_same_excerpt_hash": [],
+      "boundary_normalized_match": null,
+      "related_rules_in_same_section": [
+        "aia_purpose_preference"
+      ],
+      "missing_generated_definitions": [],
+      "pilot_theorems": [
+        "best_interpretation_is_preferred_to_each_alternative",
+        "express_status_does_not_change_preference_rule"
+      ],
+      "local_models": [
+        {
+          "model": "deepseek-r1:7b",
+          "attempts": 3,
+          "parseable_json": 0,
+          "version_citations": 0,
+          "elapsed_ms": 17688.29,
+          "prompt_tokens": 996,
+          "generated_tokens": 1677
+        },
+        {
+          "model": "finance-agent:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 6987.53,
+          "prompt_tokens": 342,
+          "generated_tokens": 156
+        },
+        {
+          "model": "finance-clean:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 6988.06,
+          "prompt_tokens": 342,
+          "generated_tokens": 156
+        },
+        {
+          "model": "gemma2:9b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1850.74,
+          "prompt_tokens": 346,
+          "generated_tokens": 125
+        },
+        {
+          "model": "llama3.1:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1236.71,
+          "prompt_tokens": 302,
+          "generated_tokens": 113
+        },
+        {
+          "model": "mistral:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1681.98,
+          "prompt_tokens": 379,
+          "generated_tokens": 159
+        },
+        {
+          "model": "phi4:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8576.75,
+          "prompt_tokens": 303,
+          "generated_tokens": 120
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 7118.61,
+          "prompt_tokens": 342,
+          "generated_tokens": 104
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1167.14,
+          "prompt_tokens": 342,
+          "generated_tokens": 116
+        },
+        {
+          "model": "qwen2.5:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 7773.43,
+          "prompt_tokens": 342,
+          "generated_tokens": 115
+        },
+        {
+          "model": "qwen2.5:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1318.05,
+          "prompt_tokens": 342,
+          "generated_tokens": 134
+        },
+        {
+          "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 6952.04,
+          "prompt_tokens": 342,
+          "generated_tokens": 156
+        },
+        {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1015.33,
+          "prompt_tokens": 342,
+          "generated_tokens": 138
+        },
+        {
+          "model": "qwen3:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 1,
+          "elapsed_ms": 4653.35,
+          "prompt_tokens": 350,
+          "generated_tokens": 132
+        }
+      ],
+      "luna": {
+        "run": {
+          "requested_model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 19605,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 187,
+            "reasoning_output_tokens": 28
+          },
+          "elapsed_ms": 9354.2,
+          "events_sha256": "3f24007f0e847fe6c6a6ed5c8345c038743198e13da940597c6b0813bc5af42b"
+        },
+        "usage_before": null,
+        "usage_after": null
+      }
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "title": "National Disability Insurance Scheme (Supports for Participants) Rules 2013",
+      "version_id": "F2025C00323",
+      "version_date": "2025-03-04",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "pdf",
+      "source_url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 317736,
+        "analysis_ms": 27.36,
+        "heading_candidates": 59,
+        "reference_candidates": 63,
+        "sample_hash_matches": true
+      },
+      "baseline_prepare_ms": 90.29,
+      "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+      "excerpt_sha256": "18cdd6f86024ead764ca501d4c55ff14772e1fd18bbb2c5aa1f8008da6861edb",
+      "provision": "5.1",
+      "excerpt_chars": 548,
+      "excerpt_truncated": false,
+      "campaign_pin_matches": true,
+      "reviewed_rules_with_same_excerpt_hash": [],
+      "boundary_normalized_match": null,
+      "related_rules_in_same_section": [
+        "ndis_supports_rules_section_5_1_exclusions"
+      ],
+      "missing_generated_definitions": [],
+      "pilot_theorems": [],
+      "local_models": [
+        {
+          "model": "deepseek-r1:7b",
+          "attempts": 3,
+          "parseable_json": 0,
+          "version_citations": 0,
+          "elapsed_ms": 19521.03,
+          "prompt_tokens": 1152,
+          "generated_tokens": 1822
+        },
+        {
+          "model": "finance-agent:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9666.83,
+          "prompt_tokens": 394,
+          "generated_tokens": 224
+        },
+        {
+          "model": "finance-clean:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9647.24,
+          "prompt_tokens": 394,
+          "generated_tokens": 224
+        },
+        {
+          "model": "gemma2:9b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 2315.39,
+          "prompt_tokens": 405,
+          "generated_tokens": 167
+        },
+        {
+          "model": "llama3.1:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1419.3,
+          "prompt_tokens": 356,
+          "generated_tokens": 135
+        },
+        {
+          "model": "mistral:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 4681.9,
+          "prompt_tokens": 439,
+          "generated_tokens": 392
+        },
+        {
+          "model": "phi4:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 13305.29,
+          "prompt_tokens": 357,
+          "generated_tokens": 191
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 15468.43,
+          "prompt_tokens": 394,
+          "generated_tokens": 230
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1423.76,
+          "prompt_tokens": 394,
+          "generated_tokens": 146
+        },
+        {
+          "model": "qwen2.5:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9133.87,
+          "prompt_tokens": 394,
+          "generated_tokens": 135
+        },
+        {
+          "model": "qwen2.5:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1470.91,
+          "prompt_tokens": 394,
+          "generated_tokens": 152
+        },
+        {
+          "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9725.5,
+          "prompt_tokens": 394,
+          "generated_tokens": 224
+        },
+        {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1479.34,
+          "prompt_tokens": 394,
+          "generated_tokens": 216
+        },
+        {
+          "model": "qwen3:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 1,
+          "elapsed_ms": 1802.46,
+          "prompt_tokens": 402,
+          "generated_tokens": 176
+        }
+      ],
+      "luna": {
+        "run": {
+          "requested_model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 19661,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 269,
+            "reasoning_output_tokens": 33
+          },
+          "elapsed_ms": 10577.12,
+          "events_sha256": "804c8cfe5f2641f95b868da3acd9f0b325eb4522e582c0b81a2a736ea038f0bf"
+        },
+        "usage_before": null,
+        "usage_after": null
+      }
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "title": "National Disability Insurance Scheme Act 2013",
+      "version_id": "C2026C00517",
+      "version_date": "2026-12-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 228228,
+        "analysis_ms": 252.12,
+        "heading_candidates": 374,
+        "reference_candidates": 1022,
+        "sample_hash_matches": true
+      },
+      "baseline_prepare_ms": 315.6,
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+      "provision": "4",
+      "excerpt_chars": 4079,
+      "excerpt_truncated": false,
+      "campaign_pin_matches": true,
+      "reviewed_rules_with_same_excerpt_hash": [
+        "ndis_4_17_intended_actor_scope",
+        "ndis_4_17_intended_manner"
+      ],
+      "boundary_normalized_match": null,
+      "related_rules_in_same_section": [],
+      "missing_generated_definitions": [],
+      "pilot_theorems": [],
+      "local_models": [
+        {
+          "model": "deepseek-r1:7b",
+          "attempts": 3,
+          "parseable_json": 0,
+          "version_citations": 0,
+          "elapsed_ms": 21593.95,
+          "prompt_tokens": 3048,
+          "generated_tokens": 1902
+        },
+        {
+          "model": "finance-agent:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 10689.34,
+          "prompt_tokens": 1026,
+          "generated_tokens": 230
+        },
+        {
+          "model": "finance-clean:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 10693.03,
+          "prompt_tokens": 1026,
+          "generated_tokens": 230
+        },
+        {
+          "model": "gemma2:9b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1825.68,
+          "prompt_tokens": 1048,
+          "generated_tokens": 107
+        },
+        {
+          "model": "llama3.1:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1601.88,
+          "prompt_tokens": 970,
+          "generated_tokens": 137
+        },
+        {
+          "model": "mistral:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 3424.88,
+          "prompt_tokens": 1102,
+          "generated_tokens": 330
+        },
+        {
+          "model": "phi4:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 10276.07,
+          "prompt_tokens": 971,
+          "generated_tokens": 133
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 17106.52,
+          "prompt_tokens": 1026,
+          "generated_tokens": 234
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1500.82,
+          "prompt_tokens": 1026,
+          "generated_tokens": 135
+        },
+        {
+          "model": "qwen2.5:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 10320.6,
+          "prompt_tokens": 1026,
+          "generated_tokens": 138
+        },
+        {
+          "model": "qwen2.5:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1596.05,
+          "prompt_tokens": 1026,
+          "generated_tokens": 146
+        },
+        {
+          "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 10605.79,
+          "prompt_tokens": 1026,
+          "generated_tokens": 230
+        },
+        {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1289.45,
+          "prompt_tokens": 1026,
+          "generated_tokens": 162
+        },
+        {
+          "model": "qwen3:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1558.77,
+          "prompt_tokens": 1034,
+          "generated_tokens": 128
+        }
+      ],
+      "luna": {
+        "run": {
+          "requested_model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 20269,
+            "cached_input_tokens": 18560,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 224,
+            "reasoning_output_tokens": 18
+          },
+          "elapsed_ms": 9613.78,
+          "events_sha256": "62cf32baf20f446db5db32bb7ec19686e720e94bb54403d01f1145d1259f1bce"
+        },
+        "usage_before": null,
+        "usage_after": null
+      }
+    },
+    {
+      "key": "migration-act-1958",
+      "title": "Migration Act 1958",
+      "version_id": "C2026C00522",
+      "version_date": "2026-11-27",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 558401,
+        "analysis_ms": 738.37,
+        "heading_candidates": 959,
+        "reference_candidates": 2577,
+        "sample_hash_matches": true
+      },
+      "baseline_prepare_ms": 800.28,
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+      "provision": "3A",
+      "excerpt_chars": 1950,
+      "excerpt_truncated": false,
+      "campaign_pin_matches": true,
+      "reviewed_rules_with_same_excerpt_hash": [
+        "migration_3a_default_reading_down",
+        "migration_3a_conditional_intention_exception",
+        "migration_3a_substantial_difference_exception",
+        "migration_3a_valid_application_excluded"
+      ],
+      "boundary_normalized_match": null,
+      "related_rules_in_same_section": [],
+      "missing_generated_definitions": [],
+      "pilot_theorems": [],
+      "local_models": [
+        {
+          "model": "deepseek-r1:7b",
+          "attempts": 3,
+          "parseable_json": 0,
+          "version_citations": 0,
+          "elapsed_ms": 23147.1,
+          "prompt_tokens": 1944,
+          "generated_tokens": 2015
+        },
+        {
+          "model": "finance-agent:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9707.75,
+          "prompt_tokens": 658,
+          "generated_tokens": 217
+        },
+        {
+          "model": "finance-clean:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9717.61,
+          "prompt_tokens": 658,
+          "generated_tokens": 217
+        },
+        {
+          "model": "gemma2:9b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 3017.3,
+          "prompt_tokens": 686,
+          "generated_tokens": 215
+        },
+        {
+          "model": "llama3.1:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1673.79,
+          "prompt_tokens": 616,
+          "generated_tokens": 152
+        },
+        {
+          "model": "mistral:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 4930.92,
+          "prompt_tokens": 720,
+          "generated_tokens": 412
+        },
+        {
+          "model": "phi4:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 12900.22,
+          "prompt_tokens": 617,
+          "generated_tokens": 178
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 19810.38,
+          "prompt_tokens": 658,
+          "generated_tokens": 282
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 2010.84,
+          "prompt_tokens": 658,
+          "generated_tokens": 207
+        },
+        {
+          "model": "qwen2.5:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 12100.96,
+          "prompt_tokens": 658,
+          "generated_tokens": 170
+        },
+        {
+          "model": "qwen2.5:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1743.5,
+          "prompt_tokens": 658,
+          "generated_tokens": 174
+        },
+        {
+          "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9643.77,
+          "prompt_tokens": 658,
+          "generated_tokens": 217
+        },
+        {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1636.83,
+          "prompt_tokens": 658,
+          "generated_tokens": 228
+        },
+        {
+          "model": "qwen3:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 1,
+          "elapsed_ms": 1866.29,
+          "prompt_tokens": 666,
+          "generated_tokens": 171
+        }
+      ],
+      "luna": {
+        "run": {
+          "requested_model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 19921,
+            "cached_input_tokens": 18560,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 260,
+            "reasoning_output_tokens": 31
+          },
+          "elapsed_ms": 10666.38,
+          "events_sha256": "157eedb832531088392a4138be25b4400b019ea3a93a0bdc35a11fe655419c6d"
+        },
+        "usage_before": null,
+        "usage_after": null
+      }
+    },
+    {
+      "key": "migration-regulations-1994",
+      "title": "Migration Regulations 1994",
+      "version_id": "F2026C01289",
+      "version_date": "2026-11-28",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "source_url": "https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub",
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 919919,
+        "analysis_ms": 1700.92,
+        "heading_candidates": 2429,
+        "reference_candidates": 4126,
+        "sample_hash_matches": true
+      },
+      "baseline_prepare_ms": 1749.71,
+      "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "provision": "1.04",
+      "excerpt_chars": 1700,
+      "excerpt_truncated": false,
+      "campaign_pin_matches": true,
+      "reviewed_rules_with_same_excerpt_hash": [
+        "migration_reg_1_04_subreg_1a_australian_route",
+        "migration_reg_1_04_subreg_1b_foreign_route",
+        "migration_reg_1_04_subreg_1c_other_route",
+        "migration_reg_1_04_subreg_2a_cultural_practice",
+        "migration_reg_1_04_subreg_2b_relationship",
+        "migration_reg_1_04_subreg_2c_minister_satisfaction",
+        "migration_reg_1_04_subreg_2_nature_of_adoption",
+        "migration_reg_1_04_adoptee_age_limit_years"
+      ],
+      "boundary_normalized_match": null,
+      "related_rules_in_same_section": [],
+      "missing_generated_definitions": [],
+      "pilot_theorems": [],
+      "local_models": [
+        {
+          "model": "deepseek-r1:7b",
+          "attempts": 3,
+          "parseable_json": 0,
+          "version_citations": 0,
+          "elapsed_ms": 22569.7,
+          "prompt_tokens": 1881,
+          "generated_tokens": 2004
+        },
+        {
+          "model": "finance-agent:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 13186.97,
+          "prompt_tokens": 637,
+          "generated_tokens": 200
+        },
+        {
+          "model": "finance-clean:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8864.17,
+          "prompt_tokens": 637,
+          "generated_tokens": 200
+        },
+        {
+          "model": "gemma2:9b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 2488.75,
+          "prompt_tokens": 647,
+          "generated_tokens": 173
+        },
+        {
+          "model": "llama3.1:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1855.94,
+          "prompt_tokens": 593,
+          "generated_tokens": 173
+        },
+        {
+          "model": "mistral:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 4992.7,
+          "prompt_tokens": 691,
+          "generated_tokens": 433
+        },
+        {
+          "model": "phi4:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 13877.06,
+          "prompt_tokens": 594,
+          "generated_tokens": 194
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 12269.98,
+          "prompt_tokens": 637,
+          "generated_tokens": 175
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1498.52,
+          "prompt_tokens": 637,
+          "generated_tokens": 147
+        },
+        {
+          "model": "qwen2.5:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 10085.84,
+          "prompt_tokens": 637,
+          "generated_tokens": 143
+        },
+        {
+          "model": "qwen2.5:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1671.61,
+          "prompt_tokens": 637,
+          "generated_tokens": 166
+        },
+        {
+          "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8845.77,
+          "prompt_tokens": 637,
+          "generated_tokens": 200
+        },
+        {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1474.78,
+          "prompt_tokens": 637,
+          "generated_tokens": 203
+        },
+        {
+          "model": "qwen3:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 1,
+          "elapsed_ms": 1831.58,
+          "prompt_tokens": 645,
+          "generated_tokens": 168
+        }
+      ],
+      "luna": {
+        "run": {
+          "requested_model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 19892,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 302,
+            "reasoning_output_tokens": 51
+          },
+          "elapsed_ms": 13095.2,
+          "events_sha256": "69daadb7bb40018ccfdb771db52284b390b6a8abac3b7c9e2d76839198649520"
+        },
+        "usage_before": null,
+        "usage_after": null
+      }
+    },
+    {
+      "key": "corporations-act-2001",
+      "title": "Corporations Act 2001",
+      "version_id": "C2026C00545",
+      "version_date": "2026-12-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 2352711,
+        "analysis_ms": 2651.51,
+        "heading_candidates": 4355,
+        "reference_candidates": 12282,
+        "sample_hash_matches": true
+      },
+      "baseline_prepare_ms": 2617.91,
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "provision": "5A",
+      "excerpt_chars": 857,
+      "excerpt_truncated": false,
+      "campaign_pin_matches": true,
+      "reviewed_rules_with_same_excerpt_hash": [
+        "corporations_act_s5a_subsection_1_crown_reference",
+        "corporations_act_s5a_subsection_2_binding_scope",
+        "corporations_act_s5a_subsection_3a_commonwealth_binding",
+        "corporations_act_s5a_subsection_3b_state_territory_nonbinding",
+        "corporations_act_s5a_subsection_4_regulated_binding_limit",
+        "corporations_act_s5a_subsection_5_penalty_and_prosecution_limit"
+      ],
+      "boundary_normalized_match": null,
+      "related_rules_in_same_section": [],
+      "missing_generated_definitions": [],
+      "pilot_theorems": [],
+      "local_models": [
+        {
+          "model": "deepseek-r1:7b",
+          "attempts": 3,
+          "parseable_json": 0,
+          "version_citations": 0,
+          "elapsed_ms": 22343.48,
+          "prompt_tokens": 1434,
+          "generated_tokens": 1992
+        },
+        {
+          "model": "finance-agent:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8516.29,
+          "prompt_tokens": 488,
+          "generated_tokens": 195
+        },
+        {
+          "model": "finance-clean:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8554.26,
+          "prompt_tokens": 488,
+          "generated_tokens": 195
+        },
+        {
+          "model": "gemma2:9b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 3453.37,
+          "prompt_tokens": 496,
+          "generated_tokens": 262
+        },
+        {
+          "model": "llama3.1:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 2010.4,
+          "prompt_tokens": 454,
+          "generated_tokens": 195
+        },
+        {
+          "model": "mistral:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 3811.9,
+          "prompt_tokens": 531,
+          "generated_tokens": 351
+        },
+        {
+          "model": "phi4:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 17339.49,
+          "prompt_tokens": 455,
+          "generated_tokens": 247
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 12138.31,
+          "prompt_tokens": 488,
+          "generated_tokens": 177
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 2045.92,
+          "prompt_tokens": 488,
+          "generated_tokens": 217
+        },
+        {
+          "model": "qwen2.5:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 10160.05,
+          "prompt_tokens": 488,
+          "generated_tokens": 149
+        },
+        {
+          "model": "qwen2.5:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1594.48,
+          "prompt_tokens": 488,
+          "generated_tokens": 163
+        },
+        {
+          "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8512.44,
+          "prompt_tokens": 488,
+          "generated_tokens": 195
+        },
+        {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1386.57,
+          "prompt_tokens": 488,
+          "generated_tokens": 194
+        },
+        {
+          "model": "qwen3:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1924.26,
+          "prompt_tokens": 496,
+          "generated_tokens": 185
+        }
+      ],
+      "luna": {
+        "run": {
+          "requested_model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 19759,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 327,
+            "reasoning_output_tokens": 69
+          },
+          "elapsed_ms": 11915.09,
+          "events_sha256": "0c0660185b8368bda2f6af6ebe6d3782b807d339755389799e73da4ef804e043"
+        },
+        "usage_before": null,
+        "usage_after": null
+      }
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "title": "Corporations Regulations 2001",
+      "version_id": "F2026C00854",
+      "version_date": "2026-09-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "source_url": "https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub",
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 2257748,
+        "analysis_ms": 999.73,
+        "heading_candidates": 1449,
+        "reference_candidates": 5326,
+        "sample_hash_matches": true
+      },
+      "baseline_prepare_ms": 1103.01,
+      "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+      "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+      "provision": "1.0.02AA",
+      "excerpt_chars": 679,
+      "excerpt_truncated": false,
+      "campaign_pin_matches": true,
+      "reviewed_rules_with_same_excerpt_hash": [
+        "corporations_reg_1_0_02aa_subreg_3_adi_class",
+        "corporations_reg_1_0_02aa_subreg_2_prior_notice",
+        "corporations_reg_1_0_02aa_maximum_notice_days"
+      ],
+      "boundary_normalized_match": null,
+      "related_rules_in_same_section": [],
+      "missing_generated_definitions": [],
+      "pilot_theorems": [],
+      "local_models": [
+        {
+          "model": "deepseek-r1:7b",
+          "attempts": 3,
+          "parseable_json": 0,
+          "version_citations": 0,
+          "elapsed_ms": 18537.23,
+          "prompt_tokens": 1290,
+          "generated_tokens": 1697
+        },
+        {
+          "model": "finance-agent:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9841.7,
+          "prompt_tokens": 440,
+          "generated_tokens": 229
+        },
+        {
+          "model": "finance-clean:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9862.43,
+          "prompt_tokens": 440,
+          "generated_tokens": 229
+        },
+        {
+          "model": "gemma2:9b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 2531.95,
+          "prompt_tokens": 451,
+          "generated_tokens": 181
+        },
+        {
+          "model": "llama3.1:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1630.03,
+          "prompt_tokens": 397,
+          "generated_tokens": 153
+        },
+        {
+          "model": "mistral:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1879.87,
+          "prompt_tokens": 481,
+          "generated_tokens": 199
+        },
+        {
+          "model": "phi4:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 11546.92,
+          "prompt_tokens": 398,
+          "generated_tokens": 164
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9982.22,
+          "prompt_tokens": 440,
+          "generated_tokens": 146
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1638.58,
+          "prompt_tokens": 440,
+          "generated_tokens": 170
+        },
+        {
+          "model": "qwen2.5:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 10161.52,
+          "prompt_tokens": 440,
+          "generated_tokens": 150
+        },
+        {
+          "model": "qwen2.5:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1624.69,
+          "prompt_tokens": 440,
+          "generated_tokens": 168
+        },
+        {
+          "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9753.86,
+          "prompt_tokens": 440,
+          "generated_tokens": 229
+        },
+        {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1292.25,
+          "prompt_tokens": 440,
+          "generated_tokens": 180
+        },
+        {
+          "model": "qwen3:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 1,
+          "elapsed_ms": 1548.0,
+          "prompt_tokens": 448,
+          "generated_tokens": 145
+        }
+      ],
+      "luna": {
+        "run": {
+          "requested_model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 19703,
+            "cached_input_tokens": 18560,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 254,
+            "reasoning_output_tokens": 41
+          },
+          "elapsed_ms": 11084.76,
+          "events_sha256": "52f5d676865fb997ec00a41092c1e23e926dce6114032803feb94283a1ee7a39"
+        },
+        "usage_before": null,
+        "usage_after": null
+      }
+    },
+    {
+      "key": "fair-work-act-2009",
+      "title": "Fair Work Act 2009",
+      "version_id": "C2026C00355",
+      "version_date": "2026-07-07",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 808371,
+        "analysis_ms": 826.63,
+        "heading_candidates": 1696,
+        "reference_candidates": 3324,
+        "sample_hash_matches": true
+      },
+      "baseline_prepare_ms": 885.98,
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "excerpt_sha256": "4725f4f3b0150abd850ba5596fbac263a13b45e243f43bab62df803249829895",
+      "provision": "3",
+      "excerpt_chars": 2328,
+      "excerpt_truncated": false,
+      "campaign_pin_matches": true,
+      "reviewed_rules_with_same_excerpt_hash": [],
+      "boundary_normalized_match": {
+        "removed_next_heading": "Division 3 — Guide to this Act",
+        "provision_sha256": "0cce369031e7d73457bd792eca74273a6afa9881add1903e0805ed63a6bdc220",
+        "reviewed_rule_ids": [
+          "fair_work_3_overarching_object"
+        ]
+      },
+      "related_rules_in_same_section": [],
+      "missing_generated_definitions": [],
+      "pilot_theorems": [],
+      "local_models": [
+        {
+          "model": "deepseek-r1:7b",
+          "attempts": 3,
+          "parseable_json": 0,
+          "version_citations": 0,
+          "elapsed_ms": 18676.53,
+          "prompt_tokens": 1953,
+          "generated_tokens": 1682
+        },
+        {
+          "model": "finance-agent:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8188.31,
+          "prompt_tokens": 661,
+          "generated_tokens": 180
+        },
+        {
+          "model": "finance-clean:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8123.54,
+          "prompt_tokens": 661,
+          "generated_tokens": 180
+        },
+        {
+          "model": "gemma2:9b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 2163.58,
+          "prompt_tokens": 673,
+          "generated_tokens": 146
+        },
+        {
+          "model": "llama3.1:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1374.34,
+          "prompt_tokens": 616,
+          "generated_tokens": 120
+        },
+        {
+          "model": "mistral:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8405.45,
+          "prompt_tokens": 731,
+          "generated_tokens": 636
+        },
+        {
+          "model": "phi4:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9863.24,
+          "prompt_tokens": 617,
+          "generated_tokens": 136
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 13551.08,
+          "prompt_tokens": 661,
+          "generated_tokens": 190
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 972.86,
+          "prompt_tokens": 661,
+          "generated_tokens": 84
+        },
+        {
+          "model": "qwen2.5:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 9587.18,
+          "prompt_tokens": 661,
+          "generated_tokens": 132
+        },
+        {
+          "model": "qwen2.5:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1343.6,
+          "prompt_tokens": 661,
+          "generated_tokens": 128
+        },
+        {
+          "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8137.41,
+          "prompt_tokens": 661,
+          "generated_tokens": 180
+        },
+        {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1562.43,
+          "prompt_tokens": 661,
+          "generated_tokens": 220
+        },
+        {
+          "model": "qwen3:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1588.68,
+          "prompt_tokens": 669,
+          "generated_tokens": 143
+        }
+      ],
+      "luna": {
+        "run": {
+          "requested_model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 19922,
+            "cached_input_tokens": 18560,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 255,
+            "reasoning_output_tokens": 27
+          },
+          "elapsed_ms": 11001.25,
+          "events_sha256": "b112e347e5ef071faa3b2fa0252ceeaaa8740f34d26a26cdc858ff641e7db333"
+        },
+        "usage_before": null,
+        "usage_after": null
+      }
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "title": "Income Tax Assessment Act 1997",
+      "version_id": "C2026C00471",
+      "version_date": "2026-10-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 4525077,
+        "analysis_ms": 4170.2,
+        "heading_candidates": 4653,
+        "reference_candidates": 13224,
+        "sample_hash_matches": true
+      },
+      "baseline_prepare_ms": 4283.95,
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "provision": "6-5",
+      "excerpt_chars": 1078,
+      "excerpt_truncated": false,
+      "campaign_pin_matches": true,
+      "reviewed_rules_with_same_excerpt_hash": [
+        "income_tax_assessment_act_1997_section_6_5_scope",
+        "tax_s6_5_resident",
+        "tax_s6_5_foreign",
+        "tax_s6_5_deemed_receipt"
+      ],
+      "boundary_normalized_match": null,
+      "related_rules_in_same_section": [],
+      "missing_generated_definitions": [],
+      "pilot_theorems": [],
+      "local_models": [
+        {
+          "model": "deepseek-r1:7b",
+          "attempts": 3,
+          "parseable_json": 0,
+          "version_citations": 0,
+          "elapsed_ms": 18102.11,
+          "prompt_tokens": 1482,
+          "generated_tokens": 1645
+        },
+        {
+          "model": "finance-agent:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8537.49,
+          "prompt_tokens": 504,
+          "generated_tokens": 194
+        },
+        {
+          "model": "finance-clean:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8500.07,
+          "prompt_tokens": 504,
+          "generated_tokens": 194
+        },
+        {
+          "model": "gemma2:9b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 2207.38,
+          "prompt_tokens": 515,
+          "generated_tokens": 155
+        },
+        {
+          "model": "llama3.1:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1338.47,
+          "prompt_tokens": 463,
+          "generated_tokens": 118
+        },
+        {
+          "model": "mistral:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 3433.67,
+          "prompt_tokens": 541,
+          "generated_tokens": 336
+        },
+        {
+          "model": "phi4:latest",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 11791.89,
+          "prompt_tokens": 464,
+          "generated_tokens": 166
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 10796.53,
+          "prompt_tokens": 504,
+          "generated_tokens": 157
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1560.56,
+          "prompt_tokens": 504,
+          "generated_tokens": 158
+        },
+        {
+          "model": "qwen2.5:14b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 7016.8,
+          "prompt_tokens": 504,
+          "generated_tokens": 101
+        },
+        {
+          "model": "qwen2.5:7b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1270.64,
+          "prompt_tokens": 504,
+          "generated_tokens": 124
+        },
+        {
+          "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 8414.63,
+          "prompt_tokens": 504,
+          "generated_tokens": 194
+        },
+        {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1078.86,
+          "prompt_tokens": 504,
+          "generated_tokens": 141
+        },
+        {
+          "model": "qwen3:8b",
+          "attempts": 1,
+          "parseable_json": 1,
+          "version_citations": 0,
+          "elapsed_ms": 1601.32,
+          "prompt_tokens": 512,
+          "generated_tokens": 148
+        }
+      ],
+      "luna": {
+        "run": {
+          "requested_model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 19768,
+            "cached_input_tokens": 18560,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 303,
+            "reasoning_output_tokens": 44
+          },
+          "elapsed_ms": 10978.36,
+          "events_sha256": "ddb24475882934532074b1b9c3f524478fcdd1a2b22b7319c8068bf1e78c8ea6"
+        },
+        "usage_before": null,
+        "usage_after": null
+      }
+    }
+  ],
+  "checks": {
+    "lean_build": {
+      "command": [
+        "/home/pandaguo/.elan/bin/lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.608,
+      "output": "⚠ [355/757] Replayed LeanAuLaw.Commonwealth.YouthPaymentPeriods\nwarning: LeanAuLaw/Commonwealth/YouthPaymentPeriods.lean:54:61: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp [participation, ssa_youth_participation_nonpayment]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [485/757] Replayed LeanAuLaw.Commonwealth.MigrationDecisionTiming\nwarning: LeanAuLaw/Commonwealth/MigrationDecisionTiming.lean:76:5: Variable name `r` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _r\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [707/757] Replayed LeanAuLaw.Commonwealth.FederalSentencing\nwarning: LeanAuLaw/Commonwealth/FederalSentencing.lean:109:42: Variable name `b` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _b\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [1262/1378] Replayed LeanAuLaw.Commonwealth.ConsumerDefectiveGoods\nwarning: LeanAuLaw/Commonwealth/ConsumerDefectiveGoods.lean:37:35: This simp argument is unused:\n  and_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [awarenessDate, Nat.max_le]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nBuild completed successfully (1378 jobs).\n"
+    },
+    "axiom_audit": {
+      "command": [
+        "python3",
+        "tools/audit_lean_axioms.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 32.563,
+      "output": "Audited 75215 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 7320 theorem(s)\n  Quot.sound: 14645 theorem(s)\n  propext: 37763 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
+    }
+  },
+  "limits": [
+    "Matching an excerpt hash links text to reviewed rules. It does not validate a model response.",
+    "Related rules and pilot theorems cover selected abstractions. They do not establish model response fidelity.",
+    "Luna token counts are CLI turn usage when available. Shared account quota readings cannot be attributed to a run.",
+    "The CLI records the requested model name without backend revision attestation."
+  ]
+}

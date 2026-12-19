@@ -1,0 +1,8 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "model_path": "LeanAuLaw/Commonwealth/ActsPowers.lean",
+  "evidence_path": "data/acts_powers_evidence.json",
+  "evidence_sha256": "ea392b362b612cb02262020ed2caa4d88fa53ad8d3f2ccea88c260149db8a491"
+}

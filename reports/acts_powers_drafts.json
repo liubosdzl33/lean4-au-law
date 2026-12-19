@@ -1,0 +1,492 @@
+{
+  "config": {
+    "source_key": "acts-interpretation-act-1901",
+    "version_id": "C2026C00117",
+    "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+    "model": "qwen3:8b",
+    "jobs": {
+      "33_3AA": {
+        "task": "Screen the ongoing condition. Name ongoing.",
+        "inputs": [
+          "condition_before",
+          "capable_of_ceasing"
+        ]
+      },
+      "33_3AB": {
+        "task": "Screen identification by class. Name class.",
+        "inputs": [
+          "matter_instrument_power",
+          "excluded_instrument_type"
+        ]
+      },
+      "33A_3": {
+        "task": "Screen the saving for a purported acting act. Name saving.",
+        "inputs": [
+          "purported_operation_of_law_act",
+          "occasion_absent_or_ceased"
+        ]
+      },
+      "33A_2": {
+        "task": "Screen powers of a person acting by law. Name operation.",
+        "inputs": [
+          "operation_of_law",
+          "otherwise_provided",
+          "while_acting"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "33_3AA": {
+      "binding": {
+        "section": "33",
+        "focus": "3AA",
+        "start": 1370,
+        "end": 5387,
+        "sha256": "5e2052e4a7bdac98c7f0af4856af70b6c204df0f9e22c515a5c4fb52a6e46ba2"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2476.0,
+            "prompt_sha256": "b5934cd32bb6cc2bc27be94c4a4406b12c0141a27dd14a6f0feed2cc15773a1e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1194,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 132793970,
+            "input_vocabulary": [
+              "condition_before",
+              "capable_of_ceasing"
+            ]
+          },
+          "error": "inputs must describe specific source conditions, not generic placeholders",
+          "candidate": {
+            "name": "ongoing",
+            "meaning": "the condition must be satisfied before the making, granting or issuing of an instrument and is capable of ceasing to be satisfied after the making, granting or issuing of the instrument",
+            "inputs": [
+              "condition_before",
+              "capable_of_ceasing"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "condition_before",
+                  "value": true
+                },
+                {
+                  "input": "capable_of_ceasing",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the text does not specify how the condition is satisfied or what constitutes 'ceasing to be satisfied'",
+              "the example and scope provisions are not modeled as inputs",
+              "the legal effect of the condition is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2555.86,
+            "prompt_sha256": "852b918b86d9c7e942f774dfbbf7a99105a9d4cd69c1363b8c1784b6fb10374a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1373,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 133203197,
+            "input_vocabulary": [
+              "condition_before",
+              "capable_of_ceasing"
+            ]
+          },
+          "error": "inputs must describe specific source conditions, not generic placeholders",
+          "candidate": {
+            "name": "ongoing",
+            "meaning": "the condition must be satisfied before the making, granting or issuing of an instrument and is capable of ceasing to be satisfied after the making, granting or issuing of the instrument",
+            "inputs": [
+              "condition_before",
+              "capable_of_ceasing"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "condition_before",
+                  "value": true
+                },
+                {
+                  "input": "capable_of_ceasing",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the text does not specify how the condition is satisfied or what constitutes 'ceasing to be satisfied'",
+              "the example and scope provisions are not modeled as inputs",
+              "the legal effect of the condition is not modeled"
+            ]
+          }
+        }
+      ]
+    },
+    "33_3AB": {
+      "binding": {
+        "section": "33",
+        "focus": "3AB",
+        "start": 2840,
+        "end": 3373,
+        "sha256": "af6b2fa241b4c9bf80de8de75f67d2879b3f1668bba64397758834de39239c1e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2295.55,
+            "prompt_sha256": "69cf4b28a7cdd556bc2c38f5047abbf7e4dea4cd6cb1024de703cd7967d1c8d1",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 419,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 128087597,
+            "input_vocabulary": [
+              "matter_instrument_power",
+              "excluded_instrument_type"
+            ]
+          },
+          "error": "name must be a short lowercase identifier",
+          "candidate": {
+            "name": "Screen identification by class",
+            "meaning": "true means the matter is identified by reference to a class or classes of matters",
+            "inputs": [
+              "matter_instrument_power",
+              "excluded_instrument_type"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "matter_instrument_power",
+                  "value": true
+                },
+                {
+                  "input": "excluded_instrument_type",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "matter_instrument_power",
+                  "value": true
+                },
+                {
+                  "input": "excluded_instrument_type",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "matter_instrument_power",
+                  "value": false
+                },
+                {
+                  "input": "excluded_instrument_type",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the provision does not model the parallel in section 13 of the Legislation Act 2003",
+              "does not model the exclusion of legislative instruments, notifiable instruments, or rules of court"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2719.63,
+            "prompt_sha256": "9d8831028b53ca7e7def030c4926bb3da6cfad43294e8f73052d2fe3141a16d2",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 638,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 214,
+            "load_duration_ns": 129097625,
+            "input_vocabulary": [
+              "matter_instrument_power",
+              "excluded_instrument_type"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_by_class",
+        "meaning": "true means the matter is identified by reference to a class or classes of matters",
+        "inputs": [
+          "matter_instrument_power",
+          "excluded_instrument_type"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "matter_instrument_power",
+              "value": true
+            },
+            {
+              "input": "excluded_instrument_type",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "matter_instrument_power",
+              "value": true
+            },
+            {
+              "input": "excluded_instrument_type",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "matter_instrument_power",
+              "value": false
+            },
+            {
+              "input": "excluded_instrument_type",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the provision does not model the parallel in section 13 of the Legislation Act 2003",
+          "does not model the exclusion of legislative instruments, notifiable instruments, or rules of court"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "matter_instrument_power"
+              },
+              {
+                "not": {
+                  "var": "excluded_instrument_type"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "matter_instrument_power"
+              },
+              {
+                "var": "excluded_instrument_type"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "matter_instrument_power"
+                }
+              },
+              {
+                "not": {
+                  "var": "excluded_instrument_type"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 257,
+        "sha256": "88224b20983a68a338ab116212300a56ece3db6cdbdbac59a5335801a5ee9d2a",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_by_class (arg_matter_instrument_power arg_excluded_instrument_type : Bool) : Bool :=\n  ((arg_matter_instrument_power && (!arg_excluded_instrument_type)) || (arg_matter_instrument_power && arg_excluded_instrument_type) || ((!arg_matter_instrument_power) && (!arg_excluded_instrument_type)))\ntheorem candidate_screen_by_class_has_true_case : candidate_screen_by_class false false = true := by decide\ntheorem candidate_screen_by_class_has_false_case : candidate_screen_by_class false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "33A_3": {
+      "binding": {
+        "section": "33A",
+        "focus": "3",
+        "start": 2115,
+        "end": 2314,
+        "sha256": "616f0c31e67789580f1d1df7449279e49d246c9d2773be5205c485ffcda727a6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1777.71,
+            "prompt_sha256": "4fe05c10eb6a954b31d766f0f576178d3df45e711b81e24841162e721f05f3f5",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 343,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 129542643,
+            "input_vocabulary": [
+              "purported_operation_of_law_act",
+              "occasion_absent_or_ceased"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "saving",
+        "meaning": "true means the act is not invalid due to the occasion to act not arising or ceasing",
+        "inputs": [
+          "purported_operation_of_law_act",
+          "occasion_absent_or_ceased"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "purported_operation_of_law_act",
+              "value": true
+            },
+            {
+              "input": "occasion_absent_or_ceased",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific nature of the office or the act",
+          "does not model the legal validity beyond the occasion to act"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "purported_operation_of_law_act"
+          },
+          {
+            "var": "occasion_absent_or_ceased"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 187,
+        "sha256": "0fe67ce24816df513d41f9cd7152fea34b2f94d4e3ed644102028e356344d584",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_saving (arg_purported_operation_of_law_act arg_occasion_absent_or_ceased : Bool) : Bool :=\n  (arg_purported_operation_of_law_act && arg_occasion_absent_or_ceased)\ntheorem candidate_saving_has_true_case : candidate_saving true true = true := by decide\ntheorem candidate_saving_has_false_case : candidate_saving false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "33A_2": {
+      "binding": {
+        "section": "33A",
+        "focus": "2",
+        "start": 1659,
+        "end": 2115,
+        "sha256": "8b19b808320ddc93acc6988e50bfb959168c58ddeeabda61dc5d1ae0c5525f25"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2321.19,
+            "prompt_sha256": "3742198909042176eb3b567706d6e1f0197d152e1021ac420e1936f4be343a47",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 405,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 131075549,
+            "input_vocabulary": [
+              "operation_of_law",
+              "otherwise_provided",
+              "while_acting"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "operation",
+        "meaning": "true means the person is acting in the office as provided by the Act",
+        "inputs": [
+          "operation_of_law",
+          "otherwise_provided",
+          "while_acting"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "operation_of_law",
+              "value": true
+            },
+            {
+              "input": "otherwise_provided",
+              "value": false
+            },
+            {
+              "input": "while_acting",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific content of the Act or other Acts",
+          "does not model the nature of the office or its functions",
+          "does not model the exceptions provided by the Act"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "operation_of_law"
+          },
+          {
+            "not": {
+              "var": "otherwise_provided"
+            }
+          },
+          {
+            "var": "while_acting"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 455,
+        "sha256": "6d0837708aebc5df3e346d9fb46dd326438c7e1a3e19adccf1a0b104812f9f17",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_operation (arg_operation_of_law arg_otherwise_provided arg_while_acting : Bool) : Bool :=\n  (arg_operation_of_law && (!arg_otherwise_provided) && arg_while_acting)\ntheorem candidate_operation_has_true_case : candidate_operation true false true = true := by decide\ntheorem candidate_operation_has_false_case : candidate_operation false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

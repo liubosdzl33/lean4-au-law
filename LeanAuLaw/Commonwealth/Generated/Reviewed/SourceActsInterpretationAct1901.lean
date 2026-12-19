@@ -1735,6 +1735,513 @@ theorem aia_appointment_ground_protection_depends_on_occasionToActNotArisenOrCea
 theorem aia_appointment_ground_protection_rejecting_assignment :
     aia_appointment_ground_protection false false false false false false = false := rfl
 
+/- Reviewed on 2026-12-19. A conferred power may be exercised from time to time as occasion requires.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_exercise (powerConferred occasionRequires : Bool) : Bool :=
+  (powerConferred && occasionRequires)
+theorem acts_powers_exercise_satisfying_assignment :
+    acts_powers_exercise true true = true := rfl
+theorem acts_powers_exercise_depends_on_powerConferred :
+    (acts_powers_exercise false true = false) ∧
+      acts_powers_exercise true true = true := by constructor <;> rfl
+theorem acts_powers_exercise_depends_on_occasionRequires :
+    (acts_powers_exercise true false = false) ∧
+      acts_powers_exercise true true = true := by constructor <;> rfl
+theorem acts_powers_exercise_rejecting_assignment :
+    acts_powers_exercise false false = false := rfl
+
+/- Reviewed on 2026-12-19. A conferred function or imposed duty must be performed as occasion requires.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_performance (functionOrDuty occasionRequires : Bool) : Bool :=
+  (functionOrDuty && occasionRequires)
+theorem acts_powers_performance_satisfying_assignment :
+    acts_powers_performance true true = true := rfl
+theorem acts_powers_performance_depends_on_functionOrDuty :
+    (acts_powers_performance false true = false) ∧
+      acts_powers_performance true true = true := by constructor <;> rfl
+theorem acts_powers_performance_depends_on_occasionRequires :
+    (acts_powers_performance true false = false) ∧
+      acts_powers_performance true true = true := by constructor <;> rfl
+theorem acts_powers_performance_rejecting_assignment :
+    acts_powers_performance false false = false := rfl
+
+/- Reviewed on 2026-12-19. The word may confers discretion for Acts assented to after commencement of the subsection.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_discretion (assentedAfterCommencement mayDoAct : Bool) : Bool :=
+  (assentedAfterCommencement && mayDoAct)
+theorem acts_powers_discretion_satisfying_assignment :
+    acts_powers_discretion true true = true := rfl
+theorem acts_powers_discretion_depends_on_assentedAfterCommencement :
+    (acts_powers_discretion false true = false) ∧
+      acts_powers_discretion true true = true := by constructor <;> rfl
+theorem acts_powers_discretion_depends_on_mayDoAct :
+    (acts_powers_discretion true false = false) ∧
+      acts_powers_discretion true true = true := by constructor <;> rfl
+theorem acts_powers_discretion_rejecting_assignment :
+    acts_powers_discretion false false = false := rfl
+
+/- Reviewed on 2026-12-19. A membership vacancy alone does not affect the exercise or performance.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_vacancy (bodyPowerFunctionDuty membershipVacancy : Bool) : Bool :=
+  (bodyPowerFunctionDuty && membershipVacancy)
+theorem acts_powers_vacancy_satisfying_assignment :
+    acts_powers_vacancy true true = true := rfl
+theorem acts_powers_vacancy_depends_on_bodyPowerFunctionDuty :
+    (acts_powers_vacancy false true = false) ∧
+      acts_powers_vacancy true true = true := by constructor <;> rfl
+theorem acts_powers_vacancy_depends_on_membershipVacancy :
+    (acts_powers_vacancy true false = false) ∧
+      acts_powers_vacancy true true = true := by constructor <;> rfl
+theorem acts_powers_vacancy_rejecting_assignment :
+    acts_powers_vacancy false false = false := rfl
+
+/- Reviewed on 2026-12-19. The included repeal, rescission, revocation, amendment or variation power is exercisable in like manner and subject to like conditions, as modified by subsection 3AA.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_instrument (instrumentPower likeManner likeConditions : Bool) : Bool :=
+  (instrumentPower && likeManner && likeConditions)
+theorem acts_powers_instrument_satisfying_assignment :
+    acts_powers_instrument true true true = true := rfl
+theorem acts_powers_instrument_depends_on_instrumentPower :
+    (acts_powers_instrument false true true = false) ∧
+      acts_powers_instrument true true true = true := by constructor <;> rfl
+theorem acts_powers_instrument_depends_on_likeManner :
+    (acts_powers_instrument true false true = false) ∧
+      acts_powers_instrument true true true = true := by constructor <;> rfl
+theorem acts_powers_instrument_depends_on_likeConditions :
+    (acts_powers_instrument true true false = false) ∧
+      acts_powers_instrument true true true = true := by constructor <;> rfl
+theorem acts_powers_instrument_rejecting_assignment :
+    acts_powers_instrument false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For repeal, rescission or revocation, a qualifying ongoing condition is treated as ceasing to be satisfied.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (3AA).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_ongoing (conditionBefore capableOfCeasing : Bool) : Bool :=
+  (conditionBefore && capableOfCeasing)
+theorem acts_powers_ongoing_satisfying_assignment :
+    acts_powers_ongoing true true = true := rfl
+theorem acts_powers_ongoing_depends_on_conditionBefore :
+    (acts_powers_ongoing false true = false) ∧
+      acts_powers_ongoing true true = true := by constructor <;> rfl
+theorem acts_powers_ongoing_depends_on_capableOfCeasing :
+    (acts_powers_ongoing true false = false) ∧
+      acts_powers_ongoing true true = true := by constructor <;> rfl
+theorem acts_powers_ongoing_rejecting_assignment :
+    acts_powers_ongoing false false = false := rfl
+
+/- Reviewed on 2026-12-19. An instrument power extends to some matters or classes and different provision for different matters or classes.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_partial (particularMattersInstrumentPower : Bool) : Bool :=
+  particularMattersInstrumentPower
+theorem acts_powers_partial_satisfying_assignment :
+    acts_powers_partial true = true := rfl
+theorem acts_powers_partial_depends_on_particularMattersInstrumentPower :
+    (acts_powers_partial false = false) ∧
+      acts_powers_partial true = true := by constructor <;> rfl
+theorem acts_powers_partial_rejecting_assignment :
+    acts_powers_partial false = false := rfl
+
+/- Reviewed on 2026-12-19. A matter may be identified by class except for legislative instruments, notifiable instruments and rules of court.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (3AB).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_class (matterInstrumentPower excludedInstrumentType : Bool) : Bool :=
+  (matterInstrumentPower && (!excludedInstrumentType))
+theorem acts_powers_class_satisfying_assignment :
+    acts_powers_class true false = true := rfl
+theorem acts_powers_class_depends_on_matterInstrumentPower :
+    (acts_powers_class false false = false) ∧
+      acts_powers_class true false = true := by constructor <;> rfl
+theorem acts_powers_class_depends_on_excludedInstrumentType :
+    (acts_powers_class true false = true) ∧
+      acts_powers_class true true = false := by constructor <;> rfl
+theorem acts_powers_class_rejecting_assignment :
+    acts_powers_class false false = false := rfl
+
+/- Reviewed on 2026-12-19. Provision for another aspect or matter alone does not imply exclusion of power for this aspect.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_no_implication (instrumentPower onlyOtherAspectOrMatterReason : Bool) : Bool :=
+  (instrumentPower && onlyOtherAspectOrMatterReason)
+theorem acts_powers_no_implication_satisfying_assignment :
+    acts_powers_no_implication true true = true := rfl
+theorem acts_powers_no_implication_depends_on_instrumentPower :
+    (acts_powers_no_implication false true = false) ∧
+      acts_powers_no_implication true true = true := by constructor <;> rfl
+theorem acts_powers_no_implication_depends_on_onlyOtherAspectOrMatterReason :
+    (acts_powers_no_implication true false = false) ∧
+      acts_powers_no_implication true true = true := by constructor <;> rfl
+theorem acts_powers_no_implication_rejecting_assignment :
+    acts_powers_no_implication false false = false := rfl
+
+/- Reviewed on 2026-12-19. The proviso carries a required recommendation, approval or consent into acting appointment or removal.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_appointment (appointmentPower requiredRecommendationApprovalConsent : Bool) : Bool :=
+  (appointmentPower && requiredRecommendationApprovalConsent)
+theorem acts_powers_appointment_satisfying_assignment :
+    acts_powers_appointment true true = true := rfl
+theorem acts_powers_appointment_depends_on_appointmentPower :
+    (acts_powers_appointment false true = false) ∧
+      acts_powers_appointment true true = true := by constructor <;> rfl
+theorem acts_powers_appointment_depends_on_requiredRecommendationApprovalConsent :
+    (acts_powers_appointment true false = false) ∧
+      acts_powers_appointment true true = true := by constructor <;> rfl
+theorem acts_powers_appointment_rejecting_assignment :
+    acts_powers_appointment false false = false := rfl
+
+/- Reviewed on 2026-12-19. An acting appointment under subsection 4 ends at substantive appointment or 12 months from creation or vacancy, whichever is earlier.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_acting_term (appointmentPower substantiveAppointed within12MonthsFromCreationOrVacancy : Bool) : Bool :=
+  (appointmentPower && (!substantiveAppointed) && within12MonthsFromCreationOrVacancy)
+theorem acts_powers_acting_term_satisfying_assignment :
+    acts_powers_acting_term true false true = true := rfl
+theorem acts_powers_acting_term_depends_on_appointmentPower :
+    (acts_powers_acting_term false false true = false) ∧
+      acts_powers_acting_term true false true = true := by constructor <;> rfl
+theorem acts_powers_acting_term_depends_on_substantiveAppointed :
+    (acts_powers_acting_term true false true = true) ∧
+      acts_powers_acting_term true true true = false := by constructor <;> rfl
+theorem acts_powers_acting_term_depends_on_within12MonthsFromCreationOrVacancy :
+    (acts_powers_acting_term true false false = false) ∧
+      acts_powers_acting_term true false true = true := by constructor <;> rfl
+theorem acts_powers_acting_term_rejecting_assignment :
+    acts_powers_acting_term false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A specified penalty limit does not prevent an instrument from requiring a statutory declaration.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_declaration (penaltyLimitedInstrumentPower statutoryDeclaration : Bool) : Bool :=
+  (penaltyLimitedInstrumentPower && statutoryDeclaration)
+theorem acts_powers_declaration_satisfying_assignment :
+    acts_powers_declaration true true = true := rfl
+theorem acts_powers_declaration_depends_on_penaltyLimitedInstrumentPower :
+    (acts_powers_declaration false true = false) ∧
+      acts_powers_declaration true true = true := by constructor <;> rfl
+theorem acts_powers_declaration_depends_on_statutoryDeclaration :
+    (acts_powers_declaration true false = false) ∧
+      acts_powers_declaration true true = true := by constructor <;> rfl
+theorem acts_powers_declaration_rejecting_assignment :
+    acts_powers_declaration false false = false := rfl
+
+/- Reviewed on 2026-12-19. The default acting appointment rules apply except where the Act otherwise provides and exclude section 33(4).
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8. -/
+def acts_powers_applies (actingAppointmentPower section33four otherwiseProvided : Bool) : Bool :=
+  (actingAppointmentPower && (!section33four) && (!otherwiseProvided))
+theorem acts_powers_applies_satisfying_assignment :
+    acts_powers_applies true false false = true := rfl
+theorem acts_powers_applies_depends_on_actingAppointmentPower :
+    (acts_powers_applies false false false = false) ∧
+      acts_powers_applies true false false = true := by constructor <;> rfl
+theorem acts_powers_applies_depends_on_section33four :
+    (acts_powers_applies true false false = true) ∧
+      acts_powers_applies true true false = false := by constructor <;> rfl
+theorem acts_powers_applies_depends_on_otherwiseProvided :
+    (acts_powers_applies true false false = true) ∧
+      acts_powers_applies true false true = false := by constructor <;> rfl
+theorem acts_powers_applies_rejecting_assignment :
+    acts_powers_applies false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An acting appointment may continue after vacancy until the earliest specified ending, subject to instrument conditions.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8. -/
+def acts_powers_continue (actingNonVacant becameVacant directionEnded vacancyFilled within12MonthsFromVacancy instrumentConditionsHold : Bool) : Bool :=
+  (actingNonVacant && becameVacant && (!directionEnded) && (!vacancyFilled) && within12MonthsFromVacancy && instrumentConditionsHold)
+theorem acts_powers_continue_satisfying_assignment :
+    acts_powers_continue true true false false true true = true := rfl
+theorem acts_powers_continue_depends_on_actingNonVacant :
+    (acts_powers_continue false true false false true true = false) ∧
+      acts_powers_continue true true false false true true = true := by constructor <;> rfl
+theorem acts_powers_continue_depends_on_becameVacant :
+    (acts_powers_continue true false false false true true = false) ∧
+      acts_powers_continue true true false false true true = true := by constructor <;> rfl
+theorem acts_powers_continue_depends_on_directionEnded :
+    (acts_powers_continue true true false false true true = true) ∧
+      acts_powers_continue true true true false true true = false := by constructor <;> rfl
+theorem acts_powers_continue_depends_on_vacancyFilled :
+    (acts_powers_continue true true false false true true = true) ∧
+      acts_powers_continue true true false true true true = false := by constructor <;> rfl
+theorem acts_powers_continue_depends_on_within12MonthsFromVacancy :
+    (acts_powers_continue true true false false false true = false) ∧
+      acts_powers_continue true true false false true true = true := by constructor <;> rfl
+theorem acts_powers_continue_depends_on_instrumentConditionsHold :
+    (acts_powers_continue true true false false true false = false) ∧
+      acts_powers_continue true true false false true true = true := by constructor <;> rfl
+theorem acts_powers_continue_rejecting_assignment :
+    acts_powers_continue false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Written resignation delivered to the appointer ends the appointment.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8. -/
+def acts_powers_resign (resignedInWriting deliveredToAppointer : Bool) : Bool :=
+  (resignedInWriting && deliveredToAppointer)
+theorem acts_powers_resign_satisfying_assignment :
+    acts_powers_resign true true = true := rfl
+theorem acts_powers_resign_depends_on_resignedInWriting :
+    (acts_powers_resign false true = false) ∧
+      acts_powers_resign true true = true := by constructor <;> rfl
+theorem acts_powers_resign_depends_on_deliveredToAppointer :
+    (acts_powers_resign true false = false) ∧
+      acts_powers_resign true true = true := by constructor <;> rfl
+theorem acts_powers_resign_rejecting_assignment :
+    acts_powers_resign false false = false := rfl
+
+/- Reviewed on 2026-12-19. While acting by operation of law, the person has the holder’s powers and duties and is treated as holder, subject to contrary provision.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8. -/
+def acts_powers_operation (operationOfLaw otherwiseProvided whileActing : Bool) : Bool :=
+  (operationOfLaw && (!otherwiseProvided) && whileActing)
+theorem acts_powers_operation_satisfying_assignment :
+    acts_powers_operation true false true = true := rfl
+theorem acts_powers_operation_depends_on_operationOfLaw :
+    (acts_powers_operation false false true = false) ∧
+      acts_powers_operation true false true = true := by constructor <;> rfl
+theorem acts_powers_operation_depends_on_otherwiseProvided :
+    (acts_powers_operation true false true = true) ∧
+      acts_powers_operation true true true = false := by constructor <;> rfl
+theorem acts_powers_operation_depends_on_whileActing :
+    (acts_powers_operation true false false = false) ∧
+      acts_powers_operation true false true = true := by constructor <;> rfl
+theorem acts_powers_operation_rejecting_assignment :
+    acts_powers_operation false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An act is not invalid merely because the occasion for acting had not arisen or had ceased.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8. -/
+def acts_powers_saving (purportedOperationOfLawAct occasionAbsentOrCeased : Bool) : Bool :=
+  (purportedOperationOfLawAct && occasionAbsentOrCeased)
+theorem acts_powers_saving_satisfying_assignment :
+    acts_powers_saving true true = true := rfl
+theorem acts_powers_saving_depends_on_purportedOperationOfLawAct :
+    (acts_powers_saving false true = false) ∧
+      acts_powers_saving true true = true := by constructor <;> rfl
+theorem acts_powers_saving_depends_on_occasionAbsentOrCeased :
+    (acts_powers_saving true false = false) ∧
+      acts_powers_saving true true = true := by constructor <;> rfl
+theorem acts_powers_saving_rejecting_assignment :
+    acts_powers_saving false false = false := rfl
+
+/- Reviewed on 2026-12-19. An acting appointment may be limited to circumstances specified in the instrument.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8. -/
+def acts_powers_terms (defaultAppointmentRules specifiedCircumstances : Bool) : Bool :=
+  (defaultAppointmentRules && specifiedCircumstances)
+theorem acts_powers_terms_satisfying_assignment :
+    acts_powers_terms true true = true := rfl
+theorem acts_powers_terms_depends_on_defaultAppointmentRules :
+    (acts_powers_terms false true = false) ∧
+      acts_powers_terms true true = true := by constructor <;> rfl
+theorem acts_powers_terms_depends_on_specifiedCircumstances :
+    (acts_powers_terms true false = false) ∧
+      acts_powers_terms true true = true := by constructor <;> rfl
+theorem acts_powers_terms_rejecting_assignment :
+    acts_powers_terms false false = false := rfl
+
+/- Reviewed on 2026-12-19. An appointee must not continue acting in a vacant office for more than 12 months.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8. -/
+def acts_powers_vacant_limit (defaultAppointmentRules actingInVacantOffice over12Months : Bool) : Bool :=
+  (defaultAppointmentRules && actingInVacantOffice && (!over12Months))
+theorem acts_powers_vacant_limit_satisfying_assignment :
+    acts_powers_vacant_limit true true false = true := rfl
+theorem acts_powers_vacant_limit_depends_on_defaultAppointmentRules :
+    (acts_powers_vacant_limit false true false = false) ∧
+      acts_powers_vacant_limit true true false = true := by constructor <;> rfl
+theorem acts_powers_vacant_limit_depends_on_actingInVacantOffice :
+    (acts_powers_vacant_limit true false false = false) ∧
+      acts_powers_vacant_limit true true false = true := by constructor <;> rfl
+theorem acts_powers_vacant_limit_depends_on_over12Months :
+    (acts_powers_vacant_limit true true false = true) ∧
+      acts_powers_vacant_limit true true true = false := by constructor <;> rfl
+theorem acts_powers_vacant_limit_rejecting_assignment :
+    acts_powers_vacant_limit false false false = false := rfl
+
+/- Reviewed on 2026-12-19. While acting, the appointee has the holder’s powers and duties and is treated as holder for Acts.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8. -/
+def acts_powers_powers (defaultAppointmentRules appointeeActing : Bool) : Bool :=
+  (defaultAppointmentRules && appointeeActing)
+theorem acts_powers_powers_satisfying_assignment :
+    acts_powers_powers true true = true := rfl
+theorem acts_powers_powers_depends_on_defaultAppointmentRules :
+    (acts_powers_powers false true = false) ∧
+      acts_powers_powers true true = true := by constructor <;> rfl
+theorem acts_powers_powers_depends_on_appointeeActing :
+    (acts_powers_powers true false = false) ∧
+      acts_powers_powers true true = true := by constructor <;> rfl
+theorem acts_powers_powers_rejecting_assignment :
+    acts_powers_powers false false = false := rfl
+
+/- Reviewed on 2026-12-19. A person authorised to hear and determine has the listed evidence and oath powers for legally called witnesses.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 34 Power to hear and determine a matter includes power to receive evidence and examine witnesses etc..
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 8ce27e18d25adbbe59daf31294a3834e118c86b18af794a36ffffc2e1160f7aa. -/
+def acts_powers_hearing (authorisedByLawOrConsent hearAndDetermine : Bool) : Bool :=
+  (authorisedByLawOrConsent && hearAndDetermine)
+theorem acts_powers_hearing_satisfying_assignment :
+    acts_powers_hearing true true = true := rfl
+theorem acts_powers_hearing_depends_on_authorisedByLawOrConsent :
+    (acts_powers_hearing false true = false) ∧
+      acts_powers_hearing true true = true := by constructor <;> rfl
+theorem acts_powers_hearing_depends_on_hearAndDetermine :
+    (acts_powers_hearing true false = false) ∧
+      acts_powers_hearing true true = true := by constructor <;> rfl
+theorem acts_powers_hearing_rejecting_assignment :
+    acts_powers_hearing false false = false := rfl
+
+/- Reviewed on 2026-12-19. The witness must be legally called for the examination and oath or affirmation power.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 34 Power to hear and determine a matter includes power to receive evidence and examine witnesses etc..
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 8ce27e18d25adbbe59daf31294a3834e118c86b18af794a36ffffc2e1160f7aa. -/
+def acts_powers_witness (authorisedHearing legallyCalledWitness : Bool) : Bool :=
+  (authorisedHearing && legallyCalledWitness)
+theorem acts_powers_witness_satisfying_assignment :
+    acts_powers_witness true true = true := rfl
+theorem acts_powers_witness_depends_on_authorisedHearing :
+    (acts_powers_witness false true = false) ∧
+      acts_powers_witness true true = true := by constructor <;> rfl
+theorem acts_powers_witness_depends_on_legallyCalledWitness :
+    (acts_powers_witness true false = false) ∧
+      acts_powers_witness true true = true := by constructor <;> rfl
+theorem acts_powers_witness_rejecting_assignment :
+    acts_powers_witness false false = false := rfl
+
+/- Reviewed on 2026-12-19. Distance for purposes of an Act is measured in a straight line on a horizontal plane.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 8 — Distance, time and age / section 35 Measurement of distance.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 2938e0a515d0c7e0f8dc24fc8248981cb9353dbb6b4401d382da9be4fd8b8adc. -/
+def acts_powers_distance (distanceForAct : Bool) : Bool :=
+  distanceForAct
+theorem acts_powers_distance_satisfying_assignment :
+    acts_powers_distance true = true := rfl
+theorem acts_powers_distance_depends_on_distanceForAct :
+    (acts_powers_distance false = false) ∧
+      acts_powers_distance true = true := by constructor <;> rfl
+theorem acts_powers_distance_rejecting_assignment :
+    acts_powers_distance false = false := rfl
+
+/- Reviewed on 2026-12-19. The appointment power includes removal or suspension of an appointee.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_management (appointmentPower removalOrSuspension : Bool) : Bool :=
+  (appointmentPower && removalOrSuspension)
+theorem acts_powers_management_satisfying_assignment :
+    acts_powers_management true true = true := rfl
+theorem acts_powers_management_depends_on_appointmentPower :
+    (acts_powers_management false true = false) ∧
+      acts_powers_management true true = true := by constructor <;> rfl
+theorem acts_powers_management_depends_on_removalOrSuspension :
+    (acts_powers_management true false = false) ∧
+      acts_powers_management true true = true := by constructor <;> rfl
+theorem acts_powers_management_rejecting_assignment :
+    acts_powers_management false false = false := rfl
+
+/- Reviewed on 2026-12-19. The power includes temporary replacement of a sick, absent or suspended holder.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417. -/
+def acts_powers_temporary (appointmentPower sickAbsentOrSuspendedHolder : Bool) : Bool :=
+  (appointmentPower && sickAbsentOrSuspendedHolder)
+theorem acts_powers_temporary_satisfying_assignment :
+    acts_powers_temporary true true = true := rfl
+theorem acts_powers_temporary_depends_on_appointmentPower :
+    (acts_powers_temporary false true = false) ∧
+      acts_powers_temporary true true = true := by constructor <;> rfl
+theorem acts_powers_temporary_depends_on_sickAbsentOrSuspendedHolder :
+    (acts_powers_temporary true false = false) ∧
+      acts_powers_temporary true true = true := by constructor <;> rfl
+theorem acts_powers_temporary_rejecting_assignment :
+    acts_powers_temporary false false = false := rfl
+
+/- Reviewed on 2026-12-19. The appointer may terminate the appointment at any time.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8. -/
+def acts_powers_terminate (defaultAppointmentRules appointerTerminates : Bool) : Bool :=
+  (defaultAppointmentRules && appointerTerminates)
+theorem acts_powers_terminate_satisfying_assignment :
+    acts_powers_terminate true true = true := rfl
+theorem acts_powers_terminate_depends_on_defaultAppointmentRules :
+    (acts_powers_terminate false true = false) ∧
+      acts_powers_terminate true true = true := by constructor <;> rfl
+theorem acts_powers_terminate_depends_on_appointerTerminates :
+    (acts_powers_terminate true false = false) ∧
+      acts_powers_terminate true true = true := by constructor <;> rfl
+theorem acts_powers_terminate_rejecting_assignment :
+    acts_powers_terminate false false = false := rfl
+
+/- Reviewed on 2026-12-19. The appointer may determine terms including remuneration and allowances.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8. -/
+def acts_powers_terms_set (defaultAppointmentRules appointerSetsTerms : Bool) : Bool :=
+  (defaultAppointmentRules && appointerSetsTerms)
+theorem acts_powers_terms_set_satisfying_assignment :
+    acts_powers_terms_set true true = true := rfl
+theorem acts_powers_terms_set_depends_on_defaultAppointmentRules :
+    (acts_powers_terms_set false true = false) ∧
+      acts_powers_terms_set true true = true := by constructor <;> rfl
+theorem acts_powers_terms_set_depends_on_appointerSetsTerms :
+    (acts_powers_terms_set true false = false) ∧
+      acts_powers_terms_set true true = true := by constructor <;> rfl
+theorem acts_powers_terms_set_rejecting_assignment :
+    acts_powers_terms_set false false = false := rfl
+
 def aia_s2g_single_corresponding_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -2838,5 +3345,329 @@ theorem aia_appointment_ground_protection_input_assignments_are_distinct : (bool
 theorem aia_appointment_ground_protection_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
 theorem aia_appointment_ground_protection_truth_table_true_count : booleanTrueCount aia_appointment_ground_protection_truth_table = 29 := by decide
 theorem aia_appointment_ground_protection_truth_table_false_count : booleanFalseCount aia_appointment_ground_protection_truth_table = 35 := by decide
+
+def acts_powers_exercise_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [powerConferred, occasionRequires] =>
+        acts_powers_exercise powerConferred occasionRequires
+    | _ => false)
+theorem acts_powers_exercise_truth_table_row_count : acts_powers_exercise_truth_table.length = 4 := by simp [acts_powers_exercise_truth_table, booleanAssignments_length]
+theorem acts_powers_exercise_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_exercise_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_exercise_truth_table_true_count : booleanTrueCount acts_powers_exercise_truth_table = 1 := by decide
+theorem acts_powers_exercise_truth_table_false_count : booleanFalseCount acts_powers_exercise_truth_table = 3 := by decide
+
+def acts_powers_performance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [functionOrDuty, occasionRequires] =>
+        acts_powers_performance functionOrDuty occasionRequires
+    | _ => false)
+theorem acts_powers_performance_truth_table_row_count : acts_powers_performance_truth_table.length = 4 := by simp [acts_powers_performance_truth_table, booleanAssignments_length]
+theorem acts_powers_performance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_performance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_performance_truth_table_true_count : booleanTrueCount acts_powers_performance_truth_table = 1 := by decide
+theorem acts_powers_performance_truth_table_false_count : booleanFalseCount acts_powers_performance_truth_table = 3 := by decide
+
+def acts_powers_discretion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [assentedAfterCommencement, mayDoAct] =>
+        acts_powers_discretion assentedAfterCommencement mayDoAct
+    | _ => false)
+theorem acts_powers_discretion_truth_table_row_count : acts_powers_discretion_truth_table.length = 4 := by simp [acts_powers_discretion_truth_table, booleanAssignments_length]
+theorem acts_powers_discretion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_discretion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_discretion_truth_table_true_count : booleanTrueCount acts_powers_discretion_truth_table = 1 := by decide
+theorem acts_powers_discretion_truth_table_false_count : booleanFalseCount acts_powers_discretion_truth_table = 3 := by decide
+
+def acts_powers_vacancy_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyPowerFunctionDuty, membershipVacancy] =>
+        acts_powers_vacancy bodyPowerFunctionDuty membershipVacancy
+    | _ => false)
+theorem acts_powers_vacancy_truth_table_row_count : acts_powers_vacancy_truth_table.length = 4 := by simp [acts_powers_vacancy_truth_table, booleanAssignments_length]
+theorem acts_powers_vacancy_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_vacancy_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_vacancy_truth_table_true_count : booleanTrueCount acts_powers_vacancy_truth_table = 1 := by decide
+theorem acts_powers_vacancy_truth_table_false_count : booleanFalseCount acts_powers_vacancy_truth_table = 3 := by decide
+
+def acts_powers_instrument_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [instrumentPower, likeManner, likeConditions] =>
+        acts_powers_instrument instrumentPower likeManner likeConditions
+    | _ => false)
+theorem acts_powers_instrument_truth_table_row_count : acts_powers_instrument_truth_table.length = 8 := by simp [acts_powers_instrument_truth_table, booleanAssignments_length]
+theorem acts_powers_instrument_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acts_powers_instrument_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acts_powers_instrument_truth_table_true_count : booleanTrueCount acts_powers_instrument_truth_table = 1 := by decide
+theorem acts_powers_instrument_truth_table_false_count : booleanFalseCount acts_powers_instrument_truth_table = 7 := by decide
+
+def acts_powers_ongoing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [conditionBefore, capableOfCeasing] =>
+        acts_powers_ongoing conditionBefore capableOfCeasing
+    | _ => false)
+theorem acts_powers_ongoing_truth_table_row_count : acts_powers_ongoing_truth_table.length = 4 := by simp [acts_powers_ongoing_truth_table, booleanAssignments_length]
+theorem acts_powers_ongoing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_ongoing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_ongoing_truth_table_true_count : booleanTrueCount acts_powers_ongoing_truth_table = 1 := by decide
+theorem acts_powers_ongoing_truth_table_false_count : booleanFalseCount acts_powers_ongoing_truth_table = 3 := by decide
+
+def acts_powers_partial_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [particularMattersInstrumentPower] =>
+        acts_powers_partial particularMattersInstrumentPower
+    | _ => false)
+theorem acts_powers_partial_truth_table_row_count : acts_powers_partial_truth_table.length = 2 := by simp [acts_powers_partial_truth_table, booleanAssignments_length]
+theorem acts_powers_partial_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acts_powers_partial_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acts_powers_partial_truth_table_true_count : booleanTrueCount acts_powers_partial_truth_table = 1 := by decide
+theorem acts_powers_partial_truth_table_false_count : booleanFalseCount acts_powers_partial_truth_table = 1 := by decide
+
+def acts_powers_class_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [matterInstrumentPower, excludedInstrumentType] =>
+        acts_powers_class matterInstrumentPower excludedInstrumentType
+    | _ => false)
+theorem acts_powers_class_truth_table_row_count : acts_powers_class_truth_table.length = 4 := by simp [acts_powers_class_truth_table, booleanAssignments_length]
+theorem acts_powers_class_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_class_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_class_truth_table_true_count : booleanTrueCount acts_powers_class_truth_table = 1 := by decide
+theorem acts_powers_class_truth_table_false_count : booleanFalseCount acts_powers_class_truth_table = 3 := by decide
+
+def acts_powers_no_implication_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [instrumentPower, onlyOtherAspectOrMatterReason] =>
+        acts_powers_no_implication instrumentPower onlyOtherAspectOrMatterReason
+    | _ => false)
+theorem acts_powers_no_implication_truth_table_row_count : acts_powers_no_implication_truth_table.length = 4 := by simp [acts_powers_no_implication_truth_table, booleanAssignments_length]
+theorem acts_powers_no_implication_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_no_implication_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_no_implication_truth_table_true_count : booleanTrueCount acts_powers_no_implication_truth_table = 1 := by decide
+theorem acts_powers_no_implication_truth_table_false_count : booleanFalseCount acts_powers_no_implication_truth_table = 3 := by decide
+
+def acts_powers_appointment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointmentPower, requiredRecommendationApprovalConsent] =>
+        acts_powers_appointment appointmentPower requiredRecommendationApprovalConsent
+    | _ => false)
+theorem acts_powers_appointment_truth_table_row_count : acts_powers_appointment_truth_table.length = 4 := by simp [acts_powers_appointment_truth_table, booleanAssignments_length]
+theorem acts_powers_appointment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_appointment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_appointment_truth_table_true_count : booleanTrueCount acts_powers_appointment_truth_table = 1 := by decide
+theorem acts_powers_appointment_truth_table_false_count : booleanFalseCount acts_powers_appointment_truth_table = 3 := by decide
+
+def acts_powers_acting_term_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointmentPower, substantiveAppointed, within12MonthsFromCreationOrVacancy] =>
+        acts_powers_acting_term appointmentPower substantiveAppointed within12MonthsFromCreationOrVacancy
+    | _ => false)
+theorem acts_powers_acting_term_truth_table_row_count : acts_powers_acting_term_truth_table.length = 8 := by simp [acts_powers_acting_term_truth_table, booleanAssignments_length]
+theorem acts_powers_acting_term_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acts_powers_acting_term_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acts_powers_acting_term_truth_table_true_count : booleanTrueCount acts_powers_acting_term_truth_table = 1 := by decide
+theorem acts_powers_acting_term_truth_table_false_count : booleanFalseCount acts_powers_acting_term_truth_table = 7 := by decide
+
+def acts_powers_declaration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [penaltyLimitedInstrumentPower, statutoryDeclaration] =>
+        acts_powers_declaration penaltyLimitedInstrumentPower statutoryDeclaration
+    | _ => false)
+theorem acts_powers_declaration_truth_table_row_count : acts_powers_declaration_truth_table.length = 4 := by simp [acts_powers_declaration_truth_table, booleanAssignments_length]
+theorem acts_powers_declaration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_declaration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_declaration_truth_table_true_count : booleanTrueCount acts_powers_declaration_truth_table = 1 := by decide
+theorem acts_powers_declaration_truth_table_false_count : booleanFalseCount acts_powers_declaration_truth_table = 3 := by decide
+
+def acts_powers_applies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [actingAppointmentPower, section33four, otherwiseProvided] =>
+        acts_powers_applies actingAppointmentPower section33four otherwiseProvided
+    | _ => false)
+theorem acts_powers_applies_truth_table_row_count : acts_powers_applies_truth_table.length = 8 := by simp [acts_powers_applies_truth_table, booleanAssignments_length]
+theorem acts_powers_applies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acts_powers_applies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acts_powers_applies_truth_table_true_count : booleanTrueCount acts_powers_applies_truth_table = 1 := by decide
+theorem acts_powers_applies_truth_table_false_count : booleanFalseCount acts_powers_applies_truth_table = 7 := by decide
+
+def acts_powers_continue_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [actingNonVacant, becameVacant, directionEnded, vacancyFilled, within12MonthsFromVacancy, instrumentConditionsHold] =>
+        acts_powers_continue actingNonVacant becameVacant directionEnded vacancyFilled within12MonthsFromVacancy instrumentConditionsHold
+    | _ => false)
+theorem acts_powers_continue_truth_table_row_count : acts_powers_continue_truth_table.length = 64 := by simp [acts_powers_continue_truth_table, booleanAssignments_length]
+theorem acts_powers_continue_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acts_powers_continue_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acts_powers_continue_truth_table_true_count : booleanTrueCount acts_powers_continue_truth_table = 1 := by decide
+theorem acts_powers_continue_truth_table_false_count : booleanFalseCount acts_powers_continue_truth_table = 63 := by decide
+
+def acts_powers_resign_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [resignedInWriting, deliveredToAppointer] =>
+        acts_powers_resign resignedInWriting deliveredToAppointer
+    | _ => false)
+theorem acts_powers_resign_truth_table_row_count : acts_powers_resign_truth_table.length = 4 := by simp [acts_powers_resign_truth_table, booleanAssignments_length]
+theorem acts_powers_resign_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_resign_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_resign_truth_table_true_count : booleanTrueCount acts_powers_resign_truth_table = 1 := by decide
+theorem acts_powers_resign_truth_table_false_count : booleanFalseCount acts_powers_resign_truth_table = 3 := by decide
+
+def acts_powers_operation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [operationOfLaw, otherwiseProvided, whileActing] =>
+        acts_powers_operation operationOfLaw otherwiseProvided whileActing
+    | _ => false)
+theorem acts_powers_operation_truth_table_row_count : acts_powers_operation_truth_table.length = 8 := by simp [acts_powers_operation_truth_table, booleanAssignments_length]
+theorem acts_powers_operation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acts_powers_operation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acts_powers_operation_truth_table_true_count : booleanTrueCount acts_powers_operation_truth_table = 1 := by decide
+theorem acts_powers_operation_truth_table_false_count : booleanFalseCount acts_powers_operation_truth_table = 7 := by decide
+
+def acts_powers_saving_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [purportedOperationOfLawAct, occasionAbsentOrCeased] =>
+        acts_powers_saving purportedOperationOfLawAct occasionAbsentOrCeased
+    | _ => false)
+theorem acts_powers_saving_truth_table_row_count : acts_powers_saving_truth_table.length = 4 := by simp [acts_powers_saving_truth_table, booleanAssignments_length]
+theorem acts_powers_saving_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_saving_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_saving_truth_table_true_count : booleanTrueCount acts_powers_saving_truth_table = 1 := by decide
+theorem acts_powers_saving_truth_table_false_count : booleanFalseCount acts_powers_saving_truth_table = 3 := by decide
+
+def acts_powers_terms_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [defaultAppointmentRules, specifiedCircumstances] =>
+        acts_powers_terms defaultAppointmentRules specifiedCircumstances
+    | _ => false)
+theorem acts_powers_terms_truth_table_row_count : acts_powers_terms_truth_table.length = 4 := by simp [acts_powers_terms_truth_table, booleanAssignments_length]
+theorem acts_powers_terms_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_terms_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_terms_truth_table_true_count : booleanTrueCount acts_powers_terms_truth_table = 1 := by decide
+theorem acts_powers_terms_truth_table_false_count : booleanFalseCount acts_powers_terms_truth_table = 3 := by decide
+
+def acts_powers_vacant_limit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [defaultAppointmentRules, actingInVacantOffice, over12Months] =>
+        acts_powers_vacant_limit defaultAppointmentRules actingInVacantOffice over12Months
+    | _ => false)
+theorem acts_powers_vacant_limit_truth_table_row_count : acts_powers_vacant_limit_truth_table.length = 8 := by simp [acts_powers_vacant_limit_truth_table, booleanAssignments_length]
+theorem acts_powers_vacant_limit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acts_powers_vacant_limit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acts_powers_vacant_limit_truth_table_true_count : booleanTrueCount acts_powers_vacant_limit_truth_table = 1 := by decide
+theorem acts_powers_vacant_limit_truth_table_false_count : booleanFalseCount acts_powers_vacant_limit_truth_table = 7 := by decide
+
+def acts_powers_powers_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [defaultAppointmentRules, appointeeActing] =>
+        acts_powers_powers defaultAppointmentRules appointeeActing
+    | _ => false)
+theorem acts_powers_powers_truth_table_row_count : acts_powers_powers_truth_table.length = 4 := by simp [acts_powers_powers_truth_table, booleanAssignments_length]
+theorem acts_powers_powers_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_powers_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_powers_truth_table_true_count : booleanTrueCount acts_powers_powers_truth_table = 1 := by decide
+theorem acts_powers_powers_truth_table_false_count : booleanFalseCount acts_powers_powers_truth_table = 3 := by decide
+
+def acts_powers_hearing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [authorisedByLawOrConsent, hearAndDetermine] =>
+        acts_powers_hearing authorisedByLawOrConsent hearAndDetermine
+    | _ => false)
+theorem acts_powers_hearing_truth_table_row_count : acts_powers_hearing_truth_table.length = 4 := by simp [acts_powers_hearing_truth_table, booleanAssignments_length]
+theorem acts_powers_hearing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_hearing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_hearing_truth_table_true_count : booleanTrueCount acts_powers_hearing_truth_table = 1 := by decide
+theorem acts_powers_hearing_truth_table_false_count : booleanFalseCount acts_powers_hearing_truth_table = 3 := by decide
+
+def acts_powers_witness_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [authorisedHearing, legallyCalledWitness] =>
+        acts_powers_witness authorisedHearing legallyCalledWitness
+    | _ => false)
+theorem acts_powers_witness_truth_table_row_count : acts_powers_witness_truth_table.length = 4 := by simp [acts_powers_witness_truth_table, booleanAssignments_length]
+theorem acts_powers_witness_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_witness_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_witness_truth_table_true_count : booleanTrueCount acts_powers_witness_truth_table = 1 := by decide
+theorem acts_powers_witness_truth_table_false_count : booleanFalseCount acts_powers_witness_truth_table = 3 := by decide
+
+def acts_powers_distance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [distanceForAct] =>
+        acts_powers_distance distanceForAct
+    | _ => false)
+theorem acts_powers_distance_truth_table_row_count : acts_powers_distance_truth_table.length = 2 := by simp [acts_powers_distance_truth_table, booleanAssignments_length]
+theorem acts_powers_distance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acts_powers_distance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acts_powers_distance_truth_table_true_count : booleanTrueCount acts_powers_distance_truth_table = 1 := by decide
+theorem acts_powers_distance_truth_table_false_count : booleanFalseCount acts_powers_distance_truth_table = 1 := by decide
+
+def acts_powers_management_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointmentPower, removalOrSuspension] =>
+        acts_powers_management appointmentPower removalOrSuspension
+    | _ => false)
+theorem acts_powers_management_truth_table_row_count : acts_powers_management_truth_table.length = 4 := by simp [acts_powers_management_truth_table, booleanAssignments_length]
+theorem acts_powers_management_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_management_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_management_truth_table_true_count : booleanTrueCount acts_powers_management_truth_table = 1 := by decide
+theorem acts_powers_management_truth_table_false_count : booleanFalseCount acts_powers_management_truth_table = 3 := by decide
+
+def acts_powers_temporary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointmentPower, sickAbsentOrSuspendedHolder] =>
+        acts_powers_temporary appointmentPower sickAbsentOrSuspendedHolder
+    | _ => false)
+theorem acts_powers_temporary_truth_table_row_count : acts_powers_temporary_truth_table.length = 4 := by simp [acts_powers_temporary_truth_table, booleanAssignments_length]
+theorem acts_powers_temporary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_temporary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_temporary_truth_table_true_count : booleanTrueCount acts_powers_temporary_truth_table = 1 := by decide
+theorem acts_powers_temporary_truth_table_false_count : booleanFalseCount acts_powers_temporary_truth_table = 3 := by decide
+
+def acts_powers_terminate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [defaultAppointmentRules, appointerTerminates] =>
+        acts_powers_terminate defaultAppointmentRules appointerTerminates
+    | _ => false)
+theorem acts_powers_terminate_truth_table_row_count : acts_powers_terminate_truth_table.length = 4 := by simp [acts_powers_terminate_truth_table, booleanAssignments_length]
+theorem acts_powers_terminate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_terminate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_terminate_truth_table_true_count : booleanTrueCount acts_powers_terminate_truth_table = 1 := by decide
+theorem acts_powers_terminate_truth_table_false_count : booleanFalseCount acts_powers_terminate_truth_table = 3 := by decide
+
+def acts_powers_terms_set_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [defaultAppointmentRules, appointerSetsTerms] =>
+        acts_powers_terms_set defaultAppointmentRules appointerSetsTerms
+    | _ => false)
+theorem acts_powers_terms_set_truth_table_row_count : acts_powers_terms_set_truth_table.length = 4 := by simp [acts_powers_terms_set_truth_table, booleanAssignments_length]
+theorem acts_powers_terms_set_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_powers_terms_set_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_powers_terms_set_truth_table_true_count : booleanTrueCount acts_powers_terms_set_truth_table = 1 := by decide
+theorem acts_powers_terms_set_truth_table_false_count : booleanFalseCount acts_powers_terms_set_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

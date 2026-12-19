@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 199,
-    "counted_rows": 1441,
-    "assignments": 32039,
-    "disagreements": 9734,
-    "reports_with_disagreements": 155,
-    "uncounted_rows": 262,
+    "reports": 201,
+    "counted_rows": 1448,
+    "assignments": 32077,
+    "disagreements": 9736,
+    "reports_with_disagreements": 156,
+    "uncounted_rows": 263,
     "unbound_rows": 29,
     "unsupported_containers": 0
   },
@@ -122,6 +122,17 @@
           "disagreements": 2
         }
       ],
+      "container": "list"
+    },
+    {
+      "file": "acl_indemnity_comparisons.json",
+      "sha256": "f090479f2fe9cf7a1bc4a5d26e9622dfcfca237f789f1ec0fba530095e41da24",
+      "counted_rows": 4,
+      "assignments": 22,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
       "container": "list"
     },
     {
@@ -635,6 +646,24 @@
           "row": 4,
           "label": "192_offence",
           "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "acts_powers_comparisons.json",
+      "sha256": "c3582c9c8c896003d1133aac59089eb8557a62c4441a3966cfec4fd38058717c",
+      "counted_rows": 3,
+      "assignments": 16,
+      "disagreements": 2,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "33_3AB",
+          "assignments": 4,
           "disagreements": 2
         }
       ],

@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 199 reports, 1441 rows provide numeric counts. 155 reports record disagreements. 29 rows are explicitly unbound. 262 rows lack supported counts and 0 reports use an unsupported container.
+Across 201 reports, 1448 rows provide numeric counts. 156 reports record disagreements. 29 rows are explicitly unbound. 263 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 
@@ -33,6 +33,7 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [acl_transaction_offences_comparisons.json](acl_transaction_offences_comparisons.json) | 1 | 7 |
 | [acl_unsolicited_comparisons.json](acl_unsolicited_comparisons.json) | 1 | 4 |
 | [acl_warranty_offence_comparisons.json](acl_warranty_offence_comparisons.json) | 2 | 4 |
+| [acts_powers_comparisons.json](acts_powers_comparisons.json) | 1 | 2 |
 | [administrative_judicial_review_comparisons.json](administrative_judicial_review_comparisons.json) | 1 | 1 |
 | [administrative_review_tribunal_comparisons.json](administrative_review_tribunal_comparisons.json) | 1 | 1 |
 | [affordable_housing_comparisons.json](affordable_housing_comparisons.json) | 2 | 18 |

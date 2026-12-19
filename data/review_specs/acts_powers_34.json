@@ -1,0 +1,65 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "34",
+  "provision_key": "v3:5c6f5a22d929db4888b28ca04b4c2ad1b6e9dbd8dcd57f3f227ab365324a0c3b",
+  "provision_sha256": "8ce27e18d25adbbe59daf31294a3834e118c86b18af794a36ffffc2e1160f7aa",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "34": {
+      "start": 0,
+      "end": 433,
+      "sha256": "8ce27e18d25adbbe59daf31294a3834e118c86b18af794a36ffffc2e1160f7aa"
+    }
+  },
+  "rules": [
+    {
+      "id": "acts_powers_hearing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "authorisedByLawOrConsent",
+        "hearAndDetermine"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedByLawOrConsent"
+          },
+          {
+            "var": "hearAndDetermine"
+          }
+        ]
+      },
+      "review_note": "A person authorised to hear and determine has the listed evidence and oath powers for legally called witnesses.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "acts_powers_witness",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "authorisedHearing",
+        "legallyCalledWitness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedHearing"
+          },
+          {
+            "var": "legallyCalledWitness"
+          }
+        ]
+      },
+      "review_note": "The witness must be legally called for the examination and oath or affirmation power.",
+      "passage_ids": [
+        "34"
+      ]
+    }
+  ]
+}

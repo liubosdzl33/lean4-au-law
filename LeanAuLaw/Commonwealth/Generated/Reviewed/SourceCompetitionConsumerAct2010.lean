@@ -21667,6 +21667,138 @@ theorem acl_penalties_time_depends_on_withinSixYears :
 theorem acl_penalties_time_rejecting_assignment :
     acl_penalties_time false = false := rfl
 
+/- Reviewed on 2026-12-19. The indemnifier is the first body corporate or a related body corporate.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 229 Indemnification of officers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa. -/
+def acl_indemnity_entity (firstBodyCorporate relatedBodyCorporate : Bool) : Bool :=
+  (firstBodyCorporate || relatedBodyCorporate)
+theorem acl_indemnity_entity_satisfying_assignment :
+    acl_indemnity_entity false true = true := rfl
+theorem acl_indemnity_entity_depends_on_firstBodyCorporate :
+    (acl_indemnity_entity false false = false) ∧
+      acl_indemnity_entity true false = true := by constructor <;> rfl
+theorem acl_indemnity_entity_depends_on_relatedBodyCorporate :
+    (acl_indemnity_entity false false = false) ∧
+      acl_indemnity_entity false true = true := by constructor <;> rfl
+theorem acl_indemnity_entity_rejecting_assignment :
+    acl_indemnity_entity false false = false := rfl
+
+/- Reviewed on 2026-12-19. A liability to pay a section 224 penalty incurred as officer of the first body is covered.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 229 Indemnification of officers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa. -/
+def acl_indemnity_penalty (officerOfFirstBody liabilityUnder224 : Bool) : Bool :=
+  (officerOfFirstBody && liabilityUnder224)
+theorem acl_indemnity_penalty_satisfying_assignment :
+    acl_indemnity_penalty true true = true := rfl
+theorem acl_indemnity_penalty_depends_on_officerOfFirstBody :
+    (acl_indemnity_penalty false true = false) ∧
+      acl_indemnity_penalty true true = true := by constructor <;> rfl
+theorem acl_indemnity_penalty_depends_on_liabilityUnder224 :
+    (acl_indemnity_penalty true false = false) ∧
+      acl_indemnity_penalty true true = true := by constructor <;> rfl
+theorem acl_indemnity_penalty_rejecting_assignment :
+    acl_indemnity_penalty false false = false := rfl
+
+/- Reviewed on 2026-12-19. Defence or resistance costs are covered when the person is found liable to pay the section 224 penalty.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 229 Indemnification of officers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa. -/
+def acl_indemnity_costs (officerOfFirstBody defenceCosts foundLiable : Bool) : Bool :=
+  (officerOfFirstBody && defenceCosts && foundLiable)
+theorem acl_indemnity_costs_satisfying_assignment :
+    acl_indemnity_costs true true true = true := rfl
+theorem acl_indemnity_costs_depends_on_officerOfFirstBody :
+    (acl_indemnity_costs false true true = false) ∧
+      acl_indemnity_costs true true true = true := by constructor <;> rfl
+theorem acl_indemnity_costs_depends_on_defenceCosts :
+    (acl_indemnity_costs true false true = false) ∧
+      acl_indemnity_costs true true true = true := by constructor <;> rfl
+theorem acl_indemnity_costs_depends_on_foundLiable :
+    (acl_indemnity_costs true true false = false) ∧
+      acl_indemnity_costs true true true = true := by constructor <;> rfl
+theorem acl_indemnity_costs_rejecting_assignment :
+    acl_indemnity_costs false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A qualifying body corporate commits the offence if it indemnifies a covered liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 229 Indemnification of officers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa. -/
+def acl_indemnity_offence (qualifyingBody indemnifies coveredLiability : Bool) : Bool :=
+  (qualifyingBody && indemnifies && coveredLiability)
+theorem acl_indemnity_offence_satisfying_assignment :
+    acl_indemnity_offence true true true = true := rfl
+theorem acl_indemnity_offence_depends_on_qualifyingBody :
+    (acl_indemnity_offence false true true = false) ∧
+      acl_indemnity_offence true true true = true := by constructor <;> rfl
+theorem acl_indemnity_offence_depends_on_indemnifies :
+    (acl_indemnity_offence true false true = false) ∧
+      acl_indemnity_offence true true true = true := by constructor <;> rfl
+theorem acl_indemnity_offence_depends_on_coveredLiability :
+    (acl_indemnity_offence true true false = false) ∧
+      acl_indemnity_offence true true true = true := by constructor <;> rfl
+theorem acl_indemnity_offence_rejecting_assignment :
+    acl_indemnity_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The outcome used for subsection 1 includes the proceedings and any appeal.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 229 Indemnification of officers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa. -/
+def acl_indemnity_appeal (proceedingsOutcome appealsIncluded : Bool) : Bool :=
+  (proceedingsOutcome && appealsIncluded)
+theorem acl_indemnity_appeal_satisfying_assignment :
+    acl_indemnity_appeal true true = true := rfl
+theorem acl_indemnity_appeal_depends_on_proceedingsOutcome :
+    (acl_indemnity_appeal false true = false) ∧
+      acl_indemnity_appeal true true = true := by constructor <;> rfl
+theorem acl_indemnity_appeal_depends_on_appealsIncluded :
+    (acl_indemnity_appeal true false = false) ∧
+      acl_indemnity_appeal true true = true := by constructor <;> rfl
+theorem acl_indemnity_appeal_rejecting_assignment :
+    acl_indemnity_appeal false false = false := rfl
+
+/- Reviewed on 2026-12-19. Section 229 does not authorise conduct that would otherwise be unlawful.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 230 Certain indemnities not authorised and certain documents void / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dbe7e2df584343d23a2ea846d72c7375180364a44742cf09e07be8a8c93af129. -/
+def acl_indemnity_no_authority (otherwiseUnlawful : Bool) : Bool :=
+  otherwiseUnlawful
+theorem acl_indemnity_no_authority_satisfying_assignment :
+    acl_indemnity_no_authority true = true := rfl
+theorem acl_indemnity_no_authority_depends_on_otherwiseUnlawful :
+    (acl_indemnity_no_authority false = false) ∧
+      acl_indemnity_no_authority true = true := by constructor <;> rfl
+theorem acl_indemnity_no_authority_rejecting_assignment :
+    acl_indemnity_no_authority false = false := rfl
+
+/- Reviewed on 2026-12-19. A purported indemnity is void to the extent it contravenes section 229.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 230 Certain indemnities not authorised and certain documents void / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dbe7e2df584343d23a2ea846d72c7375180364a44742cf09e07be8a8c93af129. -/
+def acl_indemnity_void (purportsIndemnity liability contravenes229 : Bool) : Bool :=
+  (purportsIndemnity && liability && contravenes229)
+theorem acl_indemnity_void_satisfying_assignment :
+    acl_indemnity_void true true true = true := rfl
+theorem acl_indemnity_void_depends_on_purportsIndemnity :
+    (acl_indemnity_void false true true = false) ∧
+      acl_indemnity_void true true true = true := by constructor <;> rfl
+theorem acl_indemnity_void_depends_on_liability :
+    (acl_indemnity_void true false true = false) ∧
+      acl_indemnity_void true true true = true := by constructor <;> rfl
+theorem acl_indemnity_void_depends_on_contravenes229 :
+    (acl_indemnity_void true true false = false) ∧
+      acl_indemnity_void true true true = true := by constructor <;> rfl
+theorem acl_indemnity_void_rejecting_assignment :
+    acl_indemnity_void false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -34218,5 +34350,89 @@ theorem acl_penalties_time_input_assignments_are_distinct : (booleanAssignments 
 theorem acl_penalties_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_penalties_time_truth_table_true_count : booleanTrueCount acl_penalties_time_truth_table = 1 := by decide
 theorem acl_penalties_time_truth_table_false_count : booleanFalseCount acl_penalties_time_truth_table = 1 := by decide
+
+def acl_indemnity_entity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [firstBodyCorporate, relatedBodyCorporate] =>
+        acl_indemnity_entity firstBodyCorporate relatedBodyCorporate
+    | _ => false)
+theorem acl_indemnity_entity_truth_table_row_count : acl_indemnity_entity_truth_table.length = 4 := by simp [acl_indemnity_entity_truth_table, booleanAssignments_length]
+theorem acl_indemnity_entity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_indemnity_entity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_indemnity_entity_truth_table_true_count : booleanTrueCount acl_indemnity_entity_truth_table = 3 := by decide
+theorem acl_indemnity_entity_truth_table_false_count : booleanFalseCount acl_indemnity_entity_truth_table = 1 := by decide
+
+def acl_indemnity_penalty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [officerOfFirstBody, liabilityUnder224] =>
+        acl_indemnity_penalty officerOfFirstBody liabilityUnder224
+    | _ => false)
+theorem acl_indemnity_penalty_truth_table_row_count : acl_indemnity_penalty_truth_table.length = 4 := by simp [acl_indemnity_penalty_truth_table, booleanAssignments_length]
+theorem acl_indemnity_penalty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_indemnity_penalty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_indemnity_penalty_truth_table_true_count : booleanTrueCount acl_indemnity_penalty_truth_table = 1 := by decide
+theorem acl_indemnity_penalty_truth_table_false_count : booleanFalseCount acl_indemnity_penalty_truth_table = 3 := by decide
+
+def acl_indemnity_costs_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [officerOfFirstBody, defenceCosts, foundLiable] =>
+        acl_indemnity_costs officerOfFirstBody defenceCosts foundLiable
+    | _ => false)
+theorem acl_indemnity_costs_truth_table_row_count : acl_indemnity_costs_truth_table.length = 8 := by simp [acl_indemnity_costs_truth_table, booleanAssignments_length]
+theorem acl_indemnity_costs_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_indemnity_costs_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_indemnity_costs_truth_table_true_count : booleanTrueCount acl_indemnity_costs_truth_table = 1 := by decide
+theorem acl_indemnity_costs_truth_table_false_count : booleanFalseCount acl_indemnity_costs_truth_table = 7 := by decide
+
+def acl_indemnity_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [qualifyingBody, indemnifies, coveredLiability] =>
+        acl_indemnity_offence qualifyingBody indemnifies coveredLiability
+    | _ => false)
+theorem acl_indemnity_offence_truth_table_row_count : acl_indemnity_offence_truth_table.length = 8 := by simp [acl_indemnity_offence_truth_table, booleanAssignments_length]
+theorem acl_indemnity_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_indemnity_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_indemnity_offence_truth_table_true_count : booleanTrueCount acl_indemnity_offence_truth_table = 1 := by decide
+theorem acl_indemnity_offence_truth_table_false_count : booleanFalseCount acl_indemnity_offence_truth_table = 7 := by decide
+
+def acl_indemnity_appeal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proceedingsOutcome, appealsIncluded] =>
+        acl_indemnity_appeal proceedingsOutcome appealsIncluded
+    | _ => false)
+theorem acl_indemnity_appeal_truth_table_row_count : acl_indemnity_appeal_truth_table.length = 4 := by simp [acl_indemnity_appeal_truth_table, booleanAssignments_length]
+theorem acl_indemnity_appeal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_indemnity_appeal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_indemnity_appeal_truth_table_true_count : booleanTrueCount acl_indemnity_appeal_truth_table = 1 := by decide
+theorem acl_indemnity_appeal_truth_table_false_count : booleanFalseCount acl_indemnity_appeal_truth_table = 3 := by decide
+
+def acl_indemnity_no_authority_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherwiseUnlawful] =>
+        acl_indemnity_no_authority otherwiseUnlawful
+    | _ => false)
+theorem acl_indemnity_no_authority_truth_table_row_count : acl_indemnity_no_authority_truth_table.length = 2 := by simp [acl_indemnity_no_authority_truth_table, booleanAssignments_length]
+theorem acl_indemnity_no_authority_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_indemnity_no_authority_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_indemnity_no_authority_truth_table_true_count : booleanTrueCount acl_indemnity_no_authority_truth_table = 1 := by decide
+theorem acl_indemnity_no_authority_truth_table_false_count : booleanFalseCount acl_indemnity_no_authority_truth_table = 1 := by decide
+
+def acl_indemnity_void_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [purportsIndemnity, liability, contravenes229] =>
+        acl_indemnity_void purportsIndemnity liability contravenes229
+    | _ => false)
+theorem acl_indemnity_void_truth_table_row_count : acl_indemnity_void_truth_table.length = 8 := by simp [acl_indemnity_void_truth_table, booleanAssignments_length]
+theorem acl_indemnity_void_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_indemnity_void_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_indemnity_void_truth_table_true_count : booleanTrueCount acl_indemnity_void_truth_table = 1 := by decide
+theorem acl_indemnity_void_truth_table_false_count : booleanFalseCount acl_indemnity_void_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

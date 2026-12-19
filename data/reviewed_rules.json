@@ -237795,6 +237795,930 @@
       "excerpt_sha256": "6335a09201539289ce5dceb1582f9aa49aed684b84673a4e91c03bda9bc1dcb8",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 228 Civil action for recovery of pecuniary penalties / subsection (2)"
+    },
+    {
+      "id": "acl_indemnity_entity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The indemnifier is the first body corporate or a related body corporate.",
+      "boolean_inputs": [
+        "firstBodyCorporate",
+        "relatedBodyCorporate"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "firstBodyCorporate"
+          },
+          {
+            "var": "relatedBodyCorporate"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "229",
+      "provision_key": "v3:a4a8dd5d26a66b2c36632b670bab0e23e549f268d13e8eb820df30e72c666e16",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 229 Indemnification of officers / subsection (1)"
+    },
+    {
+      "id": "acl_indemnity_penalty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A liability to pay a section 224 penalty incurred as officer of the first body is covered.",
+      "boolean_inputs": [
+        "officerOfFirstBody",
+        "liabilityUnder224"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officerOfFirstBody"
+          },
+          {
+            "var": "liabilityUnder224"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "229",
+      "provision_key": "v3:a4a8dd5d26a66b2c36632b670bab0e23e549f268d13e8eb820df30e72c666e16",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 229 Indemnification of officers / subsection (1)"
+    },
+    {
+      "id": "acl_indemnity_costs",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Defence or resistance costs are covered when the person is found liable to pay the section 224 penalty.",
+      "boolean_inputs": [
+        "officerOfFirstBody",
+        "defenceCosts",
+        "foundLiable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officerOfFirstBody"
+          },
+          {
+            "var": "defenceCosts"
+          },
+          {
+            "var": "foundLiable"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "229",
+      "provision_key": "v3:a4a8dd5d26a66b2c36632b670bab0e23e549f268d13e8eb820df30e72c666e16",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 229 Indemnification of officers / subsection (1)"
+    },
+    {
+      "id": "acl_indemnity_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying body corporate commits the offence if it indemnifies a covered liability.",
+      "boolean_inputs": [
+        "qualifyingBody",
+        "indemnifies",
+        "coveredLiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingBody"
+          },
+          {
+            "var": "indemnifies"
+          },
+          {
+            "var": "coveredLiability"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "229",
+      "provision_key": "v3:a4a8dd5d26a66b2c36632b670bab0e23e549f268d13e8eb820df30e72c666e16",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 229 Indemnification of officers / subsection (1)"
+    },
+    {
+      "id": "acl_indemnity_appeal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The outcome used for subsection 1 includes the proceedings and any appeal.",
+      "boolean_inputs": [
+        "proceedingsOutcome",
+        "appealsIncluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsOutcome"
+          },
+          {
+            "var": "appealsIncluded"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "229",
+      "provision_key": "v3:a4a8dd5d26a66b2c36632b670bab0e23e549f268d13e8eb820df30e72c666e16",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 229 Indemnification of officers / subsection (2)"
+    },
+    {
+      "id": "acl_indemnity_no_authority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 229 does not authorise conduct that would otherwise be unlawful.",
+      "boolean_inputs": [
+        "otherwiseUnlawful"
+      ],
+      "formula": {
+        "var": "otherwiseUnlawful"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "230",
+      "provision_key": "v3:c047410e0cbe0614afdb981d48ce3f871e6c8b9bb7659468ba4ff3e1ed53d15b",
+      "extractor_version": 5,
+      "excerpt_sha256": "dbe7e2df584343d23a2ea846d72c7375180364a44742cf09e07be8a8c93af129",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 230 Certain indemnities not authorised and certain documents void / subsection (1)"
+    },
+    {
+      "id": "acl_indemnity_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A purported indemnity is void to the extent it contravenes section 229.",
+      "boolean_inputs": [
+        "purportsIndemnity",
+        "liability",
+        "contravenes229"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportsIndemnity"
+          },
+          {
+            "var": "liability"
+          },
+          {
+            "var": "contravenes229"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "230",
+      "provision_key": "v3:c047410e0cbe0614afdb981d48ce3f871e6c8b9bb7659468ba4ff3e1ed53d15b",
+      "extractor_version": 5,
+      "excerpt_sha256": "dbe7e2df584343d23a2ea846d72c7375180364a44742cf09e07be8a8c93af129",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 230 Certain indemnities not authorised and certain documents void / subsection (2)"
+    },
+    {
+      "id": "acts_powers_exercise",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A conferred power may be exercised from time to time as occasion requires.",
+      "boolean_inputs": [
+        "powerConferred",
+        "occasionRequires"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "powerConferred"
+          },
+          {
+            "var": "occasionRequires"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (1)"
+    },
+    {
+      "id": "acts_powers_performance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A conferred function or imposed duty must be performed as occasion requires.",
+      "boolean_inputs": [
+        "functionOrDuty",
+        "occasionRequires"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "functionOrDuty"
+          },
+          {
+            "var": "occasionRequires"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (1)"
+    },
+    {
+      "id": "acts_powers_discretion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The word may confers discretion for Acts assented to after commencement of the subsection.",
+      "boolean_inputs": [
+        "assentedAfterCommencement",
+        "mayDoAct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assentedAfterCommencement"
+          },
+          {
+            "var": "mayDoAct"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (2A)"
+    },
+    {
+      "id": "acts_powers_vacancy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A membership vacancy alone does not affect the exercise or performance.",
+      "boolean_inputs": [
+        "bodyPowerFunctionDuty",
+        "membershipVacancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyPowerFunctionDuty"
+          },
+          {
+            "var": "membershipVacancy"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (2B)"
+    },
+    {
+      "id": "acts_powers_instrument",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The included repeal, rescission, revocation, amendment or variation power is exercisable in like manner and subject to like conditions, as modified by subsection 3AA.",
+      "boolean_inputs": [
+        "instrumentPower",
+        "likeManner",
+        "likeConditions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrumentPower"
+          },
+          {
+            "var": "likeManner"
+          },
+          {
+            "var": "likeConditions"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (3)"
+    },
+    {
+      "id": "acts_powers_ongoing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For repeal, rescission or revocation, a qualifying ongoing condition is treated as ceasing to be satisfied.",
+      "boolean_inputs": [
+        "conditionBefore",
+        "capableOfCeasing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conditionBefore"
+          },
+          {
+            "var": "capableOfCeasing"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (3AA)"
+    },
+    {
+      "id": "acts_powers_partial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An instrument power extends to some matters or classes and different provision for different matters or classes.",
+      "boolean_inputs": [
+        "particularMattersInstrumentPower"
+      ],
+      "formula": {
+        "var": "particularMattersInstrumentPower"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (3A)"
+    },
+    {
+      "id": "acts_powers_class",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A matter may be identified by class except for legislative instruments, notifiable instruments and rules of court.",
+      "boolean_inputs": [
+        "matterInstrumentPower",
+        "excludedInstrumentType"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matterInstrumentPower"
+          },
+          {
+            "not": {
+              "var": "excludedInstrumentType"
+            }
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (3AB)"
+    },
+    {
+      "id": "acts_powers_no_implication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Provision for another aspect or matter alone does not imply exclusion of power for this aspect.",
+      "boolean_inputs": [
+        "instrumentPower",
+        "onlyOtherAspectOrMatterReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrumentPower"
+          },
+          {
+            "var": "onlyOtherAspectOrMatterReason"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (3B)"
+    },
+    {
+      "id": "acts_powers_appointment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The proviso carries a required recommendation, approval or consent into acting appointment or removal.",
+      "boolean_inputs": [
+        "appointmentPower",
+        "requiredRecommendationApprovalConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointmentPower"
+          },
+          {
+            "var": "requiredRecommendationApprovalConsent"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (4)"
+    },
+    {
+      "id": "acts_powers_acting_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An acting appointment under subsection 4 ends at substantive appointment or 12 months from creation or vacancy, whichever is earlier.",
+      "boolean_inputs": [
+        "appointmentPower",
+        "substantiveAppointed",
+        "within12MonthsFromCreationOrVacancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointmentPower"
+          },
+          {
+            "not": {
+              "var": "substantiveAppointed"
+            }
+          },
+          {
+            "var": "within12MonthsFromCreationOrVacancy"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (4)"
+    },
+    {
+      "id": "acts_powers_declaration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A specified penalty limit does not prevent an instrument from requiring a statutory declaration.",
+      "boolean_inputs": [
+        "penaltyLimitedInstrumentPower",
+        "statutoryDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "penaltyLimitedInstrumentPower"
+          },
+          {
+            "var": "statutoryDeclaration"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (5)"
+    },
+    {
+      "id": "acts_powers_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The default acting appointment rules apply except where the Act otherwise provides and exclude section 33(4).",
+      "boolean_inputs": [
+        "actingAppointmentPower",
+        "section33four",
+        "otherwiseProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actingAppointmentPower"
+          },
+          {
+            "not": {
+              "var": "section33four"
+            }
+          },
+          {
+            "not": {
+              "var": "otherwiseProvided"
+            }
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33A",
+      "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1)"
+    },
+    {
+      "id": "acts_powers_continue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An acting appointment may continue after vacancy until the earliest specified ending, subject to instrument conditions.",
+      "boolean_inputs": [
+        "actingNonVacant",
+        "becameVacant",
+        "directionEnded",
+        "vacancyFilled",
+        "within12MonthsFromVacancy",
+        "instrumentConditionsHold"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actingNonVacant"
+          },
+          {
+            "var": "becameVacant"
+          },
+          {
+            "not": {
+              "var": "directionEnded"
+            }
+          },
+          {
+            "not": {
+              "var": "vacancyFilled"
+            }
+          },
+          {
+            "var": "within12MonthsFromVacancy"
+          },
+          {
+            "var": "instrumentConditionsHold"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33A",
+      "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1)"
+    },
+    {
+      "id": "acts_powers_resign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Written resignation delivered to the appointer ends the appointment.",
+      "boolean_inputs": [
+        "resignedInWriting",
+        "deliveredToAppointer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resignedInWriting"
+          },
+          {
+            "var": "deliveredToAppointer"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33A",
+      "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1)"
+    },
+    {
+      "id": "acts_powers_operation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "While acting by operation of law, the person has the holder’s powers and duties and is treated as holder, subject to contrary provision.",
+      "boolean_inputs": [
+        "operationOfLaw",
+        "otherwiseProvided",
+        "whileActing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "operationOfLaw"
+          },
+          {
+            "not": {
+              "var": "otherwiseProvided"
+            }
+          },
+          {
+            "var": "whileActing"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33A",
+      "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (2)"
+    },
+    {
+      "id": "acts_powers_saving",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An act is not invalid merely because the occasion for acting had not arisen or had ceased.",
+      "boolean_inputs": [
+        "purportedOperationOfLawAct",
+        "occasionAbsentOrCeased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportedOperationOfLawAct"
+          },
+          {
+            "var": "occasionAbsentOrCeased"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33A",
+      "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (3)"
+    },
+    {
+      "id": "acts_powers_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An acting appointment may be limited to circumstances specified in the instrument.",
+      "boolean_inputs": [
+        "defaultAppointmentRules",
+        "specifiedCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultAppointmentRules"
+          },
+          {
+            "var": "specifiedCircumstances"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33A",
+      "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1)"
+    },
+    {
+      "id": "acts_powers_vacant_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An appointee must not continue acting in a vacant office for more than 12 months.",
+      "boolean_inputs": [
+        "defaultAppointmentRules",
+        "actingInVacantOffice",
+        "over12Months"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultAppointmentRules"
+          },
+          {
+            "var": "actingInVacantOffice"
+          },
+          {
+            "not": {
+              "var": "over12Months"
+            }
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33A",
+      "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1)"
+    },
+    {
+      "id": "acts_powers_powers",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "While acting, the appointee has the holder’s powers and duties and is treated as holder for Acts.",
+      "boolean_inputs": [
+        "defaultAppointmentRules",
+        "appointeeActing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultAppointmentRules"
+          },
+          {
+            "var": "appointeeActing"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33A",
+      "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1)"
+    },
+    {
+      "id": "acts_powers_hearing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person authorised to hear and determine has the listed evidence and oath powers for legally called witnesses.",
+      "boolean_inputs": [
+        "authorisedByLawOrConsent",
+        "hearAndDetermine"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedByLawOrConsent"
+          },
+          {
+            "var": "hearAndDetermine"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "34",
+      "provision_key": "v3:5c6f5a22d929db4888b28ca04b4c2ad1b6e9dbd8dcd57f3f227ab365324a0c3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ce27e18d25adbbe59daf31294a3834e118c86b18af794a36ffffc2e1160f7aa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 34 Power to hear and determine a matter includes power to receive evidence and examine witnesses etc."
+    },
+    {
+      "id": "acts_powers_witness",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The witness must be legally called for the examination and oath or affirmation power.",
+      "boolean_inputs": [
+        "authorisedHearing",
+        "legallyCalledWitness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedHearing"
+          },
+          {
+            "var": "legallyCalledWitness"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "34",
+      "provision_key": "v3:5c6f5a22d929db4888b28ca04b4c2ad1b6e9dbd8dcd57f3f227ab365324a0c3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ce27e18d25adbbe59daf31294a3834e118c86b18af794a36ffffc2e1160f7aa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 34 Power to hear and determine a matter includes power to receive evidence and examine witnesses etc."
+    },
+    {
+      "id": "acts_powers_distance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Distance for purposes of an Act is measured in a straight line on a horizontal plane.",
+      "boolean_inputs": [
+        "distanceForAct"
+      ],
+      "formula": {
+        "var": "distanceForAct"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "35",
+      "provision_key": "v3:5d772621269ec53f216b624ac399c9e798c8a3cfd719dbaa9dbf9bf821981426",
+      "extractor_version": 5,
+      "excerpt_sha256": "2938e0a515d0c7e0f8dc24fc8248981cb9353dbb6b4401d382da9be4fd8b8adc",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 8 — Distance, time and age / section 35 Measurement of distance"
+    },
+    {
+      "id": "acts_powers_management",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The appointment power includes removal or suspension of an appointee.",
+      "boolean_inputs": [
+        "appointmentPower",
+        "removalOrSuspension"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointmentPower"
+          },
+          {
+            "var": "removalOrSuspension"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (4)"
+    },
+    {
+      "id": "acts_powers_temporary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The power includes temporary replacement of a sick, absent or suspended holder.",
+      "boolean_inputs": [
+        "appointmentPower",
+        "sickAbsentOrSuspendedHolder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointmentPower"
+          },
+          {
+            "var": "sickAbsentOrSuspendedHolder"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33",
+      "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+      "extractor_version": 5,
+      "excerpt_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33 Exercise of powers and performance of functions or duties / subsection (4)"
+    },
+    {
+      "id": "acts_powers_terminate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The appointer may terminate the appointment at any time.",
+      "boolean_inputs": [
+        "defaultAppointmentRules",
+        "appointerTerminates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultAppointmentRules"
+          },
+          {
+            "var": "appointerTerminates"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33A",
+      "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1)"
+    },
+    {
+      "id": "acts_powers_terms_set",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The appointer may determine terms including remuneration and allowances.",
+      "boolean_inputs": [
+        "defaultAppointmentRules",
+        "appointerSetsTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultAppointmentRules"
+          },
+          {
+            "var": "appointerSetsTerms"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33A",
+      "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Part 7 — Powers, functions and duties / section 33A Acting in offices or positions / subsection (1)"
     }
   ]
 }

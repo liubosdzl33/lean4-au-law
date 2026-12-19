@@ -1,0 +1,347 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "229_entity": {
+        "task": "Screen the indemnifying body. Name entity.",
+        "inputs": [
+          "first_body_corporate",
+          "related_body_corporate"
+        ]
+      },
+      "229_costs": {
+        "task": "Screen the covered defence costs. Name costs.",
+        "inputs": [
+          "officer_of_first_body",
+          "defence_costs",
+          "found_liable"
+        ]
+      },
+      "230_authority": {
+        "task": "Identify the otherwise unlawful condition for no authority. Name no_authority.",
+        "inputs": [
+          "otherwise_unlawful"
+        ]
+      },
+      "230_void": {
+        "task": "Screen the void extent of an indemnity. Name void.",
+        "inputs": [
+          "purports_indemnity",
+          "liability",
+          "contravenes_229"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "229_entity": {
+      "binding": {
+        "section": "229",
+        "focus": "1",
+        "start": 32,
+        "end": 598,
+        "sha256": "231d0870272f17c0351ecf47e2a2b52706cc7daa48a9e62f719aaa54921139ed"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2031.71,
+            "prompt_sha256": "ef3e53df8c76211a4cb0b49056cb4601457b996a6918d9094a736232e5a04bc5",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 428,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 128120939,
+            "input_vocabulary": [
+              "first_body_corporate",
+              "related_body_corporate"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_the_indemnifying_body",
+        "meaning": "true means the indemnifying body is a first_body_corporate or a related_body_corporate",
+        "inputs": [
+          "first_body_corporate",
+          "related_body_corporate"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "first_body_corporate",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "related_body_corporate",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the nature of the liability",
+          "does not model the act of indemnifying",
+          "does not model the context of being an officer under the Corporations Act 2001",
+          "does not model the penalty amount or its application"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "first_body_corporate"
+          },
+          {
+            "var": "related_body_corporate"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 368,
+        "sha256": "80f52ede28ee138440f414d3f8663dacfb6cde02a307ac6a4d35495614eaf448",
+        "truth_table_rows": 4,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_the_indemnifying_body (arg_first_body_corporate arg_related_body_corporate : Bool) : Bool :=\n  (arg_first_body_corporate || arg_related_body_corporate)\ntheorem candidate_screen_the_indemnifying_body_has_true_case : candidate_screen_the_indemnifying_body false true = true := by decide\ntheorem candidate_screen_the_indemnifying_body_has_false_case : candidate_screen_the_indemnifying_body false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "229_costs": {
+      "binding": {
+        "section": "229",
+        "focus": "1",
+        "start": 32,
+        "end": 598,
+        "sha256": "231d0870272f17c0351ecf47e2a2b52706cc7daa48a9e62f719aaa54921139ed"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2072.61,
+            "prompt_sha256": "9ccc5a9ada6079cc300d11d2d9fad7aab1a662db7ad18804a905a7e913e13b3b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 430,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 130589832,
+            "input_vocabulary": [
+              "officer_of_first_body",
+              "defence_costs",
+              "found_liable"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "costs",
+        "meaning": "true means legal costs were incurred in defending or resisting proceedings where the person was found to have a liability under section 224",
+        "inputs": [
+          "officer_of_first_body",
+          "defence_costs",
+          "found_liable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "officer_of_first_body",
+              "value": true
+            },
+            {
+              "input": "defence_costs",
+              "value": true
+            },
+            {
+              "input": "found_liable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the legal costs must be incurred in defending or resisting proceedings",
+          "the person must be found to have a liability under section 224",
+          "the indemnification must be by the first body or a related body corporate"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "officer_of_first_body"
+          },
+          {
+            "var": "defence_costs"
+          },
+          {
+            "var": "found_liable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 431,
+        "end": 548,
+        "sha256": "ff496d82f114ced933e65c2f49a5194c1d2bbafc4a3d78695fd0cbd010d40930",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_costs (arg_officer_of_first_body arg_defence_costs arg_found_liable : Bool) : Bool :=\n  (arg_officer_of_first_body && arg_defence_costs && arg_found_liable)\ntheorem candidate_costs_has_true_case : candidate_costs true true true = true := by decide\ntheorem candidate_costs_has_false_case : candidate_costs false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "230_authority": {
+      "binding": {
+        "section": "230",
+        "focus": "1",
+        "start": 66,
+        "end": 144,
+        "sha256": "04d1e9918e929fba07957e207ca935872026b3a9ee87a3229799f2d8b3f254c1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1287.17,
+            "prompt_sha256": "01d22d95aa4f4a4a6541feffaddaf63e44db87c7fb74ef0d1bfb16e01eab592b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 308,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 115,
+            "load_duration_ns": 131139582,
+            "input_vocabulary": [
+              "otherwise_unlawful"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "no_authority",
+        "meaning": "true means the action is not authorised by law",
+        "inputs": [
+          "otherwise_unlawful"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "otherwise_unlawful",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific action or conduct in question",
+          "does not model the legal authorisation mechanism"
+        ]
+      },
+      "formula": {
+        "var": "otherwise_unlawful"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 77,
+        "sha256": "e6fdb1591675a928abff6d28c47d9221bfa6720782d88c2b21043b625262c613",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_no_authority (arg_otherwise_unlawful : Bool) : Bool :=\n  arg_otherwise_unlawful\ntheorem candidate_no_authority_has_true_case : candidate_no_authority true = true := by decide\ntheorem candidate_no_authority_has_false_case : candidate_no_authority false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "230_void": {
+      "binding": {
+        "section": "230",
+        "focus": "2",
+        "start": 144,
+        "end": 267,
+        "sha256": "6fb810b1e22e90f0db7401ee6a14ccb1b041e41a6353cdd77e6f18d598118f40"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1894.84,
+            "prompt_sha256": "5d3512238d5f97b534329e788a1520eae4bbb00cf40cd098b0cced5e142df929",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 330,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 129400641,
+            "input_vocabulary": [
+              "purports_indemnity",
+              "liability",
+              "contravenes_229"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "void",
+        "meaning": "true means the indemnity is void to the extent it contravenes section 229",
+        "inputs": [
+          "purports_indemnity",
+          "liability",
+          "contravenes_229"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "purports_indemnity",
+              "value": true
+            },
+            {
+              "input": "liability",
+              "value": true
+            },
+            {
+              "input": "contravenes_229",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the specific liability referenced in section 229",
+          "Does not model the extent of voidness beyond contravention"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "purports_indemnity"
+          },
+          {
+            "var": "liability"
+          },
+          {
+            "var": "contravenes_229"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 123,
+        "sha256": "6fb810b1e22e90f0db7401ee6a14ccb1b041e41a6353cdd77e6f18d598118f40",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_void (arg_purports_indemnity arg_liability arg_contravenes_229 : Bool) : Bool :=\n  (arg_purports_indemnity && arg_liability && arg_contravenes_229)\ntheorem candidate_void_has_true_case : candidate_void true true true = true := by decide\ntheorem candidate_void_has_false_case : candidate_void false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

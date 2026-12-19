@@ -1,0 +1,395 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "33",
+  "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5",
+  "provision_sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "33": {
+      "start": 0,
+      "end": 5387,
+      "sha256": "611c115e925f1e271c053823c0a88a820ddaf62086c54840c497b5f5524e5417"
+    },
+    "33(1)": {
+      "start": 153,
+      "end": 346,
+      "sha256": "9244ba9b9b5754bd0b0f895ce073c4c534ae61fec3893c558e0a8da34c33362c"
+    },
+    "33(2A)": {
+      "start": 347,
+      "end": 671,
+      "sha256": "26865cd0a62822720c9acb7619a2e45fd5cffd9184f69ab4e1351b73021e531c"
+    },
+    "33(2B)": {
+      "start": 672,
+      "end": 1019,
+      "sha256": "d9a0f8319cc68c3c14ef568267121d512537864bc525e53118764bf69dec9b75"
+    },
+    "33(3)": {
+      "start": 1020,
+      "end": 1369,
+      "sha256": "eff2afe080d776aafe0b41064a354bc463c82963e253af28dc0a86744670f9de"
+    },
+    "33(3AA)": {
+      "start": 1370,
+      "end": 2293,
+      "sha256": "9714efc2df56bb4060b052886ad1cc2921d0d797b89594cae7f9d1fee7455d8d"
+    },
+    "33(3A)": {
+      "start": 2294,
+      "end": 2839,
+      "sha256": "e26c33b505ed292d5ac0467cf276d44ac8372ab12b3ae2ebf5e7a9f82d495c35"
+    },
+    "33(3AB)": {
+      "start": 2840,
+      "end": 3372,
+      "sha256": "2958afa91a29203dd19c6f5ec8f4ea8ccde601547da6382c93e74de1134c513d"
+    },
+    "33(3B)": {
+      "start": 3469,
+      "end": 3950,
+      "sha256": "dc4fd3ea6f4784d9c8938ac4d20ef5354637357127cbeef15c5fce24d021e431"
+    },
+    "33(4)": {
+      "start": 3951,
+      "end": 5035,
+      "sha256": "c7e264c6c22152c1f564c0c9b37f724ad5f5ea49534a1bc4fc24c6a2898a15d2"
+    },
+    "33(5)": {
+      "start": 5036,
+      "end": 5387,
+      "sha256": "e6ada17f8aed47b1298313db7ad0a323e3c23cbd627aa05bf41bf136933994ff"
+    }
+  },
+  "rules": [
+    {
+      "id": "acts_powers_exercise",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "powerConferred",
+        "occasionRequires"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "powerConferred"
+          },
+          {
+            "var": "occasionRequires"
+          }
+        ]
+      },
+      "review_note": "A conferred power may be exercised from time to time as occasion requires.",
+      "passage_ids": [
+        "33(1)"
+      ]
+    },
+    {
+      "id": "acts_powers_performance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "functionOrDuty",
+        "occasionRequires"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "functionOrDuty"
+          },
+          {
+            "var": "occasionRequires"
+          }
+        ]
+      },
+      "review_note": "A conferred function or imposed duty must be performed as occasion requires.",
+      "passage_ids": [
+        "33(1)"
+      ]
+    },
+    {
+      "id": "acts_powers_discretion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "assentedAfterCommencement",
+        "mayDoAct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assentedAfterCommencement"
+          },
+          {
+            "var": "mayDoAct"
+          }
+        ]
+      },
+      "review_note": "The word may confers discretion for Acts assented to after commencement of the subsection.",
+      "passage_ids": [
+        "33(2A)"
+      ]
+    },
+    {
+      "id": "acts_powers_vacancy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "bodyPowerFunctionDuty",
+        "membershipVacancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyPowerFunctionDuty"
+          },
+          {
+            "var": "membershipVacancy"
+          }
+        ]
+      },
+      "review_note": "A membership vacancy alone does not affect the exercise or performance.",
+      "passage_ids": [
+        "33(2B)"
+      ]
+    },
+    {
+      "id": "acts_powers_instrument",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "instrumentPower",
+        "likeManner",
+        "likeConditions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrumentPower"
+          },
+          {
+            "var": "likeManner"
+          },
+          {
+            "var": "likeConditions"
+          }
+        ]
+      },
+      "review_note": "The included repeal, rescission, revocation, amendment or variation power is exercisable in like manner and subject to like conditions, as modified by subsection 3AA.",
+      "passage_ids": [
+        "33(3)"
+      ]
+    },
+    {
+      "id": "acts_powers_ongoing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3AA",
+      "boolean_inputs": [
+        "conditionBefore",
+        "capableOfCeasing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conditionBefore"
+          },
+          {
+            "var": "capableOfCeasing"
+          }
+        ]
+      },
+      "review_note": "For repeal, rescission or revocation, a qualifying ongoing condition is treated as ceasing to be satisfied.",
+      "passage_ids": [
+        "33(3AA)"
+      ]
+    },
+    {
+      "id": "acts_powers_partial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "particularMattersInstrumentPower"
+      ],
+      "formula": {
+        "var": "particularMattersInstrumentPower"
+      },
+      "review_note": "An instrument power extends to some matters or classes and different provision for different matters or classes.",
+      "passage_ids": [
+        "33(3A)"
+      ]
+    },
+    {
+      "id": "acts_powers_class",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3AB",
+      "boolean_inputs": [
+        "matterInstrumentPower",
+        "excludedInstrumentType"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matterInstrumentPower"
+          },
+          {
+            "not": {
+              "var": "excludedInstrumentType"
+            }
+          }
+        ]
+      },
+      "review_note": "A matter may be identified by class except for legislative instruments, notifiable instruments and rules of court.",
+      "passage_ids": [
+        "33(3AB)"
+      ]
+    },
+    {
+      "id": "acts_powers_no_implication",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "instrumentPower",
+        "onlyOtherAspectOrMatterReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrumentPower"
+          },
+          {
+            "var": "onlyOtherAspectOrMatterReason"
+          }
+        ]
+      },
+      "review_note": "Provision for another aspect or matter alone does not imply exclusion of power for this aspect.",
+      "passage_ids": [
+        "33(3B)"
+      ]
+    },
+    {
+      "id": "acts_powers_appointment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "appointmentPower",
+        "requiredRecommendationApprovalConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointmentPower"
+          },
+          {
+            "var": "requiredRecommendationApprovalConsent"
+          }
+        ]
+      },
+      "review_note": "The proviso carries a required recommendation, approval or consent into acting appointment or removal.",
+      "passage_ids": [
+        "33(4)"
+      ]
+    },
+    {
+      "id": "acts_powers_acting_term",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "appointmentPower",
+        "substantiveAppointed",
+        "within12MonthsFromCreationOrVacancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointmentPower"
+          },
+          {
+            "not": {
+              "var": "substantiveAppointed"
+            }
+          },
+          {
+            "var": "within12MonthsFromCreationOrVacancy"
+          }
+        ]
+      },
+      "review_note": "An acting appointment under subsection 4 ends at substantive appointment or 12 months from creation or vacancy, whichever is earlier.",
+      "passage_ids": [
+        "33(4)"
+      ]
+    },
+    {
+      "id": "acts_powers_declaration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "penaltyLimitedInstrumentPower",
+        "statutoryDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "penaltyLimitedInstrumentPower"
+          },
+          {
+            "var": "statutoryDeclaration"
+          }
+        ]
+      },
+      "review_note": "A specified penalty limit does not prevent an instrument from requiring a statutory declaration.",
+      "passage_ids": [
+        "33(5)"
+      ]
+    },
+    {
+      "id": "acts_powers_management",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "appointmentPower",
+        "removalOrSuspension"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointmentPower"
+          },
+          {
+            "var": "removalOrSuspension"
+          }
+        ]
+      },
+      "review_note": "The appointment power includes removal or suspension of an appointee.",
+      "passage_ids": [
+        "33(4)"
+      ]
+    },
+    {
+      "id": "acts_powers_temporary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "appointmentPower",
+        "sickAbsentOrSuspendedHolder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointmentPower"
+          },
+          {
+            "var": "sickAbsentOrSuspendedHolder"
+          }
+        ]
+      },
+      "review_note": "The power includes temporary replacement of a sick, absent or suspended holder.",
+      "passage_ids": [
+        "33(4)"
+      ]
+    }
+  ]
+}

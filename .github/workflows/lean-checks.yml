@@ -576,6 +576,19 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/tax_loss_calc.json --output reports/tax_loss_calculation_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/tax_loss_calc_checkpoint.json,reports/candidates/tax_loss_calc --batch reports/tax_loss_calc_retry_checkpoint.json,reports/candidates/tax_loss_calc_retry --output reports/tax_loss_calculation_usage.json --check
           for candidate in reports/candidates/tax_loss_calc/*.lean reports/candidates/tax_loss_calc_retry/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
+      - name: Check consumer indemnity
+        run: |
+          python3 -m tools.check_acl_indemnity --check --verify-source --verify-lean
+          python3 -m tools.draft_acl_indemnity --check --verify-lean
+          python3 -m tools.compare_acl_indemnity_drafts --check --verify-lean
+          lake env lean examples/ConsumerIndemnity.lean
+      - name: Check interpretation powers
+        run: |
+          python3 -m tools.check_acts_powers --check --verify-source --verify-lean
+          python3 -m tools.draft_acts_powers --check --verify-lean
+          python3 -m tools.compare_acts_powers_drafts --check --verify-lean
+          python3 -m tools.refine_acts_powers_drafts --check --verify-lean
+          lake env lean examples/ActsPowers.lean
       - name: Check consumer penalties
         run: |
           python3 -m tools.generate_acl_penalty_table --check

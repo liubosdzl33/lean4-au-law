@@ -1,0 +1,34 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "35",
+  "provision_key": "v3:5d772621269ec53f216b624ac399c9e798c8a3cfd719dbaa9dbf9bf821981426",
+  "provision_sha256": "2938e0a515d0c7e0f8dc24fc8248981cb9353dbb6b4401d382da9be4fd8b8adc",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "35": {
+      "start": 0,
+      "end": 164,
+      "sha256": "2938e0a515d0c7e0f8dc24fc8248981cb9353dbb6b4401d382da9be4fd8b8adc"
+    }
+  },
+  "rules": [
+    {
+      "id": "acts_powers_distance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "distanceForAct"
+      ],
+      "formula": {
+        "var": "distanceForAct"
+      },
+      "review_note": "Distance for purposes of an Act is measured in a straight line on a horizontal plane.",
+      "passage_ids": [
+        "35"
+      ]
+    }
+  ]
+}

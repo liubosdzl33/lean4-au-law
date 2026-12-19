@@ -61917,6 +61917,245 @@
       },
       "expect": "disjoint",
       "interpretation": "Resumption on non-conviction is incompatible with the conviction bar on the same finding."
+    },
+    {
+      "id": "acts-powers-33-excludes-33a",
+      "variables": [
+        "power",
+        "section33four",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acts_powers_applies",
+          "inputs": {
+            "actingAppointmentPower": {
+              "var": "power"
+            },
+            "section33four": {
+              "var": "section33four"
+            },
+            "otherwiseProvided": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "section33four"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 33(4) appointments are excluded from the default section 33A rules."
+    },
+    {
+      "id": "acts-powers-contrary-excludes-default",
+      "variables": [
+        "power",
+        "section33four",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acts_powers_applies",
+          "inputs": {
+            "actingAppointmentPower": {
+              "var": "power"
+            },
+            "section33four": {
+              "var": "section33four"
+            },
+            "otherwiseProvided": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contrary"
+      },
+      "expect": "disjoint",
+      "interpretation": "Contrary provision displaces the default to the extent it provides otherwise."
+    },
+    {
+      "id": "acts-powers-continuation-direction",
+      "variables": [
+        "acting",
+        "vacant",
+        "ended",
+        "filled",
+        "inTime",
+        "conditions"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acts_powers_continue",
+          "inputs": {
+            "actingNonVacant": {
+              "var": "acting"
+            },
+            "becameVacant": {
+              "var": "vacant"
+            },
+            "directionEnded": {
+              "var": "ended"
+            },
+            "vacancyFilled": {
+              "var": "filled"
+            },
+            "within12MonthsFromVacancy": {
+              "var": "inTime"
+            },
+            "instrumentConditionsHold": {
+              "var": "conditions"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "ended"
+      },
+      "expect": "disjoint",
+      "interpretation": "The continuation screen excludes a direction ending the appointment."
+    },
+    {
+      "id": "acts-powers-continuation-filled",
+      "variables": [
+        "acting",
+        "vacant",
+        "ended",
+        "filled",
+        "inTime",
+        "conditions"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acts_powers_continue",
+          "inputs": {
+            "actingNonVacant": {
+              "var": "acting"
+            },
+            "becameVacant": {
+              "var": "vacant"
+            },
+            "directionEnded": {
+              "var": "ended"
+            },
+            "vacancyFilled": {
+              "var": "filled"
+            },
+            "within12MonthsFromVacancy": {
+              "var": "inTime"
+            },
+            "instrumentConditionsHold": {
+              "var": "conditions"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "filled"
+      },
+      "expect": "disjoint",
+      "interpretation": "The continuation screen excludes a filled vacancy."
+    },
+    {
+      "id": "acts-powers-continuation-late",
+      "variables": [
+        "acting",
+        "vacant",
+        "ended",
+        "filled",
+        "inTime",
+        "conditions"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acts_powers_continue",
+          "inputs": {
+            "actingNonVacant": {
+              "var": "acting"
+            },
+            "becameVacant": {
+              "var": "vacant"
+            },
+            "directionEnded": {
+              "var": "ended"
+            },
+            "vacancyFilled": {
+              "var": "filled"
+            },
+            "within12MonthsFromVacancy": {
+              "var": "inTime"
+            },
+            "instrumentConditionsHold": {
+              "var": "conditions"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "inTime"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The continuation screen excludes time after the supplied deadline."
+    },
+    {
+      "id": "acts-powers-class-exclusion",
+      "variables": [
+        "power",
+        "excluded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acts_powers_class",
+          "inputs": {
+            "matterInstrumentPower": {
+              "var": "power"
+            },
+            "excludedInstrumentType": {
+              "var": "excluded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "The class identification rule excludes the specified instrument types."
+    },
+    {
+      "id": "acl-indemnity-offence-no-covered-liability",
+      "variables": [
+        "body",
+        "indemnifies",
+        "covered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_indemnity_offence",
+          "inputs": {
+            "qualifyingBody": {
+              "var": "body"
+            },
+            "indemnifies": {
+              "var": "indemnifies"
+            },
+            "coveredLiability": {
+              "var": "covered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "covered"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The offence screen requires a covered liability."
     }
   ]
 }

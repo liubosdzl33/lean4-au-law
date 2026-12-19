@@ -1,0 +1,42 @@
+{
+  "evidence_sha256": "ea392b362b612cb02262020ed2caa4d88fa53ad8d3f2ccea88c260149db8a491",
+  "specs_sha256": {
+    "acts_powers_33.json": "39944bcccd240b703873cf36f73d25a19855b609f2d0bddf79916791bc5e4c5d",
+    "acts_powers_33A.json": "50cd8805a5fd6c87f99c933f9ec06b554691bf0bdd62a76e6e95028ac4af1d37",
+    "acts_powers_34.json": "9e23a274160232d1d7ba6de16920a5caa00e923a1efbccc5aad68240e896e06d",
+    "acts_powers_35.json": "a253c33e60b39d323ca10a2f7a10bfd85fa3982322b168aaed1848300ee58e57"
+  },
+  "model_sha256": "323a99194dc8716599afea84fa1ef47e82be30eb007be11b72e440a99553e415",
+  "generated_sha256": "a985bf1e6cd20eb783e1f7fdec35d7e4512dd5516c2eaca8d8d556ee775e029c",
+  "cases": {
+    "exercise": 4,
+    "performance": 4,
+    "discretion": 4,
+    "vacancy": 4,
+    "instrument": 8,
+    "ongoing": 4,
+    "partial": 2,
+    "class": 4,
+    "no_implication": 4,
+    "appointment": 4,
+    "acting_term": 8,
+    "declaration": 4,
+    "applies": 8,
+    "continue": 64,
+    "resign": 4,
+    "operation": 8,
+    "saving": 4,
+    "terms": 4,
+    "vacant_limit": 8,
+    "powers": 4,
+    "hearing": 4,
+    "witness": 4,
+    "distance": 2,
+    "management": 4,
+    "temporary": 4,
+    "terminate": 4,
+    "terms_set": 4
+  },
+  "assignments": 184,
+  "limits": "Selected Acts Interpretation Act sections 33–35. Application and contrary intention are supplied."
+}

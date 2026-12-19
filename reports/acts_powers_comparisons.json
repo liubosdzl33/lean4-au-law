@@ -1,0 +1,78 @@
+{
+  "drafts_sha256": "122d7ef15bdb281fab7e61235a453d228547ab6f4f07f8e441caa4de1e4219ee",
+  "model_sha256": "323a99194dc8716599afea84fa1ef47e82be30eb007be11b72e440a99553e415",
+  "checks_sha256": "e7b26d208898bed71252997f9541e5efa21c13351d50311f7a4623a345746819",
+  "comparisons": [
+    {
+      "section": "33_3AA",
+      "status": "no valid draft",
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 2567,
+        "generated_tokens": 369,
+        "elapsed_ms": 5031.860000000001,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "33_3AB",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "matter_instrument_power": false,
+            "excluded_instrument_type": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "matter_instrument_power": true,
+            "excluded_instrument_type": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 1057,
+        "generated_tokens": 414,
+        "elapsed_ms": 5015.18,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "33A_3",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 343,
+        "generated_tokens": 154,
+        "elapsed_ms": 1777.71,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "33A_2",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 405,
+        "generated_tokens": 176,
+        "elapsed_ms": 2321.19,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

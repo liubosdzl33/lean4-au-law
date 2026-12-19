@@ -1,0 +1,304 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "33A",
+  "provision_key": "v3:8b0c7e683dbd40015234b0de56d553576b257c6000d9648eeb446a6bb5a1d4ab",
+  "provision_sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "33A": {
+      "start": 0,
+      "end": 2390,
+      "sha256": "09006fb69ef5021c19025cf789cb226a326df4a02e11e80bd98d414463d60fa8"
+    },
+    "33A(1)": {
+      "start": 55,
+      "end": 1658,
+      "sha256": "8dff2ebd72d70d3772a6b004de174ab360c3051f1ccc5820ebadc96d28aeaf04"
+    },
+    "33A(2)": {
+      "start": 1659,
+      "end": 2114,
+      "sha256": "6d0837708aebc5df3e346d9fb46dd326438c7e1a3e19adccf1a0b104812f9f17"
+    },
+    "33A(3)": {
+      "start": 2115,
+      "end": 2313,
+      "sha256": "a9eb45e35222d3731d2df611bdca8d735c9c65ff9a05f77df3c5b698d3b87e75"
+    }
+  },
+  "rules": [
+    {
+      "id": "acts_powers_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "actingAppointmentPower",
+        "section33four",
+        "otherwiseProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actingAppointmentPower"
+          },
+          {
+            "not": {
+              "var": "section33four"
+            }
+          },
+          {
+            "not": {
+              "var": "otherwiseProvided"
+            }
+          }
+        ]
+      },
+      "review_note": "The default acting appointment rules apply except where the Act otherwise provides and exclude section 33(4).",
+      "passage_ids": [
+        "33A(1)"
+      ]
+    },
+    {
+      "id": "acts_powers_continue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "actingNonVacant",
+        "becameVacant",
+        "directionEnded",
+        "vacancyFilled",
+        "within12MonthsFromVacancy",
+        "instrumentConditionsHold"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actingNonVacant"
+          },
+          {
+            "var": "becameVacant"
+          },
+          {
+            "not": {
+              "var": "directionEnded"
+            }
+          },
+          {
+            "not": {
+              "var": "vacancyFilled"
+            }
+          },
+          {
+            "var": "within12MonthsFromVacancy"
+          },
+          {
+            "var": "instrumentConditionsHold"
+          }
+        ]
+      },
+      "review_note": "An acting appointment may continue after vacancy until the earliest specified ending, subject to instrument conditions.",
+      "passage_ids": [
+        "33A(1)"
+      ]
+    },
+    {
+      "id": "acts_powers_resign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "resignedInWriting",
+        "deliveredToAppointer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resignedInWriting"
+          },
+          {
+            "var": "deliveredToAppointer"
+          }
+        ]
+      },
+      "review_note": "Written resignation delivered to the appointer ends the appointment.",
+      "passage_ids": [
+        "33A(1)"
+      ]
+    },
+    {
+      "id": "acts_powers_operation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "operationOfLaw",
+        "otherwiseProvided",
+        "whileActing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "operationOfLaw"
+          },
+          {
+            "not": {
+              "var": "otherwiseProvided"
+            }
+          },
+          {
+            "var": "whileActing"
+          }
+        ]
+      },
+      "review_note": "While acting by operation of law, the person has the holder’s powers and duties and is treated as holder, subject to contrary provision.",
+      "passage_ids": [
+        "33A(2)"
+      ]
+    },
+    {
+      "id": "acts_powers_saving",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "purportedOperationOfLawAct",
+        "occasionAbsentOrCeased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportedOperationOfLawAct"
+          },
+          {
+            "var": "occasionAbsentOrCeased"
+          }
+        ]
+      },
+      "review_note": "An act is not invalid merely because the occasion for acting had not arisen or had ceased.",
+      "passage_ids": [
+        "33A(3)"
+      ]
+    },
+    {
+      "id": "acts_powers_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "defaultAppointmentRules",
+        "specifiedCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultAppointmentRules"
+          },
+          {
+            "var": "specifiedCircumstances"
+          }
+        ]
+      },
+      "review_note": "An acting appointment may be limited to circumstances specified in the instrument.",
+      "passage_ids": [
+        "33A(1)"
+      ]
+    },
+    {
+      "id": "acts_powers_vacant_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "defaultAppointmentRules",
+        "actingInVacantOffice",
+        "over12Months"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultAppointmentRules"
+          },
+          {
+            "var": "actingInVacantOffice"
+          },
+          {
+            "not": {
+              "var": "over12Months"
+            }
+          }
+        ]
+      },
+      "review_note": "An appointee must not continue acting in a vacant office for more than 12 months.",
+      "passage_ids": [
+        "33A(1)"
+      ]
+    },
+    {
+      "id": "acts_powers_powers",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "defaultAppointmentRules",
+        "appointeeActing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultAppointmentRules"
+          },
+          {
+            "var": "appointeeActing"
+          }
+        ]
+      },
+      "review_note": "While acting, the appointee has the holder’s powers and duties and is treated as holder for Acts.",
+      "passage_ids": [
+        "33A(1)"
+      ]
+    },
+    {
+      "id": "acts_powers_terminate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "defaultAppointmentRules",
+        "appointerTerminates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultAppointmentRules"
+          },
+          {
+            "var": "appointerTerminates"
+          }
+        ]
+      },
+      "review_note": "The appointer may terminate the appointment at any time.",
+      "passage_ids": [
+        "33A(1)"
+      ]
+    },
+    {
+      "id": "acts_powers_terms_set",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "defaultAppointmentRules",
+        "appointerSetsTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultAppointmentRules"
+          },
+          {
+            "var": "appointerSetsTerms"
+          }
+        ]
+      },
+      "review_note": "The appointer may determine terms including remuneration and allowances.",
+      "passage_ids": [
+        "33A(1)"
+      ]
+    }
+  ]
+}

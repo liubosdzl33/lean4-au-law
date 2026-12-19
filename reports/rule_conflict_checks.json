@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "98c683faca2502d7613994ec9ca0a044bbe0e0d4f4529dcea7bd8ff798332c4f",
+  "scenarios_sha256": "196b66d5224b55fec09d2ce66f2605cab63c1f11a0bd4b50469819c300e8b4e8",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -37602,6 +37602,139 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "225",
           "sha256": "5da2ae919066de346fb4afcf995a105cdfacc13804742f0ee04388acaa27ac78"
+        }
+      ]
+    },
+    {
+      "id": "acts-powers-33-excludes-33a",
+      "interpretation": "Section 33(4) appointments are excluded from the default section 33A rules.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acts_powers_applies",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "33A",
+          "sha256": "890ac26a368fd0179c0df8a51d69ec2f7c758cdf9be2ca81a90da8563f176f4d"
+        }
+      ]
+    },
+    {
+      "id": "acts-powers-contrary-excludes-default",
+      "interpretation": "Contrary provision displaces the default to the extent it provides otherwise.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acts_powers_applies",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "33A",
+          "sha256": "890ac26a368fd0179c0df8a51d69ec2f7c758cdf9be2ca81a90da8563f176f4d"
+        }
+      ]
+    },
+    {
+      "id": "acts-powers-continuation-direction",
+      "interpretation": "The continuation screen excludes a direction ending the appointment.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acts_powers_continue",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "33A",
+          "sha256": "1a38269f5717dc309db34790d0794467fa7297da1da5f8174b1cbb51d6cb2fa3"
+        }
+      ]
+    },
+    {
+      "id": "acts-powers-continuation-filled",
+      "interpretation": "The continuation screen excludes a filled vacancy.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acts_powers_continue",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "33A",
+          "sha256": "1a38269f5717dc309db34790d0794467fa7297da1da5f8174b1cbb51d6cb2fa3"
+        }
+      ]
+    },
+    {
+      "id": "acts-powers-continuation-late",
+      "interpretation": "The continuation screen excludes time after the supplied deadline.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acts_powers_continue",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "33A",
+          "sha256": "1a38269f5717dc309db34790d0794467fa7297da1da5f8174b1cbb51d6cb2fa3"
+        }
+      ]
+    },
+    {
+      "id": "acts-powers-class-exclusion",
+      "interpretation": "The class identification rule excludes the specified instrument types.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acts_powers_class",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "33",
+          "sha256": "46072fc3d52282b604bbea7d72aa99575886256e6f170f51266632d0c1377556"
+        }
+      ]
+    },
+    {
+      "id": "acl-indemnity-offence-no-covered-liability",
+      "interpretation": "The offence screen requires a covered liability.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_indemnity_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "229",
+          "sha256": "d6826a1bd7e0286a6dd1ab5f8d3ee827aa76e46e2a172072101a53bb50b1c373"
         }
       ]
     }

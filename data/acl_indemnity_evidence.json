@@ -1,0 +1,15 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "229": {
+      "provision_key": "v3:a4a8dd5d26a66b2c36632b670bab0e23e549f268d13e8eb820df30e72c666e16",
+      "text": "229 Indemnification of officers\n(1) A body corporate (the first body ), or a body corporate related to the first body, commits an offence if it indemnifies a person (whether by agreement or by making a payment and whether directly or through an interposed entity) against either of the following liabilities incurred as an officer (within the meaning of the Corporations Act 2001 ) of the first body:\n(a) a liability to pay a pecuniary penalty under section 224;\n(b) legal costs incurred in defending or resisting proceedings in which the person is found to have such a liability.\nPenalty: $2,750.\n(2) For the purposes of subsection (1), the outcome of proceedings is the outcome of the proceedings and any appeal in relation to the proceedings."
+    },
+    "230": {
+      "provision_key": "v3:c047410e0cbe0614afdb981d48ce3f871e6c8b9bb7659468ba4ff3e1ed53d15b",
+      "text": "230 Certain indemnities not authorised and certain documents void\n(1) Section 229 does not authorise anything that would otherwise be unlawful.\n(2) Anything that purports to indemnify a person against a liability is void to the extent that it contravenes section 229."
+    }
+  }
+}

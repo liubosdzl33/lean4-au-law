@@ -574,5 +574,21 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerPenalties.lean",
     "label": "Consumer penalties",
     "short_label": "Penalties"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_indemnity_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerIndemnity.lean",
+    "label": "Consumer indemnity",
+    "short_label": "Indemnity"
+  },
+  {
+    "source_key": "acts-interpretation-act-1901",
+    "version_id": "C2026C00117",
+    "source_pins": "data/acts_powers_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ActsPowers.lean",
+    "label": "Acts interpretation powers",
+    "short_label": "Powers"
   }
 ]

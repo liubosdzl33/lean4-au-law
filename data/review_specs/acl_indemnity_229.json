@@ -1,0 +1,152 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "229",
+  "provision_key": "v3:a4a8dd5d26a66b2c36632b670bab0e23e549f268d13e8eb820df30e72c666e16",
+  "provision_sha256": "fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "229": {
+      "start": 0,
+      "end": 745,
+      "sha256": "fb9bc6b3a8bfc5eadc9a9a21891703b8e9dabedaf92888228c9398c252684afa"
+    },
+    "229(1)": {
+      "start": 32,
+      "end": 597,
+      "sha256": "c5aa8fc1979bda344834f1ba2507c65b8a6214944e4496cd610688f63228d2c6"
+    },
+    "229(2)": {
+      "start": 598,
+      "end": 745,
+      "sha256": "c7183acf52f88715a4b8fc924dfd3eabb63ae7e66f15303631c43c0a695e7d0e"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_indemnity_entity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "firstBodyCorporate",
+        "relatedBodyCorporate"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "firstBodyCorporate"
+          },
+          {
+            "var": "relatedBodyCorporate"
+          }
+        ]
+      },
+      "review_note": "The indemnifier is the first body corporate or a related body corporate.",
+      "passage_ids": [
+        "229(1)"
+      ]
+    },
+    {
+      "id": "acl_indemnity_penalty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "officerOfFirstBody",
+        "liabilityUnder224"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officerOfFirstBody"
+          },
+          {
+            "var": "liabilityUnder224"
+          }
+        ]
+      },
+      "review_note": "A liability to pay a section 224 penalty incurred as officer of the first body is covered.",
+      "passage_ids": [
+        "229(1)"
+      ]
+    },
+    {
+      "id": "acl_indemnity_costs",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "officerOfFirstBody",
+        "defenceCosts",
+        "foundLiable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officerOfFirstBody"
+          },
+          {
+            "var": "defenceCosts"
+          },
+          {
+            "var": "foundLiable"
+          }
+        ]
+      },
+      "review_note": "Defence or resistance costs are covered when the person is found liable to pay the section 224 penalty.",
+      "passage_ids": [
+        "229(1)"
+      ]
+    },
+    {
+      "id": "acl_indemnity_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "qualifyingBody",
+        "indemnifies",
+        "coveredLiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingBody"
+          },
+          {
+            "var": "indemnifies"
+          },
+          {
+            "var": "coveredLiability"
+          }
+        ]
+      },
+      "review_note": "A qualifying body corporate commits the offence if it indemnifies a covered liability.",
+      "passage_ids": [
+        "229(1)"
+      ]
+    },
+    {
+      "id": "acl_indemnity_appeal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "proceedingsOutcome",
+        "appealsIncluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsOutcome"
+          },
+          {
+            "var": "appealsIncluded"
+          }
+        ]
+      },
+      "review_note": "The outcome used for subsection 1 includes the proceedings and any appeal.",
+      "passage_ids": [
+        "229(2)"
+      ]
+    }
+  ]
+}

@@ -695,6 +695,15 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem convictionBarsOrder');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem convictionBarsOrder/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  await modelLink(page, 'Indemnity').click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer indemnity/ }).waitFor();
+  await page.goto(base + '#/laws/acts-interpretation-act-1901%3AC2026C00117');
+  await modelLink(page, 'Powers').click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Acts interpretation powers/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem revocationRequiresCeasedCondition');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem revocationRequiresCeasedCondition/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

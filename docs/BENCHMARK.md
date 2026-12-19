@@ -431,4 +431,10 @@ python3 -m tools.benchmark_installed_matched --output reports/matched_installed_
 Use `--check --require-complete` to require all ten completed responses
 per model and a final identity observation. Format validity alone does
 not measure legal fidelity. The [feature review](../reports/benchmark_fidelity_review.json)
-covers the three earlier matched runs only.
+covers the three earlier matched runs only. The
+[comparison table](../reports/installed_matched_comparison.md) summarizes
+measured usage and elapsed time for the installed tags, PC and Luna.
+
+```sh
+python3 -m tools.summarize_installed_matched --check
+```

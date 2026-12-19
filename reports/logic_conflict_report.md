@@ -43,6 +43,9 @@ adds separately checked registration, disallowance and sunsetting interactions.
 The [public governance reporting report](public_governance_reporting_conflicts.md)
 checks selected Act and Rule requirements together.
 
+The [disability and privacy interaction](disability_privacy_interaction.json)
+checks 2,066 finite cases for selected required disclosures and consent.
+
 
 
 

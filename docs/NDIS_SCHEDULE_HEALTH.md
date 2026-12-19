@@ -36,3 +36,6 @@ python3 -m tools.verify_ndis_schedule_health_source
 python3 -m tools.check_ndis_schedule_health --check --verify-lean
 python3 -m tools.draft_ndis_schedule_health --check --verify-lean
 ```
+
+The [mental-health and childhood model](NDIS_SCHEDULE_CHILD.md) covers
+the next five Schedule paragraphs.

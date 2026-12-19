@@ -1,0 +1,277 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "mental_exclusion": {
+      "binding": {
+        "source_key": "ndis-supports-for-participants-rules-2013",
+        "version_id": "F2025C00323",
+        "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+        "provision_key": "pdf-layout-v1:7.7:55e3b01be96be544ef3ebc3ec86b820d175a7b82d52a39ff3b8f38dd695ad875",
+        "section": "7.7",
+        "focus": "",
+        "start": 0,
+        "end": 937,
+        "excerpt_sha256": "55e3b01be96be544ef3ebc3ec86b820d175a7b82d52a39ff3b8f38dd695ad875"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "residential_care_exclusion",
+            "meaning": "true means the residential care is excluded under paragraph 7.7(c) of the NDIS Rules",
+            "inputs": [
+              "inpatient_or_clinical_rehab_primary",
+              "model_primarily_clinical_staff"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "inpatient_or_clinical_rehab_primary",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "model_primarily_clinical_staff",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L7, L8, L9",
+            "limitations": [
+              "Does not model the exclusion for other subsections (a), (b), or (d)",
+              "Does not model the requirement for 'primary purpose' in the context of residential care",
+              "Does not model the exclusion for co-morbidity with psychiatric conditions"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2665.35,
+            "prompt_sha256": "f8f23c04eb738cf0dfd51974acc2c406b6599599dc8d58b5d419d2b07a65da11",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 549,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 214,
+            "load_duration_ns": 127148974,
+            "input_vocabulary": [
+              "inpatient_or_clinical_rehab_primary",
+              "model_primarily_clinical_staff"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "var": "inpatient_or_clinical_rehab_primary"
+                },
+                {
+                  "var": "model_primarily_clinical_staff"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 457,
+              "end": 671,
+              "sha256": "4953db73ccbd75820a19d9fffaed164ce0a7b34f39752c997ddae69a1e6f8bd4",
+              "truth_table_rows": 4,
+              "true_rows": 3,
+              "line_ids": [
+                "L7",
+                "L8",
+                "L9"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "personalised_support": {
+      "binding": {
+        "source_key": "ndis-supports-for-participants-rules-2013",
+        "version_id": "F2025C00323",
+        "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+        "provision_key": "pdf-layout-v1:7.8:90b1ad64d235270c0127548a5bb4565be6366311d4d44ac27d1c32bb7157da42",
+        "section": "7.8",
+        "focus": "",
+        "start": 0,
+        "end": 309,
+        "excerpt_sha256": "90b1ad64d235270c0127548a5bb4565be6366311d4d44ac27d1c32bb7157da42"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_7_8_positive_description",
+            "meaning": "true means the support is specific to a child's disability or developmental delay, additional to the needs of children of similar age, and beyond reasonable adjustment requirements of early childhood development service providers.",
+            "inputs": [
+              "specific_child_disability_or_delay",
+              "additional_to_similar_age_needs",
+              "beyond_provider_adjustments"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "specific_child_disability_or_delay",
+                  "value": true
+                },
+                {
+                  "input": "additional_to_similar_age_needs",
+                  "value": true
+                },
+                {
+                  "input": "beyond_provider_adjustments",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the legal obligation of the NDIS to provide such support",
+              "does not model the definition of 'reasonable adjustment'",
+              "does not model the process of determining eligibility"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3057.36,
+            "prompt_sha256": "54b7849944d038416ca9214f93f0087d20909b79d4168fd46323ff1b266ea09e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 417,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 219,
+            "load_duration_ns": 130371114,
+            "input_vocabulary": [
+              "specific_child_disability_or_delay",
+              "additional_to_similar_age_needs",
+              "beyond_provider_adjustments"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "specific_child_disability_or_delay"
+                },
+                {
+                  "var": "additional_to_similar_age_needs"
+                },
+                {
+                  "var": "beyond_provider_adjustments"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 282,
+              "sha256": "6fffefdb0ab6122b9e73942c270437df72ad907db6988a284f0ac3026b17834a",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "early_intervention": {
+      "binding": {
+        "source_key": "ndis-supports-for-participants-rules-2013",
+        "version_id": "F2025C00323",
+        "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+        "provision_key": "pdf-layout-v1:7.9:e3a5a70fa84114e844eb8b108f4ffdd32435010164267ff9a47b54b69498ab8b",
+        "section": "7.9",
+        "focus": "",
+        "start": 0,
+        "end": 683,
+        "excerpt_sha256": "e3a5a70fa84114e844eb8b108f4ffdd32435010164267ff9a47b54b69498ab8b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "early_intervention_for_children",
+            "meaning": "true means the intervention is specifically targeted at enhancing functioning for daily living and is likely to reduce future NDIS support needs",
+            "inputs": [
+              "targets_daily_living_function",
+              "universal_service_access",
+              "reduces_future_ndis_needs"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "targets_daily_living_function",
+                  "value": true
+                },
+                {
+                  "input": "universal_service_access",
+                  "value": false
+                },
+                {
+                  "input": "reduces_future_ndis_needs",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "does not model the distinction between 'developmental delay' and 'disability' as separate inputs",
+              "does not model the 'combination and sequence of supports' in L9 as a separate factor",
+              "does not model the 'school readiness programs' in L5 as a separate factor"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2930.84,
+            "prompt_sha256": "dd9e0899806a1f132030e06289da2a5da88a9bea4fc7e5c55d87ea34561a0335",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 498,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 224,
+            "load_duration_ns": 127221995,
+            "input_vocabulary": [
+              "targets_daily_living_function",
+              "universal_service_access",
+              "reduces_future_ndis_needs"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "targets_daily_living_function"
+                },
+                {
+                  "not": {
+                    "var": "universal_service_access"
+                  }
+                },
+                {
+                  "var": "reduces_future_ndis_needs"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 134,
+              "end": 427,
+              "sha256": "600d46e2c4e85cf9a371a1edff1649e889585b1a88892a552bc9b92b2871dc75",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L3",
+                "L4",
+                "L5"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "model_sha256": "7c27a3918487c8d5dc93b6b626ff370ea2caee76a9d88ee590074d6fc4dd1272",
+  "pins_sha256": "d890975739af7a68073b5793007809582f76a4ecf36390cb4292d237bf4ba956",
+  "cases_sha256": "09251613835e230a0bf2186486d0c38f6917b86e70333e19aad82db915d4e125",
+  "counts": {
+    "mentalHealthCombinations": 1024,
+    "childCombinations": 16384
+  },
+  "total": 17408,
+  "limits": "Exhaustive combinations of supplied Boolean findings include inconsistent classifications. Overlap does not resolve clinical disputes or establish funding entitlement."
+}

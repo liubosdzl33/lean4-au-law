@@ -237349,6 +237349,452 @@
       "excerpt_sha256": "0c9add156c2b94e434a09f35a1812feb5eb978d257f8ece105323d1f7f1aeeaf",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 3 — Public warning notices / section 223 Regulator may issue a public warning notice / subsection (2)"
+    },
+    {
+      "id": "acl_penalties_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A listed provision and one of the six specified conduct routes are required.",
+      "boolean_inputs": [
+        "listedProvision",
+        "contravention",
+        "attempt",
+        "assistance",
+        "inducement",
+        "knowingConcern",
+        "conspiracy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedProvision"
+          },
+          {
+            "or": [
+              {
+                "var": "contravention"
+              },
+              {
+                "var": "attempt"
+              },
+              {
+                "var": "assistance"
+              },
+              {
+                "var": "inducement"
+              },
+              {
+                "var": "knowingConcern"
+              },
+              {
+                "var": "conspiracy"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "224",
+      "provision_key": "v3:45caedc7969eed49a0de8b50d16e12e2ea9dccbaab66da0d235fff6ad5c12f58",
+      "extractor_version": 5,
+      "excerpt_sha256": "e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 224 Pecuniary penalties / subsection (1)"
+    },
+    {
+      "id": "acl_penalties_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A court satisfied of qualifying conduct may order a penalty for each relevant act or omission.",
+      "boolean_inputs": [
+        "courtSatisfied",
+        "qualifyingConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtSatisfied"
+          },
+          {
+            "var": "qualifyingConduct"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "224",
+      "provision_key": "v3:45caedc7969eed49a0de8b50d16e12e2ea9dccbaab66da0d235fff6ad5c12f58",
+      "extractor_version": 5,
+      "excerpt_sha256": "e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 224 Pecuniary penalties / subsection (1)"
+    },
+    {
+      "id": "acl_penalties_considerations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must have regard to all relevant matters, including the listed factors.",
+      "boolean_inputs": [
+        "allRelevantConsidered",
+        "natureExtentLossConsidered",
+        "circumstancesConsidered",
+        "priorFindingsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allRelevantConsidered"
+          },
+          {
+            "var": "natureExtentLossConsidered"
+          },
+          {
+            "var": "circumstancesConsidered"
+          },
+          {
+            "var": "priorFindingsConsidered"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "224",
+      "provision_key": "v3:45caedc7969eed49a0de8b50d16e12e2ea9dccbaab66da0d235fff6ad5c12f58",
+      "extractor_version": 5,
+      "excerpt_sha256": "e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 224 Pecuniary penalties / subsection (2)"
+    },
+    {
+      "id": "acl_penalties_benefit_known",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the attributable benefit can be determined, the corporate alternative is three times that benefit.",
+      "boolean_inputs": [
+        "benefitDetermined"
+      ],
+      "formula": {
+        "var": "benefitDetermined"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "224",
+      "provision_key": "v3:45caedc7969eed49a0de8b50d16e12e2ea9dccbaab66da0d235fff6ad5c12f58",
+      "extractor_version": 5,
+      "excerpt_sha256": "e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 224 Pecuniary penalties / subsection (3A)"
+    },
+    {
+      "id": "acl_penalties_same_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Multiple listed contraventions of the same conduct permit proceedings but no more than one penalty under this section.",
+      "boolean_inputs": [
+        "multipleListedContraventions",
+        "sameConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleListedContraventions"
+          },
+          {
+            "var": "sameConduct"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "224",
+      "provision_key": "v3:45caedc7969eed49a0de8b50d16e12e2ea9dccbaab66da0d235fff6ad5c12f58",
+      "extractor_version": 5,
+      "excerpt_sha256": "e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 224 Pecuniary penalties / subsection (4)"
+    },
+    {
+      "id": "acl_penalties_order_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A conviction for substantially the same conduct bars a section 224 order for the consumer protection breach.",
+      "boolean_inputs": [
+        "convicted",
+        "substantiallySameConduct",
+        "consumerProtectionBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "convicted"
+          },
+          {
+            "var": "substantiallySameConduct"
+          },
+          {
+            "var": "consumerProtectionBreach"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "225",
+      "provision_key": "v3:3b619f625129bef1201d5895b8ecb6343fa92235b514b78f08c340762e9440f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (1)"
+    },
+    {
+      "id": "acl_penalties_stay",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Criminal proceedings for substantially the same conduct stay the penalty proceedings.",
+      "boolean_inputs": [
+        "criminalProceedingsStarted",
+        "substantiallySameConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminalProceedingsStarted"
+          },
+          {
+            "var": "substantiallySameConduct"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "225",
+      "provision_key": "v3:3b619f625129bef1201d5895b8ecb6343fa92235b514b78f08c340762e9440f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (2)"
+    },
+    {
+      "id": "acl_penalties_resume",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Stayed proceedings may resume if the person is not convicted.",
+      "boolean_inputs": [
+        "stayed",
+        "convicted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stayed"
+          },
+          {
+            "not": {
+              "var": "convicted"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "225",
+      "provision_key": "v3:3b619f625129bef1201d5895b8ecb6343fa92235b514b78f08c340762e9440f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (2)"
+    },
+    {
+      "id": "acl_penalties_dismiss",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Stayed proceedings are dismissed on conviction.",
+      "boolean_inputs": [
+        "stayed",
+        "convicted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stayed"
+          },
+          {
+            "var": "convicted"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "225",
+      "provision_key": "v3:3b619f625129bef1201d5895b8ecb6343fa92235b514b78f08c340762e9440f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (2)"
+    },
+    {
+      "id": "acl_penalties_criminal_start",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Criminal proceedings for substantially the same conduct may start regardless of a section 224 order.",
+      "boolean_inputs": [
+        "substantiallySameConduct"
+      ],
+      "formula": {
+        "var": "substantiallySameConduct"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "225",
+      "provision_key": "v3:3b619f625129bef1201d5895b8ecb6343fa92235b514b78f08c340762e9440f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (3)"
+    },
+    {
+      "id": "acl_penalties_evidence_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The evidence exclusion applies to the individual subject to the falsity-proceeding exception.",
+      "boolean_inputs": [
+        "individual",
+        "previousEvidenceOrDocuments",
+        "section224ProceedingsAgainstIndividual",
+        "substantiallySameConduct",
+        "falsityProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "previousEvidenceOrDocuments"
+          },
+          {
+            "var": "section224ProceedingsAgainstIndividual"
+          },
+          {
+            "var": "substantiallySameConduct"
+          },
+          {
+            "not": {
+              "var": "falsityProceeding"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "225",
+      "provision_key": "v3:3b619f625129bef1201d5895b8ecb6343fa92235b514b78f08c340762e9440f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (4)"
+    },
+    {
+      "id": "acl_penalties_relief",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may grant whole or partial relief to a qualifying individual who acted honestly and reasonably and ought fairly to be excused.",
+      "boolean_inputs": [
+        "individual",
+        "section224Proceedings",
+        "appearsQualifyingConduct",
+        "honest",
+        "reasonable",
+        "fairlyExcused"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "section224Proceedings"
+          },
+          {
+            "var": "appearsQualifyingConduct"
+          },
+          {
+            "var": "honest"
+          },
+          {
+            "var": "reasonable"
+          },
+          {
+            "var": "fairlyExcused"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "226",
+      "provision_key": "v3:717d2d089715279fa57bfde11d32dae359eb0924f13be51f0dc8619f256afd8a",
+      "extractor_version": 5,
+      "excerpt_sha256": "bdea33a858aeec880407798841edd0ca9a3a9c431d9b1ac30eef6a87fba7e3ab",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 226 Defence"
+    },
+    {
+      "id": "acl_penalties_preference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Compensation must be preferred if both orders are appropriate and resources cannot pay both.",
+      "boolean_inputs": [
+        "penaltyAppropriate",
+        "compensationAppropriate",
+        "lossFromConduct",
+        "insufficientResources"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "penaltyAppropriate"
+          },
+          {
+            "var": "compensationAppropriate"
+          },
+          {
+            "var": "lossFromConduct"
+          },
+          {
+            "var": "insufficientResources"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "227",
+      "provision_key": "v3:8f95ea451a42f3d77889ac5164b244dabdcd4a34a4fc582d593999af15dc7a59",
+      "extractor_version": 5,
+      "excerpt_sha256": "bf6e99f0dc856f123804c659df75728876548764fd413158065b560a2b1434d7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 227 Preference must be given to compensation for victims"
+    },
+    {
+      "id": "acl_penalties_recover",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The regulator may bring a court proceeding to recover the penalty on behalf of the relevant government.",
+      "boolean_inputs": [
+        "regulator",
+        "onBehalfOfCrown",
+        "section224Penalty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulator"
+          },
+          {
+            "var": "onBehalfOfCrown"
+          },
+          {
+            "var": "section224Penalty"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "228",
+      "provision_key": "v3:d078236705adfc40b7cb7c58379a26e4b26f8b5364f3599bd6b1f0a59a50d157",
+      "extractor_version": 5,
+      "excerpt_sha256": "6335a09201539289ce5dceb1582f9aa49aed684b84673a4e91c03bda9bc1dcb8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 228 Civil action for recovery of pecuniary penalties / subsection (1)"
+    },
+    {
+      "id": "acl_penalties_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recovery proceeding may commence within six years after the contravention or conduct.",
+      "boolean_inputs": [
+        "withinSixYears"
+      ],
+      "formula": {
+        "var": "withinSixYears"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "228",
+      "provision_key": "v3:d078236705adfc40b7cb7c58379a26e4b26f8b5364f3599bd6b1f0a59a50d157",
+      "extractor_version": 5,
+      "excerpt_sha256": "6335a09201539289ce5dceb1582f9aa49aed684b84673a4e91c03bda9bc1dcb8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 228 Civil action for recovery of pecuniary penalties / subsection (2)"
     }
   ]
 }

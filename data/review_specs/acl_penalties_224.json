@@ -1,0 +1,178 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "224",
+  "provision_key": "v3:45caedc7969eed49a0de8b50d16e12e2ea9dccbaab66da0d235fff6ad5c12f58",
+  "provision_sha256": "e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "224": {
+      "start": 0,
+      "end": 5203,
+      "sha256": "e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa"
+    },
+    "224(1)": {
+      "start": 24,
+      "end": 2081,
+      "sha256": "1ae8d38ef5e2ae9aaddb1cc089717851105da02ceb2b1bdc881cef315ff24607"
+    },
+    "224(2)": {
+      "start": 2082,
+      "end": 2532,
+      "sha256": "0b5f3407818f29c4e1b4be9de362f20c1633fbc6dad1894cecbe0f89d3116d09"
+    },
+    "224(3A)": {
+      "start": 4279,
+      "end": 4842,
+      "sha256": "12b68b1bb63907663ea5baef9cb117478bc236f383186cca87519f3fe411d308"
+    },
+    "224(4)": {
+      "start": 4843,
+      "end": 5203,
+      "sha256": "21ee6a3cbe8f4aad0971bdce597dba7d7d6e39716be2b335f4dc733d43bbe428"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_penalties_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listedProvision",
+        "contravention",
+        "attempt",
+        "assistance",
+        "inducement",
+        "knowingConcern",
+        "conspiracy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedProvision"
+          },
+          {
+            "or": [
+              {
+                "var": "contravention"
+              },
+              {
+                "var": "attempt"
+              },
+              {
+                "var": "assistance"
+              },
+              {
+                "var": "inducement"
+              },
+              {
+                "var": "knowingConcern"
+              },
+              {
+                "var": "conspiracy"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A listed provision and one of the six specified conduct routes are required.",
+      "passage_ids": [
+        "224(1)"
+      ]
+    },
+    {
+      "id": "acl_penalties_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "courtSatisfied",
+        "qualifyingConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtSatisfied"
+          },
+          {
+            "var": "qualifyingConduct"
+          }
+        ]
+      },
+      "review_note": "A court satisfied of qualifying conduct may order a penalty for each relevant act or omission.",
+      "passage_ids": [
+        "224(1)"
+      ]
+    },
+    {
+      "id": "acl_penalties_considerations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "allRelevantConsidered",
+        "natureExtentLossConsidered",
+        "circumstancesConsidered",
+        "priorFindingsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allRelevantConsidered"
+          },
+          {
+            "var": "natureExtentLossConsidered"
+          },
+          {
+            "var": "circumstancesConsidered"
+          },
+          {
+            "var": "priorFindingsConsidered"
+          }
+        ]
+      },
+      "review_note": "The court must have regard to all relevant matters, including the listed factors.",
+      "passage_ids": [
+        "224(2)"
+      ]
+    },
+    {
+      "id": "acl_penalties_benefit_known",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "benefitDetermined"
+      ],
+      "formula": {
+        "var": "benefitDetermined"
+      },
+      "review_note": "Where the attributable benefit can be determined, the corporate alternative is three times that benefit.",
+      "passage_ids": [
+        "224(3A)"
+      ]
+    },
+    {
+      "id": "acl_penalties_same_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "multipleListedContraventions",
+        "sameConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleListedContraventions"
+          },
+          {
+            "var": "sameConduct"
+          }
+        ]
+      },
+      "review_note": "Multiple listed contraventions of the same conduct permit proceedings but no more than one penalty under this section.",
+      "passage_ids": [
+        "224(4)"
+      ]
+    }
+  ]
+}

@@ -576,6 +576,15 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/tax_loss_calc.json --output reports/tax_loss_calculation_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/tax_loss_calc_checkpoint.json,reports/candidates/tax_loss_calc --batch reports/tax_loss_calc_retry_checkpoint.json,reports/candidates/tax_loss_calc_retry --output reports/tax_loss_calculation_usage.json --check
           for candidate in reports/candidates/tax_loss_calc/*.lean reports/candidates/tax_loss_calc_retry/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
+      - name: Check consumer penalties
+        run: |
+          python3 -m tools.generate_acl_penalty_table --check
+          python3 -m tools.check_acl_penalties --check --verify-source --verify-lean
+          python3 -m tools.draft_acl_penalties --check --verify-lean
+          python3 -m tools.compare_acl_penalties_drafts --check --verify-lean
+          python3 -m tools.refine_acl_penalties_drafts --check --verify-lean
+          python3 -m tools.compile_reviewed_dnf --rule acl_penalties_conduct --rule acl_penalties_evidence_bar --rule acl_penalties_relief --output reports/acl_penalties_dnf.json --lean-output examples/GeneratedPenaltiesDnf.lean --check --verify-lean
+          lake env lean examples/ConsumerPenalties.lean
       - name: Check consumer regulator notices
         run: |
           python3 -m tools.check_acl_regulator_notices --check --verify-source --verify-lean

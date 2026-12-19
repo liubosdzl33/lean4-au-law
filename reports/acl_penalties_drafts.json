@@ -1,0 +1,540 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "224_4": {
+        "task": "Screen the single penalty rule. Name same_conduct.",
+        "inputs": [
+          "multiple_listed_contraventions",
+          "same_conduct"
+        ]
+      },
+      "225_4": {
+        "task": "Screen the evidence exclusion. Name evidence_bar.",
+        "inputs": [
+          "individual",
+          "previous_evidence_or_documents",
+          "section224_proceedings_against_individual",
+          "substantially_same_conduct",
+          "falsity_proceeding"
+        ]
+      },
+      "226_all": {
+        "task": "Screen discretionary relief. Name relief.",
+        "inputs": [
+          "individual",
+          "section224_proceedings",
+          "appears_qualifying_conduct",
+          "honest",
+          "reasonable",
+          "fairly_excused"
+        ]
+      },
+      "227_all": {
+        "task": "Screen compensation preference. Name preference.",
+        "inputs": [
+          "penalty_appropriate",
+          "compensation_appropriate",
+          "loss_from_conduct",
+          "insufficient_resources"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "224_4": {
+      "binding": {
+        "section": "224",
+        "focus": "4",
+        "start": 4843,
+        "end": 5203,
+        "sha256": "21ee6a3cbe8f4aad0971bdce597dba7d7d6e39716be2b335f4dc733d43bbe428"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1738.76,
+            "prompt_sha256": "62505347bae216d27a706dc8f2d51d9a629e5c04f8878865b9c8756dd11356c9",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 381,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 158,
+            "load_duration_ns": 129479685,
+            "input_vocabulary": [
+              "multiple_listed_contraventions",
+              "same_conduct"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_the_single_penalty_rule",
+        "meaning": "true means a person is liable to more than one pecuniary penalty under this section in respect of the same conduct",
+        "inputs": [
+          "multiple_listed_contraventions",
+          "same_conduct"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "multiple_listed_contraventions",
+              "value": true
+            },
+            {
+              "input": "same_conduct",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "multiple_listed_contraventions",
+              "value": false
+            },
+            {
+              "input": "same_conduct",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the subsection does not address non-pecuniary penalties",
+          "the applicability to all contraventions is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "multiple_listed_contraventions"
+              },
+              {
+                "var": "same_conduct"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "multiple_listed_contraventions"
+                }
+              },
+              {
+                "not": {
+                  "var": "same_conduct"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 248,
+        "end": 360,
+        "sha256": "b2c02c9aba083f0553ea4d9ec8ffa9b1a377c64b5348861e949e0dd39e7e32d3",
+        "truth_table_rows": 4,
+        "true_rows": 2
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_the_single_penalty_rule (arg_multiple_listed_contraventions arg_same_conduct : Bool) : Bool :=\n  ((arg_multiple_listed_contraventions && arg_same_conduct) || ((!arg_multiple_listed_contraventions) && (!arg_same_conduct)))\ntheorem candidate_screen_the_single_penalty_rule_has_true_case : candidate_screen_the_single_penalty_rule false false = true := by decide\ntheorem candidate_screen_the_single_penalty_rule_has_false_case : candidate_screen_the_single_penalty_rule false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "225_4": {
+      "binding": {
+        "section": "225",
+        "focus": "4",
+        "start": 1302,
+        "end": 2002,
+        "sha256": "df9173b28ece8e095b4a1d9a6464e66616477f4dfe7c023015789c5b8e9178d0"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2748.9,
+            "prompt_sha256": "565fffab9b82969e39363528d2dbaa2feda6ba4f2c5fcffcb3c70db64aaf072e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 451,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 253,
+            "load_duration_ns": 126619885,
+            "input_vocabulary": [
+              "individual",
+              "previous_evidence_or_documents",
+              "section224_proceedings_against_individual",
+              "substantially_same_conduct",
+              "falsity_proceeding"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['individual']",
+          "candidate": {
+            "name": "evidence_bar",
+            "meaning": "true means evidence of information given or production of documents by an individual is excluded from criminal proceedings against the individual",
+            "inputs": [
+              "individual",
+              "previous_evidence_or_documents",
+              "section224_proceedings_against_individual",
+              "substantially_same_conduct",
+              "falsity_proceeding"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "previous_evidence_or_documents",
+                  "value": true
+                },
+                {
+                  "input": "section224_proceedings_against_individual",
+                  "value": true
+                },
+                {
+                  "input": "substantially_same_conduct",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "falsity_proceeding",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "excludes only evidence given or produced by the individual in criminal proceedings against them",
+              "does not apply if the criminal proceeding is about the falsity of the evidence",
+              "requires that the conduct alleged is substantially the same as the consumer protection breach"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4017.95,
+            "prompt_sha256": "d9bb1a313f0dbe61ae4bc7cf77f0bfe6d9ba0b143353fb1da0d2a8b257283438",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 693,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 247,
+            "load_duration_ns": 128763512,
+            "input_vocabulary": [
+              "individual",
+              "previous_evidence_or_documents",
+              "section224_proceedings_against_individual",
+              "substantially_same_conduct",
+              "falsity_proceeding"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['individual']",
+          "candidate": {
+            "name": "evidence_bar",
+            "meaning": "true means evidence of information given or production of documents by an individual is excluded from criminal proceedings against the individual",
+            "inputs": [
+              "individual",
+              "previous_evidence_or_documents",
+              "section224_proceedings_against_individual",
+              "substantially_same_conduct",
+              "falsity_proceeding"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "previous_evidence_or_documents",
+                  "value": true
+                },
+                {
+                  "input": "section224_proceedings_against_individual",
+                  "value": true
+                },
+                {
+                  "input": "substantially_same_conduct",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "falsity_proceeding",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "excludes only evidence given or produced by the individual in criminal proceedings against them",
+              "does not apply if the criminal proceeding is about the falsity of the evidence",
+              "requires that the conduct alleged is substantially the same as the consumer protection breach"
+            ]
+          }
+        }
+      ]
+    },
+    "226_all": {
+      "binding": {
+        "section": "226",
+        "focus": "",
+        "start": 0,
+        "end": 655,
+        "sha256": "bdea33a858aeec880407798841edd0ca9a3a9c431d9b1ac30eef6a87fba7e3ab"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2525.65,
+            "prompt_sha256": "448b0abeab024d63aad842541355e1bb0bf04f3777b4e83504e6d9612c51c0bf",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 472,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 127756934,
+            "input_vocabulary": [
+              "individual",
+              "section224_proceedings",
+              "appears_qualifying_conduct",
+              "honest",
+              "reasonable",
+              "fairly_excused"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['individual']",
+          "candidate": {
+            "name": "relief",
+            "meaning": "true means the court may relieve the person from liability to a pecuniary penalty",
+            "inputs": [
+              "individual",
+              "section224_proceedings",
+              "appears_qualifying_conduct",
+              "honest",
+              "reasonable",
+              "fairly_excused"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "section224_proceedings",
+                  "value": true
+                },
+                {
+                  "input": "appears_qualifying_conduct",
+                  "value": true
+                },
+                {
+                  "input": "honest",
+                  "value": true
+                },
+                {
+                  "input": "reasonable",
+                  "value": true
+                },
+                {
+                  "input": "fairly_excused",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5",
+            "limitations": [
+              "the exact nature of the contravention is not modeled",
+              "the court's discretion is not quantified",
+              "the definition of 'fairly excused' is not fully captured"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3349.15,
+            "prompt_sha256": "034963d41586e13e0d6e56994b517a93ccd42ea2b0730d9f61d405ed2864b3ac",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 688,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 271,
+            "load_duration_ns": 130817747,
+            "input_vocabulary": [
+              "individual",
+              "section224_proceedings",
+              "appears_qualifying_conduct",
+              "honest",
+              "reasonable",
+              "fairly_excused"
+            ]
+          },
+          "error": "input does not affect the predicate: individual",
+          "candidate": {
+            "name": "relief",
+            "meaning": "true means the court may relieve the person from liability to a pecuniary penalty",
+            "inputs": [
+              "individual",
+              "section224_proceedings",
+              "appears_qualifying_conduct",
+              "honest",
+              "reasonable",
+              "fairly_excused"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "section224_proceedings",
+                  "value": true
+                },
+                {
+                  "input": "appears_qualifying_conduct",
+                  "value": true
+                },
+                {
+                  "input": "honest",
+                  "value": true
+                },
+                {
+                  "input": "reasonable",
+                  "value": true
+                },
+                {
+                  "input": "fairly_excused",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "individual",
+                  "value": true
+                },
+                {
+                  "input": "section224_proceedings",
+                  "value": true
+                },
+                {
+                  "input": "appears_qualifying_conduct",
+                  "value": true
+                },
+                {
+                  "input": "honest",
+                  "value": true
+                },
+                {
+                  "input": "reasonable",
+                  "value": true
+                },
+                {
+                  "input": "fairly_excused",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5",
+            "limitations": [
+              "the exact nature of the contravention is not modeled",
+              "the court's discretion is not quantified",
+              "the definition of 'fairly excused' is not fully captured"
+            ]
+          }
+        }
+      ]
+    },
+    "227_all": {
+      "binding": {
+        "section": "227",
+        "focus": "",
+        "start": 0,
+        "end": 771,
+        "sha256": "bf6e99f0dc856f123804c659df75728876548764fd413158065b560a2b1434d7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1963.86,
+            "prompt_sha256": "905d4330f7bf4d4ee35287c623d5d28ff8d470c613803f7a5d62dad2b5bd1c5d",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 500,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 135755554,
+            "input_vocabulary": [
+              "penalty_appropriate",
+              "compensation_appropriate",
+              "loss_from_conduct",
+              "insufficient_resources"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "preference",
+        "meaning": "true means compensation is given preference over penalty",
+        "inputs": [
+          "penalty_appropriate",
+          "compensation_appropriate",
+          "loss_from_conduct",
+          "insufficient_resources"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "penalty_appropriate",
+              "value": false
+            },
+            {
+              "input": "compensation_appropriate",
+              "value": true
+            },
+            {
+              "input": "loss_from_conduct",
+              "value": true
+            },
+            {
+              "input": "insufficient_resources",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "reasonableness of penalty and compensation not modeled",
+          "court discretion not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "penalty_appropriate"
+            }
+          },
+          {
+            "var": "compensation_appropriate"
+          },
+          {
+            "var": "loss_from_conduct"
+          },
+          {
+            "var": "insufficient_resources"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 201,
+        "sha256": "37a985225d551d8daf00f176f584b01c099b97cbded129ff21150a6e74797e97",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_preference (arg_penalty_appropriate arg_compensation_appropriate arg_loss_from_conduct arg_insufficient_resources : Bool) : Bool :=\n  ((!arg_penalty_appropriate) && arg_compensation_appropriate && arg_loss_from_conduct && arg_insufficient_resources)\ntheorem candidate_preference_has_true_case : candidate_preference false true true true = true := by decide\ntheorem candidate_preference_has_false_case : candidate_preference false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

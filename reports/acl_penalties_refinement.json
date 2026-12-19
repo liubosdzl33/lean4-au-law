@@ -1,0 +1,566 @@
+{
+  "pins": {
+    "base_sha256": "7a41b3a7280a77f634a69b43d61e93b5fd81c8f19fb00b78daf0b5bb20720bbc",
+    "specs_sha256": {
+      "acl_penalties_224.json": "987f8143ab2a0fa8a56ce408957e2f111a9653e7791c1a60e21fea9b26776d4b",
+      "acl_penalties_225.json": "e92b522afbb5da8176698fdeb66d30c4c9aba88616a461983ac8a30765c43b8a",
+      "acl_penalties_226.json": "65514af01fba2aea6120416c3b2914fc27b3c63de4741d72fac781dc99c72e24",
+      "acl_penalties_227.json": "0465de44ffdb74d374962716d9474ab1363c1a52ec2ec9c2238124a7c38ca638",
+      "acl_penalties_228.json": "8359a76891e163f937580cf75b8ec16c592d70b4c7dfa996fb562b9a025d76ce"
+    },
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b"
+  },
+  "attempts": {
+    "224_4": [
+      {
+        "candidate": {
+          "name": "screen_the_single_penalty_rule",
+          "meaning": "true means a person is not liable to more than one pecuniary penalty under this section in respect of the same conduct",
+          "inputs": [
+            "multiple_listed_contraventions",
+            "same_conduct"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "multiple_listed_contraventions",
+                "value": true
+              },
+              {
+                "input": "same_conduct",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "multiple_listed_contraventions",
+                "value": false
+              },
+              {
+                "input": "same_conduct",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L3",
+          "limitations": [
+            "the subsection does not address non-pecuniary penalties",
+            "the applicability to all contraventions is not modeled"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2143.21,
+          "prompt_sha256": "a70f27337318ea54e19f7b8b801d8b1ea241a8df16dc2bb50e4f61483b8d928e",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 582,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 157,
+          "load_duration_ns": 130933048,
+          "input_vocabulary": [
+            "multiple_listed_contraventions",
+            "same_conduct"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "multiple_listed_contraventions"
+                  },
+                  {
+                    "var": "same_conduct"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "multiple_listed_contraventions"
+                    }
+                  },
+                  {
+                    "not": {
+                      "var": "same_conduct"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 248,
+            "end": 360,
+            "sha256": "b2c02c9aba083f0553ea4d9ec8ffa9b1a377c64b5348861e949e0dd39e7e32d3",
+            "truth_table_rows": 4,
+            "true_rows": 2
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_the_single_penalty_rule (arg_multiple_listed_contraventions arg_same_conduct : Bool) : Bool :=\n  ((arg_multiple_listed_contraventions && arg_same_conduct) || ((!arg_multiple_listed_contraventions) && (!arg_same_conduct)))\ntheorem candidate_screen_the_single_penalty_rule_has_true_case : candidate_screen_the_single_penalty_rule false false = true := by decide\ntheorem candidate_screen_the_single_penalty_rule_has_false_case : candidate_screen_the_single_penalty_rule false true = false := by decide\nend LeanAuLawCandidate\n",
+          "cases": 4,
+          "disagreements": 1,
+          "witnesses": [
+            {
+              "inputs": {
+                "multiple_listed_contraventions": false,
+                "same_conduct": false
+              },
+              "draft": true,
+              "model": false
+            }
+          ]
+        }
+      },
+      {
+        "candidate": {
+          "name": "screen_the_single_penalty_rule",
+          "meaning": "true means a person is not liable to more than one pecuniary penalty under this section in respect of the same conduct",
+          "inputs": [
+            "multiple_listed_contraventions",
+            "same_conduct"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "multiple_listed_contraventions",
+                "value": true
+              },
+              {
+                "input": "same_conduct",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "multiple_listed_contraventions",
+                "value": false
+              },
+              {
+                "input": "same_conduct",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L3",
+          "limitations": [
+            "the subsection does not address non-pecuniary penalties",
+            "the applicability to all contraventions is not modeled"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 3345.75,
+          "prompt_sha256": "35a12e2162e7124742526f6244f7ee67f74b6ba5fd6701b150a56b401b8a5f88",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 593,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 157,
+          "load_duration_ns": 130112513,
+          "input_vocabulary": [
+            "multiple_listed_contraventions",
+            "same_conduct"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "multiple_listed_contraventions"
+                  },
+                  {
+                    "var": "same_conduct"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "multiple_listed_contraventions"
+                    }
+                  },
+                  {
+                    "not": {
+                      "var": "same_conduct"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 248,
+            "end": 360,
+            "sha256": "b2c02c9aba083f0553ea4d9ec8ffa9b1a377c64b5348861e949e0dd39e7e32d3",
+            "truth_table_rows": 4,
+            "true_rows": 2
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_the_single_penalty_rule (arg_multiple_listed_contraventions arg_same_conduct : Bool) : Bool :=\n  ((arg_multiple_listed_contraventions && arg_same_conduct) || ((!arg_multiple_listed_contraventions) && (!arg_same_conduct)))\ntheorem candidate_screen_the_single_penalty_rule_has_true_case : candidate_screen_the_single_penalty_rule false false = true := by decide\ntheorem candidate_screen_the_single_penalty_rule_has_false_case : candidate_screen_the_single_penalty_rule false true = false := by decide\nend LeanAuLawCandidate\n",
+          "cases": 4,
+          "disagreements": 1,
+          "witnesses": [
+            {
+              "inputs": {
+                "multiple_listed_contraventions": false,
+                "same_conduct": false
+              },
+              "draft": true,
+              "model": false
+            }
+          ]
+        }
+      }
+    ],
+    "225_4": [
+      {
+        "candidate": {
+          "name": "evidence_bar",
+          "meaning": "true means the evidence is excluded under subsection 4",
+          "inputs": [
+            "individual",
+            "previous_evidence_or_documents",
+            "section224_proceedings_against_individual",
+            "substantially_same_conduct",
+            "falsity_proceeding"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "individual",
+                "value": true
+              },
+              {
+                "input": "previous_evidence_or_documents",
+                "value": true
+              },
+              {
+                "input": "section224_proceedings_against_individual",
+                "value": true
+              },
+              {
+                "input": "substantially_same_conduct",
+                "value": true
+              },
+              {
+                "input": "falsity_proceeding",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "does not model the legal effect of falsity_proceeding on admissibility",
+            "does not model the interaction between falsity_proceeding and other conditions",
+            "does not model the full legal context of section 224 proceedings"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 3715.83,
+          "prompt_sha256": "68cc62212e9e44e388ea5072e9292103c8349938a23dd2ac042769558dcb4233",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 505,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 250,
+          "load_duration_ns": 130317507,
+          "input_vocabulary": [
+            "individual",
+            "previous_evidence_or_documents",
+            "section224_proceedings_against_individual",
+            "substantially_same_conduct",
+            "falsity_proceeding"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "and": [
+              {
+                "var": "individual"
+              },
+              {
+                "var": "previous_evidence_or_documents"
+              },
+              {
+                "var": "section224_proceedings_against_individual"
+              },
+              {
+                "var": "substantially_same_conduct"
+              },
+              {
+                "not": {
+                  "var": "falsity_proceeding"
+                }
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 546,
+            "sha256": "c70db6c5e4346741d5f78cabab1719bbf0412b7aee76fd8971776be9e9b5514c",
+            "truth_table_rows": 32,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_evidence_bar (arg_individual arg_previous_evidence_or_documents arg_section224_proceedings_against_individual arg_substantially_same_conduct arg_falsity_proceeding : Bool) : Bool :=\n  (arg_individual && arg_previous_evidence_or_documents && arg_section224_proceedings_against_individual && arg_substantially_same_conduct && (!arg_falsity_proceeding))\ntheorem candidate_evidence_bar_has_true_case : candidate_evidence_bar true true true true false = true := by decide\ntheorem candidate_evidence_bar_has_false_case : candidate_evidence_bar false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "cases": 32,
+          "disagreements": 0,
+          "witnesses": []
+        }
+      }
+    ],
+    "226_all": [
+      {
+        "candidate": {
+          "name": "relief",
+          "meaning": "true means the court may relieve the person from liability to a pecuniary penalty",
+          "inputs": [
+            "individual",
+            "section224_proceedings",
+            "appears_qualifying_conduct",
+            "honest",
+            "reasonable",
+            "fairly_excused"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "individual",
+                "value": true
+              },
+              {
+                "input": "section224_proceedings",
+                "value": true
+              },
+              {
+                "input": "appears_qualifying_conduct",
+                "value": true
+              },
+              {
+                "input": "honest",
+                "value": true
+              },
+              {
+                "input": "reasonable",
+                "value": true
+              },
+              {
+                "input": "fairly_excused",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L5",
+          "limitations": [
+            "the court's discretion is not modeled",
+            "the phrase 'having regard to all the circumstances of the case' is not modeled",
+            "the phrase 'ought fairly to be excused' is not modeled as a separate factor"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 4410.31,
+          "prompt_sha256": "4eba11c9e9e039312695b2a29283daad42b2d9c280b8f8ce31f384f23c7da9ca",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 523,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 245,
+          "load_duration_ns": 134108333,
+          "input_vocabulary": [
+            "individual",
+            "section224_proceedings",
+            "appears_qualifying_conduct",
+            "honest",
+            "reasonable",
+            "fairly_excused"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "and": [
+              {
+                "var": "individual"
+              },
+              {
+                "var": "section224_proceedings"
+              },
+              {
+                "var": "appears_qualifying_conduct"
+              },
+              {
+                "var": "honest"
+              },
+              {
+                "var": "reasonable"
+              },
+              {
+                "var": "fairly_excused"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 406,
+            "end": 655,
+            "sha256": "ccaf61350b629b23d5edd41d26181640f058ece4fd9f438c00b72ed900212f7e",
+            "truth_table_rows": 64,
+            "true_rows": 1
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_relief (arg_individual arg_section224_proceedings arg_appears_qualifying_conduct arg_honest arg_reasonable arg_fairly_excused : Bool) : Bool :=\n  (arg_individual && arg_section224_proceedings && arg_appears_qualifying_conduct && arg_honest && arg_reasonable && arg_fairly_excused)\ntheorem candidate_relief_has_true_case : candidate_relief true true true true true true = true := by decide\ntheorem candidate_relief_has_false_case : candidate_relief false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "cases": 64,
+          "disagreements": 0,
+          "witnesses": []
+        }
+      }
+    ],
+    "227_all": [
+      {
+        "candidate": {
+          "name": "preference",
+          "meaning": "true means compensation is given preference over penalty",
+          "inputs": [
+            "penalty_appropriate",
+            "compensation_appropriate",
+            "loss_from_conduct",
+            "insufficient_resources"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "penalty_appropriate",
+                "value": false
+              },
+              {
+                "input": "compensation_appropriate",
+                "value": true
+              },
+              {
+                "input": "loss_from_conduct",
+                "value": true
+              },
+              {
+                "input": "insufficient_resources",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "penalty_appropriate",
+                "value": true
+              },
+              {
+                "input": "compensation_appropriate",
+                "value": true
+              },
+              {
+                "input": "loss_from_conduct",
+                "value": true
+              },
+              {
+                "input": "insufficient_resources",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "reasonableness of penalty and compensation not modeled",
+            "court discretion not modeled",
+            "the condition that compensation is preferred when both are appropriate is not fully modeled"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 3347.64,
+          "prompt_sha256": "de8254e413f17fe6b1ba0061e98793fee209ea5179e95c7ce7ceda620f8c5fbb",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 687,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 213,
+          "load_duration_ns": 131176661,
+          "input_vocabulary": [
+            "penalty_appropriate",
+            "compensation_appropriate",
+            "loss_from_conduct",
+            "insufficient_resources"
+          ]
+        },
+        "error": "input does not affect the predicate: penalty_appropriate"
+      },
+      {
+        "candidate": {
+          "name": "preference",
+          "meaning": "true means compensation is given preference over penalty",
+          "inputs": [
+            "compensation_appropriate",
+            "loss_from_conduct",
+            "insufficient_resources",
+            "penalty_appropriate"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "compensation_appropriate",
+                "value": true
+              },
+              {
+                "input": "loss_from_conduct",
+                "value": true
+              },
+              {
+                "input": "insufficient_resources",
+                "value": true
+              },
+              {
+                "input": "penalty_appropriate",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "compensation_appropriate",
+                "value": true
+              },
+              {
+                "input": "loss_from_conduct",
+                "value": true
+              },
+              {
+                "input": "insufficient_resources",
+                "value": true
+              },
+              {
+                "input": "penalty_appropriate",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "reasonableness of penalty and compensation not modeled",
+            "court discretion not modeled",
+            "the condition that compensation is preferred when both are appropriate is not fully modeled"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2534.75,
+          "prompt_sha256": "9d9ff03ecbdc0b46dbdbdadb729c6b3d9c6dd5c4df58897ba7e89a481f3332e6",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 769,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 213,
+          "load_duration_ns": 139912005,
+          "input_vocabulary": [
+            "penalty_appropriate",
+            "compensation_appropriate",
+            "loss_from_conduct",
+            "insufficient_resources"
+          ]
+        },
+        "error": "input does not affect the predicate: penalty_appropriate"
+      }
+    ]
+  }
+}

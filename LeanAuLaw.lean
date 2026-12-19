@@ -800,3 +800,4 @@ import LeanAuLaw.Commonwealth.ConsumerNoticeDefences
 import LeanAuLaw.Commonwealth.ConsumerCourtOrders
 
 import LeanAuLaw.Commonwealth.ConsumerRegulatorNotices
+import LeanAuLaw.Commonwealth.ConsumerPenalties

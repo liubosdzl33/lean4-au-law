@@ -21352,6 +21352,321 @@ theorem acl_regulator_notices_notice_warning_depends_on_publicInterest :
 theorem acl_regulator_notices_notice_warning_rejecting_assignment :
     acl_regulator_notices_notice_warning false false = false := rfl
 
+/- Reviewed on 2026-12-19. A listed provision and one of the six specified conduct routes are required.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 224 Pecuniary penalties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa. -/
+def acl_penalties_conduct (listedProvision contravention attempt assistance inducement knowingConcern conspiracy : Bool) : Bool :=
+  (listedProvision && (contravention || attempt || assistance || inducement || knowingConcern || conspiracy))
+theorem acl_penalties_conduct_satisfying_assignment :
+    acl_penalties_conduct true false false false false false true = true := rfl
+theorem acl_penalties_conduct_depends_on_listedProvision :
+    (acl_penalties_conduct false false false false false false true = false) ∧
+      acl_penalties_conduct true false false false false false true = true := by constructor <;> rfl
+theorem acl_penalties_conduct_depends_on_contravention :
+    (acl_penalties_conduct true false false false false false false = false) ∧
+      acl_penalties_conduct true true false false false false false = true := by constructor <;> rfl
+theorem acl_penalties_conduct_depends_on_attempt :
+    (acl_penalties_conduct true false false false false false false = false) ∧
+      acl_penalties_conduct true false true false false false false = true := by constructor <;> rfl
+theorem acl_penalties_conduct_depends_on_assistance :
+    (acl_penalties_conduct true false false false false false false = false) ∧
+      acl_penalties_conduct true false false true false false false = true := by constructor <;> rfl
+theorem acl_penalties_conduct_depends_on_inducement :
+    (acl_penalties_conduct true false false false false false false = false) ∧
+      acl_penalties_conduct true false false false true false false = true := by constructor <;> rfl
+theorem acl_penalties_conduct_depends_on_knowingConcern :
+    (acl_penalties_conduct true false false false false false false = false) ∧
+      acl_penalties_conduct true false false false false true false = true := by constructor <;> rfl
+theorem acl_penalties_conduct_depends_on_conspiracy :
+    (acl_penalties_conduct true false false false false false false = false) ∧
+      acl_penalties_conduct true false false false false false true = true := by constructor <;> rfl
+theorem acl_penalties_conduct_rejecting_assignment :
+    acl_penalties_conduct false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A court satisfied of qualifying conduct may order a penalty for each relevant act or omission.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 224 Pecuniary penalties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa. -/
+def acl_penalties_power (courtSatisfied qualifyingConduct : Bool) : Bool :=
+  (courtSatisfied && qualifyingConduct)
+theorem acl_penalties_power_satisfying_assignment :
+    acl_penalties_power true true = true := rfl
+theorem acl_penalties_power_depends_on_courtSatisfied :
+    (acl_penalties_power false true = false) ∧
+      acl_penalties_power true true = true := by constructor <;> rfl
+theorem acl_penalties_power_depends_on_qualifyingConduct :
+    (acl_penalties_power true false = false) ∧
+      acl_penalties_power true true = true := by constructor <;> rfl
+theorem acl_penalties_power_rejecting_assignment :
+    acl_penalties_power false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court must have regard to all relevant matters, including the listed factors.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 224 Pecuniary penalties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa. -/
+def acl_penalties_considerations (allRelevantConsidered natureExtentLossConsidered circumstancesConsidered priorFindingsConsidered : Bool) : Bool :=
+  (allRelevantConsidered && natureExtentLossConsidered && circumstancesConsidered && priorFindingsConsidered)
+theorem acl_penalties_considerations_satisfying_assignment :
+    acl_penalties_considerations true true true true = true := rfl
+theorem acl_penalties_considerations_depends_on_allRelevantConsidered :
+    (acl_penalties_considerations false true true true = false) ∧
+      acl_penalties_considerations true true true true = true := by constructor <;> rfl
+theorem acl_penalties_considerations_depends_on_natureExtentLossConsidered :
+    (acl_penalties_considerations true false true true = false) ∧
+      acl_penalties_considerations true true true true = true := by constructor <;> rfl
+theorem acl_penalties_considerations_depends_on_circumstancesConsidered :
+    (acl_penalties_considerations true true false true = false) ∧
+      acl_penalties_considerations true true true true = true := by constructor <;> rfl
+theorem acl_penalties_considerations_depends_on_priorFindingsConsidered :
+    (acl_penalties_considerations true true true false = false) ∧
+      acl_penalties_considerations true true true true = true := by constructor <;> rfl
+theorem acl_penalties_considerations_rejecting_assignment :
+    acl_penalties_considerations false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Where the attributable benefit can be determined, the corporate alternative is three times that benefit.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 224 Pecuniary penalties / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa. -/
+def acl_penalties_benefit_known (benefitDetermined : Bool) : Bool :=
+  benefitDetermined
+theorem acl_penalties_benefit_known_satisfying_assignment :
+    acl_penalties_benefit_known true = true := rfl
+theorem acl_penalties_benefit_known_depends_on_benefitDetermined :
+    (acl_penalties_benefit_known false = false) ∧
+      acl_penalties_benefit_known true = true := by constructor <;> rfl
+theorem acl_penalties_benefit_known_rejecting_assignment :
+    acl_penalties_benefit_known false = false := rfl
+
+/- Reviewed on 2026-12-19. Multiple listed contraventions of the same conduct permit proceedings but no more than one penalty under this section.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 224 Pecuniary penalties / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e222fb8eea07e99c1249f1ba322b1e2d4f4d52e8e254fc94a2a1b2f6584777fa. -/
+def acl_penalties_same_conduct (multipleListedContraventions sameConduct : Bool) : Bool :=
+  (multipleListedContraventions && sameConduct)
+theorem acl_penalties_same_conduct_satisfying_assignment :
+    acl_penalties_same_conduct true true = true := rfl
+theorem acl_penalties_same_conduct_depends_on_multipleListedContraventions :
+    (acl_penalties_same_conduct false true = false) ∧
+      acl_penalties_same_conduct true true = true := by constructor <;> rfl
+theorem acl_penalties_same_conduct_depends_on_sameConduct :
+    (acl_penalties_same_conduct true false = false) ∧
+      acl_penalties_same_conduct true true = true := by constructor <;> rfl
+theorem acl_penalties_same_conduct_rejecting_assignment :
+    acl_penalties_same_conduct false false = false := rfl
+
+/- Reviewed on 2026-12-19. A conviction for substantially the same conduct bars a section 224 order for the consumer protection breach.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52. -/
+def acl_penalties_order_bar (convicted substantiallySameConduct consumerProtectionBreach : Bool) : Bool :=
+  (convicted && substantiallySameConduct && consumerProtectionBreach)
+theorem acl_penalties_order_bar_satisfying_assignment :
+    acl_penalties_order_bar true true true = true := rfl
+theorem acl_penalties_order_bar_depends_on_convicted :
+    (acl_penalties_order_bar false true true = false) ∧
+      acl_penalties_order_bar true true true = true := by constructor <;> rfl
+theorem acl_penalties_order_bar_depends_on_substantiallySameConduct :
+    (acl_penalties_order_bar true false true = false) ∧
+      acl_penalties_order_bar true true true = true := by constructor <;> rfl
+theorem acl_penalties_order_bar_depends_on_consumerProtectionBreach :
+    (acl_penalties_order_bar true true false = false) ∧
+      acl_penalties_order_bar true true true = true := by constructor <;> rfl
+theorem acl_penalties_order_bar_rejecting_assignment :
+    acl_penalties_order_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Criminal proceedings for substantially the same conduct stay the penalty proceedings.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52. -/
+def acl_penalties_stay (criminalProceedingsStarted substantiallySameConduct : Bool) : Bool :=
+  (criminalProceedingsStarted && substantiallySameConduct)
+theorem acl_penalties_stay_satisfying_assignment :
+    acl_penalties_stay true true = true := rfl
+theorem acl_penalties_stay_depends_on_criminalProceedingsStarted :
+    (acl_penalties_stay false true = false) ∧
+      acl_penalties_stay true true = true := by constructor <;> rfl
+theorem acl_penalties_stay_depends_on_substantiallySameConduct :
+    (acl_penalties_stay true false = false) ∧
+      acl_penalties_stay true true = true := by constructor <;> rfl
+theorem acl_penalties_stay_rejecting_assignment :
+    acl_penalties_stay false false = false := rfl
+
+/- Reviewed on 2026-12-19. Stayed proceedings may resume if the person is not convicted.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52. -/
+def acl_penalties_resume (stayed convicted : Bool) : Bool :=
+  (stayed && (!convicted))
+theorem acl_penalties_resume_satisfying_assignment :
+    acl_penalties_resume true false = true := rfl
+theorem acl_penalties_resume_depends_on_stayed :
+    (acl_penalties_resume false false = false) ∧
+      acl_penalties_resume true false = true := by constructor <;> rfl
+theorem acl_penalties_resume_depends_on_convicted :
+    (acl_penalties_resume true false = true) ∧
+      acl_penalties_resume true true = false := by constructor <;> rfl
+theorem acl_penalties_resume_rejecting_assignment :
+    acl_penalties_resume false false = false := rfl
+
+/- Reviewed on 2026-12-19. Stayed proceedings are dismissed on conviction.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52. -/
+def acl_penalties_dismiss (stayed convicted : Bool) : Bool :=
+  (stayed && convicted)
+theorem acl_penalties_dismiss_satisfying_assignment :
+    acl_penalties_dismiss true true = true := rfl
+theorem acl_penalties_dismiss_depends_on_stayed :
+    (acl_penalties_dismiss false true = false) ∧
+      acl_penalties_dismiss true true = true := by constructor <;> rfl
+theorem acl_penalties_dismiss_depends_on_convicted :
+    (acl_penalties_dismiss true false = false) ∧
+      acl_penalties_dismiss true true = true := by constructor <;> rfl
+theorem acl_penalties_dismiss_rejecting_assignment :
+    acl_penalties_dismiss false false = false := rfl
+
+/- Reviewed on 2026-12-19. Criminal proceedings for substantially the same conduct may start regardless of a section 224 order.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52. -/
+def acl_penalties_criminal_start (substantiallySameConduct : Bool) : Bool :=
+  substantiallySameConduct
+theorem acl_penalties_criminal_start_satisfying_assignment :
+    acl_penalties_criminal_start true = true := rfl
+theorem acl_penalties_criminal_start_depends_on_substantiallySameConduct :
+    (acl_penalties_criminal_start false = false) ∧
+      acl_penalties_criminal_start true = true := by constructor <;> rfl
+theorem acl_penalties_criminal_start_rejecting_assignment :
+    acl_penalties_criminal_start false = false := rfl
+
+/- Reviewed on 2026-12-19. The evidence exclusion applies to the individual subject to the falsity-proceeding exception.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 225 Pecuniary penalties and offences / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52. -/
+def acl_penalties_evidence_bar (individual previousEvidenceOrDocuments section224ProceedingsAgainstIndividual substantiallySameConduct falsityProceeding : Bool) : Bool :=
+  (individual && previousEvidenceOrDocuments && section224ProceedingsAgainstIndividual && substantiallySameConduct && (!falsityProceeding))
+theorem acl_penalties_evidence_bar_satisfying_assignment :
+    acl_penalties_evidence_bar true true true true false = true := rfl
+theorem acl_penalties_evidence_bar_depends_on_individual :
+    (acl_penalties_evidence_bar false true true true false = false) ∧
+      acl_penalties_evidence_bar true true true true false = true := by constructor <;> rfl
+theorem acl_penalties_evidence_bar_depends_on_previousEvidenceOrDocuments :
+    (acl_penalties_evidence_bar true false true true false = false) ∧
+      acl_penalties_evidence_bar true true true true false = true := by constructor <;> rfl
+theorem acl_penalties_evidence_bar_depends_on_section224ProceedingsAgainstIndividual :
+    (acl_penalties_evidence_bar true true false true false = false) ∧
+      acl_penalties_evidence_bar true true true true false = true := by constructor <;> rfl
+theorem acl_penalties_evidence_bar_depends_on_substantiallySameConduct :
+    (acl_penalties_evidence_bar true true true false false = false) ∧
+      acl_penalties_evidence_bar true true true true false = true := by constructor <;> rfl
+theorem acl_penalties_evidence_bar_depends_on_falsityProceeding :
+    (acl_penalties_evidence_bar true true true true false = true) ∧
+      acl_penalties_evidence_bar true true true true true = false := by constructor <;> rfl
+theorem acl_penalties_evidence_bar_rejecting_assignment :
+    acl_penalties_evidence_bar false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court may grant whole or partial relief to a qualifying individual who acted honestly and reasonably and ought fairly to be excused.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 226 Defence.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: bdea33a858aeec880407798841edd0ca9a3a9c431d9b1ac30eef6a87fba7e3ab. -/
+def acl_penalties_relief (individual section224Proceedings appearsQualifyingConduct honest reasonable fairlyExcused : Bool) : Bool :=
+  (individual && section224Proceedings && appearsQualifyingConduct && honest && reasonable && fairlyExcused)
+theorem acl_penalties_relief_satisfying_assignment :
+    acl_penalties_relief true true true true true true = true := rfl
+theorem acl_penalties_relief_depends_on_individual :
+    (acl_penalties_relief false true true true true true = false) ∧
+      acl_penalties_relief true true true true true true = true := by constructor <;> rfl
+theorem acl_penalties_relief_depends_on_section224Proceedings :
+    (acl_penalties_relief true false true true true true = false) ∧
+      acl_penalties_relief true true true true true true = true := by constructor <;> rfl
+theorem acl_penalties_relief_depends_on_appearsQualifyingConduct :
+    (acl_penalties_relief true true false true true true = false) ∧
+      acl_penalties_relief true true true true true true = true := by constructor <;> rfl
+theorem acl_penalties_relief_depends_on_honest :
+    (acl_penalties_relief true true true false true true = false) ∧
+      acl_penalties_relief true true true true true true = true := by constructor <;> rfl
+theorem acl_penalties_relief_depends_on_reasonable :
+    (acl_penalties_relief true true true true false true = false) ∧
+      acl_penalties_relief true true true true true true = true := by constructor <;> rfl
+theorem acl_penalties_relief_depends_on_fairlyExcused :
+    (acl_penalties_relief true true true true true false = false) ∧
+      acl_penalties_relief true true true true true true = true := by constructor <;> rfl
+theorem acl_penalties_relief_rejecting_assignment :
+    acl_penalties_relief false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Compensation must be preferred if both orders are appropriate and resources cannot pay both.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 227 Preference must be given to compensation for victims.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: bf6e99f0dc856f123804c659df75728876548764fd413158065b560a2b1434d7. -/
+def acl_penalties_preference (penaltyAppropriate compensationAppropriate lossFromConduct insufficientResources : Bool) : Bool :=
+  (penaltyAppropriate && compensationAppropriate && lossFromConduct && insufficientResources)
+theorem acl_penalties_preference_satisfying_assignment :
+    acl_penalties_preference true true true true = true := rfl
+theorem acl_penalties_preference_depends_on_penaltyAppropriate :
+    (acl_penalties_preference false true true true = false) ∧
+      acl_penalties_preference true true true true = true := by constructor <;> rfl
+theorem acl_penalties_preference_depends_on_compensationAppropriate :
+    (acl_penalties_preference true false true true = false) ∧
+      acl_penalties_preference true true true true = true := by constructor <;> rfl
+theorem acl_penalties_preference_depends_on_lossFromConduct :
+    (acl_penalties_preference true true false true = false) ∧
+      acl_penalties_preference true true true true = true := by constructor <;> rfl
+theorem acl_penalties_preference_depends_on_insufficientResources :
+    (acl_penalties_preference true true true false = false) ∧
+      acl_penalties_preference true true true true = true := by constructor <;> rfl
+theorem acl_penalties_preference_rejecting_assignment :
+    acl_penalties_preference false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The regulator may bring a court proceeding to recover the penalty on behalf of the relevant government.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 228 Civil action for recovery of pecuniary penalties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6335a09201539289ce5dceb1582f9aa49aed684b84673a4e91c03bda9bc1dcb8. -/
+def acl_penalties_recover (regulator onBehalfOfCrown section224Penalty : Bool) : Bool :=
+  (regulator && onBehalfOfCrown && section224Penalty)
+theorem acl_penalties_recover_satisfying_assignment :
+    acl_penalties_recover true true true = true := rfl
+theorem acl_penalties_recover_depends_on_regulator :
+    (acl_penalties_recover false true true = false) ∧
+      acl_penalties_recover true true true = true := by constructor <;> rfl
+theorem acl_penalties_recover_depends_on_onBehalfOfCrown :
+    (acl_penalties_recover true false true = false) ∧
+      acl_penalties_recover true true true = true := by constructor <;> rfl
+theorem acl_penalties_recover_depends_on_section224Penalty :
+    (acl_penalties_recover true true false = false) ∧
+      acl_penalties_recover true true true = true := by constructor <;> rfl
+theorem acl_penalties_recover_rejecting_assignment :
+    acl_penalties_recover false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The recovery proceeding may commence within six years after the contravention or conduct.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 1 — Pecuniary penalties / section 228 Civil action for recovery of pecuniary penalties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6335a09201539289ce5dceb1582f9aa49aed684b84673a4e91c03bda9bc1dcb8. -/
+def acl_penalties_time (withinSixYears : Bool) : Bool :=
+  withinSixYears
+theorem acl_penalties_time_satisfying_assignment :
+    acl_penalties_time true = true := rfl
+theorem acl_penalties_time_depends_on_withinSixYears :
+    (acl_penalties_time false = false) ∧
+      acl_penalties_time true = true := by constructor <;> rfl
+theorem acl_penalties_time_rejecting_assignment :
+    acl_penalties_time false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -33723,5 +34038,185 @@ theorem acl_regulator_notices_notice_warning_input_assignments_are_distinct : (b
 theorem acl_regulator_notices_notice_warning_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem acl_regulator_notices_notice_warning_truth_table_true_count : booleanTrueCount acl_regulator_notices_notice_warning_truth_table = 1 := by decide
 theorem acl_regulator_notices_notice_warning_truth_table_false_count : booleanFalseCount acl_regulator_notices_notice_warning_truth_table = 3 := by decide
+
+def acl_penalties_conduct_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [listedProvision, contravention, attempt, assistance, inducement, knowingConcern, conspiracy] =>
+        acl_penalties_conduct listedProvision contravention attempt assistance inducement knowingConcern conspiracy
+    | _ => false)
+theorem acl_penalties_conduct_truth_table_row_count : acl_penalties_conduct_truth_table.length = 128 := by simp [acl_penalties_conduct_truth_table, booleanAssignments_length]
+theorem acl_penalties_conduct_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_penalties_conduct_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_penalties_conduct_truth_table_true_count : booleanTrueCount acl_penalties_conduct_truth_table = 63 := by decide
+theorem acl_penalties_conduct_truth_table_false_count : booleanFalseCount acl_penalties_conduct_truth_table = 65 := by decide
+
+def acl_penalties_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [courtSatisfied, qualifyingConduct] =>
+        acl_penalties_power courtSatisfied qualifyingConduct
+    | _ => false)
+theorem acl_penalties_power_truth_table_row_count : acl_penalties_power_truth_table.length = 4 := by simp [acl_penalties_power_truth_table, booleanAssignments_length]
+theorem acl_penalties_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_penalties_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_penalties_power_truth_table_true_count : booleanTrueCount acl_penalties_power_truth_table = 1 := by decide
+theorem acl_penalties_power_truth_table_false_count : booleanFalseCount acl_penalties_power_truth_table = 3 := by decide
+
+def acl_penalties_considerations_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [allRelevantConsidered, natureExtentLossConsidered, circumstancesConsidered, priorFindingsConsidered] =>
+        acl_penalties_considerations allRelevantConsidered natureExtentLossConsidered circumstancesConsidered priorFindingsConsidered
+    | _ => false)
+theorem acl_penalties_considerations_truth_table_row_count : acl_penalties_considerations_truth_table.length = 16 := by simp [acl_penalties_considerations_truth_table, booleanAssignments_length]
+theorem acl_penalties_considerations_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_penalties_considerations_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_penalties_considerations_truth_table_true_count : booleanTrueCount acl_penalties_considerations_truth_table = 1 := by decide
+theorem acl_penalties_considerations_truth_table_false_count : booleanFalseCount acl_penalties_considerations_truth_table = 15 := by decide
+
+def acl_penalties_benefit_known_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [benefitDetermined] =>
+        acl_penalties_benefit_known benefitDetermined
+    | _ => false)
+theorem acl_penalties_benefit_known_truth_table_row_count : acl_penalties_benefit_known_truth_table.length = 2 := by simp [acl_penalties_benefit_known_truth_table, booleanAssignments_length]
+theorem acl_penalties_benefit_known_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_penalties_benefit_known_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_penalties_benefit_known_truth_table_true_count : booleanTrueCount acl_penalties_benefit_known_truth_table = 1 := by decide
+theorem acl_penalties_benefit_known_truth_table_false_count : booleanFalseCount acl_penalties_benefit_known_truth_table = 1 := by decide
+
+def acl_penalties_same_conduct_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [multipleListedContraventions, sameConduct] =>
+        acl_penalties_same_conduct multipleListedContraventions sameConduct
+    | _ => false)
+theorem acl_penalties_same_conduct_truth_table_row_count : acl_penalties_same_conduct_truth_table.length = 4 := by simp [acl_penalties_same_conduct_truth_table, booleanAssignments_length]
+theorem acl_penalties_same_conduct_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_penalties_same_conduct_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_penalties_same_conduct_truth_table_true_count : booleanTrueCount acl_penalties_same_conduct_truth_table = 1 := by decide
+theorem acl_penalties_same_conduct_truth_table_false_count : booleanFalseCount acl_penalties_same_conduct_truth_table = 3 := by decide
+
+def acl_penalties_order_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [convicted, substantiallySameConduct, consumerProtectionBreach] =>
+        acl_penalties_order_bar convicted substantiallySameConduct consumerProtectionBreach
+    | _ => false)
+theorem acl_penalties_order_bar_truth_table_row_count : acl_penalties_order_bar_truth_table.length = 8 := by simp [acl_penalties_order_bar_truth_table, booleanAssignments_length]
+theorem acl_penalties_order_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_penalties_order_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_penalties_order_bar_truth_table_true_count : booleanTrueCount acl_penalties_order_bar_truth_table = 1 := by decide
+theorem acl_penalties_order_bar_truth_table_false_count : booleanFalseCount acl_penalties_order_bar_truth_table = 7 := by decide
+
+def acl_penalties_stay_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [criminalProceedingsStarted, substantiallySameConduct] =>
+        acl_penalties_stay criminalProceedingsStarted substantiallySameConduct
+    | _ => false)
+theorem acl_penalties_stay_truth_table_row_count : acl_penalties_stay_truth_table.length = 4 := by simp [acl_penalties_stay_truth_table, booleanAssignments_length]
+theorem acl_penalties_stay_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_penalties_stay_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_penalties_stay_truth_table_true_count : booleanTrueCount acl_penalties_stay_truth_table = 1 := by decide
+theorem acl_penalties_stay_truth_table_false_count : booleanFalseCount acl_penalties_stay_truth_table = 3 := by decide
+
+def acl_penalties_resume_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stayed, convicted] =>
+        acl_penalties_resume stayed convicted
+    | _ => false)
+theorem acl_penalties_resume_truth_table_row_count : acl_penalties_resume_truth_table.length = 4 := by simp [acl_penalties_resume_truth_table, booleanAssignments_length]
+theorem acl_penalties_resume_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_penalties_resume_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_penalties_resume_truth_table_true_count : booleanTrueCount acl_penalties_resume_truth_table = 1 := by decide
+theorem acl_penalties_resume_truth_table_false_count : booleanFalseCount acl_penalties_resume_truth_table = 3 := by decide
+
+def acl_penalties_dismiss_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stayed, convicted] =>
+        acl_penalties_dismiss stayed convicted
+    | _ => false)
+theorem acl_penalties_dismiss_truth_table_row_count : acl_penalties_dismiss_truth_table.length = 4 := by simp [acl_penalties_dismiss_truth_table, booleanAssignments_length]
+theorem acl_penalties_dismiss_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_penalties_dismiss_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_penalties_dismiss_truth_table_true_count : booleanTrueCount acl_penalties_dismiss_truth_table = 1 := by decide
+theorem acl_penalties_dismiss_truth_table_false_count : booleanFalseCount acl_penalties_dismiss_truth_table = 3 := by decide
+
+def acl_penalties_criminal_start_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [substantiallySameConduct] =>
+        acl_penalties_criminal_start substantiallySameConduct
+    | _ => false)
+theorem acl_penalties_criminal_start_truth_table_row_count : acl_penalties_criminal_start_truth_table.length = 2 := by simp [acl_penalties_criminal_start_truth_table, booleanAssignments_length]
+theorem acl_penalties_criminal_start_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_penalties_criminal_start_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_penalties_criminal_start_truth_table_true_count : booleanTrueCount acl_penalties_criminal_start_truth_table = 1 := by decide
+theorem acl_penalties_criminal_start_truth_table_false_count : booleanFalseCount acl_penalties_criminal_start_truth_table = 1 := by decide
+
+def acl_penalties_evidence_bar_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [individual, previousEvidenceOrDocuments, section224ProceedingsAgainstIndividual, substantiallySameConduct, falsityProceeding] =>
+        acl_penalties_evidence_bar individual previousEvidenceOrDocuments section224ProceedingsAgainstIndividual substantiallySameConduct falsityProceeding
+    | _ => false)
+theorem acl_penalties_evidence_bar_truth_table_row_count : acl_penalties_evidence_bar_truth_table.length = 32 := by simp [acl_penalties_evidence_bar_truth_table, booleanAssignments_length]
+theorem acl_penalties_evidence_bar_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_penalties_evidence_bar_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_penalties_evidence_bar_truth_table_true_count : booleanTrueCount acl_penalties_evidence_bar_truth_table = 1 := by decide
+theorem acl_penalties_evidence_bar_truth_table_false_count : booleanFalseCount acl_penalties_evidence_bar_truth_table = 31 := by decide
+
+def acl_penalties_relief_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [individual, section224Proceedings, appearsQualifyingConduct, honest, reasonable, fairlyExcused] =>
+        acl_penalties_relief individual section224Proceedings appearsQualifyingConduct honest reasonable fairlyExcused
+    | _ => false)
+theorem acl_penalties_relief_truth_table_row_count : acl_penalties_relief_truth_table.length = 64 := by simp [acl_penalties_relief_truth_table, booleanAssignments_length]
+theorem acl_penalties_relief_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_penalties_relief_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_penalties_relief_truth_table_true_count : booleanTrueCount acl_penalties_relief_truth_table = 1 := by decide
+theorem acl_penalties_relief_truth_table_false_count : booleanFalseCount acl_penalties_relief_truth_table = 63 := by decide
+
+def acl_penalties_preference_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [penaltyAppropriate, compensationAppropriate, lossFromConduct, insufficientResources] =>
+        acl_penalties_preference penaltyAppropriate compensationAppropriate lossFromConduct insufficientResources
+    | _ => false)
+theorem acl_penalties_preference_truth_table_row_count : acl_penalties_preference_truth_table.length = 16 := by simp [acl_penalties_preference_truth_table, booleanAssignments_length]
+theorem acl_penalties_preference_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_penalties_preference_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_penalties_preference_truth_table_true_count : booleanTrueCount acl_penalties_preference_truth_table = 1 := by decide
+theorem acl_penalties_preference_truth_table_false_count : booleanFalseCount acl_penalties_preference_truth_table = 15 := by decide
+
+def acl_penalties_recover_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [regulator, onBehalfOfCrown, section224Penalty] =>
+        acl_penalties_recover regulator onBehalfOfCrown section224Penalty
+    | _ => false)
+theorem acl_penalties_recover_truth_table_row_count : acl_penalties_recover_truth_table.length = 8 := by simp [acl_penalties_recover_truth_table, booleanAssignments_length]
+theorem acl_penalties_recover_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_penalties_recover_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_penalties_recover_truth_table_true_count : booleanTrueCount acl_penalties_recover_truth_table = 1 := by decide
+theorem acl_penalties_recover_truth_table_false_count : booleanFalseCount acl_penalties_recover_truth_table = 7 := by decide
+
+def acl_penalties_time_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [withinSixYears] =>
+        acl_penalties_time withinSixYears
+    | _ => false)
+theorem acl_penalties_time_truth_table_row_count : acl_penalties_time_truth_table.length = 2 := by simp [acl_penalties_time_truth_table, booleanAssignments_length]
+theorem acl_penalties_time_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_penalties_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_penalties_time_truth_table_true_count : booleanTrueCount acl_penalties_time_truth_table = 1 := by decide
+theorem acl_penalties_time_truth_table_false_count : booleanFalseCount acl_penalties_time_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

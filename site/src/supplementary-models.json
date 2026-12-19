@@ -566,5 +566,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerRegulatorNotices.lean",
     "label": "Consumer regulator notices",
     "short_label": "Regulator notices"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_penalties_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerPenalties.lean",
+    "label": "Consumer penalties",
+    "short_label": "Penalties"
   }
 ]

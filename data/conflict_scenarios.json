@@ -61530,6 +61530,393 @@
       },
       "expect": "disjoint",
       "interpretation": "The corresponding section 206 screen implies the section 222 screen on the same findings."
+    },
+    {
+      "id": "acl-penalties-resume-dismiss",
+      "variables": [
+        "stayed",
+        "convicted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_penalties_resume",
+          "inputs": {
+            "stayed": {
+              "var": "stayed"
+            },
+            "convicted": {
+              "var": "convicted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_penalties_dismiss",
+          "inputs": {
+            "stayed": {
+              "var": "stayed"
+            },
+            "convicted": {
+              "var": "convicted"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A stayed proceeding cannot both resume on non-conviction and be dismissed on conviction."
+    },
+    {
+      "id": "acl-penalties-compensation-forward",
+      "variables": [
+        "fine",
+        "compensation",
+        "loss",
+        "insufficient"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_penalties_preference",
+          "inputs": {
+            "penaltyAppropriate": {
+              "var": "fine"
+            },
+            "compensationAppropriate": {
+              "var": "compensation"
+            },
+            "lossFromConduct": {
+              "var": "loss"
+            },
+            "insufficientResources": {
+              "var": "insufficient"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_court_orders_compensation_preference",
+            "inputs": {
+              "fineAppropriate": {
+                "var": "fine"
+              },
+              "qualifyingConduct": true,
+              "compensationAppropriate": {
+                "var": "compensation"
+              },
+              "lossFromConduct": {
+                "var": "loss"
+              },
+              "insufficientForBoth": {
+                "var": "insufficient"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "With qualifying conduct supplied, sections 227 and 213 agree on compensation preference."
+    },
+    {
+      "id": "acl-penalties-compensation-reverse",
+      "variables": [
+        "fine",
+        "compensation",
+        "loss",
+        "insufficient"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_court_orders_compensation_preference",
+          "inputs": {
+            "fineAppropriate": {
+              "var": "fine"
+            },
+            "qualifyingConduct": true,
+            "compensationAppropriate": {
+              "var": "compensation"
+            },
+            "lossFromConduct": {
+              "var": "loss"
+            },
+            "insufficientForBoth": {
+              "var": "insufficient"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_penalties_preference",
+            "inputs": {
+              "penaltyAppropriate": {
+                "var": "fine"
+              },
+              "compensationAppropriate": {
+                "var": "compensation"
+              },
+              "lossFromConduct": {
+                "var": "loss"
+              },
+              "insufficientResources": {
+                "var": "insufficient"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The reverse comparison uses the same supplied findings."
+    },
+    {
+      "id": "acl-penalties-effective-power-bar",
+      "variables": [
+        "courtSatisfied",
+        "qualifyingConduct",
+        "convicted",
+        "substantiallySameConduct",
+        "consumerProtectionBreach"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_penalties_power",
+              "inputs": {
+                "courtSatisfied": {
+                  "var": "courtSatisfied"
+                },
+                "qualifyingConduct": {
+                  "var": "qualifyingConduct"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "acl_penalties_order_bar",
+                "inputs": {
+                  "convicted": {
+                    "var": "convicted"
+                  },
+                  "substantiallySameConduct": {
+                    "var": "substantiallySameConduct"
+                  },
+                  "consumerProtectionBreach": {
+                    "var": "consumerProtectionBreach"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_penalties_order_bar",
+          "inputs": {
+            "convicted": {
+              "var": "convicted"
+            },
+            "substantiallySameConduct": {
+              "var": "substantiallySameConduct"
+            },
+            "consumerProtectionBreach": {
+              "var": "consumerProtectionBreach"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The effective order screen excludes the section 225 conviction bar."
+    },
+    {
+      "id": "acl-penalties-conduct-forward",
+      "variables": [
+        "listed",
+        "contravention",
+        "attempt",
+        "assistance",
+        "inducement",
+        "knowing",
+        "conspiracy"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_penalties_conduct",
+          "inputs": {
+            "listedProvision": {
+              "var": "listed"
+            },
+            "contravention": {
+              "var": "contravention"
+            },
+            "attempt": {
+              "var": "attempt"
+            },
+            "assistance": {
+              "var": "assistance"
+            },
+            "inducement": {
+              "var": "inducement"
+            },
+            "knowingConcern": {
+              "var": "knowing"
+            },
+            "conspiracy": {
+              "var": "conspiracy"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_court_orders_qualifying_conduct",
+            "inputs": {
+              "contravention": {
+                "var": "contravention"
+              },
+              "attempt": {
+                "var": "attempt"
+              },
+              "aidAbetCounselProcure": {
+                "var": "assistance"
+              },
+              "induceOrAttempt": {
+                "var": "inducement"
+              },
+              "knowinglyConcerned": {
+                "var": "knowing"
+              },
+              "conspiracy": {
+                "var": "conspiracy"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A listed qualifying route implies the corresponding conduct route in section 213."
+    },
+    {
+      "id": "acl-penalties-conduct-reverse",
+      "variables": [
+        "listed",
+        "contravention",
+        "attempt",
+        "assistance",
+        "inducement",
+        "knowing",
+        "conspiracy"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "rule": {
+              "id": "acl_court_orders_qualifying_conduct",
+              "inputs": {
+                "contravention": {
+                  "var": "contravention"
+                },
+                "attempt": {
+                  "var": "attempt"
+                },
+                "aidAbetCounselProcure": {
+                  "var": "assistance"
+                },
+                "induceOrAttempt": {
+                  "var": "inducement"
+                },
+                "knowinglyConcerned": {
+                  "var": "knowing"
+                },
+                "conspiracy": {
+                  "var": "conspiracy"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_penalties_conduct",
+            "inputs": {
+              "listedProvision": {
+                "var": "listed"
+              },
+              "contravention": {
+                "var": "contravention"
+              },
+              "attempt": {
+                "var": "attempt"
+              },
+              "assistance": {
+                "var": "assistance"
+              },
+              "inducement": {
+                "var": "inducement"
+              },
+              "knowingConcern": {
+                "var": "knowing"
+              },
+              "conspiracy": {
+                "var": "conspiracy"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 224 route agrees once listed-provision status is supplied."
+    },
+    {
+      "id": "acl-penalties-resume-conviction",
+      "variables": [
+        "stayed",
+        "convicted",
+        "same",
+        "breach"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_penalties_resume",
+          "inputs": {
+            "stayed": {
+              "var": "stayed"
+            },
+            "convicted": {
+              "var": "convicted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_penalties_order_bar",
+          "inputs": {
+            "convicted": {
+              "var": "convicted"
+            },
+            "substantiallySameConduct": {
+              "var": "same"
+            },
+            "consumerProtectionBreach": {
+              "var": "breach"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Resumption on non-conviction is incompatible with the conviction bar on the same finding."
     }
   ]
 }

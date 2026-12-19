@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "2845111e223207657f9b81db20a25904f7200dec0059f587f57c03ba5ef80078",
+  "scenarios_sha256": "98c683faca2502d7613994ec9ca0a044bbe0e0d4f4529dcea7bd8ff798332c4f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -37427,6 +37427,181 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "222",
           "sha256": "50942757b1ae0e77143469b9498cfdad38df3999f93c215a3b3a7b3b4f4ac47c"
+        }
+      ]
+    },
+    {
+      "id": "acl-penalties-resume-dismiss",
+      "interpretation": "A stayed proceeding cannot both resume on non-conviction and be dismissed on conviction.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_penalties_dismiss",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "225",
+          "sha256": "5bc387224c24f498887668377e050559ff8e41cba6108ff98941b4f12899d5bf"
+        },
+        {
+          "id": "acl_penalties_resume",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "225",
+          "sha256": "5da2ae919066de346fb4afcf995a105cdfacc13804742f0ee04388acaa27ac78"
+        }
+      ]
+    },
+    {
+      "id": "acl-penalties-compensation-forward",
+      "interpretation": "With qualifying conduct supplied, sections 227 and 213 agree on compensation preference.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 15,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_compensation_preference",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "213",
+          "sha256": "e8fb13e70cf4c8a269faede5352df43b4cb87f3e9c532b078eb344f6a82d7da7"
+        },
+        {
+          "id": "acl_penalties_preference",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "227",
+          "sha256": "e7acee503a6edcbfaebd4eec187655dc8f139576d25d2659463bf93bf7935254"
+        }
+      ]
+    },
+    {
+      "id": "acl-penalties-compensation-reverse",
+      "interpretation": "The reverse comparison uses the same supplied findings.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 15,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_compensation_preference",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "213",
+          "sha256": "e8fb13e70cf4c8a269faede5352df43b4cb87f3e9c532b078eb344f6a82d7da7"
+        },
+        {
+          "id": "acl_penalties_preference",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "227",
+          "sha256": "e7acee503a6edcbfaebd4eec187655dc8f139576d25d2659463bf93bf7935254"
+        }
+      ]
+    },
+    {
+      "id": "acl-penalties-effective-power-bar",
+      "interpretation": "The effective order screen excludes the section 225 conviction bar.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_penalties_order_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "225",
+          "sha256": "555003debf254dee7f733950c9583cf86d2840c2da15941284fa02d1eacd23de"
+        },
+        {
+          "id": "acl_penalties_power",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "224",
+          "sha256": "9d1fa7b6c6f19ffc00783be6650e87e9a2e239e385d7b72fe6b86d67f120b464"
+        }
+      ]
+    },
+    {
+      "id": "acl-penalties-conduct-forward",
+      "interpretation": "A listed qualifying route implies the corresponding conduct route in section 213.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 63,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_qualifying_conduct",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "213",
+          "sha256": "243982b7acd1667ed5526df7b7a5f35cc0821bdab0524716b824a6315a6c719d"
+        },
+        {
+          "id": "acl_penalties_conduct",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "224",
+          "sha256": "24a16e7f669e4b69c73296647422bc91c991255cc1bd0c4265bd309f345ff865"
+        }
+      ]
+    },
+    {
+      "id": "acl-penalties-conduct-reverse",
+      "interpretation": "The section 224 route agrees once listed-provision status is supplied.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 63,
+      "barred": 65,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_court_orders_qualifying_conduct",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "213",
+          "sha256": "243982b7acd1667ed5526df7b7a5f35cc0821bdab0524716b824a6315a6c719d"
+        },
+        {
+          "id": "acl_penalties_conduct",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "224",
+          "sha256": "24a16e7f669e4b69c73296647422bc91c991255cc1bd0c4265bd309f345ff865"
+        }
+      ]
+    },
+    {
+      "id": "acl-penalties-resume-conviction",
+      "interpretation": "Resumption on non-conviction is incompatible with the conviction bar on the same finding.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_penalties_order_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "225",
+          "sha256": "555003debf254dee7f733950c9583cf86d2840c2da15941284fa02d1eacd23de"
+        },
+        {
+          "id": "acl_penalties_resume",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "225",
+          "sha256": "5da2ae919066de346fb4afcf995a105cdfacc13804742f0ee04388acaa27ac78"
         }
       ]
     }

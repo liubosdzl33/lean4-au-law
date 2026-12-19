@@ -9,7 +9,7 @@
     "acl_liability_143.json": "7ee5042532603f7481364cbaa872b4d2b21ad5cb785ec5197ca05c076ca5d43d"
   },
   "model_sha256": "07ed36b8fd3e3e50ae84d9296d78db5b90dcb044aadea1a1ee3e6cb1271dec51",
-  "generated_sha256": "e48b5420c929b249c427c65cc974218a6307b8c7e9fa176fa1d50e79bee6f52e",
+  "generated_sha256": "78ea50522b172bf8f94f120b55ac9e553042e9367bb3046e5c3903af8849ecfa",
   "cases": {
     "individual": 8,
     "death_law": 4,

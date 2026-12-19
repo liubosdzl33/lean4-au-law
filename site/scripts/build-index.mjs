@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ACL_PENALTIES.md': ['Legal models', 'Consumer penalties', 'Explore penalty caps, stays and recovery.'],
   'docs/ACL_REGULATOR_NOTICES.md': ['Legal models', 'Consumer regulator notices', 'Explore undertakings, substantiation notices and warnings.'],
   'docs/ACL_COURT_ORDERS.md': ['Legal models', 'Consumer court orders', 'Explore prosecution timing, compensation and fine caps.'],
   'docs/ACL_NOTICE_DEFENCES.md': ['Legal models', 'Consumer notices and defences', 'Explore notice offences and statutory defences.'],

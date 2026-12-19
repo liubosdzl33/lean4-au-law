@@ -1,0 +1,58 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "226",
+  "provision_key": "v3:717d2d089715279fa57bfde11d32dae359eb0924f13be51f0dc8619f256afd8a",
+  "provision_sha256": "bdea33a858aeec880407798841edd0ca9a3a9c431d9b1ac30eef6a87fba7e3ab",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "226": {
+      "start": 0,
+      "end": 655,
+      "sha256": "bdea33a858aeec880407798841edd0ca9a3a9c431d9b1ac30eef6a87fba7e3ab"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_penalties_relief",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "individual",
+        "section224Proceedings",
+        "appearsQualifyingConduct",
+        "honest",
+        "reasonable",
+        "fairlyExcused"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "section224Proceedings"
+          },
+          {
+            "var": "appearsQualifyingConduct"
+          },
+          {
+            "var": "honest"
+          },
+          {
+            "var": "reasonable"
+          },
+          {
+            "var": "fairlyExcused"
+          }
+        ]
+      },
+      "review_note": "The court may grant whole or partial relief to a qualifying individual who acted honestly and reasonably and ought fairly to be excused.",
+      "passage_ids": [
+        "226"
+      ]
+    }
+  ]
+}

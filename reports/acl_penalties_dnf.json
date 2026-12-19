@@ -1,0 +1,161 @@
+{
+  "rules": [
+    {
+      "id": "acl_penalties_conduct",
+      "rule_sha256": "24a16e7f669e4b69c73296647422bc91c991255cc1bd0c4265bd309f345ff865",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "224",
+      "provision_key": "v3:45caedc7969eed49a0de8b50d16e12e2ea9dccbaab66da0d235fff6ad5c12f58",
+      "inputs": [
+        "listedProvision",
+        "contravention",
+        "attempt",
+        "assistance",
+        "inducement",
+        "knowingConcern",
+        "conspiracy"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "listedProvision"
+              },
+              {
+                "var": "conspiracy"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "listedProvision"
+              },
+              {
+                "var": "knowingConcern"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "listedProvision"
+              },
+              {
+                "var": "inducement"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "listedProvision"
+              },
+              {
+                "var": "assistance"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "listedProvision"
+              },
+              {
+                "var": "attempt"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "listedProvision"
+              },
+              {
+                "var": "contravention"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 128
+    },
+    {
+      "id": "acl_penalties_evidence_bar",
+      "rule_sha256": "9d530595c74ba41f86feaeda012f697114e82197ef22b160239b8e35bb3f25aa",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "225",
+      "provision_key": "v3:3b619f625129bef1201d5895b8ecb6343fa92235b514b78f08c340762e9440f1",
+      "inputs": [
+        "individual",
+        "previousEvidenceOrDocuments",
+        "section224ProceedingsAgainstIndividual",
+        "substantiallySameConduct",
+        "falsityProceeding"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "previousEvidenceOrDocuments"
+          },
+          {
+            "var": "section224ProceedingsAgainstIndividual"
+          },
+          {
+            "var": "substantiallySameConduct"
+          },
+          {
+            "not": {
+              "var": "falsityProceeding"
+            }
+          }
+        ]
+      },
+      "assignments": 32
+    },
+    {
+      "id": "acl_penalties_relief",
+      "rule_sha256": "8ee416b80331ec3ba8957709b81c1630155859b753f74b72d38a84dc134fa415",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "226",
+      "provision_key": "v3:717d2d089715279fa57bfde11d32dae359eb0924f13be51f0dc8619f256afd8a",
+      "inputs": [
+        "individual",
+        "section224Proceedings",
+        "appearsQualifyingConduct",
+        "honest",
+        "reasonable",
+        "fairlyExcused"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "section224Proceedings"
+          },
+          {
+            "var": "appearsQualifyingConduct"
+          },
+          {
+            "var": "honest"
+          },
+          {
+            "var": "reasonable"
+          },
+          {
+            "var": "fairlyExcused"
+          }
+        ]
+      },
+      "assignments": 64
+    }
+  ],
+  "lean_sha256": "f7a80226ef5b58c8e8c389948bf42d0ac8fddf5ba283077f5972ee6cfabeb233",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

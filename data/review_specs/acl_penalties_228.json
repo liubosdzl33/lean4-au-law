@@ -1,0 +1,71 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "228",
+  "provision_key": "v3:d078236705adfc40b7cb7c58379a26e4b26f8b5364f3599bd6b1f0a59a50d157",
+  "provision_sha256": "6335a09201539289ce5dceb1582f9aa49aed684b84673a4e91c03bda9bc1dcb8",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "228": {
+      "start": 0,
+      "end": 369,
+      "sha256": "6335a09201539289ce5dceb1582f9aa49aed684b84673a4e91c03bda9bc1dcb8"
+    },
+    "228(1)": {
+      "start": 53,
+      "end": 251,
+      "sha256": "7f80937fea69f2bef097adbed0dc1233385484a03740d150ea10adb22ef7e8e6"
+    },
+    "228(2)": {
+      "start": 252,
+      "end": 369,
+      "sha256": "83cb25a7b327fc5a090eda2a8b068aecaa92dea089108a8825823f816560a14d"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_penalties_recover",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "regulator",
+        "onBehalfOfCrown",
+        "section224Penalty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulator"
+          },
+          {
+            "var": "onBehalfOfCrown"
+          },
+          {
+            "var": "section224Penalty"
+          }
+        ]
+      },
+      "review_note": "The regulator may bring a court proceeding to recover the penalty on behalf of the relevant government.",
+      "passage_ids": [
+        "228(1)"
+      ]
+    },
+    {
+      "id": "acl_penalties_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "withinSixYears"
+      ],
+      "formula": {
+        "var": "withinSixYears"
+      },
+      "review_note": "The recovery proceeding may commence within six years after the contravention or conduct.",
+      "passage_ids": [
+        "228(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "drafts_sha256": "7a41b3a7280a77f634a69b43d61e93b5fd81c8f19fb00b78daf0b5bb20720bbc",
+  "model_sha256": "31c4203565e57a95aa1c11c71fac8f1d997296b5b2a00f1f308da89e7a9984f1",
+  "checks_sha256": "dba4da5eed4421ba7d0a823d7e728c62cf4aafee4df2694ab00e65c1edc6d369",
+  "comparisons": [
+    {
+      "section": "224_4",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "multiple_listed_contraventions": false,
+            "same_conduct": false
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 381,
+        "generated_tokens": 158,
+        "elapsed_ms": 1738.76,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "225_4",
+      "status": "no valid draft",
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 1144,
+        "generated_tokens": 500,
+        "elapsed_ms": 6766.85,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "226_all",
+      "status": "no valid draft",
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 1160,
+        "generated_tokens": 496,
+        "elapsed_ms": 5874.8,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "227_all",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "penalty_appropriate": false,
+            "compensation_appropriate": true,
+            "loss_from_conduct": true,
+            "insufficient_resources": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "penalty_appropriate": true,
+            "compensation_appropriate": true,
+            "loss_from_conduct": true,
+            "insufficient_resources": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 500,
+        "generated_tokens": 170,
+        "elapsed_ms": 1963.86,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

@@ -1,0 +1,189 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "225",
+  "provision_key": "v3:3b619f625129bef1201d5895b8ecb6343fa92235b514b78f08c340762e9440f1",
+  "provision_sha256": "c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "225": {
+      "start": 0,
+      "end": 2002,
+      "sha256": "c1c3e7fd3b7c8b015a0e271d0abb5b3eacecd936a81f2bc917d93021cd845f52"
+    },
+    "225(1)": {
+      "start": 37,
+      "end": 536,
+      "sha256": "dd8eb9cd21e3001a04afc8f2e569fdc8541c1a30b56efbf432892e31aa7191b9"
+    },
+    "225(2)": {
+      "start": 537,
+      "end": 1040,
+      "sha256": "5ba80077ed2f418456771ee8ea97c2a109b10ccbf00400cf10237b7b1d729f9b"
+    },
+    "225(3)": {
+      "start": 1041,
+      "end": 1301,
+      "sha256": "8f8059710e3052b242001633a6fdd86a536ba6387bdb58744df56f2b27a07505"
+    },
+    "225(4)": {
+      "start": 1302,
+      "end": 2002,
+      "sha256": "df9173b28ece8e095b4a1d9a6464e66616477f4dfe7c023015789c5b8e9178d0"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_penalties_order_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "convicted",
+        "substantiallySameConduct",
+        "consumerProtectionBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "convicted"
+          },
+          {
+            "var": "substantiallySameConduct"
+          },
+          {
+            "var": "consumerProtectionBreach"
+          }
+        ]
+      },
+      "review_note": "A conviction for substantially the same conduct bars a section 224 order for the consumer protection breach.",
+      "passage_ids": [
+        "225(1)"
+      ]
+    },
+    {
+      "id": "acl_penalties_stay",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "criminalProceedingsStarted",
+        "substantiallySameConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminalProceedingsStarted"
+          },
+          {
+            "var": "substantiallySameConduct"
+          }
+        ]
+      },
+      "review_note": "Criminal proceedings for substantially the same conduct stay the penalty proceedings.",
+      "passage_ids": [
+        "225(2)"
+      ]
+    },
+    {
+      "id": "acl_penalties_resume",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "stayed",
+        "convicted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stayed"
+          },
+          {
+            "not": {
+              "var": "convicted"
+            }
+          }
+        ]
+      },
+      "review_note": "Stayed proceedings may resume if the person is not convicted.",
+      "passage_ids": [
+        "225(2)"
+      ]
+    },
+    {
+      "id": "acl_penalties_dismiss",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "stayed",
+        "convicted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stayed"
+          },
+          {
+            "var": "convicted"
+          }
+        ]
+      },
+      "review_note": "Stayed proceedings are dismissed on conviction.",
+      "passage_ids": [
+        "225(2)"
+      ]
+    },
+    {
+      "id": "acl_penalties_criminal_start",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "substantiallySameConduct"
+      ],
+      "formula": {
+        "var": "substantiallySameConduct"
+      },
+      "review_note": "Criminal proceedings for substantially the same conduct may start regardless of a section 224 order.",
+      "passage_ids": [
+        "225(3)"
+      ]
+    },
+    {
+      "id": "acl_penalties_evidence_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "individual",
+        "previousEvidenceOrDocuments",
+        "section224ProceedingsAgainstIndividual",
+        "substantiallySameConduct",
+        "falsityProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "previousEvidenceOrDocuments"
+          },
+          {
+            "var": "section224ProceedingsAgainstIndividual"
+          },
+          {
+            "var": "substantiallySameConduct"
+          },
+          {
+            "not": {
+              "var": "falsityProceeding"
+            }
+          }
+        ]
+      },
+      "review_note": "The evidence exclusion applies to the individual subject to the falsity-proceeding exception.",
+      "passage_ids": [
+        "225(4)"
+      ]
+    }
+  ]
+}

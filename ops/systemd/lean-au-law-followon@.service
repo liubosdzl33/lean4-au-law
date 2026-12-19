@@ -1,0 +1,14 @@
+[Unit]
+Description=Lean AU law follow-on schedule queue for %i
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/lean-au-law
+Environment=PATH=%h/.elan/bin:%h/.local/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env python3 -m tools.run_schedule_followon --worker %i
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target

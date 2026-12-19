@@ -1,0 +1,19 @@
+{
+  "pc-strata": {
+    "after_unit": "lean-au-law-privacy-schedule1-v2-pc.service",
+    "after_checkpoint": "reports/privacy_schedule_1_strata_v2_campaign.jsonl",
+    "worker": {"backend": "strata", "api_base": "http://127.0.0.1:18382/v1", "model": "qwen3.8-flash-next-gyro-gyro-s"},
+    "jobs": [
+      {"source": "fair-work-act-2009", "version": "C2026C00355", "schedule": "2", "segmentation": "epub-clause-v2", "output": "reports/fair_work_schedule_2_strata_v2.jsonl"},
+      {"source": "social-security-administration-act-1999", "version": "C2026C00442", "schedule": "1", "segmentation": "epub-clause-v2", "output": "reports/ss_admin_schedule_1_strata_v2.jsonl"}
+    ]
+  },
+  "local-ollama": {
+    "after_unit": "lean-au-law-consumer-schedule2-continue.service",
+    "after_checkpoint": "reports/consumer_schedule_2_local_campaign.jsonl",
+    "worker": {"backend": "ollama", "model": "qwen3:8b"},
+    "jobs": [
+      {"source": "social-security-administration-act-1999", "version": "C2026C00442", "schedule": "5", "segmentation": "epub-clause-v2", "output": "reports/ss_admin_schedule_5_local_v2.jsonl"}
+    ]
+  }
+}

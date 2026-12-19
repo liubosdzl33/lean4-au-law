@@ -474,3 +474,29 @@ python3 -m tools.summarize_completion_estimate \
   --current reports/segment_campaign_snapshot_20261220_1011_aedt.json \
   --output reports/completion_estimate_20261220_1011_aedt.json --check
 ```
+
+## Follow-on schedule workers
+
+The [follow-on queue](../data/schedule_followon_jobs.json) assigns additional
+pinned schedules to the PC and local Ollama after their current schedule
+campaigns finish. The [runner](../tools/run_schedule_followon.py) resumes and
+checks the predecessor, retries failed segments once, and validates each
+checkpoint with Lean before moving to the next job. Remaining failed segments
+and all successful proposals still require review.
+
+The [user service](../ops/systemd/lean-au-law-followon@.service) can be installed
+from the repository root with
+
+```sh
+mkdir -p "$HOME/.config/systemd/user"
+install -m 644 ops/systemd/lean-au-law-followon@.service "$HOME/.config/systemd/user/"
+systemctl --user daemon-reload
+systemctl --user enable --now lean-au-law-followon@pc-strata.service
+systemctl --user enable --now lean-au-law-followon@local-ollama.service
+```
+
+The service restarts on failure and resumes checkpointed work. The PC needs
+the configured private GPU tunnel. Inspect logs with
+`journalctl --user -u lean-au-law-followon@pc-strata.service`.
+The assignments are checked for overlap with the Mac and current schedule
+reservations. The queue covers the listed schedules only.

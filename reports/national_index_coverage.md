@@ -2,11 +2,11 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-61 indexed versions and 97 supplementary Lean files.
+62 indexed versions and 97 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
-| Commonwealth | 45 | historical: 1, no model: 1, selected model: 14, source-linked: 25, structure only: 3, version-bridged: 1 |
+| Commonwealth | 46 | historical: 1, no model: 1, selected model: 15, source-linked: 25, structure only: 3, version-bridged: 1 |
 | Australian Capital Territory | 0 | No indexed versions |
 | New South Wales | 1 | provisional: 1 |
 | Northern Territory | 1 | selected model: 1 |
@@ -18,7 +18,7 @@ Counts describe indexed versions and recorded status labels only. Selected model
 
 ## Federal snapshot comparison
 
-The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 33 of 45 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
+The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 34 of 46 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
 
 This comparison uses version IDs only. The snapshot includes instruments beyond Acts and does not contain law text or establish formalisation coverage.
 
@@ -44,6 +44,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Commonwealth of Australia Constitution Act](https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub) | Commonwealth | C2013Q00005 | source-linked | 2 |
 | [Competition and Consumer Act 2010](https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub) | Commonwealth | C2026C00486 | source-linked | 34 |
 | [Competition and Consumer Regulations 2010](https://www.legislation.gov.au/F1996B01420/2026-12-05/2026-12-05/text/original/epub) | Commonwealth | F2026C01330 | source-linked | 0 |
+| [Copyright Act 1968](https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub) | Commonwealth | C2026C00138 | selected model | 0 |
 | [Corporations Act 2001](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub) | Commonwealth | C2026C00545 | source-linked | 4 |
 | [Corporations Act 2001](https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub) | Commonwealth | C2026C00553 | version-bridged | 5 |
 | [Corporations Regulations 2001](https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub) | Commonwealth | F2026C00854 | source-linked | 0 |

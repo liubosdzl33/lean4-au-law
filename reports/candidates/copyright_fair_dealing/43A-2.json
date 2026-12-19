@@ -1,0 +1,87 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:34:10.669663+00:00",
+  "source": {
+    "key": "copyright-act-1968",
+    "title": "Copyright Act 1968",
+    "version_id": "C2026C00138",
+    "url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+    "sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0"
+  },
+  "provision": "43A",
+  "provision_key": "v3:3f8f43d5a5e60aa54a0f806e7b6b09f449578c1e3739fdedefe4844573d3dec0",
+  "locator": "Part III — Copyright in original literary, dramatic, musical and artistic works / Division 3 — Acts not constituting infringements of copyright in works / section 43A Temporary reproductions made in the course of communication",
+  "extractor_version": 5,
+  "provision_sha256": "18553b77a7d0d28528034a3fd9271d31a530183d660a9a04962de2e155d938a8",
+  "focus": "2",
+  "focus_span": {
+    "start": 272,
+    "end": 525,
+    "sha256": "18eeb22c4f2e20ce15c55e2a3df5e82b4d72946c9323994ca67598d3419017f0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assume a temporary reproduction in the technical process of making a communication. When does subsection (2) exclude subsection (1)?",
+  "usage": {
+    "elapsed_ms": 1212.22,
+    "prompt_sha256": "1389c755b3dff8d5bf48787ecd0540cd033adf1a18a7394f07eec663a4a5e2f3",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 393,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 104,
+    "load_duration_ns": 127139803,
+    "input_vocabulary": [
+      "communication_infringes"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1212.22,
+        "prompt_sha256": "1389c755b3dff8d5bf48787ecd0540cd033adf1a18a7394f07eec663a4a5e2f3",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 393,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 104,
+        "load_duration_ns": 127139803,
+        "input_vocabulary": [
+          "communication_infringes"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "communication_infringes",
+    "meaning": "the making of the communication is an infringement of copyright",
+    "inputs": [
+      "communication_infringes"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "communication_infringes",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the gate does not model the conditions of subsection (1), nor the definition of temporary reproduction or technical process"
+    ]
+  },
+  "formula": {
+    "var": "communication_infringes"
+  },
+  "evidence_span": {
+    "start": 272,
+    "end": 525,
+    "sha256": "18eeb22c4f2e20ce15c55e2a3df5e82b4d72946c9323994ca67598d3419017f0"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

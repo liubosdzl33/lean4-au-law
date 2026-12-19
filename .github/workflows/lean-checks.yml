@@ -25,6 +25,7 @@ jobs:
         run: |
           python3 -m tools.cache_pinned_sources --key competition-consumer-act-2010
           python3 -m tools.cache_pinned_sources --key acts-interpretation-act-1901
+          python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/copyright-act-1968-C2026C00138.json --key copyright-act-1968
       - name: Check Corporations Act related-party classification
         run: |
           python3 -m tools.check_corporate_related_party --check --verify-lean
@@ -971,6 +972,14 @@ jobs:
           python3 -m tools.check_fair_right_to_disconnect --check --verify-lean
           python3 -m tools.check_fair_disconnect_interactions --check --verify-lean
           for candidate in reports/candidates/right_to_disconnect/*.lean; do lake env lean "$candidate"; done
+      - name: Check federal discovery queue
+        run: python3 -m tools.build_federal_discovery_queue --check
+      - name: Check Copyright Act fair dealing
+        run: |
+          python3 -m tools.verify_copyright_fair_dealing
+          python3 -m tools.check_copyright_fair_dealing --check --verify-lean
+          python3 -m tools.check_copyright_interactions --check --verify-lean
+          for candidate in reports/candidates/copyright_fair_dealing/*.lean; do lake env lean "$candidate"; done
       - name: Check Fair Work guaranteed earnings
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/fw_guarantee_*.json

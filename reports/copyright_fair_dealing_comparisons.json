@@ -1,0 +1,100 @@
+{
+  "model_sha256": "0685f4d202ca32c953cbaa84a1f22719829d13e2e83712c9508e756c1917aa1e",
+  "source_pins_sha256": "460dcf338872dbfe125a38f0c106777f0c9e36368568a08d5bf1068c75d237d8",
+  "usage": {
+    "attempts": 8,
+    "prompt_tokens": 3275,
+    "generated_tokens": 1157,
+    "model_elapsed_ms": 13693.05
+  },
+  "comparisons": [
+    {
+      "section": "40",
+      "candidate": "reports/candidates/copyright_fair_dealing/40-1.json",
+      "sha256": "5095462508395b7dd2d9c7c9eab6b45b5c05b34f492e9d2aaa6c65323f0eed97",
+      "status": "unreviewed",
+      "assumptions": "Assume a covered work under section 40(1).",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "41",
+      "candidate": "reports/candidates/copyright_fair_dealing/41.json",
+      "sha256": "1a350f2b297f70e5662dad94e184cf95518f8b6d15a0051cb8ace11c61e11ea8",
+      "status": "unreviewed",
+      "assumptions": "Assume a covered work.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "41A",
+      "candidate": "reports/candidates/copyright_fair_dealing/41A.json",
+      "sha256": "0b8e590e4a7067b6adae1d76f017b57f49e6f6eb33e8b442e3c5e5b47cf09d50",
+      "status": "unreviewed",
+      "assumptions": "Assume a covered work.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "42",
+      "candidate": "reports/candidates/copyright_fair_dealing/42-2.json",
+      "sha256": "f8bbd35e0b4d117d1e2030a3d02fc45a95cd917960f4a28680eaa6380eb13ea7",
+      "status": "unreviewed",
+      "assumptions": "Assume fair dealing and news communication or film. Compare the exclusion only.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "43",
+      "candidate": "reports/candidates/copyright_fair_dealing/43-1.json",
+      "sha256": "5189b960417229d4e640adc4b18c63c6d061428c8443fc58d484968e9e66d537",
+      "status": "unreviewed",
+      "assumptions": "Assume a covered work. Either judicial proceeding or its report suffices.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "judicial": false,
+            "report": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "judicial": true,
+            "report": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "43A",
+      "candidate": "reports/candidates/copyright_fair_dealing/43A-2.json",
+      "sha256": "3cb6c79327c1947f8d923435c95412ea4eef44b686333730c8a885bb903e7ba0",
+      "status": "unreviewed",
+      "assumptions": "Assume temporary reproduction in making a communication. Compare the exclusion.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "43B",
+      "candidate": "reports/candidates/copyright_fair_dealing/43B-3.json",
+      "sha256": "c0e05488512be49a4ddcd2c91dd73e49c8f8e6a4fa21cbd4a9e86966bbdcd29f",
+      "status": "unreviewed",
+      "assumptions": "Assume all other conditions. Compare exclusion of subsequent use outside the original process.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ],
+  "limits": "Restricted hypothetical findings. Drafts remain unreviewed."
+}

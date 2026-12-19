@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:33:33.249449+00:00",
+  "source": {
+    "key": "copyright-act-1968",
+    "title": "Copyright Act 1968",
+    "version_id": "C2026C00138",
+    "url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+    "sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0"
+  },
+  "provision": "40",
+  "provision_key": "v3:975b4742af611f1b9f85b98e7030afa4d652cc82f754da5ae4c3528be5ab13b7",
+  "locator": "Part III — Copyright in original literary, dramatic, musical and artistic works / Division 3 — Acts not constituting infringements of copyright in works / section 40 Fair dealing for purpose of research or study",
+  "extractor_version": 5,
+  "provision_sha256": "be5fee7cd56b4938eedb7cbf4d552a33cf83b6f0b6872099458ee45dcbcc1f19",
+  "focus": "1",
+  "focus_span": {
+    "start": 49,
+    "end": 287,
+    "sha256": "bf22ee71a97cb826e9866571d2a4dc50bc052b24f9be59622077cf092f7cf921"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assume a covered work. When does fair dealing for research or study not infringe?",
+  "usage": {
+    "elapsed_ms": 1858.77,
+    "prompt_sha256": "cd3d359f77095a406142dbfa7e08c6af0731309cad27f6530b9843fbd2ee591a",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 382,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 163,
+    "load_duration_ns": 132542866,
+    "input_vocabulary": [
+      "fair_dealing",
+      "research_or_study"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1858.77,
+        "prompt_sha256": "cd3d359f77095a406142dbfa7e08c6af0731309cad27f6530b9843fbd2ee591a",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 163,
+        "load_duration_ns": 132542866,
+        "input_vocabulary": [
+          "fair_dealing",
+          "research_or_study"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_dealing",
+    "meaning": "true means the use is for the purpose of research or study and does not infringe copyright",
+    "inputs": [
+      "research_or_study",
+      "fair_dealing"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "research_or_study",
+          "value": true
+        },
+        {
+          "input": "fair_dealing",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the use must be for the purpose of research or study",
+      "the use must not infringe copyright",
+      "the work must be a literary, dramatic, musical or artistic work, or an adaptation of a literary, dramatic or musical work"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "research_or_study"
+      },
+      {
+        "var": "fair_dealing"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 49,
+    "end": 286,
+    "sha256": "f4486e4ffce43cfda3a20302a646c6f60c45b65f75290fb6a14ba8b53d1ecb74"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

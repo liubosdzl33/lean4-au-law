@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "index_sha256": "d373d0fc72a5a64e1eef06f38fe9eb7f9932db3e4e45048aa6115995eaf7a700",
+  "index_sha256": "218915acbfbb65ecb7d4fcaef3ab0bbd5f33b54f80aebf9b9baf080f046785e7",
   "supplementary_sha256": "04ba8bc68ad6990c95c9105f403b3635dc9d9f8af8d27958cb323616e6e66a30",
-  "indexed_versions": 61,
+  "indexed_versions": 62,
   "supplementary_models": 97,
   "jurisdictions": [
     {
       "name": "Commonwealth",
-      "indexed_versions": 45,
+      "indexed_versions": 46,
       "stages": {
         "historical": 1,
         "no model": 1,
-        "selected model": 14,
+        "selected model": 15,
         "source-linked": 25,
         "structure only": 3,
         "version-bridged": 1
@@ -236,6 +236,17 @@
       "official_url": "https://www.legislation.gov.au/F1996B01420/2026-12-05/2026-12-05/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCompetitionAndConsumerRegulations2010.lean",
+      "supplementary_models": 0
+    },
+    {
+      "key": "copyright-act-1968",
+      "version": "C2026C00138",
+      "title": "Copyright Act 1968",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+      "manifest": "data/campaign_manifests/copyright-act-1968-C2026C00138.json",
+      "model_path": "LeanAuLaw/Commonwealth/CopyrightFairDealing.lean",
       "supplementary_models": 0
     },
     {
@@ -748,8 +759,8 @@
   "federal_metadata": {
     "snapshot_date": "2026-12-17",
     "inventory_records": 51724,
-    "indexed_versions": 45,
-    "exact_register_id_matches": 33,
+    "indexed_versions": 46,
+    "exact_register_id_matches": 34,
     "versions": [
       {
         "key": "a-new-tax-system-family-assistance-administration-act-1999",
@@ -825,6 +836,11 @@
         "key": "competition-and-consumer-regulations-2010",
         "version": "F2026C01330",
         "title_id": "F1996B01420"
+      },
+      {
+        "key": "copyright-act-1968",
+        "version": "C2026C00138",
+        "title_id": "C1968A00063"
       },
       {
         "key": "corporations-act-2001",

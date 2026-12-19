@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-19",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-19. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "copyright-act-1968",
+      "title": "Copyright Act 1968",
+      "series_id": "C1968A00063",
+      "version_id": "C2026C00138",
+      "version_date": "2026-04-02",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+      "sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0"
+    }
+  ],
+  "purpose": "One current in-force Commonwealth law pinned for gradual local extraction and proposal; not legal interpretation or verified Lean."
+}

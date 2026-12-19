@@ -13,8 +13,10 @@ from tools.source_files import fetch_or_load_source
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--key", action="append", required=True, help="Reviewed manifest source key")
+    parser.add_argument("--manifest", type=Path, default=ROOT / "data/manifest_reviewed_rules.json",
+                        help="Pinned source manifest")
     args = parser.parse_args()
-    manifest = json.loads((ROOT / "data/manifest_reviewed_rules.json").read_text())
+    manifest = json.loads(args.manifest.read_text())
     sources = {source["key"]: source for source in manifest["sources"]}
     unknown = set(args.key) - sources.keys()
     if unknown:

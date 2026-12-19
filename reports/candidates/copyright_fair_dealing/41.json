@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:33:40.064818+00:00",
+  "source": {
+    "key": "copyright-act-1968",
+    "title": "Copyright Act 1968",
+    "version_id": "C2026C00138",
+    "url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+    "sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0"
+  },
+  "provision": "41",
+  "provision_key": "v3:e9920a519afd9e3ec68b2b8e7499be60a74fd3492c13ccfe9fbe239ba8e68eae",
+  "locator": "Part III — Copyright in original literary, dramatic, musical and artistic works / Division 3 — Acts not constituting infringements of copyright in works / section 41 Fair dealing for purpose of criticism or review",
+  "extractor_version": 5,
+  "provision_sha256": "c1ec78bc8e47c987ecb05e1afa9e43f313bfa604cf37083f93e4c979ab4d406e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 390,
+    "sha256": "c1ec78bc8e47c987ecb05e1afa9e43f313bfa604cf37083f93e4c979ab4d406e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assume a covered work. When does the criticism or review exception apply?",
+  "usage": {
+    "elapsed_ms": 1829.12,
+    "prompt_sha256": "342371177ea2b4e0d669f213c9bc7ccf5a90696617c917a3fc7f96a0b9d6e80b",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 418,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 167,
+    "load_duration_ns": 130113079,
+    "input_vocabulary": [
+      "fair_dealing",
+      "criticism_or_review",
+      "sufficient_acknowledgement"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1829.12,
+        "prompt_sha256": "342371177ea2b4e0d669f213c9bc7ccf5a90696617c917a3fc7f96a0b9d6e80b",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 418,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 167,
+        "load_duration_ns": 130113079,
+        "input_vocabulary": [
+          "fair_dealing",
+          "criticism_or_review",
+          "sufficient_acknowledgement"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "criticism_or_review",
+    "meaning": "true means the use is for the purpose of criticism or review of the work or another work",
+    "inputs": [
+      "fair_dealing",
+      "sufficient_acknowledgement",
+      "criticism_or_review"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fair_dealing",
+          "value": true
+        },
+        {
+          "input": "sufficient_acknowledgement",
+          "value": true
+        },
+        {
+          "input": "criticism_or_review",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the purpose must be for criticism or review",
+      "the use must be fair dealing",
+      "the work must be acknowledged sufficiently"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "fair_dealing"
+      },
+      {
+        "var": "sufficient_acknowledgement"
+      },
+      {
+        "var": "criticism_or_review"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 51,
+    "end": 390,
+    "sha256": "f819369833b68c15f3fc6ed96eec52a1e6c4333cce9586deeca271ce99b770a8"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

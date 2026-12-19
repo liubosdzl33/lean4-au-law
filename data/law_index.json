@@ -195,6 +195,18 @@
     "manifest": "data/manifest_reviewed_rules.json"
   },
   {
+    "key": "copyright-act-1968",
+    "title": "Copyright Act 1968",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00138",
+    "date": "2026-04-02",
+    "official_url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/CopyrightFairDealing.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/copyright-act-1968-C2026C00138.json"
+  },
+  {
     "key": "corporations-act-2001",
     "title": "Corporations Act 2001",
     "jurisdiction": "Commonwealth",

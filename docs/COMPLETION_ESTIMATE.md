@@ -1510,3 +1510,22 @@ measures about 337 first-pass segments per hour. The remaining first pass
 projects to about 14.2 hours, or 13:34 AEDT on 20 December, if processing
 continues uninterrupted. Legal review, retries, Lean integration and new
 sources remain outside this estimate.
+
+## 19 December, 23:38 AEDT update
+
+The [checkpoint](../reports/segment_campaign_estimate_20261219_233722_aedt.json)
+records 34,553 unreviewed drafts, 3,932 failed segments and 5,320 pending
+segments across 43,805 segments in 45 pinned Commonwealth source versions.
+The [comparison](../reports/completion_estimate_20261219_233722_aedt.json)
+measures about 336 first-pass segments per hour across the baseline cohort.
+At that rate, the pending first pass would take about 15.8 hours, reaching
+approximately 15:28 AEDT on 20 December with uninterrupted processing.
+Newly added sources contribute to the pending count, while their progress is
+excluded from the measured rate.
+
+This projection excludes retries, legal review, Lean integration and future
+sources. It does not predict completion of all Australian law. The federal
+discovery queue contains 51,740 current in-force metadata records and is
+largely unindexed. The two MacBooks have no measured throughput and are not
+included. The [remote worker guide](REMOTE_WORKERS.md#two-macbooks) explains
+how to configure separate idle-gated workers.

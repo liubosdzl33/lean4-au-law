@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:34:15.993380+00:00",
+  "source": {
+    "key": "copyright-act-1968",
+    "title": "Copyright Act 1968",
+    "version_id": "C2026C00138",
+    "url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+    "sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0"
+  },
+  "provision": "43B",
+  "provision_key": "v3:7e5b5c3c223f72d2b70c0fcd06e14b72ffa681b734c2800f24b02a79f106eb34",
+  "locator": "Part III — Copyright in original literary, dramatic, musical and artistic works / Division 3 — Acts not constituting infringements of copyright in works / section 43B Temporary reproductions of works as part of a technical process of use",
+  "extractor_version": 5,
+  "provision_sha256": "d75dfe11100beaa1eb1c273aff306280f575c8751ece49fdc1f0c3d2a521da9d",
+  "focus": "3",
+  "focus_span": {
+    "start": 843,
+    "end": 1028,
+    "sha256": "e28412a31bbfbd1b40654495e310312dd4e52f81b18305a3a9c2939b26313298"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection (1) not apply to a subsequent use under subsection (3)?",
+  "usage": {
+    "elapsed_ms": 1680.64,
+    "prompt_sha256": "98ce168d806282866981f3125f24ed008992ad86cb2d0e2d84c5f43abab71f57",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 380,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 137,
+    "load_duration_ns": 136343384,
+    "input_vocabulary": [
+      "subsequent_use",
+      "outside_technical_process"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1680.64,
+        "prompt_sha256": "98ce168d806282866981f3125f24ed008992ad86cb2d0e2d84c5f43abab71f57",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 380,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 137,
+        "load_duration_ns": 136343384,
+        "input_vocabulary": [
+          "subsequent_use",
+          "outside_technical_process"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate",
+    "meaning": "true means subsection (1) does not apply to a subsequent use under subsection (3)",
+    "inputs": [
+      "subsequent_use",
+      "outside_technical_process"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "subsequent_use",
+          "value": true
+        },
+        {
+          "input": "outside_technical_process",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the nature of the technical process is not modeled",
+      "the definition of 'temporary reproduction' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "subsequent_use"
+      },
+      {
+        "var": "outside_technical_process"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 843,
+    "end": 1028,
+    "sha256": "e28412a31bbfbd1b40654495e310312dd4e52f81b18305a3a9c2939b26313298"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

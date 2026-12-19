@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:33:57.008843+00:00",
+  "source": {
+    "key": "copyright-act-1968",
+    "title": "Copyright Act 1968",
+    "version_id": "C2026C00138",
+    "url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+    "sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0"
+  },
+  "provision": "42",
+  "provision_key": "v3:e6c9aa003d4589b4517ebd27ecbebc9811add85cd347186cc44e078b7afd8bc2",
+  "locator": "Part III — Copyright in original literary, dramatic, musical and artistic works / Division 3 — Acts not constituting infringements of copyright in works / section 42 Fair dealing for purpose of reporting news",
+  "extractor_version": 5,
+  "provision_sha256": "2943e815c93a183c38289960d76d7088f067170e006f3b4827e95b3be9c91760",
+  "focus": "2",
+  "focus_span": {
+    "start": 560,
+    "end": 823,
+    "sha256": "97688a52add66f3409aa58eb1104d6588a3537fad4b60bded0e562c3ff31490f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assume musical work played in news by communication or film. When is the playing not fair dealing under this subsection?",
+  "usage": {
+    "elapsed_ms": 1417.53,
+    "prompt_sha256": "fd23989cacbc449b29a15021711708077e095e87b7767ded7758ce05924bf5a8",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 537,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 107,
+    "load_duration_ns": 127131853,
+    "input_vocabulary": [
+      "music_not_part_of_news"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1824.65,
+        "prompt_sha256": "54da3244e14da8be25f635044c1010b96def480eec7fce503c32d09c559e634f",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 391,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 139,
+        "load_duration_ns": 127124322,
+        "input_vocabulary": [
+          "music_not_part_of_news"
+        ]
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1417.53,
+        "prompt_sha256": "fd23989cacbc449b29a15021711708077e095e87b7767ded7758ce05924bf5a8",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 537,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 107,
+        "load_duration_ns": 127131853,
+        "input_vocabulary": [
+          "music_not_part_of_news"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "music_not_part_of_news",
+    "meaning": "the playing of the work does not form part of the news being reported",
+    "inputs": [
+      "music_not_part_of_news"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "music_not_part_of_news",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the subsection does not address other factors such as the purpose, nature, and amount of use",
+      "the subsection does not specify the threshold for what constitutes 'news'"
+    ]
+  },
+  "formula": {
+    "var": "music_not_part_of_news"
+  },
+  "evidence_span": {
+    "start": 560,
+    "end": 823,
+    "sha256": "97688a52add66f3409aa58eb1104d6588a3537fad4b60bded0e562c3ff31490f"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

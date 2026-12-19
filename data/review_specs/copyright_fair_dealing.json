@@ -1,0 +1,39 @@
+{
+  "manifest": "data/campaign_manifests/copyright-act-1968-C2026C00138.json",
+  "source_key": "copyright-act-1968",
+  "version_id": "C2026C00138",
+  "source_sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0",
+  "model_path": "LeanAuLaw/Commonwealth/CopyrightFairDealing.lean",
+  "extractor_version": 5,
+  "provisions": {
+    "40": {
+      "provision_key": "v3:975b4742af611f1b9f85b98e7030afa4d652cc82f754da5ae4c3528be5ab13b7",
+      "text_sha256": "be5fee7cd56b4938eedb7cbf4d552a33cf83b6f0b6872099458ee45dcbcc1f19"
+    },
+    "41": {
+      "provision_key": "v3:e9920a519afd9e3ec68b2b8e7499be60a74fd3492c13ccfe9fbe239ba8e68eae",
+      "text_sha256": "c1ec78bc8e47c987ecb05e1afa9e43f313bfa604cf37083f93e4c979ab4d406e"
+    },
+    "41A": {
+      "provision_key": "v3:bd0236540a21b4d5aea138407515f0715546f80ed79bad4b8538920821de5f90",
+      "text_sha256": "40ce6255d8269e892bd0ee4e934407aa08f69198d9e33d15d78d8a81dcb68090"
+    },
+    "42": {
+      "provision_key": "v3:e6c9aa003d4589b4517ebd27ecbebc9811add85cd347186cc44e078b7afd8bc2",
+      "text_sha256": "2943e815c93a183c38289960d76d7088f067170e006f3b4827e95b3be9c91760"
+    },
+    "43": {
+      "provision_key": "v3:354b0bc573f551f56f6b42360211aa5f9d5b9bc2536f70d22cc72b50262492d7",
+      "text_sha256": "c65babc4cd90e2e30e96799ee55c34034cdda39d8143efb73419bf6397f5d677"
+    },
+    "43A": {
+      "provision_key": "v3:3f8f43d5a5e60aa54a0f806e7b6b09f449578c1e3739fdedefe4844573d3dec0",
+      "text_sha256": "18553b77a7d0d28528034a3fd9271d31a530183d660a9a04962de2e155d938a8"
+    },
+    "43B": {
+      "provision_key": "v3:7e5b5c3c223f72d2b70c0fcd06e14b72ffa681b734c2800f24b02a79f106eb34",
+      "text_sha256": "d75dfe11100beaa1eb1c273aff306280f575c8751ece49fdc1f0c3d2a521da9d"
+    }
+  },
+  "scope": "Selected fair dealing and technical reproduction exceptions."
+}

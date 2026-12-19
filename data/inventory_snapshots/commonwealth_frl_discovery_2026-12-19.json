@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "publisher": "Office of Parliamentary Counsel, Commonwealth of Australia",
+  "registry_url": "https://www.legislation.gov.au/",
+  "api_query_url": "https://api.prod.legislation.gov.au/v1/Versions",
+  "query": "isCurrent eq true and status eq 'InForce'",
+  "snapshot_date_melbourne": "2026-12-19",
+  "snapshot_sha256": "62592c73e73c5994d2cb634db70f167825f4ef1cb58711fb3143c7c8b1c15cea",
+  "fields": [
+    "titleId",
+    "registerId",
+    "start",
+    "end",
+    "isLatest"
+  ],
+  "records": 51740,
+  "projection_sha256": "68276e94f28957c9b797c9639bc15349fc1e7985c3cae81cd7cafcf34cfff210",
+  "license": "CC BY 4.0 except the Commonwealth Coat of Arms and identified third-party content",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Version metadata sourced from the Federal Register of Legislation. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+}

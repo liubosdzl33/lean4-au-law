@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "snapshot_date_melbourne": "2026-12-19",
+  "snapshot_sha256": "62592c73e73c5994d2cb634db70f167825f4ef1cb58711fb3143c7c8b1c15cea",
+  "projection_sha256": "68276e94f28957c9b797c9639bc15349fc1e7985c3cae81cd7cafcf34cfff210",
+  "title_catalogue_date": "2026-12-14",
+  "title_catalogue_sha256": "82be3199f125af047dc5d002d152ae78ecb331ed6f64de943f4398235fabb343",
+  "index_sha256": "218915acbfbb65ecb7d4fcaef3ab0bbd5f33b54f80aebf9b9baf080f046785e7",
+  "records": 51740,
+  "stages": {
+    "indexed_exact": 38,
+    "missing_registered_version": 260,
+    "not_indexed": 51442
+  },
+  "id_classes": {
+    "A": 4802,
+    "B": 7916,
+    "G": 18769,
+    "L": 16283,
+    "N": 3598,
+    "Q": 372
+  },
+  "act_id_stages": {
+    "indexed_exact": 33,
+    "missing_registered_version": 141,
+    "not_indexed": 4628
+  },
+  "act_principal_flags_from_older_catalogue": {
+    "False": 3535,
+    "None": 3,
+    "True": 1264
+  },
+  "principal_act_stages_using_older_catalogue": {
+    "indexed_exact": 32,
+    "missing_registered_version": 17,
+    "not_indexed": 1215
+  },
+  "indexed_versions_without_exact_current_match": [
+    {
+      "title_id": "C1901A00002",
+      "indexed_version": "C2008C00640",
+      "current_registered_version": "C2026C00117",
+      "title_in_snapshot": true
+    },
+    {
+      "title_id": "C2004A00485",
+      "indexed_version": "C2026C00369",
+      "current_registered_version": null,
+      "title_in_snapshot": true
+    },
+    {
+      "title_id": "C2004A00818",
+      "indexed_version": "C2026C00545",
+      "current_registered_version": "C2026C00553",
+      "title_in_snapshot": true
+    },
+    {
+      "title_id": "C2004A04121",
+      "indexed_version": "C2026C00519",
+      "current_registered_version": null,
+      "title_in_snapshot": true
+    },
+    {
+      "title_id": "C2004A04868",
+      "indexed_version": "C2026C00538",
+      "current_registered_version": "C2026C00550",
+      "title_in_snapshot": true
+    },
+    {
+      "title_id": "C2004A05138",
+      "indexed_version": "C2026C00471",
+      "current_registered_version": "C2026C00558",
+      "title_in_snapshot": true
+    },
+    {
+      "title_id": "F1996B03551",
+      "indexed_version": "F2026C01289",
+      "current_registered_version": null,
+      "title_in_snapshot": true
+    },
+    {
+      "title_id": "F2001B00274",
+      "indexed_version": "F2026C00854",
+      "current_registered_version": null,
+      "title_in_snapshot": true
+    }
+  ],
+  "limits": "Register metadata only. ID classes are identifier suffixes, not legal classifications. Indexed exact means an index entry exists, not complete formalisation. Names and principal flags come from the older Act catalogue where available."
+}

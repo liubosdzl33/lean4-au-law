@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:33:48.808862+00:00",
+  "source": {
+    "key": "copyright-act-1968",
+    "title": "Copyright Act 1968",
+    "version_id": "C2026C00138",
+    "url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+    "sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0"
+  },
+  "provision": "41A",
+  "provision_key": "v3:bd0236540a21b4d5aea138407515f0715546f80ed79bad4b8538920821de5f90",
+  "locator": "Part III — Copyright in original literary, dramatic, musical and artistic works / Division 3 — Acts not constituting infringements of copyright in works / section 41A Fair dealing for purpose of parody or satire",
+  "extractor_version": 5,
+  "provision_sha256": "40ce6255d8269e892bd0ee4e934407aa08f69198d9e33d15d78d8a81dcb68090",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 290,
+    "sha256": "40ce6255d8269e892bd0ee4e934407aa08f69198d9e33d15d78d8a81dcb68090"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assume a covered work. When does the parody or satire exception apply?",
+  "usage": {
+    "elapsed_ms": 2158.58,
+    "prompt_sha256": "9a9a380c2abef77ac93862f87a2778f9bb20755d2c043369645157118ea4797f",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 398,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 130322131,
+    "input_vocabulary": [
+      "fair_dealing",
+      "parody_or_satire"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2158.58,
+        "prompt_sha256": "9a9a380c2abef77ac93862f87a2778f9bb20755d2c043369645157118ea4797f",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 398,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 130322131,
+        "input_vocabulary": [
+          "fair_dealing",
+          "parody_or_satire"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "parody_or_satire",
+    "meaning": "true means the use is for the purpose of parody or satire as defined in the Copyright Act 1968",
+    "inputs": [
+      "fair_dealing",
+      "parody_or_satire"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fair_dealing",
+          "value": true
+        },
+        {
+          "input": "parody_or_satire",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the use must not be for commercial purposes",
+      "the use must not be for the purpose of circumventing a copyright owner's control over the work",
+      "the use must not be for the purpose of replacing the original work in the market"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "fair_dealing"
+      },
+      {
+        "var": "parody_or_satire"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 49,
+    "end": 290,
+    "sha256": "2dcd224a4b1045762379525ff1942a6843b7f84df5bad184fb1bd837ee7b21d1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

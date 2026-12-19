@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:34:04.740402+00:00",
+  "source": {
+    "key": "copyright-act-1968",
+    "title": "Copyright Act 1968",
+    "version_id": "C2026C00138",
+    "url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
+    "sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0"
+  },
+  "provision": "43",
+  "provision_key": "v3:354b0bc573f551f56f6b42360211aa5f9d5b9bc2536f70d22cc72b50262492d7",
+  "locator": "Part III — Copyright in original literary, dramatic, musical and artistic works / Division 3 — Acts not constituting infringements of copyright in works / section 43 Reproduction for purpose of judicial proceedings or professional advice",
+  "extractor_version": 5,
+  "provision_sha256": "c65babc4cd90e2e30e96799ee55c34034cdda39d8143efb73419bf6397f5d677",
+  "focus": "1",
+  "focus_span": {
+    "start": 75,
+    "end": 260,
+    "sha256": "ce562870530b14521fb99188fdd6861a25503f0f621542f14f03e05464ca705a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assume a covered work. When does subsection 43(1) exclude infringement?",
+  "usage": {
+    "elapsed_ms": 1711.54,
+    "prompt_sha256": "b78a099c33e9783a7e7e37bab9ec887edd2a68a797fcbf7d87e42d85e6dce6e1",
+    "prompt_variant": "boolean-exact-inputs-v1",
+    "prompt_tokens": 376,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 156,
+    "load_duration_ns": 131500989,
+    "input_vocabulary": [
+      "judicial_proceeding",
+      "report_of_proceeding"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1711.54,
+        "prompt_sha256": "b78a099c33e9783a7e7e37bab9ec887edd2a68a797fcbf7d87e42d85e6dce6e1",
+        "prompt_variant": "boolean-exact-inputs-v1",
+        "prompt_tokens": 376,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 156,
+        "load_duration_ns": 131500989,
+        "input_vocabulary": [
+          "judicial_proceeding",
+          "report_of_proceeding"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exclusion_for_judicial_proceeding",
+    "meaning": "true means the act is done for the purposes of a judicial proceeding",
+    "inputs": [
+      "judicial_proceeding",
+      "report_of_proceeding"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "judicial_proceeding",
+          "value": true
+        },
+        {
+          "input": "report_of_proceeding",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the work",
+      "does not model the type of reproduction",
+      "does not model the intent beyond 'purposes of'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "judicial_proceeding"
+      },
+      {
+        "var": "report_of_proceeding"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 75,
+    "end": 259,
+    "sha256": "854abde2bc0f21950ac3ca5fa3d820e604a5b2031e101ee61f9e5a1b687e7009"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

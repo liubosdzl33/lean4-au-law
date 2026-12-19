@@ -1,0 +1,71 @@
+{
+  "model_sha256": "0685f4d202ca32c953cbaa84a1f22719829d13e2e83712c9508e756c1917aa1e",
+  "source_pins_sha256": "460dcf338872dbfe125a38f0c106777f0c9e36368568a08d5bf1068c75d237d8",
+  "scenarios": [
+    {
+      "scenario": "criticism_and_parody",
+      "assignments": 16,
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "fair": true,
+          "criticism": true,
+          "parody": true,
+          "ack": true
+        }
+      ],
+      "interpretation": "Both exceptions can apply; acknowledgement is required for criticism."
+    },
+    {
+      "scenario": "research_and_prior_copy",
+      "assignments": 16,
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "purpose": true,
+          "portion": true,
+          "bar": false,
+          "fair": true
+        }
+      ],
+      "interpretation": "The prior-copy bar to deeming does not decide general fairness."
+    },
+    {
+      "scenario": "news_and_unrelated_music",
+      "assignments": 32,
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Playing unrelated music in a news communication is excluded."
+    },
+    {
+      "scenario": "judicial_and_advice",
+      "assignments": 16,
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "proceeding": true,
+          "fair": true,
+          "advice": true,
+          "professional": true
+        }
+      ],
+      "interpretation": "Judicial purpose and professional advice can coexist."
+    },
+    {
+      "scenario": "making_and_receiving",
+      "assignments": 8,
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Section 43A(2) excludes making where the communication infringes."
+    },
+    {
+      "scenario": "technical_use_and_source",
+      "assignments": 128,
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Compare a claim covering making and subsequent use. Later refers to use outside the original process."
+    }
+  ],
+  "numeric_boundary_cases": 8,
+  "limits": "Hypothetical supplied findings. Overlap alone does not establish a legal conflict."
+}

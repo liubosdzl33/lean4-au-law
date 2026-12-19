@@ -779,6 +779,7 @@ try {
   await page.locator('.source-tabs').getByRole('link', { name: /South Australian profession references/ }).click();
   await page.locator('.reader-filebar').getByText(/ProfessionReferences.lean/).waitFor();
   for (const [key, version, definition] of [
+    ['australian-citizenship-act-2007', 'C2026C00236', 'generalRoute'],
     ['a-new-tax-system-family-assistance-act-1999', 'C2026C00559', 'normalEligibility'],
     ['a-new-tax-system-family-assistance-administration-act-1999', 'C2026C00541', 'effectiveClaim'],
   ]) {

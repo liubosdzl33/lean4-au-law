@@ -2,11 +2,11 @@
   "snapshot_sha256": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c",
   "snapshot_date": "2026-12-17",
   "inventory_records": 51724,
-  "campaign_pins": 42,
+  "campaign_pins": 43,
   "status_counts": {
     "date_only_match_unconfirmed": 4,
     "different_version": 7,
-    "registered_version_match": 31
+    "registered_version_match": 32
   },
   "duplicate_series": {
     "C2004A00818": [
@@ -103,6 +103,19 @@
         {
           "register_id": "C2026C00529",
           "start": "2026-11-27T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "australian-citizenship-act-2007",
+      "series_id": "C2007A00020",
+      "pinned_version": "C2026C00236",
+      "pinned_date": "2026-06-04",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00236",
+          "start": "2026-06-04T00:00:00"
         }
       ]
     },

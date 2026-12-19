@@ -2,11 +2,11 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-59 indexed versions and 87 supplementary Lean files.
+60 indexed versions and 87 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
-| Commonwealth | 43 | historical: 1, no model: 1, selected model: 12, source-linked: 25, structure only: 3, version-bridged: 1 |
+| Commonwealth | 44 | historical: 1, no model: 1, selected model: 13, source-linked: 25, structure only: 3, version-bridged: 1 |
 | Australian Capital Territory | 0 | No indexed versions |
 | New South Wales | 1 | provisional: 1 |
 | Northern Territory | 1 | selected model: 1 |
@@ -18,7 +18,7 @@ Counts describe indexed versions and recorded status labels only. Selected model
 
 ## Federal snapshot comparison
 
-The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 31 of 43 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
+The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 32 of 44 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
 
 This comparison uses version IDs only. The snapshot includes instruments beyond Acts and does not contain law text or establish formalisation coverage.
 
@@ -36,6 +36,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub) | Commonwealth | C2026C00117 | source-linked | 3 |
 | [Administrative Decisions (Judicial Review) Act 1977](https://www.legislation.gov.au/C2004A01697/2026-09-29/2026-09-29/text/original/epub) | Commonwealth | C2026C00448 | selected model | 0 |
 | [Administrative Review Tribunal Act 2024](https://www.legislation.gov.au/C2024A00040/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00529 | selected model | 0 |
+| [Australian Citizenship Act 2007](https://www.legislation.gov.au/C2007A00020/2026-06-04/2026-06-04/text/original/epub) | Commonwealth | C2026C00236 | selected model | 0 |
 | [Australian Securities and Investments Commission Act 2001](https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub) | Commonwealth | C2026C00504 | source-linked | 0 |
 | [Banking Act 1959](https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub) | Commonwealth | C2026C00104 | source-linked | 0 |
 | [Biosecurity Act 2015](https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/epub) | Commonwealth | C2026C00403 | structure only | 0 |

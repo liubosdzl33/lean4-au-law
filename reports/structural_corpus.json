@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "95fa2fda10c70b8caed3c178f6cf4cd4f7498c2397ba95bb54670d421bf24260",
+  "manifest_sha256": "8b331b7ca0ed415cb9777dba031a18c1952f5aa8cf6de2d25d366eab0d2e51c6",
   "extractor_version": 5,
   "sources": [
     {
@@ -322,6 +322,17 @@
       "lean_sha256": "af68f7603ce953441b1e45e2cbc8acd78a88cbac5341dee4afbb45defe216b6f"
     },
     {
+      "source_key": "australian-citizenship-act-2007",
+      "version_id": "C2026C00236",
+      "source_sha256": "3898b168c9362a51b8327a3d518de44fd1ab29979959a098af19263eb298f228",
+      "extractor_version": 5,
+      "heading_candidates": 86,
+      "local_label_candidates": 116,
+      "reference_candidates": 243,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAustralianCitizenshipAct2007.lean",
+      "lean_sha256": "3cc0bd5dc60a04a1800cd040038f1a5402e7020391fb6f388e870d696cfc687d"
+    },
+    {
       "source_key": "biosecurity-act-2015",
       "version_id": "C2026C00403",
       "source_sha256": "0ee036a04e471d50f327e0e61f9b645ae79089234a88edec17ca72310db35f0d",
@@ -465,8 +476,8 @@
       "lean_sha256": "ee28f221b31b7177bd1aa89d7319d8c257414bf3321639394bc96ef71531851f"
     }
   ],
-  "heading_candidates": 41568,
-  "local_label_candidates": 27440,
-  "reference_candidates": 98139,
+  "heading_candidates": 41654,
+  "local_label_candidates": 27556,
+  "reference_candidates": 98382,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

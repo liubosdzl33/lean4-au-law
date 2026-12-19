@@ -838,6 +838,12 @@ jobs:
           python3 -m tools.compare_privacy_small_business_drafts --check --verify-lean
           python3 -m tools.refine_privacy_small_business_drafts --check --verify-lean
           lake env lean examples/PrivacySmallBusiness.lean
+      - name: Check Australian citizenship rules
+        run: |
+          python3 -m tools.verify_australian_citizenship_source
+          python3 -m tools.check_australian_citizenship --check --verify-lean
+          python3 -m tools.draft_australian_citizenship --check --verify-lean
+          lake env lean examples/AustralianCitizenship.lean
       - name: Check family tax benefit rules
         run: |
           python3 -m tools.verify_family_tax_benefit_source

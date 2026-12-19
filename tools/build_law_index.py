@@ -36,7 +36,7 @@ def build():
         structural[(row["source_key"], row["version_id"])] = row["lean_module"]
     state_models = read(ROOT / "data/law_index_models.json")
     selected_models = {}
-    for path in ("data/family_tax_benefit_source.json", "data/family_tax_benefit_claims_source.json",
+    for path in ("data/australian_citizenship_source.json", "data/family_tax_benefit_source.json", "data/family_tax_benefit_claims_source.json",
                  "data/electoral_enrolment_source.json", "data/national_health_administration_source.json",
                  "data/administrative_review_tribunal_source.json", "data/ombudsman_complaints_source.json",
                  "data/administrative_judicial_review_source.json",

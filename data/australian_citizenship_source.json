@@ -1,0 +1,30 @@
+{
+  "source_key": "australian-citizenship-act-2007",
+  "version_id": "C2026C00236",
+  "source_sha256": "3898b168c9362a51b8327a3d518de44fd1ab29979959a098af19263eb298f228",
+  "source_url": "https://www.legislation.gov.au/C2007A00020/2026-06-04/2026-06-04/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/AustralianCitizenship.lean",
+  "extractor_version": 5,
+  "sections": {
+    "21": {
+      "provision_key": "v3:4cce237232202ba54d1d258ae871244c57be11e8f646b9e0731a6ecd771d9781",
+      "locator": "Part 2 — Australian citizenship / Division 2 — Acquisition of Australian citizenship by application / Subdivision B — Citizenship by conferral / section 21 Application and eligibility for citizenship",
+      "sha256": "5bdcf82b5291cef0bd4e441ca04b9639d5627539420b5b59d553f84ef5b8e075"
+    },
+    "22": {
+      "provision_key": "v3:a27c85ebccff8b3e343490e0e553c8b1f6d4978d84636c61767c47bb60780e07",
+      "locator": "Part 2 — Australian citizenship / Division 2 — Acquisition of Australian citizenship by application / Subdivision B — Citizenship by conferral / section 22 General residence requirement",
+      "sha256": "d68f5b07ab19e3f6b6e61c1b4f0cca10c7f8a3018cb7183534a9c713c638c248"
+    },
+    "23": {
+      "provision_key": "v3:dd63ca41039bac16297a09263b742ff8be9f786a9aff1a1829467bbeb0732a78",
+      "locator": "Part 2 — Australian citizenship / Division 2 — Acquisition of Australian citizenship by application / Subdivision B — Citizenship by conferral / section 23 Defence service requirement",
+      "sha256": "c6adc59965c91bd293cac2c5ca365972ccfd00febf6be6affd465b3532d0b459"
+    },
+    "24": {
+      "provision_key": "v3:c6ce61d993bcd3f0cf0e50b7aa5ee64e4e3f9e79df0d9ba6e3f75fad73239052",
+      "locator": "Part 2 — Australian citizenship / Division 2 — Acquisition of Australian citizenship by application / Subdivision B — Citizenship by conferral / section 24 Minister’s decision",
+      "sha256": "c88048d9bc492dc6296021b7fd08f008a4a33bd6be3f3925787e98879a002f41"
+    }
+  }
+}

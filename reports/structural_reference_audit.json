@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "95fa2fda10c70b8caed3c178f6cf4cd4f7498c2397ba95bb54670d421bf24260",
+  "manifest_sha256": "8b331b7ca0ed415cb9777dba031a18c1952f5aa8cf6de2d25d366eab0d2e51c6",
   "extractor_version": 5,
   "sources": [
     {
@@ -3914,6 +3914,141 @@
       }
     },
     {
+      "source_key": "australian-citizenship-act-2007",
+      "version_id": "C2026C00236",
+      "source_sha256": "3898b168c9362a51b8327a3d518de44fd1ab29979959a098af19263eb298f228",
+      "counts": {
+        "no_local_label": 12,
+        "one_local_label": 116,
+        "qualified_unresolved": 15,
+        "relative_plural_or_subdivision": 100
+      },
+      "examples": {
+        "no_local_label": [
+          {
+            "origin_key": "v3:b8c3996ea27d1a9ab1e83b88b3ecd71ead9423da4475b1e88d8860ed12a2ee5e",
+            "origin_label": "3",
+            "offset": 3161,
+            "citation": "section 83.4",
+            "label": "83.4",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:f9251be97ccb2c4d498c3fb5ffb764d7e6166ecbfdbc8d00887313e9dda1daed",
+            "origin_label": "8",
+            "offset": 160,
+            "citation": "section 60H",
+            "label": "60h",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:6d3aeb98ec004aaf351ba4e189d4f2bcb72a4ae068e7e8eac82257e0d6e3e5e1",
+            "origin_label": "34",
+            "offset": 515,
+            "citation": "section 137.1",
+            "label": "137.1",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "one_local_label": [
+          {
+            "origin_key": "v3:b8c3996ea27d1a9ab1e83b88b3ecd71ead9423da4475b1e88d8860ed12a2ee5e",
+            "origin_label": "3",
+            "offset": 414,
+            "citation": "section 4",
+            "label": "4",
+            "local_label_matches": [
+              "v3:8ca2641f8fa2cc84f4d57828359945655c8cf2b0ca9917f0461ac00f462f6147"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:b8c3996ea27d1a9ab1e83b88b3ecd71ead9423da4475b1e88d8860ed12a2ee5e",
+            "origin_label": "3",
+            "offset": 1362,
+            "citation": "Section 42",
+            "label": "42",
+            "local_label_matches": [
+              "v3:3284cd334fc03685296cca6c336c47d2f80ceaf027baa9ba89f802270eaa752d"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:b8c3996ea27d1a9ab1e83b88b3ecd71ead9423da4475b1e88d8860ed12a2ee5e",
+            "origin_label": "3",
+            "offset": 3620,
+            "citation": "section 6A",
+            "label": "6a",
+            "local_label_matches": [
+              "v3:95dcd8d399647aaaa3111d8505e301802fa06dd7cd65ce0d90664ed713d1d6da"
+            ],
+            "match_count": 1
+          }
+        ],
+        "qualified_unresolved": [
+          {
+            "origin_key": "v3:b8c3996ea27d1a9ab1e83b88b3ecd71ead9423da4475b1e88d8860ed12a2ee5e",
+            "origin_label": "3",
+            "offset": 80,
+            "citation": "section 35",
+            "label": "35",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:b8c3996ea27d1a9ab1e83b88b3ecd71ead9423da4475b1e88d8860ed12a2ee5e",
+            "origin_label": "3",
+            "offset": 1563,
+            "citation": "section 74",
+            "label": "74",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:b8c3996ea27d1a9ab1e83b88b3ecd71ead9423da4475b1e88d8860ed12a2ee5e",
+            "origin_label": "3",
+            "offset": 5003,
+            "citation": "section 35",
+            "label": "35",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "relative_plural_or_subdivision": [
+          {
+            "origin_key": "v3:a4dd2bf1d5059eadc02c8d4ec58c163ddeb1a5c841822277288ea8c7c169f7b6",
+            "origin_label": "2",
+            "offset": 326,
+            "citation": "Sections 1",
+            "label": "1",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:a4dd2bf1d5059eadc02c8d4ec58c163ddeb1a5c841822277288ea8c7c169f7b6",
+            "origin_label": "2",
+            "offset": 474,
+            "citation": "Sections 2A",
+            "label": "2a",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:1f2bd06626d1f291c8306f8b84eae3b6ad77e163018ea2609492f2c00bdd9f5c",
+            "origin_label": "2A",
+            "offset": 864,
+            "citation": "subsection 4(1)",
+            "label": "4",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ]
+      }
+    },
+    {
       "source_key": "biosecurity-act-2015",
       "version_id": "C2026C00403",
       "source_sha256": "0ee036a04e471d50f327e0e61f9b645ae79089234a88edec17ca72310db35f0d",
@@ -5645,10 +5780,10 @@
   ],
   "counts": {
     "multiple_local_labels": 1571,
-    "no_local_label": 16756,
-    "one_local_label": 27440,
-    "qualified_unresolved": 6932,
-    "relative_plural_or_subdivision": 45440
+    "no_local_label": 16768,
+    "one_local_label": 27556,
+    "qualified_unresolved": 6947,
+    "relative_plural_or_subdivision": 45540
   },
   "limits": "Lexical candidates only. A local label match does not establish instrument identity, subdivision, or legal correctness. Qualified and relative references require further resolution."
 }

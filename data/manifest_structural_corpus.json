@@ -5,6 +5,7 @@
     "data/campaign_manifests/a-new-tax-system-family-assistance-administration-act-1999-C2026C00541.json": "3bfc5b4b5b4cbcea86ac2daf23a3f04b051c28b2af4df1d3f868a86a97aea1c6",
     "data/campaign_manifests/administrative-decisions-judicial-review-act-1977-C2026C00448.json": "ee4487867b1e5553a9a4c972ba39825caa843921b1b8bf69ed207f6438458990",
     "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json": "6a2bca1185bcc7e233894261f0811e59ba73013c24f014cd57ed35cee9f0e8ee",
+    "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json": "dc906f445b07da7965322f6480137f1faa749db77ac5ea9b298a482d1344689d",
     "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
     "data/campaign_manifests/banking-act-1959-C2026C00104.json": "2b1ec1ac88baabd2329a7eefb9867538400fdf3e6d85995a70e51e1c8be3938f",
     "data/campaign_manifests/commonwealth-and-biosecurity.json": "a472d01e493ee49e01d7b6a826aea0d737b1a6aeefea9b33578492ca0988bdbf",
@@ -437,6 +438,20 @@
       "sha256": "9281fb88a7559ea1190ae5e506b5541d0035d64d901cf90635c7c7d08f5ec4c4",
       "origin_manifest": "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json",
       "module_name": "SourceAdministrativeReviewTribunalAct2024"
+    },
+    {
+      "key": "australian-citizenship-act-2007",
+      "title": "Australian Citizenship Act 2007",
+      "series_id": "C2007A00020",
+      "version_id": "C2026C00236",
+      "version_date": "2026-06-04",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2007A00020/2026-06-04/2026-06-04/text/original/epub",
+      "sha256": "3898b168c9362a51b8327a3d518de44fd1ab29979959a098af19263eb298f228",
+      "origin_manifest": "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json",
+      "module_name": "SourceAustralianCitizenshipAct2007"
     },
     {
       "key": "biosecurity-act-2015",

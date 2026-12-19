@@ -1,0 +1,26 @@
+{
+  "model_sha256": "f092ec1b31f74c033b48fde9dda81175cc0337b1f6e2db547b71be7c538de143",
+  "pins_sha256": "139c496695ceee2d52b1dd0fd17b26e2c3680e7e4e1a6dc030f9fbb8e98c8174",
+  "checks": {
+    "fourYearPresence": 8,
+    "permanentAbsence": 8,
+    "lawfulPeriod": 8,
+    "permanentPeriod": 512,
+    "generalResidence": 128,
+    "familyService": 16,
+    "deceasedService": 16,
+    "approvedTest": 32,
+    "presenceBar": 32,
+    "approvalNotBarred": 128,
+    "completedService": 64,
+    "generalRoute": 256,
+    "incapacityRoute": 256,
+    "ageOrImpairmentRoute": 512,
+    "minorRoute": 16,
+    "formerParentRoute": 64,
+    "papuaRoute": 64,
+    "statelessRoute": 64
+  },
+  "total": 2184,
+  "limits": "Selected eligibility and approval constraints. Ministerial findings and period coverage are supplied. No unconfigured legal conflicts are inferred."
+}

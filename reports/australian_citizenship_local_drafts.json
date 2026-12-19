@@ -1,0 +1,218 @@
+{
+  "model": "qwen3:8b",
+  "drafts": {
+    "minor_route": {
+      "binding": {
+        "source_key": "australian-citizenship-act-2007",
+        "version_id": "C2026C00236",
+        "source_sha256": "3898b168c9362a51b8327a3d518de44fd1ab29979959a098af19263eb298f228",
+        "provision_key": "v3:4cce237232202ba54d1d258ae871244c57be11e8f646b9e0731a6ecd771d9781",
+        "section": "21",
+        "focus": "5",
+        "start": 4556,
+        "end": 4916,
+        "sha256": "cc5e4a251e634176f5ecb95ce96cc23cb5af4a1b78c262fe0f4dc6c5a6d6e746"
+      },
+      "attempts": [
+        {
+          "candidate": {
+            "name": "under_18_at_application",
+            "meaning": "true means the person is under 18 years old at the time of application",
+            "inputs": [
+              "under_18_at_application",
+              "permanent_at_application",
+              "permanent_at_decision"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "under_18_at_application",
+                  "value": true
+                },
+                {
+                  "input": "permanent_at_application",
+                  "value": true
+                },
+                {
+                  "input": "permanent_at_decision",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "under_18_at_application",
+                  "value": true
+                },
+                {
+                  "input": "permanent_at_application",
+                  "value": true
+                },
+                {
+                  "input": "permanent_at_decision",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "does not model the Minister's satisfaction",
+              "does not model the requirement for application and decision timing beyond the inputs"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2423.46,
+            "prompt_sha256": "ba9503c77384346aaf42ea7daf311f682dabb87dc4a248528003e67a2696f0d8",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 445,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 132537155,
+            "input_vocabulary": [
+              "under_18_at_application",
+              "permanent_at_application",
+              "permanent_at_decision"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "under_18_at_application"
+                    },
+                    {
+                      "var": "permanent_at_application"
+                    },
+                    {
+                      "var": "permanent_at_decision"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "under_18_at_application"
+                    },
+                    {
+                      "var": "permanent_at_application"
+                    },
+                    {
+                      "var": "permanent_at_decision"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 103,
+              "end": 254,
+              "sha256": "f58bc8de0d7ea3a019c43ec278a765320aaa0e0e81c1f85a17e6a3dc8bdbfbf4",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ],
+      "status": "unreviewed"
+    },
+    "permanent_absence": {
+      "binding": {
+        "source_key": "australian-citizenship-act-2007",
+        "version_id": "C2026C00236",
+        "source_sha256": "3898b168c9362a51b8327a3d518de44fd1ab29979959a098af19263eb298f228",
+        "provision_key": "v3:a27c85ebccff8b3e343490e0e553c8b1f6d4978d84636c61767c47bb60780e07",
+        "section": "22",
+        "focus": "1B",
+        "start": 922,
+        "end": 1426,
+        "sha256": "40c95219eeba4a397a7889bd4e08029e1836e89d5cff79cd4970772c8ca9e289"
+      },
+      "attempts": [
+        {
+          "candidate": {
+            "name": "permanent_residence_during_absence",
+            "meaning": "true means the absence is counted as permanent residence for the purpose of citizenship application",
+            "inputs": [
+              "absent_in_final_year",
+              "within_ninety_days",
+              "permanent_during_absences"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "absent_in_final_year",
+                  "value": true
+                },
+                {
+                  "input": "within_ninety_days",
+                  "value": true
+                },
+                {
+                  "input": "permanent_during_absences",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model discretionary routes mentioned in the text",
+              "does not model the exclusion for confinement in prison or psychiatric institution"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2372.49,
+            "prompt_sha256": "7fe0e574d6ffdca09e871cd062fb0b9d3b98cf861fdc7e65093b8f5fbbf7e29d",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 471,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 129279106,
+            "input_vocabulary": [
+              "absent_in_final_year",
+              "within_ninety_days",
+              "permanent_during_absences"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "absent_in_final_year"
+                },
+                {
+                  "var": "within_ninety_days"
+                },
+                {
+                  "var": "permanent_during_absences"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 230,
+              "sha256": "410f7c2b6718d386b806629136dd9d8d632287de07e87712dc81658dcb686640",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ],
+      "status": "unreviewed"
+    }
+  }
+}

@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "index_sha256": "a33cd89ba8a5ada5eb21a74013dfcbfe8b3e6c68336aefe506bd56aa63460701",
+  "index_sha256": "77c08e93a3eab85e6cada03fcc869801e403efffbe59f3750c3beea2994f7716",
   "supplementary_sha256": "0077588ff4b99af678359f223a980788f5ab56f544ad53597fc8cd77d74932ec",
-  "indexed_versions": 59,
+  "indexed_versions": 60,
   "supplementary_models": 87,
   "jurisdictions": [
     {
       "name": "Commonwealth",
-      "indexed_versions": 43,
+      "indexed_versions": 44,
       "stages": {
         "historical": 1,
         "no model": 1,
-        "selected model": 12,
+        "selected model": 13,
         "source-linked": 25,
         "structure only": 3,
         "version-bridged": 1
@@ -148,6 +148,17 @@
       "official_url": "https://www.legislation.gov.au/C2024A00040/2026-11-27/2026-11-27/text/original/epub",
       "manifest": "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json",
       "model_path": "LeanAuLaw/Commonwealth/AdministrativeReviewTribunal.lean",
+      "supplementary_models": 0
+    },
+    {
+      "key": "australian-citizenship-act-2007",
+      "version": "C2026C00236",
+      "title": "Australian Citizenship Act 2007",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C2007A00020/2026-06-04/2026-06-04/text/original/epub",
+      "manifest": "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json",
+      "model_path": "LeanAuLaw/Commonwealth/AustralianCitizenship.lean",
       "supplementary_models": 0
     },
     {
@@ -726,8 +737,8 @@
   "federal_metadata": {
     "snapshot_date": "2026-12-17",
     "inventory_records": 51724,
-    "indexed_versions": 43,
-    "exact_register_id_matches": 31,
+    "indexed_versions": 44,
+    "exact_register_id_matches": 32,
     "versions": [
       {
         "key": "a-new-tax-system-family-assistance-administration-act-1999",
@@ -763,6 +774,11 @@
         "key": "administrative-review-tribunal-act-2024",
         "version": "C2026C00529",
         "title_id": "C2024A00040"
+      },
+      {
+        "key": "australian-citizenship-act-2007",
+        "version": "C2026C00236",
+        "title_id": "C2007A00020"
       },
       {
         "key": "australian-securities-and-investments-commission-act-2001",

@@ -91,6 +91,19 @@
     "manifest": "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json"
   },
   {
+    "key": "australian-citizenship-act-2007",
+    "title": "Australian Citizenship Act 2007",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00236",
+    "date": "2026-06-04",
+    "official_url": "https://www.legislation.gov.au/C2007A00020/2026-06-04/2026-06-04/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2007A00020/2026-06-04/2026-06-04/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/AustralianCitizenship.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAustralianCitizenshipAct2007.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json"
+  },
+  {
     "key": "australian-securities-and-investments-commission-act-2001",
     "title": "Australian Securities and Investments Commission Act 2001",
     "jurisdiction": "Commonwealth",

@@ -1,0 +1,224 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "screens": {
+    "5": [
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:directTreatment",
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:directAdjustment",
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:directDiscrimination"
+    ],
+    "6": [
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:indirectRequirement",
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:indirectAdjustment",
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:indirectDiscrimination"
+    ],
+    "10": [
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:disabilityReason"
+    ],
+    "11": [
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:hardship"
+    ],
+    "15": [
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:employmentUnlawful",
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:employmentDomesticException"
+    ],
+    "22": [
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:educationAdmissionException"
+    ],
+    "24": [
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:servicesUnlawful",
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:goods24"
+    ],
+    "29A": [
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:divisionHardshipException"
+    ],
+    "16": [
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:commissionEntry16",
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:commissionEngagement16"
+    ],
+    "17": [
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:contractWorker17"
+    ],
+    "18": [
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:partnership18"
+    ],
+    "19": [
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:qualifyingBody19"
+    ],
+    "20": [
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:registeredOrganisation20"
+    ],
+    "21": [
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:agency21",
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:agencyInvolvement122"
+    ],
+    "21A": [
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:inherentException21A",
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:excluded21A",
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:factorsConsidered21A",
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:worksFor21A"
+    ],
+    "21B": [
+      "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:hardship21B"
+    ],
+    "23": [
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:premises23"
+    ],
+    "25": [
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:accommodationOffer25",
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:accommodationOccupied25",
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:alterations25",
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:selectedAccommodation25"
+    ],
+    "26": [
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:land26"
+    ],
+    "27": [
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:clubAdmission27",
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:clubMembership27",
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:clubException27"
+    ],
+    "28": [
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:sport28",
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:sportException28"
+    ],
+    "29": [
+      "LeanAuLaw.Commonwealth.DisabilityParticipation:administration29"
+    ],
+    "30": [
+      "LeanAuLaw.Commonwealth.DisabilityInformationRequests:requestWithin30Two",
+      "LeanAuLaw.Commonwealth.DisabilityInformationRequests:evidenceException30Three",
+      "LeanAuLaw.Commonwealth.DisabilityInformationRequests:requestUnlawfulUnder30"
+    ],
+    "54A": [
+      "LeanAuLaw.Commonwealth.DisabilityInformationRequests:animalEvidenceRequest54AFive",
+      "LeanAuLaw.Commonwealth.DisabilityInformationRequests:selectedDiscriminationScreen54ASix"
+    ],
+    "31": [
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:standardPower31",
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:commentsConsidered31",
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:notBarredByDisallowance31"
+    ],
+    "32": [
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:contravention32"
+    ],
+    "33": [
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:divisionFiveApplies33"
+    ],
+    "34": [
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:displacedByStandard34"
+    ],
+    "45": [
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:intendedMeasure45",
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:specialMeasure45"
+    ],
+    "46": [
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:insuranceEvidence46",
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:geneticBar46",
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:insuranceException46"
+    ],
+    "48": [
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:infectiousDisease48"
+    ],
+    "49": [
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:charityProvision49",
+      "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:charityAct49"
+    ],
+    "35": [
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:nexus35",
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:harassment35"
+    ],
+    "37": [
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:harassment37"
+    ],
+    "39": [
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:harassment39"
+    ],
+    "41": [
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:defaultNoOffence41"
+    ],
+    "42": [
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:protectedGround42",
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:victimisation42",
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:offence42"
+    ],
+    "43": [
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:offence43",
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:specifiedUnlawfulAct"
+    ],
+    "44": [
+      "LeanAuLaw.Commonwealth.DisabilityHarassment:offence44"
+    ],
+    "47": [
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:industrialWage47",
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:minimumWageOrder47",
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:prescribedLaw47",
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:statutoryAuthority47"
+    ],
+    "51": [
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:pensionProvision51",
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:pensionCompliance51"
+    ],
+    "52": [
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:migration52"
+    ],
+    "55": [
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:grantPower55",
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:renewalPower55",
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:periodCondition55",
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:exemptionApplies55"
+    ],
+    "56": [
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:reviewApplication56"
+    ],
+    "57": [
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:notice57",
+      "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:decisionValidityAfterNotice57"
+    ],
+    "58": [
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:exemptionEffect58"
+    ],
+    "58A": [
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:unlawfulVictimisation58A"
+    ],
+    "122": [
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:deemedAct122"
+    ],
+    "123": [
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:sufficientMind123",
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:attributedConduct123",
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:noImprisonment123",
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:expresslyIncludedMind123"
+    ],
+    "124": [
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:commonwealthEmployer124"
+    ],
+    "125": [
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:noConferredAction125"
+    ],
+    "126": [
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:damagesProtection126",
+      "LeanAuLaw.Commonwealth.DisabilityAttribution:submissionProtection126"
+    ],
+    "59": [
+      "LeanAuLaw.Commonwealth.DisabilityActionPlans:actionPlanner59"
+    ],
+    "60": [
+      "LeanAuLaw.Commonwealth.DisabilityActionPlans:mayPrepareAndImplement60"
+    ],
+    "61": [
+      "LeanAuLaw.Commonwealth.DisabilityActionPlans:requiredContents61"
+    ],
+    "62": [
+      "LeanAuLaw.Commonwealth.DisabilityActionPlans:additionalProvision62"
+    ],
+    "63": [
+      "LeanAuLaw.Commonwealth.DisabilityActionPlans:mayAmend63"
+    ],
+    "64": [
+      "LeanAuLaw.Commonwealth.DisabilityActionPlans:mayGiveCopy64",
+      "LeanAuLaw.Commonwealth.DisabilityActionPlans:publicCopyDuty64"
+    ]
+  }
+}

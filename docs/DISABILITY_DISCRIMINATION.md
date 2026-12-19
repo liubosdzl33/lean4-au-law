@@ -298,3 +298,33 @@ python3 -m tools.verify_disability_work
 python3 -m tools.check_disability_work --check --verify-lean
 python3 -m tools.draft_disability_work --check --verify-lean
 ```
+
+## Action plans and coverage
+
+The [action-plan model](../LeanAuLaw/Commonwealth/DisabilityActionPlans.lean)
+covers sections 59–64. Preparing, amending and giving a plan are permissions.
+Section 61 requires specified content, including goals and targets where
+reasonably determinable and other evaluation means. Additional provisions
+must not be inconsistent with the Act's objects. Giving a copy triggers the
+Commission's public-access duty.
+
+The [formal scope register](../reports/disability_formal_scope.json) binds
+explicitly listed Lean declarations to extracted sections of the pinned
+compilation. It currently lists 58 sections with selected screens and 29
+unmapped sections out of 87 extracted. No section is classified as fully
+formalised. A declaration's existence does not prove that it captures the
+whole section. Extraction may omit material. The
+[registry](../data/disability_formal_scope.json) is maintained explicitly.
+
+The [local draft evidence](../reports/disability_action_plans_local_drafts.json)
+records four Qwen3 8B tasks. Three matched their reference tables. The goals
+draft disagreed on two of four assignments in both attempts. Recorded inference
+used 1,973 prompt tokens and 753 generated tokens over 8.357 seconds.
+Cached-token counts were unavailable.
+
+```sh
+python3 -m tools.verify_disability_action_plans
+python3 -m tools.check_disability_action_plans --check --verify-lean
+python3 -m tools.draft_disability_action_plans --check --verify-lean
+python3 -m tools.report_disability_formal_scope --check --verify-lean
+```

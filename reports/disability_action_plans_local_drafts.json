@@ -1,0 +1,404 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "goals": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:105824413f0379e0f676a03919f8c7fb297dac4c0deb39f735e861de161995df",
+        "section": "61",
+        "focus": "p:d",
+        "start": 385,
+        "end": 559,
+        "excerpt_sha256": "c41e698791b9dc004f5d0585a546b3115e6e9de215c194717100d20840de39c0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_61d",
+            "meaning": "true means the goals and targets may reasonably be determined against which the success of the plan may be assessed",
+            "inputs": [
+              "reasonably_determinable",
+              "goals_included"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reasonably_determinable",
+                  "value": true
+                },
+                {
+                  "input": "goals_included",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the reasonableness of determination is not quantified",
+              "the inclusion of goals is not explicitly tied to the determination process",
+              "the assessment of success is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1711.55,
+            "prompt_sha256": "24ff72f7f59a32b5aa557168d89da96d4e69d7edd46c002f5314e7a6d97d446d",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 353,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 134660887,
+            "input_vocabulary": [
+              "reasonably_determinable",
+              "goals_included"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "reasonably_determinable"
+                },
+                {
+                  "var": "goals_included"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 173,
+              "sha256": "a51e6ddd3d7c848ac0bcdd18339ced4bed0a9658a14bfd4b550738dfcff3ab27",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "reasonably_determinable": false,
+                  "goals_included": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reasonably_determinable": false,
+                  "goals_included": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "screen_section_61d",
+            "meaning": "true means the goals and targets may reasonably be determined against which the success of the plan may be assessed",
+            "inputs": [
+              "reasonably_determinable",
+              "goals_included"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reasonably_determinable",
+                  "value": true
+                },
+                {
+                  "input": "goals_included",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the reasonableness of determination is not quantified",
+              "the inclusion of goals is not explicitly tied to the determination process",
+              "the assessment of success is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1601.17,
+            "prompt_sha256": "0f09282173bcd4f990028e28c8c116156735e7bf2fbd58c252e22ecafd34483e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 563,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 132,
+            "load_duration_ns": 132889514,
+            "input_vocabulary": [
+              "reasonably_determinable",
+              "goals_included"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "reasonably_determinable"
+                },
+                {
+                  "var": "goals_included"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 173,
+              "sha256": "a51e6ddd3d7c848ac0bcdd18339ced4bed0a9658a14bfd4b550738dfcff3ab27",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "reasonably_determinable": false,
+                  "goals_included": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reasonably_determinable": false,
+                  "goals_included": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "additional": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:2ac388992eae3fac661057c4fcb599da7d1acceaae1a66608a2755d44fd25629",
+        "section": "62",
+        "focus": "",
+        "start": 0,
+        "end": 181,
+        "excerpt_sha256": "255048cae07d55400fb8f9e6fdfa0747e70e31b9a02e9518c56ca8e682fd192d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_62",
+            "meaning": "true means the provision is additional to section 61 and not inconsistent with the objects of the Act",
+            "inputs": [
+              "additional_provision",
+              "not_inconsistent"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "additional_provision",
+                  "value": true
+                },
+                {
+                  "input": "not_inconsistent",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "Does not model the specific content or nature of the provisions",
+              "Does not model the process of determining inconsistency with the objects of the Act",
+              "Does not model the legal consequences of inconsistency"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1759.2,
+            "prompt_sha256": "e4fad294c1f5205d717bc24e6fcb21638d0d8a6dceb805072a38ff0df8535651",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 366,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 130865287,
+            "input_vocabulary": [
+              "additional_provision",
+              "not_inconsistent"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "additional_provision"
+                },
+                {
+                  "var": "not_inconsistent"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 181,
+              "sha256": "255048cae07d55400fb8f9e6fdfa0747e70e31b9a02e9518c56ca8e682fd192d",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "copy": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:6d162efe9077c6257ea3d03bb6e0fd8835787528ba5e509ccfdaaafcac433a1e",
+        "section": "64",
+        "focus": "1",
+        "start": 43,
+        "end": 162,
+        "excerpt_sha256": "c264a73e4ebf44a895734fb8978c9432d9fd127fc535bbe7d39142f13a791799"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_permission",
+            "meaning": "true means the action planner is permitted to give the Commission a copy of the action plan or amendments.",
+            "inputs": [
+              "action_planner",
+              "plan_or_amendments"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "action_planner",
+                  "value": true
+                },
+                {
+                  "input": "plan_or_amendments",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "Does not model the legal obligation to provide the Commission with the plan or amendments.",
+              "Does not model the requirement for the action plan to be reasonable or compliant with the Act."
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1694.0,
+            "prompt_sha256": "69091aea78a8ba9701bb10373c9724cb794b3488c94d4ac9254742f0a8cf63d3",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 351,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 155,
+            "load_duration_ns": 132588335,
+            "input_vocabulary": [
+              "action_planner",
+              "plan_or_amendments"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "action_planner"
+                },
+                {
+                  "var": "plan_or_amendments"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 118,
+              "sha256": "b1071df52f06f32c3c8f60bda363a27280f05a06b00c4de2a4a6db91fe842420",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "publication": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:6d162efe9077c6257ea3d03bb6e0fd8835787528ba5e509ccfdaaafcac433a1e",
+        "section": "64",
+        "focus": "2",
+        "start": 162,
+        "end": 255,
+        "excerpt_sha256": "7e36f92a9e5f555bb3c628fd68637b785ab35ef9e68533fda9f0c6d44496d512"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_64_2_duty",
+            "meaning": "true means the Commission must make the copy public",
+            "inputs": [
+              "copy_given_under_one"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "copy_given_under_one",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the duty applies only if the copy is given under subsection (1)",
+              "the duty does not apply if the copy is not given under subsection (1)",
+              "the duty is conditional on the action planner doing so"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1591.52,
+            "prompt_sha256": "537734a293af36fa73a6f0828781b9f9cf60d978f8772b94176e6861a8f3d5c7",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 340,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 136953228,
+            "input_vocabulary": [
+              "copy_given_under_one"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "var": "copy_given_under_one"
+            },
+            "evidence": {
+              "start": 0,
+              "end": 93,
+              "sha256": "7e36f92a9e5f555bb3c628fd68637b785ab35ef9e68533fda9f0c6d44496d512",
+              "truth_table_rows": 2,
+              "true_rows": 1
+            },
+            "assignments": 2,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

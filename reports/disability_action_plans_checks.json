@@ -1,0 +1,16 @@
+{
+  "model_sha256": "0f5e9e1336699a12c52fa7e4bb1a936dcec889b2462ef5f1ec3e6c4f6212317c",
+  "pins_sha256": "20db53d4ca06b009f272ecfa094e594f81b13e6debe01925d579e8d0d4a42b7d",
+  "cases_sha256": "d6611296bc87e1a266787fe564eccf3552964ccced59a4201750926624a38f71",
+  "counts": {
+    "required_61": 128,
+    "additional_62": 8,
+    "actionPlanner59": 4,
+    "mayAmend63": 4,
+    "mayGiveCopy64": 4,
+    "mayPrepareAndImplement60": 2,
+    "publicCopyDuty64": 2
+  },
+  "total": 152,
+  "limits": "Scope, consistency and reasonable determinability are supplied findings. Permissions do not impose a duty to create or submit a plan."
+}

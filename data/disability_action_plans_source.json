@@ -1,0 +1,34 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/DisabilityActionPlans.lean",
+  "extractor_version": 5,
+  "provisions": {
+    "59": {
+      "provision_key": "v3:5e2e8a43205e736a913875ab686230208dec415e84361c4f84308e928ae6f47c",
+      "text_sha256": "896eb5e85d65b9c5f2030c7bf010cb2e7080f5e98a10cdb728b232918cf2ca6a"
+    },
+    "60": {
+      "provision_key": "v3:37e5a1d5cb1d2096eae10726f20ec3fa7c57abd1f3622f5be649bad715a0d90d",
+      "text_sha256": "217b3c9b93448071ea34fcbee12e7eab461b839b23aab665d3dbb63c624325a9"
+    },
+    "61": {
+      "provision_key": "v3:105824413f0379e0f676a03919f8c7fb297dac4c0deb39f735e861de161995df",
+      "text_sha256": "831b4665966fc2de6c9e68203c3f796c9c3ee2c22524b6d8a925e71ac01a4343"
+    },
+    "62": {
+      "provision_key": "v3:2ac388992eae3fac661057c4fcb599da7d1acceaae1a66608a2755d44fd25629",
+      "text_sha256": "255048cae07d55400fb8f9e6fdfa0747e70e31b9a02e9518c56ca8e682fd192d"
+    },
+    "63": {
+      "provision_key": "v3:e04e414900e3876cb5e7c4469e59455c0a91626dd9d481cc415db78420f03b83",
+      "text_sha256": "1d141a95b2db32a0cd7508bfcbc41f6dc511792ae80fea325cc7de0b24baf101"
+    },
+    "64": {
+      "provision_key": "v3:6d162efe9077c6257ea3d03bb6e0fd8835787528ba5e509ccfdaaafcac433a1e",
+      "text_sha256": "987b389fe3671928d8763348dfc20fdd13b81e359fca51742b9155e7e5804dbf"
+    }
+  }
+}

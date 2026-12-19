@@ -1,0 +1,796 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+  "extractor_version": 5,
+  "registry_sha256": "55b0a57bd85edeb1447ad9d8bbdb1fb916626e1796b241c5541ce3780ac4419a",
+  "model_sha256": {
+    "LeanAuLaw.Commonwealth.DisabilityActionPlans": "0f5e9e1336699a12c52fa7e4bb1a936dcec889b2462ef5f1ec3e6c4f6212317c",
+    "LeanAuLaw.Commonwealth.DisabilityAttribution": "b36dbcd6c3c91483493b20e34032f11898405a4ae51d0ad10221ac46a79dff36",
+    "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions": "51906972ffa391df7c90879677f8f4b5873cfda39312f3b5d92023dd8c1c04c3",
+    "LeanAuLaw.Commonwealth.DisabilityDiscrimination": "5bbb7f7793eb0ff6b8f43c0b0c4ed33458fa7b109b0f3f89331c3d6933721c09",
+    "LeanAuLaw.Commonwealth.DisabilityHarassment": "bb34d0d19ddf2f446223af53052dae507b18285238e3fb67e8f15a17bee0890d",
+    "LeanAuLaw.Commonwealth.DisabilityInformationRequests": "e567c01de2cdcdff5f6557aa30038263040e40deb0c6c7746c11447014bbd5fc",
+    "LeanAuLaw.Commonwealth.DisabilityParticipation": "548530bddd5fb58b6e7daef3d125f0bd212101801eedd8f7eaa84d10488d9c39",
+    "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions": "3e825ba0084674a2908a5e7524f41993b605e7f5da6d333d2b525711670c23e6",
+    "LeanAuLaw.Commonwealth.DisabilityWorkRelationships": "6ff03bca9af24695f6583bd06378b1da4bd1b895af2b155926da4c2b47f21b2e"
+  },
+  "counts": {
+    "extracted_sections": 87,
+    "selected_screen": 58,
+    "unmapped": 29,
+    "fully_formalised": 0
+  },
+  "limits": "Explicitly registered screens only. A declaration check proves existence, not legal fidelity or complete section coverage. Extraction may omit source material.",
+  "sections": [
+    {
+      "section": "1",
+      "provision_key": "v3:0636787c7b4e97bc65b4f2c665c94f44a8f84c8ec0f78a946f21d2f09526afec",
+      "text_sha256": "4ab348e7e923b84b5f92b2963ab13d04b55dafbd162985fb40221189436a454e",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "2",
+      "provision_key": "v3:7ab16095f1ec23313e2fec6ebd047a22b2e8071260ce6b15e0354fbfaf6de1bf",
+      "text_sha256": "20c0312109f54eeb5d707e061c4473fd2eb5cef2726608cb9f681a620f82aafd",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "3",
+      "provision_key": "v3:549ec9a788983dd6d3af9c1305ca1a53d910ea9f27e5a9af2bb9459b5e391686",
+      "text_sha256": "aab68f44480a25d463accf5d9d201efb59c00520679df264cdbd7b2ce5d0b37a",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "4",
+      "provision_key": "v3:93724475c62a7e302343edfc3b4468195784c3fca9084856d05d87818ab5e2dc",
+      "text_sha256": "bfe63cdb1e16ce030b9060f82874fb4c426e5497cd46d7d31c87641db5a08dca",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "5",
+      "provision_key": "v3:081f16c155a7d630ab2065cd7afea7a05179f116ff89913a2d96b152d2180105",
+      "text_sha256": "913ba47ff3ac676ba4987957b178b082b357d1e9fc231f5f9de6911ae6f10cdf",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:directTreatment",
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:directAdjustment",
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:directDiscrimination"
+      ]
+    },
+    {
+      "section": "6",
+      "provision_key": "v3:9dfd253c9b17aaf8ce1348ce84a2bd797dc145ec2f3f0eba12823cda88b290dc",
+      "text_sha256": "c4196afb654a10c18ea1b925b26b8efcd2978659383381771240a99458dfc688",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:indirectRequirement",
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:indirectAdjustment",
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:indirectDiscrimination"
+      ]
+    },
+    {
+      "section": "7",
+      "provision_key": "v3:eec3755886a67fbf7f3609181790a932ace602eb2607b8d5382d6b84397f0b39",
+      "text_sha256": "789da4cb8bb78a4369ab0b334f23454ea7341cd56e09e779b860a9bcc9cbd17e",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "8",
+      "provision_key": "v3:3746c25472b403bcc16c15240bdcde2b227c14e4804439786a79c830468895b6",
+      "text_sha256": "719895fc2835be66baa39857cebd427b25c196dacef835d81f617306ab1f5898",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "9",
+      "provision_key": "v3:67a73782d560259e4f5a6b32380f72ec0497fac727e08621f5f3f26225fc4505",
+      "text_sha256": "8d9c19cbfc10be6aeace682e669a436ef571530f88d9f5961c544ef2e8177d5a",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "10",
+      "provision_key": "v3:3fe1e6e71876bfa4b78e4cfe9a0987c75d546ada2e680b490b2b210d9430fd26",
+      "text_sha256": "3d1ed2e82e67a01997667ef1b9d5db19ccfe30957ae087237399780834ce8302",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:disabilityReason"
+      ]
+    },
+    {
+      "section": "11",
+      "provision_key": "v3:1b8821bb7b5c06ce06296bd103f404d5af68d2f25e18c68cfec4a9c80a8de3b4",
+      "text_sha256": "3194133fd621d2cbbd4417b603249c5fcf04be6ef0b6d80c8a4dd6c53c8bf325",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:hardship"
+      ]
+    },
+    {
+      "section": "12",
+      "provision_key": "v3:c7cb35ba21e99a6ddf5d27bacd0749aa341afeea5466082b89c66b938da3fef7",
+      "text_sha256": "21e631fb2c37afbe4bf6af708053845e39fc6bb12336bb244864fb5329c40f5b",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "12A",
+      "provision_key": "v3:bbf3ba7889743777f63a425d16bf37e727dff9a47ce990d7f3b9571964650f13",
+      "text_sha256": "160204faa1c2548fa9627958d95eb7299ef04fde5b470d77913856cbf23ed4a7",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "13",
+      "provision_key": "v3:38d2a492fbe680fe4bb5bec5a6308b96ebdf1a539840dbfaddce5404db04cb2b",
+      "text_sha256": "31107552564e5c72b5979639b820ee4affcd902bfc72d93c534572032b4aa704",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "14",
+      "provision_key": "v3:9a08c1082c439d9f0a3bf48c3cd9466cc4cec9f1c13a4c10d736842a83097868",
+      "text_sha256": "8a045999fb9e79306e6ab127b11342fca52718dd156656b656fa45c374258226",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "15",
+      "provision_key": "v3:74821e12dc5db273920a15668ff2b0be3a64e7c795b060e6c0955e01e4865c5c",
+      "text_sha256": "f16d9120a713ab3dd32535ac7ac2624f90c103481006bf2bb0f153c6f62d4061",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:employmentUnlawful",
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:employmentDomesticException"
+      ]
+    },
+    {
+      "section": "16",
+      "provision_key": "v3:414100e1d813444d00457b6f785e28b376dc4f0e0d842966b86d58bc58689aba",
+      "text_sha256": "f1d5446548976b04d63d1ec0ee76b3c812f3fc97e7af13590a801b61fdff0d36",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:commissionEntry16",
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:commissionEngagement16"
+      ]
+    },
+    {
+      "section": "17",
+      "provision_key": "v3:620cddc5a078df76446117128878f8ec37c23e43b22b1313377be711a7e27f44",
+      "text_sha256": "34b6e2da675020944a32f3de8a76337c7b9f7a38d4343fd3db9dc2042f30e72d",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:contractWorker17"
+      ]
+    },
+    {
+      "section": "18",
+      "provision_key": "v3:3c18f5fa44992f52e4f58f190a19db438c4c612165384eee8f59950d0d42a555",
+      "text_sha256": "009e865e51ae0fb8af12ddf541af552f754c63341124672b9f2fc728ba0dae72",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:partnership18"
+      ]
+    },
+    {
+      "section": "19",
+      "provision_key": "v3:51f38fa884b693ab51eb0442387d28709fcdfccf562c158de54e5cf144dcf862",
+      "text_sha256": "e0c9550857cefc0b6834e30564e0fbb5058cdc533627009b043c092538de1563",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:qualifyingBody19"
+      ]
+    },
+    {
+      "section": "20",
+      "provision_key": "v3:46b97843bcbe2fec97aaa72cbe153063db52fa1dc9a4b7458fdeed1f3be90e20",
+      "text_sha256": "35b639d66671801b3ed26ba37214fe786cbaa47f62af8a653dbdeab536e0a8b3",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:registeredOrganisation20"
+      ]
+    },
+    {
+      "section": "21",
+      "provision_key": "v3:0ab427133049e124084152db870346ae0bb2489028f2bb94be204acd5b0119ca",
+      "text_sha256": "245ab1e10d9e76e34d8cfa24d041010c648932c2abd917d31dad67c835e5b685",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:agency21",
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:agencyInvolvement122"
+      ]
+    },
+    {
+      "section": "21A",
+      "provision_key": "v3:1b7fb79edcb5a817358337beeb434747e9a7672983826a56123023679ab642f1",
+      "text_sha256": "1771cfa6555ff98a6e7c5d9ba3ef2fd2d924f7a04c42b1c707d7dcd9b22f59dc",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:inherentException21A",
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:excluded21A",
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:factorsConsidered21A",
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:worksFor21A"
+      ]
+    },
+    {
+      "section": "21B",
+      "provision_key": "v3:72039db3c4b3485f46206c3e797458b182f1b7cd376cda8670727d76397ed856",
+      "text_sha256": "d3c136c171a34a3c8674a74a69686e52850629bd0a916e5dac2f7cf5df394341",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityWorkRelationships:hardship21B"
+      ]
+    },
+    {
+      "section": "22",
+      "provision_key": "v3:8fe66d1a7c80f790886919c344144c712bf68b8e2901e502f88bb3bcc556df5d",
+      "text_sha256": "35e34e4301c89474dc286ca355c7c55892cac38a52714ceabdefdb6330489712",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:educationAdmissionException"
+      ]
+    },
+    {
+      "section": "23",
+      "provision_key": "v3:fa02565199e45b4b5d878b7dfeef87862dea79675339f1ca6e78744c6aca196e",
+      "text_sha256": "71d93a52d783143939ae9bce7af825b5ccebf633ad2d0e971d02c69477f66fbe",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:premises23"
+      ]
+    },
+    {
+      "section": "24",
+      "provision_key": "v3:196233683c43254e3f72a1e27d969db987cb1b08f3736a7a6abc849c5f07f360",
+      "text_sha256": "24504dfdfedbbda73bad1e84dc71acf3af4e35f167a5903ba338dd6166e41c59",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:servicesUnlawful",
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:goods24"
+      ]
+    },
+    {
+      "section": "25",
+      "provision_key": "v3:733daf7782ca06d9456b8d24eb958aa1832ddf3c68db128e6ed3bab56fd5c350",
+      "text_sha256": "04c670881eca9ed47123d4b3f3445e88ae793c20b8432c368403a4a2a3fd2438",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:accommodationOffer25",
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:accommodationOccupied25",
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:alterations25",
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:selectedAccommodation25"
+      ]
+    },
+    {
+      "section": "26",
+      "provision_key": "v3:d3678c242374efb89f9037aa81060ac4a4180ecbf5acf553bf1fcf72e8771f2b",
+      "text_sha256": "e82960d5ca9014183ad8f1304bcba35086d966681fcb57f3696839e8f0f597fe",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:land26"
+      ]
+    },
+    {
+      "section": "27",
+      "provision_key": "v3:8daa0404ce02198e59b3e5286453dcf271b57cf41baf1d4a698da3ac3defd89c",
+      "text_sha256": "999b869320e6128e80a8584b6f9634390838860ae64af3f98f18678b80f9a3ee",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:clubAdmission27",
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:clubMembership27",
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:clubException27"
+      ]
+    },
+    {
+      "section": "28",
+      "provision_key": "v3:27fe74898401bed5a7241d029b80231241dad7fdbdde52b2250d466e6c3daa26",
+      "text_sha256": "71f70ea1e061f6f020ff2731f6366ab044610da26c78b3e6df47abdfee07471f",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:sport28",
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:sportException28"
+      ]
+    },
+    {
+      "section": "29",
+      "provision_key": "v3:1c1ca35ce1ca63512bd7a428b2030b612358d6dd9870f84a87613d5ed8fc9358",
+      "text_sha256": "41a2dd469b25db406db42bf62bf72caadcc2d31c124cc4a34df25f5cfdb09610",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityParticipation:administration29"
+      ]
+    },
+    {
+      "section": "29A",
+      "provision_key": "v3:a1ec142ef9d76bde6855d3e3e97d79b47bf84ef594c08a76b97fc88743e0cb5d",
+      "text_sha256": "19deff7dcb09d1375cf7c4929f143d1d7d7d47649fb7cb454bd2c1b0fa5b5b6a",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityDiscrimination:divisionHardshipException"
+      ]
+    },
+    {
+      "section": "30",
+      "provision_key": "v3:5a2fcb98bc7de0a2c193b3d9dbdbe3a26b5c66abb1b89aba4cac31140a61aed7",
+      "text_sha256": "4641c5ba949816c6e8f9eec5d6f487e4365d3192819688656a903eda0d9afd41",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityInformationRequests:requestWithin30Two",
+        "LeanAuLaw.Commonwealth.DisabilityInformationRequests:evidenceException30Three",
+        "LeanAuLaw.Commonwealth.DisabilityInformationRequests:requestUnlawfulUnder30"
+      ]
+    },
+    {
+      "section": "31",
+      "provision_key": "v3:94d0416dbb73f1e16ddffd9408f2eec3e7875a9a3b50fd0db3ad38429a1da9dd",
+      "text_sha256": "447c1710e8811f4d18005335499216430f3160a631f5ff24c67d2041232a629f",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:standardPower31",
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:commentsConsidered31",
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:notBarredByDisallowance31"
+      ]
+    },
+    {
+      "section": "32",
+      "provision_key": "v3:582ecb19f7d0e2eb919f0570fd89240f7dc75ac37b208d5d5b7b672322db1eca",
+      "text_sha256": "4c5993d7276376a598988c6be550bb582cd6a6e103e6fce15c092dfc52f4fd12",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:contravention32"
+      ]
+    },
+    {
+      "section": "33",
+      "provision_key": "v3:c7ff0beb3783cdc94ec4aa24f6578691bb10dc221d4bf8c87a8d2522d4af9a9a",
+      "text_sha256": "2c815defde7e719b29c38db568d8b7b18706635b2739e8e2305a3f15ecc9b5a0",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:divisionFiveApplies33"
+      ]
+    },
+    {
+      "section": "34",
+      "provision_key": "v3:150655ad78338b4e9ce99f6467080c7f5374c60fa5c9e86aca911d771f4e80aa",
+      "text_sha256": "40e44735abad5adacdbe9098c6071536c7c766c00adb9e5d5ce5fb1b87473a1a",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:displacedByStandard34"
+      ]
+    },
+    {
+      "section": "35",
+      "provision_key": "v3:1f68ea1ffee79c088a8e035ffc8ab312b34819ef53a64d4f5995ff3c969487e1",
+      "text_sha256": "29c330b15dcb02a8abe4578229236fc256a2f08c9ca7e4ccbcfaf1d002fc8bba",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:nexus35",
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:harassment35"
+      ]
+    },
+    {
+      "section": "37",
+      "provision_key": "v3:65828791cb63a36f9cbeca6e12d2c397738f190c083d7a3ba5dfe71acfbd60e3",
+      "text_sha256": "906f3d122f3f04153ad52f364fee4101aa7da925b062f590ae979d550988748d",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:harassment37"
+      ]
+    },
+    {
+      "section": "39",
+      "provision_key": "v3:bb67d22ee90c39190da7703522a8b9ce829664f7dfe6fb26fa0b906d24588da2",
+      "text_sha256": "c1e0712798f74db00969b008bc322edf647035e4dc179ed62e59b513b8241164",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:harassment39"
+      ]
+    },
+    {
+      "section": "41",
+      "provision_key": "v3:7525ed5a37d6550125d4e64b44a2e52781d3bafcec2a3ee2350550ba7d5683bd",
+      "text_sha256": "6f548a238c70abe3192724e63556f55eaed872ffab36dee398222ff0f5d035f3",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:defaultNoOffence41"
+      ]
+    },
+    {
+      "section": "42",
+      "provision_key": "v3:f279e2edbe7ede1f7e298dae597692aab15dfbcae37f29838f2f1bf1f748ac3b",
+      "text_sha256": "b8153e08d6724c9d8bbd1058c9ee9177c47ffd62ae427ac6d5764b9456dba261",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:protectedGround42",
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:victimisation42",
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:offence42"
+      ]
+    },
+    {
+      "section": "43",
+      "provision_key": "v3:27d10623fdcdbe74d5703652057527a9ce64268f77335c5240f9289b20fa8fbb",
+      "text_sha256": "7248ac1ed04b720d1dc4568a999e30ce498a4657ad0b672395130512237a114b",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:offence43",
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:specifiedUnlawfulAct"
+      ]
+    },
+    {
+      "section": "44",
+      "provision_key": "v3:1fcd0346ca3350eb974b7beda3bb2ec31a82203c4e4628aad759f7523da815a8",
+      "text_sha256": "9ccf38e07194a1f3ac6828ba3b4da932555d8b9171abe78cfcef2387166731e1",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityHarassment:offence44"
+      ]
+    },
+    {
+      "section": "45",
+      "provision_key": "v3:cdf5f03014b4795dc1481d8477b7222689a81afaf63f0123d8e46f85a3815982",
+      "text_sha256": "ab855b5e774b77383173e42ee78df77b33ec1b3c3eda623d0e16c24d85110f47",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:intendedMeasure45",
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:specialMeasure45"
+      ]
+    },
+    {
+      "section": "46",
+      "provision_key": "v3:9a9dcae8c6079cda06b7f03ff7c79f284bcc7bb0900fde35629979529debfbfd",
+      "text_sha256": "a32a1c5cde032dfa22382bd656bc7f361fee862333c5a4c2692431c8635e205b",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:insuranceEvidence46",
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:geneticBar46",
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:insuranceException46"
+      ]
+    },
+    {
+      "section": "47",
+      "provision_key": "v3:8128a725e613ec9f7f63858f3b6de0cd13267884fefefb4f7d3cd52e800c6afd",
+      "text_sha256": "2b363adad45e5b871f138597d59ab48f24a65362e324a9daf4abd1081263345a",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:industrialWage47",
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:minimumWageOrder47",
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:prescribedLaw47",
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:statutoryAuthority47"
+      ]
+    },
+    {
+      "section": "48",
+      "provision_key": "v3:1fafeaf00d343accc617a04585a2650c2896c5ba9bb7061991407ec4ecf1e6f2",
+      "text_sha256": "aa08f55cb2280b26e61d10f84e5fa8f9428beaac24dceb241f4aee9401075b4d",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:infectiousDisease48"
+      ]
+    },
+    {
+      "section": "49",
+      "provision_key": "v3:5d6028efb713a1d8285c31740ff707fbdfd367e09d47312d9e9e392d4da6b8a8",
+      "text_sha256": "814a363677369c08e1b838f502f1d721879b06856eeccc08394474b82c642ce8",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:charityProvision49",
+        "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:charityAct49"
+      ]
+    },
+    {
+      "section": "51",
+      "provision_key": "v3:af19a259bc3a357e7814ea7898b68c663fb3c22c8d0fecac8ed0848bdd5f0832",
+      "text_sha256": "356e32e17a2f0d097b02be332959d0c90ac8b59de4baeb980f69c457254ef417",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:pensionProvision51",
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:pensionCompliance51"
+      ]
+    },
+    {
+      "section": "52",
+      "provision_key": "v3:6239e7798ce379a84b2eb88f2bba81af721c0ea32e7f3e65621de7718b2d40c7",
+      "text_sha256": "e01534172987eb37014af6942c522457bfaba931811d8cc0d809c633955282e9",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:migration52"
+      ]
+    },
+    {
+      "section": "53",
+      "provision_key": "v3:38aa11477445a63de86bf733fb0b9b4c593c5605be6afa21749bd58a47d4de14",
+      "text_sha256": "2c6cf5684d4611912d5a9ef3929b28342f27d78472ecee6f65f66833a1042c1e",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "54",
+      "provision_key": "v3:b09a959f62a9ba75a47fc38dc75c0743fce81e10a36e74a361bc8ab35f3450bd",
+      "text_sha256": "f1f44176628ecd5d514a605e95cdfb4ad947609d2dedb49fba7e369c32eebc2b",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "54A",
+      "provision_key": "v3:88fbd8677e7a5853a4158008322f402d15c2c57aa5d4f89d82f6054d754a2823",
+      "text_sha256": "3859cd3241e2f53b1e198022304f68977d02ca29a8e667e0afffb237793a2a8a",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityInformationRequests:animalEvidenceRequest54AFive",
+        "LeanAuLaw.Commonwealth.DisabilityInformationRequests:selectedDiscriminationScreen54ASix"
+      ]
+    },
+    {
+      "section": "55",
+      "provision_key": "v3:0937f8b5b0bcb33dbcca6d9bb7a812067e5b89dac8e3bc1cb054a52152602de8",
+      "text_sha256": "11606d0a0f17edc607cc66ce7ef0dbffa6ed074b4cb7576125f06db42fb6f716",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:grantPower55",
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:renewalPower55",
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:periodCondition55",
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:exemptionApplies55"
+      ]
+    },
+    {
+      "section": "56",
+      "provision_key": "v3:fc8dff165a5c55c17d0ad4bb89b7bde0270f7c5d6556a685927ba0d5c4475177",
+      "text_sha256": "91cbbed8a6c8a8d36f7c244aea72b46d384b63ba27b3cb629640f72b4a4cccba",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:reviewApplication56"
+      ]
+    },
+    {
+      "section": "57",
+      "provision_key": "v3:cbda3ac92adc0a3fade2e5488841eac2c9e3245721dc56a5c831e2f69e717f37",
+      "text_sha256": "fb5cbcd913a4f95c4962dfce0232bac0185bc6ddddc082d0c404feb33ea17e99",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:notice57",
+        "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions:decisionValidityAfterNotice57"
+      ]
+    },
+    {
+      "section": "58",
+      "provision_key": "v3:b293c318873df66c84f42b8b8ead27e7b8319f135dd3d21e92a87988e48794dd",
+      "text_sha256": "7d63ec3f84d77940cf80aacf435f8d8026fd5c6ada81dc6a379c8a50127aef71",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:exemptionEffect58"
+      ]
+    },
+    {
+      "section": "58A",
+      "provision_key": "v3:f578f54e697ba0c5ec30d312035a4273a442ca186c437aa4df553cbf5eef0ed2",
+      "text_sha256": "321851283c3daec62e380cd380d2c02d76b2609f0b1931bd63bcd5a7ac497a6f",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:unlawfulVictimisation58A"
+      ]
+    },
+    {
+      "section": "59",
+      "provision_key": "v3:5e2e8a43205e736a913875ab686230208dec415e84361c4f84308e928ae6f47c",
+      "text_sha256": "896eb5e85d65b9c5f2030c7bf010cb2e7080f5e98a10cdb728b232918cf2ca6a",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityActionPlans:actionPlanner59"
+      ]
+    },
+    {
+      "section": "60",
+      "provision_key": "v3:37e5a1d5cb1d2096eae10726f20ec3fa7c57abd1f3622f5be649bad715a0d90d",
+      "text_sha256": "217b3c9b93448071ea34fcbee12e7eab461b839b23aab665d3dbb63c624325a9",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityActionPlans:mayPrepareAndImplement60"
+      ]
+    },
+    {
+      "section": "61",
+      "provision_key": "v3:105824413f0379e0f676a03919f8c7fb297dac4c0deb39f735e861de161995df",
+      "text_sha256": "831b4665966fc2de6c9e68203c3f796c9c3ee2c22524b6d8a925e71ac01a4343",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityActionPlans:requiredContents61"
+      ]
+    },
+    {
+      "section": "62",
+      "provision_key": "v3:2ac388992eae3fac661057c4fcb599da7d1acceaae1a66608a2755d44fd25629",
+      "text_sha256": "255048cae07d55400fb8f9e6fdfa0747e70e31b9a02e9518c56ca8e682fd192d",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityActionPlans:additionalProvision62"
+      ]
+    },
+    {
+      "section": "63",
+      "provision_key": "v3:e04e414900e3876cb5e7c4469e59455c0a91626dd9d481cc415db78420f03b83",
+      "text_sha256": "1d141a95b2db32a0cd7508bfcbc41f6dc511792ae80fea325cc7de0b24baf101",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityActionPlans:mayAmend63"
+      ]
+    },
+    {
+      "section": "64",
+      "provision_key": "v3:6d162efe9077c6257ea3d03bb6e0fd8835787528ba5e509ccfdaaafcac433a1e",
+      "text_sha256": "987b389fe3671928d8763348dfc20fdd13b81e359fca51742b9155e7e5804dbf",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityActionPlans:mayGiveCopy64",
+        "LeanAuLaw.Commonwealth.DisabilityActionPlans:publicCopyDuty64"
+      ]
+    },
+    {
+      "section": "67",
+      "provision_key": "v3:52d8ae1d4d09b05477fe065570771f5a7d086816b62622a756596d17475c2df2",
+      "text_sha256": "8010e825d943ba5254cd58c3aaa2f1d9096f1775d505fb53adbfafbcd37fcff4",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "107",
+      "provision_key": "v3:d953c62ae901912c35bb18fd650e10e5a5a9c0ae0f8bea7143524395dc51e7aa",
+      "text_sha256": "624122f95f19e02469715657b4a0d7302269c9796dc58e42333e8bba85e7686a",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "113",
+      "provision_key": "v3:f2137d4988dd52d8fbb65319fe32a3eb82288ce88b7e0568ba36f1ce2e4cc236",
+      "text_sha256": "7be60d6118a854dc1b03655cdeeaedf2dd22326953c756ea34278eba9a73c87e",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "114",
+      "provision_key": "v3:ca5401e233caef90107f2aa03ab0dbcba7f6987dc26427756334df9f0dd8657a",
+      "text_sha256": "e732e22df00403617d1ea4c4027a1f2d40e43f15a0c6bbf0a0caeccc4d42b0d4",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "115",
+      "provision_key": "v3:09289aed79dcb2ad9a01e9936ee8bd98c5ca2bd059dc88ba2cb04a56d7e7839b",
+      "text_sha256": "7fb9e1137989b254f9400dc19658f3becc4c1d1239848c0cc32d7e45d204b24d",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "116",
+      "provision_key": "v3:de392f31c0277ce421a07a058328edf87bcef5b513864aabd4c916c453f2ff80",
+      "text_sha256": "1673c4d916ad572999edf39a861540446fb6e9402ba5515537616c5e4fadc64f",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "117",
+      "provision_key": "v3:be431142f73782878a81b99c0e0408df1c65c314ba2a7599e5d31dbd3c9af577",
+      "text_sha256": "7e42021c418b026aefad0e57890579d01fd2ad4f57fa38873dd3c1ce6f2e9a78",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "118",
+      "provision_key": "v3:0e861c3895c140c0eba66c685df84de37c0c4648b80e67ae1a21443dba04eaac",
+      "text_sha256": "6fd5e3fec9baaa720299fb4a55c37fcb1d298f6aae0bc47b30811e80138ca34e",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "119",
+      "provision_key": "v3:b6f1335ed2e134e9088807c1ea543ad82551ecbe0ca35486e662feae8ce5b5ec",
+      "text_sha256": "58921f885c99e48d30308e5e09568c278bc77cb075650410ac14d4057176d026",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "120",
+      "provision_key": "v3:102eea51e910ba3fff30a7b4a3c6809abefbf8e17d9d1ecd4140df83838a7497",
+      "text_sha256": "64a0ac0d9ae24c825b5e335bb07f52ed5826d06714db17aa4d4e5fefdf5ec4f1",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "121",
+      "provision_key": "v3:bf38f25b9e2d9769717ac488cb2658e1729151ef8758a9e47596ef64ac8dd21c",
+      "text_sha256": "ecf24b5a98e6c533eaf4c7deeb3da64c7a0b4f16a7bf7e4204642b0ad3cf975e",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "122",
+      "provision_key": "v3:cd00fe96e5af54264c0b0501e0e18ae9f5aa025e97b2df34ba3f4132fd277e91",
+      "text_sha256": "f92f24a48679f6df5c6441deb42adb687243eb03d3d36dae8c9d5b3ccc46efac",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:deemedAct122"
+      ]
+    },
+    {
+      "section": "123",
+      "provision_key": "v3:0da01d4e58594b3e6a41af1e78225c06263267c2cd9614eeb05768c19aa919b9",
+      "text_sha256": "9726f0cdeb2b5b51c388c34256de7e67c99bf261dd8467bf0d3032fadeb49613",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:sufficientMind123",
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:attributedConduct123",
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:noImprisonment123",
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:expresslyIncludedMind123"
+      ]
+    },
+    {
+      "section": "124",
+      "provision_key": "v3:41903a47e9f070228172cab3505b1db551271ec6fdeb63d0275c18da13dc7432",
+      "text_sha256": "6a698c54bc5df5ae22e64b1c5984cdb0a45d8bb254070cfed363202d14183379",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:commonwealthEmployer124"
+      ]
+    },
+    {
+      "section": "125",
+      "provision_key": "v3:657b11ca60668629c170cc6c51af77d039a05761e8640e5ac46cd124917d75a8",
+      "text_sha256": "56f5370c5945c37702831edcbfb8bf81b28721f71d8b63a6e503d44f91a60d6c",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:noConferredAction125"
+      ]
+    },
+    {
+      "section": "126",
+      "provision_key": "v3:ad1e74bef471224dd81b43e863e92669e9e7aca9c1a211947b030d4c952b9628",
+      "text_sha256": "682eabdef12a3675d105228d4d386b67badfcf46e5c6b86a9dbac71688402ec1",
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:damagesProtection126",
+        "LeanAuLaw.Commonwealth.DisabilityAttribution:submissionProtection126"
+      ]
+    },
+    {
+      "section": "127",
+      "provision_key": "v3:7bd0c5d5a86be49245a4330d6b742e36ac8741d467acd1e09d0fc6d9ad5e065b",
+      "text_sha256": "c4e93e837445cc9bf198ce64c3764a8bc5f8eaaa48e0d33a579e37b0d53466d5",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "128",
+      "provision_key": "v3:6a98d4be8e045b0af1a345b73c800e007f56f4d3fe09ffb6c43ea22d9c8b8dde",
+      "text_sha256": "53c6a262b96079aab63b415fc6af232c866ff3bd963b31eb2b77a144168d6ae5",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "129",
+      "provision_key": "v3:4b1e3352613cb5a190352a68cb49f6bcd295d4b5a84d03faa18ef36c2cabad54",
+      "text_sha256": "7c5cc3dab613b25fa3c319fe4e3b374497248423c8d70bda3a8b1bdefee6f1bd",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "131",
+      "provision_key": "v3:a1e90f45a80c434a91356710d22053e1d3a608a66ad165dee8bfc289ec25f389",
+      "text_sha256": "673529a0ebf871543b2eddaee342503cd45ff6f353b68b38925ffb2dea4caf71",
+      "status": "unmapped",
+      "declarations": []
+    },
+    {
+      "section": "132",
+      "provision_key": "v3:e4dd62e0ca76b8d0faabf12f905dbe0f7203ba4335209677005337d8fd98205a",
+      "text_sha256": "1543ed7eaa7552d1b04ca0aa226b91673053ac5f26b2676b2d31772c5e4357eb",
+      "status": "unmapped",
+      "declarations": []
+    }
+  ]
+}

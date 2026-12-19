@@ -18,9 +18,9 @@ from tools.parse_commonwealth import validate_manifest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def call(model, prompt):
+def call(model, prompt, *, output_format="json"):
     body = {"model": model, "messages": [{"role": "user", "content": prompt}],
-            "format": "json", "stream": False, "think": False, "keep_alive": -1,
+            "format": output_format, "stream": False, "think": False, "keep_alive": -1,
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 700}}
     request = Request(OLLAMA_URL + "/api/chat", data=json.dumps(body).encode(),
                       headers={"Content-Type": "application/json"}, method="POST")

@@ -1,0 +1,295 @@
+{
+  "config": {
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "prompt": "scoped-v4",
+    "instructions_sha256": "49037997c17363af8df29904dd1573dbd15f21988ddf4003f6f29fe26450a25e",
+    "context": 8192,
+    "max_tokens": 700,
+    "temperature": 0,
+    "thinking": false,
+    "keep_alive": -1,
+    "baseline_sha256": "10f503335ec1725c89aebb703d8f6f26826f60fa17edb176b6fa6784b97482fb",
+    "schema_sha256": "89f1c74b9a346e29e8151ced307cc52ebb09459ac76bdacae05861f39e50899f"
+  },
+  "sources": {
+    "governor-general-act-1974": {
+      "version_id": "C2026C00257",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+      "provision": "4AA(1)",
+      "prompt_sha256": "77ad91a145c73b4f6b20a8c8c4f7b0d8d802d5a612b3eb661709321af1a0cead",
+      "elapsed_ms": 3913.21,
+      "response": "{\n  \"citation\": [\n    \"Governor-General Act 1974, C2026C00257, section 4AA(1)\"\n  ],\n  \"conditions\": [\n    \"a person who is, or has previously been, the Governor-General dies on or after 1 July 2006 without leaving a spouse\",\n    \"a person who is, or has previously been, the Governor-General has died leaving a spouse or spouses and: (i) if there was only one spouse—that spouse dies on or after 1 July 2006; or (ii) if there was more than one spouse—both or all of the spouses have died and the death of the last surviving spouse occurs on or after 1 July 2006\",\n    \"on the last day on which the person held office as Governor-General, the person was not a qualified employee (within the meaning of the Superannuation (Productivity Benefit) Act 1988)\"\n  ],\n  \"consequence\": [],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\n    \"qualified employee (within the meaning of the Superannuation (Productivity Benefit) Act 1988)\"\n  ],\n  \"lean_model_sketch\": \"The section applies if the Governor-General dies without a spouse or if spouses die after 1 July 2006 and was not a qualified employee at the end of their term.\"\n}",
+      "response_valid": true,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 488,
+        "generated_tokens": 306,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 135968484,
+        "prompt_eval_duration": 114560000,
+        "eval_duration": 3614610000,
+        "total_duration": 3912452474
+      },
+      "grounding": {
+        "items": 3,
+        "exact_items": 3
+      },
+      "status": "completed"
+    },
+    "acts-interpretation-act-1901": {
+      "version_id": "C2026C00117",
+      "source_sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
+      "excerpt_sha256": "b8e94e2cc2eb96fe022300979676e8a2bc5e94d59b48c626a6cf918a5e3f5f8c",
+      "provision": "15AA",
+      "prompt_sha256": "aefff27459768c4df4628e74139ee61473fcb550e56cf334f91f1aa00bcfa40e",
+      "elapsed_ms": 1832.74,
+      "response": "{\n  \"citation\": [\"Acts Interpretation Act 1901, C2026C00117, section 15AA\"],\n  \"conditions\": [\"In interpreting a provision of an Act\"],\n  \"consequence\": [\"the interpretation that would best achieve the purpose or object of the Act (whether or not that purpose or object is expressly stated in the Act) is to be preferred to each other interpretation\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"purpose or object\"],\n  \"lean_model_sketch\": \"Section 15AA prioritizes interpretations that best achieve the Act's purpose or object, even if not explicitly stated, over other interpretations.\"\n}",
+      "response_valid": true,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 352,
+        "generated_tokens": 147,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 131851199,
+        "prompt_eval_duration": 301289000,
+        "eval_duration": 1365764000,
+        "total_duration": 1831984563
+      },
+      "grounding": {
+        "items": 2,
+        "exact_items": 2
+      },
+      "status": "completed"
+    },
+    "ndis-supports-for-participants-rules-2013": {
+      "version_id": "F2025C00323",
+      "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+      "excerpt_sha256": "18cdd6f86024ead764ca501d4c55ff14772e1fd18bbb2c5aa1f8008da6861edb",
+      "provision": "5.1",
+      "prompt_sha256": "6196a9d304274b25fc59521248a27664ec49b8a490d415b788bdcb401d8b435a",
+      "elapsed_ms": 2516.81,
+      "response": "{\n  \"citation\": [\n    \"National Disability Insurance Scheme (Supports for Participants) Rules 2013, F2025C00323, section 5.1\"\n  ],\n  \"conditions\": [\n    \"it is likely to cause harm to the participant or pose a risk to others\",\n    \"it is not related to the participant’s disability\",\n    \"it duplicates other supports delivered under alternative funding through the NDIS\",\n    \"it relates to day-to-day living costs (for example, rent, groceries and utility fees) that are not attributable to a participant’s disability support needs\"\n  ],\n  \"consequence\": [\n    \"A support will not be provided or funded under the NDIS\"\n  ],\n  \"exceptions_or_limits\": [\n    \"[]\"\n  ],\n  \"unresolved_terms\": [\n    \"day-to-day living costs\"\n  ],\n  \"lean_model_sketch\": \"The rule outlines conditions under which a support is excluded from NDIS funding, focusing on harm, relevance to disability, duplication, and non-essential living costs.\"\n}",
+      "response_valid": true,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 404,
+        "generated_tokens": 226,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 131343079,
+        "prompt_eval_duration": 156087000,
+        "eval_duration": 2192800000,
+        "total_duration": 2516074980
+      },
+      "grounding": {
+        "items": 6,
+        "exact_items": 5
+      },
+      "status": "completed"
+    },
+    "national-disability-insurance-scheme-act-2013": {
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+      "provision": "4",
+      "prompt_sha256": "b7ced1ea1e3cfc0706247fc45f9670222bc0658ed6797fb6f124d6ce0f3c2c34",
+      "elapsed_ms": 10472.91,
+      "response": "{\n  \"citation\": [\n    \"National Disability Insurance Scheme Act 2013, C2026C00517, section 4\"\n  ],\n  \"conditions\": [\n    \"People with disability have the same right as other members of Australian society to realise their potential for physical, social, emotional and intellectual development.\",\n    \"People with disability should be supported to participate in and contribute to social and economic life.\",\n    \"People with disability and their families and carers should have certainty that people with disability will receive the care and support they need over their lifetime.\",\n    \"People with disability should be supported to exercise choice, including in relation to taking reasonable risks, in the pursuit of their goals and the planning and delivery of their supports.\",\n    \"People with disability should be supported to receive reasonable and necessary supports, including early intervention supports.\",\n    \"People with disability have the same right as other members of Australian society to respect for their worth and dignity and to live free from abuse, neglect and exploitation.\",\n    \"People with disability have the same right as other members of Australian society to pursue any grievance.\",\n    \"People with disability have the same right as other members of Australian society to be able to determine their own best interests, including the right to exercise choice and control, and to engage as equal partners in decisions that will affect their lives.\",\n    \"People with disability should be supported in all their dealings and communications with the Agency and the Commission so that their capacity to exercise choice and control is maximised in a way that is appropriate to their circumstances and cultural needs.\",\n    \"People with disability are central to the National Disability Insurance Scheme and should be included in a co ‑ design capacity.\",\n    \"People with disability should have their privacy and dignity respected.\",\n    \"Reasonable and necessary supports for people with disability should: (a) support people with disability to pursue their goals and maximise their independence; and (b) support people with disability to live independently and to be included in the community as fully participating citizens; and (c) develop and support the capacity of people with disability to undertake activities that enable them to participate in the community and in employment.\",\n    \"The role of families, carers and other significant persons in the lives of people with disability is to be acknowledged and respected.\",\n    \"The relationship between people with disability and their families and carers is to be recognised and respect.\",\n    \"The role of advocacy in representing the interests of people with disability is to be acknowledged and respected, recognising that advocacy supports people with disability by: (a) promoting their independence and social and economic participation; and (b) promoting choice and control in the pursuit of their goals and the planning and delivery of their supports; and (c) maximising independent lifestyles of people with disability and their full inclusion in the community.\",\n    \"People with disability should be supported to receive supports outside the National Disability Insurance Scheme, and be assisted to coordinate these supports with the supports provided under the National Disability Insurance Scheme.\",\n    \"In exercising their right to choice and control, people with disability require access to a diverse and sustainable market for disability supports in which innovation, quality, continuous improvement, contemporary best practice and effectiveness in the provision of those supports is promoted.\",\n    \"Positive personal and social development of people with disability, including children and young people, is to be promoted.\",\n    \"It is the intention of the Parliament that the Ministerial Council, the Minister,",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "length",
+      "usage": {
+        "prompt_tokens": 1036,
+        "generated_tokens": 700,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 127340204,
+        "prompt_eval_duration": 433816000,
+        "eval_duration": 9866465000,
+        "total_duration": 10472153084
+      },
+      "grounding": null,
+      "status": "completed"
+    },
+    "migration-act-1958": {
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+      "provision": "3A",
+      "prompt_sha256": "169b09d6d7e38bd327ed85457edae5eb48466404cb992f45603032494bcef107",
+      "elapsed_ms": 4521.59,
+      "response": "{\n  \"citation\": [\n    \"Migration Act 1958, C2026C00522, section 3A\"\n  ],\n  \"conditions\": [\n    \"Unless the contrary intention appears, if a provision of this Act: (a) would, apart from this section, have an invalid application; but (b) also has at least one valid application\"\n  ],\n  \"consequence\": [\n    \"it is the Parliament’s intention that the provision is not to have the invalid application, but is to have every valid application\"\n  ],\n  \"exceptions_or_limits\": [\n    \"Despite subsection (1), the provision is not to have a particular valid application if: (a) apart from this section, it is clear, taking into account the provision’s context and the purpose or object underlying this Act, that the provision was intended to have that valid application only if every invalid application, or a particular invalid application, of the provision had also been within the Commonwealth’s legislative power; or (b) the provision’s operation in relation to that valid application would be different in a substantial respect from what would have been its operation in relation to that valid application if every invalid application of the provision had been within the Commonwealth’s legislative power.\"\n  ],\n  \"unresolved_terms\": [\n    \"invalid application\",\n    \"valid application\"\n  ],\n  \"lean_model_sketch\": \"This section ensures provisions of the Act are interpreted to avoid exceeding Commonwealth power, prioritizing valid applications over invalid ones, with exceptions where specific invalid applications were intended only if within legislative power or where operation would differ substantially if invalid applications were within power.\"\n  }",
+      "response_valid": true,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 668,
+        "generated_tokens": 340,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 129937511,
+        "prompt_eval_duration": 203291000,
+        "eval_duration": 4134161000,
+        "total_duration": 4520787088
+      },
+      "grounding": {
+        "items": 3,
+        "exact_items": 3
+      },
+      "status": "completed"
+    },
+    "migration-regulations-1994": {
+      "version_id": "F2026C01289",
+      "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "provision": "1.04",
+      "prompt_sha256": "0b9ad73700b9faf344fd9bc5c3abd73151176f779e1e72c591497500af231b11",
+      "elapsed_ms": 4179.52,
+      "response": "{\n  \"citation\": [\n    \"Migration Regulations 1994, F2026C01289, section 1.04\"\n  ],\n  \"conditions\": [\n    \"A person (in this regulation called the adoptee) is taken to have been adopted by a person (in this regulation called the adopter) if, before the adoptee attained the age of 18 years, the adopter assumed a parental role in relation to the adoptee under:\"\n  ],\n  \"consequence\": [\n    \"the adopter became so recognised\"\n  ],\n  \"exceptions_or_limits\": [\n    \"the Minister is satisfied that: (i) formal adoption of the kind referred to in paragraph (1)(b): (A) was not available under the law of the place where the arrangements were made; or (B) was not reasonably practicable in the circumstances; and (ii) the arrangements have not been contrived to circumvent Australian migration requirements\"\n  ],\n  \"unresolved_terms\": [\n    \"formal adoption arrangements\",\n    \"formal adoption of the kind referred to in paragraph (1)(b)\",\n    \"usual practice, or a recognised custom, in the culture or cultures of the adoptee and the adopter\",\n    \"child ‑ parent relationship\"\n  ],\n  \"lean_model_sketch\": \"This section defines adoption for migration purposes, covering formal and informal adoption scenarios, with conditions, consequences, and exceptions related to recognition and Ministerial satisfaction regarding the nature and legality of the arrangements.\"\n}",
+      "response_valid": true,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 647,
+        "generated_tokens": 319,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 134229706,
+        "prompt_eval_duration": 153025000,
+        "eval_duration": 3835137000,
+        "total_duration": 4178871247
+      },
+      "grounding": {
+        "items": 3,
+        "exact_items": 2
+      },
+      "status": "completed"
+    },
+    "corporations-act-2001": {
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "provision": "5A",
+      "prompt_sha256": "b51e8b11256046892436a39c2e410a7ff734170e711786864dfcde6e1c126a31",
+      "elapsed_ms": 5608.07,
+      "response": "{\n  \"citation\": [\n    \"Corporations Act 2001, C2026C00545, section 5A\"\n  ],\n  \"conditions\": [\n    \"a reference in this section to the Crown in a particular right includes a reference to an instrumentality or agency (whether a body corporate or not) of the Crown in that right\",\n    \"Chapter 5 (except Part 5.8) binds the Crown in right of the Commonwealth, of each of the States, of the Australian Capital Territory and of the Northern Territory\",\n    \"Chapters 6, 6A, 6B, 6C and 6D: (a) bind the Crown in right of the Commonwealth; and (b) do not bind the Crown in right of any State, of the Australian Capital Territory or of the Northern Territory\",\n    \"A provision of Chapter 5D, 6CA or 7 only binds the Crown in a particular capacity in circumstances (if any) specified in the regulations\",\n    \"Nothing in this Act makes the Crown in any right liable to a pecuniary penalty or to be prosecuted for an offence\"\n  ],\n  \"consequence\": [],\n  \"exceptions_or_limits\": [\n    \"Nothing in this Act makes the Crown in any right liable to a pecuniary penalty or to be prosecuted for an offence\"\n  ],\n  \"unresolved_terms\": [\n    \"instrumentality or agency (whether a body corporate or not) of the Crown in that right\"\n  ],\n  \"lean_model_sketch\": \"Section 5A of the Corporations Act 2001 outlines the application of the Act to the Crown, specifying which parts of the Act bind the Crown in different capacities and rights, and limiting liability of the Crown to pecuniary penalties or prosecution for an offence.\"\n}",
+      "response_valid": true,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 498,
+        "generated_tokens": 382,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 126559025,
+        "prompt_eval_duration": 303549000,
+        "eval_duration": 5146592000,
+        "total_duration": 5607383365
+      },
+      "grounding": {
+        "items": 6,
+        "exact_items": 6
+      },
+      "status": "completed"
+    },
+    "corporations-regulations-2001": {
+      "version_id": "F2026C00854",
+      "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+      "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+      "provision": "1.0.02AA",
+      "prompt_sha256": "584021a0b3250d2ad6e4057fc81e504f1e84577618c00f938b65e6e5df6cd60a",
+      "elapsed_ms": 2459.21,
+      "response": "{\n  \"citation\": [\n    \"Corporations Regulations 2001, F2026C00854, section 1.0.02AA\"\n  ],\n  \"conditions\": [\n    \"ADI included in the class of ADIs specified in subregulation (3)\"\n  ],\n  \"consequence\": [\n    \"The prior notice requirement for an ADI is a period of not more than 7 days before a withdrawal or transfer of funds from a facility made available by the ADI.\"\n  ],\n  \"exceptions_or_limits\": [\n    \"[]\"\n  ],\n  \"unresolved_terms\": [\n    \"basic deposit product\",\n    \"ADI\",\n    \"Banking Act 1959\"\n  ],\n  \"lean_model_sketch\": \"This regulation defines the prior notice requirement for certain ADIs, specifying a maximum of 7 days before a withdrawal or transfer of funds from a facility, applicable to ADIs entitled to use specific expressions under the Banking Act 1959.\"\n}",
+      "response_valid": true,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 450,
+        "generated_tokens": 215,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 140344516,
+        "prompt_eval_duration": 149608000,
+        "eval_duration": 2116870000,
+        "total_duration": 2458602352
+      },
+      "grounding": {
+        "items": 3,
+        "exact_items": 1
+      },
+      "status": "completed"
+    },
+    "fair-work-act-2009": {
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "excerpt_sha256": "4725f4f3b0150abd850ba5596fbac263a13b45e243f43bab62df803249829895",
+      "provision": "3",
+      "prompt_sha256": "eb474fbf7344071d1fb422be1daf9992c1101ff37117a1c9becff371cf7a1366",
+      "elapsed_ms": 7580.93,
+      "response": "{\n  \"citation\": [\n    \"Fair Work Act 2009, C2026C00355, section 3\"\n  ],\n  \"conditions\": [\n    \"providing workplace relations laws that are fair to working Australians, promote job security and gender equality, are flexible for businesses, promote productivity and economic growth for Australia’s future economic prosperity and take into account Australia’s international labour obligations\",\n    \"ensuring a guaranteed safety net of fair, relevant and enforceable minimum terms and conditions through the National Employment Standards, modern awards and national minimum wage orders\",\n    \"ensuring that the guaranteed safety and fair, relevant and enforceable minimum wages and conditions can no longer be undermined by the making of statutory individual employment agreements of any kind given that such agreements can never be part of a fair workplace relations system\",\n    \"ensuring a safety net of fair and relevant minimum terms and conditions for regulated workers through enforceable minimum standards orders and related measures\",\n    \"ensuring a safety net of fair and relevant minimum terms and conditions for persons in a road transport contractual chain through enforceable road transport contractual chain orders and through road transport contractual chain guidelines\",\n    \"providing appropriate remedies in relation to unfair terms of services contracts\",\n    \"assisting employees to balance their work and family responsibilities by providing for flexible working arrangements\",\n    \"enabling fairness and representation at work and the prevention of discrimination by recognising the right to freedom of association and the right to be represented, protecting against unfair treatment and discrimination, providing accessible and effective procedures to resolve grievances and disputes and providing effective compliance mechanisms\",\n    \"achieving productivity and fairness through an emphasis on enterprise ‑ level collective bargaining underpinned by simple good faith bargaining obligations and clear rules governing industrial action\",\n    \"acknowledging the special circumstances of small and medium ‑ sized businesses\"\n  ],\n  \"consequence\": [\n    \"promotes national economic prosperity and social inclusion for all Australians\"\n  ],\n  \"exceptions_or_limits\": [\n    \"[]\"\n  ],\n  \"unresolved_terms\": [\n    \"enterprise ‑ level collective bargaining\",\n    \"simple good faith bargaining obligations\",\n    \"clear rules governing industrial action\",\n    \"road transport contractual chain guidelines\",\n    \"enforceable minimum standards orders\",\n    \"enforceable road transport contractual chain orders\",\n    \"modern awards\",\n    \"national minimum wage orders\",\n    \"National Employment Standards\",\n    \"statutory individual employment agreements\"\n  ],\n  \"lean_model_sketch\": \"The section outlines the object of the Fair Work Act 2009, which is to establish a balanced framework for workplace relations that promotes economic prosperity and social inclusion through various measures, including fair workplace laws, safety nets, and protections against discrimination.\"\n}",
+      "response_valid": true,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 671,
+        "generated_tokens": 561,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 127981022,
+        "prompt_eval_duration": 204848000,
+        "eval_duration": 7210435000,
+        "total_duration": 7580353096
+      },
+      "grounding": {
+        "items": 12,
+        "exact_items": 10
+      },
+      "status": "completed"
+    },
+    "income-tax-assessment-act-1997": {
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "provision": "6-5",
+      "prompt_sha256": "d779e81191a583a189b447e7c52164258ea66bf5ce6a4551fb67340f0392c210",
+      "elapsed_ms": 2832.02,
+      "response": "{\n  \"citation\": [\n    \"Income Tax Assessment Act 1997, C2026C00471, section 6-5\"\n  ],\n  \"conditions\": [\n    \"You are an Australian resident\",\n    \"You are a foreign resident\"\n  ],\n  \"consequence\": [\n    \"Your assessable income includes the ordinary income you derived directly or indirectly from all sources, whether in or out of Australia, during the income year.\",\n    \"Your assessable income includes: (a) the ordinary income you derived directly or indirectly from all Australian sources during the income year; and (b) other ordinary income that a provision includes in your assessable income for the income year on some basis other than having an Australian source.\"\n  ],\n  \"exceptions_or_limits\": [\n    \"[]\"\n  ],\n  \"unresolved_terms\": [\n    \"ordinary income\"\n  ],\n  \"lean_model_sketch\": \"The section defines ordinary income as part of assessable income for residents and foreign residents, with specific conditions and sources outlined, while leaving 'ordinary income' undefined within the text.\"\n}",
+      "response_valid": true,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 514,
+        "generated_tokens": 231,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 128180362,
+        "prompt_eval_duration": 419535000,
+        "eval_duration": 2232745000,
+        "total_duration": 2831383186
+      },
+      "grounding": {
+        "items": 5,
+        "exact_items": 0
+      },
+      "status": "completed"
+    }
+  },
+  "limits": "Prompt differs from the baseline. Elapsed time excludes waiting for the shared inference lock."
+}

@@ -380,3 +380,6 @@ The [prompt-matched comparison](../reports/matched_ollama_luna_comparison.json)
 contains the separate measured Ollama, Strata and Luna runs. The fresh audit
 rechecks saved evidence without rerunning inference. Model responses still
 require legal review.
+
+The [local prompt experiment](LOCAL_PROMPT_EXPERIMENT.md) compares four
+scope-preserving and extractive variants on the same ten excerpts.

@@ -1,0 +1,228 @@
+{
+  "baseline_sha256": "10f503335ec1725c89aebb703d8f6f26826f60fa17edb176b6fa6784b97482fb",
+  "scoped_sha256": "849b212a5b96213630c0c671102d6dcb085e41c29ee7ce6f0ef69286e034edab",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "profile": "scoped-v1",
+  "sources": [
+    {
+      "key": "acts-interpretation-act-1901",
+      "provision": "15AA",
+      "baseline": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 353,
+        "generated_tokens": 122,
+        "elapsed_ms": 1415.04
+      },
+      "scoped": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 402,
+        "generated_tokens": 187,
+        "elapsed_ms": 1983.14
+      }
+    },
+    {
+      "key": "corporations-act-2001",
+      "provision": "5A",
+      "baseline": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 499,
+        "generated_tokens": 223,
+        "elapsed_ms": 2347.47
+      },
+      "scoped": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 548,
+        "generated_tokens": 635,
+        "elapsed_ms": 8436.69
+      }
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "provision": "1.0.02AA",
+      "baseline": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 451,
+        "generated_tokens": 146,
+        "elapsed_ms": 1597.34
+      },
+      "scoped": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 500,
+        "generated_tokens": 298,
+        "elapsed_ms": 3469.25
+      }
+    },
+    {
+      "key": "fair-work-act-2009",
+      "provision": "3",
+      "baseline": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 672,
+        "generated_tokens": 128,
+        "elapsed_ms": 1658.65
+      },
+      "scoped": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 721,
+        "generated_tokens": 481,
+        "elapsed_ms": 6874.4
+      }
+    },
+    {
+      "key": "governor-general-act-1974",
+      "provision": "4AA(1)",
+      "baseline": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 489,
+        "generated_tokens": 178,
+        "elapsed_ms": 1937.2
+      },
+      "scoped": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 538,
+        "generated_tokens": 308,
+        "elapsed_ms": 4300.82
+      }
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "provision": "6-5",
+      "baseline": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 515,
+        "generated_tokens": 163,
+        "elapsed_ms": 2520.77
+      },
+      "scoped": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 564,
+        "generated_tokens": 360,
+        "elapsed_ms": 5010.85
+      }
+    },
+    {
+      "key": "migration-act-1958",
+      "provision": "3A",
+      "baseline": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 669,
+        "generated_tokens": 159,
+        "elapsed_ms": 1774.51
+      },
+      "scoped": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 718,
+        "generated_tokens": 367,
+        "elapsed_ms": 4625.01
+      }
+    },
+    {
+      "key": "migration-regulations-1994",
+      "provision": "1.04",
+      "baseline": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 648,
+        "generated_tokens": 173,
+        "elapsed_ms": 1968.1
+      },
+      "scoped": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 697,
+        "generated_tokens": 403,
+        "elapsed_ms": 5760.0
+      }
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "provision": "4",
+      "baseline": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 1037,
+        "generated_tokens": 128,
+        "elapsed_ms": 1589.18
+      },
+      "scoped": {
+        "json_valid": false,
+        "schema_valid": false,
+        "length_stopped": true,
+        "prompt_tokens": 1086,
+        "generated_tokens": 700,
+        "elapsed_ms": 10239.1
+      }
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "provision": "5.1",
+      "baseline": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 405,
+        "generated_tokens": 170,
+        "elapsed_ms": 1811.09
+      },
+      "scoped": {
+        "json_valid": true,
+        "schema_valid": true,
+        "length_stopped": false,
+        "prompt_tokens": 454,
+        "generated_tokens": 270,
+        "elapsed_ms": 2916.5
+      }
+    }
+  ],
+  "totals": {
+    "baseline": {
+      "json_valid": 10,
+      "schema_valid": 10,
+      "length_stopped": 0,
+      "prompt_tokens": 5738,
+      "generated_tokens": 1590,
+      "elapsed_ms": 18619.35
+    },
+    "scoped": {
+      "json_valid": 9,
+      "schema_valid": 9,
+      "length_stopped": 1,
+      "prompt_tokens": 6228,
+      "generated_tokens": 4009,
+      "elapsed_ms": 53615.76
+    }
+  },
+  "limits": "Same model and excerpts, different instructions. Timings are individual resident requests excluding lock wait. JSON validity and token counts do not establish legal fidelity. Cached token counts may be unavailable."
+}

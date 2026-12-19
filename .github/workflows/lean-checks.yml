@@ -1024,6 +1024,10 @@ jobs:
           python3 -m tools.generate_norm_readings --check
           python3 -m tools.compare_matched_benchmarks --check
           python3 -m tools.check_ten_source_response_review --check
+          python3 -m tools.compare_scoped_ollama --check
+          python3 -m tools.compare_scoped_ollama --scoped reports/qwen3_8b_scoped_v2_benchmark.json --output reports/qwen3_8b_scoped_v2_comparison.json --check
+          python3 -m tools.compare_scoped_ollama --scoped reports/qwen3_8b_scoped_v3_benchmark.json --output reports/qwen3_8b_scoped_v3_comparison.json --check
+          python3 -m tools.compare_scoped_ollama --scoped reports/qwen3_8b_scoped_v4_benchmark.json --output reports/qwen3_8b_scoped_v4_comparison.json --check
           python3 -m tools.report_bundle_inventory_coverage --check
           python3 -m tools.check_release_order_scopes --check --verify-lean
           python3 -m tools.check_ordinary_income_routes --check --verify-lean

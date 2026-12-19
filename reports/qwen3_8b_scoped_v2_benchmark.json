@@ -1,0 +1,257 @@
+{
+  "config": {
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "prompt": "scoped-v2",
+    "instructions_sha256": "97d0eb0e76a3922d0099fec6cf1be0ba47a9d8607f2d92d1ace819b9604caa4e",
+    "context": 8192,
+    "max_tokens": 700,
+    "temperature": 0,
+    "thinking": false,
+    "keep_alive": -1,
+    "baseline_sha256": "10f503335ec1725c89aebb703d8f6f26826f60fa17edb176b6fa6784b97482fb"
+  },
+  "sources": {
+    "governor-general-act-1974": {
+      "version_id": "C2026C00257",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+      "provision": "4AA(1)",
+      "prompt_sha256": "94c5f2f6b5ace535c608ad3b83e57885d7c1106085803e78da3c3626d9c59777",
+      "elapsed_ms": 2915.17,
+      "response": "{\n  \"citation\": \"Governor-General Act 1974, C2026C00257, section 4AA(1)\",\n  \"conditions\": [\n    \"Person is or was Governor-General\",\n    \"Dies on or after 1 July 2006 without spouse\",\n    \"Dies leaving spouse(s) and last spouse dies on or after 1 July 2006\",\n    \"Not qualified employee under Superannuation (Productivity Benefit) Act 1988 on last day of office\"\n  ],\n  \"consequence\": \"Section applies to determine entitlement to benefit\",\n  \"exceptions_or_limits\": [\n    \"Spouse(s) must die on or after 1 July 2006\",\n    \"Qualified employee status is a limiting factor\",\n    \"Only applies if no surviving spouse or all spouses have died\"\n  ],\n  \"unresolved_terms\": [\n    \"Qualified employee (cross-reference needed)\",\n    \"Superannuation (Productivity Benefit) Act 1988 definition missing\",\n    \"Benefit not defined in excerpt\"\n  ],\n  \"lean_model_sketch\": \"Section 4AA(1) applies if Governor-General dies without spouse or with all spouses dead after 1 July 2006 and was not a qualified employee.\"\n}",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 519,
+        "generated_tokens": 275,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 132890621,
+        "prompt_eval_duration": 131151999,
+        "eval_duration": 2590516000,
+        "total_duration": 2914524636
+      },
+      "status": "completed"
+    },
+    "acts-interpretation-act-1901": {
+      "version_id": "C2026C00117",
+      "source_sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
+      "excerpt_sha256": "b8e94e2cc2eb96fe022300979676e8a2bc5e94d59b48c626a6cf918a5e3f5f8c",
+      "provision": "15AA",
+      "prompt_sha256": "1da5c9ffd6bc1de04c4a577aabea88a4910986a5ed9292e8cbba48c5a3398519",
+      "elapsed_ms": 5358.69,
+      "response": "{\n  \"citation\": \"Acts Interpretation Act 1901, C2026C00117, section 15AA\",\n  \"conditions\": [\n    \"Interpretation of an Act's provision\",\n    \"Purpose or object of the Act is central\",\n    \"Purpose may or may not be expressly stated\",\n    \"Interpretation must be preferred over others\",\n    \"Interpretation must best achieve the purpose\",\n    \"Interpretation is guided by the Act's object\"\n  ],\n  \"consequence\": [\n    \"Preferred interpretation aligns with the Act's purpose or object\",\n    \"Other interpretations are secondary unless they better achieve the purpose\",\n    \"Interpretation must be the most effective in fulfilling the Act's aim\",\n    \"Interpretation is not limited to textual or literal meaning\",\n    \"Interpretation may involve contextual or purposive analysis\",\n    \"Interpretation is subject to the Act's overall object\"\n  ],\n  \"exceptions_or_limits\": [\n    \"No explicit sanctions for failing to follow this rule\",\n    \"No mention of overriding principles or exceptions\",\n    \"No guidance on how to determine the 'best' interpretation\",\n    \"No definition of 'purpose' or 'object' provided\",\n    \"No cross-reference to other interpretive rules\",\n    \"No mention of when this rule does not apply\"\n  ],\n  \"unresolved_terms\": [\n    \"Missing definition of 'purpose' or 'object' of the Act\",\n    \"Unclear criteria for determining the 'best' interpretation\",\n    \"No guidance on how to balance conflicting purposes\",\n    \"No mention of when this rule is not applicable\",\n    \"No cross-reference to other interpretive provisions\",\n    \"Incomplete coverage of interpretive methods\"\n  ],\n  \"lean_model_sketch\": \"Section 15AA prioritizes interpretations that best achieve the Act's purpose or object, without defining how to determine the best interpretation or when this rule applies.\"\n}",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 383,
+        "generated_tokens": 407,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 130416737,
+        "prompt_eval_duration": 182365000,
+        "eval_duration": 5001755000,
+        "total_duration": 5357986361
+      },
+      "status": "completed"
+    },
+    "ndis-supports-for-participants-rules-2013": {
+      "version_id": "F2025C00323",
+      "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+      "excerpt_sha256": "18cdd6f86024ead764ca501d4c55ff14772e1fd18bbb2c5aa1f8008da6861edb",
+      "provision": "5.1",
+      "prompt_sha256": "56f477b8a0fde4dc6c32ba86270922ad553cac32b0020a38d9c674153b3048f0",
+      "elapsed_ms": 4092.43,
+      "response": "{\n  \"citation\": \"National Disability Insurance Scheme (Supports for Participants) Rules 2013, F2025C00323, section 5.1\",\n  \"conditions\": [\n    \"Support must not cause harm to participant or risk to others\",\n    \"Support must be related to participant’s disability\",\n    \"Support must not duplicate other NDIS-funded supports\",\n    \"Support must not cover day-to-day living costs unrelated to disability\",\n    \"Excludes non-disability-related expenses like rent and groceries\"\n  ],\n  \"consequence\": \"Support will not be provided or funded under NDIS if conditions in (a) to (d) are met\",\n  \"exceptions_or_limits\": [\n    \"Duplicates may be allowed if alternative funding is not available\",\n    \"Day-to-day costs may be covered if directly linked to disability support needs\",\n    \"Harm or risk assessment is subjective and context-dependent\",\n    \"Disability-related costs may include indirect support needs\",\n    \"No explicit exception for non-disability-related costs\"\n  ],\n  \"unresolved_terms\": [\n    \"Harm is not defined\",\n    \"Risk to others is not defined\",\n    \"Disability-related costs lack definition\",\n    \"Duplicates lack clear criteria\",\n    \"Day-to-day living costs lack definition\"\n  ],\n  \"lean_model_sketch\": \"NDIS excludes supports causing harm, unrelated to disability, duplicating other NDIS funds, or covering non-disability day-to-day costs.\"\n}",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 435,
+        "generated_tokens": 309,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 127668741,
+        "prompt_eval_duration": 249883000,
+        "eval_duration": 3674190000,
+        "total_duration": 4091728190
+      },
+      "status": "completed"
+    },
+    "national-disability-insurance-scheme-act-2013": {
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+      "provision": "4",
+      "prompt_sha256": "e31bc40d9fe79b9be11239961ed470b0dcd11046b92acdfa04139e7e294b8bb4",
+      "elapsed_ms": 4443.24,
+      "response": "{\n  \"citation\": \"National Disability Insurance Scheme Act 2013, C2026C00517, section 4\",\n  \"conditions\": [\n    \"Actions under the Act must align with these principles.\",\n    \"Supports must be reasonable and necessary for people with disability.\",\n    \"Privacy and dignity of people with disability must be respected.\",\n    \"Families, carers, and advocacy must be acknowledged and respected.\",\n    \"Supports must enable independence and community inclusion.\"\n  ],\n  \"consequence\": \"Failure to adhere to these principles may result in non-compliance with the Act, though no specific sanctions are outlined.\",\n  \"exceptions_or_limits\": [\n    \"Supports must be tailored to individual circumstances and cultural needs.\",\n    \"Choice and control must be maximized appropriately.\",\n    \"Supports must be coordinated with external services.\",\n    \"Financial sustainability of the Scheme is a key consideration.\",\n    \"The principles apply to all entities performing functions under the Act.\"\n  ],\n  \"unresolved_terms\": [\n    \"Definition of 'reasonable and necessary supports' is missing.\",\n    \"Definition of 'co-design capacity' is missing.\",\n    \"Definition of 'sustainable market for disability supports' is missing.\",\n    \"Definition of 'financial sustainability' is missing.\",\n    \"Cross-references to other sections or legislation are unresolved.\"\n  ],\n  \"lean_model_sketch\": \"The Act mandates that all actions support people with disability to live independently, participate in society, and have choice and control, while ensuring financial sustainability.\"\n}",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1067,
+        "generated_tokens": 318,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 134184350,
+        "prompt_eval_duration": 423845000,
+        "eval_duration": 3841243000,
+        "total_duration": 4442576122
+      },
+      "status": "completed"
+    },
+    "migration-act-1958": {
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+      "provision": "3A",
+      "prompt_sha256": "d61889930f7305ae2dd4a589eeb225d4727ebe66ff00d861d41d7024868c6509",
+      "elapsed_ms": 5739.75,
+      "response": "{\n  \"citation\": \"Migration Act 1958, C2026C00522, section 3A\",\n  \"conditions\": [\n    \"Provision may have both invalid and valid applications\",\n    \"Contrary intention must be clear for subsection (1)\",\n    \"Subsection (2) applies despite subsection (1)\",\n    \"Application must be to persons, things, matters, places, circumstances, or cases\",\n    \"Invalid application exceeds Commonwealth power\",\n    \"Valid application is within power if standalone\"\n  ],\n  \"consequence\": [\n    \"Provision is not to have invalid application but every valid application\",\n    \"Particular valid application may be excluded if invalid application was within power\",\n    \"Operation differs substantially if invalid application was within power\",\n    \"Section applies to all provisions regardless of enactment date\",\n    \"Section defines 'application', 'invalid application', and 'valid application'\"\n  ],\n  \"exceptions_or_limits\": [\n    \"Subsection (3) allows for contrary intention to appear\",\n    \"Subsection (2) does not limit cases where contrary intention appears\",\n    \"Section does not limit cases where a provision's operation differs substantially\",\n    \"Section does not limit cases where invalid application was within power\",\n    \"Section does not limit cases where provision's operation is different in a substantial respect\",\n    \"Section does not limit cases where provision's operation is different in a substantial respect\"\n  ],\n  \"unresolved_terms\": [\n    \"Missing definition of 'Commonwealth’s legislative power'\",\n    \"Cross-reference to legislative power undefined\",\n    \"Unclear how 'purpose or object' is determined\",\n    \"Unclear how 'context' is interpreted\",\n    \"Unclear how 'substantial respect' is defined\",\n    \"Unclear how 'contrary intention' is identified\"\n  ],\n  \"lean_model_sketch\": \"Section 3A prioritizes valid applications of provisions, excludes invalid ones, and adjusts valid applications if invalid ones were within power, with exceptions for clear contrary intentions.\"\n}",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 699,
+        "generated_tokens": 419,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 136100457,
+        "prompt_eval_duration": 199287000,
+        "eval_duration": 5367822000,
+        "total_duration": 5739153906
+      },
+      "status": "completed"
+    },
+    "migration-regulations-1994": {
+      "version_id": "F2026C01289",
+      "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "provision": "1.04",
+      "prompt_sha256": "8a0ffc4f73ada7b1d7bd44de35c13fa2ab716b04e5a6765a5faa85d72cc48d54",
+      "elapsed_ms": 3811.0,
+      "response": "{\n  \"citation\": \"Migration Regulations 1994, F2026C01289, section 1.04\",\n  \"conditions\": [\n    \"Adoptee must be under 18 at time of adoption\",\n    \"Adopter must assume parental role\",\n    \"Arrangements must be formal under Australian or foreign law\",\n    \"Arrangements must be in nature of adoption under subregulation (2)\",\n    \"Minister must be satisfied of legal and practical conditions\"\n  ],\n  \"consequence\": \"Adoptee is legally considered adopted by adopter for migration purposes\",\n  \"exceptions_or_limits\": [\n    \"Arrangements must not circumvent migration requirements\",\n    \"Formal adoption unavailable or impractical under foreign law\",\n    \"Cultural practices and customs must align with adoption nature\",\n    \"Relationship must be significantly closer than with others\",\n    \"Minister's satisfaction is required for non-traditional adoption\"\n  ],\n  \"unresolved_terms\": [\n    \"Formal adoption arrangements\",\n    \"Usual practice or recognised custom\",\n    \"Child-parent relationship\",\n    \"Minister's satisfaction criteria\",\n    \"Circumvent Australian migration requirements\"\n  ],\n  \"lean_model_sketch\": \"Adoption for migration purposes requires parental role assumption, formal arrangements, cultural alignment, and ministerial approval under specific conditions.\"\n}",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 678,
+        "generated_tokens": 287,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 129426809,
+        "prompt_eval_duration": 392435000,
+        "eval_duration": 3246196000,
+        "total_duration": 3810341077
+      },
+      "status": "completed"
+    },
+    "corporations-act-2001": {
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "provision": "5A",
+      "prompt_sha256": "d9927393afaeaf9071facf2a2c51b8c71e94bc1201bda451f632a60c0b696e02",
+      "elapsed_ms": 5812.5,
+      "response": "{\n  \"citation\": \"Corporations Act 2001, C2026C00545, section 5A\",\n  \"conditions\": [\n    \"Reference to Crown includes instrumentalities or agencies of Crown in that right\",\n    \"Chapter 5 (except Part 5.8) binds Crown in right of Commonwealth, States, ACT, NT\",\n    \"Chapters 6, 6A, 6B, 6C, 6D bind Crown in right of Commonwealth only\",\n    \"Chapter 5D, 6CA, 7 bind Crown only in specified capacities per regulations\",\n    \"No pecuniary penalty or prosecution for Crown in any right\"\n  ],\n  \"consequence\": [\n    \"Crown in right of Commonwealth subject to Chapters 6, 6A, 6B, 6C, 6D\",\n    \"Crown in right of States, ACT, NT subject to Chapter 5 (except Part 5.8)\",\n    \"Crown in right of Commonwealth bound by Chapter 5D, 6CA, 7 only in specified capacities\",\n    \"Crown not liable to pecuniary penalties or prosecution under this Act\"\n  ],\n  \"exceptions_or_limits\": [\n    \"Chapter 5D, 6CA, 7 only bind Crown in specified capacities\",\n    \"Crown in right of States, ACT, NT not bound by Chapters 6, 6A, 6B, 6C, 6D\",\n    \"Crown in right of Commonwealth not bound by Chapter 5 (except Part 5.8)\"\n  ],\n  \"unresolved_terms\": [\n    \"Crown in a particular right undefined\",\n    \"Instrumentality or agency of Crown undefined\",\n    \"Part 5.8 undefined\",\n    \"Regulations undefined\",\n    \"Specified circumstances undefined\"\n  ],\n  \"lean_model_sketch\": \"Section 5A defines Crown's binding under Act by right, with exceptions for States, ACT, NT, and specified capacities.\"\n}",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 529,
+        "generated_tokens": 428,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 143871950,
+        "prompt_eval_duration": 95999000,
+        "eval_duration": 5494830000,
+        "total_duration": 5811840750
+      },
+      "status": "completed"
+    },
+    "corporations-regulations-2001": {
+      "version_id": "F2026C00854",
+      "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+      "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+      "provision": "1.0.02AA",
+      "prompt_sha256": "dd54f5f341bd927a976b7e2d751a1659b64dad0357fd03fda5d9104da3ada388",
+      "elapsed_ms": 4581.86,
+      "response": "{\n  \"citation\": \"Corporations Regulations 2001, F2026C00854, section 1.0.02AA\",\n  \"conditions\": [\n    \"Regulation applies to ADIs in specified class\",\n    \"Class includes ADIs using specific expressions\",\n    \"Expressions include credit union, credit society, credit co-operative, building society\",\n    \"Requirement applies to prior notice for withdrawal or transfer\",\n    \"Notice period is not more than 7 days before action\",\n    \"Regulation tied to definition of basic deposit product\"\n  ],\n  \"consequence\": [\n    \"ADI must provide prior notice of not more than 7 days before withdrawal or transfer\"\n  ],\n  \"exceptions_or_limits\": [\n    \"Applies only to ADIs in specified class\",\n    \"Applies only to withdrawal or transfer of funds\",\n    \"Notice period is maximum 7 days\",\n    \"Requirement is part of basic deposit product definition\",\n    \"Does not apply to other types of ADIs\",\n    \"Does not cover other notice requirements\"\n  ],\n  \"unresolved_terms\": [\n    \"ADI definition not provided\",\n    \"Basic deposit product not defined\",\n    \"Facility made available by ADI not defined\",\n    \"Prior notice requirement not fully explained\",\n    \"Cross-reference to Banking Act 1959 not resolved\",\n    \"Credit co-operative not fully defined\"\n  ],\n  \"lean_model_sketch\": \"Regulation sets 7-day prior notice for ADIs in specified class before withdrawal or transfer, tied to basic deposit product definition.\"\n}",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 481,
+        "generated_tokens": 329,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 134385828,
+        "prompt_eval_duration": 129459000,
+        "eval_duration": 4263252000,
+        "total_duration": 4581190455
+      },
+      "status": "completed"
+    },
+    "fair-work-act-2009": {
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "excerpt_sha256": "4725f4f3b0150abd850ba5596fbac263a13b45e243f43bab62df803249829895",
+      "provision": "3",
+      "prompt_sha256": "b18edba433652c9cce611b85966e195835605574d9b0af3799ffb873d97e6397",
+      "elapsed_ms": 3740.19,
+      "response": "{\n  \"citation\": \"Fair Work Act 2009, C2026C00355, section 3\",\n  \"conditions\": [\n    \"Act aims to provide a balanced framework for workplace relations\",\n    \"Framework promotes national economic prosperity and social inclusion\",\n    \"Object includes fair workplace relations laws for working Australians\",\n    \"Includes flexibility for businesses and promotion of productivity\",\n    \"Considers Australia's international labour obligations\"\n  ],\n  \"consequence\": \"Establishes a comprehensive approach to workplace relations with emphasis on fairness, productivity, and social inclusion for all Australians.\",\n  \"exceptions_or_limits\": [\n    \"Statutory individual employment agreements cannot undermine safety net\",\n    \"Safety net for regulated workers through enforceable orders\",\n    \"Safety net for road transport contractual chain through specific orders\",\n    \"Unfair terms of services contracts have appropriate remedies\",\n    \"Flexible working arrangements to balance work and family responsibilities\"\n  ],\n  \"unresolved_terms\": [\n    \"Definition of 'fair workplace relations laws' is missing\",\n    \"Definition of 'international labour obligations' is missing\",\n    \"Definition of 'enforceable minimum standards orders' is missing\",\n    \"Definition of 'road transport contractual chain' is missing\",\n    \"Definition of 'good faith bargaining obligations' is missing\"\n  ],\n  \"lean_model_sketch\": \"The Act seeks to balance workplace relations with fairness, productivity, and social inclusion through structured legal frameworks and protections for workers and businesses.\"\n}",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 702,
+        "generated_tokens": 304,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 133855997,
+        "prompt_eval_duration": 195208000,
+        "eval_duration": 3343620000,
+        "total_duration": 3739543431
+      },
+      "status": "completed"
+    },
+    "income-tax-assessment-act-1997": {
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "provision": "6-5",
+      "prompt_sha256": "c8114b2ddfec0f00da31812a49cec88f07cd6651dac2a69147ccd372264d5726",
+      "elapsed_ms": 3246.38,
+      "response": "{\n  \"citation\": \"Income Tax Assessment Act 1997, C2026C00471, section 6-5\",\n  \"conditions\": [\n    \"Resident status determines inclusion of ordinary income\",\n    \"Income must be derived directly or indirectly from all sources\",\n    \"Australian residents include income from both Australian and foreign sources\",\n    \"Foreign residents include income from Australian sources and other specified income\",\n    \"Income is treated as received when applied or dealt with on behalf of taxpayer\"\n  ],\n  \"consequence\": \"Ordinary income is included in assessable income based on residency status and source of income\",\n  \"exceptions_or_limits\": [\n    \"Provisions in section 10-5 may affect treatment of ordinary income\",\n    \"Foreign residents exclude income from non-Australian sources unless specified\",\n    \"Income is treated as received when applied or dealt with on behalf of taxpayer\"\n  ],\n  \"unresolved_terms\": [\n    \"Cross-reference to section 10-5 is unresolved\",\n    \"Definition of 'ordinary income' is not provided\",\n    \"Definition of 'derived directly or indirectly' is unresolved\"\n  ],\n  \"lean_model_sketch\": \"Ordinary income is included in assessable income based on residency and source, with income treated as received when applied on behalf of taxpayer.\"\n}",
+      "response_valid": false,
+      "returned_model": "qwen3:8b",
+      "done_reason": "stop",
+      "usage": {
+        "prompt_tokens": 545,
+        "generated_tokens": 276,
+        "cached_tokens": null
+      },
+      "timings": {
+        "load_duration": 129781010,
+        "prompt_eval_duration": 274431000,
+        "eval_duration": 2787999000,
+        "total_duration": 3245752809
+      },
+      "status": "completed"
+    }
+  },
+  "limits": "Prompt differs from the baseline. Elapsed time excludes waiting for the shared inference lock."
+}

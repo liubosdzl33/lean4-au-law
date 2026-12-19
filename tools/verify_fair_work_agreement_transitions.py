@@ -15,7 +15,7 @@ MODEL = "LeanAuLaw/Commonwealth/FairWorkSchedule1AgreementTransitions.lean"
 def build():
     source, _, segments, digest = plan("fair-work-act-2009", "C2026C00355", "1", 6000, "epub-clause")
     clauses = {}
-    for n in range(64, 72):
+    for n in (*range(64, 72), *range(73, 78)):
         matches = [s["text"] for s in segments if s["clause"] == str(n)]
         if len(matches) != 1:
             raise ValueError(f"ambiguous clause {n}")

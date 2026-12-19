@@ -57,6 +57,8 @@ The [agreement transition checks](fair_work_agreement_transition_checks.json)
 cover selected Schedule 1 clauses 64–71. Pending termination applications
 and prior notification or voting requests have distinct saving conditions.
 The checks use supplied proceeding status and do not decide agreement merits.
+They also cover clauses 73–77, including pending declarations and
+authorisations and separate timing requirements for agreement variations.
 
 ## FOI secrecy and requester access
 

@@ -58,4 +58,32 @@ theorem terminationBoundary :
     terminationApplication65 true .before true false = false ∧
     terminationApplication65 true .at true true = true := by decide
 
+/-- Clause 73 uses different boundaries for the agreement and its variation. -/
+def singleInterestVariation73 (agreementMade variationTime : Timing) : Bool :=
+  agreementMade == .after && onOrAfter variationTime
+
+def pendingDeclaration74 (under247One : Bool) (made : Timing)
+    (ministerDecidedImmediatelyBefore : Bool) : Bool :=
+  under247One && made == .before && !ministerDecidedImmediatelyBefore
+
+def laterAuthorisation75 (under247Three : Bool) (declarationMade : Timing)
+    (employersWithoutApplicationImmediatelyBefore : Nat) (thoseEmployersApplied : Bool)
+    (applicationTime : Timing) : Bool :=
+  under247Three && declarationMade == .before &&
+    decide (2 ≤ employersWithoutApplicationImmediatelyBefore) &&
+    thoseEmployersApplied && applicationTime == .after
+
+def pendingAuthorisation76 (under248One : Bool) (made : Timing)
+    (fwcDecidedImmediatelyBefore : Bool) : Bool :=
+  under248One && made == .before && !fwcDecidedImmediatelyBefore
+
+def authorisationEffect77 (lawTime authorisationMade : Timing) : Bool :=
+  onOrAfter lawTime && onOrAfter authorisationMade
+
+theorem singleInterestBoundary :
+    singleInterestVariation73 .at .after = false ∧
+    singleInterestVariation73 .after .at = true ∧
+    laterAuthorisation75 true .before 1 true .after = false ∧
+    laterAuthorisation75 true .before 2 true .after = true := by decide
+
 end LeanAuLaw.Commonwealth.FairWorkSchedule1AgreementTransitions

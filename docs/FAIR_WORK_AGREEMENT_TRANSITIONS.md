@@ -1,7 +1,7 @@
 # Fair Work agreement transitions
 
 The [Lean model](../LeanAuLaw/Commonwealth/FairWorkSchedule1AgreementTransitions.lean)
-checks selected effects of Schedule 1 clauses 64–71 of the
+checks selected effects of Schedule 1 clauses 64–71 and 73–77 of the
 [Fair Work Act](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub).
 The [source pins](../data/fair_work_agreement_transitions_source.json) bind
 the clauses to compilation C2026C00355.
@@ -21,6 +21,12 @@ Clause 70 preserves specified provisions for earlier section 234 applications.
 Clause 71 permits consideration of conduct before or after commencement
 when making a section 235 declaration. The exact commencement instant
 is left unresolved for that wording.
+
+Clauses 73–77 distinguish the making of a single interest agreement from
+its variation, pending ministerial declarations and Commission authorisation
+applications. Clause 75 also requires at least two relevant employers
+without an application immediately before commencement and a later application
+by those employers. Clause 77 checks the authorisation's commencement timing.
 
 The [finite checks](../reports/fair_work_agreement_transition_checks.json)
 use supplied event classifications and proceeding status. They do not

@@ -37,6 +37,20 @@ def cases():
     for under, time in product((False, True), times):
         expected = "none" if time == "at" else f"(some {b(under)})"
         lines.append(f"example : conductMayBeConsidered71 {b(under)} .{time} = {expected} := by decide")
+    for agreement, variation in product(times, repeat=2):
+        lines.append(f"example : singleInterestVariation73 .{agreement} .{variation} = "
+                     f"{b(agreement == 'after' and variation != 'before')} := by decide")
+    for under, made, decided in product((False, True), times, (False, True)):
+        expected = under and made == "before" and not decided
+        for rule in ("pendingDeclaration74", "pendingAuthorisation76"):
+            lines.append(f"example : {rule} {b(under)} .{made} {b(decided)} = {b(expected)} := by decide")
+    for under, made, count_, applied, time in product((False, True), times, (0, 1, 2, 3), (False, True), times):
+        expected = under and made == "before" and count_ >= 2 and applied and time == "after"
+        lines.append(f"example : laterAuthorisation75 {b(under)} .{made} {count_} {b(applied)} .{time} = "
+                     f"{b(expected)} := by decide")
+    for law, made in product(times, repeat=2):
+        lines.append(f"example : authorisationEffect77 .{law} .{made} = "
+                     f"{b(law != 'before' and made != 'before')} := by decide")
     return "\n".join(lines) + "\n", len(lines) - 2
 
 

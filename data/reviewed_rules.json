@@ -224405,6 +224405,596 @@
       "excerpt_sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (7)"
+    },
+    {
+      "id": "acl_recall_services_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trade supply is prohibited where an interim ban applies at the place of supply or a permanent ban is in force.",
+      "boolean_inputs": [
+        "tradeSupply",
+        "interimInForceAtPlace",
+        "permanentInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "or": [
+              {
+                "var": "interimInForceAtPlace"
+              },
+              {
+                "var": "permanentInForce"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "119",
+      "provision_key": "v3:05f558fe58a1cff64a5a9b0b8e8305756a764a7396b11e7c6e13ae7e8f0f9b39",
+      "extractor_version": 5,
+      "excerpt_sha256": "41489f71ebd59e7f0106901cf698d94eeca276afac799dce0b47daae1bc3dc70",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 119 Supplying etc. product related services covered by a ban / subsection (1)"
+    },
+    {
+      "id": "acl_recall_offer_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A trade offer of services prohibited from supply under subsection (1) is prohibited.",
+      "boolean_inputs": [
+        "tradeOffer",
+        "supplyProhibited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOffer"
+          },
+          {
+            "var": "supplyProhibited"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "119",
+      "provision_key": "v3:05f558fe58a1cff64a5a9b0b8e8305756a764a7396b11e7c6e13ae7e8f0f9b39",
+      "extractor_version": 5,
+      "excerpt_sha256": "41489f71ebd59e7f0106901cf698d94eeca276afac799dce0b47daae1bc3dc70",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 119 Supplying etc. product related services covered by a ban / subsection (2)"
+    },
+    {
+      "id": "acl_recall_services_causation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Loss from the specified causes concerning goods resulting from the services is deemed caused by the supply. No compliant-supply counterfactual is required.",
+      "boolean_inputs": [
+        "contraveningSupply",
+        "otherPersonLoss",
+        "resultingGoods",
+        "defectOrDanger",
+        "foreseeableUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contraveningSupply"
+          },
+          {
+            "var": "otherPersonLoss"
+          },
+          {
+            "var": "resultingGoods"
+          },
+          {
+            "or": [
+              {
+                "var": "defectOrDanger"
+              },
+              {
+                "var": "foreseeableUse"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "119",
+      "provision_key": "v3:05f558fe58a1cff64a5a9b0b8e8305756a764a7396b11e7c6e13ae7e8f0f9b39",
+      "extractor_version": 5,
+      "excerpt_sha256": "41489f71ebd59e7f0106901cf698d94eeca276afac799dce0b47daae1bc3dc70",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 119 Supplying etc. product related services covered by a ban / subsection (3)"
+    },
+    {
+      "id": "acl_recall_trans_tasman",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A goods ban in force creates the deemed declaration for section 46 of the Trans-Tasman Mutual Recognition Act.",
+      "boolean_inputs": [
+        "interimInForce",
+        "permanentInForce"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "interimInForce"
+          },
+          {
+            "var": "permanentInForce"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "120",
+      "provision_key": "v3:8f0d3f9faefe35c67304ddbc88ed4946911f8c04fcf9083fd9df9c24b2de1b2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d20b446ed2128102f559a99dfdf37b2e2d0bc454e7eacefa4b674b262ff82959",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision D—Temporary exemption from mutual recognition principles / section 120 Temporary exemption under the Trans ‑ Tasman Mutual Recognition Act 1997 / subsection (1)"
+    },
+    {
+      "id": "acl_recall_trans_tasman_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the deemed exemption, section 120 leaves the application of section 46(4) unchanged.",
+      "boolean_inputs": [
+        "deemedExemption",
+        "sectionFortySixFourBefore",
+        "sectionFortySixFourAfter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "deemedExemption"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "sectionFortySixFourBefore"
+                    }
+                  },
+                  {
+                    "var": "sectionFortySixFourAfter"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "sectionFortySixFourAfter"
+                    }
+                  },
+                  {
+                    "var": "sectionFortySixFourBefore"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "120",
+      "provision_key": "v3:8f0d3f9faefe35c67304ddbc88ed4946911f8c04fcf9083fd9df9c24b2de1b2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d20b446ed2128102f559a99dfdf37b2e2d0bc454e7eacefa4b674b262ff82959",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision D—Temporary exemption from mutual recognition principles / section 120 Temporary exemption under the Trans ‑ Tasman Mutual Recognition Act 1997 / subsection (2)"
+    },
+    {
+      "id": "acl_recall_mutual_recognition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The deemed declaration for section 15 of the Mutual Recognition Act applies to an interim goods ban not imposed by the Commonwealth Minister.",
+      "boolean_inputs": [
+        "interimInForce",
+        "notCommonwealthImposed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interimInForce"
+          },
+          {
+            "var": "notCommonwealthImposed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "121",
+      "provision_key": "v3:8660e7bca150666298968427395ad1203fe6e417f82408fd4430ffddba2f4bd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7f0584d2f55c362313f984674c7f24f3bb06a9c95b8db439606bcd5e275544c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision D—Temporary exemption from mutual recognition principles / section 121 Temporary exemption under the Mutual Recognition Act 1992 / subsection (1)"
+    },
+    {
+      "id": "acl_recall_mutual_recognition_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the deemed exemption, section 121 leaves the application of section 15(3) unchanged.",
+      "boolean_inputs": [
+        "deemedExemption",
+        "sectionFifteenThreeBefore",
+        "sectionFifteenThreeAfter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "deemedExemption"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "sectionFifteenThreeBefore"
+                    }
+                  },
+                  {
+                    "var": "sectionFifteenThreeAfter"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "sectionFifteenThreeAfter"
+                    }
+                  },
+                  {
+                    "var": "sectionFifteenThreeBefore"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "121",
+      "provision_key": "v3:8660e7bca150666298968427395ad1203fe6e417f82408fd4430ffddba2f4bd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7f0584d2f55c362313f984674c7f24f3bb06a9c95b8db439606bcd5e275544c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision D—Temporary exemption from mutual recognition principles / section 121 Temporary exemption under the Mutual Recognition Act 1992 / subsection (2)"
+    },
+    {
+      "id": "acl_recall_recall_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recall power requires trade supply, a specified injury, standard or ban ground, and an appearance of unsatisfactory preventive action.",
+      "boolean_inputs": [
+        "responsibleMinister",
+        "writtenOnlineNotice",
+        "tradeSupply",
+        "injuryAppears",
+        "foreseeableUseAppears",
+        "standardInForce",
+        "noncompliant",
+        "banInForce",
+        "unsatisfactoryActionAppears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "or": [
+              {
+                "var": "injuryAppears"
+              },
+              {
+                "var": "foreseeableUseAppears"
+              },
+              {
+                "and": [
+                  {
+                    "var": "standardInForce"
+                  },
+                  {
+                    "var": "noncompliant"
+                  }
+                ]
+              },
+              {
+                "var": "banInForce"
+              }
+            ]
+          },
+          {
+            "var": "unsatisfactoryActionAppears"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "122",
+      "provision_key": "v3:9870728c9a34a3ddae9e78206cf0df61e05e22555989b07201d5f75dd76aea5e",
+      "extractor_version": 5,
+      "excerpt_sha256": "918fca9addf0e1456b7730fbd9d7e7bb78aaa8ae678dda1817870824e11e6e40",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 122 Compulsory recall of consumer goods / subsection (1)"
+    },
+    {
+      "id": "acl_recall_identities_unneeded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unknown supplier identities do not prevent the finding under subsection (1)(c). This is not an independent recall power.",
+      "boolean_inputs": [
+        "supplierIdentitiesKnown"
+      ],
+      "formula": {
+        "not": {
+          "var": "supplierIdentitiesKnown"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "122",
+      "provision_key": "v3:9870728c9a34a3ddae9e78206cf0df61e05e22555989b07201d5f75dd76aea5e",
+      "extractor_version": 5,
+      "excerpt_sha256": "918fca9addf0e1456b7730fbd9d7e7bb78aaa8ae678dda1817870824e11e6e40",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 122 Compulsory recall of consumer goods / subsection (2)"
+    },
+    {
+      "id": "acl_recall_fixtures",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Goods becoming fixtures after supply do not prevent issue under subsection (1).",
+      "boolean_inputs": [
+        "otherwiseWithinOne",
+        "becomeFixtures"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseWithinOne"
+          },
+          {
+            "var": "becomeFixtures"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "122",
+      "provision_key": "v3:9870728c9a34a3ddae9e78206cf0df61e05e22555989b07201d5f75dd76aea5e",
+      "extractor_version": 5,
+      "excerpt_sha256": "918fca9addf0e1456b7730fbd9d7e7bb78aaa8ae678dda1817870824e11e6e40",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 122 Compulsory recall of consumer goods / subsection (3)"
+    },
+    {
+      "id": "acl_recall_supplier_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice may require one or more suppliers to take an action within subsection (1).",
+      "boolean_inputs": [
+        "supplierOfGoods"
+      ],
+      "formula": {
+        "var": "supplierOfGoods"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "123",
+      "provision_key": "v3:df905b62cfdc57694f954037fe4fb36604849d2c6f882efd950d5021fc445714",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (1)"
+    },
+    {
+      "id": "acl_recall_regulator_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The regulator may be required to act if no supplier is known to the responsible Minister.",
+      "boolean_inputs": [
+        "noSupplierKnown"
+      ],
+      "formula": {
+        "var": "noSupplierKnown"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "123",
+      "provision_key": "v3:df905b62cfdc57694f954037fe4fb36604849d2c6f882efd950d5021fc445714",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (1)"
+    },
+    {
+      "id": "acl_recall_undertaking",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice may require informing the public or specified class of the supplier undertaking an appropriate response. Repair is excluded when the notice identifies a dangerous characteristic.",
+      "boolean_inputs": [
+        "supplierKnown",
+        "actionReplace",
+        "actionRefund",
+        "actionRepair",
+        "dangerousCharacteristicIdentified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierKnown"
+          },
+          {
+            "or": [
+              {
+                "var": "actionReplace"
+              },
+              {
+                "var": "actionRefund"
+              },
+              {
+                "and": [
+                  {
+                    "var": "actionRepair"
+                  },
+                  {
+                    "not": {
+                      "var": "dangerousCharacteristicIdentified"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "123",
+      "provision_key": "v3:df905b62cfdc57694f954037fe4fb36604849d2c6f882efd950d5021fc445714",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (1)"
+    },
+    {
+      "id": "acl_recall_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice may require disclosure to the public or a specified class of one or more categories of information.",
+      "boolean_inputs": [
+        "publicAudience",
+        "specifiedClass",
+        "defectNature",
+        "dangerousCircumstances",
+        "disposalProcedures"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "publicAudience"
+              },
+              {
+                "var": "specifiedClass"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "defectNature"
+              },
+              {
+                "var": "dangerousCircumstances"
+              },
+              {
+                "var": "disposalProcedures"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "123",
+      "provision_key": "v3:df905b62cfdc57694f954037fe4fb36604849d2c6f882efd950d5021fc445714",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (1)"
+    },
+    {
+      "id": "acl_recall_manner",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice may specify the manner or period for an action it requires.",
+      "boolean_inputs": [
+        "noticeRequiresAction",
+        "specifiesManner",
+        "specifiesPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeRequiresAction"
+          },
+          {
+            "or": [
+              {
+                "var": "specifiesManner"
+              },
+              {
+                "var": "specifiesPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "123",
+      "provision_key": "v3:df905b62cfdc57694f954037fe4fb36604849d2c6f882efd950d5021fc445714",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (2)"
+    },
+    {
+      "id": "acl_recall_regulator_disposal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice may specify retention, destruction or other disposal where the regulator is required to recall.",
+      "boolean_inputs": [
+        "noticeRequiresRegulatorRecall"
+      ],
+      "formula": {
+        "var": "noticeRequiresRegulatorRecall"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "123",
+      "provision_key": "v3:df905b62cfdc57694f954037fe4fb36604849d2c6f882efd950d5021fc445714",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (3)"
+    },
+    {
+      "id": "acl_recall_refund_reduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice may specify a use-attributable reduction calculated as specified where the supplier undertakes a refund and more than 12 months have elapsed since a person acquired the goods from the supplier.",
+      "boolean_inputs": [
+        "noticeRequiresSupplierUndertaking",
+        "supplierUndertakesRefund",
+        "moreThanTwelveMonths",
+        "specifiedCalculation",
+        "attributableToUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeRequiresSupplierUndertaking"
+          },
+          {
+            "var": "supplierUndertakesRefund"
+          },
+          {
+            "var": "moreThanTwelveMonths"
+          },
+          {
+            "var": "specifiedCalculation"
+          },
+          {
+            "var": "attributableToUse"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "123",
+      "provision_key": "v3:df905b62cfdc57694f954037fe4fb36604849d2c6f882efd950d5021fc445714",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (4)"
     }
   ]
 }

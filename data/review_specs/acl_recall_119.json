@@ -1,0 +1,127 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "119",
+  "provision_key": "v3:05f558fe58a1cff64a5a9b0b8e8305756a764a7396b11e7c6e13ae7e8f0f9b39",
+  "provision_sha256": "41489f71ebd59e7f0106901cf698d94eeca276afac799dce0b47daae1bc3dc70",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "119": {
+      "start": 0,
+      "end": 1137,
+      "sha256": "41489f71ebd59e7f0106901cf698d94eeca276afac799dce0b47daae1bc3dc70"
+    },
+    "119(1)": {
+      "start": 61,
+      "end": 398,
+      "sha256": "6c34c200aaa628fbfbbc8031e4b541de5c3f01a0e33955eda1fba337098ce626"
+    },
+    "119(2)": {
+      "start": 399,
+      "end": 619,
+      "sha256": "998fca1c7c5ea82bc6d8f76b4cf7d453e6ef47c3175240eff4b53b3538659e0d"
+    },
+    "119(3)": {
+      "start": 620,
+      "end": 1137,
+      "sha256": "da02dce34c913194b3cebfbce7c7a6d3be173e2ea9988bc33bde39eef16dfede"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_recall_services_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeSupply",
+        "interimInForceAtPlace",
+        "permanentInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "or": [
+              {
+                "var": "interimInForceAtPlace"
+              },
+              {
+                "var": "permanentInForce"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Trade supply is prohibited where an interim ban applies at the place of supply or a permanent ban is in force.",
+      "passage_ids": [
+        "119(1)"
+      ]
+    },
+    {
+      "id": "acl_recall_offer_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tradeOffer",
+        "supplyProhibited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOffer"
+          },
+          {
+            "var": "supplyProhibited"
+          }
+        ]
+      },
+      "review_note": "A trade offer of services prohibited from supply under subsection (1) is prohibited.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    },
+    {
+      "id": "acl_recall_services_causation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "contraveningSupply",
+        "otherPersonLoss",
+        "resultingGoods",
+        "defectOrDanger",
+        "foreseeableUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contraveningSupply"
+          },
+          {
+            "var": "otherPersonLoss"
+          },
+          {
+            "var": "resultingGoods"
+          },
+          {
+            "or": [
+              {
+                "var": "defectOrDanger"
+              },
+              {
+                "var": "foreseeableUse"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Loss from the specified causes concerning goods resulting from the services is deemed caused by the supply. No compliant-supply counterfactual is required.",
+      "passage_ids": [
+        "119(3)"
+      ]
+    }
+  ]
+}

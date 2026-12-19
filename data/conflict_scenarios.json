@@ -53487,6 +53487,252 @@
       },
       "expect": "overlap",
       "interpretation": "Section 118(7) can apply without the compliant-supply counterfactual required by section 106(7). The supplied loss is another person’s loss from the specified cause."
+    },
+    {
+      "id": "acl-recall-no-unsatisfactory-action",
+      "variables": [
+        "minister",
+        "notice",
+        "trade",
+        "injury",
+        "use",
+        "standard",
+        "noncompliant",
+        "ban",
+        "unsatisfactory"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recall_recall_power",
+          "inputs": {
+            "responsibleMinister": {
+              "var": "minister"
+            },
+            "writtenOnlineNotice": {
+              "var": "notice"
+            },
+            "tradeSupply": {
+              "var": "trade"
+            },
+            "injuryAppears": {
+              "var": "injury"
+            },
+            "foreseeableUseAppears": {
+              "var": "use"
+            },
+            "standardInForce": {
+              "var": "standard"
+            },
+            "noncompliant": {
+              "var": "noncompliant"
+            },
+            "banInForce": {
+              "var": "ban"
+            },
+            "unsatisfactoryActionAppears": {
+              "var": "unsatisfactory"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "unsatisfactory"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A recall under section 122(1) requires the specified appearance of unsatisfactory action."
+    },
+    {
+      "id": "acl-recall-standard-alone",
+      "variables": [
+        "minister",
+        "notice",
+        "trade",
+        "injury",
+        "use",
+        "standard",
+        "noncompliant",
+        "ban",
+        "unsatisfactory"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recall_recall_power",
+          "inputs": {
+            "responsibleMinister": {
+              "var": "minister"
+            },
+            "writtenOnlineNotice": {
+              "var": "notice"
+            },
+            "tradeSupply": {
+              "var": "trade"
+            },
+            "injuryAppears": {
+              "var": "injury"
+            },
+            "foreseeableUseAppears": {
+              "var": "use"
+            },
+            "standardInForce": {
+              "var": "standard"
+            },
+            "noncompliant": {
+              "var": "noncompliant"
+            },
+            "banInForce": {
+              "var": "ban"
+            },
+            "unsatisfactoryActionAppears": {
+              "var": "unsatisfactory"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "injury"
+            }
+          },
+          {
+            "not": {
+              "var": "use"
+            }
+          },
+          {
+            "not": {
+              "var": "standard"
+            }
+          },
+          {
+            "not": {
+              "var": "ban"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Noncompliance with a standard not in force cannot alone supply a recall ground."
+    },
+    {
+      "id": "acl-recall-mutual-commonwealth",
+      "variables": [
+        "interim",
+        "notCommonwealth"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recall_mutual_recognition",
+          "inputs": {
+            "interimInForce": {
+              "var": "interim"
+            },
+            "notCommonwealthImposed": {
+              "var": "notCommonwealth"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notCommonwealth"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 121 does not deem a declaration for a Commonwealth-imposed interim ban."
+    },
+    {
+      "id": "acl-recall-repair-identified-danger",
+      "variables": [
+        "known",
+        "replace",
+        "refund",
+        "repair",
+        "danger"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recall_undertaking",
+          "inputs": {
+            "supplierKnown": {
+              "var": "known"
+            },
+            "actionReplace": {
+              "var": "replace"
+            },
+            "actionRefund": {
+              "var": "refund"
+            },
+            "actionRepair": {
+              "var": "repair"
+            },
+            "dangerousCharacteristicIdentified": {
+              "var": "danger"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "danger"
+          },
+          {
+            "not": {
+              "var": "replace"
+            }
+          },
+          {
+            "not": {
+              "var": "refund"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A repair-only undertaking is unavailable under section 123(1)(c) where the notice identifies a dangerous characteristic."
+    },
+    {
+      "id": "acl-recall-refund-twelve-months",
+      "variables": [
+        "notice",
+        "refund",
+        "overTwelve",
+        "calculation",
+        "use"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recall_refund_reduction",
+          "inputs": {
+            "noticeRequiresSupplierUndertaking": {
+              "var": "notice"
+            },
+            "supplierUndertakesRefund": {
+              "var": "refund"
+            },
+            "moreThanTwelveMonths": {
+              "var": "overTwelve"
+            },
+            "specifiedCalculation": {
+              "var": "calculation"
+            },
+            "attributableToUse": {
+              "var": "use"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "overTwelve"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 123(4) requires more than twelve months for the specified reduction."
     }
   ]
 }

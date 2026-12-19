@@ -1,0 +1,103 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "120",
+  "provision_key": "v3:8f0d3f9faefe35c67304ddbc88ed4946911f8c04fcf9083fd9df9c24b2de1b2f",
+  "provision_sha256": "d20b446ed2128102f559a99dfdf37b2e2d0bc454e7eacefa4b674b262ff82959",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "120": {
+      "start": 0,
+      "end": 585,
+      "sha256": "d20b446ed2128102f559a99dfdf37b2e2d0bc454e7eacefa4b674b262ff82959"
+    },
+    "120(1)": {
+      "start": 77,
+      "end": 473,
+      "sha256": "7e28e90b4336fa053e430582f2f9f8a0c9cbd9a3b4fd3cd44461d3eb47e60a96"
+    },
+    "120(2)": {
+      "start": 474,
+      "end": 585,
+      "sha256": "11b34a1159ea04ed48d674617b9d8ffda524b36a8e709c7e776b26cb67a07bb1"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_recall_trans_tasman",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "interimInForce",
+        "permanentInForce"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "interimInForce"
+          },
+          {
+            "var": "permanentInForce"
+          }
+        ]
+      },
+      "review_note": "A goods ban in force creates the deemed declaration for section 46 of the Trans-Tasman Mutual Recognition Act.",
+      "passage_ids": [
+        "120(1)"
+      ]
+    },
+    {
+      "id": "acl_recall_trans_tasman_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "deemedExemption",
+        "sectionFortySixFourBefore",
+        "sectionFortySixFourAfter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "deemedExemption"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "sectionFortySixFourBefore"
+                    }
+                  },
+                  {
+                    "var": "sectionFortySixFourAfter"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "sectionFortySixFourAfter"
+                    }
+                  },
+                  {
+                    "var": "sectionFortySixFourBefore"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For the deemed exemption, section 120 leaves the application of section 46(4) unchanged.",
+      "passage_ids": [
+        "120(2)"
+      ]
+    }
+  ]
+}

@@ -382,5 +382,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerPermanentBans.lean",
     "label": "Consumer permanent bans",
     "short_label": "Permanent bans"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_recall_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerRecalls.lean",
+    "label": "Consumer recalls and recognition",
+    "short_label": "Recalls"
   }
 ]

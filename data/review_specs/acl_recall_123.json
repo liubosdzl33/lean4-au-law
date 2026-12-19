@@ -1,0 +1,238 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "123",
+  "provision_key": "v3:df905b62cfdc57694f954037fe4fb36604849d2c6f882efd950d5021fc445714",
+  "provision_sha256": "5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "123": {
+      "start": 0,
+      "end": 2187,
+      "sha256": "5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3"
+    },
+    "123(1)": {
+      "start": 32,
+      "end": 1192,
+      "sha256": "55d4fc17726b3c970cd21ddbae4d5d9a98efd76607cf9dcf7a7ac0cfd1358ce2"
+    },
+    "123(2)": {
+      "start": 1193,
+      "end": 1370,
+      "sha256": "716879590e3c285ab05fd7a9e9365be8defe1f0cdcb232aaf89d79e08fcfd3f5"
+    },
+    "123(3)": {
+      "start": 1371,
+      "end": 1589,
+      "sha256": "62839dd6ab9a792f82d23a24145b85a73d761a9a1035a82dabccaa5f33f60d31"
+    },
+    "123(4)": {
+      "start": 1590,
+      "end": 2187,
+      "sha256": "f23cd4cbdf328f05842f40615acbb5056fdb59416f3718b8122c6e88a8cad085"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_recall_supplier_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierOfGoods"
+      ],
+      "formula": {
+        "var": "supplierOfGoods"
+      },
+      "review_note": "The notice may require one or more suppliers to take an action within subsection (1).",
+      "passage_ids": [
+        "123(1)"
+      ]
+    },
+    {
+      "id": "acl_recall_regulator_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noSupplierKnown"
+      ],
+      "formula": {
+        "var": "noSupplierKnown"
+      },
+      "review_note": "The regulator may be required to act if no supplier is known to the responsible Minister.",
+      "passage_ids": [
+        "123(1)"
+      ]
+    },
+    {
+      "id": "acl_recall_undertaking",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierKnown",
+        "actionReplace",
+        "actionRefund",
+        "actionRepair",
+        "dangerousCharacteristicIdentified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierKnown"
+          },
+          {
+            "or": [
+              {
+                "var": "actionReplace"
+              },
+              {
+                "var": "actionRefund"
+              },
+              {
+                "and": [
+                  {
+                    "var": "actionRepair"
+                  },
+                  {
+                    "not": {
+                      "var": "dangerousCharacteristicIdentified"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The notice may require informing the public or specified class of the supplier undertaking an appropriate response. Repair is excluded when the notice identifies a dangerous characteristic.",
+      "passage_ids": [
+        "123(1)"
+      ]
+    },
+    {
+      "id": "acl_recall_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "publicAudience",
+        "specifiedClass",
+        "defectNature",
+        "dangerousCircumstances",
+        "disposalProcedures"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "publicAudience"
+              },
+              {
+                "var": "specifiedClass"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "defectNature"
+              },
+              {
+                "var": "dangerousCircumstances"
+              },
+              {
+                "var": "disposalProcedures"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A notice may require disclosure to the public or a specified class of one or more categories of information.",
+      "passage_ids": [
+        "123(1)"
+      ]
+    },
+    {
+      "id": "acl_recall_manner",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noticeRequiresAction",
+        "specifiesManner",
+        "specifiesPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeRequiresAction"
+          },
+          {
+            "or": [
+              {
+                "var": "specifiesManner"
+              },
+              {
+                "var": "specifiesPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The notice may specify the manner or period for an action it requires.",
+      "passage_ids": [
+        "123(2)"
+      ]
+    },
+    {
+      "id": "acl_recall_regulator_disposal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "noticeRequiresRegulatorRecall"
+      ],
+      "formula": {
+        "var": "noticeRequiresRegulatorRecall"
+      },
+      "review_note": "The notice may specify retention, destruction or other disposal where the regulator is required to recall.",
+      "passage_ids": [
+        "123(3)"
+      ]
+    },
+    {
+      "id": "acl_recall_refund_reduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "noticeRequiresSupplierUndertaking",
+        "supplierUndertakesRefund",
+        "moreThanTwelveMonths",
+        "specifiedCalculation",
+        "attributableToUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeRequiresSupplierUndertaking"
+          },
+          {
+            "var": "supplierUndertakesRefund"
+          },
+          {
+            "var": "moreThanTwelveMonths"
+          },
+          {
+            "var": "specifiedCalculation"
+          },
+          {
+            "var": "attributableToUse"
+          }
+        ]
+      },
+      "review_note": "A notice may specify a use-attributable reduction calculated as specified where the supplier undertakes a refund and more than 12 months have elapsed since a person acquired the goods from the supplier.",
+      "passage_ids": [
+        "123(4)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "pins": {
+    "base_sha256": "ce5ae74b2385bd2f24c320feb641d210356826298059ac71c7c7f0ab6e59dd64",
+    "spec_sha256": "d5f30383738600b6d1f4e3d914fc0f503cfb7a3a3229741a192f6ba59b188e73",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "binding": {
+      "section": "119",
+      "focus": "1",
+      "start": 61,
+      "end": 399,
+      "sha256": "df7bddc3972de0deda4032b185b5e4885f126b2072b8f8536b98f86d46b83af3"
+    },
+    "model": "qwen3:8b"
+  },
+  "attempts": [
+    {
+      "candidate": {
+        "name": "services_bar",
+        "meaning": "true means trade_supply is prohibited due to the presence of an interim or permanent ban",
+        "inputs": [
+          "trade_supply",
+          "interim_at_place",
+          "permanent_in_force"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "interim_at_place",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "trade_supply",
+              "value": true
+            },
+            {
+              "input": "permanent_in_force",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the definition of 'product related services' or 'particular kind' of service",
+          "Does not model the definition of 'place' or 'supply occurs'",
+          "Does not model the definition of 'in trade or commerce'"
+        ]
+      },
+      "usage": {
+        "elapsed_ms": 2561.93,
+        "prompt_sha256": "b0b5616efb8f477059ed7fa2d0d827ff1dc489118c48c98b881e2683c13b7dd5",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 598,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 144481515,
+        "input_vocabulary": [
+          "trade_supply",
+          "interim_at_place",
+          "permanent_in_force"
+        ]
+      },
+      "evaluation": {
+        "formula": {
+          "or": [
+            {
+              "and": [
+                {
+                  "var": "trade_supply"
+                },
+                {
+                  "var": "interim_at_place"
+                }
+              ]
+            },
+            {
+              "and": [
+                {
+                  "var": "trade_supply"
+                },
+                {
+                  "var": "permanent_in_force"
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": {
+          "start": 0,
+          "end": 256,
+          "sha256": "5784fd9cd1f63b6c699e4aba42e4b8a1e24db51a90a7521553a6253a346c9496",
+          "truth_table_rows": 8,
+          "true_rows": 3,
+          "line_ids": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        },
+        "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_services_bar (arg_trade_supply arg_interim_at_place arg_permanent_in_force : Bool) : Bool :=\n  ((arg_trade_supply && arg_interim_at_place) || (arg_trade_supply && arg_permanent_in_force))\ntheorem candidate_services_bar_has_true_case : candidate_services_bar true false true = true := by decide\ntheorem candidate_services_bar_has_false_case : candidate_services_bar false false false = false := by decide\nend LeanAuLawCandidate\n",
+        "cases": 8,
+        "disagreements": 0,
+        "witnesses": []
+      }
+    }
+  ],
+  "limits": "Unreviewed local proposals. The original disagreement remains recorded."
+}

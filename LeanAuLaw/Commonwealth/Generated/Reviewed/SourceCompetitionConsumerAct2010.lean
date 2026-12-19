@@ -12745,6 +12745,369 @@ theorem acl_permanent_causation_depends_on_foreseeableUse :
 theorem acl_permanent_causation_rejecting_assignment :
     acl_permanent_causation false false false false = false := rfl
 
+/- Reviewed on 2026-12-19. Trade supply is prohibited where an interim ban applies at the place of supply or a permanent ban is in force.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 119 Supplying etc. product related services covered by a ban / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 41489f71ebd59e7f0106901cf698d94eeca276afac799dce0b47daae1bc3dc70. -/
+def acl_recall_services_bar (tradeSupply interimInForceAtPlace permanentInForce : Bool) : Bool :=
+  (tradeSupply && (interimInForceAtPlace || permanentInForce))
+theorem acl_recall_services_bar_satisfying_assignment :
+    acl_recall_services_bar true false true = true := rfl
+theorem acl_recall_services_bar_depends_on_tradeSupply :
+    (acl_recall_services_bar false false true = false) ∧
+      acl_recall_services_bar true false true = true := by constructor <;> rfl
+theorem acl_recall_services_bar_depends_on_interimInForceAtPlace :
+    (acl_recall_services_bar true false false = false) ∧
+      acl_recall_services_bar true true false = true := by constructor <;> rfl
+theorem acl_recall_services_bar_depends_on_permanentInForce :
+    (acl_recall_services_bar true false false = false) ∧
+      acl_recall_services_bar true false true = true := by constructor <;> rfl
+theorem acl_recall_services_bar_rejecting_assignment :
+    acl_recall_services_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A trade offer of services prohibited from supply under subsection (1) is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 119 Supplying etc. product related services covered by a ban / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 41489f71ebd59e7f0106901cf698d94eeca276afac799dce0b47daae1bc3dc70. -/
+def acl_recall_offer_bar (tradeOffer supplyProhibited : Bool) : Bool :=
+  (tradeOffer && supplyProhibited)
+theorem acl_recall_offer_bar_satisfying_assignment :
+    acl_recall_offer_bar true true = true := rfl
+theorem acl_recall_offer_bar_depends_on_tradeOffer :
+    (acl_recall_offer_bar false true = false) ∧
+      acl_recall_offer_bar true true = true := by constructor <;> rfl
+theorem acl_recall_offer_bar_depends_on_supplyProhibited :
+    (acl_recall_offer_bar true false = false) ∧
+      acl_recall_offer_bar true true = true := by constructor <;> rfl
+theorem acl_recall_offer_bar_rejecting_assignment :
+    acl_recall_offer_bar false false = false := rfl
+
+/- Reviewed on 2026-12-19. Loss from the specified causes concerning goods resulting from the services is deemed caused by the supply. No compliant-supply counterfactual is required.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 119 Supplying etc. product related services covered by a ban / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 41489f71ebd59e7f0106901cf698d94eeca276afac799dce0b47daae1bc3dc70. -/
+def acl_recall_services_causation (contraveningSupply otherPersonLoss resultingGoods defectOrDanger foreseeableUse : Bool) : Bool :=
+  (contraveningSupply && otherPersonLoss && resultingGoods && (defectOrDanger || foreseeableUse))
+theorem acl_recall_services_causation_satisfying_assignment :
+    acl_recall_services_causation true true true false true = true := rfl
+theorem acl_recall_services_causation_depends_on_contraveningSupply :
+    (acl_recall_services_causation false true true false true = false) ∧
+      acl_recall_services_causation true true true false true = true := by constructor <;> rfl
+theorem acl_recall_services_causation_depends_on_otherPersonLoss :
+    (acl_recall_services_causation true false true false true = false) ∧
+      acl_recall_services_causation true true true false true = true := by constructor <;> rfl
+theorem acl_recall_services_causation_depends_on_resultingGoods :
+    (acl_recall_services_causation true true false false true = false) ∧
+      acl_recall_services_causation true true true false true = true := by constructor <;> rfl
+theorem acl_recall_services_causation_depends_on_defectOrDanger :
+    (acl_recall_services_causation true true true false false = false) ∧
+      acl_recall_services_causation true true true true false = true := by constructor <;> rfl
+theorem acl_recall_services_causation_depends_on_foreseeableUse :
+    (acl_recall_services_causation true true true false false = false) ∧
+      acl_recall_services_causation true true true false true = true := by constructor <;> rfl
+theorem acl_recall_services_causation_rejecting_assignment :
+    acl_recall_services_causation false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A goods ban in force creates the deemed declaration for section 46 of the Trans-Tasman Mutual Recognition Act.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision D—Temporary exemption from mutual recognition principles / section 120 Temporary exemption under the Trans ‑ Tasman Mutual Recognition Act 1997 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d20b446ed2128102f559a99dfdf37b2e2d0bc454e7eacefa4b674b262ff82959. -/
+def acl_recall_trans_tasman (interimInForce permanentInForce : Bool) : Bool :=
+  (interimInForce || permanentInForce)
+theorem acl_recall_trans_tasman_satisfying_assignment :
+    acl_recall_trans_tasman false true = true := rfl
+theorem acl_recall_trans_tasman_depends_on_interimInForce :
+    (acl_recall_trans_tasman false false = false) ∧
+      acl_recall_trans_tasman true false = true := by constructor <;> rfl
+theorem acl_recall_trans_tasman_depends_on_permanentInForce :
+    (acl_recall_trans_tasman false false = false) ∧
+      acl_recall_trans_tasman false true = true := by constructor <;> rfl
+theorem acl_recall_trans_tasman_rejecting_assignment :
+    acl_recall_trans_tasman false false = false := rfl
+
+/- Reviewed on 2026-12-19. For the deemed exemption, section 120 leaves the application of section 46(4) unchanged.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision D—Temporary exemption from mutual recognition principles / section 120 Temporary exemption under the Trans ‑ Tasman Mutual Recognition Act 1997 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d20b446ed2128102f559a99dfdf37b2e2d0bc454e7eacefa4b674b262ff82959. -/
+def acl_recall_trans_tasman_preserved (deemedExemption sectionFortySixFourBefore sectionFortySixFourAfter : Bool) : Bool :=
+  ((!deemedExemption) || (((!sectionFortySixFourBefore) || sectionFortySixFourAfter) && ((!sectionFortySixFourAfter) || sectionFortySixFourBefore)))
+theorem acl_recall_trans_tasman_preserved_satisfying_assignment :
+    acl_recall_trans_tasman_preserved false false false = true := rfl
+theorem acl_recall_trans_tasman_preserved_depends_on_deemedExemption :
+    (acl_recall_trans_tasman_preserved false false true = true) ∧
+      acl_recall_trans_tasman_preserved true false true = false := by constructor <;> rfl
+theorem acl_recall_trans_tasman_preserved_depends_on_sectionFortySixFourBefore :
+    (acl_recall_trans_tasman_preserved true false false = true) ∧
+      acl_recall_trans_tasman_preserved true true false = false := by constructor <;> rfl
+theorem acl_recall_trans_tasman_preserved_depends_on_sectionFortySixFourAfter :
+    (acl_recall_trans_tasman_preserved true false false = true) ∧
+      acl_recall_trans_tasman_preserved true false true = false := by constructor <;> rfl
+theorem acl_recall_trans_tasman_preserved_rejecting_assignment :
+    acl_recall_trans_tasman_preserved true false true = false := rfl
+
+/- Reviewed on 2026-12-19. The deemed declaration for section 15 of the Mutual Recognition Act applies to an interim goods ban not imposed by the Commonwealth Minister.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision D—Temporary exemption from mutual recognition principles / section 121 Temporary exemption under the Mutual Recognition Act 1992 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c7f0584d2f55c362313f984674c7f24f3bb06a9c95b8db439606bcd5e275544c. -/
+def acl_recall_mutual_recognition (interimInForce notCommonwealthImposed : Bool) : Bool :=
+  (interimInForce && notCommonwealthImposed)
+theorem acl_recall_mutual_recognition_satisfying_assignment :
+    acl_recall_mutual_recognition true true = true := rfl
+theorem acl_recall_mutual_recognition_depends_on_interimInForce :
+    (acl_recall_mutual_recognition false true = false) ∧
+      acl_recall_mutual_recognition true true = true := by constructor <;> rfl
+theorem acl_recall_mutual_recognition_depends_on_notCommonwealthImposed :
+    (acl_recall_mutual_recognition true false = false) ∧
+      acl_recall_mutual_recognition true true = true := by constructor <;> rfl
+theorem acl_recall_mutual_recognition_rejecting_assignment :
+    acl_recall_mutual_recognition false false = false := rfl
+
+/- Reviewed on 2026-12-19. For the deemed exemption, section 121 leaves the application of section 15(3) unchanged.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision D—Temporary exemption from mutual recognition principles / section 121 Temporary exemption under the Mutual Recognition Act 1992 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c7f0584d2f55c362313f984674c7f24f3bb06a9c95b8db439606bcd5e275544c. -/
+def acl_recall_mutual_recognition_preserved (deemedExemption sectionFifteenThreeBefore sectionFifteenThreeAfter : Bool) : Bool :=
+  ((!deemedExemption) || (((!sectionFifteenThreeBefore) || sectionFifteenThreeAfter) && ((!sectionFifteenThreeAfter) || sectionFifteenThreeBefore)))
+theorem acl_recall_mutual_recognition_preserved_satisfying_assignment :
+    acl_recall_mutual_recognition_preserved false false false = true := rfl
+theorem acl_recall_mutual_recognition_preserved_depends_on_deemedExemption :
+    (acl_recall_mutual_recognition_preserved false false true = true) ∧
+      acl_recall_mutual_recognition_preserved true false true = false := by constructor <;> rfl
+theorem acl_recall_mutual_recognition_preserved_depends_on_sectionFifteenThreeBefore :
+    (acl_recall_mutual_recognition_preserved true false false = true) ∧
+      acl_recall_mutual_recognition_preserved true true false = false := by constructor <;> rfl
+theorem acl_recall_mutual_recognition_preserved_depends_on_sectionFifteenThreeAfter :
+    (acl_recall_mutual_recognition_preserved true false false = true) ∧
+      acl_recall_mutual_recognition_preserved true false true = false := by constructor <;> rfl
+theorem acl_recall_mutual_recognition_preserved_rejecting_assignment :
+    acl_recall_mutual_recognition_preserved true false true = false := rfl
+
+/- Reviewed on 2026-12-19. The recall power requires trade supply, a specified injury, standard or ban ground, and an appearance of unsatisfactory preventive action.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 122 Compulsory recall of consumer goods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 918fca9addf0e1456b7730fbd9d7e7bb78aaa8ae678dda1817870824e11e6e40. -/
+def acl_recall_recall_power (responsibleMinister writtenOnlineNotice tradeSupply injuryAppears foreseeableUseAppears standardInForce noncompliant banInForce unsatisfactoryActionAppears : Bool) : Bool :=
+  (responsibleMinister && writtenOnlineNotice && tradeSupply && (injuryAppears || foreseeableUseAppears || (standardInForce && noncompliant) || banInForce) && unsatisfactoryActionAppears)
+theorem acl_recall_recall_power_satisfying_assignment :
+    acl_recall_recall_power true true true false false false false true true = true := rfl
+theorem acl_recall_recall_power_depends_on_responsibleMinister :
+    (acl_recall_recall_power false true true false false false false true true = false) ∧
+      acl_recall_recall_power true true true false false false false true true = true := by constructor <;> rfl
+theorem acl_recall_recall_power_depends_on_writtenOnlineNotice :
+    (acl_recall_recall_power true false true false false false false true true = false) ∧
+      acl_recall_recall_power true true true false false false false true true = true := by constructor <;> rfl
+theorem acl_recall_recall_power_depends_on_tradeSupply :
+    (acl_recall_recall_power true true false false false false false true true = false) ∧
+      acl_recall_recall_power true true true false false false false true true = true := by constructor <;> rfl
+theorem acl_recall_recall_power_depends_on_injuryAppears :
+    (acl_recall_recall_power true true true false false false false false true = false) ∧
+      acl_recall_recall_power true true true true false false false false true = true := by constructor <;> rfl
+theorem acl_recall_recall_power_depends_on_foreseeableUseAppears :
+    (acl_recall_recall_power true true true false false false false false true = false) ∧
+      acl_recall_recall_power true true true false true false false false true = true := by constructor <;> rfl
+theorem acl_recall_recall_power_depends_on_standardInForce :
+    (acl_recall_recall_power true true true false false false true false true = false) ∧
+      acl_recall_recall_power true true true false false true true false true = true := by constructor <;> rfl
+theorem acl_recall_recall_power_depends_on_noncompliant :
+    (acl_recall_recall_power true true true false false true false false true = false) ∧
+      acl_recall_recall_power true true true false false true true false true = true := by constructor <;> rfl
+theorem acl_recall_recall_power_depends_on_banInForce :
+    (acl_recall_recall_power true true true false false false false false true = false) ∧
+      acl_recall_recall_power true true true false false false false true true = true := by constructor <;> rfl
+theorem acl_recall_recall_power_depends_on_unsatisfactoryActionAppears :
+    (acl_recall_recall_power true true true false false false false true false = false) ∧
+      acl_recall_recall_power true true true false false false false true true = true := by constructor <;> rfl
+theorem acl_recall_recall_power_rejecting_assignment :
+    acl_recall_recall_power false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Unknown supplier identities do not prevent the finding under subsection (1)(c). This is not an independent recall power.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 122 Compulsory recall of consumer goods / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 918fca9addf0e1456b7730fbd9d7e7bb78aaa8ae678dda1817870824e11e6e40. -/
+def acl_recall_identities_unneeded (supplierIdentitiesKnown : Bool) : Bool :=
+  (!supplierIdentitiesKnown)
+theorem acl_recall_identities_unneeded_satisfying_assignment :
+    acl_recall_identities_unneeded false = true := rfl
+theorem acl_recall_identities_unneeded_depends_on_supplierIdentitiesKnown :
+    (acl_recall_identities_unneeded false = true) ∧
+      acl_recall_identities_unneeded true = false := by constructor <;> rfl
+theorem acl_recall_identities_unneeded_rejecting_assignment :
+    acl_recall_identities_unneeded true = false := rfl
+
+/- Reviewed on 2026-12-19. Goods becoming fixtures after supply do not prevent issue under subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 122 Compulsory recall of consumer goods / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 918fca9addf0e1456b7730fbd9d7e7bb78aaa8ae678dda1817870824e11e6e40. -/
+def acl_recall_fixtures (otherwiseWithinOne becomeFixtures : Bool) : Bool :=
+  (otherwiseWithinOne && becomeFixtures)
+theorem acl_recall_fixtures_satisfying_assignment :
+    acl_recall_fixtures true true = true := rfl
+theorem acl_recall_fixtures_depends_on_otherwiseWithinOne :
+    (acl_recall_fixtures false true = false) ∧
+      acl_recall_fixtures true true = true := by constructor <;> rfl
+theorem acl_recall_fixtures_depends_on_becomeFixtures :
+    (acl_recall_fixtures true false = false) ∧
+      acl_recall_fixtures true true = true := by constructor <;> rfl
+theorem acl_recall_fixtures_rejecting_assignment :
+    acl_recall_fixtures false false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice may require one or more suppliers to take an action within subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3. -/
+def acl_recall_supplier_action (supplierOfGoods : Bool) : Bool :=
+  supplierOfGoods
+theorem acl_recall_supplier_action_satisfying_assignment :
+    acl_recall_supplier_action true = true := rfl
+theorem acl_recall_supplier_action_depends_on_supplierOfGoods :
+    (acl_recall_supplier_action false = false) ∧
+      acl_recall_supplier_action true = true := by constructor <;> rfl
+theorem acl_recall_supplier_action_rejecting_assignment :
+    acl_recall_supplier_action false = false := rfl
+
+/- Reviewed on 2026-12-19. The regulator may be required to act if no supplier is known to the responsible Minister.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3. -/
+def acl_recall_regulator_action (noSupplierKnown : Bool) : Bool :=
+  noSupplierKnown
+theorem acl_recall_regulator_action_satisfying_assignment :
+    acl_recall_regulator_action true = true := rfl
+theorem acl_recall_regulator_action_depends_on_noSupplierKnown :
+    (acl_recall_regulator_action false = false) ∧
+      acl_recall_regulator_action true = true := by constructor <;> rfl
+theorem acl_recall_regulator_action_rejecting_assignment :
+    acl_recall_regulator_action false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice may require informing the public or specified class of the supplier undertaking an appropriate response. Repair is excluded when the notice identifies a dangerous characteristic.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3. -/
+def acl_recall_undertaking (supplierKnown actionReplace actionRefund actionRepair dangerousCharacteristicIdentified : Bool) : Bool :=
+  (supplierKnown && (actionReplace || actionRefund || (actionRepair && (!dangerousCharacteristicIdentified))))
+theorem acl_recall_undertaking_satisfying_assignment :
+    acl_recall_undertaking true false false true false = true := rfl
+theorem acl_recall_undertaking_depends_on_supplierKnown :
+    (acl_recall_undertaking false false false true false = false) ∧
+      acl_recall_undertaking true false false true false = true := by constructor <;> rfl
+theorem acl_recall_undertaking_depends_on_actionReplace :
+    (acl_recall_undertaking true false false false false = false) ∧
+      acl_recall_undertaking true true false false false = true := by constructor <;> rfl
+theorem acl_recall_undertaking_depends_on_actionRefund :
+    (acl_recall_undertaking true false false false false = false) ∧
+      acl_recall_undertaking true false true false false = true := by constructor <;> rfl
+theorem acl_recall_undertaking_depends_on_actionRepair :
+    (acl_recall_undertaking true false false false false = false) ∧
+      acl_recall_undertaking true false false true false = true := by constructor <;> rfl
+theorem acl_recall_undertaking_depends_on_dangerousCharacteristicIdentified :
+    (acl_recall_undertaking true false false true false = true) ∧
+      acl_recall_undertaking true false false true true = false := by constructor <;> rfl
+theorem acl_recall_undertaking_rejecting_assignment :
+    acl_recall_undertaking false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A notice may require disclosure to the public or a specified class of one or more categories of information.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3. -/
+def acl_recall_disclosure (publicAudience specifiedClass defectNature dangerousCircumstances disposalProcedures : Bool) : Bool :=
+  ((publicAudience || specifiedClass) && (defectNature || dangerousCircumstances || disposalProcedures))
+theorem acl_recall_disclosure_satisfying_assignment :
+    acl_recall_disclosure false true false false true = true := rfl
+theorem acl_recall_disclosure_depends_on_publicAudience :
+    (acl_recall_disclosure false false false false true = false) ∧
+      acl_recall_disclosure true false false false true = true := by constructor <;> rfl
+theorem acl_recall_disclosure_depends_on_specifiedClass :
+    (acl_recall_disclosure false false false false true = false) ∧
+      acl_recall_disclosure false true false false true = true := by constructor <;> rfl
+theorem acl_recall_disclosure_depends_on_defectNature :
+    (acl_recall_disclosure false true false false false = false) ∧
+      acl_recall_disclosure false true true false false = true := by constructor <;> rfl
+theorem acl_recall_disclosure_depends_on_dangerousCircumstances :
+    (acl_recall_disclosure false true false false false = false) ∧
+      acl_recall_disclosure false true false true false = true := by constructor <;> rfl
+theorem acl_recall_disclosure_depends_on_disposalProcedures :
+    (acl_recall_disclosure false true false false false = false) ∧
+      acl_recall_disclosure false true false false true = true := by constructor <;> rfl
+theorem acl_recall_disclosure_rejecting_assignment :
+    acl_recall_disclosure false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice may specify the manner or period for an action it requires.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3. -/
+def acl_recall_manner (noticeRequiresAction specifiesManner specifiesPeriod : Bool) : Bool :=
+  (noticeRequiresAction && (specifiesManner || specifiesPeriod))
+theorem acl_recall_manner_satisfying_assignment :
+    acl_recall_manner true false true = true := rfl
+theorem acl_recall_manner_depends_on_noticeRequiresAction :
+    (acl_recall_manner false false true = false) ∧
+      acl_recall_manner true false true = true := by constructor <;> rfl
+theorem acl_recall_manner_depends_on_specifiesManner :
+    (acl_recall_manner true false false = false) ∧
+      acl_recall_manner true true false = true := by constructor <;> rfl
+theorem acl_recall_manner_depends_on_specifiesPeriod :
+    (acl_recall_manner true false false = false) ∧
+      acl_recall_manner true false true = true := by constructor <;> rfl
+theorem acl_recall_manner_rejecting_assignment :
+    acl_recall_manner false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice may specify retention, destruction or other disposal where the regulator is required to recall.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3. -/
+def acl_recall_regulator_disposal (noticeRequiresRegulatorRecall : Bool) : Bool :=
+  noticeRequiresRegulatorRecall
+theorem acl_recall_regulator_disposal_satisfying_assignment :
+    acl_recall_regulator_disposal true = true := rfl
+theorem acl_recall_regulator_disposal_depends_on_noticeRequiresRegulatorRecall :
+    (acl_recall_regulator_disposal false = false) ∧
+      acl_recall_regulator_disposal true = true := by constructor <;> rfl
+theorem acl_recall_regulator_disposal_rejecting_assignment :
+    acl_recall_regulator_disposal false = false := rfl
+
+/- Reviewed on 2026-12-19. A notice may specify a use-attributable reduction calculated as specified where the supplier undertakes a refund and more than 12 months have elapsed since a person acquired the goods from the supplier.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 123 Contents of a recall notice / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b2c3cd3feadfe1fde19fadaca54489a9a7bd899016b61348825ddd834a3e6e3. -/
+def acl_recall_refund_reduction (noticeRequiresSupplierUndertaking supplierUndertakesRefund moreThanTwelveMonths specifiedCalculation attributableToUse : Bool) : Bool :=
+  (noticeRequiresSupplierUndertaking && supplierUndertakesRefund && moreThanTwelveMonths && specifiedCalculation && attributableToUse)
+theorem acl_recall_refund_reduction_satisfying_assignment :
+    acl_recall_refund_reduction true true true true true = true := rfl
+theorem acl_recall_refund_reduction_depends_on_noticeRequiresSupplierUndertaking :
+    (acl_recall_refund_reduction false true true true true = false) ∧
+      acl_recall_refund_reduction true true true true true = true := by constructor <;> rfl
+theorem acl_recall_refund_reduction_depends_on_supplierUndertakesRefund :
+    (acl_recall_refund_reduction true false true true true = false) ∧
+      acl_recall_refund_reduction true true true true true = true := by constructor <;> rfl
+theorem acl_recall_refund_reduction_depends_on_moreThanTwelveMonths :
+    (acl_recall_refund_reduction true true false true true = false) ∧
+      acl_recall_refund_reduction true true true true true = true := by constructor <;> rfl
+theorem acl_recall_refund_reduction_depends_on_specifiedCalculation :
+    (acl_recall_refund_reduction true true true false true = false) ∧
+      acl_recall_refund_reduction true true true true true = true := by constructor <;> rfl
+theorem acl_recall_refund_reduction_depends_on_attributableToUse :
+    (acl_recall_refund_reduction true true true true false = false) ∧
+      acl_recall_refund_reduction true true true true true = true := by constructor <;> rfl
+theorem acl_recall_refund_reduction_rejecting_assignment :
+    acl_recall_refund_reduction false false false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -20148,5 +20511,209 @@ theorem acl_permanent_causation_input_assignments_are_distinct : (booleanAssignm
 theorem acl_permanent_causation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem acl_permanent_causation_truth_table_true_count : booleanTrueCount acl_permanent_causation_truth_table = 3 := by decide
 theorem acl_permanent_causation_truth_table_false_count : booleanFalseCount acl_permanent_causation_truth_table = 13 := by decide
+
+def acl_recall_services_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, interimInForceAtPlace, permanentInForce] =>
+        acl_recall_services_bar tradeSupply interimInForceAtPlace permanentInForce
+    | _ => false)
+theorem acl_recall_services_bar_truth_table_row_count : acl_recall_services_bar_truth_table.length = 8 := by simp [acl_recall_services_bar_truth_table, booleanAssignments_length]
+theorem acl_recall_services_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_recall_services_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_recall_services_bar_truth_table_true_count : booleanTrueCount acl_recall_services_bar_truth_table = 3 := by decide
+theorem acl_recall_services_bar_truth_table_false_count : booleanFalseCount acl_recall_services_bar_truth_table = 5 := by decide
+
+def acl_recall_offer_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [tradeOffer, supplyProhibited] =>
+        acl_recall_offer_bar tradeOffer supplyProhibited
+    | _ => false)
+theorem acl_recall_offer_bar_truth_table_row_count : acl_recall_offer_bar_truth_table.length = 4 := by simp [acl_recall_offer_bar_truth_table, booleanAssignments_length]
+theorem acl_recall_offer_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_recall_offer_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_recall_offer_bar_truth_table_true_count : booleanTrueCount acl_recall_offer_bar_truth_table = 1 := by decide
+theorem acl_recall_offer_bar_truth_table_false_count : booleanFalseCount acl_recall_offer_bar_truth_table = 3 := by decide
+
+def acl_recall_services_causation_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [contraveningSupply, otherPersonLoss, resultingGoods, defectOrDanger, foreseeableUse] =>
+        acl_recall_services_causation contraveningSupply otherPersonLoss resultingGoods defectOrDanger foreseeableUse
+    | _ => false)
+theorem acl_recall_services_causation_truth_table_row_count : acl_recall_services_causation_truth_table.length = 32 := by simp [acl_recall_services_causation_truth_table, booleanAssignments_length]
+theorem acl_recall_services_causation_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_recall_services_causation_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_recall_services_causation_truth_table_true_count : booleanTrueCount acl_recall_services_causation_truth_table = 3 := by decide
+theorem acl_recall_services_causation_truth_table_false_count : booleanFalseCount acl_recall_services_causation_truth_table = 29 := by decide
+
+def acl_recall_trans_tasman_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [interimInForce, permanentInForce] =>
+        acl_recall_trans_tasman interimInForce permanentInForce
+    | _ => false)
+theorem acl_recall_trans_tasman_truth_table_row_count : acl_recall_trans_tasman_truth_table.length = 4 := by simp [acl_recall_trans_tasman_truth_table, booleanAssignments_length]
+theorem acl_recall_trans_tasman_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_recall_trans_tasman_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_recall_trans_tasman_truth_table_true_count : booleanTrueCount acl_recall_trans_tasman_truth_table = 3 := by decide
+theorem acl_recall_trans_tasman_truth_table_false_count : booleanFalseCount acl_recall_trans_tasman_truth_table = 1 := by decide
+
+def acl_recall_trans_tasman_preserved_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [deemedExemption, sectionFortySixFourBefore, sectionFortySixFourAfter] =>
+        acl_recall_trans_tasman_preserved deemedExemption sectionFortySixFourBefore sectionFortySixFourAfter
+    | _ => false)
+theorem acl_recall_trans_tasman_preserved_truth_table_row_count : acl_recall_trans_tasman_preserved_truth_table.length = 8 := by simp [acl_recall_trans_tasman_preserved_truth_table, booleanAssignments_length]
+theorem acl_recall_trans_tasman_preserved_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_recall_trans_tasman_preserved_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_recall_trans_tasman_preserved_truth_table_true_count : booleanTrueCount acl_recall_trans_tasman_preserved_truth_table = 6 := by decide
+theorem acl_recall_trans_tasman_preserved_truth_table_false_count : booleanFalseCount acl_recall_trans_tasman_preserved_truth_table = 2 := by decide
+
+def acl_recall_mutual_recognition_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [interimInForce, notCommonwealthImposed] =>
+        acl_recall_mutual_recognition interimInForce notCommonwealthImposed
+    | _ => false)
+theorem acl_recall_mutual_recognition_truth_table_row_count : acl_recall_mutual_recognition_truth_table.length = 4 := by simp [acl_recall_mutual_recognition_truth_table, booleanAssignments_length]
+theorem acl_recall_mutual_recognition_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_recall_mutual_recognition_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_recall_mutual_recognition_truth_table_true_count : booleanTrueCount acl_recall_mutual_recognition_truth_table = 1 := by decide
+theorem acl_recall_mutual_recognition_truth_table_false_count : booleanFalseCount acl_recall_mutual_recognition_truth_table = 3 := by decide
+
+def acl_recall_mutual_recognition_preserved_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [deemedExemption, sectionFifteenThreeBefore, sectionFifteenThreeAfter] =>
+        acl_recall_mutual_recognition_preserved deemedExemption sectionFifteenThreeBefore sectionFifteenThreeAfter
+    | _ => false)
+theorem acl_recall_mutual_recognition_preserved_truth_table_row_count : acl_recall_mutual_recognition_preserved_truth_table.length = 8 := by simp [acl_recall_mutual_recognition_preserved_truth_table, booleanAssignments_length]
+theorem acl_recall_mutual_recognition_preserved_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_recall_mutual_recognition_preserved_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_recall_mutual_recognition_preserved_truth_table_true_count : booleanTrueCount acl_recall_mutual_recognition_preserved_truth_table = 6 := by decide
+theorem acl_recall_mutual_recognition_preserved_truth_table_false_count : booleanFalseCount acl_recall_mutual_recognition_preserved_truth_table = 2 := by decide
+
+def acl_recall_recall_power_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [responsibleMinister, writtenOnlineNotice, tradeSupply, injuryAppears, foreseeableUseAppears, standardInForce, noncompliant, banInForce, unsatisfactoryActionAppears] =>
+        acl_recall_recall_power responsibleMinister writtenOnlineNotice tradeSupply injuryAppears foreseeableUseAppears standardInForce noncompliant banInForce unsatisfactoryActionAppears
+    | _ => false)
+theorem acl_recall_recall_power_truth_table_row_count : acl_recall_recall_power_truth_table.length = 512 := by simp [acl_recall_recall_power_truth_table, booleanAssignments_length]
+theorem acl_recall_recall_power_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem acl_recall_recall_power_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem acl_recall_recall_power_truth_table_true_count : booleanTrueCount acl_recall_recall_power_truth_table = 29 := by decide
+theorem acl_recall_recall_power_truth_table_false_count : booleanFalseCount acl_recall_recall_power_truth_table = 483 := by decide
+
+def acl_recall_identities_unneeded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [supplierIdentitiesKnown] =>
+        acl_recall_identities_unneeded supplierIdentitiesKnown
+    | _ => false)
+theorem acl_recall_identities_unneeded_truth_table_row_count : acl_recall_identities_unneeded_truth_table.length = 2 := by simp [acl_recall_identities_unneeded_truth_table, booleanAssignments_length]
+theorem acl_recall_identities_unneeded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_recall_identities_unneeded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_recall_identities_unneeded_truth_table_true_count : booleanTrueCount acl_recall_identities_unneeded_truth_table = 1 := by decide
+theorem acl_recall_identities_unneeded_truth_table_false_count : booleanFalseCount acl_recall_identities_unneeded_truth_table = 1 := by decide
+
+def acl_recall_fixtures_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherwiseWithinOne, becomeFixtures] =>
+        acl_recall_fixtures otherwiseWithinOne becomeFixtures
+    | _ => false)
+theorem acl_recall_fixtures_truth_table_row_count : acl_recall_fixtures_truth_table.length = 4 := by simp [acl_recall_fixtures_truth_table, booleanAssignments_length]
+theorem acl_recall_fixtures_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_recall_fixtures_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_recall_fixtures_truth_table_true_count : booleanTrueCount acl_recall_fixtures_truth_table = 1 := by decide
+theorem acl_recall_fixtures_truth_table_false_count : booleanFalseCount acl_recall_fixtures_truth_table = 3 := by decide
+
+def acl_recall_supplier_action_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [supplierOfGoods] =>
+        acl_recall_supplier_action supplierOfGoods
+    | _ => false)
+theorem acl_recall_supplier_action_truth_table_row_count : acl_recall_supplier_action_truth_table.length = 2 := by simp [acl_recall_supplier_action_truth_table, booleanAssignments_length]
+theorem acl_recall_supplier_action_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_recall_supplier_action_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_recall_supplier_action_truth_table_true_count : booleanTrueCount acl_recall_supplier_action_truth_table = 1 := by decide
+theorem acl_recall_supplier_action_truth_table_false_count : booleanFalseCount acl_recall_supplier_action_truth_table = 1 := by decide
+
+def acl_recall_regulator_action_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noSupplierKnown] =>
+        acl_recall_regulator_action noSupplierKnown
+    | _ => false)
+theorem acl_recall_regulator_action_truth_table_row_count : acl_recall_regulator_action_truth_table.length = 2 := by simp [acl_recall_regulator_action_truth_table, booleanAssignments_length]
+theorem acl_recall_regulator_action_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_recall_regulator_action_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_recall_regulator_action_truth_table_true_count : booleanTrueCount acl_recall_regulator_action_truth_table = 1 := by decide
+theorem acl_recall_regulator_action_truth_table_false_count : booleanFalseCount acl_recall_regulator_action_truth_table = 1 := by decide
+
+def acl_recall_undertaking_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [supplierKnown, actionReplace, actionRefund, actionRepair, dangerousCharacteristicIdentified] =>
+        acl_recall_undertaking supplierKnown actionReplace actionRefund actionRepair dangerousCharacteristicIdentified
+    | _ => false)
+theorem acl_recall_undertaking_truth_table_row_count : acl_recall_undertaking_truth_table.length = 32 := by simp [acl_recall_undertaking_truth_table, booleanAssignments_length]
+theorem acl_recall_undertaking_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_recall_undertaking_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_recall_undertaking_truth_table_true_count : booleanTrueCount acl_recall_undertaking_truth_table = 13 := by decide
+theorem acl_recall_undertaking_truth_table_false_count : booleanFalseCount acl_recall_undertaking_truth_table = 19 := by decide
+
+def acl_recall_disclosure_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [publicAudience, specifiedClass, defectNature, dangerousCircumstances, disposalProcedures] =>
+        acl_recall_disclosure publicAudience specifiedClass defectNature dangerousCircumstances disposalProcedures
+    | _ => false)
+theorem acl_recall_disclosure_truth_table_row_count : acl_recall_disclosure_truth_table.length = 32 := by simp [acl_recall_disclosure_truth_table, booleanAssignments_length]
+theorem acl_recall_disclosure_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_recall_disclosure_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_recall_disclosure_truth_table_true_count : booleanTrueCount acl_recall_disclosure_truth_table = 21 := by decide
+theorem acl_recall_disclosure_truth_table_false_count : booleanFalseCount acl_recall_disclosure_truth_table = 11 := by decide
+
+def acl_recall_manner_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeRequiresAction, specifiesManner, specifiesPeriod] =>
+        acl_recall_manner noticeRequiresAction specifiesManner specifiesPeriod
+    | _ => false)
+theorem acl_recall_manner_truth_table_row_count : acl_recall_manner_truth_table.length = 8 := by simp [acl_recall_manner_truth_table, booleanAssignments_length]
+theorem acl_recall_manner_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_recall_manner_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_recall_manner_truth_table_true_count : booleanTrueCount acl_recall_manner_truth_table = 3 := by decide
+theorem acl_recall_manner_truth_table_false_count : booleanFalseCount acl_recall_manner_truth_table = 5 := by decide
+
+def acl_recall_regulator_disposal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeRequiresRegulatorRecall] =>
+        acl_recall_regulator_disposal noticeRequiresRegulatorRecall
+    | _ => false)
+theorem acl_recall_regulator_disposal_truth_table_row_count : acl_recall_regulator_disposal_truth_table.length = 2 := by simp [acl_recall_regulator_disposal_truth_table, booleanAssignments_length]
+theorem acl_recall_regulator_disposal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_recall_regulator_disposal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_recall_regulator_disposal_truth_table_true_count : booleanTrueCount acl_recall_regulator_disposal_truth_table = 1 := by decide
+theorem acl_recall_regulator_disposal_truth_table_false_count : booleanFalseCount acl_recall_regulator_disposal_truth_table = 1 := by decide
+
+def acl_recall_refund_reduction_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [noticeRequiresSupplierUndertaking, supplierUndertakesRefund, moreThanTwelveMonths, specifiedCalculation, attributableToUse] =>
+        acl_recall_refund_reduction noticeRequiresSupplierUndertaking supplierUndertakesRefund moreThanTwelveMonths specifiedCalculation attributableToUse
+    | _ => false)
+theorem acl_recall_refund_reduction_truth_table_row_count : acl_recall_refund_reduction_truth_table.length = 32 := by simp [acl_recall_refund_reduction_truth_table, booleanAssignments_length]
+theorem acl_recall_refund_reduction_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_recall_refund_reduction_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_recall_refund_reduction_truth_table_true_count : booleanTrueCount acl_recall_refund_reduction_truth_table = 1 := by decide
+theorem acl_recall_refund_reduction_truth_table_false_count : booleanFalseCount acl_recall_refund_reduction_truth_table = 31 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

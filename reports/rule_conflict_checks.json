@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b8dcc3155d722e5fe1920bc2447fffa83598cd08f129d6f0274e280004bc6b99",
+  "scenarios_sha256": "ce51b03a6ebd0704910b00c252bebb02e5a6f9c1f6d29abdce261d2e0570e1cc",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -32678,6 +32678,101 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "106",
           "sha256": "48f429d79593e3cb1baf4348c48a2c2b15a897d77a560f893a95b8d6fd9815c4"
+        }
+      ]
+    },
+    {
+      "id": "acl-recall-no-unsatisfactory-action",
+      "interpretation": "A recall under section 122(1) requires the specified appearance of unsatisfactory action.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 29,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recall_recall_power",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "122",
+          "sha256": "f991d373757d55c11c58d16e59eca56ba49c3f5c18ece43650e37c1d91b4289e"
+        }
+      ]
+    },
+    {
+      "id": "acl-recall-standard-alone",
+      "interpretation": "Noncompliance with a standard not in force cannot alone supply a recall ground.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 29,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recall_recall_power",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "122",
+          "sha256": "f991d373757d55c11c58d16e59eca56ba49c3f5c18ece43650e37c1d91b4289e"
+        }
+      ]
+    },
+    {
+      "id": "acl-recall-mutual-commonwealth",
+      "interpretation": "Section 121 does not deem a declaration for a Commonwealth-imposed interim ban.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recall_mutual_recognition",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "121",
+          "sha256": "e061430d218272b16f0e6036634d00430c2850761f466b6ca116c0f39e6e6d58"
+        }
+      ]
+    },
+    {
+      "id": "acl-recall-repair-identified-danger",
+      "interpretation": "A repair-only undertaking is unavailable under section 123(1)(c) where the notice identifies a dangerous characteristic.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 13,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recall_undertaking",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "123",
+          "sha256": "afc712db8c614e9c86411153c34ac42375ae88c71b1538779baf7e5244583f7b"
+        }
+      ]
+    },
+    {
+      "id": "acl-recall-refund-twelve-months",
+      "interpretation": "Section 123(4) requires more than twelve months for the specified reduction.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recall_refund_reduction",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "123",
+          "sha256": "27b3da867dbd2ea34ebbe57f5b3694f08548bddb82524083ade191812edcf479"
         }
       ]
     }

@@ -758,3 +758,5 @@ import LeanAuLaw.Commonwealth.ConsumerSafetyStandards
 import LeanAuLaw.Commonwealth.ConsumerInterimBans
 
 import LeanAuLaw.Commonwealth.ConsumerPermanentBans
+
+import LeanAuLaw.Commonwealth.ConsumerRecalls

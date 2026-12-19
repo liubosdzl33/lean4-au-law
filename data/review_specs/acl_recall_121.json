@@ -1,0 +1,103 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "121",
+  "provision_key": "v3:8660e7bca150666298968427395ad1203fe6e417f82408fd4430ffddba2f4bd4",
+  "provision_sha256": "c7f0584d2f55c362313f984674c7f24f3bb06a9c95b8db439606bcd5e275544c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "121": {
+      "start": 0,
+      "end": 548,
+      "sha256": "c7f0584d2f55c362313f984674c7f24f3bb06a9c95b8db439606bcd5e275544c"
+    },
+    "121(1)": {
+      "start": 62,
+      "end": 436,
+      "sha256": "1767d65a4575d8ae68638d89ecbb1352cf2642ad9deb1bf05819dc0103b64e7f"
+    },
+    "121(2)": {
+      "start": 437,
+      "end": 548,
+      "sha256": "862d24f31936f6ff01fd83cf61637de9e58042b1f3cffe51d2cbec535d23a500"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_recall_mutual_recognition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "interimInForce",
+        "notCommonwealthImposed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interimInForce"
+          },
+          {
+            "var": "notCommonwealthImposed"
+          }
+        ]
+      },
+      "review_note": "The deemed declaration for section 15 of the Mutual Recognition Act applies to an interim goods ban not imposed by the Commonwealth Minister.",
+      "passage_ids": [
+        "121(1)"
+      ]
+    },
+    {
+      "id": "acl_recall_mutual_recognition_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "deemedExemption",
+        "sectionFifteenThreeBefore",
+        "sectionFifteenThreeAfter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "deemedExemption"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "sectionFifteenThreeBefore"
+                    }
+                  },
+                  {
+                    "var": "sectionFifteenThreeAfter"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "sectionFifteenThreeAfter"
+                    }
+                  },
+                  {
+                    "var": "sectionFifteenThreeBefore"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For the deemed exemption, section 121 leaves the application of section 15(3) unchanged.",
+      "passage_ids": [
+        "121(2)"
+      ]
+    }
+  ]
+}

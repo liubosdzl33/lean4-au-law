@@ -1,0 +1,133 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "122",
+  "provision_key": "v3:9870728c9a34a3ddae9e78206cf0df61e05e22555989b07201d5f75dd76aea5e",
+  "provision_sha256": "918fca9addf0e1456b7730fbd9d7e7bb78aaa8ae678dda1817870824e11e6e40",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "122": {
+      "start": 0,
+      "end": 1219,
+      "sha256": "918fca9addf0e1456b7730fbd9d7e7bb78aaa8ae678dda1817870824e11e6e40"
+    },
+    "122(1)": {
+      "start": 40,
+      "end": 888,
+      "sha256": "07fcd5dc37565256e4dd7b8d1e2ea133c66f78ae76e023003b76fa1d0a21ddee"
+    },
+    "122(2)": {
+      "start": 889,
+      "end": 1062,
+      "sha256": "5643f509161e491f3c668d0a52e625fae6cb8554a1123e72241d1882984ec468"
+    },
+    "122(3)": {
+      "start": 1063,
+      "end": 1219,
+      "sha256": "7d3d5dcaf81204fd1514e2dc5524bf091be63648dbd7d72d1b515709de6e1b15"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_recall_recall_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "responsibleMinister",
+        "writtenOnlineNotice",
+        "tradeSupply",
+        "injuryAppears",
+        "foreseeableUseAppears",
+        "standardInForce",
+        "noncompliant",
+        "banInForce",
+        "unsatisfactoryActionAppears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "or": [
+              {
+                "var": "injuryAppears"
+              },
+              {
+                "var": "foreseeableUseAppears"
+              },
+              {
+                "and": [
+                  {
+                    "var": "standardInForce"
+                  },
+                  {
+                    "var": "noncompliant"
+                  }
+                ]
+              },
+              {
+                "var": "banInForce"
+              }
+            ]
+          },
+          {
+            "var": "unsatisfactoryActionAppears"
+          }
+        ]
+      },
+      "review_note": "The recall power requires trade supply, a specified injury, standard or ban ground, and an appearance of unsatisfactory preventive action.",
+      "passage_ids": [
+        "122(1)"
+      ]
+    },
+    {
+      "id": "acl_recall_identities_unneeded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "supplierIdentitiesKnown"
+      ],
+      "formula": {
+        "not": {
+          "var": "supplierIdentitiesKnown"
+        }
+      },
+      "review_note": "Unknown supplier identities do not prevent the finding under subsection (1)(c). This is not an independent recall power.",
+      "passage_ids": [
+        "122(2)"
+      ]
+    },
+    {
+      "id": "acl_recall_fixtures",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "otherwiseWithinOne",
+        "becomeFixtures"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseWithinOne"
+          },
+          {
+            "var": "becomeFixtures"
+          }
+        ]
+      },
+      "review_note": "Goods becoming fixtures after supply do not prevent issue under subsection (1).",
+      "passage_ids": [
+        "122(3)"
+      ]
+    }
+  ]
+}

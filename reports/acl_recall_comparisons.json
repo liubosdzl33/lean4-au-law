@@ -1,0 +1,119 @@
+{
+  "drafts_sha256": "ce5ae74b2385bd2f24c320feb641d210356826298059ac71c7c7f0ab6e59dd64",
+  "model_sha256": "6ab15714f0ad945256b7717bb1cabbbf536101e3cacdd056c8e013c6c4865310",
+  "checks_sha256": "250e61221f0814b6396aae29c8217aff2438ca05c2d1375a2af7201c91306f4d",
+  "comparisons": [
+    {
+      "section": "119_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "tradeSupply": false,
+            "interimInForceAtPlace": false,
+            "permanentInForce": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "tradeSupply": false,
+            "interimInForceAtPlace": true,
+            "permanentInForce": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "tradeSupply": false,
+            "interimInForceAtPlace": true,
+            "permanentInForce": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "tradeSupply": true,
+            "interimInForceAtPlace": false,
+            "permanentInForce": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "tradeSupply": true,
+            "interimInForceAtPlace": true,
+            "permanentInForce": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "tradeSupply": true,
+            "interimInForceAtPlace": true,
+            "permanentInForce": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1294,
+        "generated_tokens": 500,
+        "elapsed_ms": 6418.67,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "121_1",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 942,
+        "generated_tokens": 334,
+        "elapsed_ms": 4566.02,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "122_1",
+      "status": "compared",
+      "cases": 512,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 514,
+        "generated_tokens": 216,
+        "elapsed_ms": 2591.2,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "123_4",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1569,
+        "generated_tokens": 624,
+        "elapsed_ms": 8120.929999999999,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Section 122(1) ground_met is the disjunction of the four statutory grounds. Drafts remain unreviewed and legal findings are supplied."
+}

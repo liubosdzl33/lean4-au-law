@@ -873,6 +873,7 @@ try {
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText('def objectionScreen', { exact: false }).waitFor();
   for (const [record, topic, namespace] of [
+    ['fair-work-act-2009%3AC2026C00355', 'Schedule transitions', 'FairWorkScheduleTransitions'],
     ['ndis-supports-for-participants-rules-2013%3AF2025C00323', 'NDIS education', 'NDISScheduleEducation'],
     ['disability-discrimination-act-1992%3AC2026C00456', 'Education', 'DisabilityEducation'],
     ['disability-discrimination-act-1992%3AC2026C00456', 'Funding interaction', 'EducationFundingInteraction'],

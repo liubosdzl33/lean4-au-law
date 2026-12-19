@@ -1147,6 +1147,8 @@ jobs:
           python3 -m tools.check_ndis_schedule_family --check --verify-lean
           python3 -m tools.verify_ndis_schedule_education_source
           python3 -m tools.check_ndis_schedule_education --check --verify-lean
+          python3 -m tools.verify_fair_work_schedule_transitions
+          python3 -m tools.check_fair_work_schedule_transitions --check --verify-lean
           python3 -m tools.verify_ndis_transport_justice_source
           python3 -m tools.check_ndis_transport_justice --check --verify-lean
           python3 -m tools.run_schedule_campaign --source fair-work-act-2009 --version C2026C00355 --schedule 1 --output reports/fair_work_schedule_strata_campaign.jsonl --backend strata --api-base http://127.0.0.1:18382/v1 --model qwen3.8-flash-next-gyro-gyro-s --check --verify-lean

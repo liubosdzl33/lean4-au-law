@@ -1,0 +1,13 @@
+{
+  "model_sha256": "d5f41f4089b4b6daa7bfaaf741282a81978f26179f972387c54bd2a212c4dee8",
+  "pins_sha256": "c78af2535dcf98b33e35fbb1ce39fc22f4cf1732dc3ef931ffa04b728337ae39",
+  "cases_sha256": "b0f87c5e1f433e286ee22f13f83929b2425bfb43e1484b94ae17c25992d602ef",
+  "counts": {
+    "timing": 3,
+    "award": 8,
+    "preservation": 4,
+    "accrued": 2
+  },
+  "total": 17,
+  "limits": "Timing gates and supplied findings only. Other requirements for substantive provisions and exceptions must be assessed separately."
+}

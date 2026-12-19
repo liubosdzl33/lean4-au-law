@@ -1,0 +1,655 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "151",
+  "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+  "provision_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "151": {
+      "start": 0,
+      "end": 3860,
+      "sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f"
+    },
+    "151(1)": {
+      "start": 64,
+      "end": 2519,
+      "sha256": "6a6ff05476b0f27746b0f6ca232b7090fab908e0016b50f99d5b89de9bdc3fcb"
+    },
+    "151(1)(a)": {
+      "start": 295,
+      "end": 497,
+      "sha256": "1b721162a2015c4ed9c02fc58e9b90e545793e816f4b10ad91ac042e7a25ef6d"
+    },
+    "151(1)(b)": {
+      "start": 498,
+      "end": 616,
+      "sha256": "f70bbfc9fe4364dd9eb7684f082ac46d00babde0e164fe638902599e17974c21"
+    },
+    "151(1)(c)": {
+      "start": 617,
+      "end": 686,
+      "sha256": "3746708abab8869003f7425059a5f9704a635521533480ac0bf91e68db78c177"
+    },
+    "151(1)(d)": {
+      "start": 687,
+      "end": 802,
+      "sha256": "6be65d9cafeaf50d70c6f3822dbf8f73c01de534be6b65ddb3474963565f3b44"
+    },
+    "151(1)(e)": {
+      "start": 803,
+      "end": 931,
+      "sha256": "5d44af54d282a4d809b71360b2765e14a94bf9ae03cec094349df4dab1edbc71"
+    },
+    "151(1)(f)": {
+      "start": 932,
+      "end": 1122,
+      "sha256": "769bf39b1f0a95858302c18a9a189901a9ae5fb412786bc724848e2b59ee4b8c"
+    },
+    "151(1)(g)": {
+      "start": 1123,
+      "end": 1283,
+      "sha256": "51a099ba9ca85edc3862403e30bc9e816740be452e1ad78311ead8ad34d33c81"
+    },
+    "151(1)(h)": {
+      "start": 1284,
+      "end": 1419,
+      "sha256": "184a6d509b09954c19941b641c361c5608831a46a64cb85bfa7ddacb0dc94646"
+    },
+    "151(1)(i)": {
+      "start": 1420,
+      "end": 1517,
+      "sha256": "7bf3e8d63a40f6c2fd346a43ff105e462b5682e872902a7ef9b440652fa1aa50"
+    },
+    "151(1)(j)": {
+      "start": 1518,
+      "end": 1662,
+      "sha256": "5d6ecf53db9d14d8b11fcfa740f86370377650671dcb689b45fd715ec9fff4fa"
+    },
+    "151(1)(k)": {
+      "start": 1663,
+      "end": 1753,
+      "sha256": "bb413ab8132b5bb5e925e87a1696dd5a50abcba34c2b5941f9073db2d73f3d75"
+    },
+    "151(1)(l)": {
+      "start": 1754,
+      "end": 1850,
+      "sha256": "aa7eb942f352231d3a7fa11b36f1e6faf57083886958714b4dbc8ffcfcee202a"
+    },
+    "151(1)(m)": {
+      "start": 1851,
+      "end": 2057,
+      "sha256": "de817a42f5c91ba0f99ee845931388e276a23d0ed74a9b9839fa357138e3b940"
+    },
+    "151(1)(n)": {
+      "start": 2058,
+      "end": 2519,
+      "sha256": "b3f99a1fac1ceeb7e0bed5c88354877dc4b0a3bdd7f6f62814fc189f5c85a918"
+    },
+    "151(2)": {
+      "start": 2520,
+      "end": 2763,
+      "sha256": "ccb7dc6eb1bc7c53cdd5dbd0204081a7585ce9f261ebb3439c922055717d128c"
+    },
+    "151(3)": {
+      "start": 2764,
+      "end": 3039,
+      "sha256": "be5c382dc82bafde6ec81d3e297d128b24020333a4384926432c8e4ae8fedc8a"
+    },
+    "151(4)": {
+      "start": 3040,
+      "end": 3101,
+      "sha256": "2f34a5802fc179eef2f4e49828af68d941e286cb3e085c88d46e71ca4ec111f2"
+    },
+    "151(5)": {
+      "start": 3102,
+      "end": 3705,
+      "sha256": "62e114ea8b00d79b413d8ee6444271ed63e9abe40451327ec572881bfc364322"
+    },
+    "151(6)": {
+      "start": 3706,
+      "end": 3860,
+      "sha256": "8cabc00ee3c12b9b93cc106c1a041560177c08901879f9b75d29ee9928329423"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_offences_goods_quality_history",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning goods standard, quality, value, grade, composition, style, model, history or previous use.",
+      "passage_ids": [
+        "151(1)(a)"
+      ]
+    },
+    {
+      "id": "acl_offences_services_quality",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning services standard, quality, value or grade.",
+      "passage_ids": [
+        "151(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_offences_goods_new",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning goods being new.",
+      "passage_ids": [
+        "151(1)(c)"
+      ]
+    },
+    {
+      "id": "acl_offences_particular_person_agreed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning a particular person agreeing to acquire goods or services.",
+      "passage_ids": [
+        "151(1)(d)"
+      ]
+    },
+    {
+      "id": "acl_offences_purported_testimonial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning a purported testimonial relating to goods or services.",
+      "passage_ids": [
+        "151(1)(e)"
+      ]
+    },
+    {
+      "id": "acl_offences_concerning_testimonial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning a testimonial or purported testimonial relating to goods or services.",
+      "passage_ids": [
+        "151(1)(f)"
+      ]
+    },
+    {
+      "id": "acl_offences_sponsorship_benefits",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning goods or services sponsorship, approval, performance, accessories, uses or benefits.",
+      "passage_ids": [
+        "151(1)(g)"
+      ]
+    },
+    {
+      "id": "acl_offences_maker_affiliation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the maker of the representation having sponsorship, approval or affiliation.",
+      "passage_ids": [
+        "151(1)(h)"
+      ]
+    },
+    {
+      "id": "acl_offences_price",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the price of goods or services.",
+      "passage_ids": [
+        "151(1)(i)"
+      ]
+    },
+    {
+      "id": "acl_offences_repair_facilities_parts",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning availability of repair facilities or spare parts for goods.",
+      "passage_ids": [
+        "151(1)(j)"
+      ]
+    },
+    {
+      "id": "acl_offences_goods_origin",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the place of origin of goods.",
+      "passage_ids": [
+        "151(1)(k)"
+      ]
+    },
+    {
+      "id": "acl_offences_need",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the need for goods or services.",
+      "passage_ids": [
+        "151(1)(l)"
+      ]
+    },
+    {
+      "id": "acl_offences_rights_remedies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the existence, exclusion or effect of a condition, warranty, guarantee, right or remedy.",
+      "passage_ids": [
+        "151(1)(m)"
+      ]
+    },
+    {
+      "id": "acl_offences_paid_statutory_right",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "paymentRequirement",
+        "equivalentRight",
+        "rightUnderWrittenLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "paymentRequirement"
+          },
+          {
+            "var": "equivalentRight"
+          },
+          {
+            "var": "rightUnderWrittenLaw"
+          }
+        ]
+      },
+      "review_note": "The representation concerns paying for a contractual right wholly or partly equivalent to a right under written Commonwealth, State or Territory law.",
+      "passage_ids": [
+        "151(1)(n)"
+      ]
+    },
+    {
+      "id": "acl_offences_testimonial_presumed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relevantProceeding",
+        "testimonialKind",
+        "contraryEvidence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantProceeding"
+          },
+          {
+            "var": "testimonialKind"
+          },
+          {
+            "not": {
+              "var": "contraryEvidence"
+            }
+          }
+        ]
+      },
+      "review_note": "In a relevant proceeding, a testimonial or purported testimonial representation is taken to be misleading unless contrary evidence is adduced.",
+      "passage_ids": [
+        "151(2)"
+      ]
+    },
+    {
+      "id": "acl_offences_benefit_151",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "The corporate maximum uses the greater of $100 million and three times the attributable benefit when the court can determine it.",
+      "passage_ids": [
+        "151(5)"
+      ]
+    },
+    {
+      "id": "acl_offences_turnover_151",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "If the court cannot determine the attributable benefit, the corporate maximum uses the greater of $100 million and 30 percent of adjusted turnover for the breach period.",
+      "passage_ids": [
+        "151(5)"
+      ]
+    },
+    {
+      "id": "acl_offences_individual_151",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "For a convicted person other than a body corporate, the maximum fine is $2.5 million.",
+      "passage_ids": [
+        "151(6)"
+      ]
+    }
+  ]
+}

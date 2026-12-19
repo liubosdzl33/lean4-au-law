@@ -1,0 +1,36 @@
+{
+  "rules": [
+    {
+      "id": "acl_offences_land_land_price",
+      "rule_sha256": "1522eee2dcb181b75eb2787c89146a9fb134499fc9e6a100ab2670b98a28d0c0",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "assignments": 16
+    }
+  ],
+  "lean_sha256": "94ac1e52fab7d62180d14053209ab4008c7896cee84bd43617bfeea99bb05991",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

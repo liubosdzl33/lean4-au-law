@@ -1,0 +1,361 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "152",
+  "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+  "provision_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "152": {
+      "start": 0,
+      "end": 2109,
+      "sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f"
+    },
+    "152(1)": {
+      "start": 64,
+      "end": 1092,
+      "sha256": "abb0053bcb23b46cdae9e5b28e5345fb2231a554126c7948bccdcde8d090c3cf"
+    },
+    "152(1)(a)": {
+      "start": 319,
+      "end": 454,
+      "sha256": "e3018401328fceaf9b0f78d6dd0d89e36f001a5dfeb27340e0046b3b8d9eda3a"
+    },
+    "152(1)(b)": {
+      "start": 455,
+      "end": 555,
+      "sha256": "e2de7da894fd2219c4a8ff6b4735ac1510d1a4742c2eb5a30adedc3b9a45820d"
+    },
+    "152(1)(c)": {
+      "start": 556,
+      "end": 648,
+      "sha256": "2305021841fe22d7e4d178a8b2cb0a98b2972f4fd530c2d91862b208a46399b1"
+    },
+    "152(1)(d)": {
+      "start": 649,
+      "end": 735,
+      "sha256": "85df5aa8eb4348840ddbba5be9b7b1fade85e9c9b74b21e80c9111f9a8d9ef04"
+    },
+    "152(1)(e)": {
+      "start": 736,
+      "end": 829,
+      "sha256": "394f0c7c9f99f2464dbc0a14274338756d0e5b5e9322db5238142102caf6be08"
+    },
+    "152(1)(f)": {
+      "start": 830,
+      "end": 964,
+      "sha256": "efe2b825a76760903e659556409c5318cc8153f14040c0fbccc359f281e44adf"
+    },
+    "152(1)(g)": {
+      "start": 965,
+      "end": 1092,
+      "sha256": "fe0ad8742f514d3e39671459a9c059dbc921d4c27b53d77556e01a479dafd3a4"
+    },
+    "152(2)": {
+      "start": 1093,
+      "end": 1154,
+      "sha256": "b5ad02707048c0945e77d4db819e9e4fcdf5a22397ddaeaff49b00cd5849cb03"
+    },
+    "152(2A)": {
+      "start": 1155,
+      "end": 1759,
+      "sha256": "fdb01258614cbaecd9423e57f3be02a4c241d84a988c0260b429a7ed9ea8bb40"
+    },
+    "152(2B)": {
+      "start": 1760,
+      "end": 1921,
+      "sha256": "030a407de58be3fc1dd30e25da19c38ef9d6711fa1b908a0ef95284fae9ffccb"
+    },
+    "152(3)": {
+      "start": 1922,
+      "end": 2109,
+      "sha256": "dfc13c61d878bcdb1e0d0a06f1ef8c69c247fa9301e107ed1e4ef8877f6fe59f"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_offences_land_maker_affiliation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the maker having sponsorship, approval or affiliation.",
+      "passage_ids": [
+        "152(1)(a)"
+      ]
+    },
+    {
+      "id": "acl_offences_land_interest_nature",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the nature of the interest in land.",
+      "passage_ids": [
+        "152(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_offences_land_land_price",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the price payable for land.",
+      "passage_ids": [
+        "152(1)(c)"
+      ]
+    },
+    {
+      "id": "acl_offences_land_land_location",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the location of land.",
+      "passage_ids": [
+        "152(1)(d)"
+      ]
+    },
+    {
+      "id": "acl_offences_land_land_characteristics",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the characteristics of land.",
+      "passage_ids": [
+        "152(1)(e)"
+      ]
+    },
+    {
+      "id": "acl_offences_land_land_use",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the use to which land is capable of being put or may lawfully be put.",
+      "passage_ids": [
+        "152(1)(f)"
+      ]
+    },
+    {
+      "id": "acl_offences_land_land_facilities",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the existence or availability of associated facilities.",
+      "passage_ids": [
+        "152(1)(g)"
+      ]
+    },
+    {
+      "id": "acl_offences_benefit_152",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "The corporate maximum uses the greater of $100 million and three times the attributable benefit when the court can determine it.",
+      "passage_ids": [
+        "152(2A)"
+      ]
+    },
+    {
+      "id": "acl_offences_turnover_152",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "If the court cannot determine the attributable benefit, the corporate maximum uses the greater of $100 million and 30 percent of adjusted turnover for the breach period.",
+      "passage_ids": [
+        "152(2A)"
+      ]
+    },
+    {
+      "id": "acl_offences_individual_152",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "For a convicted person other than a body corporate, the maximum fine is $2.5 million.",
+      "passage_ids": [
+        "152(2B)"
+      ]
+    }
+  ]
+}

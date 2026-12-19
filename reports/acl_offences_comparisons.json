@@ -1,0 +1,125 @@
+{
+  "drafts_sha256": "dccb721088d55038b5056f381c90645c1f5fcc09ed9954cb43fd0f021109beb3",
+  "model_sha256": "1df1c7ad947d30b42d0db4b4161046a1f6cdcb92a46b1b8247a9a46860da65f5",
+  "checks_sha256": "216efae559d013afc17144c3d9da3a2d28a34c4271b131fd3eed7c481d66f9cc",
+  "comparisons": [
+    {
+      "section": "151_g",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 1937,
+        "generated_tokens": 356,
+        "elapsed_ms": 4192.71,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "151_2",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 339,
+        "generated_tokens": 181,
+        "elapsed_ms": 2941.42,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "152_c",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "trade_commerce": false,
+            "connected_land": false,
+            "false_or_misleading": true,
+            "price_category": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade_commerce": false,
+            "connected_land": true,
+            "false_or_misleading": true,
+            "price_category": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade_commerce": true,
+            "connected_land": false,
+            "false_or_misleading": true,
+            "price_category": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade_commerce": true,
+            "connected_land": true,
+            "false_or_misleading": false,
+            "price_category": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade_commerce": true,
+            "connected_land": true,
+            "false_or_misleading": false,
+            "price_category": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade_commerce": true,
+            "connected_land": true,
+            "false_or_misleading": true,
+            "price_category": false
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 1176,
+        "generated_tokens": 307,
+        "elapsed_ms": 3841.4300000000003,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "153_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 889,
+        "generated_tokens": 309,
+        "elapsed_ms": 4428.15,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

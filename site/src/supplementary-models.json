@@ -438,5 +438,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerDefectiveActions.lean",
     "label": "Consumer defective actions",
     "short_label": "Defective actions"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_offences_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerRepresentationOffences.lean",
+    "label": "Consumer representation offences",
+    "short_label": "Representations"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "f587cdb876bf31ce7ee43d1003ba7d035e9a98151cae546576fa02b1ba1b88ac",
+  "scenarios_sha256": "c3ae477ea0448289fccbaf7c35c873bfd0108368f89afb08491e8913c78f67bc",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -33667,6 +33667,155 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "150",
           "sha256": "b9713dff365ecd07ec3b6ada29282887da45f5715ae6b02734abeb39816f3695"
+        }
+      ]
+    },
+    {
+      "id": "acl-offences-testimonial-contrary",
+      "interpretation": "Contrary evidence removes the statutory presumption. It does not establish that the representation was not misleading.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_offences_testimonial_presumed",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "151",
+          "sha256": "efda47b857a6910f096dcbb6076af97a4b924d00cad4234a44ac13da6348ba68"
+        }
+      ]
+    },
+    {
+      "id": "acl-offences-testimonial-independent",
+      "interpretation": "The representation screen and the presumption can both apply on supplied findings.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 8,
+      "barred": 16,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "trade": true,
+          "connected": true,
+          "misleading": true,
+          "category": true,
+          "proceeding": true,
+          "testimonial": true,
+          "contrary": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_offences_purported_testimonial",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "151",
+          "sha256": "0be8747cb513b19ae572175da29ab985ec09e00f2e7d6b8bcb12e4668ea157de"
+        },
+        {
+          "id": "acl_offences_testimonial_presumed",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "151",
+          "sha256": "efda47b857a6910f096dcbb6076af97a4b924d00cad4234a44ac13da6348ba68"
+        }
+      ]
+    },
+    {
+      "id": "acl-offences-benefit-turnover",
+      "interpretation": "The benefit and fallback turnover routes depend on opposite determinability findings.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_offences_benefit_151",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "151",
+          "sha256": "cbd7c998e3feaabbd2a92d66759bf35d33570ead29f62e93989470ed83a60dec"
+        },
+        {
+          "id": "acl_offences_turnover_151",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "151",
+          "sha256": "e87c6a4e38055830f712e2d02e8ec84fb2d01e7de5a732370338662319b14c61"
+        }
+      ]
+    },
+    {
+      "id": "acl-offences-land-price-trade",
+      "interpretation": "The selected land price screen requires a trade or commerce finding.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_offences_land_land_price",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "152",
+          "sha256": "1522eee2dcb181b75eb2787c89146a9fb134499fc9e6a100ab2670b98a28d0c0"
+        }
+      ]
+    },
+    {
+      "id": "acl-offences-employment-proposed",
+      "interpretation": "The employment screen requires proposed or possible employment.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_offences_employment",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "153",
+          "sha256": "76205b54c213d029185156efa116fbc668d2bc9835db131b130f47a3c329552e"
+        }
+      ]
+    },
+    {
+      "id": "acl-offences-goods-land",
+      "interpretation": "These category inputs are independent supplied classifications; the screens can co-apply when both are supplied.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "trade": true,
+          "connected": true,
+          "misleading": true,
+          "category": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_offences_goods_quality_history",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "151",
+          "sha256": "d3d53a66bb90ebb439e298cf88c5b7aed330900fd8924ee9f2398cebd81c74d5"
+        },
+        {
+          "id": "acl_offences_land_land_price",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "152",
+          "sha256": "1522eee2dcb181b75eb2787c89146a9fb134499fc9e6a100ab2670b98a28d0c0"
         }
       ]
     }

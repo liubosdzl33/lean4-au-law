@@ -228576,6 +228576,1012 @@
       "excerpt_sha256": "047732babd50505c288789cf2006bc22fb0a6ca663269c3e4dbbe09aa3fb6762",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 3 — Miscellaneous / section 150 Application of all or any provisions of this Part etc. not to be excluded or modified / subsection (1)"
+    },
+    {
+      "id": "acl_offences_goods_quality_history",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning goods standard, quality, value, grade, composition, style, model, history or previous use.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_services_quality",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning services standard, quality, value or grade.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_goods_new",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning goods being new.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_particular_person_agreed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning a particular person agreeing to acquire goods or services.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_purported_testimonial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning a purported testimonial relating to goods or services.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_concerning_testimonial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning a testimonial or purported testimonial relating to goods or services.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_sponsorship_benefits",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning goods or services sponsorship, approval, performance, accessories, uses or benefits.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_maker_affiliation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the maker of the representation having sponsorship, approval or affiliation.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_price",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the price of goods or services.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_repair_facilities_parts",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning availability of repair facilities or spare parts for goods.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_goods_origin",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the place of origin of goods.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_need",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the need for goods or services.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_rights_remedies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the existence, exclusion or effect of a condition, warranty, guarantee, right or remedy.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_paid_statutory_right",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The representation concerns paying for a contractual right wholly or partly equivalent to a right under written Commonwealth, State or Territory law.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "paymentRequirement",
+        "equivalentRight",
+        "rightUnderWrittenLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "paymentRequirement"
+          },
+          {
+            "var": "equivalentRight"
+          },
+          {
+            "var": "rightUnderWrittenLaw"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_offences_testimonial_presumed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In a relevant proceeding, a testimonial or purported testimonial representation is taken to be misleading unless contrary evidence is adduced.",
+      "boolean_inputs": [
+        "relevantProceeding",
+        "testimonialKind",
+        "contraryEvidence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantProceeding"
+          },
+          {
+            "var": "testimonialKind"
+          },
+          {
+            "not": {
+              "var": "contraryEvidence"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (2)"
+    },
+    {
+      "id": "acl_offences_benefit_151",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corporate maximum uses the greater of $100 million and three times the attributable benefit when the court can determine it.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (5)"
+    },
+    {
+      "id": "acl_offences_turnover_151",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the court cannot determine the attributable benefit, the corporate maximum uses the greater of $100 million and 30 percent of adjusted turnover for the breach period.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (5)"
+    },
+    {
+      "id": "acl_offences_individual_151",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a convicted person other than a body corporate, the maximum fine is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "151",
+      "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (6)"
+    },
+    {
+      "id": "acl_offences_land_maker_affiliation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the maker having sponsorship, approval or affiliation.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_offences_land_interest_nature",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the nature of the interest in land.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_offences_land_land_price",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the price payable for land.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_offences_land_land_location",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the location of land.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_offences_land_land_characteristics",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the characteristics of land.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_offences_land_land_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the use to which land is capable of being put or may lawfully be put.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_offences_land_land_facilities",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence elements include a trade-connected false or misleading representation concerning the existence or availability of associated facilities.",
+      "boolean_inputs": [
+        "trade",
+        "connection",
+        "falseOrMisleading",
+        "category"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "category"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_offences_benefit_152",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corporate maximum uses the greater of $100 million and three times the attributable benefit when the court can determine it.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (2A)"
+    },
+    {
+      "id": "acl_offences_turnover_152",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the court cannot determine the attributable benefit, the corporate maximum uses the greater of $100 million and 30 percent of adjusted turnover for the breach period.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (2A)"
+    },
+    {
+      "id": "acl_offences_individual_152",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a convicted person other than a body corporate, the maximum fine is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "152",
+      "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (2B)"
+    },
+    {
+      "id": "acl_offences_employment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct liable to mislead jobseekers about availability, nature, terms, conditions or another matter relating to offered or possible employment is covered.",
+      "boolean_inputs": [
+        "proposedOrPossibleEmployment",
+        "liableToMisleadJobseekers",
+        "employmentMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proposedOrPossibleEmployment"
+          },
+          {
+            "var": "liableToMisleadJobseekers"
+          },
+          {
+            "var": "employmentMatter"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "153",
+      "provision_key": "v3:77fea4dc7aeb8214ed406d8cf5b6fcff78ec1d0be8df930223301687f68e5f17",
+      "extractor_version": 5,
+      "excerpt_sha256": "eec21e9d4a80738fb9122cbc7c2cf054b5f3aa5f5fe1da1476d138c9f42bd740",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 153 Misleading conduct relating to employment / subsection (1)"
+    },
+    {
+      "id": "acl_offences_benefit_153",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corporate maximum uses the greater of $100 million and three times the attributable benefit when the court can determine it.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "153",
+      "provision_key": "v3:77fea4dc7aeb8214ed406d8cf5b6fcff78ec1d0be8df930223301687f68e5f17",
+      "extractor_version": 5,
+      "excerpt_sha256": "eec21e9d4a80738fb9122cbc7c2cf054b5f3aa5f5fe1da1476d138c9f42bd740",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 153 Misleading conduct relating to employment / subsection (3)"
+    },
+    {
+      "id": "acl_offences_turnover_153",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the court cannot determine the attributable benefit, the corporate maximum uses the greater of $100 million and 30 percent of adjusted turnover for the breach period.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "153",
+      "provision_key": "v3:77fea4dc7aeb8214ed406d8cf5b6fcff78ec1d0be8df930223301687f68e5f17",
+      "extractor_version": 5,
+      "excerpt_sha256": "eec21e9d4a80738fb9122cbc7c2cf054b5f3aa5f5fe1da1476d138c9f42bd740",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 153 Misleading conduct relating to employment / subsection (3)"
+    },
+    {
+      "id": "acl_offences_individual_153",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a convicted person other than a body corporate, the maximum fine is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "153",
+      "provision_key": "v3:77fea4dc7aeb8214ed406d8cf5b6fcff78ec1d0be8df930223301687f68e5f17",
+      "extractor_version": 5,
+      "excerpt_sha256": "eec21e9d4a80738fb9122cbc7c2cf054b5f3aa5f5fe1da1476d138c9f42bd740",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 153 Misleading conduct relating to employment / subsection (4)"
     }
   ]
 }

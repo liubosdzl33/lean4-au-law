@@ -1,0 +1,553 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "151_g": {
+        "task": "Evaluate the trade, connection, false or misleading representation and sponsorship or benefits category. Name sponsorship_benefits.",
+        "inputs": [
+          "trade_commerce",
+          "connected_supply",
+          "false_or_misleading",
+          "sponsorship_category"
+        ]
+      },
+      "151_2": {
+        "task": "When is a testimonial representation presumed misleading in a proceeding? Name testimonial_presumed.",
+        "inputs": [
+          "relevant_proceeding",
+          "testimonial_kind",
+          "contrary_evidence"
+        ]
+      },
+      "152_c": {
+        "task": "When does the land price representation offence screen apply? Name land_land_price.",
+        "inputs": [
+          "trade_commerce",
+          "connected_land",
+          "false_or_misleading",
+          "price_category"
+        ]
+      },
+      "153_1": {
+        "task": "When does the employment conduct offence screen apply? Name employment.",
+        "inputs": [
+          "proposed_employment",
+          "mislead_jobseekers",
+          "employment_matter"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "151_g": {
+      "binding": {
+        "section": "151",
+        "focus": "1",
+        "start": 64,
+        "end": 2520,
+        "sha256": "02669c66fb68ac00d51df8962e0e04d2f8226ea3397d5cd4853d7e0fc846457f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2246.95,
+            "prompt_sha256": "651b24d335a3dbd22fb7958f09277e8371c76cd80cfae1378a0cb40ed5a43d84",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 890,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 141543962,
+            "input_vocabulary": [
+              "trade_commerce",
+              "connected_supply",
+              "false_or_misleading",
+              "sponsorship_category"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "sponsorship_benefits",
+            "meaning": "true means the representation is false or misleading and relates to sponsorship, approval, performance characteristics, accessories, uses or benefits of goods or services",
+            "inputs": [
+              "false_or_misleading",
+              "sponsorship_category"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "false_or_misleading",
+                  "value": true
+                },
+                {
+                  "input": "sponsorship_category",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L11",
+            "limitations": [
+              "does not model the specific type of sponsorship or benefits",
+              "does not model the context of trade or commerce",
+              "does not model the connection to supply or promotion"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1945.76,
+            "prompt_sha256": "cb22fb5f220f5a841ca4ff017b6e05d0c60d2ee9347a1d9ae8e75979434db25d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1047,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 130549718,
+            "input_vocabulary": [
+              "trade_commerce",
+              "connected_supply",
+              "false_or_misleading",
+              "sponsorship_category"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "sponsorship_benefits",
+        "meaning": "true means the representation is false or misleading and relates to sponsorship, approval, performance characteristics, accessories, uses or benefits of goods or services",
+        "inputs": [
+          "false_or_misleading",
+          "sponsorship_category",
+          "trade_commerce",
+          "connected_supply"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "false_or_misleading",
+              "value": true
+            },
+            {
+              "input": "sponsorship_category",
+              "value": true
+            },
+            {
+              "input": "trade_commerce",
+              "value": true
+            },
+            {
+              "input": "connected_supply",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11, L12, L13",
+        "limitations": [
+          "does not model the specific type of sponsorship or benefits",
+          "does not model the context of trade or commerce",
+          "does not model the connection to supply or promotion"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "sponsorship_category"
+          },
+          {
+            "var": "trade_commerce"
+          },
+          {
+            "var": "connected_supply"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1059,
+        "end": 1453,
+        "sha256": "96257a8887a5fad33bf24dddf60f7a81be362ec23f7bb4584a5874cab705e67f",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L11",
+          "L12",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_sponsorship_benefits (arg_false_or_misleading arg_sponsorship_category arg_trade_commerce arg_connected_supply : Bool) : Bool :=\n  (arg_false_or_misleading && arg_sponsorship_category && arg_trade_commerce && arg_connected_supply)\ntheorem candidate_sponsorship_benefits_has_true_case : candidate_sponsorship_benefits true true true true = true := by decide\ntheorem candidate_sponsorship_benefits_has_false_case : candidate_sponsorship_benefits false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "151_2": {
+      "binding": {
+        "section": "151",
+        "focus": "2",
+        "start": 2520,
+        "end": 2764,
+        "sha256": "7bf9a8a6680fd52a961d75057f5751efa41fdf0700d215194fc8c7a12d9d77e8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2941.42,
+            "prompt_sha256": "b0b4eae1f6b31e5afaa3d3533244001fd230c8d769ba58663ed72c540eda3c18",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 339,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 130175352,
+            "input_vocabulary": [
+              "relevant_proceeding",
+              "testimonial_kind",
+              "contrary_evidence"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "testimonial_presumed",
+        "meaning": "true means the testimonial representation is presumed misleading in the relevant proceeding",
+        "inputs": [
+          "relevant_proceeding",
+          "testimonial_kind",
+          "contrary_evidence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "relevant_proceeding",
+              "value": true
+            },
+            {
+              "input": "testimonial_kind",
+              "value": true
+            },
+            {
+              "input": "contrary_evidence",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific kind of representation referred to in subsection (1)(e) or (f)",
+          "does not model the application of subsection (1)",
+          "does not model the legal standard for 'evidence adduced to the contrary'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "relevant_proceeding"
+          },
+          {
+            "var": "testimonial_kind"
+          },
+          {
+            "not": {
+              "var": "contrary_evidence"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 243,
+        "sha256": "ccb7dc6eb1bc7c53cdd5dbd0204081a7585ce9f261ebb3439c922055717d128c",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_testimonial_presumed (arg_relevant_proceeding arg_testimonial_kind arg_contrary_evidence : Bool) : Bool :=\n  (arg_relevant_proceeding && arg_testimonial_kind && (!arg_contrary_evidence))\ntheorem candidate_testimonial_presumed_has_true_case : candidate_testimonial_presumed true true false = true := by decide\ntheorem candidate_testimonial_presumed_has_false_case : candidate_testimonial_presumed false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "152_c": {
+      "binding": {
+        "section": "152",
+        "focus": "1",
+        "start": 64,
+        "end": 1093,
+        "sha256": "e250957f00a0fbb6dc2791b4f6fd68c83b9d19e02a3c3a87e9774fde0e82747c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1848.95,
+            "prompt_sha256": "0c8b5b779af84821ff41629c9db96810a4427df55956a62987d9b0ab8be20748",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 517,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 131398709,
+            "input_vocabulary": [
+              "trade_commerce",
+              "connected_land",
+              "false_or_misleading",
+              "price_category"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "land_land_price",
+            "meaning": "true means the representation about the price is false or misleading",
+            "inputs": [
+              "false_or_misleading",
+              "price_category"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "false_or_misleading",
+                  "value": true
+                },
+                {
+                  "input": "price_category",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L4",
+            "limitations": [
+              "does not model the context of trade or commerce",
+              "does not model the connection to the sale or grant of an interest in land",
+              "does not model the specific nature of the price representation"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1992.48,
+            "prompt_sha256": "ed750dbaaf6d944868b25cee066276d52ae8bc5a29d9c63bd71b98475a90961a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 659,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 134391836,
+            "input_vocabulary": [
+              "trade_commerce",
+              "connected_land",
+              "false_or_misleading",
+              "price_category"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "land_land_price",
+        "meaning": "true means the representation about the price is false or misleading",
+        "inputs": [
+          "false_or_misleading",
+          "price_category",
+          "trade_commerce",
+          "connected_land"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "false_or_misleading",
+              "value": true
+            },
+            {
+              "input": "price_category",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "trade_commerce",
+              "value": true
+            },
+            {
+              "input": "connected_land",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the specific nature of the price representation"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "false_or_misleading"
+              },
+              {
+                "var": "price_category"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "trade_commerce"
+              },
+              {
+                "var": "connected_land"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 492,
+        "end": 765,
+        "sha256": "d17787f7fda1208b3b3ffa7369c71a6ff434e3081af179f4f1ab69209bf04627",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_land_land_price (arg_false_or_misleading arg_price_category arg_trade_commerce arg_connected_land : Bool) : Bool :=\n  ((arg_false_or_misleading && arg_price_category) || (arg_trade_commerce && arg_connected_land))\ntheorem candidate_land_land_price_has_true_case : candidate_land_land_price false false true true = true := by decide\ntheorem candidate_land_land_price_has_false_case : candidate_land_land_price false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "153_1": {
+      "binding": {
+        "section": "153",
+        "focus": "1",
+        "start": 46,
+        "end": 393,
+        "sha256": "006ba47b6a641566d9f973299e40827d367f5579932ab17115c9f55b63487d2b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2244.37,
+            "prompt_sha256": "63857341134aa3ff54e07972544c5ee6c08ce5eda5e1548fb3d334549fef8768",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 366,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 137527364,
+            "input_vocabulary": [
+              "proposed_employment",
+              "mislead_jobseekers",
+              "employment_matter"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "employment",
+            "meaning": "true means the conduct is liable to mislead persons seeking employment as to availability, nature, terms, or conditions of the employment",
+            "inputs": [
+              "mislead_jobseekers",
+              "proposed_employment"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "mislead_jobseekers",
+                  "value": true
+                },
+                {
+                  "input": "proposed_employment",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "does not model the 'other matter relating to the employment' in subsection (1)(b)",
+              "does not model the 'another person' in the definition of employment conduct"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2183.78,
+            "prompt_sha256": "663b1d89d1d74817c69a25d62f592cd19053d42fd3815cce601a454ecfb31558",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 523,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 130663756,
+            "input_vocabulary": [
+              "proposed_employment",
+              "mislead_jobseekers",
+              "employment_matter"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "employment",
+        "meaning": "true means the conduct is liable to mislead persons seeking employment as to availability, nature, terms, conditions, or any other matter relating to the employment",
+        "inputs": [
+          "mislead_jobseekers",
+          "proposed_employment",
+          "employment_matter"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "mislead_jobseekers",
+              "value": true
+            },
+            {
+              "input": "proposed_employment",
+              "value": true
+            },
+            {
+              "input": "employment_matter",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the 'another person' in the definition of employment conduct"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "mislead_jobseekers"
+          },
+          {
+            "var": "proposed_employment"
+          },
+          {
+            "var": "employment_matter"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 346,
+        "sha256": "03b55538b1478a7323d9123cb5cbd79fb8c87745076087d0e625576ae020edca",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_employment (arg_mislead_jobseekers arg_proposed_employment arg_employment_matter : Bool) : Bool :=\n  (arg_mislead_jobseekers && arg_proposed_employment && arg_employment_matter)\ntheorem candidate_employment_has_true_case : candidate_employment true true true = true := by decide\ntheorem candidate_employment_has_false_case : candidate_employment false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

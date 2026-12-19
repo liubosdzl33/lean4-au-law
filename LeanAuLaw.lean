@@ -772,3 +772,5 @@ import LeanAuLaw.Commonwealth.ConsumerInformationEnforcement
 import LeanAuLaw.Commonwealth.ConsumerDefectiveGoods
 
 import LeanAuLaw.Commonwealth.ConsumerDefectiveActions
+
+import LeanAuLaw.Commonwealth.ConsumerRepresentationOffences

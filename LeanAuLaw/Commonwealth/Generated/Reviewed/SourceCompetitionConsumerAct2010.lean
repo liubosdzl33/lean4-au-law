@@ -15397,6 +15397,711 @@ theorem acl_actions_void_depends_on_liabilityExclusion :
 theorem acl_actions_void_rejecting_assignment :
     acl_actions_void false false false = false := rfl
 
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning goods standard, quality, value, grade, composition, style, model, history or previous use.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_goods_quality_history (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_goods_quality_history_satisfying_assignment :
+    acl_offences_goods_quality_history true true true true = true := rfl
+theorem acl_offences_goods_quality_history_depends_on_trade :
+    (acl_offences_goods_quality_history false true true true = false) ∧
+      acl_offences_goods_quality_history true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_quality_history_depends_on_connection :
+    (acl_offences_goods_quality_history true false true true = false) ∧
+      acl_offences_goods_quality_history true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_quality_history_depends_on_falseOrMisleading :
+    (acl_offences_goods_quality_history true true false true = false) ∧
+      acl_offences_goods_quality_history true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_quality_history_depends_on_category :
+    (acl_offences_goods_quality_history true true true false = false) ∧
+      acl_offences_goods_quality_history true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_quality_history_rejecting_assignment :
+    acl_offences_goods_quality_history false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning services standard, quality, value or grade.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_services_quality (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_services_quality_satisfying_assignment :
+    acl_offences_services_quality true true true true = true := rfl
+theorem acl_offences_services_quality_depends_on_trade :
+    (acl_offences_services_quality false true true true = false) ∧
+      acl_offences_services_quality true true true true = true := by constructor <;> rfl
+theorem acl_offences_services_quality_depends_on_connection :
+    (acl_offences_services_quality true false true true = false) ∧
+      acl_offences_services_quality true true true true = true := by constructor <;> rfl
+theorem acl_offences_services_quality_depends_on_falseOrMisleading :
+    (acl_offences_services_quality true true false true = false) ∧
+      acl_offences_services_quality true true true true = true := by constructor <;> rfl
+theorem acl_offences_services_quality_depends_on_category :
+    (acl_offences_services_quality true true true false = false) ∧
+      acl_offences_services_quality true true true true = true := by constructor <;> rfl
+theorem acl_offences_services_quality_rejecting_assignment :
+    acl_offences_services_quality false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning goods being new.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_goods_new (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_goods_new_satisfying_assignment :
+    acl_offences_goods_new true true true true = true := rfl
+theorem acl_offences_goods_new_depends_on_trade :
+    (acl_offences_goods_new false true true true = false) ∧
+      acl_offences_goods_new true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_new_depends_on_connection :
+    (acl_offences_goods_new true false true true = false) ∧
+      acl_offences_goods_new true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_new_depends_on_falseOrMisleading :
+    (acl_offences_goods_new true true false true = false) ∧
+      acl_offences_goods_new true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_new_depends_on_category :
+    (acl_offences_goods_new true true true false = false) ∧
+      acl_offences_goods_new true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_new_rejecting_assignment :
+    acl_offences_goods_new false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning a particular person agreeing to acquire goods or services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_particular_person_agreed (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_particular_person_agreed_satisfying_assignment :
+    acl_offences_particular_person_agreed true true true true = true := rfl
+theorem acl_offences_particular_person_agreed_depends_on_trade :
+    (acl_offences_particular_person_agreed false true true true = false) ∧
+      acl_offences_particular_person_agreed true true true true = true := by constructor <;> rfl
+theorem acl_offences_particular_person_agreed_depends_on_connection :
+    (acl_offences_particular_person_agreed true false true true = false) ∧
+      acl_offences_particular_person_agreed true true true true = true := by constructor <;> rfl
+theorem acl_offences_particular_person_agreed_depends_on_falseOrMisleading :
+    (acl_offences_particular_person_agreed true true false true = false) ∧
+      acl_offences_particular_person_agreed true true true true = true := by constructor <;> rfl
+theorem acl_offences_particular_person_agreed_depends_on_category :
+    (acl_offences_particular_person_agreed true true true false = false) ∧
+      acl_offences_particular_person_agreed true true true true = true := by constructor <;> rfl
+theorem acl_offences_particular_person_agreed_rejecting_assignment :
+    acl_offences_particular_person_agreed false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning a purported testimonial relating to goods or services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_purported_testimonial (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_purported_testimonial_satisfying_assignment :
+    acl_offences_purported_testimonial true true true true = true := rfl
+theorem acl_offences_purported_testimonial_depends_on_trade :
+    (acl_offences_purported_testimonial false true true true = false) ∧
+      acl_offences_purported_testimonial true true true true = true := by constructor <;> rfl
+theorem acl_offences_purported_testimonial_depends_on_connection :
+    (acl_offences_purported_testimonial true false true true = false) ∧
+      acl_offences_purported_testimonial true true true true = true := by constructor <;> rfl
+theorem acl_offences_purported_testimonial_depends_on_falseOrMisleading :
+    (acl_offences_purported_testimonial true true false true = false) ∧
+      acl_offences_purported_testimonial true true true true = true := by constructor <;> rfl
+theorem acl_offences_purported_testimonial_depends_on_category :
+    (acl_offences_purported_testimonial true true true false = false) ∧
+      acl_offences_purported_testimonial true true true true = true := by constructor <;> rfl
+theorem acl_offences_purported_testimonial_rejecting_assignment :
+    acl_offences_purported_testimonial false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning a testimonial or purported testimonial relating to goods or services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_concerning_testimonial (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_concerning_testimonial_satisfying_assignment :
+    acl_offences_concerning_testimonial true true true true = true := rfl
+theorem acl_offences_concerning_testimonial_depends_on_trade :
+    (acl_offences_concerning_testimonial false true true true = false) ∧
+      acl_offences_concerning_testimonial true true true true = true := by constructor <;> rfl
+theorem acl_offences_concerning_testimonial_depends_on_connection :
+    (acl_offences_concerning_testimonial true false true true = false) ∧
+      acl_offences_concerning_testimonial true true true true = true := by constructor <;> rfl
+theorem acl_offences_concerning_testimonial_depends_on_falseOrMisleading :
+    (acl_offences_concerning_testimonial true true false true = false) ∧
+      acl_offences_concerning_testimonial true true true true = true := by constructor <;> rfl
+theorem acl_offences_concerning_testimonial_depends_on_category :
+    (acl_offences_concerning_testimonial true true true false = false) ∧
+      acl_offences_concerning_testimonial true true true true = true := by constructor <;> rfl
+theorem acl_offences_concerning_testimonial_rejecting_assignment :
+    acl_offences_concerning_testimonial false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning goods or services sponsorship, approval, performance, accessories, uses or benefits.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_sponsorship_benefits (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_sponsorship_benefits_satisfying_assignment :
+    acl_offences_sponsorship_benefits true true true true = true := rfl
+theorem acl_offences_sponsorship_benefits_depends_on_trade :
+    (acl_offences_sponsorship_benefits false true true true = false) ∧
+      acl_offences_sponsorship_benefits true true true true = true := by constructor <;> rfl
+theorem acl_offences_sponsorship_benefits_depends_on_connection :
+    (acl_offences_sponsorship_benefits true false true true = false) ∧
+      acl_offences_sponsorship_benefits true true true true = true := by constructor <;> rfl
+theorem acl_offences_sponsorship_benefits_depends_on_falseOrMisleading :
+    (acl_offences_sponsorship_benefits true true false true = false) ∧
+      acl_offences_sponsorship_benefits true true true true = true := by constructor <;> rfl
+theorem acl_offences_sponsorship_benefits_depends_on_category :
+    (acl_offences_sponsorship_benefits true true true false = false) ∧
+      acl_offences_sponsorship_benefits true true true true = true := by constructor <;> rfl
+theorem acl_offences_sponsorship_benefits_rejecting_assignment :
+    acl_offences_sponsorship_benefits false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the maker of the representation having sponsorship, approval or affiliation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_maker_affiliation (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_maker_affiliation_satisfying_assignment :
+    acl_offences_maker_affiliation true true true true = true := rfl
+theorem acl_offences_maker_affiliation_depends_on_trade :
+    (acl_offences_maker_affiliation false true true true = false) ∧
+      acl_offences_maker_affiliation true true true true = true := by constructor <;> rfl
+theorem acl_offences_maker_affiliation_depends_on_connection :
+    (acl_offences_maker_affiliation true false true true = false) ∧
+      acl_offences_maker_affiliation true true true true = true := by constructor <;> rfl
+theorem acl_offences_maker_affiliation_depends_on_falseOrMisleading :
+    (acl_offences_maker_affiliation true true false true = false) ∧
+      acl_offences_maker_affiliation true true true true = true := by constructor <;> rfl
+theorem acl_offences_maker_affiliation_depends_on_category :
+    (acl_offences_maker_affiliation true true true false = false) ∧
+      acl_offences_maker_affiliation true true true true = true := by constructor <;> rfl
+theorem acl_offences_maker_affiliation_rejecting_assignment :
+    acl_offences_maker_affiliation false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the price of goods or services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_price (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_price_satisfying_assignment :
+    acl_offences_price true true true true = true := rfl
+theorem acl_offences_price_depends_on_trade :
+    (acl_offences_price false true true true = false) ∧
+      acl_offences_price true true true true = true := by constructor <;> rfl
+theorem acl_offences_price_depends_on_connection :
+    (acl_offences_price true false true true = false) ∧
+      acl_offences_price true true true true = true := by constructor <;> rfl
+theorem acl_offences_price_depends_on_falseOrMisleading :
+    (acl_offences_price true true false true = false) ∧
+      acl_offences_price true true true true = true := by constructor <;> rfl
+theorem acl_offences_price_depends_on_category :
+    (acl_offences_price true true true false = false) ∧
+      acl_offences_price true true true true = true := by constructor <;> rfl
+theorem acl_offences_price_rejecting_assignment :
+    acl_offences_price false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning availability of repair facilities or spare parts for goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_repair_facilities_parts (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_repair_facilities_parts_satisfying_assignment :
+    acl_offences_repair_facilities_parts true true true true = true := rfl
+theorem acl_offences_repair_facilities_parts_depends_on_trade :
+    (acl_offences_repair_facilities_parts false true true true = false) ∧
+      acl_offences_repair_facilities_parts true true true true = true := by constructor <;> rfl
+theorem acl_offences_repair_facilities_parts_depends_on_connection :
+    (acl_offences_repair_facilities_parts true false true true = false) ∧
+      acl_offences_repair_facilities_parts true true true true = true := by constructor <;> rfl
+theorem acl_offences_repair_facilities_parts_depends_on_falseOrMisleading :
+    (acl_offences_repair_facilities_parts true true false true = false) ∧
+      acl_offences_repair_facilities_parts true true true true = true := by constructor <;> rfl
+theorem acl_offences_repair_facilities_parts_depends_on_category :
+    (acl_offences_repair_facilities_parts true true true false = false) ∧
+      acl_offences_repair_facilities_parts true true true true = true := by constructor <;> rfl
+theorem acl_offences_repair_facilities_parts_rejecting_assignment :
+    acl_offences_repair_facilities_parts false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the place of origin of goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_goods_origin (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_goods_origin_satisfying_assignment :
+    acl_offences_goods_origin true true true true = true := rfl
+theorem acl_offences_goods_origin_depends_on_trade :
+    (acl_offences_goods_origin false true true true = false) ∧
+      acl_offences_goods_origin true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_origin_depends_on_connection :
+    (acl_offences_goods_origin true false true true = false) ∧
+      acl_offences_goods_origin true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_origin_depends_on_falseOrMisleading :
+    (acl_offences_goods_origin true true false true = false) ∧
+      acl_offences_goods_origin true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_origin_depends_on_category :
+    (acl_offences_goods_origin true true true false = false) ∧
+      acl_offences_goods_origin true true true true = true := by constructor <;> rfl
+theorem acl_offences_goods_origin_rejecting_assignment :
+    acl_offences_goods_origin false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the need for goods or services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_need (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_need_satisfying_assignment :
+    acl_offences_need true true true true = true := rfl
+theorem acl_offences_need_depends_on_trade :
+    (acl_offences_need false true true true = false) ∧
+      acl_offences_need true true true true = true := by constructor <;> rfl
+theorem acl_offences_need_depends_on_connection :
+    (acl_offences_need true false true true = false) ∧
+      acl_offences_need true true true true = true := by constructor <;> rfl
+theorem acl_offences_need_depends_on_falseOrMisleading :
+    (acl_offences_need true true false true = false) ∧
+      acl_offences_need true true true true = true := by constructor <;> rfl
+theorem acl_offences_need_depends_on_category :
+    (acl_offences_need true true true false = false) ∧
+      acl_offences_need true true true true = true := by constructor <;> rfl
+theorem acl_offences_need_rejecting_assignment :
+    acl_offences_need false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the existence, exclusion or effect of a condition, warranty, guarantee, right or remedy.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_rights_remedies (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_rights_remedies_satisfying_assignment :
+    acl_offences_rights_remedies true true true true = true := rfl
+theorem acl_offences_rights_remedies_depends_on_trade :
+    (acl_offences_rights_remedies false true true true = false) ∧
+      acl_offences_rights_remedies true true true true = true := by constructor <;> rfl
+theorem acl_offences_rights_remedies_depends_on_connection :
+    (acl_offences_rights_remedies true false true true = false) ∧
+      acl_offences_rights_remedies true true true true = true := by constructor <;> rfl
+theorem acl_offences_rights_remedies_depends_on_falseOrMisleading :
+    (acl_offences_rights_remedies true true false true = false) ∧
+      acl_offences_rights_remedies true true true true = true := by constructor <;> rfl
+theorem acl_offences_rights_remedies_depends_on_category :
+    (acl_offences_rights_remedies true true true false = false) ∧
+      acl_offences_rights_remedies true true true true = true := by constructor <;> rfl
+theorem acl_offences_rights_remedies_rejecting_assignment :
+    acl_offences_rights_remedies false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The representation concerns paying for a contractual right wholly or partly equivalent to a right under written Commonwealth, State or Territory law.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_paid_statutory_right (trade connection falseOrMisleading paymentRequirement equivalentRight rightUnderWrittenLaw : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && paymentRequirement && equivalentRight && rightUnderWrittenLaw)
+theorem acl_offences_paid_statutory_right_satisfying_assignment :
+    acl_offences_paid_statutory_right true true true true true true = true := rfl
+theorem acl_offences_paid_statutory_right_depends_on_trade :
+    (acl_offences_paid_statutory_right false true true true true true = false) ∧
+      acl_offences_paid_statutory_right true true true true true true = true := by constructor <;> rfl
+theorem acl_offences_paid_statutory_right_depends_on_connection :
+    (acl_offences_paid_statutory_right true false true true true true = false) ∧
+      acl_offences_paid_statutory_right true true true true true true = true := by constructor <;> rfl
+theorem acl_offences_paid_statutory_right_depends_on_falseOrMisleading :
+    (acl_offences_paid_statutory_right true true false true true true = false) ∧
+      acl_offences_paid_statutory_right true true true true true true = true := by constructor <;> rfl
+theorem acl_offences_paid_statutory_right_depends_on_paymentRequirement :
+    (acl_offences_paid_statutory_right true true true false true true = false) ∧
+      acl_offences_paid_statutory_right true true true true true true = true := by constructor <;> rfl
+theorem acl_offences_paid_statutory_right_depends_on_equivalentRight :
+    (acl_offences_paid_statutory_right true true true true false true = false) ∧
+      acl_offences_paid_statutory_right true true true true true true = true := by constructor <;> rfl
+theorem acl_offences_paid_statutory_right_depends_on_rightUnderWrittenLaw :
+    (acl_offences_paid_statutory_right true true true true true false = false) ∧
+      acl_offences_paid_statutory_right true true true true true true = true := by constructor <;> rfl
+theorem acl_offences_paid_statutory_right_rejecting_assignment :
+    acl_offences_paid_statutory_right false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. In a relevant proceeding, a testimonial or purported testimonial representation is taken to be misleading unless contrary evidence is adduced.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_testimonial_presumed (relevantProceeding testimonialKind contraryEvidence : Bool) : Bool :=
+  (relevantProceeding && testimonialKind && (!contraryEvidence))
+theorem acl_offences_testimonial_presumed_satisfying_assignment :
+    acl_offences_testimonial_presumed true true false = true := rfl
+theorem acl_offences_testimonial_presumed_depends_on_relevantProceeding :
+    (acl_offences_testimonial_presumed false true false = false) ∧
+      acl_offences_testimonial_presumed true true false = true := by constructor <;> rfl
+theorem acl_offences_testimonial_presumed_depends_on_testimonialKind :
+    (acl_offences_testimonial_presumed true false false = false) ∧
+      acl_offences_testimonial_presumed true true false = true := by constructor <;> rfl
+theorem acl_offences_testimonial_presumed_depends_on_contraryEvidence :
+    (acl_offences_testimonial_presumed true true false = true) ∧
+      acl_offences_testimonial_presumed true true true = false := by constructor <;> rfl
+theorem acl_offences_testimonial_presumed_rejecting_assignment :
+    acl_offences_testimonial_presumed false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times the attributable benefit when the court can determine it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_benefit_151 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_offences_benefit_151_satisfying_assignment :
+    acl_offences_benefit_151 true true = true := rfl
+theorem acl_offences_benefit_151_depends_on_bodyCorporate :
+    (acl_offences_benefit_151 false true = false) ∧
+      acl_offences_benefit_151 true true = true := by constructor <;> rfl
+theorem acl_offences_benefit_151_depends_on_benefitDetermined :
+    (acl_offences_benefit_151 true false = false) ∧
+      acl_offences_benefit_151 true true = true := by constructor <;> rfl
+theorem acl_offences_benefit_151_rejecting_assignment :
+    acl_offences_benefit_151 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If the court cannot determine the attributable benefit, the corporate maximum uses the greater of $100 million and 30 percent of adjusted turnover for the breach period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_turnover_151 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_offences_turnover_151_satisfying_assignment :
+    acl_offences_turnover_151 true false = true := rfl
+theorem acl_offences_turnover_151_depends_on_bodyCorporate :
+    (acl_offences_turnover_151 false false = false) ∧
+      acl_offences_turnover_151 true false = true := by constructor <;> rfl
+theorem acl_offences_turnover_151_depends_on_benefitDetermined :
+    (acl_offences_turnover_151 true false = true) ∧
+      acl_offences_turnover_151 true true = false := by constructor <;> rfl
+theorem acl_offences_turnover_151_rejecting_assignment :
+    acl_offences_turnover_151 false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a convicted person other than a body corporate, the maximum fine is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 151 False or misleading representations about goods or services / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f. -/
+def acl_offences_individual_151 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_offences_individual_151_satisfying_assignment :
+    acl_offences_individual_151 false = true := rfl
+theorem acl_offences_individual_151_depends_on_bodyCorporate :
+    (acl_offences_individual_151 false = true) ∧
+      acl_offences_individual_151 true = false := by constructor <;> rfl
+theorem acl_offences_individual_151_rejecting_assignment :
+    acl_offences_individual_151 true = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the maker having sponsorship, approval or affiliation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f. -/
+def acl_offences_land_maker_affiliation (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_land_maker_affiliation_satisfying_assignment :
+    acl_offences_land_maker_affiliation true true true true = true := rfl
+theorem acl_offences_land_maker_affiliation_depends_on_trade :
+    (acl_offences_land_maker_affiliation false true true true = false) ∧
+      acl_offences_land_maker_affiliation true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_maker_affiliation_depends_on_connection :
+    (acl_offences_land_maker_affiliation true false true true = false) ∧
+      acl_offences_land_maker_affiliation true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_maker_affiliation_depends_on_falseOrMisleading :
+    (acl_offences_land_maker_affiliation true true false true = false) ∧
+      acl_offences_land_maker_affiliation true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_maker_affiliation_depends_on_category :
+    (acl_offences_land_maker_affiliation true true true false = false) ∧
+      acl_offences_land_maker_affiliation true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_maker_affiliation_rejecting_assignment :
+    acl_offences_land_maker_affiliation false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the nature of the interest in land.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f. -/
+def acl_offences_land_interest_nature (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_land_interest_nature_satisfying_assignment :
+    acl_offences_land_interest_nature true true true true = true := rfl
+theorem acl_offences_land_interest_nature_depends_on_trade :
+    (acl_offences_land_interest_nature false true true true = false) ∧
+      acl_offences_land_interest_nature true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_interest_nature_depends_on_connection :
+    (acl_offences_land_interest_nature true false true true = false) ∧
+      acl_offences_land_interest_nature true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_interest_nature_depends_on_falseOrMisleading :
+    (acl_offences_land_interest_nature true true false true = false) ∧
+      acl_offences_land_interest_nature true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_interest_nature_depends_on_category :
+    (acl_offences_land_interest_nature true true true false = false) ∧
+      acl_offences_land_interest_nature true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_interest_nature_rejecting_assignment :
+    acl_offences_land_interest_nature false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the price payable for land.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f. -/
+def acl_offences_land_land_price (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_land_land_price_satisfying_assignment :
+    acl_offences_land_land_price true true true true = true := rfl
+theorem acl_offences_land_land_price_depends_on_trade :
+    (acl_offences_land_land_price false true true true = false) ∧
+      acl_offences_land_land_price true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_price_depends_on_connection :
+    (acl_offences_land_land_price true false true true = false) ∧
+      acl_offences_land_land_price true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_price_depends_on_falseOrMisleading :
+    (acl_offences_land_land_price true true false true = false) ∧
+      acl_offences_land_land_price true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_price_depends_on_category :
+    (acl_offences_land_land_price true true true false = false) ∧
+      acl_offences_land_land_price true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_price_rejecting_assignment :
+    acl_offences_land_land_price false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the location of land.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f. -/
+def acl_offences_land_land_location (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_land_land_location_satisfying_assignment :
+    acl_offences_land_land_location true true true true = true := rfl
+theorem acl_offences_land_land_location_depends_on_trade :
+    (acl_offences_land_land_location false true true true = false) ∧
+      acl_offences_land_land_location true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_location_depends_on_connection :
+    (acl_offences_land_land_location true false true true = false) ∧
+      acl_offences_land_land_location true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_location_depends_on_falseOrMisleading :
+    (acl_offences_land_land_location true true false true = false) ∧
+      acl_offences_land_land_location true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_location_depends_on_category :
+    (acl_offences_land_land_location true true true false = false) ∧
+      acl_offences_land_land_location true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_location_rejecting_assignment :
+    acl_offences_land_land_location false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the characteristics of land.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f. -/
+def acl_offences_land_land_characteristics (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_land_land_characteristics_satisfying_assignment :
+    acl_offences_land_land_characteristics true true true true = true := rfl
+theorem acl_offences_land_land_characteristics_depends_on_trade :
+    (acl_offences_land_land_characteristics false true true true = false) ∧
+      acl_offences_land_land_characteristics true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_characteristics_depends_on_connection :
+    (acl_offences_land_land_characteristics true false true true = false) ∧
+      acl_offences_land_land_characteristics true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_characteristics_depends_on_falseOrMisleading :
+    (acl_offences_land_land_characteristics true true false true = false) ∧
+      acl_offences_land_land_characteristics true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_characteristics_depends_on_category :
+    (acl_offences_land_land_characteristics true true true false = false) ∧
+      acl_offences_land_land_characteristics true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_characteristics_rejecting_assignment :
+    acl_offences_land_land_characteristics false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the use to which land is capable of being put or may lawfully be put.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f. -/
+def acl_offences_land_land_use (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_land_land_use_satisfying_assignment :
+    acl_offences_land_land_use true true true true = true := rfl
+theorem acl_offences_land_land_use_depends_on_trade :
+    (acl_offences_land_land_use false true true true = false) ∧
+      acl_offences_land_land_use true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_use_depends_on_connection :
+    (acl_offences_land_land_use true false true true = false) ∧
+      acl_offences_land_land_use true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_use_depends_on_falseOrMisleading :
+    (acl_offences_land_land_use true true false true = false) ∧
+      acl_offences_land_land_use true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_use_depends_on_category :
+    (acl_offences_land_land_use true true true false = false) ∧
+      acl_offences_land_land_use true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_use_rejecting_assignment :
+    acl_offences_land_land_use false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offence elements include a trade-connected false or misleading representation concerning the existence or availability of associated facilities.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f. -/
+def acl_offences_land_land_facilities (trade connection falseOrMisleading category : Bool) : Bool :=
+  (trade && connection && falseOrMisleading && category)
+theorem acl_offences_land_land_facilities_satisfying_assignment :
+    acl_offences_land_land_facilities true true true true = true := rfl
+theorem acl_offences_land_land_facilities_depends_on_trade :
+    (acl_offences_land_land_facilities false true true true = false) ∧
+      acl_offences_land_land_facilities true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_facilities_depends_on_connection :
+    (acl_offences_land_land_facilities true false true true = false) ∧
+      acl_offences_land_land_facilities true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_facilities_depends_on_falseOrMisleading :
+    (acl_offences_land_land_facilities true true false true = false) ∧
+      acl_offences_land_land_facilities true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_facilities_depends_on_category :
+    (acl_offences_land_land_facilities true true true false = false) ∧
+      acl_offences_land_land_facilities true true true true = true := by constructor <;> rfl
+theorem acl_offences_land_land_facilities_rejecting_assignment :
+    acl_offences_land_land_facilities false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times the attributable benefit when the court can determine it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f. -/
+def acl_offences_benefit_152 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_offences_benefit_152_satisfying_assignment :
+    acl_offences_benefit_152 true true = true := rfl
+theorem acl_offences_benefit_152_depends_on_bodyCorporate :
+    (acl_offences_benefit_152 false true = false) ∧
+      acl_offences_benefit_152 true true = true := by constructor <;> rfl
+theorem acl_offences_benefit_152_depends_on_benefitDetermined :
+    (acl_offences_benefit_152 true false = false) ∧
+      acl_offences_benefit_152 true true = true := by constructor <;> rfl
+theorem acl_offences_benefit_152_rejecting_assignment :
+    acl_offences_benefit_152 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If the court cannot determine the attributable benefit, the corporate maximum uses the greater of $100 million and 30 percent of adjusted turnover for the breach period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f. -/
+def acl_offences_turnover_152 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_offences_turnover_152_satisfying_assignment :
+    acl_offences_turnover_152 true false = true := rfl
+theorem acl_offences_turnover_152_depends_on_bodyCorporate :
+    (acl_offences_turnover_152 false false = false) ∧
+      acl_offences_turnover_152 true false = true := by constructor <;> rfl
+theorem acl_offences_turnover_152_depends_on_benefitDetermined :
+    (acl_offences_turnover_152 true false = true) ∧
+      acl_offences_turnover_152 true true = false := by constructor <;> rfl
+theorem acl_offences_turnover_152_rejecting_assignment :
+    acl_offences_turnover_152 false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a convicted person other than a body corporate, the maximum fine is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 152 False or misleading representations about sale etc. of land / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f. -/
+def acl_offences_individual_152 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_offences_individual_152_satisfying_assignment :
+    acl_offences_individual_152 false = true := rfl
+theorem acl_offences_individual_152_depends_on_bodyCorporate :
+    (acl_offences_individual_152 false = true) ∧
+      acl_offences_individual_152 true = false := by constructor <;> rfl
+theorem acl_offences_individual_152_rejecting_assignment :
+    acl_offences_individual_152 true = false := rfl
+
+/- Reviewed on 2026-12-19. Conduct liable to mislead jobseekers about availability, nature, terms, conditions or another matter relating to offered or possible employment is covered.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 153 Misleading conduct relating to employment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: eec21e9d4a80738fb9122cbc7c2cf054b5f3aa5f5fe1da1476d138c9f42bd740. -/
+def acl_offences_employment (proposedOrPossibleEmployment liableToMisleadJobseekers employmentMatter : Bool) : Bool :=
+  (proposedOrPossibleEmployment && liableToMisleadJobseekers && employmentMatter)
+theorem acl_offences_employment_satisfying_assignment :
+    acl_offences_employment true true true = true := rfl
+theorem acl_offences_employment_depends_on_proposedOrPossibleEmployment :
+    (acl_offences_employment false true true = false) ∧
+      acl_offences_employment true true true = true := by constructor <;> rfl
+theorem acl_offences_employment_depends_on_liableToMisleadJobseekers :
+    (acl_offences_employment true false true = false) ∧
+      acl_offences_employment true true true = true := by constructor <;> rfl
+theorem acl_offences_employment_depends_on_employmentMatter :
+    (acl_offences_employment true true false = false) ∧
+      acl_offences_employment true true true = true := by constructor <;> rfl
+theorem acl_offences_employment_rejecting_assignment :
+    acl_offences_employment false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times the attributable benefit when the court can determine it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 153 Misleading conduct relating to employment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: eec21e9d4a80738fb9122cbc7c2cf054b5f3aa5f5fe1da1476d138c9f42bd740. -/
+def acl_offences_benefit_153 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_offences_benefit_153_satisfying_assignment :
+    acl_offences_benefit_153 true true = true := rfl
+theorem acl_offences_benefit_153_depends_on_bodyCorporate :
+    (acl_offences_benefit_153 false true = false) ∧
+      acl_offences_benefit_153 true true = true := by constructor <;> rfl
+theorem acl_offences_benefit_153_depends_on_benefitDetermined :
+    (acl_offences_benefit_153 true false = false) ∧
+      acl_offences_benefit_153 true true = true := by constructor <;> rfl
+theorem acl_offences_benefit_153_rejecting_assignment :
+    acl_offences_benefit_153 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If the court cannot determine the attributable benefit, the corporate maximum uses the greater of $100 million and 30 percent of adjusted turnover for the breach period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 153 Misleading conduct relating to employment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: eec21e9d4a80738fb9122cbc7c2cf054b5f3aa5f5fe1da1476d138c9f42bd740. -/
+def acl_offences_turnover_153 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_offences_turnover_153_satisfying_assignment :
+    acl_offences_turnover_153 true false = true := rfl
+theorem acl_offences_turnover_153_depends_on_bodyCorporate :
+    (acl_offences_turnover_153 false false = false) ∧
+      acl_offences_turnover_153 true false = true := by constructor <;> rfl
+theorem acl_offences_turnover_153_depends_on_benefitDetermined :
+    (acl_offences_turnover_153 true false = true) ∧
+      acl_offences_turnover_153 true true = false := by constructor <;> rfl
+theorem acl_offences_turnover_153_rejecting_assignment :
+    acl_offences_turnover_153 false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a convicted person other than a body corporate, the maximum fine is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 153 Misleading conduct relating to employment / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: eec21e9d4a80738fb9122cbc7c2cf054b5f3aa5f5fe1da1476d138c9f42bd740. -/
+def acl_offences_individual_153 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_offences_individual_153_satisfying_assignment :
+    acl_offences_individual_153 false = true := rfl
+theorem acl_offences_individual_153_depends_on_bodyCorporate :
+    (acl_offences_individual_153 false = true) ∧
+      acl_offences_individual_153 true = false := by constructor <;> rfl
+theorem acl_offences_individual_153_rejecting_assignment :
+    acl_offences_individual_153 true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -24228,5 +24933,389 @@ theorem acl_actions_void_input_assignments_are_distinct : (booleanAssignments 3)
 theorem acl_actions_void_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem acl_actions_void_truth_table_true_count : booleanTrueCount acl_actions_void_truth_table = 7 := by decide
 theorem acl_actions_void_truth_table_false_count : booleanFalseCount acl_actions_void_truth_table = 1 := by decide
+
+def acl_offences_goods_quality_history_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_goods_quality_history trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_goods_quality_history_truth_table_row_count : acl_offences_goods_quality_history_truth_table.length = 16 := by simp [acl_offences_goods_quality_history_truth_table, booleanAssignments_length]
+theorem acl_offences_goods_quality_history_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_goods_quality_history_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_goods_quality_history_truth_table_true_count : booleanTrueCount acl_offences_goods_quality_history_truth_table = 1 := by decide
+theorem acl_offences_goods_quality_history_truth_table_false_count : booleanFalseCount acl_offences_goods_quality_history_truth_table = 15 := by decide
+
+def acl_offences_services_quality_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_services_quality trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_services_quality_truth_table_row_count : acl_offences_services_quality_truth_table.length = 16 := by simp [acl_offences_services_quality_truth_table, booleanAssignments_length]
+theorem acl_offences_services_quality_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_services_quality_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_services_quality_truth_table_true_count : booleanTrueCount acl_offences_services_quality_truth_table = 1 := by decide
+theorem acl_offences_services_quality_truth_table_false_count : booleanFalseCount acl_offences_services_quality_truth_table = 15 := by decide
+
+def acl_offences_goods_new_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_goods_new trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_goods_new_truth_table_row_count : acl_offences_goods_new_truth_table.length = 16 := by simp [acl_offences_goods_new_truth_table, booleanAssignments_length]
+theorem acl_offences_goods_new_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_goods_new_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_goods_new_truth_table_true_count : booleanTrueCount acl_offences_goods_new_truth_table = 1 := by decide
+theorem acl_offences_goods_new_truth_table_false_count : booleanFalseCount acl_offences_goods_new_truth_table = 15 := by decide
+
+def acl_offences_particular_person_agreed_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_particular_person_agreed trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_particular_person_agreed_truth_table_row_count : acl_offences_particular_person_agreed_truth_table.length = 16 := by simp [acl_offences_particular_person_agreed_truth_table, booleanAssignments_length]
+theorem acl_offences_particular_person_agreed_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_particular_person_agreed_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_particular_person_agreed_truth_table_true_count : booleanTrueCount acl_offences_particular_person_agreed_truth_table = 1 := by decide
+theorem acl_offences_particular_person_agreed_truth_table_false_count : booleanFalseCount acl_offences_particular_person_agreed_truth_table = 15 := by decide
+
+def acl_offences_purported_testimonial_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_purported_testimonial trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_purported_testimonial_truth_table_row_count : acl_offences_purported_testimonial_truth_table.length = 16 := by simp [acl_offences_purported_testimonial_truth_table, booleanAssignments_length]
+theorem acl_offences_purported_testimonial_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_purported_testimonial_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_purported_testimonial_truth_table_true_count : booleanTrueCount acl_offences_purported_testimonial_truth_table = 1 := by decide
+theorem acl_offences_purported_testimonial_truth_table_false_count : booleanFalseCount acl_offences_purported_testimonial_truth_table = 15 := by decide
+
+def acl_offences_concerning_testimonial_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_concerning_testimonial trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_concerning_testimonial_truth_table_row_count : acl_offences_concerning_testimonial_truth_table.length = 16 := by simp [acl_offences_concerning_testimonial_truth_table, booleanAssignments_length]
+theorem acl_offences_concerning_testimonial_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_concerning_testimonial_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_concerning_testimonial_truth_table_true_count : booleanTrueCount acl_offences_concerning_testimonial_truth_table = 1 := by decide
+theorem acl_offences_concerning_testimonial_truth_table_false_count : booleanFalseCount acl_offences_concerning_testimonial_truth_table = 15 := by decide
+
+def acl_offences_sponsorship_benefits_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_sponsorship_benefits trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_sponsorship_benefits_truth_table_row_count : acl_offences_sponsorship_benefits_truth_table.length = 16 := by simp [acl_offences_sponsorship_benefits_truth_table, booleanAssignments_length]
+theorem acl_offences_sponsorship_benefits_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_sponsorship_benefits_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_sponsorship_benefits_truth_table_true_count : booleanTrueCount acl_offences_sponsorship_benefits_truth_table = 1 := by decide
+theorem acl_offences_sponsorship_benefits_truth_table_false_count : booleanFalseCount acl_offences_sponsorship_benefits_truth_table = 15 := by decide
+
+def acl_offences_maker_affiliation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_maker_affiliation trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_maker_affiliation_truth_table_row_count : acl_offences_maker_affiliation_truth_table.length = 16 := by simp [acl_offences_maker_affiliation_truth_table, booleanAssignments_length]
+theorem acl_offences_maker_affiliation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_maker_affiliation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_maker_affiliation_truth_table_true_count : booleanTrueCount acl_offences_maker_affiliation_truth_table = 1 := by decide
+theorem acl_offences_maker_affiliation_truth_table_false_count : booleanFalseCount acl_offences_maker_affiliation_truth_table = 15 := by decide
+
+def acl_offences_price_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_price trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_price_truth_table_row_count : acl_offences_price_truth_table.length = 16 := by simp [acl_offences_price_truth_table, booleanAssignments_length]
+theorem acl_offences_price_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_price_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_price_truth_table_true_count : booleanTrueCount acl_offences_price_truth_table = 1 := by decide
+theorem acl_offences_price_truth_table_false_count : booleanFalseCount acl_offences_price_truth_table = 15 := by decide
+
+def acl_offences_repair_facilities_parts_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_repair_facilities_parts trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_repair_facilities_parts_truth_table_row_count : acl_offences_repair_facilities_parts_truth_table.length = 16 := by simp [acl_offences_repair_facilities_parts_truth_table, booleanAssignments_length]
+theorem acl_offences_repair_facilities_parts_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_repair_facilities_parts_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_repair_facilities_parts_truth_table_true_count : booleanTrueCount acl_offences_repair_facilities_parts_truth_table = 1 := by decide
+theorem acl_offences_repair_facilities_parts_truth_table_false_count : booleanFalseCount acl_offences_repair_facilities_parts_truth_table = 15 := by decide
+
+def acl_offences_goods_origin_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_goods_origin trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_goods_origin_truth_table_row_count : acl_offences_goods_origin_truth_table.length = 16 := by simp [acl_offences_goods_origin_truth_table, booleanAssignments_length]
+theorem acl_offences_goods_origin_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_goods_origin_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_goods_origin_truth_table_true_count : booleanTrueCount acl_offences_goods_origin_truth_table = 1 := by decide
+theorem acl_offences_goods_origin_truth_table_false_count : booleanFalseCount acl_offences_goods_origin_truth_table = 15 := by decide
+
+def acl_offences_need_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_need trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_need_truth_table_row_count : acl_offences_need_truth_table.length = 16 := by simp [acl_offences_need_truth_table, booleanAssignments_length]
+theorem acl_offences_need_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_need_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_need_truth_table_true_count : booleanTrueCount acl_offences_need_truth_table = 1 := by decide
+theorem acl_offences_need_truth_table_false_count : booleanFalseCount acl_offences_need_truth_table = 15 := by decide
+
+def acl_offences_rights_remedies_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_rights_remedies trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_rights_remedies_truth_table_row_count : acl_offences_rights_remedies_truth_table.length = 16 := by simp [acl_offences_rights_remedies_truth_table, booleanAssignments_length]
+theorem acl_offences_rights_remedies_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_rights_remedies_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_rights_remedies_truth_table_true_count : booleanTrueCount acl_offences_rights_remedies_truth_table = 1 := by decide
+theorem acl_offences_rights_remedies_truth_table_false_count : booleanFalseCount acl_offences_rights_remedies_truth_table = 15 := by decide
+
+def acl_offences_paid_statutory_right_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, paymentRequirement, equivalentRight, rightUnderWrittenLaw] =>
+        acl_offences_paid_statutory_right trade connection falseOrMisleading paymentRequirement equivalentRight rightUnderWrittenLaw
+    | _ => false)
+theorem acl_offences_paid_statutory_right_truth_table_row_count : acl_offences_paid_statutory_right_truth_table.length = 64 := by simp [acl_offences_paid_statutory_right_truth_table, booleanAssignments_length]
+theorem acl_offences_paid_statutory_right_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_offences_paid_statutory_right_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_offences_paid_statutory_right_truth_table_true_count : booleanTrueCount acl_offences_paid_statutory_right_truth_table = 1 := by decide
+theorem acl_offences_paid_statutory_right_truth_table_false_count : booleanFalseCount acl_offences_paid_statutory_right_truth_table = 63 := by decide
+
+def acl_offences_testimonial_presumed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [relevantProceeding, testimonialKind, contraryEvidence] =>
+        acl_offences_testimonial_presumed relevantProceeding testimonialKind contraryEvidence
+    | _ => false)
+theorem acl_offences_testimonial_presumed_truth_table_row_count : acl_offences_testimonial_presumed_truth_table.length = 8 := by simp [acl_offences_testimonial_presumed_truth_table, booleanAssignments_length]
+theorem acl_offences_testimonial_presumed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_offences_testimonial_presumed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_offences_testimonial_presumed_truth_table_true_count : booleanTrueCount acl_offences_testimonial_presumed_truth_table = 1 := by decide
+theorem acl_offences_testimonial_presumed_truth_table_false_count : booleanFalseCount acl_offences_testimonial_presumed_truth_table = 7 := by decide
+
+def acl_offences_benefit_151_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_offences_benefit_151 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_offences_benefit_151_truth_table_row_count : acl_offences_benefit_151_truth_table.length = 4 := by simp [acl_offences_benefit_151_truth_table, booleanAssignments_length]
+theorem acl_offences_benefit_151_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_offences_benefit_151_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_offences_benefit_151_truth_table_true_count : booleanTrueCount acl_offences_benefit_151_truth_table = 1 := by decide
+theorem acl_offences_benefit_151_truth_table_false_count : booleanFalseCount acl_offences_benefit_151_truth_table = 3 := by decide
+
+def acl_offences_turnover_151_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_offences_turnover_151 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_offences_turnover_151_truth_table_row_count : acl_offences_turnover_151_truth_table.length = 4 := by simp [acl_offences_turnover_151_truth_table, booleanAssignments_length]
+theorem acl_offences_turnover_151_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_offences_turnover_151_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_offences_turnover_151_truth_table_true_count : booleanTrueCount acl_offences_turnover_151_truth_table = 1 := by decide
+theorem acl_offences_turnover_151_truth_table_false_count : booleanFalseCount acl_offences_turnover_151_truth_table = 3 := by decide
+
+def acl_offences_individual_151_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_offences_individual_151 bodyCorporate
+    | _ => false)
+theorem acl_offences_individual_151_truth_table_row_count : acl_offences_individual_151_truth_table.length = 2 := by simp [acl_offences_individual_151_truth_table, booleanAssignments_length]
+theorem acl_offences_individual_151_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_offences_individual_151_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_offences_individual_151_truth_table_true_count : booleanTrueCount acl_offences_individual_151_truth_table = 1 := by decide
+theorem acl_offences_individual_151_truth_table_false_count : booleanFalseCount acl_offences_individual_151_truth_table = 1 := by decide
+
+def acl_offences_land_maker_affiliation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_land_maker_affiliation trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_land_maker_affiliation_truth_table_row_count : acl_offences_land_maker_affiliation_truth_table.length = 16 := by simp [acl_offences_land_maker_affiliation_truth_table, booleanAssignments_length]
+theorem acl_offences_land_maker_affiliation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_land_maker_affiliation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_land_maker_affiliation_truth_table_true_count : booleanTrueCount acl_offences_land_maker_affiliation_truth_table = 1 := by decide
+theorem acl_offences_land_maker_affiliation_truth_table_false_count : booleanFalseCount acl_offences_land_maker_affiliation_truth_table = 15 := by decide
+
+def acl_offences_land_interest_nature_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_land_interest_nature trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_land_interest_nature_truth_table_row_count : acl_offences_land_interest_nature_truth_table.length = 16 := by simp [acl_offences_land_interest_nature_truth_table, booleanAssignments_length]
+theorem acl_offences_land_interest_nature_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_land_interest_nature_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_land_interest_nature_truth_table_true_count : booleanTrueCount acl_offences_land_interest_nature_truth_table = 1 := by decide
+theorem acl_offences_land_interest_nature_truth_table_false_count : booleanFalseCount acl_offences_land_interest_nature_truth_table = 15 := by decide
+
+def acl_offences_land_land_price_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_land_land_price trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_land_land_price_truth_table_row_count : acl_offences_land_land_price_truth_table.length = 16 := by simp [acl_offences_land_land_price_truth_table, booleanAssignments_length]
+theorem acl_offences_land_land_price_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_land_land_price_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_land_land_price_truth_table_true_count : booleanTrueCount acl_offences_land_land_price_truth_table = 1 := by decide
+theorem acl_offences_land_land_price_truth_table_false_count : booleanFalseCount acl_offences_land_land_price_truth_table = 15 := by decide
+
+def acl_offences_land_land_location_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_land_land_location trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_land_land_location_truth_table_row_count : acl_offences_land_land_location_truth_table.length = 16 := by simp [acl_offences_land_land_location_truth_table, booleanAssignments_length]
+theorem acl_offences_land_land_location_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_land_land_location_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_land_land_location_truth_table_true_count : booleanTrueCount acl_offences_land_land_location_truth_table = 1 := by decide
+theorem acl_offences_land_land_location_truth_table_false_count : booleanFalseCount acl_offences_land_land_location_truth_table = 15 := by decide
+
+def acl_offences_land_land_characteristics_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_land_land_characteristics trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_land_land_characteristics_truth_table_row_count : acl_offences_land_land_characteristics_truth_table.length = 16 := by simp [acl_offences_land_land_characteristics_truth_table, booleanAssignments_length]
+theorem acl_offences_land_land_characteristics_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_land_land_characteristics_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_land_land_characteristics_truth_table_true_count : booleanTrueCount acl_offences_land_land_characteristics_truth_table = 1 := by decide
+theorem acl_offences_land_land_characteristics_truth_table_false_count : booleanFalseCount acl_offences_land_land_characteristics_truth_table = 15 := by decide
+
+def acl_offences_land_land_use_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_land_land_use trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_land_land_use_truth_table_row_count : acl_offences_land_land_use_truth_table.length = 16 := by simp [acl_offences_land_land_use_truth_table, booleanAssignments_length]
+theorem acl_offences_land_land_use_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_land_land_use_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_land_land_use_truth_table_true_count : booleanTrueCount acl_offences_land_land_use_truth_table = 1 := by decide
+theorem acl_offences_land_land_use_truth_table_false_count : booleanFalseCount acl_offences_land_land_use_truth_table = 15 := by decide
+
+def acl_offences_land_land_facilities_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, connection, falseOrMisleading, category] =>
+        acl_offences_land_land_facilities trade connection falseOrMisleading category
+    | _ => false)
+theorem acl_offences_land_land_facilities_truth_table_row_count : acl_offences_land_land_facilities_truth_table.length = 16 := by simp [acl_offences_land_land_facilities_truth_table, booleanAssignments_length]
+theorem acl_offences_land_land_facilities_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_offences_land_land_facilities_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_offences_land_land_facilities_truth_table_true_count : booleanTrueCount acl_offences_land_land_facilities_truth_table = 1 := by decide
+theorem acl_offences_land_land_facilities_truth_table_false_count : booleanFalseCount acl_offences_land_land_facilities_truth_table = 15 := by decide
+
+def acl_offences_benefit_152_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_offences_benefit_152 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_offences_benefit_152_truth_table_row_count : acl_offences_benefit_152_truth_table.length = 4 := by simp [acl_offences_benefit_152_truth_table, booleanAssignments_length]
+theorem acl_offences_benefit_152_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_offences_benefit_152_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_offences_benefit_152_truth_table_true_count : booleanTrueCount acl_offences_benefit_152_truth_table = 1 := by decide
+theorem acl_offences_benefit_152_truth_table_false_count : booleanFalseCount acl_offences_benefit_152_truth_table = 3 := by decide
+
+def acl_offences_turnover_152_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_offences_turnover_152 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_offences_turnover_152_truth_table_row_count : acl_offences_turnover_152_truth_table.length = 4 := by simp [acl_offences_turnover_152_truth_table, booleanAssignments_length]
+theorem acl_offences_turnover_152_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_offences_turnover_152_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_offences_turnover_152_truth_table_true_count : booleanTrueCount acl_offences_turnover_152_truth_table = 1 := by decide
+theorem acl_offences_turnover_152_truth_table_false_count : booleanFalseCount acl_offences_turnover_152_truth_table = 3 := by decide
+
+def acl_offences_individual_152_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_offences_individual_152 bodyCorporate
+    | _ => false)
+theorem acl_offences_individual_152_truth_table_row_count : acl_offences_individual_152_truth_table.length = 2 := by simp [acl_offences_individual_152_truth_table, booleanAssignments_length]
+theorem acl_offences_individual_152_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_offences_individual_152_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_offences_individual_152_truth_table_true_count : booleanTrueCount acl_offences_individual_152_truth_table = 1 := by decide
+theorem acl_offences_individual_152_truth_table_false_count : booleanFalseCount acl_offences_individual_152_truth_table = 1 := by decide
+
+def acl_offences_employment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [proposedOrPossibleEmployment, liableToMisleadJobseekers, employmentMatter] =>
+        acl_offences_employment proposedOrPossibleEmployment liableToMisleadJobseekers employmentMatter
+    | _ => false)
+theorem acl_offences_employment_truth_table_row_count : acl_offences_employment_truth_table.length = 8 := by simp [acl_offences_employment_truth_table, booleanAssignments_length]
+theorem acl_offences_employment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_offences_employment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_offences_employment_truth_table_true_count : booleanTrueCount acl_offences_employment_truth_table = 1 := by decide
+theorem acl_offences_employment_truth_table_false_count : booleanFalseCount acl_offences_employment_truth_table = 7 := by decide
+
+def acl_offences_benefit_153_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_offences_benefit_153 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_offences_benefit_153_truth_table_row_count : acl_offences_benefit_153_truth_table.length = 4 := by simp [acl_offences_benefit_153_truth_table, booleanAssignments_length]
+theorem acl_offences_benefit_153_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_offences_benefit_153_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_offences_benefit_153_truth_table_true_count : booleanTrueCount acl_offences_benefit_153_truth_table = 1 := by decide
+theorem acl_offences_benefit_153_truth_table_false_count : booleanFalseCount acl_offences_benefit_153_truth_table = 3 := by decide
+
+def acl_offences_turnover_153_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_offences_turnover_153 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_offences_turnover_153_truth_table_row_count : acl_offences_turnover_153_truth_table.length = 4 := by simp [acl_offences_turnover_153_truth_table, booleanAssignments_length]
+theorem acl_offences_turnover_153_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_offences_turnover_153_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_offences_turnover_153_truth_table_true_count : booleanTrueCount acl_offences_turnover_153_truth_table = 1 := by decide
+theorem acl_offences_turnover_153_truth_table_false_count : booleanFalseCount acl_offences_turnover_153_truth_table = 3 := by decide
+
+def acl_offences_individual_153_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_offences_individual_153 bodyCorporate
+    | _ => false)
+theorem acl_offences_individual_153_truth_table_row_count : acl_offences_individual_153_truth_table.length = 2 := by simp [acl_offences_individual_153_truth_table, booleanAssignments_length]
+theorem acl_offences_individual_153_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_offences_individual_153_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_offences_individual_153_truth_table_true_count : booleanTrueCount acl_offences_individual_153_truth_table = 1 := by decide
+theorem acl_offences_individual_153_truth_table_false_count : booleanFalseCount acl_offences_individual_153_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

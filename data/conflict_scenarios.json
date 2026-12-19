@@ -55433,6 +55433,234 @@
       },
       "expect": "disjoint",
       "interpretation": "A term without express or inconsistent application exclusion, right exclusion or liability exclusion is not void on these grounds."
+    },
+    {
+      "id": "acl-offences-testimonial-contrary",
+      "variables": [
+        "proceeding",
+        "testimonial",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_offences_testimonial_presumed",
+          "inputs": {
+            "relevantProceeding": {
+              "var": "proceeding"
+            },
+            "testimonialKind": {
+              "var": "testimonial"
+            },
+            "contraryEvidence": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contrary"
+      },
+      "expect": "disjoint",
+      "interpretation": "Contrary evidence removes the statutory presumption. It does not establish that the representation was not misleading."
+    },
+    {
+      "id": "acl-offences-testimonial-independent",
+      "variables": [
+        "trade",
+        "connected",
+        "misleading",
+        "category",
+        "proceeding",
+        "testimonial",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_offences_purported_testimonial",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "connection": {
+              "var": "connected"
+            },
+            "falseOrMisleading": {
+              "var": "misleading"
+            },
+            "category": {
+              "var": "category"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_offences_testimonial_presumed",
+          "inputs": {
+            "relevantProceeding": {
+              "var": "proceeding"
+            },
+            "testimonialKind": {
+              "var": "testimonial"
+            },
+            "contraryEvidence": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The representation screen and the presumption can both apply on supplied findings."
+    },
+    {
+      "id": "acl-offences-benefit-turnover",
+      "variables": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_offences_benefit_151",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            },
+            "benefitDetermined": {
+              "var": "benefitDetermined"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_offences_turnover_151",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            },
+            "benefitDetermined": {
+              "var": "benefitDetermined"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The benefit and fallback turnover routes depend on opposite determinability findings."
+    },
+    {
+      "id": "acl-offences-land-price-trade",
+      "variables": [
+        "trade",
+        "connected",
+        "misleading",
+        "category"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_offences_land_land_price",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "connection": {
+              "var": "connected"
+            },
+            "falseOrMisleading": {
+              "var": "misleading"
+            },
+            "category": {
+              "var": "category"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "trade"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The selected land price screen requires a trade or commerce finding."
+    },
+    {
+      "id": "acl-offences-employment-proposed",
+      "variables": [
+        "proposed",
+        "misleading",
+        "matter"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_offences_employment",
+          "inputs": {
+            "proposedOrPossibleEmployment": {
+              "var": "proposed"
+            },
+            "liableToMisleadJobseekers": {
+              "var": "misleading"
+            },
+            "employmentMatter": {
+              "var": "matter"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "proposed"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The employment screen requires proposed or possible employment."
+    },
+    {
+      "id": "acl-offences-goods-land",
+      "variables": [
+        "trade",
+        "connected",
+        "misleading",
+        "category"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_offences_goods_quality_history",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "connection": {
+              "var": "connected"
+            },
+            "falseOrMisleading": {
+              "var": "misleading"
+            },
+            "category": {
+              "var": "category"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_offences_land_land_price",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "connection": {
+              "var": "connected"
+            },
+            "falseOrMisleading": {
+              "var": "misleading"
+            },
+            "category": {
+              "var": "category"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "These category inputs are independent supplied classifications; the screens can co-apply when both are supplied."
     }
   ]
 }

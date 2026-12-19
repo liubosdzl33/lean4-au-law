@@ -32254,6 +32254,219 @@
               "sha256": "dd726970cb23c37d6e5aeb56a5da9c139aa65ad1e7437cfaeb149a237575c0ff"
             }
           }
+        },
+        "151": {
+          "provision_key": "v3:33c301c67fbc9dbf26ac3ea358b9b3dbca57e904bc9b59b3aef1061343eabde3",
+          "text_sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f",
+          "passages": {
+            "151": {
+              "start": 0,
+              "end": 3860,
+              "sha256": "8e6b5813e61a0e391f02e5646f0a0e4d266bbf0dafe0338555a12d755893ac4f"
+            },
+            "151(1)": {
+              "start": 64,
+              "end": 2519,
+              "sha256": "6a6ff05476b0f27746b0f6ca232b7090fab908e0016b50f99d5b89de9bdc3fcb"
+            },
+            "151(1)(a)": {
+              "start": 295,
+              "end": 497,
+              "sha256": "1b721162a2015c4ed9c02fc58e9b90e545793e816f4b10ad91ac042e7a25ef6d"
+            },
+            "151(1)(b)": {
+              "start": 498,
+              "end": 616,
+              "sha256": "f70bbfc9fe4364dd9eb7684f082ac46d00babde0e164fe638902599e17974c21"
+            },
+            "151(1)(c)": {
+              "start": 617,
+              "end": 686,
+              "sha256": "3746708abab8869003f7425059a5f9704a635521533480ac0bf91e68db78c177"
+            },
+            "151(1)(d)": {
+              "start": 687,
+              "end": 802,
+              "sha256": "6be65d9cafeaf50d70c6f3822dbf8f73c01de534be6b65ddb3474963565f3b44"
+            },
+            "151(1)(e)": {
+              "start": 803,
+              "end": 931,
+              "sha256": "5d44af54d282a4d809b71360b2765e14a94bf9ae03cec094349df4dab1edbc71"
+            },
+            "151(1)(f)": {
+              "start": 932,
+              "end": 1122,
+              "sha256": "769bf39b1f0a95858302c18a9a189901a9ae5fb412786bc724848e2b59ee4b8c"
+            },
+            "151(1)(g)": {
+              "start": 1123,
+              "end": 1283,
+              "sha256": "51a099ba9ca85edc3862403e30bc9e816740be452e1ad78311ead8ad34d33c81"
+            },
+            "151(1)(h)": {
+              "start": 1284,
+              "end": 1419,
+              "sha256": "184a6d509b09954c19941b641c361c5608831a46a64cb85bfa7ddacb0dc94646"
+            },
+            "151(1)(i)": {
+              "start": 1420,
+              "end": 1517,
+              "sha256": "7bf3e8d63a40f6c2fd346a43ff105e462b5682e872902a7ef9b440652fa1aa50"
+            },
+            "151(1)(j)": {
+              "start": 1518,
+              "end": 1662,
+              "sha256": "5d6ecf53db9d14d8b11fcfa740f86370377650671dcb689b45fd715ec9fff4fa"
+            },
+            "151(1)(k)": {
+              "start": 1663,
+              "end": 1753,
+              "sha256": "bb413ab8132b5bb5e925e87a1696dd5a50abcba34c2b5941f9073db2d73f3d75"
+            },
+            "151(1)(l)": {
+              "start": 1754,
+              "end": 1850,
+              "sha256": "aa7eb942f352231d3a7fa11b36f1e6faf57083886958714b4dbc8ffcfcee202a"
+            },
+            "151(1)(m)": {
+              "start": 1851,
+              "end": 2057,
+              "sha256": "de817a42f5c91ba0f99ee845931388e276a23d0ed74a9b9839fa357138e3b940"
+            },
+            "151(1)(n)": {
+              "start": 2058,
+              "end": 2519,
+              "sha256": "b3f99a1fac1ceeb7e0bed5c88354877dc4b0a3bdd7f6f62814fc189f5c85a918"
+            },
+            "151(2)": {
+              "start": 2520,
+              "end": 2763,
+              "sha256": "ccb7dc6eb1bc7c53cdd5dbd0204081a7585ce9f261ebb3439c922055717d128c"
+            },
+            "151(3)": {
+              "start": 2764,
+              "end": 3039,
+              "sha256": "be5c382dc82bafde6ec81d3e297d128b24020333a4384926432c8e4ae8fedc8a"
+            },
+            "151(4)": {
+              "start": 3040,
+              "end": 3101,
+              "sha256": "2f34a5802fc179eef2f4e49828af68d941e286cb3e085c88d46e71ca4ec111f2"
+            },
+            "151(5)": {
+              "start": 3102,
+              "end": 3705,
+              "sha256": "62e114ea8b00d79b413d8ee6444271ed63e9abe40451327ec572881bfc364322"
+            },
+            "151(6)": {
+              "start": 3706,
+              "end": 3860,
+              "sha256": "8cabc00ee3c12b9b93cc106c1a041560177c08901879f9b75d29ee9928329423"
+            }
+          }
+        },
+        "152": {
+          "provision_key": "v3:5017f6ba0268679d0311578350b1638bf46e68641f0ff6b173bfda9887a0538d",
+          "text_sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f",
+          "passages": {
+            "152": {
+              "start": 0,
+              "end": 2109,
+              "sha256": "5b330675a704c77948a738596d128800955764bfb305b8edabfcce73339f109f"
+            },
+            "152(1)": {
+              "start": 64,
+              "end": 1092,
+              "sha256": "abb0053bcb23b46cdae9e5b28e5345fb2231a554126c7948bccdcde8d090c3cf"
+            },
+            "152(1)(a)": {
+              "start": 319,
+              "end": 454,
+              "sha256": "e3018401328fceaf9b0f78d6dd0d89e36f001a5dfeb27340e0046b3b8d9eda3a"
+            },
+            "152(1)(b)": {
+              "start": 455,
+              "end": 555,
+              "sha256": "e2de7da894fd2219c4a8ff6b4735ac1510d1a4742c2eb5a30adedc3b9a45820d"
+            },
+            "152(1)(c)": {
+              "start": 556,
+              "end": 648,
+              "sha256": "2305021841fe22d7e4d178a8b2cb0a98b2972f4fd530c2d91862b208a46399b1"
+            },
+            "152(1)(d)": {
+              "start": 649,
+              "end": 735,
+              "sha256": "85df5aa8eb4348840ddbba5be9b7b1fade85e9c9b74b21e80c9111f9a8d9ef04"
+            },
+            "152(1)(e)": {
+              "start": 736,
+              "end": 829,
+              "sha256": "394f0c7c9f99f2464dbc0a14274338756d0e5b5e9322db5238142102caf6be08"
+            },
+            "152(1)(f)": {
+              "start": 830,
+              "end": 964,
+              "sha256": "efe2b825a76760903e659556409c5318cc8153f14040c0fbccc359f281e44adf"
+            },
+            "152(1)(g)": {
+              "start": 965,
+              "end": 1092,
+              "sha256": "fe0ad8742f514d3e39671459a9c059dbc921d4c27b53d77556e01a479dafd3a4"
+            },
+            "152(2)": {
+              "start": 1093,
+              "end": 1154,
+              "sha256": "b5ad02707048c0945e77d4db819e9e4fcdf5a22397ddaeaff49b00cd5849cb03"
+            },
+            "152(2A)": {
+              "start": 1155,
+              "end": 1759,
+              "sha256": "fdb01258614cbaecd9423e57f3be02a4c241d84a988c0260b429a7ed9ea8bb40"
+            },
+            "152(2B)": {
+              "start": 1760,
+              "end": 1921,
+              "sha256": "030a407de58be3fc1dd30e25da19c38ef9d6711fa1b908a0ef95284fae9ffccb"
+            },
+            "152(3)": {
+              "start": 1922,
+              "end": 2109,
+              "sha256": "dfc13c61d878bcdb1e0d0a06f1ef8c69c247fa9301e107ed1e4ef8877f6fe59f"
+            }
+          }
+        },
+        "153": {
+          "provision_key": "v3:77fea4dc7aeb8214ed406d8cf5b6fcff78ec1d0be8df930223301687f68e5f17",
+          "text_sha256": "eec21e9d4a80738fb9122cbc7c2cf054b5f3aa5f5fe1da1476d138c9f42bd740",
+          "passages": {
+            "153": {
+              "start": 0,
+              "end": 1213,
+              "sha256": "eec21e9d4a80738fb9122cbc7c2cf054b5f3aa5f5fe1da1476d138c9f42bd740"
+            },
+            "153(1)": {
+              "start": 46,
+              "end": 392,
+              "sha256": "03b55538b1478a7323d9123cb5cbd79fb8c87745076087d0e625576ae020edca"
+            },
+            "153(2)": {
+              "start": 393,
+              "end": 454,
+              "sha256": "b5ad02707048c0945e77d4db819e9e4fcdf5a22397ddaeaff49b00cd5849cb03"
+            },
+            "153(3)": {
+              "start": 455,
+              "end": 1058,
+              "sha256": "785db86243cf1c0a8d9b7e7f9316150962d89dfdd6378f218f95d4b0a701ca6b"
+            },
+            "153(4)": {
+              "start": 1059,
+              "end": 1213,
+              "sha256": "8da019c6e1ce635a0f5c46beb5f308bd978408a75b6b416b9e21c5481ae20c4a"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -34489,6 +34702,102 @@
         ],
         "acl_actions_void": [
           "150(1)"
+        ],
+        "acl_offences_goods_quality_history": [
+          "151(1)(a)"
+        ],
+        "acl_offences_services_quality": [
+          "151(1)(b)"
+        ],
+        "acl_offences_goods_new": [
+          "151(1)(c)"
+        ],
+        "acl_offences_particular_person_agreed": [
+          "151(1)(d)"
+        ],
+        "acl_offences_purported_testimonial": [
+          "151(1)(e)"
+        ],
+        "acl_offences_concerning_testimonial": [
+          "151(1)(f)"
+        ],
+        "acl_offences_sponsorship_benefits": [
+          "151(1)(g)"
+        ],
+        "acl_offences_maker_affiliation": [
+          "151(1)(h)"
+        ],
+        "acl_offences_price": [
+          "151(1)(i)"
+        ],
+        "acl_offences_repair_facilities_parts": [
+          "151(1)(j)"
+        ],
+        "acl_offences_goods_origin": [
+          "151(1)(k)"
+        ],
+        "acl_offences_need": [
+          "151(1)(l)"
+        ],
+        "acl_offences_rights_remedies": [
+          "151(1)(m)"
+        ],
+        "acl_offences_paid_statutory_right": [
+          "151(1)(n)"
+        ],
+        "acl_offences_testimonial_presumed": [
+          "151(2)"
+        ],
+        "acl_offences_benefit_151": [
+          "151(5)"
+        ],
+        "acl_offences_turnover_151": [
+          "151(5)"
+        ],
+        "acl_offences_individual_151": [
+          "151(6)"
+        ],
+        "acl_offences_land_maker_affiliation": [
+          "152(1)(a)"
+        ],
+        "acl_offences_land_interest_nature": [
+          "152(1)(b)"
+        ],
+        "acl_offences_land_land_price": [
+          "152(1)(c)"
+        ],
+        "acl_offences_land_land_location": [
+          "152(1)(d)"
+        ],
+        "acl_offences_land_land_characteristics": [
+          "152(1)(e)"
+        ],
+        "acl_offences_land_land_use": [
+          "152(1)(f)"
+        ],
+        "acl_offences_land_land_facilities": [
+          "152(1)(g)"
+        ],
+        "acl_offences_benefit_152": [
+          "152(2A)"
+        ],
+        "acl_offences_turnover_152": [
+          "152(2A)"
+        ],
+        "acl_offences_individual_152": [
+          "152(2B)"
+        ],
+        "acl_offences_employment": [
+          "153(1)"
+        ],
+        "acl_offences_benefit_153": [
+          "153(3)"
+        ],
+        "acl_offences_turnover_153": [
+          "153(3)"
+        ],
+        "acl_offences_individual_153": [
+          "153(4)"
         ]
       }
     },

@@ -46,3 +46,6 @@ that separation for pinned Commonwealth sources. Local-label matches
 remain candidates. They do not establish that a citation points to the
 correct instrument or subdivision. The US project's published corpus
 counts are not Australian coverage figures.
+
+The [typed norm readings](NORM_READINGS.md) also adapt the upstream
+distinction between rule kinds and coverage, with explicit unread items.

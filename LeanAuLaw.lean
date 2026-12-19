@@ -236,6 +236,8 @@ import LeanAuLaw.Commonwealth.DisabilityFairWorkInteraction
 import LeanAuLaw.Commonwealth.PrivacyPrinciples
 import LeanAuLaw.Commonwealth.PrivacyFoiInteraction
 import LeanAuLaw.Commonwealth.RemunerationNoticeReview
+import LeanAuLaw.Commonwealth.EntryNoticeRecords
+import LeanAuLaw.Commonwealth.Generated.NormReadings
 
 import LeanAuLaw.Commonwealth.Constitution
 

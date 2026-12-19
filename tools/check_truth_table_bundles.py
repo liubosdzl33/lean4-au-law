@@ -20,37 +20,41 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+def bundle_entry(key, version, directory, source, verify_lean=False):
+    manifest_bytes = (directory / "manifest.json").read_bytes()
+    manifest = json.loads(manifest_bytes)
+    if manifest["schema"] != TRUTH_TABLE_SCHEMA or manifest["limit"] is not None:
+        raise ValueError("expected a full truth-table export")
+    count = verify_bundle(directory, source, verify_source=True, verify_lean=verify_lean)
+    provisions = load_provisions(source)
+    expected = [[s["id"] for s in make_segments(source, p, manifest["max_chars"])] for p in provisions]
+    expected_ids = {sid for ids in expected for sid in ids}
+    exported, assignments = set(), 0
+    for shard in manifest["shards"]:
+        for line in (directory / (shard["stem"] + ".jsonl")).read_text().splitlines():
+            record = json.loads(line)
+            exported.add(record["segment"]["id"])
+            assignments += 2 ** len(record["candidate"]["inputs"])
+    if len(exported) != count or not exported <= expected_ids:
+        raise ValueError("exported segment coverage differs")
+    full = sum(bool(ids) and set(ids) <= exported for ids in expected)
+    partial = sum(bool(set(ids) & exported) and not set(ids) <= exported for ids in expected)
+    return dict(source=key, version=version, source_sha256=source["sha256"],
+                bundle=str(directory.relative_to(ROOT)), manifest_sha256=digest(manifest_bytes),
+                expected_segments=len(expected_ids), exported_unreviewed=count,
+                failed_in_checkpoint=manifest["failed"], not_exported=len(expected_ids - exported),
+                extracted_provisions=len(expected), fully_exported_provisions=full,
+                partially_exported_provisions=partial,
+                provisions_without_export=len(expected) - full - partial,
+                truth_table_assignments=assignments)
+
+
 def build(verify_lean=False):
     entries = []
     for key, version in BUNDLES:
         directory = ROOT / "proposals" / f"{key}-{version}-truth-table"
         source = find_source(MANIFEST, key, version)
-        manifest_bytes = (directory / "manifest.json").read_bytes()
-        manifest = json.loads(manifest_bytes)
-        if manifest["schema"] != TRUTH_TABLE_SCHEMA or manifest["limit"] is not None:
-            raise ValueError("expected a full truth-table export")
-        count = verify_bundle(directory, source, verify_source=True, verify_lean=verify_lean)
-        provisions = load_provisions(source)
-        expected = [[s["id"] for s in make_segments(source, p, manifest["max_chars"])] for p in provisions]
-        expected_ids = {sid for ids in expected for sid in ids}
-        exported, assignments = set(), 0
-        for shard in manifest["shards"]:
-            for line in (directory / (shard["stem"] + ".jsonl")).read_text().splitlines():
-                record = json.loads(line)
-                exported.add(record["segment"]["id"])
-                assignments += 2 ** len(record["candidate"]["inputs"])
-        if len(exported) != count or not exported <= expected_ids:
-            raise ValueError("exported segment coverage differs")
-        full = sum(bool(ids) and set(ids) <= exported for ids in expected)
-        partial = sum(bool(set(ids) & exported) and not set(ids) <= exported for ids in expected)
-        entries.append(dict(source=key, version=version, source_sha256=source["sha256"],
-                            bundle=str(directory.relative_to(ROOT)), manifest_sha256=digest(manifest_bytes),
-                            expected_segments=len(expected_ids), exported_unreviewed=count,
-                            failed_in_checkpoint=manifest["failed"], not_exported=len(expected_ids - exported),
-                            extracted_provisions=len(expected), fully_exported_provisions=full,
-                            partially_exported_provisions=partial,
-                            provisions_without_export=len(expected) - full - partial,
-                            truth_table_assignments=assignments))
+        entries.append(bundle_entry(key, version, directory, source, verify_lean))
     return dict(bundles=entries, limits="Exports certify Boolean transcription only. Legal interpretation, omitted provisions and failed drafts require review.")
 
 

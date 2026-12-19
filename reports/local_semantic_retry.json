@@ -1,0 +1,31 @@
+{
+  "config": {
+    "version": 1,
+    "model": "qwen3:8b",
+    "per_source": 16,
+    "original_sha256": "ab2890efe289a9cc7293e831d29a473f8c1c366604725d56456513c60cd90fa2",
+    "prompt_sha256": "829ea55228dd4b0be8d2e9895246eaf09fbed21888a482482ce3b487092f877c",
+    "calibration_sha256": "507a996c09d84dab380857555f567e2118c76e183b8788980434c5453b8de277",
+    "selection_sha256": "4353fa5327f14b94df88093760628c0ca3e409b6fc138f31f52eb4172e0f299e"
+  },
+  "selected": 22,
+  "recorded": 22,
+  "failed": 0,
+  "verdicts": {
+    "supported_as_narrow": 13,
+    "missing_condition": 6,
+    "wrong_polarity": 0,
+    "unsupported_condition": 1,
+    "scope_unclear": 0,
+    "insufficient_context": 2,
+    "uncertain": 0
+  },
+  "usage": {
+    "attempts": 22,
+    "attempts_with_usage": 22,
+    "prompt_tokens": 20062,
+    "generated_tokens": 2832,
+    "model_elapsed_ms": 37597.2
+  },
+  "limits": "Retries cover failed quote-based reviews and selected calibration controls. Assessments remain unreviewed."
+}

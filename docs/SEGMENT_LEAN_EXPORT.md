@@ -96,3 +96,31 @@ They do not establish a conflict between the Acts.
 python3 -m tools.check_draft_signature_conflicts
 python3 -m tools.check_remuneration_notice_review --check --verify-lean
 ```
+
+## Additional campaign bundles
+
+The [additional index](../reports/additional_truth_table_index.json) covers
+Family Law, Migration, National Disability Insurance, Privacy and Social
+Security. The [registry](../data/additional_truth_table_sources.json) pins
+their source versions. Each bundle contains all successful drafts from a
+completed first-pass checkpoint. Failed segments remain outside the bundle.
+
+```sh
+python3 -m tools.export_campaign_batch export
+python3 -m tools.export_campaign_batch check --verify-lean
+```
+
+The export command preserves existing bundles and rejects a changed
+checkpoint. Use `check --verify-checkpoints` to compare against the original
+local checkpoints. After deliberately adding sources, use
+`check --write-index` to regenerate the index.
+
+The [combined signature report](../reports/all_draft_signature_conflicts.json)
+compares identically named gates across both indexes. It records witnesses
+for 79 differences among 1,041 cross-source pairs. Seventy-eight use the
+generic name `notice_given`, and one uses a remuneration name. Each requires
+interpretation of the legal context.
+
+```sh
+python3 -m tools.check_all_draft_signatures
+```

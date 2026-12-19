@@ -1,0 +1,50 @@
+{
+  "reference_sha256": "507a996c09d84dab380857555f567e2118c76e183b8788980434c5453b8de277",
+  "checkpoint_sha256": "ab2890efe289a9cc7293e831d29a473f8c1c366604725d56456513c60cd90fa2",
+  "retry_sha256": "bc6e38dcde5103fa8a0015d672182347913a0354105428e8b7bb78d8b4892ef2",
+  "cases": [
+    {
+      "source": "competition-consumer-act-2010",
+      "provision": "29F",
+      "segment": "68ba7f6e112d416170e3fc14c3b4df7ee6ad44a59d6b2df90e7b003ce89865ae",
+      "expected": "supported_as_narrow",
+      "verdicts": {
+        "original": "supported_as_narrow",
+        "retry": "supported_as_narrow"
+      },
+      "results": {
+        "original": "matched",
+        "retry": "matched"
+      }
+    },
+    {
+      "source": "fair-work-act-2009",
+      "provision": "688",
+      "segment": "bb4233104faf1573d9f5e6d8088b7af3cb5be09b835bf8a8a4a6a35c4e6c039d",
+      "expected": "flag",
+      "verdicts": {
+        "original": "supported_as_narrow",
+        "retry": "supported_as_narrow"
+      },
+      "results": {
+        "original": "missed",
+        "retry": "missed"
+      }
+    },
+    {
+      "source": "competition-consumer-act-2010",
+      "provision": "201",
+      "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+      "expected": "flag",
+      "verdicts": {
+        "original": null,
+        "retry": "supported_as_narrow"
+      },
+      "results": {
+        "original": "unassessed",
+        "retry": "missed"
+      }
+    }
+  ],
+  "limits": "Three selected interpretations provide a small calibration set. Flags may have unrelated reasons."
+}

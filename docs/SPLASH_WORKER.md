@@ -13,6 +13,14 @@ The primary workstation resolved `Jenkss-MacBook-Pro.local` to
 the connection. The model ID, authenticated inference and idle detection
 remain unverified. The local worker inventory includes a discovery record
 at `~/.config/lean-au-law/workers/jenks-m3max.json`. The address may change.
+The [December 20 probe](../reports/splash_worker_probe_20261220.json)
+confirmed the authentication challenge. The reported 82 tokens per second
+and two simultaneous requests have not been reproduced from this workstation.
+
+Splash documents prefix caching and automatic batching of concurrent requests.
+Its [model list](https://github.com/incoai/splash#models) includes
+Qwen3.8-Flash-Next. The project benchmark measures actual source prompts and
+records usage before a worker is assigned sustained work.
 
 ```sh
 python3 -m tools.list_compute_workers --check-idle

@@ -1,0 +1,56 @@
+{
+  "baseline_sha256": "69c7026f38d5e46566a513eae682995f55905f2ab6ff20545790b2298a688bfc",
+  "current_sha256": "097f2f99c793b66d346e5ff95adcbb26683c7e2beeac09822d0af2ec335e5cdb",
+  "scope": "Pinned Commonwealth segment campaign only, not all Australian law.",
+  "observed_at_utc": "2026-12-19T14:33:03.212342+00:00",
+  "baseline_utc": "2026-12-18T17:52:32.690313+00:00",
+  "sources": 46,
+  "expected_segments": 43893,
+  "unreviewed": 35197,
+  "failed": 3996,
+  "pending": 4700,
+  "observed_hours": 20.675145008055555,
+  "baseline_cohort_sources": 40,
+  "added_sources": [
+    {
+      "source": "a-new-tax-system-family-assistance-act-1999",
+      "version": "C2026C00559"
+    },
+    {
+      "source": "a-new-tax-system-family-assistance-administration-act-1999",
+      "version": "C2026C00541"
+    },
+    {
+      "source": "australian-citizenship-act-2007",
+      "version": "C2026C00236"
+    },
+    {
+      "source": "copyright-act-1968",
+      "version": "C2026C00138"
+    },
+    {
+      "source": "disability-discrimination-act-1992",
+      "version": "C2026C00456"
+    },
+    {
+      "source": "health-insurance-act-1973",
+      "version": "C2026C00491"
+    }
+  ],
+  "net_new_successes": 6166,
+  "net_new_failures": 373,
+  "segments_per_hour": 316.27347703980996,
+  "first_pass_hours_remaining": 14.86055689522268,
+  "first_pass_finish_utc": "2026-12-20T05:24:41.217165+00:00",
+  "full_formalisation_eta": null,
+  "limits": [
+    "Projection assumes the observed net rate continues with uninterrupted service.",
+    "Failed segments, retries, legal review and formalization are not included in the finish estimate.",
+    "The queue is not an inventory of all Australian law. Counts are source segments, not verified rules.",
+    "Rates use only source versions present in the baseline. Added sources contribute to remaining work.",
+    "Retries can change net success and failure counts; rates are approximate.",
+    "No measured national semantic review or formalisation rate is available.",
+    "A first-pass finish includes failed attempts and unreviewed drafts.",
+    "Additional GPU throughput is excluded until measured on representative work."
+  ]
+}

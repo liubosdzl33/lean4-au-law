@@ -1,0 +1,12 @@
+{
+  "manifest": "data/manifest_reviewed_rules.json",
+  "model": "qwen3:8b",
+  "max_chars": 6000,
+  "sources": [
+    {"key": "family-law-act-1975", "version": "C2025C00341"},
+    {"key": "migration-act-1958", "version": "C2026C00522"},
+    {"key": "national-disability-insurance-scheme-act-2013", "version": "C2026C00517"},
+    {"key": "privacy-act-1988", "version": "C2026C00555"},
+    {"key": "social-security-act-1991", "version": "C2026C00519"}
+  ]
+}

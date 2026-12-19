@@ -1,0 +1,51 @@
+{
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision_sha256": "fbd094cb340833da87082c6b4ed72a49d7f79cd5ee0fca899fcf16a0efa2fcf9",
+  "model_sha256": "0e9956f734f437f42ecc97cfbeb53f7745c6e6f3c96c85cc9456f4e2832dc11c",
+  "segment": "21b5e7cd2a855fa2935b420d3187a4dd662f13b97cafe4d5bc36b190b081f3ff",
+  "assignments": 96,
+  "differences": 10,
+  "witnesses": [
+    {
+      "written": true,
+      "intention": false,
+      "reasons": false,
+      "occupier": true,
+      "all_affected": true,
+      "hours_before": 23,
+      "draft": true,
+      "section": false
+    },
+    {
+      "written": true,
+      "intention": false,
+      "reasons": false,
+      "occupier": true,
+      "all_affected": true,
+      "hours_before": 24,
+      "draft": true,
+      "section": false
+    },
+    {
+      "written": true,
+      "intention": false,
+      "reasons": false,
+      "occupier": true,
+      "all_affected": true,
+      "hours_before": 25,
+      "draft": true,
+      "section": false
+    },
+    {
+      "written": true,
+      "intention": false,
+      "reasons": true,
+      "occupier": true,
+      "all_affected": true,
+      "hours_before": 23,
+      "draft": true,
+      "section": false
+    }
+  ],
+  "limits": "The draft input is interpreted as written delivery to all recipients. The full restriction also requires content and timing."
+}

@@ -1,0 +1,46 @@
+{
+  "spec_sha256": "1cdf67d60b4a787c8901cdc266aad5707a749a4e2e47009b496ccdb44a4fabbf",
+  "readings": [
+    {
+      "source": "competition-consumer-act-2010",
+      "version": "C2026C00486",
+      "provision": "29F",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_sha256": "2058b29295508eeb934dad9b36328bebffbbc277bae7dd33bb5414ea7de3c891",
+      "modeled": 3,
+      "components": 0,
+      "unread": 0
+    },
+    {
+      "source": "fair-work-act-2009",
+      "version": "C2026C00355",
+      "provision": "688",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_sha256": "39dccf38e5764eeb1ee2e9113d376c286c0a4a404a088faf8077b32ec58d59c0",
+      "modeled": 3,
+      "components": 0,
+      "unread": 0
+    },
+    {
+      "source": "competition-consumer-act-2010",
+      "version": "C2026C00486",
+      "provision": "201",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_sha256": "240bc91ad519cd36fd278ebf4af2619154ee78b430f8675ccb305dbd8b133c97",
+      "modeled": 3,
+      "components": 4,
+      "unread": 4
+    },
+    {
+      "source": "fair-work-act-2009",
+      "version": "C2026C00355",
+      "provision": "495",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_sha256": "fbd094cb340833da87082c6b4ed72a49d7f79cd5ee0fca899fcf16a0efa2fcf9",
+      "modeled": 2,
+      "components": 4,
+      "unread": 0
+    }
+  ],
+  "limits": "Checks bind quotes and declared subdivision inventories. Legal interpretations and external citations remain reviewable."
+}

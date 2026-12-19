@@ -1,0 +1,1995 @@
+{
+  "indexes": [
+    {
+      "path": "reports/truth_table_bundle_index.json",
+      "sha256": "9841c76cd435ec9925a8be92bb89a406e9015483f1c8fdc8bf859cac8c1efd0c"
+    },
+    {
+      "path": "reports/additional_truth_table_index.json",
+      "sha256": "eacd4615ab47f82558d37d9445731e25981c14359fd25972d3f20e1be417b514"
+    }
+  ],
+  "source_versions": 8,
+  "signatures": 7644,
+  "cross_source_pairs": 1041,
+  "equivalent_pairs": 962,
+  "differing_pairs": 79,
+  "differences": [
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "44FA",
+        "segment": "e11b26e5fb09824a4e63958bb8830d78e25a4d841dc61b3d1c70dc13e524a113"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "44LC",
+        "segment": "dc4d704fe0ddcaa5778454fa2f034e9e580899e4b9b4aed68b7280f19f0f9c8f"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "44MA",
+        "segment": "34af11718eb3417396b0b220401d7b6a584e18657a54bb1bc5ede50a522a5006"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "44NBB",
+        "segment": "69306ef7b127009a04c4377ee397066967b97ce10cbf26568bca70ba11977716"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "44PAA",
+        "segment": "d835e342622b3275cbbc4b9c8701a7ddaff9fbbde9911f50bfbb5eecf67d1e0c"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "45AL",
+        "segment": "48f8201119473f8751595dc7989cbf190dbbf0738abc456ad7ffcc58451f15f5"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "48",
+        "segment": "a886e2143816ecd68f335811edb42ddd75814e0006449c43528bc6dd48f26d69"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "51ADE",
+        "segment": "a56dfc775726b01c498600dbdd649123d0451f3587b17d28ed218ccc01594b02"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "52S",
+        "segment": "e9083571e0923edef9ed0ebab50bd23ffb29c1e813cee411236556e41c3aa68f"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "52ZR",
+        "segment": "fa378e2e78dc5172ed3c02ac888736aa3e85a7313ab3a22ead5e1e0e141ec575"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "53ZU",
+        "segment": "9dc09370d12f783671013caac3bf1cbde390693a15a634fc44351a29ef539ba5"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "53ZV",
+        "segment": "fdc87121fadc8a209ac43e28b2b1335a0ce3aeaf55d94f89f7895ea0ad07c556"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "60FA",
+        "segment": "98caa1bef527c27b80087cf2c4075dbfa7651dab2b32405f908772e20622fe7f"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "93AB",
+        "segment": "c015972024769799635e0d9407593c65bfdf87d7b92f7673c6bfc0f3d0b19511"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "95ZB",
+        "segment": "9d445d0d74cdcdc3cc7e6bd0f4dc3b5d07048ace54760c75b8fc0a96ea0b8152"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "151AM",
+        "segment": "47a36fb82f6c827aa9143d46e890c049ef3caa15afe400afd68848f02e8f5365"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "151AV",
+        "segment": "64854b450a9333ffcb301527090f77f8124bca5fb761ce6ee3c93a6460ecc7a4"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "153U",
+        "segment": "9c9f5207c796670e821fcf900ece10626d71af3d6e84cccbe5d648a14000da49"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "154ZJ",
+        "segment": "8a23c4dc363c4b04ecf0d245ad0c6c9abf32a1fd3b6be4feb8ee70b5fa564716"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "48",
+        "segment": "5045b5067b65373e734f99be7d3d9fb20922bce21109c4f94386c55a5bb8ba28"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "132A",
+        "segment": "0ad4347b70f4368f45b9a562fdfa41b9de923f4ceb3ca5962a6920bc953ae779"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "criminal-code-act-1995",
+        "version": "C2026C00550",
+        "provision": "105.10A",
+        "segment": "3d08b4c24b5505c4ea668fa8d33737f8eb7bce0d0388559858a51ce285c908ce"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "criminal-code-act-1995",
+        "version": "C2026C00550",
+        "provision": "105.29",
+        "segment": "19e5249b369b577bc97e80efb1b34f2eb39e522bda2dcd84c031c5a6badf5a2e"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "74",
+        "segment": "5823ffca995510e59c21a6f49d9d193b0229c647579e4c300ff4e7c8b4ae2dec"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "117",
+        "segment": "411aa36003d35405d0445ce5af0ca12172338635525749d0a5d7cd828ddbe460"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "178B",
+        "segment": "1ec701b353eca9de1af51aaffb2235cb0766d0f2a049e1b2fbd6aa72d75b75db"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "183",
+        "segment": "cde7d397e504185b07bf4a68a5e35e928df190decbefa75817e9531d7cc4b7af"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "440",
+        "segment": "977432d9b5bcbe29598a0dbffebbc576924928db72895b69589abc61d8cc2cd0"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "483C",
+        "segment": "a89e8fc98ae4a85d0c5b7ff8af27cd8e96d6a3d72d09d6bc705cf5f4553af315"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "495",
+        "segment": "21b5e7cd2a855fa2935b420d3187a4dd662f13b97cafe4d5bc36b190b081f3ff"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "67ZBB",
+        "segment": "08cdd6eaf94890094f7649ee493d7e833672d1762aa9addaf28a265504e5deea"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "49",
+        "segment": "dba7cbbe7adc9d06fe9a00a0b6fb57fe451ab27bac5cd8447a16ac4cb6753721"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "112",
+        "segment": "23998353b14bd41f24a285065ad084931ccf1b4382e6172c6d067f9ad4c57b15"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "135",
+        "segment": "a68f25039fd071726183707bfc78defbb112ea7637f9f70d6c99e7ac58257869"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "137",
+        "segment": "044230c05c479483501d01538576dd53e15903992a62db2069ef0912660b4a4a"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "137M",
+        "segment": "3f1044ccdef185b9df4793296dcfdabfc2fd099ec17cd78d857459e4f40336af"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "137S",
+        "segment": "916d470bac9ad678de575a95ff79ca18ea116eaff26ed120abe35ab9e8af6e61"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "301",
+        "segment": "d5564355c667eaac3bf497ec90b33b9fdae7dcb9a4b97aad7fc2b9e138752aed"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "305",
+        "segment": "57eb64ed70903633eaea31b9be522bf7cb6b0cce6d7bfda377f2bb88fc92866f"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "311B",
+        "segment": "e6304ca3e76d8c4d7a574b63780bbc3fc136f676efabb9cc709f0128268c7542"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "311EA",
+        "segment": "b2c3cadd39baaefe546e6f19762c953d34b08d01f12b4f17ffc8f1d40bd18498"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "494D",
+        "segment": "9d9404e22d4f9328c2d5a27ffc00a6102d1dec2212a9099f2d5b3a55981d3ccf"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "30",
+        "segment": "ad3098e4defe69a673cde54285e9460126b3a24ef89e96d63b85ea6239b44b37"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "32B",
+        "segment": "22deb19e480ec72875c52e91561bb9873a8cefc87767a8e8501c0d4209705206"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "82",
+        "segment": "8d05e8fa54d287866475ce0810a3cc6096a43d235365b46fcef24210a82cf366"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "84",
+        "segment": "0365c77e7c669d779cc646077ec3ba24cfb36525e3b087bf34239c05190f1d57"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "100",
+        "segment": "6c1a8eae403a3dea794e8a9d1715e43068c6428c0513c1e8929ad82ef02c5a88"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "188",
+        "segment": "50213a9f03874367956f5b2df6fec9bc76d9eee4d996b6941212488e75bfc9e5"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "209B",
+        "segment": "d74215f593e5c437110bd81bcec8642920e0945d96f5357bacc118e776afc26a"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "201",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8"
+      },
+      "right": {
+        "source": "social-security-act-1991",
+        "version": "C2026C00519",
+        "provision": "1183",
+        "segment": "3fb276eb06198042c1e6ea26f691ecd074c57e4ccffc80dd005ecdebc15f76eb"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "criminal-code-act-1995",
+        "version": "C2026C00550",
+        "provision": "105.10A",
+        "segment": "3d08b4c24b5505c4ea668fa8d33737f8eb7bce0d0388559858a51ce285c908ce"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "criminal-code-act-1995",
+        "version": "C2026C00550",
+        "provision": "105.29",
+        "segment": "19e5249b369b577bc97e80efb1b34f2eb39e522bda2dcd84c031c5a6badf5a2e"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "74",
+        "segment": "5823ffca995510e59c21a6f49d9d193b0229c647579e4c300ff4e7c8b4ae2dec"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "117",
+        "segment": "411aa36003d35405d0445ce5af0ca12172338635525749d0a5d7cd828ddbe460"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "178B",
+        "segment": "1ec701b353eca9de1af51aaffb2235cb0766d0f2a049e1b2fbd6aa72d75b75db"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "183",
+        "segment": "cde7d397e504185b07bf4a68a5e35e928df190decbefa75817e9531d7cc4b7af"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "440",
+        "segment": "977432d9b5bcbe29598a0dbffebbc576924928db72895b69589abc61d8cc2cd0"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "483C",
+        "segment": "a89e8fc98ae4a85d0c5b7ff8af27cd8e96d6a3d72d09d6bc705cf5f4553af315"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "495",
+        "segment": "21b5e7cd2a855fa2935b420d3187a4dd662f13b97cafe4d5bc36b190b081f3ff"
+      },
+      "right": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": false,
+        "right": true
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "49",
+        "segment": "dba7cbbe7adc9d06fe9a00a0b6fb57fe451ab27bac5cd8447a16ac4cb6753721"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "112",
+        "segment": "23998353b14bd41f24a285065ad084931ccf1b4382e6172c6d067f9ad4c57b15"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "135",
+        "segment": "a68f25039fd071726183707bfc78defbb112ea7637f9f70d6c99e7ac58257869"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "137",
+        "segment": "044230c05c479483501d01538576dd53e15903992a62db2069ef0912660b4a4a"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "137M",
+        "segment": "3f1044ccdef185b9df4793296dcfdabfc2fd099ec17cd78d857459e4f40336af"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "137S",
+        "segment": "916d470bac9ad678de575a95ff79ca18ea116eaff26ed120abe35ab9e8af6e61"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "301",
+        "segment": "d5564355c667eaac3bf497ec90b33b9fdae7dcb9a4b97aad7fc2b9e138752aed"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "305",
+        "segment": "57eb64ed70903633eaea31b9be522bf7cb6b0cce6d7bfda377f2bb88fc92866f"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "311B",
+        "segment": "e6304ca3e76d8c4d7a574b63780bbc3fc136f676efabb9cc709f0128268c7542"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "311EA",
+        "segment": "b2c3cadd39baaefe546e6f19762c953d34b08d01f12b4f17ffc8f1d40bd18498"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "migration-act-1958",
+        "version": "C2026C00522",
+        "provision": "494D",
+        "segment": "9d9404e22d4f9328c2d5a27ffc00a6102d1dec2212a9099f2d5b3a55981d3ccf"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "30",
+        "segment": "ad3098e4defe69a673cde54285e9460126b3a24ef89e96d63b85ea6239b44b37"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "32B",
+        "segment": "22deb19e480ec72875c52e91561bb9873a8cefc87767a8e8501c0d4209705206"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "82",
+        "segment": "8d05e8fa54d287866475ce0810a3cc6096a43d235365b46fcef24210a82cf366"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "84",
+        "segment": "0365c77e7c669d779cc646077ec3ba24cfb36525e3b087bf34239c05190f1d57"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "100",
+        "segment": "6c1a8eae403a3dea794e8a9d1715e43068c6428c0513c1e8929ad82ef02c5a88"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "188",
+        "segment": "50213a9f03874367956f5b2df6fec9bc76d9eee4d996b6941212488e75bfc9e5"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "provision": "209B",
+        "segment": "d74215f593e5c437110bd81bcec8642920e0945d96f5357bacc118e776afc26a"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "family-law-act-1975",
+        "version": "C2025C00341",
+        "provision": "4",
+        "segment": "9d92b8771ace162d876af64569d1aeb77ae669d7903fad654d4cbdcb157082f6"
+      },
+      "right": {
+        "source": "social-security-act-1991",
+        "version": "C2026C00519",
+        "provision": "1183",
+        "segment": "3fb276eb06198042c1e6ea26f691ecd074c57e4ccffc80dd005ecdebc15f76eb"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "remuneration_determined_by_tribunal",
+      "inputs": [
+        "remuneration_determination_in_operation"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "provision": "29F",
+        "segment": "68ba7f6e112d416170e3fc14c3b4df7ee6ad44a59d6b2df90e7b003ce89865ae"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "provision": "688",
+        "segment": "bb4233104faf1573d9f5e6d8088b7af3cb5be09b835bf8a8a4a6a35c4e6c039d"
+      },
+      "witness": {
+        "findings": {
+          "remuneration_determination_in_operation": false
+        },
+        "left": false,
+        "right": true
+      }
+    }
+  ],
+  "limits": "Exact names and input names only. Different scopes or draft meanings may explain differences."
+}

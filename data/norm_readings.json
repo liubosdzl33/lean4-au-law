@@ -1,0 +1,350 @@
+{
+  "manifest": "data/manifest_reviewed_rules.json",
+  "readings": [
+    {
+      "source": "competition-consumer-act-2010",
+      "version": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision": "29F",
+      "provision_key": "v3:c708f1b5ef06abebaa5fd32b305c9993e8e07438694d881f0a82bb894ee8ce4b",
+      "provision_sha256": "2058b29295508eeb934dad9b36328bebffbbc277bae7dd33bb5414ea7de3c891",
+      "worded": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "items": [
+        {
+          "subdivision": "(1)",
+          "state": "modeled",
+          "quote": "A Councillor is to be paid the remuneration that is determined by the Remuneration Tribunal. If no determination of the Remuneration Tribunal is in operation, the Councillor is to be paid the remuneration that is prescribed.",
+          "kind": "duty",
+          "actor": "payer",
+          "action": "pay Councillor remuneration",
+          "conditions": [
+            "Use Tribunal determination when in operation",
+            "Otherwise use prescribed remuneration"
+          ],
+          "exceptions": [],
+          "timing": "",
+          "scope": "Councillor",
+          "citations": [
+            "Remuneration Tribunal Act 1973"
+          ],
+          "local_refs": [
+            "(3)"
+          ]
+        },
+        {
+          "subdivision": "(2)",
+          "state": "modeled",
+          "quote": "A Councillor is to be paid such allowances as are prescribed.",
+          "kind": "duty",
+          "actor": "payer",
+          "action": "pay prescribed allowances",
+          "conditions": [],
+          "exceptions": [],
+          "timing": "",
+          "scope": "Councillor",
+          "citations": [],
+          "local_refs": []
+        },
+        {
+          "subdivision": "(3)",
+          "state": "modeled",
+          "quote": "This section has effect subject to the Remuneration Tribunal Act 1973 .",
+          "kind": "effect",
+          "actor": "section 29F",
+          "action": "operate subject to the Remuneration Tribunal Act",
+          "conditions": [],
+          "exceptions": [],
+          "timing": "",
+          "scope": "",
+          "citations": [
+            "Remuneration Tribunal Act 1973"
+          ],
+          "local_refs": []
+        }
+      ]
+    },
+    {
+      "source": "fair-work-act-2009",
+      "version": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision": "688",
+      "provision_key": "v3:790865b9a7579095ca9a338ddcb67b4fe5bb6da8226b069417184fa12004ee45",
+      "provision_sha256": "39dccf38e5764eeb1ee2e9113d376c286c0a4a404a088faf8077b32ec58d59c0",
+      "worded": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "items": [
+        {
+          "subdivision": "(1)",
+          "state": "modeled",
+          "quote": "The Fair Work Ombudsman is to be paid the remuneration that is determined by the Remuneration Tribunal. If no determination of that remuneration by the Tribunal is in operation, the Fair Work Ombudsman is to be paid the remuneration that is prescribed by the regulations.",
+          "kind": "duty",
+          "actor": "payer",
+          "action": "pay Ombudsman remuneration",
+          "conditions": [
+            "Use Tribunal determination when in operation",
+            "Otherwise use remuneration prescribed by regulations"
+          ],
+          "exceptions": [],
+          "timing": "",
+          "scope": "Fair Work Ombudsman",
+          "citations": [],
+          "local_refs": [
+            "(3)"
+          ]
+        },
+        {
+          "subdivision": "(2)",
+          "state": "modeled",
+          "quote": "The Fair Work Ombudsman is to be paid the allowances that are prescribed by the regulations.",
+          "kind": "duty",
+          "actor": "payer",
+          "action": "pay prescribed allowances",
+          "conditions": [],
+          "exceptions": [],
+          "timing": "",
+          "scope": "Fair Work Ombudsman",
+          "citations": [],
+          "local_refs": []
+        },
+        {
+          "subdivision": "(3)",
+          "state": "modeled",
+          "quote": "This section has effect subject to the Remuneration Tribunal Act 1973 .",
+          "kind": "effect",
+          "actor": "section 688",
+          "action": "operate subject to the Remuneration Tribunal Act",
+          "conditions": [],
+          "exceptions": [],
+          "timing": "",
+          "scope": "",
+          "citations": [
+            "Remuneration Tribunal Act 1973"
+          ],
+          "local_refs": []
+        }
+      ]
+    },
+    {
+      "source": "competition-consumer-act-2010",
+      "version": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision": "201",
+      "provision_key": "v3:375f4ddf6d32c9bfefb6f0382d1a6e7ff0941a4bb62b98bd31fd6b3b32e87b3f",
+      "provision_sha256": "240bc91ad519cd36fd278ebf4af2619154ee78b430f8675ccb305dbd8b133c97",
+      "worded": [
+        "(1)",
+        "(1)(a)",
+        "(1)(b)",
+        "(1) penalty (a)",
+        "(1) penalty (b)",
+        "(2)",
+        "(2)(a)",
+        "(2)(b)",
+        "(2) penalty (a)",
+        "(2) penalty (b)",
+        "(3)"
+      ],
+      "items": [
+        {
+          "subdivision": "(1)",
+          "state": "modeled",
+          "quote": "(1) A person commits an offence if:",
+          "kind": "penalty",
+          "actor": "person",
+          "action": "commit offence for failure to notify",
+          "conditions": [
+            "Required by section 128(2) to notify the Commonwealth Minister",
+            "Refuses or fails to give notice as required"
+          ],
+          "exceptions": [],
+          "timing": "",
+          "scope": "",
+          "citations": [
+            "section 128(2)"
+          ],
+          "local_refs": [
+            "(1)(a)",
+            "(1)(b)",
+            "(3)"
+          ]
+        },
+        {
+          "subdivision": "(1)(a)",
+          "state": "component",
+          "quote": "the person is required by section 128(2) to give a notice to the Commonwealth Minister; and",
+          "parent": "(1)"
+        },
+        {
+          "subdivision": "(1)(b)",
+          "state": "component",
+          "quote": "the person refuses or fails to give the notice as required by that section.",
+          "parent": "(1)"
+        },
+        {
+          "subdivision": "(1) penalty (a)",
+          "state": "unread",
+          "quote": "if the person is a body corporate—$16,650; or"
+        },
+        {
+          "subdivision": "(1) penalty (b)",
+          "state": "unread",
+          "quote": "if the person is not a body corporate—$3,330."
+        },
+        {
+          "subdivision": "(2)",
+          "state": "modeled",
+          "quote": "(2) A person commits an offence if:",
+          "kind": "penalty",
+          "actor": "person",
+          "action": "commit offence for failure to give a copy",
+          "conditions": [
+            "Required by section 128(6) to give a copy to the Commonwealth Minister",
+            "Refuses or fails to give the copy as required"
+          ],
+          "exceptions": [],
+          "timing": "",
+          "scope": "",
+          "citations": [
+            "section 128(6)"
+          ],
+          "local_refs": [
+            "(2)(a)",
+            "(2)(b)",
+            "(3)"
+          ]
+        },
+        {
+          "subdivision": "(2)(a)",
+          "state": "component",
+          "quote": "the person is required by section 128(6) to give a copy of a notice to the Commonwealth Minister; and",
+          "parent": "(2)"
+        },
+        {
+          "subdivision": "(2)(b)",
+          "state": "component",
+          "quote": "the person refuses or fails to give the copy as required by that section.",
+          "parent": "(2)"
+        },
+        {
+          "subdivision": "(2) penalty (a)",
+          "state": "unread",
+          "quote": "if the person is a body corporate—$16,650; or"
+        },
+        {
+          "subdivision": "(2) penalty (b)",
+          "state": "unread",
+          "quote": "if the person is not a body corporate—$3,330."
+        },
+        {
+          "subdivision": "(3)",
+          "state": "modeled",
+          "quote": "Subsections (1) and (2) are offences of strict liability.",
+          "kind": "effect",
+          "actor": "offences under subsections (1) and (2)",
+          "action": "have strict liability",
+          "conditions": [],
+          "exceptions": [],
+          "timing": "",
+          "scope": "",
+          "citations": [],
+          "local_refs": [
+            "(1)",
+            "(2)"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "fair-work-act-2009",
+      "version": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision": "495",
+      "provision_key": "v3:7190a7fcc8e63c8f314be3276a284910d1b52431d7654a7ef4471ec0c8bfe0ad",
+      "provision_sha256": "fbd094cb340833da87082c6b4ed72a49d7f79cd5ee0fca899fcf16a0efa2fcf9",
+      "worded": [
+        "(1)",
+        "(1)(a)",
+        "(1)(b)",
+        "(2)",
+        "(2)(a)",
+        "(2)(b)"
+      ],
+      "items": [
+        {
+          "subdivision": "(1)",
+          "state": "modeled",
+          "quote": "(1) A permit holder must not exercise a State or Territory OHS right to inspect or otherwise access an employee record of an employee, unless:",
+          "kind": "prohibition",
+          "actor": "permit holder",
+          "action": "exercise the specified right",
+          "conditions": [
+            "Written notice to occupier and any affected employer",
+            "Notice states intention and reasons",
+            "Notice given at least 24 hours before exercise"
+          ],
+          "exceptions": [
+            "Notice conditions satisfied"
+          ],
+          "timing": "",
+          "scope": "State or Territory OHS right to inspect or access an employee record",
+          "citations": [],
+          "local_refs": [
+            "(1)(a)",
+            "(1)(b)",
+            "(2)(b)"
+          ]
+        },
+        {
+          "subdivision": "(1)(a)",
+          "state": "component",
+          "quote": "he or she has given the occupier of the premises, and any affected employer, a written notice setting out his or her intention to exercise the right, and reasons for doing so; and",
+          "parent": "(1)"
+        },
+        {
+          "subdivision": "(1)(b)",
+          "state": "component",
+          "quote": "the notice is given at least 24 hours before exercising the right.",
+          "parent": "(1)"
+        },
+        {
+          "subdivision": "(2)",
+          "state": "modeled",
+          "quote": "(2) A person is an affected employer :",
+          "kind": "definition",
+          "actor": "person",
+          "action": "be an affected employer",
+          "conditions": [
+            "Apply the definition for the relevant kind of right"
+          ],
+          "exceptions": [],
+          "timing": "",
+          "scope": "",
+          "citations": [],
+          "local_refs": [
+            "(2)(a)",
+            "(2)(b)"
+          ]
+        },
+        {
+          "subdivision": "(2)(a)",
+          "state": "component",
+          "quote": "in relation to an entry onto premises in accordance with this Division—if one or more of the person’s employees perform work on the premises; and",
+          "parent": "(2)"
+        },
+        {
+          "subdivision": "(2)(b)",
+          "state": "component",
+          "quote": "in relation to a right to inspect or otherwise access an employee record in accordance with this Division—if the person employs the employee to whom the record relates.",
+          "parent": "(2)"
+        }
+      ]
+    }
+  ]
+}

@@ -28,6 +28,7 @@ jobs:
           python3 -m tools.cache_pinned_sources --key fair-work-act-2009
           python3 -m tools.cache_pinned_sources --key freedom-of-information-act-1982
           python3 -m tools.cache_pinned_sources --key criminal-code-act-1995
+          python3 -m tools.cache_pinned_sources --key family-law-act-1975 --key migration-act-1958 --key national-disability-insurance-scheme-act-2013 --key social-security-act-1991
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/copyright-act-1968-C2026C00138.json --key copyright-act-1968
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json --key disability-discrimination-act-1992
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/privacy-act-1988-C2026C00555.json --key privacy-act-1988
@@ -1003,6 +1004,13 @@ jobs:
           python3 -m tools.check_truth_table_bundles --verify-lean
           python3 -m tools.check_draft_signature_conflicts
           python3 -m tools.check_remuneration_notice_review --check --verify-lean
+          python3 -m tools.check_entry_notice_records --check --verify-lean
+          python3 -m tools.export_campaign_batch check --verify-lean
+          python3 -m tools.check_all_draft_signatures
+          python3 -m tools.review_draft_semantics check
+          python3 -m tools.retry_semantic_review check
+          python3 -m tools.check_semantic_review_calibration
+          python3 -m tools.generate_norm_readings --check
       - name: Check Fair Work guaranteed earnings
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/fw_guarantee_*.json

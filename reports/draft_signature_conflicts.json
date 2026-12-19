@@ -1,0 +1,260 @@
+{
+  "bundle_index_sha256": "9841c76cd435ec9925a8be92bb89a406e9015483f1c8fdc8bf859cac8c1efd0c",
+  "signatures": 4319,
+  "cross_source_pairs": 227,
+  "equivalent_pairs": 217,
+  "differing_pairs": 10,
+  "differences": [
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+        "provision": "201"
+      },
+      "right": {
+        "source": "criminal-code-act-1995",
+        "version": "C2026C00550",
+        "segment": "3d08b4c24b5505c4ea668fa8d33737f8eb7bce0d0388559858a51ce285c908ce",
+        "provision": "105.10A"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+        "provision": "201"
+      },
+      "right": {
+        "source": "criminal-code-act-1995",
+        "version": "C2026C00550",
+        "segment": "19e5249b369b577bc97e80efb1b34f2eb39e522bda2dcd84c031c5a6badf5a2e",
+        "provision": "105.29"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+        "provision": "201"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "segment": "5823ffca995510e59c21a6f49d9d193b0229c647579e4c300ff4e7c8b4ae2dec",
+        "provision": "74"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+        "provision": "201"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "segment": "411aa36003d35405d0445ce5af0ca12172338635525749d0a5d7cd828ddbe460",
+        "provision": "117"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+        "provision": "201"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "segment": "1ec701b353eca9de1af51aaffb2235cb0766d0f2a049e1b2fbd6aa72d75b75db",
+        "provision": "178B"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+        "provision": "201"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "segment": "cde7d397e504185b07bf4a68a5e35e928df190decbefa75817e9531d7cc4b7af",
+        "provision": "183"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+        "provision": "201"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "segment": "977432d9b5bcbe29598a0dbffebbc576924928db72895b69589abc61d8cc2cd0",
+        "provision": "440"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+        "provision": "201"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "segment": "a89e8fc98ae4a85d0c5b7ff8af27cd8e96d6a3d72d09d6bc705cf5f4553af315",
+        "provision": "483C"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "notice_given",
+      "inputs": [
+        "notice_given"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+        "provision": "201"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "segment": "21b5e7cd2a855fa2935b420d3187a4dd662f13b97cafe4d5bc36b190b081f3ff",
+        "provision": "495"
+      },
+      "witness": {
+        "findings": {
+          "notice_given": false
+        },
+        "left": true,
+        "right": false
+      }
+    },
+    {
+      "name": "remuneration_determined_by_tribunal",
+      "inputs": [
+        "remuneration_determination_in_operation"
+      ],
+      "left": {
+        "source": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "segment": "68ba7f6e112d416170e3fc14c3b4df7ee6ad44a59d6b2df90e7b003ce89865ae",
+        "provision": "29F"
+      },
+      "right": {
+        "source": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "segment": "bb4233104faf1573d9f5e6d8088b7af3cb5be09b835bf8a8a4a6a35c4e6c039d",
+        "provision": "688"
+      },
+      "witness": {
+        "findings": {
+          "remuneration_determination_in_operation": false
+        },
+        "left": false,
+        "right": true
+      }
+    }
+  ],
+  "limits": "Exact name and input matches only. Differences are review leads. Legal scope and effects are unverified."
+}

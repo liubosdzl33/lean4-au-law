@@ -1,0 +1,61 @@
+{
+  "model_sha256": "c61c92a9121f8a3fde22001a783fc5906ef3c2ec509d78e6a2e7f740e00b5492",
+  "cases": [
+    {
+      "source": "competition-consumer-act-2010",
+      "version": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision": "29F",
+      "provision_sha256": "2058b29295508eeb934dad9b36328bebffbbc277bae7dd33bb5414ea7de3c891",
+      "segment": "68ba7f6e112d416170e3fc14c3b4df7ee6ad44a59d6b2df90e7b003ce89865ae",
+      "candidate_name": "remuneration_determined_by_tribunal",
+      "named_meaning_differences": [],
+      "interpretation": "Section 29F(1) uses prescribed remuneration when no determination is in operation."
+    },
+    {
+      "source": "fair-work-act-2009",
+      "version": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision": "688",
+      "provision_sha256": "39dccf38e5764eeb1ee2e9113d376c286c0a4a404a088faf8077b32ec58d59c0",
+      "segment": "bb4233104faf1573d9f5e6d8088b7af3cb5be09b835bf8a8a4a6a35c4e6c039d",
+      "candidate_name": "remuneration_determined_by_tribunal",
+      "named_meaning_differences": [
+        {
+          "input": false,
+          "draft": true,
+          "named_meaning": false
+        },
+        {
+          "input": true,
+          "draft": false,
+          "named_meaning": true
+        }
+      ],
+      "interpretation": "Section 688(1) has a prescribed fallback. The draft's positive name and formula disagree."
+    },
+    {
+      "source": "competition-consumer-act-2010",
+      "version": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision": "201",
+      "provision_sha256": "240bc91ad519cd36fd278ebf4af2619154ee78b430f8675ccb305dbd8b133c97",
+      "segment": "6cb0e11b6ce7cb29fcb9bb5edd355f690ac3812ee7544f96b48b08a1a8cddaa8",
+      "candidate_name": "notice_given",
+      "named_meaning_differences": [
+        {
+          "input": false,
+          "draft": true,
+          "named_meaning": false
+        },
+        {
+          "input": true,
+          "draft": false,
+          "named_meaning": true
+        }
+      ],
+      "interpretation": "Section 201 requires a section 128 duty and refusal or failure. The draft name describes giving, while its formula describes failure."
+    }
+  ],
+  "limits": "Selected interpretations of named gates. Other statutory conditions are supplied."
+}

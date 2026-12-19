@@ -51,3 +51,48 @@ coverage, and the failed segments remain unresolved.
 Review each proposal against the full provision, exceptions and cross-references.
 Record the interpretation in a separate reviewed specification before adding
 a rule to the ledger. A segment can split a legal condition or omit context.
+
+## Full successful-draft exports with truth tables
+
+The [bundle index](../reports/truth_table_bundle_index.json) covers the
+[Competition and Consumer Act](../proposals/competition-consumer-act-2010-C2026C00486-truth-table/manifest.json),
+[Criminal Code Act](../proposals/criminal-code-act-1995-C2026C00550-truth-table/manifest.json)
+and [Fair Work Act](../proposals/fair-work-act-2009-C2026C00355-truth-table/manifest.json).
+Each includes every successful draft in its checkpoint, with no sampling.
+The index reports missing segments and partially exported provisions.
+The drafts remain unreviewed.
+
+Schema 2 adds a Lean theorem comparing every Boolean assignment with the
+Python formula interpreter. This establishes agreement of the encoded
+truth tables. It does not establish that the draft captures the statute.
+Source hashes, exact text spans and generated Lean are checked separately.
+
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+python3 -m tools.check_truth_table_bundles --verify-lean
+```
+
+To export another checkpoint, add `--truth-table` to the export command
+above. Omit `--limit` to include every successful draft. Preserve the original
+checkpoint if independent verification of the export selection is needed.
+
+The three bundles contain 4,549 unreviewed drafts and 41,770 truth-table
+assignments. The [signature comparison](../reports/draft_signature_conflicts.json)
+found ten differing pairs among 227 cross-source pairs with identical names
+and input names. Names can refer to different legal circumstances.
+The [source review](../reports/remuneration_notice_review.json) examines selected notice and remuneration
+drafts and records corrected gates in the
+[Lean model](../LeanAuLaw/Commonwealth/RemunerationNoticeReview.lean).
+
+The notice drafts refer to different duties under different Acts. The
+Competition and Consumer Act section 201 draft also labels a failure as
+notice given and omits the requirement to give notice. The Fair Work Act
+section 688 draft uses the negative of its positive remuneration label.
+Both remuneration provisions provide a prescribed fallback when no Tribunal
+determination is in operation. These findings concern draft interpretations.
+They do not establish a conflict between the Acts.
+
+```sh
+python3 -m tools.check_draft_signature_conflicts
+python3 -m tools.check_remuneration_notice_review --check --verify-lean
+```

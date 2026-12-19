@@ -3,6 +3,7 @@
 import argparse
 from hashlib import sha256
 import json
+from itertools import product
 import os
 from pathlib import Path
 import re
@@ -13,11 +14,13 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.export_review_packets import read_drafts
+from tools.generate_reviewed_rules import evaluate_boolean_formula
 from tools.parse_commonwealth import validate_manifest
 from tools.plan_source_segments import TASK, VERSION, load_provisions, make_segments
 from tools.propose_boolean_rule import lean_candidate, validate_candidate
 
 SCHEMA = 1
+TRUTH_TABLE_SCHEMA = 2
 SOURCE_FIELDS = ("key", "title", "version_id", "url", "sha256", "format")
 SHARD_NAME = re.compile(r"shard_[0-9]{5}\.(jsonl|lean)\Z")
 
@@ -93,14 +96,35 @@ def validate_record(record, source, max_chars):
     return formula
 
 
-def render_shard(records, source, max_chars):
+def truth_table_certificate(candidate, formula):
+    """Check every Lean evaluation against the Python formula interpreter."""
+    inputs = candidate["inputs"]
+    calls, results = [], []
+    for values in product((False, True), repeat=len(inputs)):
+        literal = " ".join("true" if value else "false" for value in values)
+        calls.append(f"candidate_{candidate['name']} {literal}")
+        result = evaluate_boolean_formula(formula, dict(zip(inputs, values, strict=True)))
+        results.append("true" if result else "false")
+    return ("namespace LeanAuLawCandidate\n"
+            f"theorem candidate_{candidate['name']}_truth_table :\n"
+            f"    [{', '.join(calls)}] = [{', '.join(results)}] := by decide\n"
+            "end LeanAuLawCandidate\n")
+
+
+def render_shard(records, source, max_chars, schema=SCHEMA):
+    if schema not in (SCHEMA, TRUTH_TABLE_SCHEMA):
+        raise ValueError("unknown bundle schema")
     blocks = ["-- Unreviewed local proposals. Compilation checks encoded formulas only.\n"]
+    if schema == TRUTH_TABLE_SCHEMA:
+        blocks.append("set_option maxRecDepth 10000\nset_option maxHeartbeats 2000000\n")
     for record in records:
         formula = validate_record(record, source, max_chars)
         sid = record["segment"]["id"]
         candidate = record["candidate"]
         blocks.append(f"namespace Segment_{sid}\n")
         blocks.append(lean_candidate(candidate["name"], candidate["inputs"], formula))
+        if schema == TRUTH_TABLE_SCHEMA:
+            blocks.append(truth_table_certificate(candidate, formula))
         blocks.append(f"end Segment_{sid}\n")
     return "\n".join(blocks).encode()
 
@@ -132,7 +156,7 @@ def snapshot_checkpoint(checkpoint, destination=None):
     return checksum.hexdigest()
 
 
-def write_bundle(destination, source, checkpoint, model, max_chars, limit, shard_size):
+def write_bundle(destination, source, checkpoint, model, max_chars, limit, shard_size, schema=SCHEMA):
     if destination.exists():
         raise ValueError("output already exists; choose a new directory")
     # Copy once so a live append cannot change the data being validated.
@@ -158,11 +182,11 @@ def write_bundle(destination, source, checkpoint, model, max_chars, limit, shard
                 raise ValueError("too many shards")
             stem = f"shard_{number:05d}"
             data = b"".join(encoded(r) for r in chunk)
-            lean = render_shard(chunk, source, max_chars)
+            lean = render_shard(chunk, source, max_chars, schema)
             (bundle / (stem + ".jsonl")).write_bytes(data)
             (bundle / (stem + ".lean")).write_bytes(lean)
             shards.append(dict(stem=stem, records=len(chunk), data_sha256=digest(data), lean_sha256=digest(lean)))
-        manifest = dict(schema=SCHEMA, status="unreviewed", source=source_identity(source),
+        manifest = dict(schema=schema, status="unreviewed", source=source_identity(source),
                         extractor_version=5, segment_version=VERSION, max_chars=max_chars,
                         model=model, task=TASK, checkpoint_sha256=checkpoint_hash, limit=limit,
                         selection="source-order-even-spread-v1", shard_size=shard_size,
@@ -179,7 +203,7 @@ def verify_bundle(directory, source, *, verify_source=False, verify_lean=False, 
     manifest = json.loads(manifest_bytes)
     if manifest_bytes != encoded(manifest):
         raise ValueError("noncanonical manifest")
-    if (manifest["schema"] != SCHEMA or manifest["status"] != "unreviewed"
+    if (manifest["schema"] not in (SCHEMA, TRUTH_TABLE_SCHEMA) or manifest["status"] != "unreviewed"
             or manifest["source"] != source_identity(source) or manifest["extractor_version"] != 5
             or manifest["segment_version"] != VERSION or manifest["task"] != TASK
             or manifest["selection"] != "source-order-even-spread-v1"):
@@ -220,7 +244,7 @@ def verify_bundle(directory, source, *, verify_source=False, verify_lean=False, 
         rows = [json.loads(line) for line in data.splitlines()]
         if len(rows) != shard["records"] or data != b"".join(encoded(r) for r in rows):
             raise ValueError("noncanonical shard data")
-        if render_shard(rows, source, max_chars) != lean:
+        if render_shard(rows, source, max_chars, manifest["schema"]) != lean:
             raise ValueError("generated Lean differs")
         for row in rows:
             seg = row["segment"]
@@ -270,6 +294,8 @@ def main():
             p.add_argument("--max-chars", type=int, default=6000)
             p.add_argument("--limit", type=int, help="evenly spread sample; omit to export all successful drafts")
             p.add_argument("--shard-size", type=int, default=64)
+            p.add_argument("--truth-table", action="store_true",
+                           help="certify all Boolean assignments against the Python formula interpreter")
         else:
             p.add_argument("--verify-source", action="store_true")
             p.add_argument("--verify-lean", action="store_true")
@@ -280,7 +306,8 @@ def main():
         if (not 100 <= args.max_chars <= 12000 or not 1 <= args.shard_size <= 256
                 or (args.limit is not None and args.limit < 1)):
             parser.error("invalid export limits")
-        write_bundle(args.output, source, args.checkpoint, args.model, args.max_chars, args.limit, args.shard_size)
+        write_bundle(args.output, source, args.checkpoint, args.model, args.max_chars, args.limit, args.shard_size,
+                     TRUTH_TABLE_SCHEMA if args.truth_table else SCHEMA)
         print("Exported unreviewed proposals to", args.output)
     else:
         count = verify_bundle(args.output, source, verify_source=args.verify_source,

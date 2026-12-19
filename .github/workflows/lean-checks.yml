@@ -27,6 +27,7 @@ jobs:
           python3 -m tools.cache_pinned_sources --key acts-interpretation-act-1901
           python3 -m tools.cache_pinned_sources --key fair-work-act-2009
           python3 -m tools.cache_pinned_sources --key freedom-of-information-act-1982
+          python3 -m tools.cache_pinned_sources --key criminal-code-act-1995
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/copyright-act-1968-C2026C00138.json --key copyright-act-1968
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json --key disability-discrimination-act-1992
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/privacy-act-1988-C2026C00555.json --key privacy-act-1988
@@ -997,6 +998,11 @@ jobs:
           python3 -m tools.check_privacy_principles --check --verify-lean
           python3 -m tools.check_privacy_foi_interaction --check --verify-lean
           for candidate in reports/candidates/privacy_principles/*.lean; do lake env lean "$candidate"; done
+      - name: Check complete successful-draft truth tables
+        run: |
+          python3 -m tools.check_truth_table_bundles --verify-lean
+          python3 -m tools.check_draft_signature_conflicts
+          python3 -m tools.check_remuneration_notice_review --check --verify-lean
       - name: Check Fair Work guaranteed earnings
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/fw_guarantee_*.json

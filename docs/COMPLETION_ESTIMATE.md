@@ -1569,3 +1569,13 @@ finish around 16:17 AEDT on 20 December. The
 measures approximately 577 per hour and projects 09:28 AEDT. The shorter
 window is more sensitive to section mix. Both projections exclude retries,
 legal review, integration and future sources.
+
+## 20 December, 01:07 AEDT update
+
+The [checkpoint](../reports/segment_campaign_estimate_20261220_010700_aedt.json)
+records 35,091 unreviewed drafts, 3,979 failed segments and 4,823 pending
+segments across 43,893 segments in 46 pinned Commonwealth source versions.
+The [long-window comparison](../reports/completion_estimate_20261220_010700_aedt.json)
+measures approximately 320 segments per hour and projects a first-pass
+finish around 16:11 AEDT on 20 December. This excludes retries, legal review,
+integration and future sources.

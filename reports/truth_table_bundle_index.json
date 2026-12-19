@@ -1,0 +1,53 @@
+{
+  "bundles": [
+    {
+      "source": "competition-consumer-act-2010",
+      "version": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "bundle": "proposals/competition-consumer-act-2010-C2026C00486-truth-table",
+      "manifest_sha256": "0b46ac17cd6152f99c8da093345e385fbbd4d26cb4a688c7e5cdea09d9848768",
+      "expected_segments": 1955,
+      "exported_unreviewed": 1831,
+      "failed_in_checkpoint": 124,
+      "not_exported": 124,
+      "extracted_provisions": 1913,
+      "fully_exported_provisions": 1791,
+      "partially_exported_provisions": 14,
+      "provisions_without_export": 108,
+      "truth_table_assignments": 17168
+    },
+    {
+      "source": "criminal-code-act-1995",
+      "version": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "bundle": "proposals/criminal-code-act-1995-C2026C00550-truth-table",
+      "manifest_sha256": "30b66d33a46b4c9bf29a4dfca78ac6c0fd6cc8379a15379a0341e01d2b9e7baf",
+      "expected_segments": 1237,
+      "exported_unreviewed": 1130,
+      "failed_in_checkpoint": 107,
+      "not_exported": 107,
+      "extracted_provisions": 1222,
+      "fully_exported_provisions": 1117,
+      "partially_exported_provisions": 6,
+      "provisions_without_export": 99,
+      "truth_table_assignments": 10058
+    },
+    {
+      "source": "fair-work-act-2009",
+      "version": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "bundle": "proposals/fair-work-act-2009-C2026C00355-truth-table",
+      "manifest_sha256": "fb8cc018ba64b6af8ffe243fe4da9027cebd8dfd5d6d4114cf525fa7162e3955",
+      "expected_segments": 1718,
+      "exported_unreviewed": 1588,
+      "failed_in_checkpoint": 130,
+      "not_exported": 130,
+      "extracted_provisions": 1696,
+      "fully_exported_provisions": 1570,
+      "partially_exported_provisions": 5,
+      "provisions_without_export": 121,
+      "truth_table_assignments": 14544
+    }
+  ],
+  "limits": "Exports certify Boolean transcription only. Legal interpretation, omitted provisions and failed drafts require review."
+}

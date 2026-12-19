@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools.export_segment_lean import (digest, encoded, render_shard, snapshot_checkpoint,
+from tools.export_segment_lean import (TRUTH_TABLE_SCHEMA, digest, encoded, render_shard, snapshot_checkpoint,
                                        validate_record, verify_bundle, write_bundle)
 from tools.plan_source_segments import TASK, VERSION, make_segments
 from tools.propose_boolean_rule import lean_candidate, validate_candidate
@@ -67,6 +67,31 @@ class SegmentExportTests(unittest.TestCase):
         self.assertEqual(data, render_shard([self.record], self.source, 100))
         self.assertIn(("namespace Segment_" + self.segment["id"]).encode(), data)
         self.assertIn(b"Unreviewed local proposals", data)
+
+    def test_truth_table_schema_checks_all_assignments(self):
+        data = render_shard([self.record], self.source, 100, TRUTH_TABLE_SCHEMA)
+        self.assertIn(b"candidate_notice_route_truth_table", data)
+        self.assertIn(b"[candidate_notice_route false, candidate_notice_route true] = [false, true]", data)
+        self.assertNotIn(b"_truth_table", render_shard([self.record], self.source, 100))
+        with self.assertRaises(ValueError):
+            render_shard([self.record], self.source, 100, 99)
+
+    def test_truth_table_bundle_round_trip(self):
+        config = dict(version=VERSION, extractor_version=5, source_key=self.source["key"],
+                      source_sha256=self.source["sha256"], max_chars=100, model="test",
+                      task=TASK, check_lean=True)
+        with tempfile.TemporaryDirectory() as td, patch(
+                "tools.export_segment_lean.load_provisions", return_value=[self.provision]):
+            root = Path(td)
+            checkpoint = root / "checkpoint"
+            checkpoint.write_bytes(encoded(dict(config=config)) + encoded(self.row))
+            bundle = root / "bundle"
+            write_bundle(bundle, self.source, checkpoint, "test", 100, None, 2, TRUTH_TABLE_SCHEMA)
+            self.assertEqual(verify_bundle(bundle, self.source, verify_source=True, checkpoint=checkpoint), 1)
+            lean = bundle / "shard_00000.lean"
+            lean.write_bytes(lean.read_bytes().replace(b"_truth_table", b"_altered"))
+            with self.assertRaises(ValueError):
+                verify_bundle(bundle, self.source)
 
 
 if __name__ == "__main__":

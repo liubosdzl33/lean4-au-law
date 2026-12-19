@@ -33,7 +33,7 @@ explains local development and deployment.
 | Read the conflict findings | [Logic conflict report](reports/logic_conflict_report.md) and [checks](docs/CONFLICT_CHECKS.md) |
 | Explore tax objections | [Tax objection guide](docs/TAX_OBJECTIONS.md) and [Lean model](LeanAuLaw/Commonwealth/TaxObjections.lean) |
 | Run or extend the project | [Quick start](#quick-start) and [contributing guide](CONTRIBUTING.md) |
-| Understand the AI experiments | [Ten-document benchmark](docs/BENCHMARK.md) and [local queue](docs/CONTINUOUS_QUEUE.md) |
+| Understand the AI experiments | [Ten-document benchmark](docs/BENCHMARK.md), [local queue](docs/CONTINUOUS_QUEUE.md) and [Lean draft exports](docs/SEGMENT_LEAN_EXPORT.md) |
 | Follow the national plan | [Project roadmap](docs/PROJECT_ROADMAP.md) and [campaign](docs/ALL_LAWS_CAMPAIGN.md) |
 
 <!-- LAW INDEX START -->

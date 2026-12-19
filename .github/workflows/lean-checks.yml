@@ -1032,6 +1032,7 @@ jobs:
           python3 -m tools.review_initial_pilots check
           python3 -m tools.check_commencement_models --verify-source --verify-lean
           python3 -m tools.generate_crown_rules --check-artifacts
+          python3 -m tools.generate_commencement_rules --check-artifacts
           python3 -m tools.audit_draft_boolean_quality
       - name: Check Fair Work guaranteed earnings
         run: |

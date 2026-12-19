@@ -25,6 +25,8 @@ cover selected provisions. The [aged care and superannuation guide](../docs/AGED
 describes additional source-bound models and their assumptions.
 The [generated Crown rules](../docs/GENERATED_CROWN_RULES.md) distinguish
 prosecution protection, authority exceptions and preserved penalty findings.
+The [generated commencement rules](../docs/GENERATED_COMMENCEMENT_RULES.md)
+separate fixed dates from supplied proclamation and assent dates.
 
 The [GST adjustments report](gst_adjustments_conflicts.md) checks adjustment directions, bad debts and transitions.
 The [GST returns and payments report](gst_returns_payments_conflicts.md) checks deadlines and refund routes.

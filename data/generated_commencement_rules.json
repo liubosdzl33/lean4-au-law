@@ -1,0 +1,224 @@
+[
+  {
+    "source": "administrative-decisions-judicial-review-act-1977",
+    "version": "C2026C00448",
+    "source_sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328",
+    "provision_key": "v3:f38f03febd17dd0a92a31beb6672baeeffb65b6a64e200805938169ed7df03f2",
+    "locator": "section 2 Commencement",
+    "text": "2 Commencement\nThis Act shall come into operation on a date to be fixed by Proclamation.",
+    "text_sha256": "32f2c672af855abbe59d65df6737baa68cf3bd2061c83fea0a01c02928e8353f",
+    "rule": {
+      "kind": "proclamation"
+    }
+  },
+  {
+    "source": "bankruptcy-act-1966",
+    "version": "C2026C00215",
+    "source_sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
+    "provision_key": "v3:b23fb8af6c6885b3a1b3c5731e5e9022cc6e5ee72d70f2743e05a5cbb2307b31",
+    "locator": "Part I — Preliminary / section 2 Commencement",
+    "text": "2 Commencement\nThis Act shall come into operation on a date to be fixed by Proclamation.",
+    "text_sha256": "32f2c672af855abbe59d65df6737baa68cf3bd2061c83fea0a01c02928e8353f",
+    "rule": {
+      "kind": "proclamation"
+    }
+  },
+  {
+    "source": "copyright-act-1968",
+    "version": "C2026C00138",
+    "source_sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0",
+    "provision_key": "v3:9b725354119be9dbc6e5644d471f884dbbb08d9978472676253512d51f7172c7",
+    "locator": "Part I — Preliminary / section 2 Commencement",
+    "text": "2 Commencement\nThis Act shall come into operation on a date to be fixed by Proclamation.",
+    "text_sha256": "32f2c672af855abbe59d65df6737baa68cf3bd2061c83fea0a01c02928e8353f",
+    "rule": {
+      "kind": "proclamation"
+    }
+  },
+  {
+    "source": "corporations-act-2001",
+    "version": "C2026C00545",
+    "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "provision_key": "v3:08502c0607f64e4475214ef6d80a1030f72faf84510e5ca482abeea4684e1633",
+    "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 2 Commencement",
+    "text": "2 Commencement\nThis Act commences on a day to be fixed by Proclamation.",
+    "text_sha256": "eb317887d0c6649f8eb949e35cea0743ed046a1ff13b5e05db3f5786512d5581",
+    "rule": {
+      "kind": "proclamation"
+    }
+  },
+  {
+    "source": "corporations-act-2001",
+    "version": "C2026C00553",
+    "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+    "provision_key": "v3:745b01b2d645cf132f5e38c56e5286e48ceb161d16814127ee78d1beddb3a2c2",
+    "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 2 Commencement",
+    "text": "2 Commencement\nThis Act commences on a day to be fixed by Proclamation.",
+    "text_sha256": "eb317887d0c6649f8eb949e35cea0743ed046a1ff13b5e05db3f5786512d5581",
+    "rule": {
+      "kind": "proclamation"
+    }
+  },
+  {
+    "source": "defence-act-1903",
+    "version": "C2026C00436",
+    "source_sha256": "52c5ffab4d14a0c2263a5704a77569437188fa72066458e785dcd25cc63698b5",
+    "provision_key": "v3:793b182c0d1dacbbc83fddb4c1883954191a6e9b65ef55085cf35892db1ebf5a",
+    "locator": "Part I — Introductory / section 3 Commencement of Act",
+    "text": "3 Commencement of Act\nThis Act shall commence on a day to be fixed by Proclamation.",
+    "text_sha256": "ac59814c08a91a148dbc93880d74daa6ec18026cf026f9c5c247b17eb85cee95",
+    "rule": {
+      "kind": "proclamation"
+    }
+  },
+  {
+    "source": "family-law-act-1975",
+    "version": "C2025C00341",
+    "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+    "provision_key": "v3:fb193b639fa0cd08328b2b018263e25a3fa7828f42c87a6aa7ca14fab540efc5",
+    "locator": "Part I — Preliminary / section 2 Commencement",
+    "text": "2 Commencement\nThis Act shall come into operation on a date to be fixed by Proclamation.",
+    "text_sha256": "32f2c672af855abbe59d65df6737baa68cf3bd2061c83fea0a01c02928e8353f",
+    "rule": {
+      "kind": "proclamation"
+    }
+  },
+  {
+    "source": "goods-and-services-tax-act-1999",
+    "version": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "provision_key": "v3:b1bdb8433a04229ba6cfd067caf3769cbdd1e5872d47a06becc0a152b01b766e",
+    "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Preliminary / Division 1 — Preliminary / section 1-2 Commencement",
+    "text": "1 ‑ 2 Commencement\n(1) This Act commences on 1 July 2000.",
+    "text_sha256": "022d60cbf1eec02e8b4c7d9861d1608a1cd92d2e5eca8a1696f013ea53c2a22e",
+    "rule": {
+      "kind": "fixed",
+      "date": [
+        2000,
+        7,
+        1
+      ],
+      "subsection": "1"
+    }
+  },
+  {
+    "source": "governor-general-act-1974",
+    "version": "C2026C00257",
+    "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+    "provision_key": "v3:88d994d8211b6d79b84089e59288b14dc9a91870824a446fcc8555b5634c7d16",
+    "locator": "PDF line 151, section 2 Commencement",
+    "text": "2 Commencement\nThis Act shall come into operation on the day on which it receives\nthe Royal Assent.",
+    "text_sha256": "1702f08d331db7f793d3f1be7eaeafe3e95ab56fc8acaeb8fd44f05f37675d82",
+    "rule": {
+      "kind": "assent"
+    }
+  },
+  {
+    "source": "health-insurance-act-1973",
+    "version": "C2026C00491",
+    "source_sha256": "7d4f873d3036b24284aecab5fe2cef058073994dd601faaa48f2a93731c884be",
+    "provision_key": "v3:ec33ccae12b1384aa099dbc4bcef100d99cd4bc9eb98d1030b8921a35194c34a",
+    "locator": "Part I — Preliminary / section 2 Commencement",
+    "text": "2 Commencement\nThis Act shall come into operation on the day on which it receives the Royal Assent.",
+    "text_sha256": "762190b527f1fad46c0a8045a5835a67ea8b66eb7045ef3399b8c0d9cb71cfc4",
+    "rule": {
+      "kind": "assent"
+    }
+  },
+  {
+    "source": "income-tax-assessment-act-1997",
+    "version": "C2026C00471",
+    "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+    "provision_key": "v3:c72de1f5e782be31dc311b67431f36b8de6994183853b85e5286c4258e6b2e62",
+    "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 1 — Preliminary / Division 1 — Preliminary / section 1-2 Commencement",
+    "text": "1 ‑ 2 Commencement\nThis Act commences on 1 July 1997.",
+    "text_sha256": "dad1d4ef6f6bf6321c1e6c09d8066748a30f63a92e2df1caf4df3144928eb879",
+    "rule": {
+      "kind": "fixed",
+      "date": [
+        1997,
+        7,
+        1
+      ],
+      "subsection": null
+    }
+  },
+  {
+    "source": "income-tax-assessment-act-1997",
+    "version": "C2026C00558",
+    "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+    "provision_key": "v3:3b261614c92b27c0089c4c9563503ef34127949bbb83318fc0c3fa02a30b9324",
+    "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 1 — Preliminary / Division 1 — Preliminary / section 1-2 Commencement",
+    "text": "1 ‑ 2 Commencement\nThis Act commences on 1 July 1997.",
+    "text_sha256": "dad1d4ef6f6bf6321c1e6c09d8066748a30f63a92e2df1caf4df3144928eb879",
+    "rule": {
+      "kind": "fixed",
+      "date": [
+        1997,
+        7,
+        1
+      ],
+      "subsection": null
+    }
+  },
+  {
+    "source": "ombudsman-act-1976",
+    "version": "C2026C00475",
+    "source_sha256": "63036cacf9f4ad331ab0312f9fd1821cceb21815def95a2a1b4a60e2b764514a",
+    "provision_key": "v3:90c682ea064cdeec6090495229bf6a31818f1185e5b58a6b320eccfac37fde38",
+    "locator": "Part I — Preliminary / section 2 Commencement",
+    "text": "2 Commencement\nThis Act shall come into operation on a date to be fixed by Proclamation.",
+    "text_sha256": "32f2c672af855abbe59d65df6737baa68cf3bd2061c83fea0a01c02928e8353f",
+    "rule": {
+      "kind": "proclamation"
+    }
+  },
+  {
+    "source": "privacy-act-1988",
+    "version": "C2026C00555",
+    "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+    "provision_key": "v3:3649376fb403cf0d682d4f91a2e7f051de285f23f5a8ee51ecfff776f490963e",
+    "locator": "Part I — Preliminary / section 2 Commencement",
+    "text": "2 Commencement\nThis Act commences on a day to be fixed by Proclamation.",
+    "text_sha256": "eb317887d0c6649f8eb949e35cea0743ed046a1ff13b5e05db3f5786512d5581",
+    "rule": {
+      "kind": "proclamation"
+    }
+  },
+  {
+    "source": "social-security-act-1991",
+    "version": "C2026C00519",
+    "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+    "provision_key": "v3:b47cc0eeb2b558db55295215d852ca12064258d62069e2e43c408a4e0061e261",
+    "locator": "Chapter 1 — Introductory / Part 1.1 — Formal matters / section 2 Commencement",
+    "text": "2 Commencement\nThis Act commences on 1 July 1991.",
+    "text_sha256": "a24ed82545950a3e185548519c511d8c547a7e746cb2ef03fd94b27737f27edc",
+    "rule": {
+      "kind": "fixed",
+      "date": [
+        1991,
+        7,
+        1
+      ],
+      "subsection": null
+    }
+  },
+  {
+    "source": "superannuation-guarantee-administration-act-1992",
+    "version": "C2026C00272",
+    "source_sha256": "0f4b17c8d3276fe07c3e01c1f708be7908e35838ebea2110f68445c17c7ca321",
+    "provision_key": "v3:f8f2be15b401b56c4110fa3480be777691e06b0be1a3f0890efb32364ce0bd0d",
+    "locator": "PDF line 325, section 2 Commencement",
+    "text": "2 Commencement\nThis Act commences on 1 July 1992.",
+    "text_sha256": "7b8a0fea095f322498ccbe64599c504bfc4fb0014ba100de775c4689cc882bdc",
+    "rule": {
+      "kind": "fixed",
+      "date": [
+        1992,
+        7,
+        1
+      ],
+      "subsection": null
+    }
+  }
+]

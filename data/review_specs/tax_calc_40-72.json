@@ -1,0 +1,85 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-72",
+  "provision_key": "v3:ea64452796ee4ca1fd74292886a6bf756421e155b429daf99f0edb686fc45dff",
+  "provision_sha256": "54b18ff46407cc8b420a16e6846bbe17c137c075e9cc75fa331195760f57b318",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-72(1)": {
+      "start": 62,
+      "end": 649,
+      "sha256": "88ab65012617b6a8619dc164f62afedaa9d586a5883f9b59381e0ba78cac45c4"
+    },
+    "40-72(2)": {
+      "start": 650,
+      "end": 932,
+      "sha256": "3fe0343e5d2c7d3c121c9e39bb751173b4019c56f84ab50857d6ea460cc3df37"
+    },
+    "40-72(3)": {
+      "start": 933,
+      "end": 1107,
+      "sha256": "78cc42739ec96f6c31e29a7ca6f504afd0fe2787ddabcc9a0fafbbf5e31ab617"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_calc_excluded_72",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inHouseSoftware",
+        "intellectualProperty",
+        "copyrightInFilm",
+        "spectrumLicence",
+        "telecommunicationsSiteAccessRight"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inHouseSoftware"
+          },
+          {
+            "and": [
+              {
+                "var": "intellectualProperty"
+              },
+              {
+                "not": {
+                  "var": "copyrightInFilm"
+                }
+              }
+            ]
+          },
+          {
+            "var": "spectrumLicence"
+          },
+          {
+            "var": "telecommunicationsSiteAccessRight"
+          }
+        ]
+      },
+      "review_note": "Diminishing value excludes the listed intangibles, with the film copyright exception.",
+      "passage_ids": [
+        "40-72(2)"
+      ]
+    },
+    {
+      "id": "tax_calc_post_2006",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "startedHoldingOnOrAfter10May2006"
+      ],
+      "formula": {
+        "var": "startedHoldingOnOrAfter10May2006"
+      },
+      "review_note": "Section 40-72 applies where holding began on or after 10 May 2006.",
+      "passage_ids": [
+        "40-72(1)"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "cc0b84f75ed31a93cedb767bad92562bb2d86b39c7f9e3c66ede7de0ca09655a",
+  "scenarios_sha256": "58dc85fdd32eb07e4e3ac6899be0b98cad0bf83d576c3c782640a9394b704bfd",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -31257,6 +31257,157 @@
           "source_key": "fair-work-act-2009",
           "provision": "167",
           "sha256": "0737a8cf730df88916e75b8e39f54dc9b2d7e5acc727906e3c9eef535e75fed2"
+        }
+      ]
+    },
+    {
+      "id": "tax-calc-diminishing-exclusion-alignment",
+      "interpretation": "The two diminishing-value provisions have the same listed intangible exclusions.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 29,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_calc_excluded_70",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-70",
+          "sha256": "78d92979bead792ddf932f33bf02633f3cdffd63151b0faeb428b7a839ba2998"
+        },
+        {
+          "id": "tax_calc_excluded_72",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-72",
+          "sha256": "a8a84d41a86ff0108c97e4fe09bfcd52638e66147a6873c0c955d5d178ad9f1e"
+        }
+      ]
+    },
+    {
+      "id": "tax-calc-200-without-date",
+      "interpretation": "Selecting the 200% provision before its holding-date threshold is an invalid supplied choice.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "selected": true,
+          "startedHoldingOnOrAfter10May2006": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_calc_post_2006",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-72",
+          "sha256": "346b74fd0afe789edf120ca2eaf537636c4ebb4aad95c846691a6d723b6c1603"
+        }
+      ]
+    },
+    {
+      "id": "tax-calc-change-without-adjustment",
+      "interpretation": "A listed change and an unadjusted calculation can be supplied together. The model rejects that calculation.",
+      "expect": "overlap",
+      "assignments": 512,
+      "enabled": 510,
+      "barred": 256,
+      "overlap": 255,
+      "witnesses": [
+        {
+          "recalculatedLife": false,
+          "laterYearSecondElement": false,
+          "debtForgivenessReduction": false,
+          "remainingLifeCalculated": false,
+          "involuntaryDisposalReduction": false,
+          "taxCreditAdjustment": false,
+          "currencyReduction": false,
+          "currencyIncrease": true,
+          "adjusted": false
+        },
+        {
+          "recalculatedLife": false,
+          "laterYearSecondElement": false,
+          "debtForgivenessReduction": false,
+          "remainingLifeCalculated": false,
+          "involuntaryDisposalReduction": false,
+          "taxCreditAdjustment": false,
+          "currencyReduction": true,
+          "currencyIncrease": false,
+          "adjusted": false
+        },
+        {
+          "recalculatedLife": false,
+          "laterYearSecondElement": false,
+          "debtForgivenessReduction": false,
+          "remainingLifeCalculated": false,
+          "involuntaryDisposalReduction": false,
+          "taxCreditAdjustment": false,
+          "currencyReduction": true,
+          "currencyIncrease": true,
+          "adjusted": false
+        },
+        {
+          "recalculatedLife": false,
+          "laterYearSecondElement": false,
+          "debtForgivenessReduction": false,
+          "remainingLifeCalculated": false,
+          "involuntaryDisposalReduction": false,
+          "taxCreditAdjustment": true,
+          "currencyReduction": false,
+          "currencyIncrease": false,
+          "adjusted": false
+        },
+        {
+          "recalculatedLife": false,
+          "laterYearSecondElement": false,
+          "debtForgivenessReduction": false,
+          "remainingLifeCalculated": false,
+          "involuntaryDisposalReduction": false,
+          "taxCreditAdjustment": true,
+          "currencyReduction": false,
+          "currencyIncrease": true,
+          "adjusted": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_calc_change_year",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-75",
+          "sha256": "08148869fce79badcdeeb7d60468c9f95b440edce48b4ada2b1e2a6523728d71"
+        }
+      ]
+    },
+    {
+      "id": "tax-calc-fixed-life-ignored",
+      "interpretation": "An eligible acquired intangible requires remaining fixed life. Using original life is an input conflict requiring review.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 2,
+      "barred": 16,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "intangible": true,
+          "inTable40957": true,
+          "excludedTableItem": false,
+          "acquiredFromFormerHolder": true,
+          "usesOriginalLife": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_calc_fixed_intangible",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "40-75",
+          "sha256": "e56c0323bdc329200207d64b78be09d1836ad6724754d5ebb0b32aadb179fc64"
         }
       ]
     }

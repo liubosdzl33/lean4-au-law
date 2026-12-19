@@ -27,6 +27,9 @@ identifies the specified anti-avoidance provisions and requires their
 application as if the holder were the owner. Their substantive effects
 require separate analysis.
 
+The [calculation model](TAX_DEPRECIATION_CALCULATIONS.md) combines these
+screens with selected diminishing-value and prime-cost calculations.
+
 ## Checks and drafts
 
 The [finite checks](../reports/tax_method_checks.json) cover 18

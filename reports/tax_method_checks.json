@@ -7,7 +7,7 @@
     "tax_method_40-140.json": "3d23a6f585a990ca8cd957dfc43b352a9374917aed34fda83b909dc2768edc80"
   },
   "model_sha256": "c1ef820bbb588a38fc52b0c25376c8ce4b4bcc44630c222fe8cf5259372508ba",
-  "generated_sha256": "797b474bb7a579f988952149c7192519b2e0be57aa88c9062a1d74c36659f2a3",
+  "generated_sha256": "69b92e69ee5786b12cce5e5acfdf24fed5588b423ec44de5b8914972f711b951",
   "cases": {
     "choice": 4,
     "associate": 4,

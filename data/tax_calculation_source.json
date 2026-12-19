@@ -1,0 +1,9 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "model_path": "LeanAuLaw/Commonwealth/TaxDepreciationCalculations.lean",
+  "evidence_path": "data/tax_calculation_evidence.json",
+  "evidence_sha256": "5f05f09894dc34ac63d2b3aee9dceef82f84f4d677b690c94f87275a9401c405",
+  "limits": "Selected calculations and classifications with supplied findings."
+}

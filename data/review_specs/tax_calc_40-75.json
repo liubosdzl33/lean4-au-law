@@ -1,0 +1,144 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-75",
+  "provision_key": "v3:98a3e015aba976821b3f15bd8e5ec1cfdce1f794f874fec353de09a3e5f09652",
+  "provision_sha256": "19df8a35cde1797607bf9bb19140589e99df0152ca260a553e3b852b171103a3",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-75(1)": {
+      "start": 26,
+      "end": 486,
+      "sha256": "67fae47ef7ae69665bf59a8219ba3872e41c6399e7c990dbc05191bccbf602a9"
+    },
+    "40-75(2)": {
+      "start": 487,
+      "end": 2140,
+      "sha256": "7bc666cc13a2cfca0bcdfa14f7bc0af6b047e89c960c2c9fe69cd8aba4d5462e"
+    },
+    "40-75(3)": {
+      "start": 2141,
+      "end": 2432,
+      "sha256": "34fc43d0e496ac37d555e6e9c2e585781645a896333c5b5ec45062ed8d29b605"
+    },
+    "40-75(4)": {
+      "start": 2433,
+      "end": 2793,
+      "sha256": "acdf3941531501cf5d810c80c0e80660f2546595cbe8faba0e6dd3b18f88e544"
+    },
+    "40-75(5)": {
+      "start": 2794,
+      "end": 3139,
+      "sha256": "26994cf988a123496425d706dbdb706a49982abe8da4588d1b6c523abd587b9f"
+    },
+    "40-75(6)": {
+      "start": 3140,
+      "end": 3370,
+      "sha256": "1d280a4ca0bdfb701e29cd53263d0ca2a41776748e03792660e2fa233e56fa66"
+    },
+    "40-75(7)": {
+      "start": 3371,
+      "end": 3710,
+      "sha256": "1a423e3dcb8f0afa6bee63398273e0a380708d396dc757314bbb61ee7193accc"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_calc_change_year",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "recalculatedLife",
+        "laterYearSecondElement",
+        "debtForgivenessReduction",
+        "remainingLifeCalculated",
+        "involuntaryDisposalReduction",
+        "taxCreditAdjustment",
+        "currencyReduction",
+        "currencyIncrease"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "recalculatedLife"
+          },
+          {
+            "var": "laterYearSecondElement"
+          },
+          {
+            "var": "debtForgivenessReduction"
+          },
+          {
+            "var": "remainingLifeCalculated"
+          },
+          {
+            "var": "involuntaryDisposalReduction"
+          },
+          {
+            "var": "taxCreditAdjustment"
+          },
+          {
+            "var": "currencyReduction"
+          },
+          {
+            "var": "currencyIncrease"
+          }
+        ]
+      },
+      "review_note": "A listed change requires adjustment for the change year and later years.",
+      "passage_ids": [
+        "40-75(2)"
+      ]
+    },
+    {
+      "id": "tax_calc_rollover",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "rolloverUnder340"
+      ],
+      "formula": {
+        "var": "rolloverUnder340"
+      },
+      "review_note": "For a section 40-340 roll-over, remaining life is measured at the transferor balancing event.",
+      "passage_ids": [
+        "40-75(4)"
+      ]
+    },
+    {
+      "id": "tax_calc_fixed_intangible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "intangible",
+        "inTable40957",
+        "excludedTableItem",
+        "acquiredFromFormerHolder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "intangible"
+          },
+          {
+            "var": "inTable40957"
+          },
+          {
+            "not": {
+              "var": "excludedTableItem"
+            }
+          },
+          {
+            "var": "acquiredFromFormerHolder"
+          }
+        ]
+      },
+      "review_note": "Use remaining fixed life for listed acquired intangibles, except table items 5, 7 and 8.",
+      "passage_ids": [
+        "40-75(5)"
+      ]
+    }
+  ]
+}

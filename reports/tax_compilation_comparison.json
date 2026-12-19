@@ -1,0 +1,1975 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "versions": [
+    {
+      "version_id": "C2026C00471",
+      "version_date": "2026-10-01",
+      "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+    },
+    {
+      "version_id": "C2026C00558",
+      "version_date": "2026-12-01",
+      "url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
+      "sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2"
+    }
+  ],
+  "ledger_sha256": "76820a745fd91ee6758760571eb5dc9b3810870b8848f885298598a85113af36",
+  "provisions": [
+    {
+      "provision": "25-10",
+      "extractor_version": 3,
+      "old_text_sha256": "3643db071d09041b7d76af8a73898d1da478b938b0d982828a41f20546c8cff0",
+      "new_text_sha256": "3643db071d09041b7d76af8a73898d1da478b938b0d982828a41f20546c8cff0",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "income_tax_assessment_act_1997_section_25_10_repair_deduction_scope"
+      ]
+    },
+    {
+      "provision": "4-15",
+      "extractor_version": 3,
+      "old_text_sha256": "c3509a73ad0e6eaac879bb32be74acdedef70df1064e5d83da23931533969dfb",
+      "new_text_sha256": "c3509a73ad0e6eaac879bb32be74acdedef70df1064e5d83da23931533969dfb",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "income_tax_assessment_act_1997_section_4_15_taxable_income"
+      ]
+    },
+    {
+      "provision": "100-20",
+      "extractor_version": 5,
+      "old_text_sha256": "f5a702350bae9af8b2c7e728876ab166c527122a2ba7a6651db6873765ed7d87",
+      "new_text_sha256": "f5a702350bae9af8b2c7e728876ab166c527122a2ba7a6651db6873765ed7d87",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_no_cgt_event_gain_loss_bar"
+      ]
+    },
+    {
+      "provision": "102-10",
+      "extractor_version": 5,
+      "old_text_sha256": "d263e80b91ca30de2a095021db7e1468b887a1780baf86afd59bf295355e6b22",
+      "new_text_sha256": "d263e80b91ca30de2a095021db7e1468b887a1780baf86afd59bf295355e6b22",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_net_capital_loss_deduction_bar"
+      ]
+    },
+    {
+      "provision": "104-10",
+      "extractor_version": 5,
+      "old_text_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+      "new_text_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_a1_compulsory_timing",
+        "tax_cgt_a1_disposal",
+        "tax_cgt_a1_disregard",
+        "tax_cgt_a1_event"
+      ]
+    },
+    {
+      "provision": "104-100",
+      "extractor_version": 5,
+      "old_text_sha256": "013f9fbe5fae451b5807d9a02f8b12cc170a67b94851c689ef5c182c94e64f0a",
+      "new_text_sha256": "013f9fbe5fae451b5807d9a02f8b12cc170a67b94851c689ef5c182c94e64f0a",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_e8_loss_disregard"
+      ]
+    },
+    {
+      "provision": "104-105",
+      "extractor_version": 5,
+      "old_text_sha256": "535960e0eab12f5dc89ad8be2f25bbac87bd1f079e4633c5561c816fd6b91f4b",
+      "new_text_sha256": "535960e0eab12f5dc89ad8be2f25bbac87bd1f079e4633c5561c816fd6b91f4b",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_e9_agreement"
+      ]
+    },
+    {
+      "provision": "104-107A",
+      "extractor_version": 5,
+      "old_text_sha256": "8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe",
+      "new_text_sha256": "8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_amit_e10_disregard",
+        "tax_amit_e10_event",
+        "tax_amit_e10_scope"
+      ]
+    },
+    {
+      "provision": "104-107B",
+      "extractor_version": 5,
+      "old_text_sha256": "4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05",
+      "new_text_sha256": "4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_amit_adjustment_scope",
+        "tax_amit_early_adjustment",
+        "tax_amit_reduction_to_nil"
+      ]
+    },
+    {
+      "provision": "104-107C",
+      "extractor_version": 5,
+      "old_text_sha256": "91cbfe97e19043b4df2d4de6e2e15d486400e4723728d522bd9dec5ffb9b524b",
+      "new_text_sha256": "91cbfe97e19043b4df2d4de6e2e15d486400e4723728d522bd9dec5ffb9b524b",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_amit_net_excess",
+        "tax_amit_net_shortfall"
+      ]
+    },
+    {
+      "provision": "104-107D",
+      "extractor_version": 5,
+      "old_text_sha256": "21137a88f2de6087679694b567bf187f87d3a42addd2ef2dcddabb323b23c06c",
+      "new_text_sha256": "21137a88f2de6087679694b567bf187f87d3a42addd2ef2dcddabb323b23c06c",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_amit_offset_included",
+        "tax_amit_proceeds_excluded",
+        "tax_amit_right_included"
+      ]
+    },
+    {
+      "provision": "104-107E",
+      "extractor_version": 5,
+      "old_text_sha256": "05a93f92d1f462fbcfd3c1a825c108c410fcba86c54ff9ce955863f494530567",
+      "new_text_sha256": "05a93f92d1f462fbcfd3c1a825c108c410fcba86c54ff9ce955863f494530567",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_amit_increase_capital",
+        "tax_amit_increase_other"
+      ]
+    },
+    {
+      "provision": "104-107F",
+      "extractor_version": 5,
+      "old_text_sha256": "d779ce15aa6217c4cc9e69f45119c9e643d8875d3714919485ed79a63fafe46e",
+      "new_text_sha256": "d779ce15aa6217c4cc9e69f45119c9e643d8875d3714919485ed79a63fafe46e",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_amit_receipt_scope"
+      ]
+    },
+    {
+      "provision": "104-107G",
+      "extractor_version": 5,
+      "old_text_sha256": "b7dbb80f5e9050107708a6c45181742a86b66598946bcbca58921cf1d7216e2b",
+      "new_text_sha256": "b7dbb80f5e9050107708a6c45181742a86b66598946bcbca58921cf1d7216e2b",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_amit_revenue_right_disregard",
+        "tax_amit_revenue_scope"
+      ]
+    },
+    {
+      "provision": "104-107H",
+      "extractor_version": 5,
+      "old_text_sha256": "e6d9d73d9a66de3fead2291dd655f3e0604cc0a3a08aa74c1c6406dc990df5fe",
+      "new_text_sha256": "e6d9d73d9a66de3fead2291dd655f3e0604cc0a3a08aa74c1c6406dc990df5fe",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_amit_revenue_income"
+      ]
+    },
+    {
+      "provision": "104-110",
+      "extractor_version": 5,
+      "old_text_sha256": "c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf",
+      "new_text_sha256": "c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_lease_f1_excluded",
+        "tax_lease_f1_expenditure_excluded",
+        "tax_lease_f1_grant"
+      ]
+    },
+    {
+      "provision": "104-115",
+      "extractor_version": 5,
+      "old_text_sha256": "ce07715f5f40def34ecacb62b776dfedb2ee7e6572a664bdcad6fb58ba884dfa",
+      "new_text_sha256": "ce07715f5f40def34ecacb62b776dfedb2ee7e6572a664bdcad6fb58ba884dfa",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_lease_f2_disregard",
+        "tax_lease_f2_qualifies"
+      ]
+    },
+    {
+      "provision": "104-120",
+      "extractor_version": 5,
+      "old_text_sha256": "966bc590574bc86972b7151edb5c728c4d1a58d8bd8e3a7d0a3987b9271968f8",
+      "new_text_sha256": "966bc590574bc86972b7151edb5c728c4d1a58d8bd8e3a7d0a3987b9271968f8",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_lease_f3_excluded",
+        "tax_lease_f3_expenditure"
+      ]
+    },
+    {
+      "provision": "104-125",
+      "extractor_version": 5,
+      "old_text_sha256": "18ad3b98367b98a83b702b078df31796e6ac66799acf7bd5a9d119bec3311432",
+      "new_text_sha256": "18ad3b98367b98a83b702b078df31796e6ac66799acf7bd5a9d119bec3311432",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_lease_f4_disregard",
+        "tax_lease_f4_payment"
+      ]
+    },
+    {
+      "provision": "104-130",
+      "extractor_version": 5,
+      "old_text_sha256": "8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714",
+      "new_text_sha256": "8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_lease_f5_disregard",
+        "tax_lease_f5_expenditure_excluded",
+        "tax_lease_f5_payment"
+      ]
+    },
+    {
+      "provision": "104-135",
+      "extractor_version": 5,
+      "old_text_sha256": "c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418",
+      "new_text_sha256": "c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_shares_g1_disregard",
+        "tax_shares_g1_event",
+        "tax_shares_g1_exclude_part",
+        "tax_shares_g1_liquidator",
+        "tax_shares_g1_psi"
+      ]
+    },
+    {
+      "provision": "104-145",
+      "extractor_version": 5,
+      "old_text_sha256": "4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500",
+      "new_text_sha256": "4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_shares_g3_declaration",
+        "tax_shares_g3_ess_bar",
+        "tax_shares_g3_general_bar"
+      ]
+    },
+    {
+      "provision": "104-150",
+      "extractor_version": 5,
+      "old_text_sha256": "a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4",
+      "new_text_sha256": "a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_shares_h1_event",
+        "tax_shares_h1_exclude_cost",
+        "tax_shares_h1_reduce"
+      ]
+    },
+    {
+      "provision": "104-155",
+      "extractor_version": 5,
+      "old_text_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+      "new_text_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_shares_h2_bar_finance",
+        "tax_shares_h2_bar_issue",
+        "tax_shares_h2_bar_option",
+        "tax_shares_h2_bar_other",
+        "tax_shares_h2_cost_excluded",
+        "tax_shares_h2_scope"
+      ]
+    },
+    {
+      "provision": "104-160",
+      "extractor_version": 5,
+      "old_text_sha256": "468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b",
+      "new_text_sha256": "468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_res_i1_asset",
+        "tax_res_i1_event",
+        "tax_res_i1_pre_cgt",
+        "tax_res_i1_reset_bar",
+        "tax_res_i1_reset_class"
+      ]
+    },
+    {
+      "provision": "104-165",
+      "extractor_version": 5,
+      "old_text_sha256": "e1f2e4c09759b215b2969b67c5ac8cbf13ccf0cb464c37b5ce81c8e61edbed8c",
+      "new_text_sha256": "e1f2e4c09759b215b2969b67c5ac8cbf13ccf0cb464c37b5ce81c8e61edbed8c",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_res_i1_choice",
+        "tax_res_i1_deemed_property"
+      ]
+    },
+    {
+      "provision": "104-170",
+      "extractor_version": 5,
+      "old_text_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+      "new_text_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_res_i2_asset",
+        "tax_res_i2_event",
+        "tax_res_i2_pre_cgt",
+        "tax_res_i2_reset_bar",
+        "tax_res_i2_reset_class"
+      ]
+    },
+    {
+      "provision": "104-175",
+      "extractor_version": 5,
+      "old_text_sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528",
+      "new_text_sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_group_j1_disregard",
+        "tax_group_j1_entry",
+        "tax_group_j1_excluded",
+        "tax_group_j1_series",
+        "tax_group_j1_single"
+      ]
+    },
+    {
+      "provision": "104-180",
+      "extractor_version": 5,
+      "old_text_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+      "new_text_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_group_subgroup_exit_holding",
+        "tax_group_subgroup_exit_other",
+        "tax_group_subgroup_in_group",
+        "tax_group_subgroup_series",
+        "tax_group_subgroup_structure"
+      ]
+    },
+    {
+      "provision": "104-182",
+      "extractor_version": 5,
+      "old_text_sha256": "f823abf627594293e05b166b8e6104d96360522a79d259280c596fdb388641b0",
+      "new_text_sha256": "f823abf627594293e05b166b8e6104d96360522a79d259280c596fdb388641b0",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_group_consolidated_bar"
+      ]
+    },
+    {
+      "provision": "104-185",
+      "extractor_version": 5,
+      "old_text_sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215",
+      "new_text_sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_roll_j2_active_bar",
+        "tax_roll_j2_change",
+        "tax_roll_j2_entry",
+        "tax_roll_j2_later",
+        "tax_roll_j2_share_change",
+        "tax_roll_j2_stakeholder"
+      ]
+    },
+    {
+      "provision": "104-190",
+      "extractor_version": 5,
+      "old_text_sha256": "4ae611e77c707bf82b0c0fcf06de966294503650be6f94e8e2cc353ede841657",
+      "new_text_sha256": "4ae611e77c707bf82b0c0fcf06de966294503650be6f94e8e2cc353ede841657",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_roll_period_earnout",
+        "tax_roll_period_modified"
+      ]
+    },
+    {
+      "provision": "104-195",
+      "extractor_version": 5,
+      "old_text_sha256": "35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4",
+      "new_text_sha256": "35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_roll_j4_bar",
+        "tax_roll_j4_company",
+        "tax_roll_j4_failure",
+        "tax_roll_j4_shareholder"
+      ]
+    },
+    {
+      "provision": "104-197",
+      "extractor_version": 5,
+      "old_text_sha256": "cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44",
+      "new_text_sha256": "cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_roll_j5_conditions",
+        "tax_roll_j5_invalid",
+        "tax_roll_j5_no_asset"
+      ]
+    },
+    {
+      "provision": "104-198",
+      "extractor_version": 5,
+      "old_text_sha256": "40db6cc63f16e074dd5673a8f329df5191782bf04b75a64eb82bbc84b2c0bc98",
+      "new_text_sha256": "40db6cc63f16e074dd5673a8f329df5191782bf04b75a64eb82bbc84b2c0bc98",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_roll_j6_event",
+        "tax_roll_j6_qualifies",
+        "tax_roll_j6_shortfall"
+      ]
+    },
+    {
+      "provision": "104-25",
+      "extractor_version": 5,
+      "old_text_sha256": "c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438",
+      "new_text_sha256": "c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_c2_disregard",
+        "tax_cgt_c2_event"
+      ]
+    },
+    {
+      "provision": "104-35",
+      "extractor_version": 5,
+      "old_text_sha256": "59a24b6dc0434729d9d83f476678642c706ad217a99e423c73874bb1ce74d510",
+      "new_text_sha256": "59a24b6dc0434729d9d83f476678642c706ad217a99e423c73874bb1ce74d510",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_d1_exclusion",
+        "tax_cgt_d1_right"
+      ]
+    },
+    {
+      "provision": "104-40",
+      "extractor_version": 5,
+      "old_text_sha256": "52dabfd124b9ff649d7a8f263bb54397d075eaaea7d4bc64347d2094b9332b30",
+      "new_text_sha256": "52dabfd124b9ff649d7a8f263bb54397d075eaaea7d4bc64347d2094b9332b30",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_d2_asset_exclusion",
+        "tax_cgt_d2_disregard",
+        "tax_cgt_d2_grant",
+        "tax_cgt_d2_issuer_exclusion"
+      ]
+    },
+    {
+      "provision": "104-45",
+      "extractor_version": 5,
+      "old_text_sha256": "7c9e58f83a177bb8df260a8008b2832b391b1e14b52f137c7e8ec3d9e390904c",
+      "new_text_sha256": "7c9e58f83a177bb8df260a8008b2832b391b1e14b52f137c7e8ec3d9e390904c",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_d3_grant"
+      ]
+    },
+    {
+      "provision": "104-47",
+      "extractor_version": 5,
+      "old_text_sha256": "c1947be4434c5f33382b3dbad057124b2e19117dbb0966eeb90215442a6dd7ee",
+      "new_text_sha256": "c1947be4434c5f33382b3dbad057124b2e19117dbb0966eeb90215442a6dd7ee",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_d4_covenant",
+        "tax_cgt_d4_disregard",
+        "tax_cgt_d4_exclusion"
+      ]
+    },
+    {
+      "provision": "104-55",
+      "extractor_version": 5,
+      "old_text_sha256": "9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be",
+      "new_text_sha256": "9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_e1_creation",
+        "tax_cgt_e1_disregard",
+        "tax_cgt_e1_exclusion",
+        "tax_cgt_e1_market_value"
+      ]
+    },
+    {
+      "provision": "104-60",
+      "extractor_version": 5,
+      "old_text_sha256": "37b3db59b47c7b5b563c066b954653f145bc8baa702a31483640a984809bbf21",
+      "new_text_sha256": "37b3db59b47c7b5b563c066b954653f145bc8baa702a31483640a984809bbf21",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_e2_disregard",
+        "tax_cgt_e2_exclusion",
+        "tax_cgt_e2_market_value",
+        "tax_cgt_e2_transfer"
+      ]
+    },
+    {
+      "provision": "104-65",
+      "extractor_version": 5,
+      "old_text_sha256": "bb4cd6b7782cc980b5804b8ec7d54a45113e90af4747e85cf4a3e7415a18781e",
+      "new_text_sha256": "bb4cd6b7782cc980b5804b8ec7d54a45113e90af4747e85cf4a3e7415a18781e",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_e3_conversion",
+        "tax_cgt_e3_disregard"
+      ]
+    },
+    {
+      "provision": "104-70",
+      "extractor_version": 5,
+      "old_text_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+      "new_text_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_e4_amit",
+        "tax_e4_foreign",
+        "tax_e4_gain",
+        "tax_e4_lic",
+        "tax_e4_other_event",
+        "tax_e4_payment",
+        "tax_e4_pre_cgt"
+      ]
+    },
+    {
+      "provision": "104-71",
+      "extractor_version": 5,
+      "old_text_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+      "new_text_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_e4_attribution_exclusion",
+        "tax_e4_nonassessable_exclusion",
+        "tax_e4_table2",
+        "tax_e4_table3",
+        "tax_e4_table4",
+        "tax_e4_table5",
+        "tax_e4_table6",
+        "tax_e4_table7"
+      ]
+    },
+    {
+      "provision": "104-72",
+      "extractor_version": 5,
+      "old_text_sha256": "7b55d5edf24d6ffede4b6d2c8d594eda89f4d3e336c187868ff38cf4678ee885",
+      "new_text_sha256": "7b55d5edf24d6ffede4b6d2c8d594eda89f4d3e336c187868ff38cf4678ee885",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_e4_trustee_reduction"
+      ]
+    },
+    {
+      "provision": "104-75",
+      "extractor_version": 5,
+      "old_text_sha256": "7a69995f97bba9ca1bcf2eb715ca0897d5c3255e49b9871a3889896d4e1287b6",
+      "new_text_sha256": "7a69995f97bba9ca1bcf2eb715ca0897d5c3255e49b9871a3889896d4e1287b6",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_e5_beneficiary_disregard",
+        "tax_cgt_e5_entitlement",
+        "tax_cgt_e5_trustee_disregard"
+      ]
+    },
+    {
+      "provision": "104-80",
+      "extractor_version": 5,
+      "old_text_sha256": "c2c62325a0eeac183fc8842c9988799cefb6bd617511006f05acb7f1aef42070",
+      "new_text_sha256": "c2c62325a0eeac183fc8842c9988799cefb6bd617511006f05acb7f1aef42070",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_e6_beneficiary_disregard",
+        "tax_cgt_e6_disposal",
+        "tax_cgt_e6_trustee_disregard"
+      ]
+    },
+    {
+      "provision": "104-85",
+      "extractor_version": 5,
+      "old_text_sha256": "ae6170d03a048e539e26a09cfd3591ed47fbed6ce090b82d0806fed74675bc57",
+      "new_text_sha256": "ae6170d03a048e539e26a09cfd3591ed47fbed6ce090b82d0806fed74675bc57",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_e7_beneficiary_disregard",
+        "tax_cgt_e7_disposal",
+        "tax_cgt_e7_trustee_disregard"
+      ]
+    },
+    {
+      "provision": "104-90",
+      "extractor_version": 5,
+      "old_text_sha256": "5fd7a758858c216e0c603f59dd892c71f7f96c31c8499246cb9c907266431419",
+      "new_text_sha256": "5fd7a758858c216e0c603f59dd892c71f7f96c31c8499246cb9c907266431419",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_e8_disposal"
+      ]
+    },
+    {
+      "provision": "104-95",
+      "extractor_version": 5,
+      "old_text_sha256": "a032671cb6718e898737b5500666f79900f245459cbecd6941ce42f6f3a8d3b7",
+      "new_text_sha256": "a032671cb6718e898737b5500666f79900f245459cbecd6941ce42f6f3a8d3b7",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_cgt_e8_gain_disregard"
+      ]
+    },
+    {
+      "provision": "15-10",
+      "extractor_version": 5,
+      "old_text_sha256": "ea4270eab7be041adf23070cb428df86c683a49e8ea79a45b2e9ff0b8cdda2d6",
+      "new_text_sha256": "ea4270eab7be041adf23070cb428df86c683a49e8ea79a45b2e9ff0b8cdda2d6",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_receipt_bounty"
+      ]
+    },
+    {
+      "provision": "15-2",
+      "extractor_version": 5,
+      "old_text_sha256": "a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef",
+      "new_text_sha256": "a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_employment_benefit_scope",
+        "tax_employment_exclusion",
+        "tax_employment_included",
+        "tax_employment_non_cash"
+      ]
+    },
+    {
+      "provision": "15-20",
+      "extractor_version": 5,
+      "old_text_sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1",
+      "new_text_sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_receipt_royalty_base",
+        "tax_receipt_royalty_excluded",
+        "tax_receipt_royalty_inclusion"
+      ]
+    },
+    {
+      "provision": "15-25",
+      "extractor_version": 5,
+      "old_text_sha256": "32b0fdccd6ab928956fa86b0255aad3fbe4eb90ea952a0d9f953892bdd9dcd22",
+      "new_text_sha256": "32b0fdccd6ab928956fa86b0255aad3fbe4eb90ea952a0d9f953892bdd9dcd22",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_receipt_lease_repairs"
+      ]
+    },
+    {
+      "provision": "15-30",
+      "extractor_version": 5,
+      "old_text_sha256": "7e97d3d0809377cf2a812ccd5380517a19021293f3898a9434a1d0d1bea88a48",
+      "new_text_sha256": "7e97d3d0809377cf2a812ccd5380517a19021293f3898a9434a1d0d1bea88a48",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_receipt_indemnity"
+      ]
+    },
+    {
+      "provision": "15-35",
+      "extractor_version": 5,
+      "old_text_sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09",
+      "new_text_sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_receipt_interest_inclusion",
+        "tax_receipt_interest_kind",
+        "tax_receipt_interest_time"
+      ]
+    },
+    {
+      "provision": "15-45",
+      "extractor_version": 5,
+      "old_text_sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464",
+      "new_text_sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_benefit_forestry_base",
+        "tax_benefit_forestry_year"
+      ]
+    },
+    {
+      "provision": "15-50",
+      "extractor_version": 5,
+      "old_text_sha256": "09fbe4fc11d3a4ff584016173c763955398f5abb1b54d6b820cd96c3b7879ea3",
+      "new_text_sha256": "09fbe4fc11d3a4ff584016173c763955398f5abb1b54d6b820cd96c3b7879ea3",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_benefit_work_in_progress"
+      ]
+    },
+    {
+      "provision": "15-55",
+      "extractor_version": 5,
+      "old_text_sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b",
+      "new_text_sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_benefit_funeral_base",
+        "tax_benefit_funeral_excluded",
+        "tax_benefit_funeral_inclusion"
+      ]
+    },
+    {
+      "provision": "15-60",
+      "extractor_version": 5,
+      "old_text_sha256": "e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af",
+      "new_text_sha256": "e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_benefit_scholarship_inclusion",
+        "tax_benefit_scholarship_plan"
+      ]
+    },
+    {
+      "provision": "15-70",
+      "extractor_version": 5,
+      "old_text_sha256": "10d05e7fb32550d33032a76e8bbef7cd194d1d98cbdea5be63084847c68dc96e",
+      "new_text_sha256": "10d05e7fb32550d33032a76e8bbef7cd194d1d98cbdea5be63084847c68dc96e",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_benefit_car_reimbursement"
+      ]
+    },
+    {
+      "provision": "15-75",
+      "extractor_version": 5,
+      "old_text_sha256": "1152307aa3bf1f3a6327c3a69374cf3232fdb79f72f838aeedf91a5d43f102a2",
+      "new_text_sha256": "1152307aa3bf1f3a6327c3a69374cf3232fdb79f72f838aeedf91a5d43f102a2",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_receipt_policy_bonus"
+      ]
+    },
+    {
+      "provision": "20-20",
+      "extractor_version": 5,
+      "old_text_sha256": "8e73ef90beedd922dea9b1851e084da99341ef58a78edc001959d2ff0527384b",
+      "new_text_sha256": "8e73ef90beedd922dea9b1851e084da99341ef58a78edc001959d2ff0527384b",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_recoupment_excluded",
+        "tax_recoupment_insurance",
+        "tax_recoupment_other"
+      ]
+    },
+    {
+      "provision": "20-25",
+      "extractor_version": 5,
+      "old_text_sha256": "1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847",
+      "new_text_sha256": "1a97d32f481bcbded46d5d6310e305772a221057967f0268813df49deff75847",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_recoupment_disposal",
+        "tax_recoupment_listed_kind",
+        "tax_recoupment_paid_for_you",
+        "tax_recoupment_reasonable_extent",
+        "tax_recoupment_remission",
+        "tax_recoupment_termination_excluded"
+      ]
+    },
+    {
+      "provision": "20-35",
+      "extractor_version": 5,
+      "old_text_sha256": "a7e4db4e20d77eabd17d248d980b93019e13de646c16e02f5cef76670dc71f4e",
+      "new_text_sha256": "a7e4db4e20d77eabd17d248d980b93019e13de646c16e02f5cef76670dc71f4e",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_recoupment_received_early",
+        "tax_recoupment_single_year"
+      ]
+    },
+    {
+      "provision": "20-40",
+      "extractor_version": 5,
+      "old_text_sha256": "da0473536340f0b6fee7bc7e3902f9a764eb34a47e4ba39924b83478b7e8210d",
+      "new_text_sha256": "da0473536340f0b6fee7bc7e3902f9a764eb34a47e4ba39924b83478b7e8210d",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_recoupment_multi_year_trigger"
+      ]
+    },
+    {
+      "provision": "20-45",
+      "extractor_version": 5,
+      "old_text_sha256": "44a41c970a94b8830fc940f795ddda46efecc70b30728fef802b4b4abbd791b9",
+      "new_text_sha256": "44a41c970a94b8830fc940f795ddda46efecc70b30728fef802b4b4abbd791b9",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_recoupment_balancing_trigger"
+      ]
+    },
+    {
+      "provision": "20-50",
+      "extractor_version": 5,
+      "old_text_sha256": "32257fa544d6e182b581cbbc0da5f90caa556b609fc9592a9995ef7d7324d06a",
+      "new_text_sha256": "32257fa544d6e182b581cbbc0da5f90caa556b609fc9592a9995ef7d7324d06a",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_recoupment_partial_application",
+        "tax_recoupment_partial_scope"
+      ]
+    },
+    {
+      "provision": "25-15",
+      "extractor_version": 5,
+      "old_text_sha256": "b30729d4df3495165e86f05e3f6acac5a67bdd8053ce7835766985a53355ac09",
+      "new_text_sha256": "b30729d4df3495165e86f05e3f6acac5a67bdd8053ce7835766985a53355ac09",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_15_lease_repair"
+      ]
+    },
+    {
+      "provision": "25-20",
+      "extractor_version": 5,
+      "old_text_sha256": "774e695cbaadaeb42c7270167c06aa338b6293e8f5bc1890355678d9d5d75885",
+      "new_text_sha256": "774e695cbaadaeb42c7270167c06aa338b6293e8f5bc1890355678d9d5d75885",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_20_document",
+        "tax_s25_20_partial"
+      ]
+    },
+    {
+      "provision": "25-25",
+      "extractor_version": 5,
+      "old_text_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+      "new_text_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_25_immediate",
+        "tax_s25_25_immediate_limit",
+        "tax_s25_25_partial",
+        "tax_s25_25_period_years",
+        "tax_s25_25_scope",
+        "tax_s25_25_sole"
+      ]
+    },
+    {
+      "provision": "25-30",
+      "extractor_version": 5,
+      "old_text_sha256": "c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a",
+      "new_text_sha256": "c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_30_borrowed",
+        "tax_s25_30_excluded",
+        "tax_s25_30_partial",
+        "tax_s25_30_property"
+      ]
+    },
+    {
+      "provision": "25-35",
+      "extractor_version": 5,
+      "old_text_sha256": "cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082",
+      "new_text_sha256": "cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_35_bought",
+        "tax_s25_35_luxury_cap",
+        "tax_s25_35_ordinary",
+        "tax_s25_35_part"
+      ]
+    },
+    {
+      "provision": "25-40",
+      "extractor_version": 5,
+      "old_text_sha256": "04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586",
+      "new_text_sha256": "04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_40_notice",
+        "tax_s25_40_plan",
+        "tax_s25_40_property_condition",
+        "tax_s25_40_sale_bar"
+      ]
+    },
+    {
+      "provision": "25-5",
+      "extractor_version": 5,
+      "old_text_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
+      "new_text_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_5_capital",
+        "tax_s25_5_excluded",
+        "tax_s25_5_other_limit",
+        "tax_s25_5_property_use",
+        "tax_s25_5_purpose",
+        "tax_s25_5_trustee"
+      ]
+    },
+    {
+      "provision": "25-50",
+      "extractor_version": 5,
+      "old_text_sha256": "5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231",
+      "new_text_sha256": "5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_50_other_deduction",
+        "tax_s25_50_past_services",
+        "tax_s25_50_recipient"
+      ]
+    },
+    {
+      "provision": "25-55",
+      "extractor_version": 5,
+      "old_text_sha256": "10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0",
+      "new_text_sha256": "10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_55_general_route",
+        "tax_s25_55_limit",
+        "tax_s25_55_membership"
+      ]
+    },
+    {
+      "provision": "25-60",
+      "extractor_version": 5,
+      "old_text_sha256": "fd69a4c2aabeee857db1b4cec6c79bd061edfc1bfa7ff07ef19c689b35fe0683",
+      "new_text_sha256": "fd69a4c2aabeee857db1b4cec6c79bd061edfc1bfa7ff07ef19c689b35fe0683",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_60_election"
+      ]
+    },
+    {
+      "provision": "25-65",
+      "extractor_version": 5,
+      "old_text_sha256": "ea8fa242b95766b5b7b864583051a284550bad53b7a19f2b17cdc5429eebf811",
+      "new_text_sha256": "ea8fa242b95766b5b7b864583051a284550bad53b7a19f2b17cdc5429eebf811",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_65_election",
+        "tax_s25_65_limit",
+        "tax_s25_65_recoupment"
+      ]
+    },
+    {
+      "provision": "25-70",
+      "extractor_version": 5,
+      "old_text_sha256": "98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f",
+      "new_text_sha256": "98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s25_70_bar",
+        "tax_s25_70_own_food",
+        "tax_s25_70_public"
+      ]
+    },
+    {
+      "provision": "26-10",
+      "extractor_version": 5,
+      "old_text_sha256": "115ef4c2aba581fb3df56b41319cfba177895267c60282b8405a65ca5e80816a",
+      "new_text_sha256": "115ef4c2aba581fb3df56b41319cfba177895267c60282b8405a65ca5e80816a",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_10_paid_leave",
+        "tax_s26_10_transfer"
+      ]
+    },
+    {
+      "provision": "26-25",
+      "extractor_version": 5,
+      "old_text_sha256": "325aa7a62b4a977c7e55ae05b92e68308cdc4a78f8e1596ae197cb393022fca4",
+      "new_text_sha256": "325aa7a62b4a977c7e55ae05b92e68308cdc4a78f8e1596ae197cb393022fca4",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_25_noncash",
+        "tax_s26_25_restored",
+        "tax_s26_25_withholding"
+      ]
+    },
+    {
+      "provision": "26-26",
+      "extractor_version": 5,
+      "old_text_sha256": "c753d03c3f570732a210b48ca4e395ac76eff6cc5b66f87bb2651162c9017d99",
+      "new_text_sha256": "c753d03c3f570732a210b48ca4e395ac76eff6cc5b66f87bb2651162c9017d99",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_26_dividend",
+        "tax_s26_26_nonshare"
+      ]
+    },
+    {
+      "provision": "26-30",
+      "extractor_version": 5,
+      "old_text_sha256": "ad25fcbe87a7fb633f9c56db514b4c991e591a50f2f0cc6e8727506057c28b3f",
+      "new_text_sha256": "ad25fcbe87a7fb633f9c56db514b4c991e591a50f2f0cc6e8727506057c28b3f",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_30_deemed_employee",
+        "tax_s26_30_deemed_employer",
+        "tax_s26_30_fringe",
+        "tax_s26_30_religious_payment",
+        "tax_s26_30_substantial_duties",
+        "tax_s26_30_travel_bar"
+      ]
+    },
+    {
+      "provision": "26-35",
+      "extractor_version": 5,
+      "old_text_sha256": "4494a38e16d3c0df94a1adf4b9b6d20ccf56ff5d036e3f39e712d2aafe26cb58",
+      "new_text_sha256": "4494a38e16d3c0df94a1adf4b9b6d20ccf56ff5d036e3f39e712d2aafe26cb58",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_35_limit",
+        "tax_s26_35_partnership_related",
+        "tax_s26_35_recipient",
+        "tax_s26_35_related"
+      ]
+    },
+    {
+      "provision": "26-40",
+      "extractor_version": 5,
+      "old_text_sha256": "ad610055cad22dfd846895a6d1982c5ec47820768035efa5848e59c2318276ef",
+      "new_text_sha256": "ad610055cad22dfd846895a6d1982c5ec47820768035efa5848e59c2318276ef",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_40_family"
+      ]
+    },
+    {
+      "provision": "26-45",
+      "extractor_version": 5,
+      "old_text_sha256": "f79ed0475d0ecddde2e90626f17b1a507fb49e32d1e076ec60d878dd3422c818",
+      "new_text_sha256": "f79ed0475d0ecddde2e90626f17b1a507fb49e32d1e076ec60d878dd3422c818",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_45_bar",
+        "tax_s26_45_club",
+        "tax_s26_45_fringe"
+      ]
+    },
+    {
+      "provision": "26-5",
+      "extractor_version": 5,
+      "old_text_sha256": "b1312c3fbf496e1c38783e6c681b4a41e302f3801a2866afb885fe7e43e28e42",
+      "new_text_sha256": "b1312c3fbf496e1c38783e6c681b4a41e302f3801a2866afb885fe7e43e28e42",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_5_interest",
+        "tax_s26_5_penalty"
+      ]
+    },
+    {
+      "provision": "26-54",
+      "extractor_version": 5,
+      "old_text_sha256": "492079fd088fe37c83220d63cb6d1ee96fa697364c14d12b2474e565b680dfc2",
+      "new_text_sha256": "492079fd088fe37c83220d63cb6d1ee96fa697364c14d12b2474e565b680dfc2",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_54_amendment",
+        "tax_s26_54_bar"
+      ]
+    },
+    {
+      "provision": "26-55",
+      "extractor_version": 5,
+      "old_text_sha256": "d8892396ec2a9a4f85dc9ae6cc7eaf9f270e31c1b70cfcc528c7b6dce8319a31",
+      "new_text_sha256": "d8892396ec2a9a4f85dc9ae6cc7eaf9f270e31c1b70cfcc528c7b6dce8319a31",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_55_excluded_from_limit",
+        "tax_s26_55_pool"
+      ]
+    },
+    {
+      "provision": "26-60",
+      "extractor_version": 5,
+      "old_text_sha256": "1ca45cfd32243d5496e55c4c6d37a9243825bd632b48ec9309dc495ee2245b51",
+      "new_text_sha256": "1ca45cfd32243d5496e55c4c6d37a9243825bd632b48ec9309dc495ee2245b51",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s26_60_surcharge"
+      ]
+    },
+    {
+      "provision": "36-10",
+      "extractor_version": 5,
+      "old_text_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+      "new_text_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "income_tax_assessment_act_1997_section_36_10_tax_loss_remainder",
+        "tax_loss_calc_included_deduction",
+        "tax_loss_calc_loss_year",
+        "tax_loss_calc_shipping",
+        "tax_loss_calc_subtract_exempt"
+      ]
+    },
+    {
+      "provision": "36-15",
+      "extractor_version": 5,
+      "old_text_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+      "new_text_sha256": "c5a2d448dadfa27cace09e64d62ccf727d0c56357ee95d7294027bce8f00f92f",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_div36_36_15_exempt_deficit",
+        "tax_div36_36_15_exempt_surplus",
+        "tax_div36_36_15_no_exempt",
+        "tax_div36_36_15_oldest_first",
+        "tax_div36_36_15_scope"
+      ]
+    },
+    {
+      "provision": "36-17",
+      "extractor_version": 5,
+      "old_text_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "new_text_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_div36_36_17_amendment_limit",
+        "tax_div36_36_17_change_choice",
+        "tax_div36_36_17_choice_limit",
+        "tax_div36_36_17_choice_nil",
+        "tax_div36_36_17_exempt_deficit",
+        "tax_div36_36_17_exempt_surplus",
+        "tax_div36_36_17_new_choice",
+        "tax_div36_36_17_no_exempt",
+        "tax_div36_36_17_oldest_first",
+        "tax_div36_36_17_recalculation",
+        "tax_div36_36_17_return",
+        "tax_div36_36_17_scope",
+        "tax_div36_36_17_shipping"
+      ]
+    },
+    {
+      "provision": "36-20",
+      "extractor_version": 5,
+      "old_text_sha256": "80d7e4439c155a05c2ebe9b39b92d23afda62743938a9fff36eed8cacdf02216",
+      "new_text_sha256": "80d7e4439c155a05c2ebe9b39b92d23afda62743938a9fff36eed8cacdf02216",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_div36_36_20_foreign",
+        "tax_div36_36_20_resident"
+      ]
+    },
+    {
+      "provision": "36-35",
+      "extractor_version": 5,
+      "old_text_sha256": "d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8",
+      "new_text_sha256": "d0cca457137c32983931bffdf8e982b97c0ac0af4b46e3bf994020b69eb9c1c8",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_div36_36_35_annulment",
+        "tax_div36_36_35_bankrupt",
+        "tax_div36_36_35_release"
+      ]
+    },
+    {
+      "provision": "36-40",
+      "extractor_version": 5,
+      "old_text_sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13",
+      "new_text_sha256": "85778d48d64f212fb8f46c7261dd861edc6f80b74e8efe707232c521d17e8a13",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_div36_36_40_film_component",
+        "tax_div36_36_40_film_payment",
+        "tax_div36_36_40_modified_component",
+        "tax_div36_36_40_payment"
+      ]
+    },
+    {
+      "provision": "36-45",
+      "extractor_version": 5,
+      "old_text_sha256": "7f8a2defbf4f181232ab8581aeeb870b086324fe6f394a6f6332f7b586b46e7f",
+      "new_text_sha256": "7f8a2defbf4f181232ab8581aeeb870b086324fe6f394a6f6332f7b586b46e7f",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_div36_36_45_film_cap",
+        "tax_div36_36_45_general_cap"
+      ]
+    },
+    {
+      "provision": "36-55",
+      "extractor_version": 5,
+      "old_text_sha256": "76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68",
+      "new_text_sha256": "76ae1c4b79d9cc701f1d5573d734ab50e54ff0e4407823ffefa1f038dd2bfc68",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_div36_36_55_conversion",
+        "tax_div36_36_55_excess",
+        "tax_div36_36_55_loss_year"
+      ]
+    },
+    {
+      "provision": "4-1",
+      "extractor_version": 5,
+      "old_text_sha256": "4a7caa179adde83fd2668a4e9e7987d780431cc2a081fe0e7287148f369f5d97",
+      "new_text_sha256": "4a7caa179adde83fd2668a4e9e7987d780431cc2a081fe0e7287148f369f5d97",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_entity_income_tax"
+      ]
+    },
+    {
+      "provision": "4-10",
+      "extractor_version": 5,
+      "old_text_sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8",
+      "new_text_sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s4_10_company_year",
+        "tax_s4_10_method",
+        "tax_s4_10_other_basis",
+        "tax_s4_10_substituted_year"
+      ]
+    },
+    {
+      "provision": "4-25",
+      "extractor_version": 5,
+      "old_text_sha256": "965cefb1466f0277f2d983256c4d4ead7c1c119989b044a962054d33a346db38",
+      "new_text_sha256": "965cefb1466f0277f2d983256c4d4ead7c1c119989b044a962054d33a346db38",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_basic_increase"
+      ]
+    },
+    {
+      "provision": "4-5",
+      "extractor_version": 5,
+      "old_text_sha256": "d0e252c4ae98744c6ab66ab599e8592332d1fec38ac879017425c8f90718d45a",
+      "new_text_sha256": "d0e252c4ae98744c6ab66ab599e8592332d1fec38ac879017425c8f90718d45a",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_you_general_entities"
+      ]
+    },
+    {
+      "provision": "40-130",
+      "extractor_version": 5,
+      "old_text_sha256": "f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e",
+      "new_text_sha256": "f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_method_binding",
+        "tax_method_deadline",
+        "tax_method_recalculation"
+      ]
+    },
+    {
+      "provision": "40-135",
+      "extractor_version": 5,
+      "old_text_sha256": "0470d79549e0259b8d7f506fa45955f10f018b4b184ef837ecb12517e33f46cd",
+      "new_text_sha256": "0470d79549e0259b8d7f506fa45955f10f018b4b184ef837ecb12517e33f46cd",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_method_anti_avoidance"
+      ]
+    },
+    {
+      "provision": "40-140",
+      "extractor_version": 5,
+      "old_text_sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b",
+      "new_text_sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_method_eligible",
+        "tax_method_information",
+        "tax_method_notice",
+        "tax_method_one_notice",
+        "tax_method_partner_notice",
+        "tax_method_partner_refusal",
+        "tax_method_refusal"
+      ]
+    },
+    {
+      "provision": "40-25",
+      "extractor_version": 5,
+      "old_text_sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775",
+      "new_text_sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_depreciation_division250_full",
+        "tax_depreciation_division250_part",
+        "tax_depreciation_held",
+        "tax_depreciation_leisure",
+        "tax_depreciation_non_taxable",
+        "tax_depreciation_pool",
+        "tax_depreciation_purpose"
+      ]
+    },
+    {
+      "provision": "40-30",
+      "extractor_version": 5,
+      "old_text_sha256": "9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f",
+      "new_text_sha256": "9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_depreciation_asset",
+        "tax_depreciation_intangible",
+        "tax_depreciation_renewal",
+        "tax_depreciation_separate"
+      ]
+    },
+    {
+      "provision": "40-35",
+      "extractor_version": 5,
+      "old_text_sha256": "bafaa0f6360eaec124449a6513052ac80e06794d0ee50f9eee10bc1b66b43746",
+      "new_text_sha256": "bafaa0f6360eaec124449a6513052ac80e06794d0ee50f9eee10bc1b66b43746",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_depreciation_joint"
+      ]
+    },
+    {
+      "provision": "40-45",
+      "extractor_version": 5,
+      "old_text_sha256": "4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433",
+      "new_text_sha256": "4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_depreciation_capital_works",
+        "tax_depreciation_film",
+        "tax_depreciation_film_offset",
+        "tax_depreciation_work_item"
+      ]
+    },
+    {
+      "provision": "40-50",
+      "extractor_version": 5,
+      "old_text_sha256": "d4c22e5e6028d2555fc23af83aaf94fad03c3797d4353fb31d26810191ba9bb9",
+      "new_text_sha256": "d4c22e5e6028d2555fc23af83aaf94fad03c3797d4353fb31d26810191ba9bb9",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_depreciation_other_subdivision",
+        "tax_depreciation_software_pool"
+      ]
+    },
+    {
+      "provision": "40-55",
+      "extractor_version": 5,
+      "old_text_sha256": "09a24438dc20fb888b06ab11a55b8c8aeac7e395a14d2df150981eaf0a55a2cc",
+      "new_text_sha256": "09a24438dc20fb888b06ab11a55b8c8aeac7e395a14d2df150981eaf0a55a2cc",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_depreciation_car_method"
+      ]
+    },
+    {
+      "provision": "40-60",
+      "extractor_version": 5,
+      "old_text_sha256": "3568c4d67bf06c0d5fb52c3cfcc91d5984b1c85b2a4fc44ec3dfba2d7c996900",
+      "new_text_sha256": "3568c4d67bf06c0d5fb52c3cfcc91d5984b1c85b2a4fc44ec3dfba2d7c996900",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_depreciation_restart",
+        "tax_depreciation_start"
+      ]
+    },
+    {
+      "provision": "40-65",
+      "extractor_version": 5,
+      "old_text_sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f",
+      "new_text_sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_method_associate",
+        "tax_method_choice",
+        "tax_method_fallback",
+        "tax_method_former",
+        "tax_method_parallel",
+        "tax_method_pool",
+        "tax_method_sequential"
+      ]
+    },
+    {
+      "provision": "40-70",
+      "extractor_version": 5,
+      "old_text_sha256": "22305619f876119185076f6d50dfaf37c05baf9fdb56b0ef665e5ba546ac4e51",
+      "new_text_sha256": "22305619f876119185076f6d50dfaf37c05baf9fdb56b0ef665e5ba546ac4e51",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_calc_excluded_70"
+      ]
+    },
+    {
+      "provision": "40-72",
+      "extractor_version": 5,
+      "old_text_sha256": "54b18ff46407cc8b420a16e6846bbe17c137c075e9cc75fa331195760f57b318",
+      "new_text_sha256": "54b18ff46407cc8b420a16e6846bbe17c137c075e9cc75fa331195760f57b318",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_calc_excluded_72",
+        "tax_calc_post_2006"
+      ]
+    },
+    {
+      "provision": "40-75",
+      "extractor_version": 5,
+      "old_text_sha256": "19df8a35cde1797607bf9bb19140589e99df0152ca260a553e3b852b171103a3",
+      "new_text_sha256": "19df8a35cde1797607bf9bb19140589e99df0152ca260a553e3b852b171103a3",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_calc_change_year",
+        "tax_calc_fixed_intangible",
+        "tax_calc_rollover"
+      ]
+    },
+    {
+      "provision": "5-10",
+      "extractor_version": 5,
+      "old_text_sha256": "7236555766c95f141c400730d881d1597ec27e269a1dd065680f725ea967b4f8",
+      "new_text_sha256": "7236555766c95f141c400730d881d1597ec27e269a1dd065680f725ea967b4f8",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_shortfall_due"
+      ]
+    },
+    {
+      "provision": "5-15",
+      "extractor_version": 5,
+      "old_text_sha256": "0209ec4d29fd28ab0448f8bbca5040c78dd6c6c9e99e2d3861d895be59e81dff",
+      "new_text_sha256": "0209ec4d29fd28ab0448f8bbca5040c78dd6c6c9e99e2d3861d895be59e81dff",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_general_interest",
+        "tax_general_interest_period"
+      ]
+    },
+    {
+      "provision": "5-5",
+      "extractor_version": 5,
+      "old_text_sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d",
+      "new_text_sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_amended_extra_due",
+        "tax_due_assessment",
+        "tax_due_before_assessment",
+        "tax_late_notice_due",
+        "tax_other_original_due",
+        "tax_self_original_due"
+      ]
+    },
+    {
+      "provision": "6-10",
+      "extractor_version": 5,
+      "old_text_sha256": "8b4198e746b21dda3c26aea94e9cfafcca48f76dd4b6d4448ec9d830f57b89fc",
+      "new_text_sha256": "8b4198e746b21dda3c26aea94e9cfafcca48f76dd4b6d4448ec9d830f57b89fc",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "income_tax_assessment_act_1997_section_6_10_residency_source_inclusion_scope",
+        "income_tax_assessment_act_1997_section_6_10_statutory_income_definition",
+        "income_tax_assessment_act_1997_section_6_10_unreceived_amount_application_rule"
+      ]
+    },
+    {
+      "provision": "6-15",
+      "extractor_version": 5,
+      "old_text_sha256": "44eb3d68062206bcab3154696d5c71442d2bb453fdddf5406c7bf23d861bd76c",
+      "new_text_sha256": "44eb3d68062206bcab3154696d5c71442d2bb453fdddf5406c7bf23d861bd76c",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "income_tax_assessment_act_1997_section_6_15_explicit_nonassessable_grounds"
+      ]
+    },
+    {
+      "provision": "6-20",
+      "extractor_version": 5,
+      "old_text_sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61",
+      "new_text_sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s6_20_made_exempt",
+        "tax_s6_20_nane_exclusion",
+        "tax_s6_20_ordinary_excluded",
+        "tax_s6_20_statutory_exempt"
+      ]
+    },
+    {
+      "provision": "6-23",
+      "extractor_version": 5,
+      "old_text_sha256": "a741c634343ef811afdb9da4d4ae37caa2ed0579d68be7e88e97dee2b2b714d6",
+      "new_text_sha256": "a741c634343ef811afdb9da4d4ae37caa2ed0579d68be7e88e97dee2b2b714d6",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s6_23_nane"
+      ]
+    },
+    {
+      "provision": "6-25",
+      "extractor_version": 5,
+      "old_text_sha256": "4d951bb3dd3f24e284d8b173ec1422a2f7322c8c06a24df13cf3df9fcfa87031",
+      "new_text_sha256": "4d951bb3dd3f24e284d8b173ec1422a2f7322c8c06a24df13cf3df9fcfa87031",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s6_25_priority",
+        "tax_s6_25_single_inclusion"
+      ]
+    },
+    {
+      "provision": "6-5",
+      "extractor_version": 5,
+      "old_text_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "new_text_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "income_tax_assessment_act_1997_section_6_5_scope",
+        "tax_s6_5_deemed_receipt",
+        "tax_s6_5_foreign",
+        "tax_s6_5_resident"
+      ]
+    },
+    {
+      "provision": "63-10",
+      "extractor_version": 5,
+      "old_text_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "new_text_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_offset_earlier_same_item_s63_10",
+        "tax_offset_item_10_s63_10",
+        "tax_offset_item_15_s63_10",
+        "tax_offset_item_20_s63_10",
+        "tax_offset_item_21_s63_10",
+        "tax_offset_item_22_s63_10",
+        "tax_offset_item_30_s63_10",
+        "tax_offset_item_32_s63_10",
+        "tax_offset_item_33_s63_10",
+        "tax_offset_item_35_s63_10",
+        "tax_offset_item_3_s63_10",
+        "tax_offset_item_40_s63_10",
+        "tax_offset_item_45_s63_10",
+        "tax_offset_item_5_s63_10"
+      ]
+    },
+    {
+      "provision": "65-30",
+      "extractor_version": 5,
+      "old_text_sha256": "d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba",
+      "new_text_sha256": "d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_offset_base_rate_cents_s65_30",
+        "tax_offset_other_rate_cents_s65_30",
+        "tax_offset_reduce_carry_s65_30"
+      ]
+    },
+    {
+      "provision": "65-35",
+      "extractor_version": 5,
+      "old_text_sha256": "08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b",
+      "new_text_sha256": "08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_offset_base_rate_cents_s65_35",
+        "tax_offset_other_rate_cents_s65_35",
+        "tax_offset_prior_exempt_s65_35"
+      ]
+    },
+    {
+      "provision": "65-40",
+      "extractor_version": 5,
+      "old_text_sha256": "36583316b33cf7cf889445854dd0f3fd4258c1a4db7f56d82ff7010dcbb7e22e",
+      "new_text_sha256": "36583316b33cf7cf889445854dd0f3fd4258c1a4db7f56d82ff7010dcbb7e22e",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_offset_company_bar_s65_40",
+        "tax_offset_company_part_s65_40"
+      ]
+    },
+    {
+      "provision": "67-20",
+      "extractor_version": 5,
+      "old_text_sha256": "5348264e2770d74449266b970611cff21099a2dfbd32d4d1ed7cff54fbc98803",
+      "new_text_sha256": "5348264e2770d74449266b970611cff21099a2dfbd32d4d1ed7cff54fbc98803",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_offset_refundable_scope_s67_20"
+      ]
+    },
+    {
+      "provision": "67-25",
+      "extractor_version": 5,
+      "old_text_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+      "new_text_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_offset_franked_base_s67_25",
+        "tax_offset_franked_corporate_bar_s67_25",
+        "tax_offset_franked_indirect_bar_s67_25",
+        "tax_offset_franked_pe_bar_s67_25",
+        "tax_offset_franked_trust_bar_s67_25",
+        "tax_offset_franked_trustee_bar_s67_25",
+        "tax_offset_venture_corporate_bar_s67_25"
+      ]
+    },
+    {
+      "provision": "67-30",
+      "extractor_version": 5,
+      "old_text_sha256": "9e32b7bf877d927232d42478e266dd933da978595d00f87ae685e7ce80755a63",
+      "new_text_sha256": "9e32b7bf877d927232d42478e266dd933da978595d00f87ae685e7ce80755a63",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_offset_rd_refundable_s67_30"
+      ]
+    },
+    {
+      "provision": "70-100",
+      "extractor_version": 5,
+      "old_text_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "new_text_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_stock_closing_election",
+        "tax_stock_closing_value_choice",
+        "tax_stock_deceased_signatory",
+        "tax_stock_elected_inclusion",
+        "tax_stock_election_ineffective",
+        "tax_stock_election_time",
+        "tax_stock_election_written",
+        "tax_stock_market_value",
+        "tax_stock_notional_disposal",
+        "tax_stock_transferee_price"
+      ]
+    },
+    {
+      "provision": "70-105",
+      "extractor_version": 5,
+      "old_text_sha256": "9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61",
+      "new_text_sha256": "9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_stock_death_closing_election",
+        "tax_stock_death_devolution",
+        "tax_stock_death_election_scope",
+        "tax_stock_death_election_time",
+        "tax_stock_death_market_value",
+        "tax_stock_death_nil_election",
+        "tax_stock_death_transferee_election"
+      ]
+    },
+    {
+      "provision": "70-110",
+      "extractor_version": 5,
+      "old_text_sha256": "a54f3579f01c82f91a9d1f20776eddd0e45a1eba0e7271eecc1e93220589fca1",
+      "new_text_sha256": "a54f3579f01c82f91a9d1f20776eddd0e45a1eba0e7271eecc1e93220589fca1",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_stock_emissions_exception",
+        "tax_stock_withdrawal"
+      ]
+    },
+    {
+      "provision": "70-115",
+      "extractor_version": 5,
+      "old_text_sha256": "cc4f6f7864d0a91b85dbe7be6ff37a397ff0ac4ef5ca1c149d3d9fcb33664e2e",
+      "new_text_sha256": "cc4f6f7864d0a91b85dbe7be6ff37a397ff0ac4ef5ca1c149d3d9fcb33664e2e",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_stock_lost_stock_compensation"
+      ]
+    },
+    {
+      "provision": "70-35",
+      "extractor_version": 5,
+      "old_text_sha256": "57fef2285d24ed8bb5893c1a9bf985e5d7c575f33d0fadfb0b306099fdf26d7c",
+      "new_text_sha256": "57fef2285d24ed8bb5893c1a9bf985e5d7c575f33d0fadfb0b306099fdf26d7c",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_stock_compare",
+        "tax_stock_deduction",
+        "tax_stock_income"
+      ]
+    },
+    {
+      "provision": "70-40",
+      "extractor_version": 5,
+      "old_text_sha256": "475e81f290df5eb31e837b500a5369f8e3f212e3222bba51b164f657a0867745",
+      "new_text_sha256": "475e81f290df5eb31e837b500a5369f8e3f212e3222bba51b164f657a0867745",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_stock_opening_nil",
+        "tax_stock_opening_value"
+      ]
+    },
+    {
+      "provision": "70-45",
+      "extractor_version": 5,
+      "old_text_sha256": "ba50cb9e02979e70952f7c1e4ed63e0ffdc4ec23942781f340a9b062bf7be9a7",
+      "new_text_sha256": "ba50cb9e02979e70952f7c1e4ed63e0ffdc4ec23942781f340a9b062bf7be9a7",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_stock_gst_adjustment",
+        "tax_stock_other_rules",
+        "tax_stock_valuation_election"
+      ]
+    },
+    {
+      "provision": "70-50",
+      "extractor_version": 5,
+      "old_text_sha256": "a169457050a35032236e766ef16a310347eabc866674e0fa771d0f60fd08786b",
+      "new_text_sha256": "a169457050a35032236e766ef16a310347eabc866674e0fa771d0f60fd08786b",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_stock_below_values_election"
+      ]
+    },
+    {
+      "provision": "70-90",
+      "extractor_version": 5,
+      "old_text_sha256": "e71a49cf7c1ccb2aa3122f27643bfc833125c3652bf9c87fbeb11304474aa227",
+      "new_text_sha256": "e71a49cf7c1ccb2aa3122f27643bfc833125c3652bf9c87fbeb11304474aa227",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_stock_actual_proceeds_excluded",
+        "tax_stock_disposal_scope",
+        "tax_stock_gift_valuation"
+      ]
+    },
+    {
+      "provision": "70-95",
+      "extractor_version": 5,
+      "old_text_sha256": "dc73c91cbba845355e40129e8aad8748d33953e2bbb17ce5b548652c2f13db01",
+      "new_text_sha256": "dc73c91cbba845355e40129e8aad8748d33953e2bbb17ce5b548652c2f13db01",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_stock_acquirer_price"
+      ]
+    },
+    {
+      "provision": "8-1",
+      "extractor_version": 5,
+      "old_text_sha256": "91da35e0ade3903b5527adf96f41fd032892a55ff7ddf3512981c9321c4ed462",
+      "new_text_sha256": "91da35e0ade3903b5527adf96f41fd032892a55ff7ddf3512981c9321c4ed462",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "income_tax_assessment_act_1997_section_8_1_general_deduction"
+      ]
+    },
+    {
+      "provision": "8-10",
+      "extractor_version": 5,
+      "old_text_sha256": "cb6308da28e55938ff545a50859f2f734d3ce72d38a25be229b18826c16f3a13",
+      "new_text_sha256": "cb6308da28e55938ff545a50859f2f734d3ce72d38a25be229b18826c16f3a13",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "income_tax_assessment_act_1997_section_8_10_no_double_deduction_scope"
+      ]
+    },
+    {
+      "provision": "8-5",
+      "extractor_version": 5,
+      "old_text_sha256": "4ed62c7c3799638ba2fe56b42f67ac019c6f22d64731338efd60271b16e84e66",
+      "new_text_sha256": "4ed62c7c3799638ba2fe56b42f67ac019c6f22d64731338efd60271b16e84e66",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_s8_5_limit",
+        "tax_s8_5_specific"
+      ]
+    },
+    {
+      "provision": "9-5",
+      "extractor_version": 5,
+      "old_text_sha256": "90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5",
+      "new_text_sha256": "90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5",
+      "text_identical": true,
+      "new_matches": 1,
+      "rule_ids": [
+        "tax_amit_trustee_table",
+        "tax_super_provider_table",
+        "tax_table_previous_year"
+      ]
+    }
+  ],
+  "formula_images": {
+    "40-70": {
+      "older": {
+        "alt": "Start formula Base value times start fraction Days held over 365 end fraction times start fraction 150% over Asset's *effective life end fraction end formula",
+        "sha256": "9339e1dc6edb86120477551d031450f03b24f41e9b762779e57a0ea509b09c04"
+      },
+      "newer": {
+        "alt": "Start formula Base value times start fraction Days held over 365 end fraction times start fraction 150% over Asset's *effective life end fraction end formula",
+        "sha256": "8cc16cfade111e854797526c6c457b9d43310d4d400e732352606c5e6c881030"
+      },
+      "bytes_identical": false,
+      "description_identical": true
+    },
+    "40-72": {
+      "older": {
+        "alt": "Start formula *Base value times start fraction Days held over 365 end fraction times start fraction 200% over Asset's *effective life end fraction end formula",
+        "sha256": "5690ca5d17a345fcbeed1ee301132f0a9367063d256b19e04c3c703f682d1011"
+      },
+      "newer": {
+        "alt": "Start formula *Base value times start fraction Days held over 365 end fraction times start fraction 200% over Asset's *effective life end fraction end formula",
+        "sha256": "2e6b6fe1ed7a24b860d2c87039b80e54d667a3ac055706c0fbdc73c8c1dfe9cc"
+      },
+      "bytes_identical": false,
+      "description_identical": true
+    },
+    "40-75": {
+      "older": {
+        "alt": "Start formula Asset's *cost times start fraction Days held over 365 end fraction times start fraction 100% over Asset's *effective life end fraction end formula",
+        "sha256": "bcfa9fd8a59d5209d2ecbd9779db3764800b3fdff49c49a311a7f197745117f1"
+      },
+      "newer": {
+        "alt": "Start formula Asset's *cost times start fraction Days held over 365 end fraction times start fraction 100% over Asset's *effective life end fraction end formula",
+        "sha256": "a4a7d6909a946b6caefa0d7b3f31fe12a1957a8dce67b68d403ef6b394c52c2f"
+      },
+      "bytes_identical": false,
+      "description_identical": true
+    }
+  },
+  "limits": "Normalized heading text and selected formula images only. Identical text does not establish unchanged definitions, commencement or cross-references."
+}

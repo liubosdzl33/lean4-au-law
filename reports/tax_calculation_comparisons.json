@@ -1,0 +1,3644 @@
+{
+  "drafts_sha256": "0e071996fac6903c556f2f1716890d32e045e822527559a054559abcac2b5945",
+  "model_sha256": "3fba38f8a185572dcc96736eae59f0e5ec21447cb489cd7694fc72d0819145bb",
+  "checks_sha256": "69ebc5a19090541f5e76a544f65b68a61259c80afc7cc3ba0e7f6088e89c2705",
+  "comparisons": [
+    {
+      "section": "40-70_2",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "in_house_software": true,
+            "intellectual_property": false,
+            "copyright_in_film": true,
+            "spectrum_licence": false,
+            "site_access_right": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "in_house_software": true,
+            "intellectual_property": true,
+            "copyright_in_film": true,
+            "spectrum_licence": false,
+            "site_access_right": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 378,
+        "generated_tokens": 229,
+        "elapsed_ms": 3357.38,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "40-72_1",
+      "status": "compared",
+      "cases": 2,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 447,
+        "generated_tokens": 160,
+        "elapsed_ms": 1796.5,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "40-75_5",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 396,
+        "generated_tokens": 232,
+        "elapsed_ms": 2730.43,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "40-75_2",
+      "status": "compared",
+      "cases": 256,
+      "disagreements": 254,
+      "witnesses": [
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": false,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": false,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": false,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": false,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": false,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": false,
+            "currency_reduction": true,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": false,
+            "currency_increase": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "recalculated_life": true,
+            "later_year_second_element": true,
+            "debt_forgiveness_reduction": true,
+            "remaining_life_calculated": true,
+            "involuntary_disposal_reduction": true,
+            "tax_credit_adjustment": true,
+            "currency_reduction": true,
+            "currency_increase": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 836,
+        "generated_tokens": 289,
+        "elapsed_ms": 4576.14,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs are mapped positionally to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

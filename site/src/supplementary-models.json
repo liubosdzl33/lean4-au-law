@@ -257,5 +257,12 @@
     "source_pins": "data/tax_method_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TaxDepreciationMethods.lean",
     "label": "Depreciation methods and notices"
+  },
+  {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00471",
+    "source_pins": "data/tax_calculation_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/TaxDepreciationCalculations.lean",
+    "label": "Depreciation calculations"
   }
 ]

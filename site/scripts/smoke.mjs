@@ -441,6 +441,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def directorProductionRequired');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def directorProductionRequired/).waitFor();
+  await page.goto(base + '#/laws/income-tax-assessment-act-1997%3AC2026C00471');
+  await page.getByRole('link', { name: /Depreciation calculations/ }).click();
+  await page.locator('.source-line').getByText(/def diminishingAllowed/).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem pool_excludes_both_calculations');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem pool_excludes_both_calculations/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

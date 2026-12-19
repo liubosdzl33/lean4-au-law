@@ -8362,6 +8362,150 @@ theorem tax_method_one_notice_depends_on_priorNoticeSameAsset :
 theorem tax_method_one_notice_rejecting_assignment :
     tax_method_one_notice true = false := rfl
 
+/- Reviewed on 2026-12-19. Diminishing value excludes the listed intangibles, with the film copyright exception.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-70 Diminishing value method / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 22305619f876119185076f6d50dfaf37c05baf9fdb56b0ef665e5ba546ac4e51. -/
+def tax_calc_excluded_70 (inHouseSoftware intellectualProperty copyrightInFilm spectrumLicence telecommunicationsSiteAccessRight : Bool) : Bool :=
+  (inHouseSoftware || (intellectualProperty && (!copyrightInFilm)) || spectrumLicence || telecommunicationsSiteAccessRight)
+theorem tax_calc_excluded_70_satisfying_assignment :
+    tax_calc_excluded_70 false false false false true = true := rfl
+theorem tax_calc_excluded_70_depends_on_inHouseSoftware :
+    (tax_calc_excluded_70 false false false false false = false) ∧
+      tax_calc_excluded_70 true false false false false = true := by constructor <;> rfl
+theorem tax_calc_excluded_70_depends_on_intellectualProperty :
+    (tax_calc_excluded_70 false false false false false = false) ∧
+      tax_calc_excluded_70 false true false false false = true := by constructor <;> rfl
+theorem tax_calc_excluded_70_depends_on_copyrightInFilm :
+    (tax_calc_excluded_70 false true false false false = true) ∧
+      tax_calc_excluded_70 false true true false false = false := by constructor <;> rfl
+theorem tax_calc_excluded_70_depends_on_spectrumLicence :
+    (tax_calc_excluded_70 false false false false false = false) ∧
+      tax_calc_excluded_70 false false false true false = true := by constructor <;> rfl
+theorem tax_calc_excluded_70_depends_on_telecommunicationsSiteAccessRight :
+    (tax_calc_excluded_70 false false false false false = false) ∧
+      tax_calc_excluded_70 false false false false true = true := by constructor <;> rfl
+theorem tax_calc_excluded_70_rejecting_assignment :
+    tax_calc_excluded_70 false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Diminishing value excludes the listed intangibles, with the film copyright exception.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-72 Diminishing value method for post ‑ 9 May 2006 assets / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 54b18ff46407cc8b420a16e6846bbe17c137c075e9cc75fa331195760f57b318. -/
+def tax_calc_excluded_72 (inHouseSoftware intellectualProperty copyrightInFilm spectrumLicence telecommunicationsSiteAccessRight : Bool) : Bool :=
+  (inHouseSoftware || (intellectualProperty && (!copyrightInFilm)) || spectrumLicence || telecommunicationsSiteAccessRight)
+theorem tax_calc_excluded_72_satisfying_assignment :
+    tax_calc_excluded_72 false false false false true = true := rfl
+theorem tax_calc_excluded_72_depends_on_inHouseSoftware :
+    (tax_calc_excluded_72 false false false false false = false) ∧
+      tax_calc_excluded_72 true false false false false = true := by constructor <;> rfl
+theorem tax_calc_excluded_72_depends_on_intellectualProperty :
+    (tax_calc_excluded_72 false false false false false = false) ∧
+      tax_calc_excluded_72 false true false false false = true := by constructor <;> rfl
+theorem tax_calc_excluded_72_depends_on_copyrightInFilm :
+    (tax_calc_excluded_72 false true false false false = true) ∧
+      tax_calc_excluded_72 false true true false false = false := by constructor <;> rfl
+theorem tax_calc_excluded_72_depends_on_spectrumLicence :
+    (tax_calc_excluded_72 false false false false false = false) ∧
+      tax_calc_excluded_72 false false false true false = true := by constructor <;> rfl
+theorem tax_calc_excluded_72_depends_on_telecommunicationsSiteAccessRight :
+    (tax_calc_excluded_72 false false false false false = false) ∧
+      tax_calc_excluded_72 false false false false true = true := by constructor <;> rfl
+theorem tax_calc_excluded_72_rejecting_assignment :
+    tax_calc_excluded_72 false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Section 40-72 applies where holding began on or after 10 May 2006.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-72 Diminishing value method for post ‑ 9 May 2006 assets / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 54b18ff46407cc8b420a16e6846bbe17c137c075e9cc75fa331195760f57b318. -/
+def tax_calc_post_2006 (startedHoldingOnOrAfter10May2006 : Bool) : Bool :=
+  startedHoldingOnOrAfter10May2006
+theorem tax_calc_post_2006_satisfying_assignment :
+    tax_calc_post_2006 true = true := rfl
+theorem tax_calc_post_2006_depends_on_startedHoldingOnOrAfter10May2006 :
+    (tax_calc_post_2006 false = false) ∧
+      tax_calc_post_2006 true = true := by constructor <;> rfl
+theorem tax_calc_post_2006_rejecting_assignment :
+    tax_calc_post_2006 false = false := rfl
+
+/- Reviewed on 2026-12-19. A listed change requires adjustment for the change year and later years.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-75 Prime cost method / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 19df8a35cde1797607bf9bb19140589e99df0152ca260a553e3b852b171103a3. -/
+def tax_calc_change_year (recalculatedLife laterYearSecondElement debtForgivenessReduction remainingLifeCalculated involuntaryDisposalReduction taxCreditAdjustment currencyReduction currencyIncrease : Bool) : Bool :=
+  (recalculatedLife || laterYearSecondElement || debtForgivenessReduction || remainingLifeCalculated || involuntaryDisposalReduction || taxCreditAdjustment || currencyReduction || currencyIncrease)
+theorem tax_calc_change_year_satisfying_assignment :
+    tax_calc_change_year false false false false false false false true = true := rfl
+theorem tax_calc_change_year_depends_on_recalculatedLife :
+    (tax_calc_change_year false false false false false false false false = false) ∧
+      tax_calc_change_year true false false false false false false false = true := by constructor <;> rfl
+theorem tax_calc_change_year_depends_on_laterYearSecondElement :
+    (tax_calc_change_year false false false false false false false false = false) ∧
+      tax_calc_change_year false true false false false false false false = true := by constructor <;> rfl
+theorem tax_calc_change_year_depends_on_debtForgivenessReduction :
+    (tax_calc_change_year false false false false false false false false = false) ∧
+      tax_calc_change_year false false true false false false false false = true := by constructor <;> rfl
+theorem tax_calc_change_year_depends_on_remainingLifeCalculated :
+    (tax_calc_change_year false false false false false false false false = false) ∧
+      tax_calc_change_year false false false true false false false false = true := by constructor <;> rfl
+theorem tax_calc_change_year_depends_on_involuntaryDisposalReduction :
+    (tax_calc_change_year false false false false false false false false = false) ∧
+      tax_calc_change_year false false false false true false false false = true := by constructor <;> rfl
+theorem tax_calc_change_year_depends_on_taxCreditAdjustment :
+    (tax_calc_change_year false false false false false false false false = false) ∧
+      tax_calc_change_year false false false false false true false false = true := by constructor <;> rfl
+theorem tax_calc_change_year_depends_on_currencyReduction :
+    (tax_calc_change_year false false false false false false false false = false) ∧
+      tax_calc_change_year false false false false false false true false = true := by constructor <;> rfl
+theorem tax_calc_change_year_depends_on_currencyIncrease :
+    (tax_calc_change_year false false false false false false false false = false) ∧
+      tax_calc_change_year false false false false false false false true = true := by constructor <;> rfl
+theorem tax_calc_change_year_rejecting_assignment :
+    tax_calc_change_year false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a section 40-340 roll-over, remaining life is measured at the transferor balancing event.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-75 Prime cost method / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 19df8a35cde1797607bf9bb19140589e99df0152ca260a553e3b852b171103a3. -/
+def tax_calc_rollover (rolloverUnder340 : Bool) : Bool :=
+  rolloverUnder340
+theorem tax_calc_rollover_satisfying_assignment :
+    tax_calc_rollover true = true := rfl
+theorem tax_calc_rollover_depends_on_rolloverUnder340 :
+    (tax_calc_rollover false = false) ∧
+      tax_calc_rollover true = true := by constructor <;> rfl
+theorem tax_calc_rollover_rejecting_assignment :
+    tax_calc_rollover false = false := rfl
+
+/- Reviewed on 2026-12-19. Use remaining fixed life for listed acquired intangibles, except table items 5, 7 and 8.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-75 Prime cost method / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 19df8a35cde1797607bf9bb19140589e99df0152ca260a553e3b852b171103a3. -/
+def tax_calc_fixed_intangible (intangible inTable40957 excludedTableItem acquiredFromFormerHolder : Bool) : Bool :=
+  (intangible && inTable40957 && (!excludedTableItem) && acquiredFromFormerHolder)
+theorem tax_calc_fixed_intangible_satisfying_assignment :
+    tax_calc_fixed_intangible true true false true = true := rfl
+theorem tax_calc_fixed_intangible_depends_on_intangible :
+    (tax_calc_fixed_intangible false true false true = false) ∧
+      tax_calc_fixed_intangible true true false true = true := by constructor <;> rfl
+theorem tax_calc_fixed_intangible_depends_on_inTable40957 :
+    (tax_calc_fixed_intangible true false false true = false) ∧
+      tax_calc_fixed_intangible true true false true = true := by constructor <;> rfl
+theorem tax_calc_fixed_intangible_depends_on_excludedTableItem :
+    (tax_calc_fixed_intangible true true false true = true) ∧
+      tax_calc_fixed_intangible true true true true = false := by constructor <;> rfl
+theorem tax_calc_fixed_intangible_depends_on_acquiredFromFormerHolder :
+    (tax_calc_fixed_intangible true true false false = false) ∧
+      tax_calc_fixed_intangible true true false true = true := by constructor <;> rfl
+theorem tax_calc_fixed_intangible_rejecting_assignment :
+    tax_calc_fixed_intangible false false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -13249,5 +13393,77 @@ theorem tax_method_one_notice_input_assignments_are_distinct : (booleanAssignmen
 theorem tax_method_one_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem tax_method_one_notice_truth_table_true_count : booleanTrueCount tax_method_one_notice_truth_table = 1 := by decide
 theorem tax_method_one_notice_truth_table_false_count : booleanFalseCount tax_method_one_notice_truth_table = 1 := by decide
+
+def tax_calc_excluded_70_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [inHouseSoftware, intellectualProperty, copyrightInFilm, spectrumLicence, telecommunicationsSiteAccessRight] =>
+        tax_calc_excluded_70 inHouseSoftware intellectualProperty copyrightInFilm spectrumLicence telecommunicationsSiteAccessRight
+    | _ => false)
+theorem tax_calc_excluded_70_truth_table_row_count : tax_calc_excluded_70_truth_table.length = 32 := by simp [tax_calc_excluded_70_truth_table, booleanAssignments_length]
+theorem tax_calc_excluded_70_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_calc_excluded_70_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_calc_excluded_70_truth_table_true_count : booleanTrueCount tax_calc_excluded_70_truth_table = 29 := by decide
+theorem tax_calc_excluded_70_truth_table_false_count : booleanFalseCount tax_calc_excluded_70_truth_table = 3 := by decide
+
+def tax_calc_excluded_72_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [inHouseSoftware, intellectualProperty, copyrightInFilm, spectrumLicence, telecommunicationsSiteAccessRight] =>
+        tax_calc_excluded_72 inHouseSoftware intellectualProperty copyrightInFilm spectrumLicence telecommunicationsSiteAccessRight
+    | _ => false)
+theorem tax_calc_excluded_72_truth_table_row_count : tax_calc_excluded_72_truth_table.length = 32 := by simp [tax_calc_excluded_72_truth_table, booleanAssignments_length]
+theorem tax_calc_excluded_72_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_calc_excluded_72_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_calc_excluded_72_truth_table_true_count : booleanTrueCount tax_calc_excluded_72_truth_table = 29 := by decide
+theorem tax_calc_excluded_72_truth_table_false_count : booleanFalseCount tax_calc_excluded_72_truth_table = 3 := by decide
+
+def tax_calc_post_2006_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [startedHoldingOnOrAfter10May2006] =>
+        tax_calc_post_2006 startedHoldingOnOrAfter10May2006
+    | _ => false)
+theorem tax_calc_post_2006_truth_table_row_count : tax_calc_post_2006_truth_table.length = 2 := by simp [tax_calc_post_2006_truth_table, booleanAssignments_length]
+theorem tax_calc_post_2006_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_calc_post_2006_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_calc_post_2006_truth_table_true_count : booleanTrueCount tax_calc_post_2006_truth_table = 1 := by decide
+theorem tax_calc_post_2006_truth_table_false_count : booleanFalseCount tax_calc_post_2006_truth_table = 1 := by decide
+
+def tax_calc_change_year_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [recalculatedLife, laterYearSecondElement, debtForgivenessReduction, remainingLifeCalculated, involuntaryDisposalReduction, taxCreditAdjustment, currencyReduction, currencyIncrease] =>
+        tax_calc_change_year recalculatedLife laterYearSecondElement debtForgivenessReduction remainingLifeCalculated involuntaryDisposalReduction taxCreditAdjustment currencyReduction currencyIncrease
+    | _ => false)
+theorem tax_calc_change_year_truth_table_row_count : tax_calc_change_year_truth_table.length = 256 := by simp [tax_calc_change_year_truth_table, booleanAssignments_length]
+theorem tax_calc_change_year_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem tax_calc_change_year_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem tax_calc_change_year_truth_table_true_count : booleanTrueCount tax_calc_change_year_truth_table = 255 := by decide
+theorem tax_calc_change_year_truth_table_false_count : booleanFalseCount tax_calc_change_year_truth_table = 1 := by decide
+
+def tax_calc_rollover_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [rolloverUnder340] =>
+        tax_calc_rollover rolloverUnder340
+    | _ => false)
+theorem tax_calc_rollover_truth_table_row_count : tax_calc_rollover_truth_table.length = 2 := by simp [tax_calc_rollover_truth_table, booleanAssignments_length]
+theorem tax_calc_rollover_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_calc_rollover_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_calc_rollover_truth_table_true_count : booleanTrueCount tax_calc_rollover_truth_table = 1 := by decide
+theorem tax_calc_rollover_truth_table_false_count : booleanFalseCount tax_calc_rollover_truth_table = 1 := by decide
+
+def tax_calc_fixed_intangible_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [intangible, inTable40957, excludedTableItem, acquiredFromFormerHolder] =>
+        tax_calc_fixed_intangible intangible inTable40957 excludedTableItem acquiredFromFormerHolder
+    | _ => false)
+theorem tax_calc_fixed_intangible_truth_table_row_count : tax_calc_fixed_intangible_truth_table.length = 16 := by simp [tax_calc_fixed_intangible_truth_table, booleanAssignments_length]
+theorem tax_calc_fixed_intangible_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_calc_fixed_intangible_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_calc_fixed_intangible_truth_table_true_count : booleanTrueCount tax_calc_fixed_intangible_truth_table = 1 := by decide
+theorem tax_calc_fixed_intangible_truth_table_false_count : booleanFalseCount tax_calc_fixed_intangible_truth_table = 15 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

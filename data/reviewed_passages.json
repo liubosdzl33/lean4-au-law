@@ -25903,6 +25903,89 @@
               "sha256": "f2e7c38ac53689afd68763d3f41b0b7b3cf2a2f0217fe42080674bbb3062feeb"
             }
           }
+        },
+        "40-70": {
+          "provision_key": "v3:119560e7496d00d545ae9ed75bfaedadb80ac4d1138abf43d57dfb59ee3a451a",
+          "text_sha256": "22305619f876119185076f6d50dfaf37c05baf9fdb56b0ef665e5ba546ac4e51",
+          "passages": {
+            "40-70(1)": {
+              "start": 33,
+              "end": 1054,
+              "sha256": "bdb20651c4c98999f0700a7e5c4eaa7b8fc70ab18c182c34bc5b378d003624b0"
+            },
+            "40-70(2)": {
+              "start": 1055,
+              "end": 1337,
+              "sha256": "3fe0343e5d2c7d3c121c9e39bb751173b4019c56f84ab50857d6ea460cc3df37"
+            },
+            "40-70(3)": {
+              "start": 1338,
+              "end": 1512,
+              "sha256": "78cc42739ec96f6c31e29a7ca6f504afd0fe2787ddabcc9a0fafbbf5e31ab617"
+            }
+          }
+        },
+        "40-72": {
+          "provision_key": "v3:ea64452796ee4ca1fd74292886a6bf756421e155b429daf99f0edb686fc45dff",
+          "text_sha256": "54b18ff46407cc8b420a16e6846bbe17c137c075e9cc75fa331195760f57b318",
+          "passages": {
+            "40-72(1)": {
+              "start": 62,
+              "end": 649,
+              "sha256": "88ab65012617b6a8619dc164f62afedaa9d586a5883f9b59381e0ba78cac45c4"
+            },
+            "40-72(2)": {
+              "start": 650,
+              "end": 932,
+              "sha256": "3fe0343e5d2c7d3c121c9e39bb751173b4019c56f84ab50857d6ea460cc3df37"
+            },
+            "40-72(3)": {
+              "start": 933,
+              "end": 1107,
+              "sha256": "78cc42739ec96f6c31e29a7ca6f504afd0fe2787ddabcc9a0fafbbf5e31ab617"
+            }
+          }
+        },
+        "40-75": {
+          "provision_key": "v3:98a3e015aba976821b3f15bd8e5ec1cfdce1f794f874fec353de09a3e5f09652",
+          "text_sha256": "19df8a35cde1797607bf9bb19140589e99df0152ca260a553e3b852b171103a3",
+          "passages": {
+            "40-75(1)": {
+              "start": 26,
+              "end": 486,
+              "sha256": "67fae47ef7ae69665bf59a8219ba3872e41c6399e7c990dbc05191bccbf602a9"
+            },
+            "40-75(2)": {
+              "start": 487,
+              "end": 2140,
+              "sha256": "7bc666cc13a2cfca0bcdfa14f7bc0af6b047e89c960c2c9fe69cd8aba4d5462e"
+            },
+            "40-75(3)": {
+              "start": 2141,
+              "end": 2432,
+              "sha256": "34fc43d0e496ac37d555e6e9c2e585781645a896333c5b5ec45062ed8d29b605"
+            },
+            "40-75(4)": {
+              "start": 2433,
+              "end": 2793,
+              "sha256": "acdf3941531501cf5d810c80c0e80660f2546595cbe8faba0e6dd3b18f88e544"
+            },
+            "40-75(5)": {
+              "start": 2794,
+              "end": 3139,
+              "sha256": "26994cf988a123496425d706dbdb706a49982abe8da4588d1b6c523abd587b9f"
+            },
+            "40-75(6)": {
+              "start": 3140,
+              "end": 3370,
+              "sha256": "1d280a4ca0bdfb701e29cd53263d0ca2a41776748e03792660e2fa233e56fa66"
+            },
+            "40-75(7)": {
+              "start": 3371,
+              "end": 3710,
+              "sha256": "1a423e3dcb8f0afa6bee63398273e0a380708d396dc757314bbb61ee7193accc"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -27197,6 +27280,24 @@
         ],
         "tax_method_one_notice": [
           "40-140(6)"
+        ],
+        "tax_calc_excluded_70": [
+          "40-70(2)"
+        ],
+        "tax_calc_excluded_72": [
+          "40-72(2)"
+        ],
+        "tax_calc_post_2006": [
+          "40-72(1)"
+        ],
+        "tax_calc_change_year": [
+          "40-75(2)"
+        ],
+        "tax_calc_rollover": [
+          "40-75(4)"
+        ],
+        "tax_calc_fixed_intangible": [
+          "40-75(5)"
         ]
       }
     },

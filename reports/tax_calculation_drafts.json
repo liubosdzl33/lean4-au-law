@@ -1,0 +1,475 @@
+{
+  "config": {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00471",
+    "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+    "model": "qwen3:8b",
+    "jobs": {
+      "40-70_2": {
+        "task": "Which listed assets are excluded from diminishing value?",
+        "inputs": [
+          "in_house_software",
+          "intellectual_property",
+          "copyright_in_film",
+          "spectrum_licence",
+          "site_access_right"
+        ]
+      },
+      "40-72_1": {
+        "task": "When does the post-2006 diminishing value provision apply?",
+        "inputs": [
+          "started_holding_on_or_after_10_may_2006"
+        ]
+      },
+      "40-75_5": {
+        "task": "When must the acquired intangible asset formula be adjusted?",
+        "inputs": [
+          "intangible",
+          "in_table_40_95_7",
+          "excluded_table_item",
+          "acquired_from_former_holder"
+        ]
+      },
+      "40-75_2": {
+        "task": "Which changes require adjustment of the prime cost formula?",
+        "inputs": [
+          "recalculated_life",
+          "later_year_second_element",
+          "debt_forgiveness_reduction",
+          "remaining_life_calculated",
+          "involuntary_disposal_reduction",
+          "tax_credit_adjustment",
+          "currency_reduction",
+          "currency_increase"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "40-70_2": {
+      "binding": {
+        "section": "40-70",
+        "focus": "2",
+        "start": 1055,
+        "end": 1338,
+        "sha256": "ef796ca3c53e1510f53f3f5d3d41a6b3ee334a8d547cde3178e923e3f8f889af"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3357.38,
+            "prompt_sha256": "e14aed1273f577cec7ab79adaa91a21a88d0cf07076526fa8072ae9eac2ddbd8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 378,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 132341614,
+            "input_vocabulary": [
+              "in_house_software",
+              "intellectual_property",
+              "copyright_in_film",
+              "spectrum_licence",
+              "site_access_right"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excluded_from_diminishing_value",
+        "meaning": "true means the asset is explicitly excluded from the diminishing value method",
+        "inputs": [
+          "in_house_software",
+          "intellectual_property",
+          "copyright_in_film",
+          "spectrum_licence",
+          "site_access_right"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "in_house_software",
+              "value": true
+            },
+            {
+              "input": "copyright_in_film",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "intellectual_property",
+              "value": true
+            },
+            {
+              "input": "copyright_in_film",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "spectrum_licence",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "site_access_right",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "excludes only the listed assets",
+          "does not model the exception for copyright in a film"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "in_house_software"
+              },
+              {
+                "not": {
+                  "var": "copyright_in_film"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "intellectual_property"
+              },
+              {
+                "not": {
+                  "var": "copyright_in_film"
+                }
+              }
+            ]
+          },
+          {
+            "var": "spectrum_licence"
+          },
+          {
+            "var": "site_access_right"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 87,
+        "end": 219,
+        "sha256": "4f8085c159db6381222dff448e20ff3d44e0cb538fd5da4e35e7938f62612bd0",
+        "truth_table_rows": 32,
+        "true_rows": 27,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excluded_from_diminishing_value (arg_in_house_software arg_intellectual_property arg_copyright_in_film arg_spectrum_licence arg_site_access_right : Bool) : Bool :=\n  ((arg_in_house_software && (!arg_copyright_in_film)) || (arg_intellectual_property && (!arg_copyright_in_film)) || arg_spectrum_licence || arg_site_access_right)\ntheorem candidate_excluded_from_diminishing_value_has_true_case : candidate_excluded_from_diminishing_value false false false false true = true := by decide\ntheorem candidate_excluded_from_diminishing_value_has_false_case : candidate_excluded_from_diminishing_value false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-72_1": {
+      "binding": {
+        "section": "40-72",
+        "focus": "1",
+        "start": 62,
+        "end": 650,
+        "sha256": "4decde728c03e5dab9cfecf1888b6853689e03b63a7b3c7bd13b9cdd29d619bc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1796.5,
+            "prompt_sha256": "65687cc6c497f05b0d1416c5356a18009f317baadd379e906299f00703694f4a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 447,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 132670201,
+            "input_vocabulary": [
+              "started_holding_on_or_after_10_may_2006"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "started_holding_on_or_after_10_may_2006",
+        "meaning": "true means the asset was acquired on or after 10 May 2006",
+        "inputs": [
+          "started_holding_on_or_after_10_may_2006"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "started_holding_on_or_after_10_may_2006",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "exception for intangibles not modeled",
+          "recalculation of effective life not modeled",
+          "changed circumstances not modeled"
+        ]
+      },
+      "formula": {
+        "var": "started_holding_on_or_after_10_may_2006"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 189,
+        "sha256": "521858b00a858b736ad16fe7eab72dce0216f064009726cae486e6415be146dd",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_started_holding_on_or_after_10_may_2006 (arg_started_holding_on_or_after_10_may_2006 : Bool) : Bool :=\n  arg_started_holding_on_or_after_10_may_2006\ntheorem candidate_started_holding_on_or_after_10_may_2006_has_true_case : candidate_started_holding_on_or_after_10_may_2006 true = true := by decide\ntheorem candidate_started_holding_on_or_after_10_may_2006_has_false_case : candidate_started_holding_on_or_after_10_may_2006 false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-75_5": {
+      "binding": {
+        "section": "40-75",
+        "focus": "5",
+        "start": 2794,
+        "end": 3140,
+        "sha256": "bf64656c7041815dcae75d5ea3cdaa2d60a0d8cc7b8f98a1b589ec997ec82e56"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2730.43,
+            "prompt_sha256": "d3e7957568ef122de26a78dbef133feddbf23e58e9b340636d31bec84f0e8f6f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 396,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 134433981,
+            "input_vocabulary": [
+              "intangible",
+              "in_table_40_95_7",
+              "excluded_table_item",
+              "acquired_from_former_holder"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "adjust_formula",
+        "meaning": "true means the acquired intangible asset formula must be adjusted",
+        "inputs": [
+          "intangible",
+          "in_table_40_95_7",
+          "excluded_table_item",
+          "acquired_from_former_holder"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "intangible",
+              "value": true
+            },
+            {
+              "input": "in_table_40_95_7",
+              "value": true
+            },
+            {
+              "input": "excluded_table_item",
+              "value": false
+            },
+            {
+              "input": "acquired_from_former_holder",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "excluded_table_item is not explicitly referenced in the condition but is implied by the exclusion of items 5, 7 or 8",
+          "the adjustment applies for the income year in which the asset is acquired and later years, but this is not modeled as a condition for the gate"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "intangible"
+          },
+          {
+            "var": "in_table_40_95_7"
+          },
+          {
+            "not": {
+              "var": "excluded_table_item"
+            }
+          },
+          {
+            "var": "acquired_from_former_holder"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 247,
+        "sha256": "4b0126249eee2e6dc3cdd72398ede5a14f6735240adb93b1c93dab5ebab489e0",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_adjust_formula (arg_intangible arg_in_table_40_95_7 arg_excluded_table_item arg_acquired_from_former_holder : Bool) : Bool :=\n  (arg_intangible && arg_in_table_40_95_7 && (!arg_excluded_table_item) && arg_acquired_from_former_holder)\ntheorem candidate_adjust_formula_has_true_case : candidate_adjust_formula true true false true = true := by decide\ntheorem candidate_adjust_formula_has_false_case : candidate_adjust_formula false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-75_2": {
+      "binding": {
+        "section": "40-75",
+        "focus": "2",
+        "start": 487,
+        "end": 2141,
+        "sha256": "603192b79d465bd7903ebd7a831f97cf1d376c94bbb3b7c64ed1a5d3834e005d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4576.14,
+            "prompt_sha256": "fc56884eb281ca75fc559cf45888f152d2962659e53539bce5ebfdc615d9f0bb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 836,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 289,
+            "load_duration_ns": 133516134,
+            "input_vocabulary": [
+              "recalculated_life",
+              "later_year_second_element",
+              "debt_forgiveness_reduction",
+              "remaining_life_calculated",
+              "involuntary_disposal_reduction",
+              "tax_credit_adjustment",
+              "currency_reduction",
+              "currency_increase"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "adjust_prime_cost_formula",
+        "meaning": "true means the prime cost formula must be adjusted for the change year",
+        "inputs": [
+          "recalculated_life",
+          "later_year_second_element",
+          "debt_forgiveness_reduction",
+          "remaining_life_calculated",
+          "involuntary_disposal_reduction",
+          "tax_credit_adjustment",
+          "currency_reduction",
+          "currency_increase"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "recalculated_life",
+              "value": true
+            },
+            {
+              "input": "later_year_second_element",
+              "value": true
+            },
+            {
+              "input": "debt_forgiveness_reduction",
+              "value": true
+            },
+            {
+              "input": "remaining_life_calculated",
+              "value": true
+            },
+            {
+              "input": "involuntary_disposal_reduction",
+              "value": true
+            },
+            {
+              "input": "tax_credit_adjustment",
+              "value": true
+            },
+            {
+              "input": "currency_reduction",
+              "value": true
+            },
+            {
+              "input": "currency_increase",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "adjustments for undeducted core technology expenditure are not modeled",
+          "adjustments under subdivision 40 ‑ BA or 40 ‑ BB are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "recalculated_life"
+          },
+          {
+            "var": "later_year_second_element"
+          },
+          {
+            "var": "debt_forgiveness_reduction"
+          },
+          {
+            "var": "remaining_life_calculated"
+          },
+          {
+            "var": "involuntary_disposal_reduction"
+          },
+          {
+            "var": "tax_credit_adjustment"
+          },
+          {
+            "var": "currency_reduction"
+          },
+          {
+            "var": "currency_increase"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 316,
+        "sha256": "6db95f7aa3ab9c85b62f9be7081eca58470de8da7dd77ed828373d2848028c2b",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_adjust_prime_cost_formula (arg_recalculated_life arg_later_year_second_element arg_debt_forgiveness_reduction arg_remaining_life_calculated arg_involuntary_disposal_reduction arg_tax_credit_adjustment arg_currency_reduction arg_currency_increase : Bool) : Bool :=\n  (arg_recalculated_life && arg_later_year_second_element && arg_debt_forgiveness_reduction && arg_remaining_life_calculated && arg_involuntary_disposal_reduction && arg_tax_credit_adjustment && arg_currency_reduction && arg_currency_increase)\ntheorem candidate_adjust_prime_cost_formula_has_true_case : candidate_adjust_prime_cost_formula true true true true true true true true = true := by decide\ntheorem candidate_adjust_prime_cost_formula_has_false_case : candidate_adjust_prime_cost_formula false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

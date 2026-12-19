@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 164,
-    "counted_rows": 1305,
-    "assignments": 28703,
-    "disagreements": 9231,
-    "reports_with_disagreements": 127,
+    "reports": 165,
+    "counted_rows": 1309,
+    "assignments": 29009,
+    "disagreements": 9487,
+    "reports_with_disagreements": 128,
     "uncounted_rows": 258,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -4285,6 +4285,30 @@
           "label": "reports/candidates/tax_benefits/tax-benefit-scholarship-inclusion.json",
           "assignments": 64,
           "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "tax_calculation_comparisons.json",
+      "sha256": "f9ab676b8e38031b9b6e45c87f2a3341c0b0eb66b0590717016e1efd1bc06b1d",
+      "counted_rows": 4,
+      "assignments": 306,
+      "disagreements": 256,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "40-70_2",
+          "assignments": 32,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "40-75_2",
+          "assignments": 256,
+          "disagreements": 254
         }
       ],
       "container": "list"

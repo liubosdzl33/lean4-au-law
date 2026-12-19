@@ -51603,6 +51603,174 @@
       },
       "expect": "overlap",
       "interpretation": "A penalty bar and preservation of a prior approval can coexist as separate effects."
+    },
+    {
+      "id": "tax-calc-diminishing-exclusion-alignment",
+      "variables": [
+        "inHouseSoftware",
+        "intellectualProperty",
+        "copyrightInFilm",
+        "spectrumLicence",
+        "telecommunicationsSiteAccessRight"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_calc_excluded_70",
+          "inputs": {
+            "inHouseSoftware": {
+              "var": "inHouseSoftware"
+            },
+            "intellectualProperty": {
+              "var": "intellectualProperty"
+            },
+            "copyrightInFilm": {
+              "var": "copyrightInFilm"
+            },
+            "spectrumLicence": {
+              "var": "spectrumLicence"
+            },
+            "telecommunicationsSiteAccessRight": {
+              "var": "telecommunicationsSiteAccessRight"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "tax_calc_excluded_72",
+            "inputs": {
+              "inHouseSoftware": {
+                "var": "inHouseSoftware"
+              },
+              "intellectualProperty": {
+                "var": "intellectualProperty"
+              },
+              "copyrightInFilm": {
+                "var": "copyrightInFilm"
+              },
+              "spectrumLicence": {
+                "var": "spectrumLicence"
+              },
+              "telecommunicationsSiteAccessRight": {
+                "var": "telecommunicationsSiteAccessRight"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The two diminishing-value provisions have the same listed intangible exclusions."
+    },
+    {
+      "id": "tax-calc-200-without-date",
+      "variables": [
+        "selected",
+        "startedHoldingOnOrAfter10May2006"
+      ],
+      "enabled": {
+        "var": "selected"
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "tax_calc_post_2006",
+            "inputs": {
+              "startedHoldingOnOrAfter10May2006": {
+                "var": "startedHoldingOnOrAfter10May2006"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Selecting the 200% provision before its holding-date threshold is an invalid supplied choice."
+    },
+    {
+      "id": "tax-calc-change-without-adjustment",
+      "variables": [
+        "recalculatedLife",
+        "laterYearSecondElement",
+        "debtForgivenessReduction",
+        "remainingLifeCalculated",
+        "involuntaryDisposalReduction",
+        "taxCreditAdjustment",
+        "currencyReduction",
+        "currencyIncrease",
+        "adjusted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_calc_change_year",
+          "inputs": {
+            "recalculatedLife": {
+              "var": "recalculatedLife"
+            },
+            "laterYearSecondElement": {
+              "var": "laterYearSecondElement"
+            },
+            "debtForgivenessReduction": {
+              "var": "debtForgivenessReduction"
+            },
+            "remainingLifeCalculated": {
+              "var": "remainingLifeCalculated"
+            },
+            "involuntaryDisposalReduction": {
+              "var": "involuntaryDisposalReduction"
+            },
+            "taxCreditAdjustment": {
+              "var": "taxCreditAdjustment"
+            },
+            "currencyReduction": {
+              "var": "currencyReduction"
+            },
+            "currencyIncrease": {
+              "var": "currencyIncrease"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "adjusted"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A listed change and an unadjusted calculation can be supplied together. The model rejects that calculation."
+    },
+    {
+      "id": "tax-calc-fixed-life-ignored",
+      "variables": [
+        "intangible",
+        "inTable40957",
+        "excludedTableItem",
+        "acquiredFromFormerHolder",
+        "usesOriginalLife"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_calc_fixed_intangible",
+          "inputs": {
+            "intangible": {
+              "var": "intangible"
+            },
+            "inTable40957": {
+              "var": "inTable40957"
+            },
+            "excludedTableItem": {
+              "var": "excludedTableItem"
+            },
+            "acquiredFromFormerHolder": {
+              "var": "acquiredFromFormerHolder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "usesOriginalLife"
+      },
+      "expect": "overlap",
+      "interpretation": "An eligible acquired intangible requires remaining fixed life. Using original life is an input conflict requiring review."
     }
   ]
 }

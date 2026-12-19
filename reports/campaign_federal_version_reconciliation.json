@@ -2,11 +2,11 @@
   "snapshot_sha256": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c",
   "snapshot_date": "2026-12-17",
   "inventory_records": 51724,
-  "campaign_pins": 44,
+  "campaign_pins": 45,
   "status_counts": {
     "date_only_match_unconfirmed": 4,
     "different_version": 7,
-    "registered_version_match": 33
+    "registered_version_match": 34
   },
   "duplicate_series": {
     "C2004A00818": [
@@ -207,6 +207,19 @@
         {
           "register_id": "C2026C00486",
           "start": "2026-10-27T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "copyright-act-1968",
+      "series_id": "C1968A00063",
+      "pinned_version": "C2026C00138",
+      "pinned_date": "2026-04-02",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00138",
+          "start": "2026-04-02T00:00:00"
         }
       ]
     },

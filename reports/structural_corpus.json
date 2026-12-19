@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "ecd3aa3c63bbf8582f279f087ff9d6399fd4d0fa0a4d6217b6d9a495e8139df0",
+  "manifest_sha256": "09df46c8fff403d3755917f1aba3eb3c08ef0ccf82013aef50f073f9477c9992",
   "extractor_version": 5,
   "sources": [
     {
@@ -355,6 +355,17 @@
       "lean_sha256": "815143bd057a92f3deaf7f817a622fbe0d71cba2076771f303f6dee2b53fc123"
     },
     {
+      "source_key": "copyright-act-1968",
+      "version_id": "C2026C00138",
+      "source_sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0",
+      "extractor_version": 5,
+      "heading_candidates": 633,
+      "local_label_candidates": 356,
+      "reference_candidates": 841,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceCopyrightAct1968.lean",
+      "lean_sha256": "b772d5b95045f94ed816bbee680f54dee08b4dfe352987c744b0a4cb0a1c2809"
+    },
+    {
       "source_key": "corporations-act-2001",
       "version_id": "C2026C00553",
       "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
@@ -487,8 +498,8 @@
       "lean_sha256": "ee28f221b31b7177bd1aa89d7319d8c257414bf3321639394bc96ef71531851f"
     }
   ],
-  "heading_candidates": 42134,
-  "local_label_candidates": 28109,
-  "reference_candidates": 99757,
+  "heading_candidates": 42767,
+  "local_label_candidates": 28465,
+  "reference_candidates": 100598,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

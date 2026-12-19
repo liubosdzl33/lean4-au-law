@@ -203,7 +203,7 @@
     "official_url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
     "register_url": "https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub",
     "model_path": "LeanAuLaw/Commonwealth/CopyrightFairDealing.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceCopyrightAct1968.lean",
     "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/copyright-act-1968-C2026C00138.json"
   },

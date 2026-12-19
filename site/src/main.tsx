@@ -206,7 +206,7 @@ function Home({ section }: { section: string | null }) {
         <p>Start with a law record to compare the published text and available model. Some records contain only the structure of an Act, and many provisions remain unmodeled. A checked proof establishes a property of the encoded definition. Legal interpretation still requires review.</p>
         <div className="walk-links">
           <a className="text-link" href="#/laws">Laws <Icon name="arrow" size={17}/></a>
-          <a className="text-link" href={docHref('reproduce')}>Checks guide <Icon name="arrow" size={17}/></a>
+          <a className="text-link" href={docHref('reproduce')}>Checks <Icon name="arrow" size={17}/></a>
         </div>
         <p className="purpose-disclaimer">The models are experimental and do not provide legal advice.</p>
       </div>
@@ -232,7 +232,7 @@ function Home({ section }: { section: string | null }) {
           <p>Lean checks claims about an encoded model. Reviewing the official text, its context and the model’s assumptions remains essential.</p>
           <div className="walk-links">
             <a className="text-link" href="#/learn">Try it <Icon name="arrow" size={17}/></a>
-            <a className="text-link" href={docHref('conflict_checks')}>Conflict guide <Icon name="arrow" size={17}/></a>
+            <a className="text-link" href={docHref('conflict_checks')}>Conflicts <Icon name="arrow" size={17}/></a>
           </div>
         </div>
         <ol className="steps">{[['Pin the source','Record the official compilation and its hash.'],['Draft and review','Local models propose conditions. Review the text, exceptions and assumptions.'],['Check in Lean','Build definitions and proofs for the selected encoding.'],['Test interactions','Compare explicitly modeled rules using stated assumptions.']].map(([title, text], i) =>
@@ -244,7 +244,7 @@ function Home({ section }: { section: string | null }) {
           <h3>How local AI helps</h3>
           <p>The drafting pipeline uses locally hosted models to propose rules from bounded source segments. A proposal can compile and still miss a legal condition. Review the source and assumptions before treating it as a reviewed model.</p>
           <div className="walk-links">
-            <a className="text-link" href={docHref('segment_campaign')}>Drafting guide <Icon name="arrow" size={16}/></a>
+            <a className="text-link" href={docHref('segment_campaign')}>Drafting <Icon name="arrow" size={16}/></a>
             <a className="text-link" href="#/benchmarks">Benchmarks <Icon name="arrow" size={16}/></a>
           </div>
         </div>
@@ -255,14 +255,14 @@ function Home({ section }: { section: string | null }) {
             <div><dt>Local matrix</dt><dd>{matrix.models} model tags across {matrix.sources} sources</dd></div>
           </dl>
           <p>JSON parsing measures output format. The benchmark also records a Luna CLI comparison with different usage accounting.</p>
-          <a className="text-link" href={docHref('benchmark')}>Benchmark guide <Icon name="arrow" size={16}/></a>
+          <a className="text-link" href={docHref('benchmark')}>Benchmark notes <Icon name="arrow" size={16}/></a>
         </div>
       </div>
     </section>
     <ExamplePreview/>
     <section id="posters" className="poster-section page-width">
       <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> VISUAL GUIDES</div><h2>Project posters</h2></div>
-        <a className="text-link" href={docHref('posters-readme')}>Poster guide <Icon name="arrow" size={17}/></a>
+        <a className="text-link" href={docHref('posters-readme')}>Poster notes <Icon name="arrow" size={17}/></a>
       </div>
       <div className="poster-grid">
         {[
@@ -335,7 +335,7 @@ const guidePaths: GuidePath[] = [
       links: [['Build & publish', 'portal_how_to'], ['Checks guide', 'reproduce'], ['Contribute', 'contributing']] },
     { title: 'Reference', description: 'Look up sources, reports and project details.', icon: 'layers',
       slug: 'reference', audience: 'Readers looking up evidence', outcome: 'Find recorded law versions, source attribution and the definitions used in coverage reports.',
-      links: [['Browse laws', 'law-index'], ['Portal reference', 'portal_reference'], ['Template credits', 'portal_template'], ['Sources', 'sources'], ['Coverage guide', 'formalization_gap']] },
+      links: [['Laws', 'law-index'], ['Portal reference', 'portal_reference'], ['Template credits', 'portal_template'], ['Sources', 'sources'], ['Coverage', 'formalization_gap']] },
     { title: 'Explanation', description: 'Understand the choices behind the project.', icon: 'chart',
       slug: 'explanation', audience: 'Researchers and reviewers', outcome: 'Understand how source versions, interpretations, proofs and conflict checks fit together.',
       links: [['Portal explanation', 'portal_explanation'], ['Reader guide', 'portal_reader_guide'], ['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
@@ -530,7 +530,7 @@ function Benchmarks() {
       <button key={k} className={sort === k ? 'chosen' : ''} onClick={() => setSort(k)}>{['Time', 'Valid JSON', 'Model'][i]}</button>)}</div>
     <div className="table-scroll"><table><thead><tr><th>Model</th><th>Valid JSON</th><th>Calls</th><th>Seconds</th></tr></thead>
       <tbody>{sorted.map(r => <tr key={r.model}><td><code>{r.model}</code></td><td>{r.valid_json}/{r.samples}</td><td>{r.calls}</td><td>{(r.elapsed_ms.sum / 1000).toFixed(2)}</td></tr>)}</tbody></table></div>
-    <p><a className="text-link" href={docHref('benchmark')}>Benchmark guide <Icon name="arrow" size={17}/></a></p>
+    <p><a className="text-link" href={docHref('benchmark')}>Benchmark notes <Icon name="arrow" size={17}/></a></p>
   </div>;
 }
 function Coverage() {
@@ -552,7 +552,7 @@ function Coverage() {
       <code>{s.headings_with_matching_rules}/{s.extracted_headings}</code>
     </div>)}</div>
     <p><a className="text-link" href={docHref('reports-comparison_review_index')}>Draft review</a></p>
-    <p><a className="text-link" href={docHref('formalization_gap')}>Coverage guide <Icon name="arrow" size={17}/></a></p>
+    <p><a className="text-link" href={docHref('formalization_gap')}>Coverage notes <Icon name="arrow" size={17}/></a></p>
   </div>;
 }
 function App() {

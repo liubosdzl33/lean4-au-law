@@ -34,8 +34,8 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
       <div className="record-grid">
         <section className="data-card"><span className="overline">01 · PRIMARY SOURCE</span><h2>Official legislation</h2>
           <p>Open the publisher’s recorded version. Check the compilation and source manifest for the version and any pinned hash.</p>
-          <div className="walk-links"><a className="text-link" href={law.official_url} target="_blank" rel="noreferrer">Official version ↗</a>
-            {law.register_url !== law.official_url && <a className="text-link" href={law.register_url} target="_blank" rel="noreferrer">Publisher page ↗</a>}</div>
+          <div className="walk-links"><a className="text-link" href={law.official_url} target="_blank" rel="noreferrer">Official text ↗</a>
+            {law.register_url !== law.official_url && <a className="text-link" href={law.register_url} target="_blank" rel="noreferrer">Publisher ↗</a>}</div>
         </section>
         <section className="data-card"><span className="overline">02 · FORMAL MODEL</span><h2>Lean representation</h2>
           <p>{law.status === 'Source structure only' ? 'This file records extracted source headings. Some instruments also include provisional local citation candidates.' : law.model_path ? 'Inspect the definitions and proofs for the selected provisions in this file.' : 'This version has no indexed Lean model yet.'}</p>

@@ -22,6 +22,9 @@ Inconsistent amounts return `none`. The result is subject to other limits.
 The model does not calculate effective life, pool balances or the Division
 250 percentage. It does not establish a final tax deduction.
 
+The [method and notice model](TAX_DEPRECIATION_METHODS.md) covers selected
+method-choice constraints and associate notices.
+
 ## Checks and drafts
 
 The [finite checks](../reports/tax_depreciation_checks.json) cover 21

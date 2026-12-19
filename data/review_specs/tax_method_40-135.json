@@ -1,0 +1,42 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-135",
+  "provision_key": "v3:3cd6a5dfe1be091967de6d6a1881c5d4eee41cda02890842d0defddd257ba430",
+  "provision_sha256": "0470d79549e0259b8d7f506fa45955f10f018b4b184ef837ecb12517e33f46cd",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-135": {
+      "start": 0,
+      "end": 470,
+      "sha256": "0470d79549e0259b8d7f506fa45955f10f018b4b184ef837ecb12517e33f46cd"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_method_anti_avoidance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section51AD",
+        "division16D"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section51AD"
+          },
+          {
+            "var": "division16D"
+          }
+        ]
+      },
+      "review_note": "The specified provisions apply to these deductions as if the holder were the owner instead of another person. This identifies the listed provisions, not their outcomes.",
+      "passage_ids": [
+        "40-135"
+      ]
+    }
+  ]
+}

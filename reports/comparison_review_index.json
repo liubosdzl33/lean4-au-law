@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 163,
-    "counted_rows": 1301,
-    "assignments": 28677,
-    "disagreements": 9227,
-    "reports_with_disagreements": 126,
+    "reports": 164,
+    "counted_rows": 1305,
+    "assignments": 28703,
+    "disagreements": 9231,
+    "reports_with_disagreements": 127,
     "uncounted_rows": 258,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -4316,6 +4316,30 @@
       "uncounted_rows": 7,
       "unbound_rows": 0,
       "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "tax_method_comparisons.json",
+      "sha256": "9502226c5d8bb988db1da33577bd13edd42fc8eb9da4fa99447bc5435153b266",
+      "counted_rows": 4,
+      "assignments": 26,
+      "disagreements": 4,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "40-65_4",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "40-140_6",
+          "assignments": 2,
+          "disagreements": 2
+        }
+      ],
       "container": "list"
     },
     {

@@ -1,0 +1,97 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-130",
+  "provision_key": "v3:223f9b8703375dc04721ea5f22cefe7f9b2114493e234af16be3069401546bd1",
+  "provision_sha256": "f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-130": {
+      "start": 0,
+      "end": 527,
+      "sha256": "f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e"
+    },
+    "40-130(1)": {
+      "start": 17,
+      "end": 262,
+      "sha256": "19c7a966b57d1b7d44fc3764b74d140d8602da78e7c16662db557e011b7aaed4"
+    },
+    "40-130(2)": {
+      "start": 263,
+      "end": 386,
+      "sha256": "cca08ce2cff7c4452c465dc3badf56196fefde9e90c9ec9a62770af49a0caabf"
+    },
+    "40-130(3)": {
+      "start": 387,
+      "end": 527,
+      "sha256": "aca0db8c9918214fcb41a9a7ff644e57563e34df992d0250802af9a98c44bcb4"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_method_deadline",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "byReturnLodgementDay",
+        "withinCommissionerExtension"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "byReturnLodgementDay"
+          },
+          {
+            "var": "withinCommissionerExtension"
+          }
+        ]
+      },
+      "review_note": "Make the choice by lodgement of the relevant income tax return or within further time allowed by the Commissioner.",
+      "passage_ids": [
+        "40-130(1)"
+      ]
+    },
+    {
+      "id": "tax_method_binding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "choiceMade",
+        "sameChoice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "choiceMade"
+          },
+          {
+            "not": {
+              "var": "sameChoice"
+            }
+          }
+        ]
+      },
+      "review_note": "A made choice binds the relevant year and later years. This screen identifies a proposed departure, before the subsection (3) exception.",
+      "passage_ids": [
+        "40-130(2)"
+      ]
+    },
+    {
+      "id": "tax_method_recalculation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "recalculateEffectiveLifeUnder40110"
+      ],
+      "formula": {
+        "var": "recalculateEffectiveLifeUnder40110"
+      },
+      "review_note": "The continuing-choice rule does not apply to a choice to recalculate effective life under section 40-110.",
+      "passage_ids": [
+        "40-130(3)"
+      ]
+    }
+  ]
+}

@@ -8026,6 +8026,342 @@ theorem tax_depreciation_restart_depends_on_startsUsingAgain :
 theorem tax_depreciation_restart_rejecting_assignment :
     tax_depreciation_restart false false = false := rfl
 
+/- Reviewed on 2026-12-19. Choose one of diminishing value and prime cost, subject to the exceptions and other applicable provisions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f. -/
+def tax_method_choice (diminishingValue primeCost : Bool) : Bool :=
+  ((diminishingValue || primeCost) && (!(diminishingValue && primeCost)))
+theorem tax_method_choice_satisfying_assignment :
+    tax_method_choice false true = true := rfl
+theorem tax_method_choice_depends_on_diminishingValue :
+    (tax_method_choice false false = false) ∧
+      tax_method_choice true false = true := by constructor <;> rfl
+theorem tax_method_choice_depends_on_primeCost :
+    (tax_method_choice false false = false) ∧
+      tax_method_choice false true = true := by constructor <;> rfl
+theorem tax_method_choice_rejecting_assignment :
+    tax_method_choice false false = false := rfl
+
+/- Reviewed on 2026-12-19. An acquisition from an associate who deducted or can deduct requires the associate’s method.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f. -/
+def tax_method_associate (acquiredFromAssociate associateDeductedOrCanDeduct : Bool) : Bool :=
+  (acquiredFromAssociate && associateDeductedOrCanDeduct)
+theorem tax_method_associate_satisfying_assignment :
+    tax_method_associate true true = true := rfl
+theorem tax_method_associate_depends_on_acquiredFromAssociate :
+    (tax_method_associate false true = false) ∧
+      tax_method_associate true true = true := by constructor <;> rfl
+theorem tax_method_associate_depends_on_associateDeductedOrCanDeduct :
+    (tax_method_associate true false = false) ∧
+      tax_method_associate true true = true := by constructor <;> rfl
+theorem tax_method_associate_rejecting_assignment :
+    tax_method_associate false false = false := rfl
+
+/- Reviewed on 2026-12-19. The former-holder rule applies where a former user used the asset before acquisition and that user or an associate uses it while you hold it.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f. -/
+def tax_method_former (acquiredFromFormerHolder formerUserBefore formerOrAssociateUsesWhileHeld : Bool) : Bool :=
+  (acquiredFromFormerHolder && formerUserBefore && formerOrAssociateUsesWhileHeld)
+theorem tax_method_former_satisfying_assignment :
+    tax_method_former true true true = true := rfl
+theorem tax_method_former_depends_on_acquiredFromFormerHolder :
+    (tax_method_former false true true = false) ∧
+      tax_method_former true true true = true := by constructor <;> rfl
+theorem tax_method_former_depends_on_formerUserBefore :
+    (tax_method_former true false true = false) ∧
+      tax_method_former true true true = true := by constructor <;> rfl
+theorem tax_method_former_depends_on_formerOrAssociateUsesWhileHeld :
+    (tax_method_former true true false = false) ∧
+      tax_method_former true true true = true := by constructor <;> rfl
+theorem tax_method_former_rejecting_assignment :
+    tax_method_former false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Within the former-holder rule, use diminishing value if the former method is unknown and cannot readily be found, or no method was used.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f. -/
+def tax_method_fallback (unknownAndNotReadilyFindable formerUsedNoMethod : Bool) : Bool :=
+  (unknownAndNotReadilyFindable || formerUsedNoMethod)
+theorem tax_method_fallback_satisfying_assignment :
+    tax_method_fallback false true = true := rfl
+theorem tax_method_fallback_depends_on_unknownAndNotReadilyFindable :
+    (tax_method_fallback false false = false) ∧
+      tax_method_fallback true false = true := by constructor <;> rfl
+theorem tax_method_fallback_depends_on_formerUsedNoMethod :
+    (tax_method_fallback false false = false) ∧
+      tax_method_fallback false true = true := by constructor <;> rfl
+theorem tax_method_fallback_rejecting_assignment :
+    tax_method_fallback false false = false := rfl
+
+/- Reviewed on 2026-12-19. A low-value pool asset is dealt with under Subdivision 40-E instead of this Subdivision.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f. -/
+def tax_method_pool (lowValuePool : Bool) : Bool :=
+  lowValuePool
+theorem tax_method_pool_satisfying_assignment :
+    tax_method_pool true = true := rfl
+theorem tax_method_pool_depends_on_lowValuePool :
+    (tax_method_pool false = false) ∧
+      tax_method_pool true = true := by constructor <;> rfl
+theorem tax_method_pool_rejecting_assignment :
+    tax_method_pool false = false := rfl
+
+/- Reviewed on 2026-12-19. When one of the Division 40 deduction and specified R&D offset events occurs first and the other later, use the first event’s method for the later event.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f. -/
+def tax_method_sequential (oneEventOccurred otherEventLater : Bool) : Bool :=
+  (oneEventOccurred && otherEventLater)
+theorem tax_method_sequential_satisfying_assignment :
+    tax_method_sequential true true = true := rfl
+theorem tax_method_sequential_depends_on_oneEventOccurred :
+    (tax_method_sequential false true = false) ∧
+      tax_method_sequential true true = true := by constructor <;> rfl
+theorem tax_method_sequential_depends_on_otherEventLater :
+    (tax_method_sequential true false = false) ∧
+      tax_method_sequential true true = true := by constructor <;> rfl
+theorem tax_method_sequential_rejecting_assignment :
+    tax_method_sequential false false = false := rfl
+
+/- Reviewed on 2026-12-19. If both events could arise for the same period and neither has occurred, choose the same method for each.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f. -/
+def tax_method_parallel (bothCouldAriseSamePeriod neitherEventOccurred : Bool) : Bool :=
+  (bothCouldAriseSamePeriod && neitherEventOccurred)
+theorem tax_method_parallel_satisfying_assignment :
+    tax_method_parallel true true = true := rfl
+theorem tax_method_parallel_depends_on_bothCouldAriseSamePeriod :
+    (tax_method_parallel false true = false) ∧
+      tax_method_parallel true true = true := by constructor <;> rfl
+theorem tax_method_parallel_depends_on_neitherEventOccurred :
+    (tax_method_parallel true false = false) ∧
+      tax_method_parallel true true = true := by constructor <;> rfl
+theorem tax_method_parallel_rejecting_assignment :
+    tax_method_parallel false false = false := rfl
+
+/- Reviewed on 2026-12-19. Make the choice by lodgement of the relevant income tax return or within further time allowed by the Commissioner.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-130 Choices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e. -/
+def tax_method_deadline (byReturnLodgementDay withinCommissionerExtension : Bool) : Bool :=
+  (byReturnLodgementDay || withinCommissionerExtension)
+theorem tax_method_deadline_satisfying_assignment :
+    tax_method_deadline false true = true := rfl
+theorem tax_method_deadline_depends_on_byReturnLodgementDay :
+    (tax_method_deadline false false = false) ∧
+      tax_method_deadline true false = true := by constructor <;> rfl
+theorem tax_method_deadline_depends_on_withinCommissionerExtension :
+    (tax_method_deadline false false = false) ∧
+      tax_method_deadline false true = true := by constructor <;> rfl
+theorem tax_method_deadline_rejecting_assignment :
+    tax_method_deadline false false = false := rfl
+
+/- Reviewed on 2026-12-19. A made choice binds the relevant year and later years. This screen identifies a proposed departure, before the subsection (3) exception.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-130 Choices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e. -/
+def tax_method_binding (choiceMade sameChoice : Bool) : Bool :=
+  (choiceMade && (!sameChoice))
+theorem tax_method_binding_satisfying_assignment :
+    tax_method_binding true false = true := rfl
+theorem tax_method_binding_depends_on_choiceMade :
+    (tax_method_binding false false = false) ∧
+      tax_method_binding true false = true := by constructor <;> rfl
+theorem tax_method_binding_depends_on_sameChoice :
+    (tax_method_binding true false = true) ∧
+      tax_method_binding true true = false := by constructor <;> rfl
+theorem tax_method_binding_rejecting_assignment :
+    tax_method_binding false false = false := rfl
+
+/- Reviewed on 2026-12-19. The continuing-choice rule does not apply to a choice to recalculate effective life under section 40-110.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-130 Choices / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e. -/
+def tax_method_recalculation (recalculateEffectiveLifeUnder40110 : Bool) : Bool :=
+  recalculateEffectiveLifeUnder40110
+theorem tax_method_recalculation_satisfying_assignment :
+    tax_method_recalculation true = true := rfl
+theorem tax_method_recalculation_depends_on_recalculateEffectiveLifeUnder40110 :
+    (tax_method_recalculation false = false) ∧
+      tax_method_recalculation true = true := by constructor <;> rfl
+theorem tax_method_recalculation_rejecting_assignment :
+    tax_method_recalculation false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified provisions apply to these deductions as if the holder were the owner instead of another person. This identifies the listed provisions, not their outcomes.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-135 Certain anti ‑ avoidance provisions.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 0470d79549e0259b8d7f506fa45955f10f018b4b184ef837ecb12517e33f46cd. -/
+def tax_method_anti_avoidance (section51AD division16D : Bool) : Bool :=
+  (section51AD || division16D)
+theorem tax_method_anti_avoidance_satisfying_assignment :
+    tax_method_anti_avoidance false true = true := rfl
+theorem tax_method_anti_avoidance_depends_on_section51AD :
+    (tax_method_anti_avoidance false false = false) ∧
+      tax_method_anti_avoidance true false = true := by constructor <;> rfl
+theorem tax_method_anti_avoidance_depends_on_division16D :
+    (tax_method_anti_avoidance false false = false) ∧
+      tax_method_anti_avoidance false true = true := by constructor <;> rfl
+theorem tax_method_anti_avoidance_rejecting_assignment :
+    tax_method_anti_avoidance false false = false := rfl
+
+/- Reviewed on 2026-12-19. A person acquiring from an associate who deducted or can deduct may give a written information notice.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b. -/
+def tax_method_eligible (acquiredFromAssociate associateDeductedOrCanDeduct : Bool) : Bool :=
+  (acquiredFromAssociate && associateDeductedOrCanDeduct)
+theorem tax_method_eligible_satisfying_assignment :
+    tax_method_eligible true true = true := rfl
+theorem tax_method_eligible_depends_on_acquiredFromAssociate :
+    (tax_method_eligible false true = false) ∧
+      tax_method_eligible true true = true := by constructor <;> rfl
+theorem tax_method_eligible_depends_on_associateDeductedOrCanDeduct :
+    (tax_method_eligible true false = false) ∧
+      tax_method_eligible true true = true := by constructor <;> rfl
+theorem tax_method_eligible_rejecting_assignment :
+    tax_method_eligible false false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice requests method and effective life, plus hypothetical life and relevant time where section 40-102 applied.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b. -/
+def tax_method_information (methodRequested effectiveLifeRequested section40102Applied hypotheticalLifeRequested relevantTimeRequested : Bool) : Bool :=
+  (methodRequested && effectiveLifeRequested && ((!section40102Applied) || (hypotheticalLifeRequested && relevantTimeRequested)))
+theorem tax_method_information_satisfying_assignment :
+    tax_method_information true true false false false = true := rfl
+theorem tax_method_information_depends_on_methodRequested :
+    (tax_method_information false true false false false = false) ∧
+      tax_method_information true true false false false = true := by constructor <;> rfl
+theorem tax_method_information_depends_on_effectiveLifeRequested :
+    (tax_method_information true false false false false = false) ∧
+      tax_method_information true true false false false = true := by constructor <;> rfl
+theorem tax_method_information_depends_on_section40102Applied :
+    (tax_method_information true true false false false = true) ∧
+      tax_method_information true true true false false = false := by constructor <;> rfl
+theorem tax_method_information_depends_on_hypotheticalLifeRequested :
+    (tax_method_information true true true false true = false) ∧
+      tax_method_information true true true true true = true := by constructor <;> rfl
+theorem tax_method_information_depends_on_relevantTimeRequested :
+    (tax_method_information true true true true false = false) ∧
+      tax_method_information true true true true true = true := by constructor <;> rfl
+theorem tax_method_information_rejecting_assignment :
+    tax_method_information false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The written notice must be given within 60 days, allow at least 60 days for information and state the effect of subsection (3).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b. -/
+def tax_method_notice (written within60DaysAcquisition responseAtLeast60Days statesEffectOf3 : Bool) : Bool :=
+  (written && within60DaysAcquisition && responseAtLeast60Days && statesEffectOf3)
+theorem tax_method_notice_satisfying_assignment :
+    tax_method_notice true true true true = true := rfl
+theorem tax_method_notice_depends_on_written :
+    (tax_method_notice false true true true = false) ∧
+      tax_method_notice true true true true = true := by constructor <;> rfl
+theorem tax_method_notice_depends_on_within60DaysAcquisition :
+    (tax_method_notice true false true true = false) ∧
+      tax_method_notice true true true true = true := by constructor <;> rfl
+theorem tax_method_notice_depends_on_responseAtLeast60Days :
+    (tax_method_notice true true false true = false) ∧
+      tax_method_notice true true true true = true := by constructor <;> rfl
+theorem tax_method_notice_depends_on_statesEffectOf3 :
+    (tax_method_notice true true true false = false) ∧
+      tax_method_notice true true true true = true := by constructor <;> rfl
+theorem tax_method_notice_rejecting_assignment :
+    tax_method_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Intentional refusal or failure by the associate to comply with the notice is prohibited.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b. -/
+def tax_method_refusal (validNotice intentionallyRefusesOrFails : Bool) : Bool :=
+  (validNotice && intentionallyRefusesOrFails)
+theorem tax_method_refusal_satisfying_assignment :
+    tax_method_refusal true true = true := rfl
+theorem tax_method_refusal_depends_on_validNotice :
+    (tax_method_refusal false true = false) ∧
+      tax_method_refusal true true = true := by constructor <;> rfl
+theorem tax_method_refusal_depends_on_intentionallyRefusesOrFails :
+    (tax_method_refusal true false = false) ∧
+      tax_method_refusal true true = true := by constructor <;> rfl
+theorem tax_method_refusal_rejecting_assignment :
+    tax_method_refusal false false = false := rfl
+
+/- Reviewed on 2026-12-19. Giving notice to any partner is a permitted way to give it to the partnership. The obligation is imposed on each partner and may be discharged by any.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b. -/
+def tax_method_partner_notice (associatePartnership givenToPartner : Bool) : Bool :=
+  (associatePartnership && givenToPartner)
+theorem tax_method_partner_notice_satisfying_assignment :
+    tax_method_partner_notice true true = true := rfl
+theorem tax_method_partner_notice_depends_on_associatePartnership :
+    (tax_method_partner_notice false true = false) ∧
+      tax_method_partner_notice true true = true := by constructor <;> rfl
+theorem tax_method_partner_notice_depends_on_givenToPartner :
+    (tax_method_partner_notice true false = false) ∧
+      tax_method_partner_notice true true = true := by constructor <;> rfl
+theorem tax_method_partner_notice_rejecting_assignment :
+    tax_method_partner_notice false false = false := rfl
+
+/- Reviewed on 2026-12-19. A partner must not intentionally refuse or fail to comply unless another partner has already complied.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b. -/
+def tax_method_partner_refusal (partnerObligation intentionallyRefusesOrFails anotherPartnerComplied : Bool) : Bool :=
+  (partnerObligation && intentionallyRefusesOrFails && (!anotherPartnerComplied))
+theorem tax_method_partner_refusal_satisfying_assignment :
+    tax_method_partner_refusal true true false = true := rfl
+theorem tax_method_partner_refusal_depends_on_partnerObligation :
+    (tax_method_partner_refusal false true false = false) ∧
+      tax_method_partner_refusal true true false = true := by constructor <;> rfl
+theorem tax_method_partner_refusal_depends_on_intentionallyRefusesOrFails :
+    (tax_method_partner_refusal true false false = false) ∧
+      tax_method_partner_refusal true true false = true := by constructor <;> rfl
+theorem tax_method_partner_refusal_depends_on_anotherPartnerComplied :
+    (tax_method_partner_refusal true true false = true) ∧
+      tax_method_partner_refusal true true true = false := by constructor <;> rfl
+theorem tax_method_partner_refusal_rejecting_assignment :
+    tax_method_partner_refusal false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Only one notice may be given for the same depreciating asset.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b. -/
+def tax_method_one_notice (priorNoticeSameAsset : Bool) : Bool :=
+  (!priorNoticeSameAsset)
+theorem tax_method_one_notice_satisfying_assignment :
+    tax_method_one_notice false = true := rfl
+theorem tax_method_one_notice_depends_on_priorNoticeSameAsset :
+    (tax_method_one_notice false = true) ∧
+      tax_method_one_notice true = false := by constructor <;> rfl
+theorem tax_method_one_notice_rejecting_assignment :
+    tax_method_one_notice true = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -12697,5 +13033,221 @@ theorem tax_depreciation_restart_input_assignments_are_distinct : (booleanAssign
 theorem tax_depreciation_restart_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem tax_depreciation_restart_truth_table_true_count : booleanTrueCount tax_depreciation_restart_truth_table = 1 := by decide
 theorem tax_depreciation_restart_truth_table_false_count : booleanFalseCount tax_depreciation_restart_truth_table = 3 := by decide
+
+def tax_method_choice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [diminishingValue, primeCost] =>
+        tax_method_choice diminishingValue primeCost
+    | _ => false)
+theorem tax_method_choice_truth_table_row_count : tax_method_choice_truth_table.length = 4 := by simp [tax_method_choice_truth_table, booleanAssignments_length]
+theorem tax_method_choice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_choice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_choice_truth_table_true_count : booleanTrueCount tax_method_choice_truth_table = 2 := by decide
+theorem tax_method_choice_truth_table_false_count : booleanFalseCount tax_method_choice_truth_table = 2 := by decide
+
+def tax_method_associate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [acquiredFromAssociate, associateDeductedOrCanDeduct] =>
+        tax_method_associate acquiredFromAssociate associateDeductedOrCanDeduct
+    | _ => false)
+theorem tax_method_associate_truth_table_row_count : tax_method_associate_truth_table.length = 4 := by simp [tax_method_associate_truth_table, booleanAssignments_length]
+theorem tax_method_associate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_associate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_associate_truth_table_true_count : booleanTrueCount tax_method_associate_truth_table = 1 := by decide
+theorem tax_method_associate_truth_table_false_count : booleanFalseCount tax_method_associate_truth_table = 3 := by decide
+
+def tax_method_former_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [acquiredFromFormerHolder, formerUserBefore, formerOrAssociateUsesWhileHeld] =>
+        tax_method_former acquiredFromFormerHolder formerUserBefore formerOrAssociateUsesWhileHeld
+    | _ => false)
+theorem tax_method_former_truth_table_row_count : tax_method_former_truth_table.length = 8 := by simp [tax_method_former_truth_table, booleanAssignments_length]
+theorem tax_method_former_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_method_former_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_method_former_truth_table_true_count : booleanTrueCount tax_method_former_truth_table = 1 := by decide
+theorem tax_method_former_truth_table_false_count : booleanFalseCount tax_method_former_truth_table = 7 := by decide
+
+def tax_method_fallback_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unknownAndNotReadilyFindable, formerUsedNoMethod] =>
+        tax_method_fallback unknownAndNotReadilyFindable formerUsedNoMethod
+    | _ => false)
+theorem tax_method_fallback_truth_table_row_count : tax_method_fallback_truth_table.length = 4 := by simp [tax_method_fallback_truth_table, booleanAssignments_length]
+theorem tax_method_fallback_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_fallback_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_fallback_truth_table_true_count : booleanTrueCount tax_method_fallback_truth_table = 3 := by decide
+theorem tax_method_fallback_truth_table_false_count : booleanFalseCount tax_method_fallback_truth_table = 1 := by decide
+
+def tax_method_pool_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [lowValuePool] =>
+        tax_method_pool lowValuePool
+    | _ => false)
+theorem tax_method_pool_truth_table_row_count : tax_method_pool_truth_table.length = 2 := by simp [tax_method_pool_truth_table, booleanAssignments_length]
+theorem tax_method_pool_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_method_pool_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_method_pool_truth_table_true_count : booleanTrueCount tax_method_pool_truth_table = 1 := by decide
+theorem tax_method_pool_truth_table_false_count : booleanFalseCount tax_method_pool_truth_table = 1 := by decide
+
+def tax_method_sequential_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [oneEventOccurred, otherEventLater] =>
+        tax_method_sequential oneEventOccurred otherEventLater
+    | _ => false)
+theorem tax_method_sequential_truth_table_row_count : tax_method_sequential_truth_table.length = 4 := by simp [tax_method_sequential_truth_table, booleanAssignments_length]
+theorem tax_method_sequential_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_sequential_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_sequential_truth_table_true_count : booleanTrueCount tax_method_sequential_truth_table = 1 := by decide
+theorem tax_method_sequential_truth_table_false_count : booleanFalseCount tax_method_sequential_truth_table = 3 := by decide
+
+def tax_method_parallel_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bothCouldAriseSamePeriod, neitherEventOccurred] =>
+        tax_method_parallel bothCouldAriseSamePeriod neitherEventOccurred
+    | _ => false)
+theorem tax_method_parallel_truth_table_row_count : tax_method_parallel_truth_table.length = 4 := by simp [tax_method_parallel_truth_table, booleanAssignments_length]
+theorem tax_method_parallel_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_parallel_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_parallel_truth_table_true_count : booleanTrueCount tax_method_parallel_truth_table = 1 := by decide
+theorem tax_method_parallel_truth_table_false_count : booleanFalseCount tax_method_parallel_truth_table = 3 := by decide
+
+def tax_method_deadline_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [byReturnLodgementDay, withinCommissionerExtension] =>
+        tax_method_deadline byReturnLodgementDay withinCommissionerExtension
+    | _ => false)
+theorem tax_method_deadline_truth_table_row_count : tax_method_deadline_truth_table.length = 4 := by simp [tax_method_deadline_truth_table, booleanAssignments_length]
+theorem tax_method_deadline_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_deadline_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_deadline_truth_table_true_count : booleanTrueCount tax_method_deadline_truth_table = 3 := by decide
+theorem tax_method_deadline_truth_table_false_count : booleanFalseCount tax_method_deadline_truth_table = 1 := by decide
+
+def tax_method_binding_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [choiceMade, sameChoice] =>
+        tax_method_binding choiceMade sameChoice
+    | _ => false)
+theorem tax_method_binding_truth_table_row_count : tax_method_binding_truth_table.length = 4 := by simp [tax_method_binding_truth_table, booleanAssignments_length]
+theorem tax_method_binding_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_binding_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_binding_truth_table_true_count : booleanTrueCount tax_method_binding_truth_table = 1 := by decide
+theorem tax_method_binding_truth_table_false_count : booleanFalseCount tax_method_binding_truth_table = 3 := by decide
+
+def tax_method_recalculation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [recalculateEffectiveLifeUnder40110] =>
+        tax_method_recalculation recalculateEffectiveLifeUnder40110
+    | _ => false)
+theorem tax_method_recalculation_truth_table_row_count : tax_method_recalculation_truth_table.length = 2 := by simp [tax_method_recalculation_truth_table, booleanAssignments_length]
+theorem tax_method_recalculation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_method_recalculation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_method_recalculation_truth_table_true_count : booleanTrueCount tax_method_recalculation_truth_table = 1 := by decide
+theorem tax_method_recalculation_truth_table_false_count : booleanFalseCount tax_method_recalculation_truth_table = 1 := by decide
+
+def tax_method_anti_avoidance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section51AD, division16D] =>
+        tax_method_anti_avoidance section51AD division16D
+    | _ => false)
+theorem tax_method_anti_avoidance_truth_table_row_count : tax_method_anti_avoidance_truth_table.length = 4 := by simp [tax_method_anti_avoidance_truth_table, booleanAssignments_length]
+theorem tax_method_anti_avoidance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_anti_avoidance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_anti_avoidance_truth_table_true_count : booleanTrueCount tax_method_anti_avoidance_truth_table = 3 := by decide
+theorem tax_method_anti_avoidance_truth_table_false_count : booleanFalseCount tax_method_anti_avoidance_truth_table = 1 := by decide
+
+def tax_method_eligible_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [acquiredFromAssociate, associateDeductedOrCanDeduct] =>
+        tax_method_eligible acquiredFromAssociate associateDeductedOrCanDeduct
+    | _ => false)
+theorem tax_method_eligible_truth_table_row_count : tax_method_eligible_truth_table.length = 4 := by simp [tax_method_eligible_truth_table, booleanAssignments_length]
+theorem tax_method_eligible_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_eligible_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_eligible_truth_table_true_count : booleanTrueCount tax_method_eligible_truth_table = 1 := by decide
+theorem tax_method_eligible_truth_table_false_count : booleanFalseCount tax_method_eligible_truth_table = 3 := by decide
+
+def tax_method_information_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [methodRequested, effectiveLifeRequested, section40102Applied, hypotheticalLifeRequested, relevantTimeRequested] =>
+        tax_method_information methodRequested effectiveLifeRequested section40102Applied hypotheticalLifeRequested relevantTimeRequested
+    | _ => false)
+theorem tax_method_information_truth_table_row_count : tax_method_information_truth_table.length = 32 := by simp [tax_method_information_truth_table, booleanAssignments_length]
+theorem tax_method_information_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_method_information_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_method_information_truth_table_true_count : booleanTrueCount tax_method_information_truth_table = 5 := by decide
+theorem tax_method_information_truth_table_false_count : booleanFalseCount tax_method_information_truth_table = 27 := by decide
+
+def tax_method_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [written, within60DaysAcquisition, responseAtLeast60Days, statesEffectOf3] =>
+        tax_method_notice written within60DaysAcquisition responseAtLeast60Days statesEffectOf3
+    | _ => false)
+theorem tax_method_notice_truth_table_row_count : tax_method_notice_truth_table.length = 16 := by simp [tax_method_notice_truth_table, booleanAssignments_length]
+theorem tax_method_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_method_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_method_notice_truth_table_true_count : booleanTrueCount tax_method_notice_truth_table = 1 := by decide
+theorem tax_method_notice_truth_table_false_count : booleanFalseCount tax_method_notice_truth_table = 15 := by decide
+
+def tax_method_refusal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validNotice, intentionallyRefusesOrFails] =>
+        tax_method_refusal validNotice intentionallyRefusesOrFails
+    | _ => false)
+theorem tax_method_refusal_truth_table_row_count : tax_method_refusal_truth_table.length = 4 := by simp [tax_method_refusal_truth_table, booleanAssignments_length]
+theorem tax_method_refusal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_refusal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_refusal_truth_table_true_count : booleanTrueCount tax_method_refusal_truth_table = 1 := by decide
+theorem tax_method_refusal_truth_table_false_count : booleanFalseCount tax_method_refusal_truth_table = 3 := by decide
+
+def tax_method_partner_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [associatePartnership, givenToPartner] =>
+        tax_method_partner_notice associatePartnership givenToPartner
+    | _ => false)
+theorem tax_method_partner_notice_truth_table_row_count : tax_method_partner_notice_truth_table.length = 4 := by simp [tax_method_partner_notice_truth_table, booleanAssignments_length]
+theorem tax_method_partner_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_method_partner_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_method_partner_notice_truth_table_true_count : booleanTrueCount tax_method_partner_notice_truth_table = 1 := by decide
+theorem tax_method_partner_notice_truth_table_false_count : booleanFalseCount tax_method_partner_notice_truth_table = 3 := by decide
+
+def tax_method_partner_refusal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [partnerObligation, intentionallyRefusesOrFails, anotherPartnerComplied] =>
+        tax_method_partner_refusal partnerObligation intentionallyRefusesOrFails anotherPartnerComplied
+    | _ => false)
+theorem tax_method_partner_refusal_truth_table_row_count : tax_method_partner_refusal_truth_table.length = 8 := by simp [tax_method_partner_refusal_truth_table, booleanAssignments_length]
+theorem tax_method_partner_refusal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_method_partner_refusal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_method_partner_refusal_truth_table_true_count : booleanTrueCount tax_method_partner_refusal_truth_table = 1 := by decide
+theorem tax_method_partner_refusal_truth_table_false_count : booleanFalseCount tax_method_partner_refusal_truth_table = 7 := by decide
+
+def tax_method_one_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [priorNoticeSameAsset] =>
+        tax_method_one_notice priorNoticeSameAsset
+    | _ => false)
+theorem tax_method_one_notice_truth_table_row_count : tax_method_one_notice_truth_table.length = 2 := by simp [tax_method_one_notice_truth_table, booleanAssignments_length]
+theorem tax_method_one_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_method_one_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_method_one_notice_truth_table_true_count : booleanTrueCount tax_method_one_notice_truth_table = 1 := by decide
+theorem tax_method_one_notice_truth_table_false_count : booleanFalseCount tax_method_one_notice_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

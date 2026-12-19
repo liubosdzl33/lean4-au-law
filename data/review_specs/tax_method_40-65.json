@@ -1,0 +1,227 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-65",
+  "provision_key": "v3:2c45f5cc311ee8e3846dc600471b5383517bae469e043edf0c634c1616f47015",
+  "provision_sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-65": {
+      "start": 0,
+      "end": 3193,
+      "sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f"
+    },
+    "40-65(1)": {
+      "start": 59,
+      "end": 766,
+      "sha256": "a42ba29037536e1db27c48f68003e9a228f5a13d2e4e2bcb2dfd974bdbc9828d"
+    },
+    "40-65(2)": {
+      "start": 767,
+      "end": 1170,
+      "sha256": "424ae0c40fe5627425de8500e31a9afa250015c61960db3302c72815da87f6b1"
+    },
+    "40-65(3)": {
+      "start": 1171,
+      "end": 1574,
+      "sha256": "dcdbe0a05cb79c3381c3e60928b8e0494fc4e8de537b0f99c169572d0b9ab1d1"
+    },
+    "40-65(4)": {
+      "start": 1575,
+      "end": 1803,
+      "sha256": "97a2385a764515258d23e9d04bb7dfdf6874a40bc346bd0ebbb1dc6a06605cd1"
+    },
+    "40-65(5)": {
+      "start": 1804,
+      "end": 2009,
+      "sha256": "b9c8520eb63c58bc7f523ff14e7a75c4a7c79a2fa9cc630446db3d0c76341e3f"
+    },
+    "40-65(6)": {
+      "start": 2010,
+      "end": 2944,
+      "sha256": "87004fb74258cb012ce8dbc0c4103f92c122d12ea33e3da21a74fc774cad3f8e"
+    },
+    "40-65(7)": {
+      "start": 2945,
+      "end": 3193,
+      "sha256": "7b689a42fb18c24f594e79b4ac7fb0c2cf2f96aabc23fdec23de8a6411af9c80"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_method_choice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "diminishingValue",
+        "primeCost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "diminishingValue"
+              },
+              {
+                "var": "primeCost"
+              }
+            ]
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "diminishingValue"
+                },
+                {
+                  "var": "primeCost"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Choose one of diminishing value and prime cost, subject to the exceptions and other applicable provisions.",
+      "passage_ids": [
+        "40-65(1)"
+      ]
+    },
+    {
+      "id": "tax_method_associate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "acquiredFromAssociate",
+        "associateDeductedOrCanDeduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquiredFromAssociate"
+          },
+          {
+            "var": "associateDeductedOrCanDeduct"
+          }
+        ]
+      },
+      "review_note": "An acquisition from an associate who deducted or can deduct requires the associate\u2019s method.",
+      "passage_ids": [
+        "40-65(2)"
+      ]
+    },
+    {
+      "id": "tax_method_former",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "acquiredFromFormerHolder",
+        "formerUserBefore",
+        "formerOrAssociateUsesWhileHeld"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquiredFromFormerHolder"
+          },
+          {
+            "var": "formerUserBefore"
+          },
+          {
+            "var": "formerOrAssociateUsesWhileHeld"
+          }
+        ]
+      },
+      "review_note": "The former-holder rule applies where a former user used the asset before acquisition and that user or an associate uses it while you hold it.",
+      "passage_ids": [
+        "40-65(3)"
+      ]
+    },
+    {
+      "id": "tax_method_fallback",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "unknownAndNotReadilyFindable",
+        "formerUsedNoMethod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unknownAndNotReadilyFindable"
+          },
+          {
+            "var": "formerUsedNoMethod"
+          }
+        ]
+      },
+      "review_note": "Within the former-holder rule, use diminishing value if the former method is unknown and cannot readily be found, or no method was used.",
+      "passage_ids": [
+        "40-65(4)"
+      ]
+    },
+    {
+      "id": "tax_method_pool",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "lowValuePool"
+      ],
+      "formula": {
+        "var": "lowValuePool"
+      },
+      "review_note": "A low-value pool asset is dealt with under Subdivision 40-E instead of this Subdivision.",
+      "passage_ids": [
+        "40-65(5)"
+      ]
+    },
+    {
+      "id": "tax_method_sequential",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "oneEventOccurred",
+        "otherEventLater"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "oneEventOccurred"
+          },
+          {
+            "var": "otherEventLater"
+          }
+        ]
+      },
+      "review_note": "When one of the Division 40 deduction and specified R&D offset events occurs first and the other later, use the first event\u2019s method for the later event.",
+      "passage_ids": [
+        "40-65(6)"
+      ]
+    },
+    {
+      "id": "tax_method_parallel",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "bothCouldAriseSamePeriod",
+        "neitherEventOccurred"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bothCouldAriseSamePeriod"
+          },
+          {
+            "var": "neitherEventOccurred"
+          }
+        ]
+      },
+      "review_note": "If both events could arise for the same period and neither has occurred, choose the same method for each.",
+      "passage_ids": [
+        "40-65(7)"
+      ]
+    }
+  ]
+}

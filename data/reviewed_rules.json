@@ -217908,6 +217908,510 @@
       "excerpt_sha256": "3568c4d67bf06c0d5fb52c3cfcc91d5984b1c85b2a4fc44ec3dfba2d7c996900",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-60 When a depreciating asset starts to decline in value / subsection (3)"
+    },
+    {
+      "id": "tax_method_choice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Choose one of diminishing value and prime cost, subject to the exceptions and other applicable provisions.",
+      "boolean_inputs": [
+        "diminishingValue",
+        "primeCost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "diminishingValue"
+              },
+              {
+                "var": "primeCost"
+              }
+            ]
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "diminishingValue"
+                },
+                {
+                  "var": "primeCost"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-65",
+      "provision_key": "v3:2c45f5cc311ee8e3846dc600471b5383517bae469e043edf0c634c1616f47015",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (1)"
+    },
+    {
+      "id": "tax_method_associate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An acquisition from an associate who deducted or can deduct requires the associate’s method.",
+      "boolean_inputs": [
+        "acquiredFromAssociate",
+        "associateDeductedOrCanDeduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquiredFromAssociate"
+          },
+          {
+            "var": "associateDeductedOrCanDeduct"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-65",
+      "provision_key": "v3:2c45f5cc311ee8e3846dc600471b5383517bae469e043edf0c634c1616f47015",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (2)"
+    },
+    {
+      "id": "tax_method_former",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The former-holder rule applies where a former user used the asset before acquisition and that user or an associate uses it while you hold it.",
+      "boolean_inputs": [
+        "acquiredFromFormerHolder",
+        "formerUserBefore",
+        "formerOrAssociateUsesWhileHeld"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquiredFromFormerHolder"
+          },
+          {
+            "var": "formerUserBefore"
+          },
+          {
+            "var": "formerOrAssociateUsesWhileHeld"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-65",
+      "provision_key": "v3:2c45f5cc311ee8e3846dc600471b5383517bae469e043edf0c634c1616f47015",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (3)"
+    },
+    {
+      "id": "tax_method_fallback",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within the former-holder rule, use diminishing value if the former method is unknown and cannot readily be found, or no method was used.",
+      "boolean_inputs": [
+        "unknownAndNotReadilyFindable",
+        "formerUsedNoMethod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unknownAndNotReadilyFindable"
+          },
+          {
+            "var": "formerUsedNoMethod"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-65",
+      "provision_key": "v3:2c45f5cc311ee8e3846dc600471b5383517bae469e043edf0c634c1616f47015",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (4)"
+    },
+    {
+      "id": "tax_method_pool",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A low-value pool asset is dealt with under Subdivision 40-E instead of this Subdivision.",
+      "boolean_inputs": [
+        "lowValuePool"
+      ],
+      "formula": {
+        "var": "lowValuePool"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-65",
+      "provision_key": "v3:2c45f5cc311ee8e3846dc600471b5383517bae469e043edf0c634c1616f47015",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (5)"
+    },
+    {
+      "id": "tax_method_sequential",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When one of the Division 40 deduction and specified R&D offset events occurs first and the other later, use the first event’s method for the later event.",
+      "boolean_inputs": [
+        "oneEventOccurred",
+        "otherEventLater"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "oneEventOccurred"
+          },
+          {
+            "var": "otherEventLater"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-65",
+      "provision_key": "v3:2c45f5cc311ee8e3846dc600471b5383517bae469e043edf0c634c1616f47015",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (6)"
+    },
+    {
+      "id": "tax_method_parallel",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If both events could arise for the same period and neither has occurred, choose the same method for each.",
+      "boolean_inputs": [
+        "bothCouldAriseSamePeriod",
+        "neitherEventOccurred"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bothCouldAriseSamePeriod"
+          },
+          {
+            "var": "neitherEventOccurred"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-65",
+      "provision_key": "v3:2c45f5cc311ee8e3846dc600471b5383517bae469e043edf0c634c1616f47015",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f2314a483fcdb5cfb86419737159e22a59f0fb2c33399994bbd6df73499248f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-65 Choice of methods to work out the decline in value / subsection (7)"
+    },
+    {
+      "id": "tax_method_deadline",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Make the choice by lodgement of the relevant income tax return or within further time allowed by the Commissioner.",
+      "boolean_inputs": [
+        "byReturnLodgementDay",
+        "withinCommissionerExtension"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "byReturnLodgementDay"
+          },
+          {
+            "var": "withinCommissionerExtension"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-130",
+      "provision_key": "v3:223f9b8703375dc04721ea5f22cefe7f9b2114493e234af16be3069401546bd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-130 Choices / subsection (1)"
+    },
+    {
+      "id": "tax_method_binding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A made choice binds the relevant year and later years. This screen identifies a proposed departure, before the subsection (3) exception.",
+      "boolean_inputs": [
+        "choiceMade",
+        "sameChoice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "choiceMade"
+          },
+          {
+            "not": {
+              "var": "sameChoice"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-130",
+      "provision_key": "v3:223f9b8703375dc04721ea5f22cefe7f9b2114493e234af16be3069401546bd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-130 Choices / subsection (2)"
+    },
+    {
+      "id": "tax_method_recalculation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The continuing-choice rule does not apply to a choice to recalculate effective life under section 40-110.",
+      "boolean_inputs": [
+        "recalculateEffectiveLifeUnder40110"
+      ],
+      "formula": {
+        "var": "recalculateEffectiveLifeUnder40110"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-130",
+      "provision_key": "v3:223f9b8703375dc04721ea5f22cefe7f9b2114493e234af16be3069401546bd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f6689f627d1baf0d070bfb2a215b87ed109e242663e49d3145d783129687163e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-130 Choices / subsection (3)"
+    },
+    {
+      "id": "tax_method_anti_avoidance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified provisions apply to these deductions as if the holder were the owner instead of another person. This identifies the listed provisions, not their outcomes.",
+      "boolean_inputs": [
+        "section51AD",
+        "division16D"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section51AD"
+          },
+          {
+            "var": "division16D"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-135",
+      "provision_key": "v3:3cd6a5dfe1be091967de6d6a1881c5d4eee41cda02890842d0defddd257ba430",
+      "extractor_version": 5,
+      "excerpt_sha256": "0470d79549e0259b8d7f506fa45955f10f018b4b184ef837ecb12517e33f46cd",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-135 Certain anti ‑ avoidance provisions"
+    },
+    {
+      "id": "tax_method_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person acquiring from an associate who deducted or can deduct may give a written information notice.",
+      "boolean_inputs": [
+        "acquiredFromAssociate",
+        "associateDeductedOrCanDeduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquiredFromAssociate"
+          },
+          {
+            "var": "associateDeductedOrCanDeduct"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-140",
+      "provision_key": "v3:3e71f918d598393f354b1c24cae7b7061a6e3bbbe6bca212eca861ed69f4cc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (1)"
+    },
+    {
+      "id": "tax_method_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice requests method and effective life, plus hypothetical life and relevant time where section 40-102 applied.",
+      "boolean_inputs": [
+        "methodRequested",
+        "effectiveLifeRequested",
+        "section40102Applied",
+        "hypotheticalLifeRequested",
+        "relevantTimeRequested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "methodRequested"
+          },
+          {
+            "var": "effectiveLifeRequested"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "section40102Applied"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "hypotheticalLifeRequested"
+                  },
+                  {
+                    "var": "relevantTimeRequested"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-140",
+      "provision_key": "v3:3e71f918d598393f354b1c24cae7b7061a6e3bbbe6bca212eca861ed69f4cc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (1)"
+    },
+    {
+      "id": "tax_method_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The written notice must be given within 60 days, allow at least 60 days for information and state the effect of subsection (3).",
+      "boolean_inputs": [
+        "written",
+        "within60DaysAcquisition",
+        "responseAtLeast60Days",
+        "statesEffectOf3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "within60DaysAcquisition"
+          },
+          {
+            "var": "responseAtLeast60Days"
+          },
+          {
+            "var": "statesEffectOf3"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-140",
+      "provision_key": "v3:3e71f918d598393f354b1c24cae7b7061a6e3bbbe6bca212eca861ed69f4cc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (2)"
+    },
+    {
+      "id": "tax_method_refusal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Intentional refusal or failure by the associate to comply with the notice is prohibited.",
+      "boolean_inputs": [
+        "validNotice",
+        "intentionallyRefusesOrFails"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validNotice"
+          },
+          {
+            "var": "intentionallyRefusesOrFails"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-140",
+      "provision_key": "v3:3e71f918d598393f354b1c24cae7b7061a6e3bbbe6bca212eca861ed69f4cc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (3)"
+    },
+    {
+      "id": "tax_method_partner_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Giving notice to any partner is a permitted way to give it to the partnership. The obligation is imposed on each partner and may be discharged by any.",
+      "boolean_inputs": [
+        "associatePartnership",
+        "givenToPartner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "associatePartnership"
+          },
+          {
+            "var": "givenToPartner"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-140",
+      "provision_key": "v3:3e71f918d598393f354b1c24cae7b7061a6e3bbbe6bca212eca861ed69f4cc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (4)"
+    },
+    {
+      "id": "tax_method_partner_refusal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A partner must not intentionally refuse or fail to comply unless another partner has already complied.",
+      "boolean_inputs": [
+        "partnerObligation",
+        "intentionallyRefusesOrFails",
+        "anotherPartnerComplied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partnerObligation"
+          },
+          {
+            "var": "intentionallyRefusesOrFails"
+          },
+          {
+            "not": {
+              "var": "anotherPartnerComplied"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-140",
+      "provision_key": "v3:3e71f918d598393f354b1c24cae7b7061a6e3bbbe6bca212eca861ed69f4cc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (5)"
+    },
+    {
+      "id": "tax_method_one_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only one notice may be given for the same depreciating asset.",
+      "boolean_inputs": [
+        "priorNoticeSameAsset"
+      ],
+      "formula": {
+        "not": {
+          "var": "priorNoticeSameAsset"
+        }
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-140",
+      "provision_key": "v3:3e71f918d598393f354b1c24cae7b7061a6e3bbbe6bca212eca861ed69f4cc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-140 Getting tax information from associates / subsection (6)"
     }
   ]
 }

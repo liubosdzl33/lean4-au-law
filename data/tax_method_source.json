@@ -1,0 +1,9 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "model_path": "LeanAuLaw/Commonwealth/TaxDepreciationMethods.lean",
+  "evidence_path": "data/tax_method_evidence.json",
+  "evidence_sha256": "23d37fa52908d374fce2079636692a5bd4a18b86dbff9e85e2c723f5fe0ca025",
+  "limits": "Selected method and notice screens with supplied findings."
+}

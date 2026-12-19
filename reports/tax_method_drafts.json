@@ -1,0 +1,541 @@
+{
+  "config": {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00471",
+    "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+    "model": "qwen3:8b",
+    "jobs": {
+      "40-65_4": {
+        "task": "When is diminishing value required under the former-holder exception?",
+        "inputs": [
+          "unknown_and_not_readily_findable",
+          "former_used_no_method"
+        ]
+      },
+      "40-130_1": {
+        "task": "When must a choice under this Division be made?",
+        "inputs": [
+          "by_return_lodgement_day",
+          "within_commissioner_extension"
+        ]
+      },
+      "40-140_2": {
+        "task": "What requirements must the written notice meet?",
+        "inputs": [
+          "written",
+          "within_60_days_acquisition",
+          "response_at_least_60_days",
+          "states_effect_of_3"
+        ]
+      },
+      "40-140_6": {
+        "task": "When may a further notice be given for the same asset?",
+        "inputs": [
+          "prior_notice_same_asset"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "40-65_4": {
+      "binding": {
+        "section": "40-65",
+        "focus": "4",
+        "start": 1575,
+        "end": 1804,
+        "sha256": "72f3bf905ed6b9cf624b502f8919347e629956c279155170e4a94b6b94e138ee"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1884.04,
+            "prompt_sha256": "1f1c8017c829b97b84af3369f3a3cd3d4ddfc622f0c47ae8942a711e3828f7f0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 350,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 133732552,
+            "input_vocabulary": [
+              "unknown_and_not_readily_findable",
+              "former_used_no_method"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "diminishing_value_required",
+        "meaning": "true means the diminishing value method must be used under the former-holder exception",
+        "inputs": [
+          "unknown_and_not_readily_findable",
+          "former_used_no_method"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "unknown_and_not_readily_findable",
+              "value": true
+            },
+            {
+              "input": "former_used_no_method",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "unknown_and_not_readily_findable",
+              "value": true
+            },
+            {
+              "input": "former_used_no_method",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "exception for low-value pools not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "unknown_and_not_readily_findable"
+              },
+              {
+                "var": "former_used_no_method"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "unknown_and_not_readily_findable"
+              },
+              {
+                "var": "former_used_no_method"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 199,
+        "sha256": "163878c510f10dd89cbb37a2aa73cbfb237438dbf05aca9c6b4a3f89a3f99595",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_diminishing_value_required (arg_unknown_and_not_readily_findable arg_former_used_no_method : Bool) : Bool :=\n  ((arg_unknown_and_not_readily_findable && arg_former_used_no_method) || (arg_unknown_and_not_readily_findable && arg_former_used_no_method))\ntheorem candidate_diminishing_value_required_has_true_case : candidate_diminishing_value_required true true = true := by decide\ntheorem candidate_diminishing_value_required_has_false_case : candidate_diminishing_value_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-130_1": {
+      "binding": {
+        "section": "40-130",
+        "focus": "1",
+        "start": 17,
+        "end": 263,
+        "sha256": "729c624c4aaa0887b473a286b8228543204e01b0a9df785f5868d3a0161728aa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1281.16,
+            "prompt_sha256": "fcd892c8f3f3f11cec1d2c212d753e3fd696f343440714c7ca89eb20cc3f36c8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 346,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 97,
+            "load_duration_ns": 136851925,
+            "input_vocabulary": [
+              "by_return_lodgement_day",
+              "within_commissioner_extension"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "must_choice_be_made",
+            "meaning": "true means the choice must be made by the day you lodge your income tax return for the income year to which the choice relates",
+            "inputs": [
+              "by_return_lodgement_day"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "by_return_lodgement_day",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "within_commissioner_extension"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1586.02,
+            "prompt_sha256": "2271db58d4ce6bcb7a83d9cdadde8863b563feaf6548cf8c292e524b88f02997",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 460,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 131553807,
+            "input_vocabulary": [
+              "by_return_lodgement_day",
+              "within_commissioner_extension"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_choice_be_made",
+        "meaning": "true means the choice must be made by the day you lodge your income tax return for the income year to which the choice relates",
+        "inputs": [
+          "by_return_lodgement_day",
+          "within_commissioner_extension"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "by_return_lodgement_day",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "within_commissioner_extension",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "unmodeled: choice must be made by the day you lodge your income tax return for the income year to which the choice relates or within a further time allowed by the Commissioner"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "by_return_lodgement_day"
+          },
+          {
+            "var": "within_commissioner_extension"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 245,
+        "sha256": "19c7a966b57d1b7d44fc3764b74d140d8602da78e7c16662db557e011b7aaed4",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_choice_be_made (arg_by_return_lodgement_day arg_within_commissioner_extension : Bool) : Bool :=\n  (arg_by_return_lodgement_day || arg_within_commissioner_extension)\ntheorem candidate_must_choice_be_made_has_true_case : candidate_must_choice_be_made false true = true := by decide\ntheorem candidate_must_choice_be_made_has_false_case : candidate_must_choice_be_made false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-140_2": {
+      "binding": {
+        "section": "40-140",
+        "focus": "2",
+        "start": 690,
+        "end": 1039,
+        "sha256": "ac71aed7c8959c0fd216661184be3bd3a53324ff1cd0d67cd20bae5f956d9784"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2280.99,
+            "prompt_sha256": "81c908d92916c548ae1ff3e75da1f25eeee546f31d860279c15876c4c10bd66c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 395,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 132109718,
+            "input_vocabulary": [
+              "written",
+              "within_60_days_acquisition",
+              "response_at_least_60_days",
+              "states_effect_of_3"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "written",
+            "meaning": "true means the notice is in writing",
+            "inputs": [
+              "within_60_days_acquisition",
+              "response_at_least_60_days",
+              "states_effect_of_3"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "within_60_days_acquisition",
+                  "value": true
+                },
+                {
+                  "input": "response_at_least_60_days",
+                  "value": true
+                },
+                {
+                  "input": "states_effect_of_3",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_60_days_acquisition",
+                  "value": true
+                },
+                {
+                  "input": "response_at_least_60_days",
+                  "value": true
+                },
+                {
+                  "input": "states_effect_of_3",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the requirement to be in writing is not explicitly stated in the subsection, but is implied by the term 'written notice' in the heading",
+              "the term 'written' is not directly defined in the subsection"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2588.5,
+            "prompt_sha256": "6887e04cc57e0765e834bde5712734228aa31295646d33d37520de0476ad6c4c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 625,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 143470683,
+            "input_vocabulary": [
+              "written",
+              "within_60_days_acquisition",
+              "response_at_least_60_days",
+              "states_effect_of_3"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "written",
+            "meaning": "true means the notice is in writing",
+            "inputs": [
+              "within_60_days_acquisition",
+              "response_at_least_60_days",
+              "states_effect_of_3"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "within_60_days_acquisition",
+                  "value": true
+                },
+                {
+                  "input": "response_at_least_60_days",
+                  "value": true
+                },
+                {
+                  "input": "states_effect_of_3",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "within_60_days_acquisition",
+                  "value": true
+                },
+                {
+                  "input": "response_at_least_60_days",
+                  "value": true
+                },
+                {
+                  "input": "states_effect_of_3",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the requirement to be in writing is not explicitly stated in the subsection, but is implied by the term 'written notice' in the heading",
+              "the term 'written' is not directly defined in the subsection"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3021.18,
+            "prompt_sha256": "bec61213482bc7e8b7bdea4fadb7a5ecaff97afe11cf48a1831195d4c271c3e8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 467,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 212,
+            "load_duration_ns": 138541206,
+            "input_vocabulary": [
+              "written",
+              "within_60_days_acquisition",
+              "response_at_least_60_days",
+              "states_effect_of_3"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "written",
+        "meaning": "true means the notice is in writing",
+        "inputs": [
+          "written",
+          "within_60_days_acquisition",
+          "response_at_least_60_days",
+          "states_effect_of_3"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written",
+              "value": true
+            },
+            {
+              "input": "within_60_days_acquisition",
+              "value": true
+            },
+            {
+              "input": "response_at_least_60_days",
+              "value": true
+            },
+            {
+              "input": "states_effect_of_3",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the requirement that the notice must be given by the taxpayer",
+          "does not model the requirement that the notice must be given to the Commissioner",
+          "does not model the requirement that the notice must be given in the prescribed form"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "within_60_days_acquisition"
+          },
+          {
+            "var": "response_at_least_60_days"
+          },
+          {
+            "var": "states_effect_of_3"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 170,
+        "sha256": "0d29b88c324434ded4e5617722534d89a1a1bf5117aded0e2b57621b946f5392",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_written (arg_written arg_within_60_days_acquisition arg_response_at_least_60_days arg_states_effect_of_3 : Bool) : Bool :=\n  (arg_written && arg_within_60_days_acquisition && arg_response_at_least_60_days && arg_states_effect_of_3)\ntheorem candidate_written_has_true_case : candidate_written true true true true = true := by decide\ntheorem candidate_written_has_false_case : candidate_written false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-140_6": {
+      "binding": {
+        "section": "40-140",
+        "focus": "6",
+        "start": 1688,
+        "end": 1766,
+        "sha256": "f2e7c38ac53689afd68763d3f41b0b7b3cf2a2f0217fe42080674bbb3062feeb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1243.53,
+            "prompt_sha256": "5449b49d6e081e75b46317a9aa0dd0ab79293b305dafc740a167d5c783702451",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 295,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 104,
+            "load_duration_ns": 133309801,
+            "input_vocabulary": [
+              "prior_notice_same_asset"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prior_notice_same_asset",
+        "meaning": "true means a notice has already been given for the same depreciating asset",
+        "inputs": [
+          "prior_notice_same_asset"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "prior_notice_same_asset",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the condition of whether a notice has been given for the same asset is not modeled",
+          "the legal interpretation of 'same depreciating asset' is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "prior_notice_same_asset"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 78,
+        "sha256": "f2e7c38ac53689afd68763d3f41b0b7b3cf2a2f0217fe42080674bbb3062feeb",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prior_notice_same_asset (arg_prior_notice_same_asset : Bool) : Bool :=\n  arg_prior_notice_same_asset\ntheorem candidate_prior_notice_same_asset_has_true_case : candidate_prior_notice_same_asset true = true := by decide\ntheorem candidate_prior_notice_same_asset_has_false_case : candidate_prior_notice_same_asset false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

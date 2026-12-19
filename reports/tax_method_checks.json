@@ -1,0 +1,33 @@
+{
+  "evidence_sha256": "23d37fa52908d374fce2079636692a5bd4a18b86dbff9e85e2c723f5fe0ca025",
+  "specs_sha256": {
+    "tax_method_40-65.json": "9f9aa6ba3773acbc8c035bc0afd448eff782fb12fab7d57738cac2aa85ea5f64",
+    "tax_method_40-130.json": "3330b9ce2c2090a2e1b1c70fa55a4cde85812b1e3e9572fed8ee4fa6089f3c4b",
+    "tax_method_40-135.json": "2d11a91975f9986519ef35c4dc6b21444d3382a957fba6e9e74ad4975a55b206",
+    "tax_method_40-140.json": "3d23a6f585a990ca8cd957dfc43b352a9374917aed34fda83b909dc2768edc80"
+  },
+  "model_sha256": "c1ef820bbb588a38fc52b0c25376c8ce4b4bcc44630c222fe8cf5259372508ba",
+  "generated_sha256": "797b474bb7a579f988952149c7192519b2e0be57aa88c9062a1d74c36659f2a3",
+  "cases": {
+    "choice": 4,
+    "associate": 4,
+    "former": 8,
+    "fallback": 4,
+    "pool": 2,
+    "sequential": 4,
+    "parallel": 4,
+    "deadline": 4,
+    "binding": 4,
+    "recalculation": 2,
+    "anti_avoidance": 4,
+    "eligible": 4,
+    "information": 32,
+    "notice": 16,
+    "refusal": 4,
+    "partner_notice": 4,
+    "partner_refusal": 8,
+    "one_notice": 2
+  },
+  "assignments": 114,
+  "limits": "Selected Division 40 method screens. Decline, attribution, classifications and other limits are supplied."
+}

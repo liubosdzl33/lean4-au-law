@@ -10,7 +10,7 @@
     "tax_depreciation_40-60.json": "beb3ba29265cb668036ccdc5a388ac41764d07472cd149e4e429b905a7d951aa"
   },
   "model_sha256": "4264f70f5df6811eebd8ca791a4498a589a7055e818f0dea9748c97bb823baf9",
-  "generated_sha256": "3256df109631fd578c59a2598d240e1983406e9f9162bd27654daf59b1145be9",
+  "generated_sha256": "797b474bb7a579f988952149c7192519b2e0be57aa88c9062a1d74c36659f2a3",
   "cases": {
     "held": 4,
     "non_taxable": 2,

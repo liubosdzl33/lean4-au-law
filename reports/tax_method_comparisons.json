@@ -1,0 +1,96 @@
+{
+  "drafts_sha256": "a43a01275d8fe576872a11f63665db2b1a0574dda5eaed4e5646b6969ec0d30c",
+  "model_sha256": "c1ef820bbb588a38fc52b0c25376c8ce4b4bcc44630c222fe8cf5259372508ba",
+  "checks_sha256": "3a609cbddd7244371b3d6d7c186eed30e2cc5d340aab5f939ad6a12bcb3de3e7",
+  "comparisons": [
+    {
+      "section": "40-65_4",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "unknown_and_not_readily_findable": false,
+            "former_used_no_method": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "unknown_and_not_readily_findable": true,
+            "former_used_no_method": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 350,
+        "generated_tokens": 144,
+        "elapsed_ms": 1884.04,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "40-130_1",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 806,
+        "generated_tokens": 247,
+        "elapsed_ms": 2867.1800000000003,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "40-140_2",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1487,
+        "generated_tokens": 634,
+        "elapsed_ms": 7890.67,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "40-140_6",
+      "status": "compared",
+      "cases": 2,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "prior_notice_same_asset": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "prior_notice_same_asset": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 295,
+        "generated_tokens": 104,
+        "elapsed_ms": 1243.53,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs are mapped positionally to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

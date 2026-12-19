@@ -734,3 +734,5 @@ import LeanAuLaw.Commonwealth.CorporateMemberApproval
 import LeanAuLaw.Commonwealth.CorporateRelatedParty
 
 import LeanAuLaw.Commonwealth.TaxDepreciation
+
+import LeanAuLaw.Commonwealth.TaxDepreciationMethods

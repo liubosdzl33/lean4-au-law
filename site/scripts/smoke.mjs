@@ -58,7 +58,7 @@ try {
   const method = page.locator('#method');
   await method.getByRole('heading', { name: 'How local AI helps' }).waitFor();
   await method.getByText('10/10 JSON responses parsed').waitFor();
-  assert.match(await method.getByRole('link', { name: 'Drafting guide' }).getAttribute('href'), /#\/docs\/segment_campaign/);
+  assert.match(await method.getByRole('link', { name: 'Drafting' }).getAttribute('href'), /#\/docs\/segment_campaign/);
   assert.equal(await method.getByRole('link', { name: 'Benchmarks' }).getAttribute('href'), '#/benchmarks');
   await page.getByRole('navigation', { name: 'On this overview' }).getByRole('link', { name: 'Posters' }).click();
   assert.match(page.url(), /#\/\?section=posters/);
@@ -66,7 +66,7 @@ try {
   await page.getByRole('heading', { name: 'Project posters' }).waitFor();
   assert.equal(await page.locator('.reader-card').count(), 4);
   await page.getByRole('link', { name: 'Posters', exact: true }).first().waitFor();
-  await page.getByRole('link', { name: 'Checks guide' }).waitFor();
+  await page.getByRole('link', { name: 'Checks', exact: true }).waitFor();
   await page.locator('.art-frame img').evaluate(img => img.decode());
   await page.getByRole('heading', { name: 'See a rule in action' }).waitFor();
   await page.getByRole('button', { name: 'Document route' }).click();
@@ -242,7 +242,7 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Legislation Act 2003');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Legislation Act 2003', exact: true }).click();
-  assert.match(await page.getByRole('link', { name: /Official version/ }).getAttribute('href'), /C2019|2019-02-24/);
+  assert.match(await page.getByRole('link', { name: /Official text/ }).getAttribute('href'), /C2019|2019-02-24/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def retrospectiveBar12');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -333,6 +333,11 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def preliminaryDeduction');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def preliminaryDeduction/).waitFor();
+  await page.goto(base + '#/laws/income-tax-assessment-act-1997%3AC2026C00471');
+  await page.getByRole('link', { name: 'Depreciation methods and notices →' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def noticeScreen');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def noticeScreen/).waitFor();
   await page.goto(base + '#/laws');
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Income Tax Assessment Act 1997');
   await page.locator('.law-table tbody').getByRole('link', { name: 'Income Tax Assessment Act 1997', exact: true }).first().click();
@@ -410,7 +415,7 @@ try {
   assert.equal(await page.locator('.source-row').count(), gap.sources.length);
   await page.goto(base + '#/laws/vic-residential-tenancies-rooming-house-standards-regulations-2023%3A002');
   await page.getByRole('heading', { name: 'Residential Tenancies (Rooming House Standards) Regulations 2023' }).waitFor();
-  assert.match(await page.getByRole('link', { name: /Official version/ }).getAttribute('href'), /legislation.vic.gov.au/);
+  assert.match(await page.getByRole('link', { name: /Official text/ }).getAttribute('href'), /legislation.vic.gov.au/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem windowTransition');
   await page.getByRole('button', { name: 'Next match' }).click();

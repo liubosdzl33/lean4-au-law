@@ -1,0 +1,240 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-140",
+  "provision_key": "v3:3e71f918d598393f354b1c24cae7b7061a6e3bbbe6bca212eca861ed69f4cc2d",
+  "provision_sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-140": {
+      "start": 0,
+      "end": 1766,
+      "sha256": "b4c61ae116fe9ba437f935fbbb0adff8b0bec82936153bb3e502f28ea5abe79b"
+    },
+    "40-140(1)": {
+      "start": 49,
+      "end": 689,
+      "sha256": "31de0a345c62a08a89ffcfce9fe9ce4cdb1a7e93ec044d9b4c69150e11247d29"
+    },
+    "40-140(2)": {
+      "start": 690,
+      "end": 1038,
+      "sha256": "fcd8f65cf418cea08a8cc91fc3d6dfb0d82952a126936a9f2da1b41a41f0a695"
+    },
+    "40-140(3)": {
+      "start": 1039,
+      "end": 1185,
+      "sha256": "9d2004f0808e4771cbe485ac545c9618837adb06e9f8779562d84912e546f6cc"
+    },
+    "40-140(4)": {
+      "start": 1186,
+      "end": 1497,
+      "sha256": "692ae6545ff2c6a29f1b47a40dc6198b7c2067042746f6ba6cfe17676d26f7de"
+    },
+    "40-140(5)": {
+      "start": 1498,
+      "end": 1687,
+      "sha256": "a74b7e94176f0a663e721d48c1459eb58851d68feb2a4c1893431baf80b3996f"
+    },
+    "40-140(6)": {
+      "start": 1688,
+      "end": 1766,
+      "sha256": "f2e7c38ac53689afd68763d3f41b0b7b3cf2a2f0217fe42080674bbb3062feeb"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_method_eligible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "acquiredFromAssociate",
+        "associateDeductedOrCanDeduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquiredFromAssociate"
+          },
+          {
+            "var": "associateDeductedOrCanDeduct"
+          }
+        ]
+      },
+      "review_note": "A person acquiring from an associate who deducted or can deduct may give a written information notice.",
+      "passage_ids": [
+        "40-140(1)"
+      ]
+    },
+    {
+      "id": "tax_method_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "methodRequested",
+        "effectiveLifeRequested",
+        "section40102Applied",
+        "hypotheticalLifeRequested",
+        "relevantTimeRequested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "methodRequested"
+          },
+          {
+            "var": "effectiveLifeRequested"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "section40102Applied"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "hypotheticalLifeRequested"
+                  },
+                  {
+                    "var": "relevantTimeRequested"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The notice requests method and effective life, plus hypothetical life and relevant time where section 40-102 applied.",
+      "passage_ids": [
+        "40-140(1)"
+      ]
+    },
+    {
+      "id": "tax_method_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "written",
+        "within60DaysAcquisition",
+        "responseAtLeast60Days",
+        "statesEffectOf3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "within60DaysAcquisition"
+          },
+          {
+            "var": "responseAtLeast60Days"
+          },
+          {
+            "var": "statesEffectOf3"
+          }
+        ]
+      },
+      "review_note": "The written notice must be given within 60 days, allow at least 60 days for information and state the effect of subsection (3).",
+      "passage_ids": [
+        "40-140(2)"
+      ]
+    },
+    {
+      "id": "tax_method_refusal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "validNotice",
+        "intentionallyRefusesOrFails"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validNotice"
+          },
+          {
+            "var": "intentionallyRefusesOrFails"
+          }
+        ]
+      },
+      "review_note": "Intentional refusal or failure by the associate to comply with the notice is prohibited.",
+      "passage_ids": [
+        "40-140(3)"
+      ]
+    },
+    {
+      "id": "tax_method_partner_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "associatePartnership",
+        "givenToPartner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "associatePartnership"
+          },
+          {
+            "var": "givenToPartner"
+          }
+        ]
+      },
+      "review_note": "Giving notice to any partner is a permitted way to give it to the partnership. The obligation is imposed on each partner and may be discharged by any.",
+      "passage_ids": [
+        "40-140(4)"
+      ]
+    },
+    {
+      "id": "tax_method_partner_refusal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "partnerObligation",
+        "intentionallyRefusesOrFails",
+        "anotherPartnerComplied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partnerObligation"
+          },
+          {
+            "var": "intentionallyRefusesOrFails"
+          },
+          {
+            "not": {
+              "var": "anotherPartnerComplied"
+            }
+          }
+        ]
+      },
+      "review_note": "A partner must not intentionally refuse or fail to comply unless another partner has already complied.",
+      "passage_ids": [
+        "40-140(5)"
+      ]
+    },
+    {
+      "id": "tax_method_one_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "priorNoticeSameAsset"
+      ],
+      "formula": {
+        "not": {
+          "var": "priorNoticeSameAsset"
+        }
+      },
+      "review_note": "Only one notice may be given for the same depreciating asset.",
+      "passage_ids": [
+        "40-140(6)"
+      ]
+    }
+  ]
+}

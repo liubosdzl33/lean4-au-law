@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 219,
-    "counted_rows": 1543,
-    "assignments": 33224,
-    "disagreements": 9968,
-    "reports_with_disagreements": 171,
+    "reports": 220,
+    "counted_rows": 1550,
+    "assignments": 33252,
+    "disagreements": 9970,
+    "reports_with_disagreements": 172,
     "uncounted_rows": 278,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -1260,6 +1260,24 @@
       "uncounted_rows": 8,
       "unbound_rows": 0,
       "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "copyright_fair_dealing_comparisons.json",
+      "sha256": "6ad26ee15be413b020d57424aa72254ab8c5de2ce1f29aa1d53dad8c03e83245",
+      "counted_rows": 7,
+      "assignments": 28,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 5,
+          "label": "43",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
       "container": "list"
     },
     {

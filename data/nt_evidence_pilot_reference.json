@@ -1,0 +1,44 @@
+{
+  "source_key": "nt-evidence-national-uniform-legislation-act-2011",
+  "version_id": "REPE033",
+  "source_sha256": "838c9119f357c46d3140e10b1756d7d240a81a1cfc2b11a3054ba07617725383",
+  "section": "56",
+  "section_sha256": "18c84647f01f2da1d8788adf6e1bb6dd4827fa4113f2c5e95c8a5bd8f1a0d316",
+  "locator": "section 56",
+  "inputs": [
+    "relevant",
+    "otherwise_provided"
+  ],
+  "formula": {
+    "and": [
+      {
+        "var": "relevant"
+      },
+      {
+        "not": {
+          "var": "otherwise_provided"
+        }
+      }
+    ]
+  },
+  "interpretation": "Default admission route under section 56(1), with other provisions of the Act supplied as otherwise_provided. This does not model alternative routes or all admissibility rules.",
+  "cases": [
+    {
+      "checkpoint": "reports/nt_evidence_local_pilot.jsonl",
+      "checkpoint_sha256": "469edee84408f3585c13dadc920e7b28a39e04d3f6d2cc2e133cfdf6b3b071e3",
+      "task_profile": "baseline",
+      "bindings": {
+        "evidence_relevant": "relevant"
+      }
+    },
+    {
+      "checkpoint": "reports/nt_evidence_qualified_pilot.jsonl",
+      "checkpoint_sha256": "cf210480643418494779b968bbbac7c23a21c611486f4dc179da4752fb83d325",
+      "task_profile": "qualified",
+      "bindings": {
+        "evidence_relevant": "relevant",
+        "exception_applies": "otherwise_provided"
+      }
+    }
+  ]
+}

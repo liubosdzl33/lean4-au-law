@@ -1,0 +1,13 @@
+{
+  "checkpoint": "reports/nt_evidence_local_pilot.jsonl",
+  "checkpoint_sha256": "469edee84408f3585c13dadc920e7b28a39e04d3f6d2cc2e133cfdf6b3b071e3",
+  "source_key": "nt-evidence-national-uniform-legislation-act-2011",
+  "version_id": "REPE033",
+  "section": "56",
+  "segment_id": "3f97f181696f73da9ac2978aa69d42617098b757146ce7114aaea23badb23e27",
+  "decision": "reject_for_promotion",
+  "review_type": "manual source comparison",
+  "reason": "The candidate treats relevance alone as sufficient for admission. Section 56(1) expressly preserves other provisions of the Act. The limitation mentions exceptions but the predicate does not encode the default-route qualification. Section 56(2) separately excludes irrelevant evidence.",
+  "recommended_model": "LeanAuLaw/NorthernTerritory/EvidenceAct2011.lean: admissibleUnder56",
+  "limits": "Review of this one candidate only. Lean compilation checks its syntax and proof, not its legal fidelity."
+}

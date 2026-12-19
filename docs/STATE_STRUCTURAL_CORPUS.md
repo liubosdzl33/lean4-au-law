@@ -77,3 +77,6 @@ See the [Queensland](../data/manifest_queensland.json),
 [Victorian](../data/manifest_victoria.json) and
 [WA](../data/manifest_western_australia.json) manifests for attribution and
 reuse terms. This project is independent of the publishers.
+
+The [NT local drafting guide](NT_LOCAL_DRAFTING.md) describes the separate
+unreviewed first-pass campaign and its source-bound pilot comparison.

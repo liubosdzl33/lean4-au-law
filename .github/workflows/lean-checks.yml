@@ -1550,6 +1550,8 @@ jobs:
           python3 -m tools.check_nt_criminal_code --check
           python3 -m tools.verify_nt_evidence --download
           python3 -m tools.check_nt_evidence --check
+          python3 -m tools.plan_nt_segments --download --check-plan reports/nt_segment_plan.json
+          python3 -m tools.check_nt_draft_reference --check
           python3 -m tools.generate_nt_interpretation --check --verify-source
           python3 -m tools.draft_nt_interpretation --check
       - name: Verify pinned Tasmanian interpretation source on manual runs

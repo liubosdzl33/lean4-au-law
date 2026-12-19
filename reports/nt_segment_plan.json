@@ -1,0 +1,38 @@
+{
+  "extractor": "nt-pdftotext-layout-v1",
+  "max_chars": 6000,
+  "sources": [
+    {
+      "source_key": "nt-interpretation-act-1978",
+      "version_id": "REPI005",
+      "source_sha256": "7f696bd365d4edf9e0a3c3dc113aaa3916bcd69884b4004d6f51a8c0c2273c78",
+      "provisions": 112,
+      "characters": 84691,
+      "segments": 114
+    },
+    {
+      "source_key": "nt-residential-tenancies-act-1999",
+      "version_id": "REPR031",
+      "source_sha256": "c60c601a5a0880f04f2a880b334e1e2920fe30181a376b6561425bde444b04ab",
+      "provisions": 189,
+      "characters": 176167,
+      "segments": 189
+    },
+    {
+      "source_key": "nt-criminal-code-act-1983",
+      "version_id": "REPC038",
+      "source_sha256": "b9c8a95991f5fb7de6df2233f20a321006d835ff7fb992939df582ba1bf684a5",
+      "provisions": 697,
+      "characters": 559545,
+      "segments": 700
+    },
+    {
+      "source_key": "nt-evidence-national-uniform-legislation-act-2011",
+      "version_id": "REPE033",
+      "source_sha256": "838c9119f357c46d3140e10b1756d7d240a81a1cfc2b11a3054ba07617725383",
+      "provisions": 240,
+      "characters": 218367,
+      "segments": 240
+    }
+  ]
+}

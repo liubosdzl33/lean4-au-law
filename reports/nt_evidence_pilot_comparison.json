@@ -1,0 +1,38 @@
+{
+  "reference_sha256": "49d6d8e45de76cd538745bd203de13b8ed52373629bb0ab7ce6eacc85cba561e",
+  "source_key": "nt-evidence-national-uniform-legislation-act-2011",
+  "version_id": "REPE033",
+  "section": "56",
+  "results": [
+    {
+      "checkpoint": "reports/nt_evidence_local_pilot.jsonl",
+      "checkpoint_sha256": "469edee84408f3585c13dadc920e7b28a39e04d3f6d2cc2e133cfdf6b3b071e3",
+      "task_profile": "baseline",
+      "segment_id": "3f97f181696f73da9ac2978aa69d42617098b757146ce7114aaea23badb23e27",
+      "candidate_meaning": "evidence is admissible if it is relevant",
+      "assignments": 4,
+      "mismatches": [
+        {
+          "assignment": {
+            "relevant": true,
+            "otherwise_provided": true
+          },
+          "expected": false,
+          "actual": true
+        }
+      ],
+      "matches_reference": false
+    },
+    {
+      "checkpoint": "reports/nt_evidence_qualified_pilot.jsonl",
+      "checkpoint_sha256": "cf210480643418494779b968bbbac7c23a21c611486f4dc179da4752fb83d325",
+      "task_profile": "qualified",
+      "segment_id": "3f97f181696f73da9ac2978aa69d42617098b757146ce7114aaea23badb23e27",
+      "candidate_meaning": "evidence is admissible if it is relevant",
+      "assignments": 4,
+      "mismatches": [],
+      "matches_reference": true
+    }
+  ],
+  "limits": "Boolean agreement with the supplied default-route reference does not establish legal fidelity or approve a candidate for promotion."
+}

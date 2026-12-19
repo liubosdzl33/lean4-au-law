@@ -225,7 +225,7 @@ def activity(state: Path, source: dict, model: str, max_chars: int, worker=None)
             row = json.loads(line)
             sid = row["segment"]["id"]
             latest[sid] = row["status"]
-            bridges[sid] = row.get("bridge_provenance")
+            bridges[sid] = row.get("bridge_provenance") or row.get("worker_transfer")
             for attempt in row.get("attempts", []):
                 result["attempts"] += 1
                 usage = attempt.get("usage") or {}

@@ -223,3 +223,44 @@ requires a distinct local port and separately assigned output files.
 
 For Splash on Apple Silicon, see the [Splash worker guide](SPLASH_WORKER.md)
 for authenticated access, benchmarking and idle checks.
+
+## Moving an active source to another worker
+
+Use a whole-source assignment to keep workers from drafting the same segment.
+The primary must exclude the source before the remote campaign starts.
+The [transfer tool](../tools/transfer_campaign_source.py) validates successful
+existing drafts against the pinned source and recompiles their Lean code.
+It preserves the original checkpoint and records the origin hash. Failed
+segments are left for the new worker. A preview is the default.
+
+```sh
+python3 -m tools.transfer_campaign_source \
+  --source-key SOURCE_KEY --version VERSION_ID \
+  --target-model MODEL_ID --backend strata \
+  --api-base http://127.0.0.1:18382/v1
+```
+
+After stopping the primary assignment and checking the preview, add
+`--apply` to publish the destination checkpoint. The destination must not
+exist. Update the primary exclusion, remote source list and
+`data/worker_assignments.json` together before restarting the services.
+Check both services and the remote checkpoint for new attempts. Source-key
+exclusions cover every version of that key, so account for all pinned versions.
+
+## Activating the two Splash Macs
+
+The M1 and M3 are currently discoverable on the LAN, but their API model
+lists require credentials. A direct discovery response cannot verify
+inference or input-idle status. Configure each Mac independently using the
+[Splash guide](SPLASH_WORKER.md). Enable Remote Login, verify the host's
+Ed25519 fingerprint on that Mac, and install the corresponding dedicated
+public key. Keep tokens in private files on the primary and out of Git.
+
+Use distinct loopback ports such as 18383 and 18384. Each SSH worker
+configuration needs the host, user, verified fingerprint, identity,
+SSH port, local port, remote port 8000 and an idle threshold. Start the
+matching tunnel, verify the advertised model with its token, and run the
+ten-source benchmark before moving a source. Set
+`LEAN_AU_LAW_WORKER_TOKEN_FILE` in that worker service's environment.
+A service may process only its assigned source keys. Leave the primary
+responsible for unassigned sources until each Mac passes these checks.

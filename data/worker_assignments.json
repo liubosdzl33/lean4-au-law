@@ -9,6 +9,16 @@
         "backend": "strata",
         "api_base": "http://127.0.0.1:18382/v1"
       }
+    },
+    {
+      "source": "aged-care-act-2024",
+      "version": "C2026C00490",
+      "source_sha256": "1a3b1177b780a4e75c3602c5672a0fec780fcdc1633e4159d631f070225b4ad4",
+      "model": "qwen3.8-flash-next-gyro-gyro-s",
+      "worker": {
+        "backend": "strata",
+        "api_base": "http://127.0.0.1:18382/v1"
+      }
     }
   ]
 }

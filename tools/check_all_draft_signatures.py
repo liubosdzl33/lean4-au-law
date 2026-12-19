@@ -8,6 +8,7 @@ import json
 from tools.check_draft_signature_conflicts import compare
 from tools.check_truth_table_bundles import ROOT, REPORT as PRIMARY
 from tools.export_campaign_batch import INDEX as ADDITIONAL
+from tools.build_version_bridges import REPORT as BRIDGES
 from tools.propose_boolean_rule import validate_candidate
 
 REPORT = ROOT / "reports/all_draft_signature_conflicts.json"
@@ -20,11 +21,12 @@ def digest(data):
 def build():
     groups, sources = defaultdict(list), set()
     indexes = []
-    for index_path in (PRIMARY, ADDITIONAL):
+    for index_path in (PRIMARY, ADDITIONAL, BRIDGES):
         data = index_path.read_bytes()
         indexes.append(dict(path=str(index_path.relative_to(ROOT)), sha256=digest(data)))
-        for entry in json.loads(data)["bundles"]:
-            identity = (entry["source"], entry["version"])
+        bridged = index_path == BRIDGES
+        for entry in json.loads(data)["bridges" if bridged else "bundles"]:
+            identity = (entry["source"], entry["destination" if bridged else "version"])
             if identity in sources:
                 raise ValueError("duplicate source version")
             sources.add(identity)
@@ -39,6 +41,8 @@ def build():
                     raise ValueError("bundle data differs")
                 for line in content.splitlines():
                     row = json.loads(line)
+                    if bridged:
+                        row = row["record"]
                     candidate = row["candidate"]
                     formula, _ = validate_candidate(candidate, row["source_text"])
                     signature = candidate["name"], tuple(sorted(candidate["inputs"]))

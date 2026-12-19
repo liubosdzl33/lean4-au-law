@@ -1080,6 +1080,12 @@ jobs:
           python3 -m tools.check_disability_animals --check --verify-lean
           python3 -m tools.draft_disability_animals --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+      - name: Check disability application and Crown screens
+        run: |
+          python3 -m tools.verify_disability_application
+          python3 -m tools.check_disability_application --check --verify-lean
+          python3 -m tools.draft_disability_application --check --verify-lean
+          python3 -m tools.report_disability_formal_scope --check --verify-lean
       - name: Check Privacy Act principles and interactions
         run: |
           python3 -m tools.verify_privacy_principles

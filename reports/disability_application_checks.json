@@ -1,0 +1,29 @@
+{
+  "model_sha256": "6df23a0f66e114367b4b8d8aeee3bd3e5724726dada342fe8f18b903b2b07adb",
+  "pins_sha256": "fd7560c06db614b75e032191ef2f0fe9cf315c5c7ea4c509080c993ed3b1bec2",
+  "cases_sha256": "68a2ecdfe29bec325e167adfa59372d0d55f245253447c0bd999d4cfe53f75b7",
+  "counts": {
+    "limitedProvision12": 18,
+    "territorialApplication12": 16,
+    "commonwealthEmployment12Five": 40,
+    "authorisation12Six": 40,
+    "selectedApplication12": 4096,
+    "publicPower12Seven": 16,
+    "internationalConnection12Eight": 64,
+    "corporation12Nine": 32,
+    "tradingActivity12Ten": 32,
+    "bankingInsurance12Eleven": 16,
+    "trade12Twelve": 16,
+    "externalPersons12Thirteen": 4,
+    "divisionThree12Fourteen": 8,
+    "criminalCode12A": 8,
+    "concurrentLaw13Three": 8,
+    "complaintBar13Four": 16,
+    "alternativeProsecution13Five": 16,
+    "doublePunishmentExcluded13Five": 2,
+    "bindsCrown14One": 2,
+    "crownProsecutionExcluded14Two": 2
+  },
+  "total": 4452,
+  "limits": "Selected application routes use supplied constitutional and factual findings. These checks do not establish constitutional validity or resolve competing laws."
+}

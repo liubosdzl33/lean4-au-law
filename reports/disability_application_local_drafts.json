@@ -1,0 +1,787 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "trade": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:c7cb35ba21e99a6ddf5d27bacd0749aa341afeea5466082b89c66b938da3fef7",
+        "section": "12",
+        "focus": "12",
+        "start": 2994,
+        "end": 3280,
+        "excerpt_sha256": "3a0e3984c2fc0b85142cf0e9c772f9c198ff89159f92e43646b25239d022b47e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "any_of",
+            "meaning": "true if any of the following conditions are met",
+            "inputs": [
+              "australia_outside",
+              "interstate",
+              "state_territory",
+              "between_territories"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "australia_outside",
+                  "value": true
+                },
+                {
+                  "input": "interstate",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "state_territory",
+                  "value": true
+                },
+                {
+                  "input": "between_territories",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the definition of 'trade or commerce' or 'discrimination' as per the Act",
+              "Does not model the 'limited application provisions' as a separate gate",
+              "Does not model the relationship between the conditions and the Act's application"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2358.74,
+            "prompt_sha256": "a12b798652782198ef42b67e4e05bf32747dd950ad624f7db9f30c9f15c1a85a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 430,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 135461600,
+            "input_vocabulary": [
+              "australia_outside",
+              "interstate",
+              "state_territory",
+              "between_territories"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "australia_outside"
+                    },
+                    {
+                      "var": "interstate"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "state_territory"
+                    },
+                    {
+                      "var": "between_territories"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 218,
+              "sha256": "fb25acf52da18666da3025b689581663162e6750e843bce6ef8ea5bf59f08028",
+              "truth_table_rows": 16,
+              "true_rows": 7,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "australia_outside": false,
+                  "interstate": false,
+                  "state_territory": false,
+                  "between_territories": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": false,
+                  "interstate": false,
+                  "state_territory": true,
+                  "between_territories": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": false,
+                  "interstate": true,
+                  "state_territory": false,
+                  "between_territories": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": false,
+                  "interstate": true,
+                  "state_territory": false,
+                  "between_territories": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": false,
+                  "interstate": true,
+                  "state_territory": true,
+                  "between_territories": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": true,
+                  "interstate": false,
+                  "state_territory": false,
+                  "between_territories": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": true,
+                  "interstate": false,
+                  "state_territory": false,
+                  "between_territories": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": true,
+                  "interstate": false,
+                  "state_territory": true,
+                  "between_territories": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "any_of",
+            "meaning": "true if any of the following conditions are met",
+            "inputs": [
+              "australia_outside",
+              "interstate",
+              "state_territory",
+              "between_territories"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "australia_outside",
+                  "value": true
+                },
+                {
+                  "input": "interstate",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "state_territory",
+                  "value": true
+                },
+                {
+                  "input": "between_territories",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the definition of 'trade or commerce' or 'discrimination' as per the Act",
+              "Does not model the 'limited application provisions' as a separate gate",
+              "Does not model the relationship between the conditions and the Act's application"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2255.92,
+            "prompt_sha256": "cae0c0f75a058518b66bb627800e83b9b4f26d9af6ca7f84996d3afbb211979e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 805,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 132916381,
+            "input_vocabulary": [
+              "australia_outside",
+              "interstate",
+              "state_territory",
+              "between_territories"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "australia_outside"
+                    },
+                    {
+                      "var": "interstate"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "state_territory"
+                    },
+                    {
+                      "var": "between_territories"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 218,
+              "sha256": "fb25acf52da18666da3025b689581663162e6750e843bce6ef8ea5bf59f08028",
+              "truth_table_rows": 16,
+              "true_rows": 7,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "australia_outside": false,
+                  "interstate": false,
+                  "state_territory": false,
+                  "between_territories": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": false,
+                  "interstate": false,
+                  "state_territory": true,
+                  "between_territories": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": false,
+                  "interstate": true,
+                  "state_territory": false,
+                  "between_territories": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": false,
+                  "interstate": true,
+                  "state_territory": false,
+                  "between_territories": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": false,
+                  "interstate": true,
+                  "state_territory": true,
+                  "between_territories": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": true,
+                  "interstate": false,
+                  "state_territory": false,
+                  "between_territories": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": true,
+                  "interstate": false,
+                  "state_territory": false,
+                  "between_territories": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "australia_outside": true,
+                  "interstate": false,
+                  "state_territory": true,
+                  "between_territories": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "criminal_code": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:bbf3ba7889743777f63a425d16bf37e727dff9a47ce990d7f3b9571964650f13",
+        "section": "12A",
+        "focus": "",
+        "start": 0,
+        "end": 224,
+        "excerpt_sha256": "160204faa1c2548fa9627958d95eb7299ef04fde5b470d77913856cbf23ed4a7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "chapter_2_applies",
+            "meaning": "true means Chapter 2 of the Criminal Code applies to the offence",
+            "inputs": [
+              "offence_against_act",
+              "in_chapter_two",
+              "in_part_2_5"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "offence_against_act",
+                  "value": true
+                },
+                {
+                  "input": "in_chapter_two",
+                  "value": true
+                },
+                {
+                  "input": "in_part_2_5",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "Does not model the exceptions to Chapter 2's application beyond Part 2.5",
+              "Does not model the distinction between general principles and specific provisions"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1945.05,
+            "prompt_sha256": "65442df7c3b5410159c55cdecabb99c5388fa87ba468af6d2d60ae7ca9f78cf0",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 381,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 135400565,
+            "input_vocabulary": [
+              "offence_against_act",
+              "in_chapter_two",
+              "in_part_2_5"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "offence_against_act"
+                },
+                {
+                  "var": "in_chapter_two"
+                },
+                {
+                  "not": {
+                    "var": "in_part_2_5"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 37,
+              "end": 127,
+              "sha256": "b1065565ae2693b543bd2135847113dd428844b4bbc7d1ded7195812858e791b",
+              "truth_table_rows": 8,
+              "true_rows": 1
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "complaint": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:38d2a492fbe680fe4bb5bec5a6308b96ebdf1a539840dbfaddce5404db04cb2b",
+        "section": "13",
+        "focus": "4",
+        "start": 590,
+        "end": 1332,
+        "excerpt_sha256": "176e37376accb7e008fec63a5c6ef57a9b2360e55cbc15f9fe7a3b22e1da5887"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "federal_complaint_bar_applies",
+            "meaning": "true means the person is not entitled to make a federal complaint under the Australian Human Rights Commission Act 1986",
+            "inputs": [
+              "law_deals_with_matter",
+              "prior_state_complaint",
+              "same_act",
+              "otherwise_entitled"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "law_deals_with_matter",
+                  "value": true
+                },
+                {
+                  "input": "prior_state_complaint",
+                  "value": true
+                },
+                {
+                  "input": "same_act",
+                  "value": true
+                },
+                {
+                  "input": "otherwise_entitled",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the specific provisions of Part 2 of the Disability Discrimination Act 1992",
+              "Does not model the exact nature of the act or omission",
+              "Does not model the exact legal entitlement under the Australian Human Rights Commission Act 1986"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3390.37,
+            "prompt_sha256": "a6ebe352a43811edc597f7ea0edcfae245131366fd976b9f5234b04d3dfeb902",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 510,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 233,
+            "load_duration_ns": 140626408,
+            "input_vocabulary": [
+              "law_deals_with_matter",
+              "prior_state_complaint",
+              "same_act",
+              "otherwise_entitled"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "law_deals_with_matter"
+                },
+                {
+                  "var": "prior_state_complaint"
+                },
+                {
+                  "var": "same_act"
+                },
+                {
+                  "not": {
+                    "var": "otherwise_entitled"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 527,
+              "sha256": "1e400fc85dfc1354fbe966dd93670e7bef7c1aff59a0560b7837e6e44eb827a3",
+              "truth_table_rows": 16,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "law_deals_with_matter": true,
+                  "prior_state_complaint": true,
+                  "same_act": true,
+                  "otherwise_entitled": false
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "law_deals_with_matter": true,
+                  "prior_state_complaint": true,
+                  "same_act": true,
+                  "otherwise_entitled": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "federal_complaint_bar_applies",
+            "meaning": "true means the person is not entitled to make a complaint under the Australian Human Rights Commission Act 1986",
+            "inputs": [
+              "law_deals_with_matter",
+              "prior_state_complaint",
+              "same_act",
+              "otherwise_entitled"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "law_deals_with_matter",
+                  "value": true
+                },
+                {
+                  "input": "prior_state_complaint",
+                  "value": true
+                },
+                {
+                  "input": "same_act",
+                  "value": true
+                },
+                {
+                  "input": "otherwise_entitled",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the specific provisions of Part 2 of the Disability Discrimination Act 1992",
+              "Does not model the exact nature of the act or omission",
+              "Does not model the exact legal entitlement under the Australian Human Rights Commission Act 1986"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2078.27,
+            "prompt_sha256": "12082fb0cee6eca0c952b9dc8bf4355bdccb74486fd72be2885a286a276177f7",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 821,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 132298493,
+            "input_vocabulary": [
+              "law_deals_with_matter",
+              "prior_state_complaint",
+              "same_act",
+              "otherwise_entitled"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "law_deals_with_matter"
+                },
+                {
+                  "var": "prior_state_complaint"
+                },
+                {
+                  "var": "same_act"
+                },
+                {
+                  "not": {
+                    "var": "otherwise_entitled"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 527,
+              "sha256": "1e400fc85dfc1354fbe966dd93670e7bef7c1aff59a0560b7837e6e44eb827a3",
+              "truth_table_rows": 16,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "law_deals_with_matter": true,
+                  "prior_state_complaint": true,
+                  "same_act": true,
+                  "otherwise_entitled": false
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "law_deals_with_matter": true,
+                  "prior_state_complaint": true,
+                  "same_act": true,
+                  "otherwise_entitled": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "concurrent_law": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:38d2a492fbe680fe4bb5bec5a6308b96ebdf1a539840dbfaddce5404db04cb2b",
+        "section": "13",
+        "focus": "",
+        "start": 0,
+        "end": 1839,
+        "excerpt_sha256": "31107552564e5c72b5979639b820ee4affcd902bfc72d93c534572032b4aa704"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "boolean_gate",
+            "meaning": "true means the State or Territory law is capable of operating concurrently with this Act, and Division 2A of Part 2 is excluded.",
+            "inputs": [
+              "disability_law",
+              "concurrent",
+              "in_division_2a"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "disability_law",
+                  "value": true
+                },
+                {
+                  "input": "concurrent",
+                  "value": true
+                },
+                {
+                  "input": "in_division_2a",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L4, L5",
+            "limitations": [
+              "the operation of the law is not explicitly defined beyond the text",
+              "the exclusion of Division 2A is not fully modeled in terms of its scope",
+              "the conditions for concurrent operation are not fully modeled in terms of their application"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2271.7,
+            "prompt_sha256": "bc5ff87e9df52f931cbf353cd59672570ed6e624f493c9bb061e50fa93c8f1bc",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 780,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 130184776,
+            "input_vocabulary": [
+              "disability_law",
+              "concurrent",
+              "in_division_2a"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "disability_law"
+                },
+                {
+                  "var": "concurrent"
+                },
+                {
+                  "not": {
+                    "var": "in_division_2a"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 341,
+              "end": 589,
+              "sha256": "13cef0dc4e67f02f25e59bc4b405b574edfb6451cd058c35f687da4fc179be23",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L4",
+                "L5"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

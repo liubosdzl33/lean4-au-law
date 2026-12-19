@@ -254,6 +254,34 @@
       "LeanAuLaw.Commonwealth.DisabilityDefinitions:disabilityAid9",
       "LeanAuLaw.Commonwealth.DisabilityDefinitions:hasCarer9",
       "LeanAuLaw.Commonwealth.DisabilityDefinitions:hasAnimalOrAid9"
+    ],
+    "12": [
+      "LeanAuLaw.Commonwealth.DisabilityApplication:limitedProvision12",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:territorialApplication12",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:commonwealthEmployment12Five",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:authorisation12Six",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:publicPower12Seven",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:internationalConnection12Eight",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:corporation12Nine",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:tradingActivity12Ten",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:bankingInsurance12Eleven",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:trade12Twelve",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:externalPersons12Thirteen",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:divisionThree12Fourteen",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:selectedApplication12"
+    ],
+    "12A": [
+      "LeanAuLaw.Commonwealth.DisabilityApplication:criminalCode12A"
+    ],
+    "13": [
+      "LeanAuLaw.Commonwealth.DisabilityApplication:concurrentLaw13Three",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:complaintBar13Four",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:alternativeProsecution13Five",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:doublePunishmentExcluded13Five"
+    ],
+    "14": [
+      "LeanAuLaw.Commonwealth.DisabilityApplication:bindsCrown14One",
+      "LeanAuLaw.Commonwealth.DisabilityApplication:crownProsecutionExcluded14Two"
     ]
   }
 }

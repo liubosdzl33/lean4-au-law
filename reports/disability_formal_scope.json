@@ -4,9 +4,10 @@
   "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
   "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
   "extractor_version": 5,
-  "registry_sha256": "db0f69b364b78cee16739b44aeefa32be9ded893b9c9a5e86b1a9caa026acd35",
+  "registry_sha256": "e7f85c8dfe293a5cf460cbdd35fcf9ff8fee97b6effee19ad4a33bb244ae58e8",
   "model_sha256": {
     "LeanAuLaw.Commonwealth.DisabilityActionPlans": "0f5e9e1336699a12c52fa7e4bb1a936dcec889b2462ef5f1ec3e6c4f6212317c",
+    "LeanAuLaw.Commonwealth.DisabilityApplication": "6df23a0f66e114367b4b8d8aeee3bd3e5724726dada342fe8f18b903b2b07adb",
     "LeanAuLaw.Commonwealth.DisabilityAssistanceAnimals": "9486db99520f3d80bf36008c36dd56e39938273a813f9e3d4efcbe12dee024df",
     "LeanAuLaw.Commonwealth.DisabilityAttribution": "b36dbcd6c3c91483493b20e34032f11898405a4ae51d0ad10221ac46a79dff36",
     "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions": "51906972ffa391df7c90879677f8f4b5873cfda39312f3b5d92023dd8c1c04c3",
@@ -20,8 +21,8 @@
   },
   "counts": {
     "extracted_sections": 87,
-    "selected_screen": 62,
-    "unmapped": 25,
+    "selected_screen": 66,
+    "unmapped": 21,
     "fully_formalised": 0
   },
   "limits": "Explicitly registered screens only. A declaration check proves existence, not legal fidelity or complete section coverage. Extraction may omit source material.",
@@ -143,29 +144,53 @@
       "section": "12",
       "provision_key": "v3:c7cb35ba21e99a6ddf5d27bacd0749aa341afeea5466082b89c66b938da3fef7",
       "text_sha256": "21e631fb2c37afbe4bf6af708053845e39fc6bb12336bb244864fb5329c40f5b",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityApplication:limitedProvision12",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:territorialApplication12",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:commonwealthEmployment12Five",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:authorisation12Six",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:publicPower12Seven",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:internationalConnection12Eight",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:corporation12Nine",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:tradingActivity12Ten",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:bankingInsurance12Eleven",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:trade12Twelve",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:externalPersons12Thirteen",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:divisionThree12Fourteen",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:selectedApplication12"
+      ]
     },
     {
       "section": "12A",
       "provision_key": "v3:bbf3ba7889743777f63a425d16bf37e727dff9a47ce990d7f3b9571964650f13",
       "text_sha256": "160204faa1c2548fa9627958d95eb7299ef04fde5b470d77913856cbf23ed4a7",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityApplication:criminalCode12A"
+      ]
     },
     {
       "section": "13",
       "provision_key": "v3:38d2a492fbe680fe4bb5bec5a6308b96ebdf1a539840dbfaddce5404db04cb2b",
       "text_sha256": "31107552564e5c72b5979639b820ee4affcd902bfc72d93c534572032b4aa704",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityApplication:concurrentLaw13Three",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:complaintBar13Four",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:alternativeProsecution13Five",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:doublePunishmentExcluded13Five"
+      ]
     },
     {
       "section": "14",
       "provision_key": "v3:9a08c1082c439d9f0a3bf48c3cd9466cc4cec9f1c13a4c10d736842a83097868",
       "text_sha256": "8a045999fb9e79306e6ab127b11342fca52718dd156656b656fa45c374258226",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityApplication:bindsCrown14One",
+        "LeanAuLaw.Commonwealth.DisabilityApplication:crownProsecutionExcluded14Two"
+      ]
     },
     {
       "section": "15",

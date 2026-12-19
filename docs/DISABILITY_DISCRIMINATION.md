@@ -394,3 +394,38 @@ records four Qwen3 8B proposals. All four matched their reference tables
 and passed Lean checking. Recorded inference used 1,738 prompt tokens
 and 770 generated tokens over 10.423 seconds. Cached-token counts
 were unavailable. These proposals remain unreviewed.
+
+## Application and interaction
+
+The [application model](../LeanAuLaw/Commonwealth/DisabilityApplication.lean)
+screens sections 12–14, including section 12A. Section 12 distinguishes
+limited application provisions from sections 20, 29 and 30. It identifies
+territorial, Commonwealth employment and authorisation, public power,
+international, corporation, banking, insurance and trade connections.
+Section 12(10) expressly leaves section 12(9) intact.
+
+Section 13 preserves concurrent State and Territory laws subject to the
+Division 2A exclusion. It also screens the prior-complaint bar and the
+alternative prosecution and double-punishment provisions. Section 14
+binds the Crown in the specified capacities while excluding its
+prosecution for an offence.
+
+The [4,452 finite checks](../reports/disability_application_checks.json)
+test selected Boolean routes. Constitutional connections, concurrent
+operation and identity of conduct remain supplied findings. The checks
+do not decide constitutional validity or establish that two laws conflict.
+
+```sh
+python3 -m tools.verify_disability_application
+python3 -m tools.check_disability_application --check --verify-lean
+python3 -m tools.draft_disability_application --check --verify-lean
+python3 -m tools.report_disability_formal_scope --check --verify-lean
+```
+
+The [local draft evidence](../reports/disability_application_local_drafts.json)
+records four Qwen3 8B tasks. The criminal-code and concurrent-law drafts
+matched their reference tables. The trade and complaint drafts disagreed
+on eight and two assignments respectively in both attempts. Recorded
+inference used 3,727 prompt tokens and 1,222 generated tokens over
+14.300 seconds. Cached-token counts were unavailable. All proposals
+remain unreviewed.

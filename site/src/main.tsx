@@ -96,7 +96,7 @@ function ExamplePreview() {
       <h2 id="example-heading">See a rule in action</h2>
       <p>Evidence Act 1995, section 64(2) supplies a useful example of a civil hearsay route. Try hypothetical findings and inspect the selected rule.</p>
       <div className="walk-links">
-        <a className="text-link" href={example.source.url}>Official text <Icon name="external" size={16}/></a>
+        <a className="text-link" href={example.source.url}>Law text <Icon name="external" size={16}/></a>
         <a className="text-link" href="#/learn">Tutorial <Icon name="arrow" size={17}/></a>
       </div>
     </div>
@@ -119,9 +119,9 @@ function ExamplePreview() {
 }
 function SourceTrail() {
   const stages = [
-    { label: 'Official source', detail: 'Read the pinned Evidence Act 1995 compilation and its surrounding provisions.', href: example.source.url, action: 'Official text' },
-    { label: 'Reviewed interpretation', detail: 'Inspect the selected section 64(2) conditions and the assumptions recorded for them.', href: repo + '/blob/main/data/review_specs/evidence_64.json', action: 'Review notes' },
-    { label: 'Lean definition and proofs', detail: 'See the Boolean definition and the theorems checked for this encoding.', href: sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine), action: 'Lean source' },
+    { label: 'Official source', detail: 'Read the pinned Evidence Act 1995 compilation and its surrounding provisions.', href: example.source.url, action: 'Law text' },
+    { label: 'Reviewed interpretation', detail: 'Inspect the selected section 64(2) conditions and the assumptions recorded for them.', href: repo + '/blob/main/data/review_specs/evidence_64.json', action: 'Review' },
+    { label: 'Lean definition and proofs', detail: 'See the Boolean definition and the theorems checked for this encoding.', href: sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine), action: 'Lean code' },
   ];
   return <section id="trail" className="source-trail page-width" aria-labelledby="source-trail-heading">
     <div className="section-heading"><div>
@@ -185,8 +185,8 @@ function Home({ section }: { section: string | null }) {
     </section>
     <nav className="home-outline page-width" aria-label="On this overview">
       <span className="overline">ON THIS OVERVIEW</span>
-      {([['record-spotlight', 'Law preview'], ['trail', 'Source trail'], ['purpose', 'Project purpose'], ['reading-paths', 'Reading paths'],
-        ['method', 'Verification method'], ['posters', 'Posters']] as const).map(([id, label]) =>
+      {([['record-spotlight', 'Laws'], ['trail', 'Source'], ['purpose', 'Purpose'], ['reading-paths', 'Guides'],
+        ['method', 'Method'], ['posters', 'Posters']] as const).map(([id, label]) =>
         <a key={id} href={'#/?section=' + id} aria-current={section === id ? 'location' : undefined}>{label}</a>)}
     </nav>
     <Suspense fallback={<div className="page-width" role="status">Loading law preview…</div>}><RecordSpotlight/></Suspense>
@@ -244,7 +244,7 @@ function Home({ section }: { section: string | null }) {
           <h3>How local AI helps</h3>
           <p>The drafting pipeline uses locally hosted models to propose rules from bounded source segments. A proposal can compile and still miss a legal condition. Review the source and assumptions before treating it as a reviewed model.</p>
           <div className="walk-links">
-            <a className="text-link" href={docHref('segment_campaign')}>Drafting <Icon name="arrow" size={16}/></a>
+            <a className="text-link" href={docHref('segment_campaign')}>AI drafts <Icon name="arrow" size={16}/></a>
             <a className="text-link" href="#/benchmarks">Benchmarks <Icon name="arrow" size={16}/></a>
           </div>
         </div>
@@ -255,14 +255,14 @@ function Home({ section }: { section: string | null }) {
             <div><dt>Local matrix</dt><dd>{matrix.models} model tags across {matrix.sources} sources</dd></div>
           </dl>
           <p>JSON parsing measures output format. The benchmark also records a Luna CLI comparison with different usage accounting.</p>
-          <a className="text-link" href={docHref('benchmark')}>Benchmark notes <Icon name="arrow" size={16}/></a>
+          <a className="text-link" href={docHref('benchmark')}>Model notes <Icon name="arrow" size={16}/></a>
         </div>
       </div>
     </section>
     <ExamplePreview/>
     <section id="posters" className="poster-section page-width">
       <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> VISUAL GUIDES</div><h2>Project posters</h2></div>
-        <a className="text-link" href={docHref('posters-readme')}>Poster notes <Icon name="arrow" size={17}/></a>
+        <a className="text-link" href={docHref('posters-readme')}>Poster guide <Icon name="arrow" size={17}/></a>
       </div>
       <div className="poster-grid">
         {[
@@ -429,7 +429,7 @@ function DocsIntro({ section }: { section: string | null }) {
       <h2>Build and contribute</h2>
       <p>Use the how-to guides to run the project checks, build this portal and propose a source-linked rule for review.</p>
       <div className="docs-detail-links">
-        <a className="text-link" href={docHref('portal_how_to')}>Build guide <Icon name="arrow" size={16}/></a>
+        <a className="text-link" href={docHref('portal_how_to')}>Build <Icon name="arrow" size={16}/></a>
         <a className="text-link" href={docHref('contributing')}>Contribute <Icon name="arrow" size={16}/></a>
       </div>
     </section>
@@ -530,7 +530,7 @@ function Benchmarks() {
       <button key={k} className={sort === k ? 'chosen' : ''} onClick={() => setSort(k)}>{['Time', 'Valid JSON', 'Model'][i]}</button>)}</div>
     <div className="table-scroll"><table><thead><tr><th>Model</th><th>Valid JSON</th><th>Calls</th><th>Seconds</th></tr></thead>
       <tbody>{sorted.map(r => <tr key={r.model}><td><code>{r.model}</code></td><td>{r.valid_json}/{r.samples}</td><td>{r.calls}</td><td>{(r.elapsed_ms.sum / 1000).toFixed(2)}</td></tr>)}</tbody></table></div>
-    <p><a className="text-link" href={docHref('benchmark')}>Benchmark notes <Icon name="arrow" size={17}/></a></p>
+    <p><a className="text-link" href={docHref('benchmark')}>Model notes <Icon name="arrow" size={17}/></a></p>
   </div>;
 }
 function Coverage() {

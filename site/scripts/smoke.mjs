@@ -36,6 +36,11 @@ try {
   assert.equal(await heroActions.getByRole('link', { name: 'Laws', exact: true }).getAttribute('href'), '#/laws');
   assert.equal(await heroActions.getByRole('link', { name: 'Docs', exact: true }).getAttribute('href'), '#/docs');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Home', exact: true }).waitFor();
+  const overview = page.getByRole('navigation', { name: 'On this overview' });
+  for (const [label, section] of [['Laws', 'record-spotlight'], ['Source', 'trail'], ['Purpose', 'purpose'],
+    ['Guides', 'reading-paths'], ['Method', 'method'], ['Posters', 'posters']]) {
+    assert.equal(await overview.getByRole('link', { name: label, exact: true }).getAttribute('href'), '#/?section=' + section);
+  }
   const spotlight = page.locator('.record-spotlight');
   await spotlight.getByRole('heading', { name: 'Open a law record' }).waitFor();
   await spotlight.getByRole('button', { name: 'Biosecurity' }).click();
@@ -51,14 +56,14 @@ try {
   await page.getByRole('heading', { name: 'Follow one provision' }).waitFor();
   const trail = page.locator('.trail-stages');
   assert.equal(await trail.getByRole('listitem').count(), 3);
-  assert.match(await trail.getByRole('link', { name: /Official text/ }).getAttribute('href'), /legislation\.gov\.au/);
-  assert.match(await trail.getByRole('link', { name: /Review notes/ }).getAttribute('href'), /review_specs/);
-  assert.match(await trail.getByRole('link', { name: /Lean source/ }).getAttribute('href'), /#\/source\/evidence-act-1995%3A.*&line=\d+/);
+  assert.match(await trail.getByRole('link', { name: /Law text/ }).getAttribute('href'), /legislation\.gov\.au/);
+  assert.match(await trail.getByRole('link', { name: /Review/ }).getAttribute('href'), /review_specs/);
+  assert.match(await trail.getByRole('link', { name: /Lean code/ }).getAttribute('href'), /#\/source\/evidence-act-1995%3A.*&line=\d+/);
   await page.getByRole('heading', { name: 'Choose a reading path' }).waitFor();
   const method = page.locator('#method');
   await method.getByRole('heading', { name: 'How local AI helps' }).waitFor();
   await method.getByText('10/10 JSON responses parsed').waitFor();
-  assert.match(await method.getByRole('link', { name: 'Drafting' }).getAttribute('href'), /#\/docs\/segment_campaign/);
+  assert.match(await method.getByRole('link', { name: 'AI drafts' }).getAttribute('href'), /#\/docs\/segment_campaign/);
   assert.equal(await method.getByRole('link', { name: 'Benchmarks' }).getAttribute('href'), '#/benchmarks');
   await page.getByRole('navigation', { name: 'On this overview' }).getByRole('link', { name: 'Posters' }).click();
   assert.match(page.url(), /#\/\?section=posters/);
@@ -73,7 +78,7 @@ try {
   await page.getByText('A qualifying document and undue expense satisfy the selected conditions.').waitFor();
   await page.getByRole('button', { name: 'No reason' }).click();
   await page.getByText('Selected gate does not pass').waitFor();
-  await page.getByText('Lean code', { exact: true }).click();
+  await page.locator('.example-panel').getByText('Lean code', { exact: true }).click();
   await page.locator('.example-panel pre').getByText(/evidence_civil_available_expense_exception/).waitFor();
   await page.getByRole('button', { name: 'Witness' }).click();
   await page.locator('.hero-tutorial-link').click();
@@ -276,7 +281,7 @@ try {
   await page.reload();
   await page.getByRole('heading', { name: 'From source to proof' }).waitFor();
   await docsSections.getByRole('link', { name: 'Contributing' }).click();
-  await page.getByRole('link', { name: 'Build guide', exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Build', exact: true }).waitFor();
   await docsSections.getByRole('link', { name: 'Guide paths' }).click();
   for (const name of ['Tutorials', 'How-to guides', 'Reference', 'Explanation']) {
     await page.getByRole('heading', { name, exact: true }).waitFor();

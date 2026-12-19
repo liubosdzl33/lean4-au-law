@@ -53,7 +53,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
           <a className="text-link" title={model.label} aria-label={model.short_label === model.label ? model.label : model.short_label + ' — ' + model.label}
             href={sourceHref(law.key, law.version, `extra-${index}`)}>{model.short_label} →</a>
           <a className="supplementary-pins" href={repo + '/blob/main/' + model.source_pins}
-            aria-label={'Source pins for ' + model.label}>Source info ↗</a>
+            aria-label={'Source pins for ' + model.label}>Sources ↗</a>
         </li>)}</ul>
       </section>}
       <div className="notice"><p>Models cover selected provisions and supplied assumptions. {law.status.includes('Provisional') && 'The source bytes for this provisional entry remain unverified. '}Read the <a href={repo + '/blob/main/' + law.manifest}>source manifest</a> and <a href={docHref('formalization_gap')}>coverage methodology</a> for context.</p></div>

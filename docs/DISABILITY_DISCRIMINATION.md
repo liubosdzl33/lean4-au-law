@@ -485,3 +485,54 @@ python3 -m tools.check_disability_confidentiality --check --verify-lean
 python3 -m tools.draft_disability_confidentiality --check --verify-lean
 python3 -m tools.report_disability_formal_scope --check --verify-lean
 ```
+
+## Actuarial and statistical data notices
+
+The [section 107 model](../LeanAuLaw/Commonwealth/DisabilityDataNotices.lean)
+screens the notice power, prescribed service, recipient, data and time
+requirements, failure to comply and the reasonable-excuse exception.
+The section specifies strict liability and a penalty of 10 penalty units.
+Crimes Act subsection 4K(2) is excluded. The findings about underlying
+unlawfulness, service, compliance and reasonable excuse are supplied.
+Other criminal-law provisions and evidential burdens remain to be assessed.
+
+The [2,333 finite checks](../reports/disability_notices_checks.json)
+exercise the selected elements.
+
+```sh
+python3 -m tools.verify_disability_notices
+python3 -m tools.check_disability_notices --check --verify-lean
+python3 -m tools.draft_disability_notices --check --verify-lean
+python3 -m tools.report_disability_formal_scope --check --verify-lean
+```
+
+The [local draft evidence](../reports/disability_notices_local_drafts.json)
+records three Qwen3 8B tasks. Two matched their reference tables.
+The reasonable-excuse task returned invalid identifiers in both attempts.
+Recorded inference used 2,554 prompt tokens and 777 generated tokens
+over 9.296 seconds. Cached-token counts were unavailable.
+
+## Just terms and regulations
+
+The [just-terms model](../LeanAuLaw/Commonwealth/DisabilityJustTerms.lean)
+screens section 131's compensation trigger and Federal Court jurisdiction,
+including the High Court reservation. It also screens the regulation
+power, the transport consultation example and the section 47 ministerial
+comments requirement in section 132. Compensation quantum and instrument
+validity require separate assessment.
+
+The [34 finite checks](../reports/disability_just_terms_checks.json)
+use supplied acquisition, jurisdiction and consultation findings.
+
+```sh
+python3 -m tools.verify_disability_just_terms
+python3 -m tools.check_disability_just_terms --check --verify-lean
+python3 -m tools.draft_disability_just_terms --check --verify-lean
+python3 -m tools.report_disability_formal_scope --check --verify-lean
+```
+
+The [local draft evidence](../reports/disability_just_terms_local_drafts.json)
+records three Qwen3 8B tasks. Compensation and ministerial comments
+matched their reference tables. Jurisdiction disagreed on two assignments
+in both attempts. Recorded inference used 1,781 prompt tokens and
+731 generated tokens over 8.525 seconds. Cached-token counts were unavailable.

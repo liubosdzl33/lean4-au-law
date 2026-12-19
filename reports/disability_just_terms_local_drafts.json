@@ -1,0 +1,354 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "compensation": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:a1e90f45a80c434a91356710d22053e1d3a608a66ad165dee8bfc289ec25f389",
+        "section": "131",
+        "focus": "1",
+        "start": 32,
+        "end": 372,
+        "excerpt_sha256": "d74669cf5d5d7e4a52e3df9cf85c8fe519419c64e53035f44533d90194a7b385"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_131_1_trigger",
+            "meaning": "true means the application of the Act results in acquisition of property from a person otherwise than on just terms",
+            "inputs": [
+              "application_of_act",
+              "acquisition_from_person",
+              "otherwise_than_just"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "application_of_act",
+                  "value": true
+                },
+                {
+                  "input": "acquisition_from_person",
+                  "value": true
+                },
+                {
+                  "input": "otherwise_than_just",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the definition of 'just terms'",
+              "does not model the nature of the property being acquired",
+              "does not model the identity of the person acquiring the property"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2312.54,
+            "prompt_sha256": "d042565f8b75a34a2f8363b82981aaeed7f3d02db39e4d636197d08244feb08d",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 395,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 128844181,
+            "input_vocabulary": [
+              "application_of_act",
+              "acquisition_from_person",
+              "otherwise_than_just"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "application_of_act"
+                },
+                {
+                  "var": "acquisition_from_person"
+                },
+                {
+                  "var": "otherwise_than_just"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 339,
+              "sha256": "957e19c8f9c477fde13097a073bc155367c63a18a498439d213f7477a24ad6b9",
+              "truth_table_rows": 8,
+              "true_rows": 1
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "jurisdiction": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:a1e90f45a80c434a91356710d22053e1d3a608a66ad165dee8bfc289ec25f389",
+        "section": "131",
+        "focus": "2",
+        "start": 372,
+        "end": 619,
+        "excerpt_sha256": "8d01e12d0103d920b8b5bf58829705d1f7cb8f5f9c78cb7d53011f500b438f1b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_exclusion_of_other_courts",
+            "meaning": "true means the Federal Court's jurisdiction is exclusive for matters under subsection (1), except for the High Court under Constitution section 75.",
+            "inputs": [
+              "matter_under_one",
+              "high_court_under_75"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "matter_under_one",
+                  "value": true
+                },
+                {
+                  "input": "high_court_under_75",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "Does not model the exact scope of 'matters arising under subsection (1)'",
+              "Does not model the exact interpretation of 'jurisdiction is exclusive'",
+              "Does not model the exact relationship between the High Court and the Federal Court under Constitution section 75"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2360.74,
+            "prompt_sha256": "e52a1c29cb888907d0b06be88a62d4c222933b5148ea58e1b0f869388f19e0d6",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 382,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 127943702,
+            "input_vocabulary": [
+              "matter_under_one",
+              "high_court_under_75"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "matter_under_one"
+                },
+                {
+                  "var": "high_court_under_75"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 247,
+              "sha256": "8d01e12d0103d920b8b5bf58829705d1f7cb8f5f9c78cb7d53011f500b438f1b",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "matter_under_one": true,
+                  "high_court_under_75": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "matter_under_one": true,
+                  "high_court_under_75": true
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "screen_exclusion_of_other_courts",
+            "meaning": "true means the Federal Court's jurisdiction is exclusive for matters under subsection (1), except for the High Court under Constitution section 75.",
+            "inputs": [
+              "matter_under_one",
+              "high_court_under_75"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "matter_under_one",
+                  "value": true
+                },
+                {
+                  "input": "high_court_under_75",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "Does not model the exact scope of 'matters arising under subsection (1)'",
+              "Does not model the exact interpretation of 'jurisdiction is exclusive'",
+              "Does not model the exact relationship between the High Court and the Federal Court under Constitution section 75"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1784.38,
+            "prompt_sha256": "1361fd3aa6ef427657c1b09244da68b63f07893900684f80bf1950a7a30440e0",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 628,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 127095521,
+            "input_vocabulary": [
+              "matter_under_one",
+              "high_court_under_75"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "matter_under_one"
+                },
+                {
+                  "var": "high_court_under_75"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 247,
+              "sha256": "8d01e12d0103d920b8b5bf58829705d1f7cb8f5f9c78cb7d53011f500b438f1b",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "matter_under_one": true,
+                  "high_court_under_75": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "matter_under_one": true,
+                  "high_court_under_75": true
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "minister_comments": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:e4dd62e0ca76b8d0faabf12f905dbe0f7203ba4335209677005337d8fd98205a",
+        "section": "132",
+        "focus": "2",
+        "start": 523,
+        "end": 783,
+        "excerpt_sha256": "df9162ed1344a13c0f7e7bf3c7e383363a738a7bef5fc315c7ddadd042cefedf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "consider_comments_before_regulations",
+            "meaning": "true means the Governor-General must consider comments made to the Minister by a State or Territory Minister responsible for disability discrimination before making regulations for section 47",
+            "inputs": [
+              "regulations_for_47",
+              "comments_to_minister",
+              "responsible_minister"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "regulations_for_47",
+                  "value": true
+                },
+                {
+                  "input": "comments_to_minister",
+                  "value": true
+                },
+                {
+                  "input": "responsible_minister",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "Does not model the content or nature of the comments",
+              "Does not model the process of consideration",
+              "Does not model the outcome of the consideration"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2066.84,
+            "prompt_sha256": "6fe93f380d6ce653cf060d933922c73ebe83d410a80dd4f17b74476ffbe2a4f7",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 376,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 131450907,
+            "input_vocabulary": [
+              "regulations_for_47",
+              "comments_to_minister",
+              "responsible_minister"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "regulations_for_47"
+                },
+                {
+                  "var": "comments_to_minister"
+                },
+                {
+                  "var": "responsible_minister"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 260,
+              "sha256": "df9162ed1344a13c0f7e7bf3c7e383363a738a7bef5fc315c7ddadd042cefedf",
+              "truth_table_rows": 8,
+              "true_rows": 1
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

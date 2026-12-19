@@ -1098,6 +1098,18 @@ jobs:
           python3 -m tools.check_disability_confidentiality --check --verify-lean
           python3 -m tools.draft_disability_confidentiality --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+      - name: Check disability data notice elements
+        run: |
+          python3 -m tools.verify_disability_notices
+          python3 -m tools.check_disability_notices --check --verify-lean
+          python3 -m tools.draft_disability_notices --check --verify-lean
+          python3 -m tools.report_disability_formal_scope --check --verify-lean
+      - name: Check disability just terms and regulations
+        run: |
+          python3 -m tools.verify_disability_just_terms
+          python3 -m tools.check_disability_just_terms --check --verify-lean
+          python3 -m tools.draft_disability_just_terms --check --verify-lean
+          python3 -m tools.report_disability_formal_scope --check --verify-lean
       - name: Check Privacy Act principles and interactions
         run: |
           python3 -m tools.verify_privacy_principles

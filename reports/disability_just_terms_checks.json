@@ -1,0 +1,16 @@
+{
+  "model_sha256": "bab53731493ef8e2da8103d2782130078af6a82f9042fd0d860b4e656e2bb90c",
+  "pins_sha256": "5228388facf54359c8cf0f4274067ca111efff4e5c8b7c2196b830548d29d2c1",
+  "cases_sha256": "dfa615bccab4f0f5df8ef86725f5f16da59718fdf9eb530e56af190cf6242539",
+  "counts": {
+    "compensation131One": 8,
+    "mustConsiderComments132Two": 8,
+    "federalJurisdiction131Two": 2,
+    "otherCourtExcluded131Two": 4,
+    "regulationPower132One": 4,
+    "transportConsultationBody132OneA": 4,
+    "considerationSatisfied132Two": 4
+  },
+  "total": 34,
+  "limits": "Acquisition, just terms, jurisdiction and comment findings are supplied. A failure to consider comments does not itself determine instrument validity."
+}

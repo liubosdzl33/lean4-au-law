@@ -1,0 +1,13 @@
+{
+  "model_sha256": "8c79d39ba3769e187b30d3fa109726871e1cec582b93192de8c53650be524402",
+  "pins_sha256": "52b541a6e1967e14c55c20304974eb3a8f7652cb2872c1057fb6b59f7da4259f",
+  "cases_sha256": "f7b5bcb1718a185965f8297e077a3594420753c9fd8cef9fc89df1df14ed172c",
+  "counts": {
+    "matchingRecipient107": 9,
+    "noticePower107": 12,
+    "validRequirement107": 2304,
+    "selectedOffenceElements107": 8
+  },
+  "total": 2333,
+  "limits": "Underlying unlawfulness, service and compliance are supplied findings. Other criminal-law defences and evidential burdens require assessment."
+}

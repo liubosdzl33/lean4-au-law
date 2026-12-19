@@ -311,6 +311,27 @@
     ],
     "129": [
       "LeanAuLaw.Commonwealth.DisabilityConfidentiality:informationDuty129"
+    ],
+    "107": [
+      "LeanAuLaw.Commonwealth.DisabilityDataNotices:authorisedIssuer107",
+      "LeanAuLaw.Commonwealth.DisabilityDataNotices:matchingRecipient107",
+      "LeanAuLaw.Commonwealth.DisabilityDataNotices:noticePower107",
+      "LeanAuLaw.Commonwealth.DisabilityDataNotices:validRequirement107",
+      "LeanAuLaw.Commonwealth.DisabilityDataNotices:selectedOffenceElements107",
+      "LeanAuLaw.Commonwealth.DisabilityDataNotices:strictLiability107",
+      "LeanAuLaw.Commonwealth.DisabilityDataNotices:penaltyUnits107",
+      "LeanAuLaw.Commonwealth.DisabilityDataNotices:crimesAct4KTwoApplies107"
+    ],
+    "131": [
+      "LeanAuLaw.Commonwealth.DisabilityJustTerms:compensation131One",
+      "LeanAuLaw.Commonwealth.DisabilityJustTerms:federalJurisdiction131Two",
+      "LeanAuLaw.Commonwealth.DisabilityJustTerms:otherCourtExcluded131Two"
+    ],
+    "132": [
+      "LeanAuLaw.Commonwealth.DisabilityJustTerms:regulationPower132One",
+      "LeanAuLaw.Commonwealth.DisabilityJustTerms:transportConsultationBody132OneA",
+      "LeanAuLaw.Commonwealth.DisabilityJustTerms:mustConsiderComments132Two",
+      "LeanAuLaw.Commonwealth.DisabilityJustTerms:considerationSatisfied132Two"
     ]
   }
 }

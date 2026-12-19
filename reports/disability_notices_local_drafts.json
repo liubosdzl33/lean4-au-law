@@ -1,0 +1,287 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "notice_power": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:d953c62ae901912c35bb18fd650e10e5a5a9c0ae0f8bea7143524395dc51e7aa",
+        "section": "107",
+        "focus": "1",
+        "start": 58,
+        "end": 683,
+        "excerpt_sha256": "ea7f02145f76540001b55db2b65d920d2cae2781e2c9727eda77aefb129029f4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "notice_required",
+            "meaning": "true means the President or the Commission may require disclosure of data",
+            "inputs": [
+              "engaged",
+              "unlawful_apart_from_46",
+              "authorised_issuer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "engaged",
+                  "value": true
+                },
+                {
+                  "input": "unlawful_apart_from_46",
+                  "value": true
+                },
+                {
+                  "input": "authorised_issuer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "Does not model the 28-day compliance period",
+              "Does not model the penalty provision",
+              "Does not model the requirement to disclose data"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2060.48,
+            "prompt_sha256": "a2b90f3558b7f6adefd0106db5bb980696588d53daa192579061c4d921c5d872",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 487,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 171,
+            "load_duration_ns": 131164406,
+            "input_vocabulary": [
+              "engaged",
+              "unlawful_apart_from_46",
+              "authorised_issuer"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "engaged"
+                },
+                {
+                  "var": "unlawful_apart_from_46"
+                },
+                {
+                  "var": "authorised_issuer"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 597,
+              "sha256": "b0805072fb0cede7f3dd410c15bdc8900338e359d57db5f0267093208bfaf955",
+              "truth_table_rows": 8,
+              "true_rows": 1
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "reasonable_excuse": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:d953c62ae901912c35bb18fd650e10e5a5a9c0ae0f8bea7143524395dc51e7aa",
+        "section": "107",
+        "focus": "",
+        "start": 0,
+        "end": 1093,
+        "excerpt_sha256": "624122f95f19e02469715657b4a0d7302269c9796dc58e42333e8bba85e7686a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "valid_requirement_and_failure_to_comply_no_reasonable_excuse",
+            "meaning": "true means a valid requirement exists, failure to comply occurred, and no reasonable excuse is present",
+            "inputs": [
+              "valid_requirement",
+              "failed_to_comply",
+              "reasonable_excuse"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "valid_requirement",
+                  "value": true
+                },
+                {
+                  "input": "failed_to_comply",
+                  "value": true
+                },
+                {
+                  "input": "reasonable_excuse",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "the requirement must be valid under section 107(1)",
+              "the failure to comply must be within the time frame specified",
+              "the absence of a reasonable excuse must be proven"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2162.82,
+            "prompt_sha256": "258bbf33636072573374157845f69a6d6d61cce37422e81e92da94b0976225cf",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 627,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 134107082,
+            "input_vocabulary": [
+              "valid_requirement",
+              "failed_to_comply",
+              "reasonable_excuse"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "candidate": {
+            "name": "valid_requirement_failed_to_comply_no_reasonable_excuse",
+            "meaning": "true means a valid requirement exists, failure to comply occurred, and no reasonable excuse is present",
+            "inputs": [
+              "valid_requirement",
+              "failed_to_comply",
+              "reasonable_excuse"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "valid_requirement",
+                  "value": true
+                },
+                {
+                  "input": "failed_to_comply",
+                  "value": true
+                },
+                {
+                  "input": "reasonable_excuse",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "the requirement must be valid under section 107(1)",
+              "the failure to comply must be within the time frame specified",
+              "the absence of a reasonable excuse must be proven",
+              "the person must have engaged in an act of discrimination that would be unlawful under section 46",
+              "the offence is of strict liability under subsection 1B",
+              "the penalty is 10 penalty units under L3"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2437.68,
+            "prompt_sha256": "acd1342a475bb8837cf087d6a34443e3b135ecd7975d62bb4046d68318d96340",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 811,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 135280189,
+            "input_vocabulary": [
+              "valid_requirement",
+              "failed_to_comply",
+              "reasonable_excuse"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        }
+      ]
+    },
+    "strict_liability": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:d953c62ae901912c35bb18fd650e10e5a5a9c0ae0f8bea7143524395dc51e7aa",
+        "section": "107",
+        "focus": "",
+        "start": 0,
+        "end": 1093,
+        "excerpt_sha256": "624122f95f19e02469715657b4a0d7302269c9796dc58e42333e8bba85e7686a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "section_107",
+            "meaning": "true means subsection (1) of section 107 is classified as an offence of strict liability under subsection (1B)",
+            "inputs": [
+              "offence_under_subsection_one",
+              "section_107"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "offence_under_subsection_one",
+                  "value": true
+                },
+                {
+                  "input": "section_107",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6",
+            "limitations": [
+              "the classification of subsection (1) as strict liability does not address whether the act of discrimination itself is unlawful",
+              "the evidential burden in subsection (1A) is not modeled",
+              "the penalty of 10 penalty units is not modeled",
+              "the note referencing section 6.1 of the Criminal Code is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2635.33,
+            "prompt_sha256": "9a5a927c3d8fb594b846cf4055bcb1ebef8a1edc8cdc8c6d382698c992c4eefb",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 629,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 130663889,
+            "input_vocabulary": [
+              "offence_under_subsection_one",
+              "section_107"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "offence_under_subsection_one"
+                },
+                {
+                  "var": "section_107"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 895,
+              "end": 949,
+              "sha256": "ceaa06514391df3ff500f62b093bbc6ae5ae525a8cb820c4013c31f16c694665",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

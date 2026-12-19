@@ -4,7 +4,7 @@
   "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
   "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
   "extractor_version": 5,
-  "registry_sha256": "c508c9d2d6057f072318807d6db6dbdb8a211d8a825dff583c9a1f898445c988",
+  "registry_sha256": "488661dfa07817dc6c3b5cebdd6eb3059c52f4aed2a54d2aca03f4a181f928ac",
   "model_sha256": {
     "LeanAuLaw.Commonwealth.DisabilityActionPlans": "0f5e9e1336699a12c52fa7e4bb1a936dcec889b2462ef5f1ec3e6c4f6212317c",
     "LeanAuLaw.Commonwealth.DisabilityApplication": "6df23a0f66e114367b4b8d8aeee3bd3e5724726dada342fe8f18b903b2b07adb",
@@ -12,10 +12,12 @@
     "LeanAuLaw.Commonwealth.DisabilityAttribution": "b36dbcd6c3c91483493b20e34032f11898405a4ae51d0ad10221ac46a79dff36",
     "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions": "51906972ffa391df7c90879677f8f4b5873cfda39312f3b5d92023dd8c1c04c3",
     "LeanAuLaw.Commonwealth.DisabilityConfidentiality": "c7d0cf556d7f44a0bdd942224a8fc33d9e74ae503b45784e5a719d81f525ed1b",
+    "LeanAuLaw.Commonwealth.DisabilityDataNotices": "8c79d39ba3769e187b30d3fa109726871e1cec582b93192de8c53650be524402",
     "LeanAuLaw.Commonwealth.DisabilityDefinitions": "71ac8edda12f57dcc932402d31dbe9c9e59277e1ad7ab3c4647691a77d2d7ba4",
     "LeanAuLaw.Commonwealth.DisabilityDiscrimination": "5bbb7f7793eb0ff6b8f43c0b0c4ed33458fa7b109b0f3f89331c3d6933721c09",
     "LeanAuLaw.Commonwealth.DisabilityHarassment": "bb34d0d19ddf2f446223af53052dae507b18285238e3fb67e8f15a17bee0890d",
     "LeanAuLaw.Commonwealth.DisabilityInformationRequests": "e567c01de2cdcdff5f6557aa30038263040e40deb0c6c7746c11447014bbd5fc",
+    "LeanAuLaw.Commonwealth.DisabilityJustTerms": "bab53731493ef8e2da8103d2782130078af6a82f9042fd0d860b4e656e2bb90c",
     "LeanAuLaw.Commonwealth.DisabilityParticipation": "548530bddd5fb58b6e7daef3d125f0bd212101801eedd8f7eaa84d10488d9c39",
     "LeanAuLaw.Commonwealth.DisabilityServiceExceptions": "017f4267f1a9f3eccb5136a54fcf3fca2a01e270a065c538909a8ddbe201e015",
     "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions": "3e825ba0084674a2908a5e7524f41993b605e7f5da6d333d2b525711670c23e6",
@@ -23,8 +25,8 @@
   },
   "counts": {
     "extracted_sections": 87,
-    "selected_screen": 71,
-    "unmapped": 16,
+    "selected_screen": 74,
+    "unmapped": 13,
     "fully_formalised": 0
   },
   "limits": "Explicitly registered screens only. A declaration check proves existence, not legal fidelity or complete section coverage. Extraction may omit source material.",
@@ -711,8 +713,17 @@
       "section": "107",
       "provision_key": "v3:d953c62ae901912c35bb18fd650e10e5a5a9c0ae0f8bea7143524395dc51e7aa",
       "text_sha256": "624122f95f19e02469715657b4a0d7302269c9796dc58e42333e8bba85e7686a",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityDataNotices:authorisedIssuer107",
+        "LeanAuLaw.Commonwealth.DisabilityDataNotices:matchingRecipient107",
+        "LeanAuLaw.Commonwealth.DisabilityDataNotices:noticePower107",
+        "LeanAuLaw.Commonwealth.DisabilityDataNotices:validRequirement107",
+        "LeanAuLaw.Commonwealth.DisabilityDataNotices:selectedOffenceElements107",
+        "LeanAuLaw.Commonwealth.DisabilityDataNotices:strictLiability107",
+        "LeanAuLaw.Commonwealth.DisabilityDataNotices:penaltyUnits107",
+        "LeanAuLaw.Commonwealth.DisabilityDataNotices:crimesAct4KTwoApplies107"
+      ]
     },
     {
       "section": "113",
@@ -866,15 +877,24 @@
       "section": "131",
       "provision_key": "v3:a1e90f45a80c434a91356710d22053e1d3a608a66ad165dee8bfc289ec25f389",
       "text_sha256": "673529a0ebf871543b2eddaee342503cd45ff6f353b68b38925ffb2dea4caf71",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityJustTerms:compensation131One",
+        "LeanAuLaw.Commonwealth.DisabilityJustTerms:federalJurisdiction131Two",
+        "LeanAuLaw.Commonwealth.DisabilityJustTerms:otherCourtExcluded131Two"
+      ]
     },
     {
       "section": "132",
       "provision_key": "v3:e4dd62e0ca76b8d0faabf12f905dbe0f7203ba4335209677005337d8fd98205a",
       "text_sha256": "1543ed7eaa7552d1b04ca0aa226b91673053ac5f26b2676b2d31772c5e4357eb",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityJustTerms:regulationPower132One",
+        "LeanAuLaw.Commonwealth.DisabilityJustTerms:transportConsultationBody132OneA",
+        "LeanAuLaw.Commonwealth.DisabilityJustTerms:mustConsiderComments132Two",
+        "LeanAuLaw.Commonwealth.DisabilityJustTerms:considerationSatisfied132Two"
+      ]
     }
   ]
 }

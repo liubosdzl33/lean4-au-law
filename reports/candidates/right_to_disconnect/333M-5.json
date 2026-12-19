@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:16:05.317477+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "333M",
+  "provision_key": "v3:68da906dc40f1b6c6c5abd8955f1ee593293e299f639356eae111eb5eae4b268",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 6 — Employee right to disconnect / Subdivision A — Employee right to disconnect / section 333M Employee right to disconnect",
+  "extractor_version": 5,
+  "provision_sha256": "dbdba4d4c57071edd951d7cdc0eaf733772e69ff7f0fa139275cdbef9d7c1243",
+  "focus": "5",
+  "focus_span": {
+    "start": 1731,
+    "end": 2075,
+    "sha256": "9593a311a4a54c6a272217262761f211dd0ffcb8714d500cab34e8506c8608d6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a refusal unreasonable under subsection 333M(5)?",
+  "usage": {
+    "elapsed_ms": 1369.7,
+    "prompt_sha256": "429f001be5444c2d67d2aca2d8f3824c36b16fa24e76e56e0c8fa54b9d5a0c39",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 387,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 113,
+    "load_duration_ns": 127892183
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1369.7,
+        "prompt_sha256": "429f001be5444c2d67d2aca2d8f3824c36b16fa24e76e56e0c8fa54b9d5a0c39",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 387,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 113,
+        "load_duration_ns": 127892183
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "unreasonable_refusal",
+    "meaning": "true means the refusal is unreasonable under subsection 333M(5) of the Fair Work Act 2009",
+    "inputs": [
+      "contact_required_by_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contact_required_by_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the contact must relate to the employee's work",
+      "the contact must be required under a law of the Commonwealth, a State or a Territory"
+    ]
+  },
+  "formula": {
+    "var": "contact_required_by_law"
+  },
+  "evidence_span": {
+    "start": 1731,
+    "end": 2074,
+    "sha256": "613dac59cc750ae5e6559da2322cae5e300c0a5e23a8dc236d54efd9d670cf12"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

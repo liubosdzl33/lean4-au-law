@@ -408,10 +408,14 @@ def main() -> int:
     parser.add_argument("--failure-report", type=Path, help="save usage for exhausted draft attempts")
     parser.add_argument("--no-wait-for-model", action="store_true", help="fail immediately if the local model is busy")
     parser.add_argument("--input-vocabulary", help="comma-separated allowed input identifiers")
+    parser.add_argument("--require-all-inputs", action="store_true",
+                        help="require every vocabulary input to affect the proposed predicate")
     parser.add_argument("--constrain-evidence", action="store_true", help="restrict evidence to source line spans")
     parser.add_argument("--attempts", type=int, default=3, choices=(1, 2, 3))
     args = parser.parse_args()
     vocabulary = tuple(args.input_vocabulary.split(",")) if args.input_vocabulary else None
+    if args.require_all_inputs and not vocabulary:
+        parser.error("--require-all-inputs needs --input-vocabulary")
     if vocabulary and (len(set(vocabulary)) != len(vocabulary)
                        or any(not NAME.fullmatch(n) or len(n) < 5 for n in vocabulary)):
         parser.error("input vocabulary must contain distinct descriptive identifiers")
@@ -455,11 +459,13 @@ def main() -> int:
                 context_label=args.focus[4:] if args.focus.startswith("def:") else None,
                 previous_candidate=previous_candidate, refine=True,
                 constrain_evidence=args.extractor_version == 6 or args.constrain_evidence,
-                input_vocabulary=vocabulary)
+                input_vocabulary=vocabulary, require_all_inputs=args.require_all_inputs)
             try:
                 formula, check = validate_candidate(candidate, excerpt)
                 if vocabulary and not set(candidate["inputs"]) <= set(vocabulary):
                     raise ValueError("candidate inputs exceed the requested vocabulary")
+                if args.require_all_inputs and set(candidate["inputs"]) != set(vocabulary):
+                    raise ValueError("candidate must use every requested input")
             except (ValueError, TypeError) as exc:
                 feedback = str(exc)
                 previous_candidate = candidate

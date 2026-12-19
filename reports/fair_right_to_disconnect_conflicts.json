@@ -1,0 +1,109 @@
+{
+  "model_sha256": "29ab537b5004cd022caefd970057fe7fb7a934844cb3ba24fe449855b744017e",
+  "source_pins_sha256": "2ddc833a177b2601e21d67b6b7b3cddc8c8a05f0415eb3cd48ff76607ab04bbb",
+  "scenarios": [
+    {
+      "scenario": "required_contact_and_refusal",
+      "assignments": 8,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Legally required contact makes refusal unreasonable under 333M(5)."
+    },
+    {
+      "scenario": "unrelated_third_party",
+      "assignments": 8,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Third-party contact must relate to the employee's work."
+    },
+    {
+      "scenario": "assertion_without_reasonable_belief",
+      "assignments": 16,
+      "expected": "overlap",
+      "overlaps": 8,
+      "witnesses": [
+        {
+          "other": true,
+          "refused": false,
+          "asserted": false,
+          "belief": false
+        },
+        {
+          "other": true,
+          "refused": false,
+          "asserted": false,
+          "belief": true
+        },
+        {
+          "other": true,
+          "refused": false,
+          "asserted": true,
+          "belief": false
+        },
+        {
+          "other": true,
+          "refused": false,
+          "asserted": true,
+          "belief": true
+        }
+      ],
+      "interpretation": "An independent dispute about 333M can qualify even without a reasonable belief."
+    },
+    {
+      "scenario": "workplace_and_fwc",
+      "assignments": 8,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "scope": true,
+          "attempted": true,
+          "unresolved": true
+        }
+      ],
+      "interpretation": "Workplace attempts can comply with the duty while leaving a dispute unresolved."
+    },
+    {
+      "scenario": "opposed_refusal_and_action",
+      "assignments": 16,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "For the same refusal, unreasonable and not unreasonable findings are complementary."
+    },
+    {
+      "scenario": "employer_risks_coexist",
+      "assignments": 16,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "refused": true,
+          "not_unreasonable": true,
+          "action": true,
+          "requirement": true
+        }
+      ],
+      "interpretation": "The two risks of employer conduct can coexist."
+    },
+    {
+      "scenario": "pecuniary_order",
+      "assignments": 32,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "An order requiring a pecuniary amount is excluded from the 333P(2) power."
+    },
+    {
+      "scenario": "whs_without_order_request",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "The 333R exception requires an application that includes a 333P order request."
+    }
+  ],
+  "limits": "Selected supplied findings. Overlap does not establish a legal conflict."
+}

@@ -228,6 +228,8 @@ import LeanAuLaw.Commonwealth.FairWorkUnfairDismissal
 
 import LeanAuLaw.Commonwealth.FairWorkUnfairDismissalProcedure
 
+import LeanAuLaw.Commonwealth.RightToDisconnect
+
 import LeanAuLaw.Commonwealth.Constitution
 
 import LeanAuLaw.Commonwealth.FairWorkStateInteraction

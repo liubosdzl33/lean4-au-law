@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 218,
-    "counted_rows": 1533,
-    "assignments": 33182,
-    "disagreements": 9965,
-    "reports_with_disagreements": 170,
+    "reports": 219,
+    "counted_rows": 1543,
+    "assignments": 33224,
+    "disagreements": 9968,
+    "reports_with_disagreements": 171,
     "uncounted_rows": 278,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -1894,6 +1894,36 @@
           "label": "reports/candidates/fair_instruments/fair-instrument-express-terms.json",
           "assignments": 4,
           "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "fair_right_to_disconnect_comparisons.json",
+      "sha256": "2889e1dea596a0556ca1f9b8f7c14a009ed0df6e921c45eb4b079c2b1cdaaeef",
+      "counted_rows": 10,
+      "assignments": 42,
+      "disagreements": 3,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "333M",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 2,
+          "label": "333M",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 7,
+          "label": "333P",
+          "assignments": 4,
+          "disagreements": 1
         }
       ],
       "container": "list"

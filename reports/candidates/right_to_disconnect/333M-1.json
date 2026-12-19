@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:17:41.442564+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "333M",
+  "provision_key": "v3:68da906dc40f1b6c6c5abd8955f1ee593293e299f639356eae111eb5eae4b268",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 6 — Employee right to disconnect / Subdivision A — Employee right to disconnect / section 333M Employee right to disconnect",
+  "extractor_version": 5,
+  "provision_sha256": "dbdba4d4c57071edd951d7cdc0eaf733772e69ff7f0fa139275cdbef9d7c1243",
+  "focus": "1",
+  "focus_span": {
+    "start": 34,
+    "end": 216,
+    "sha256": "df08f92a3224fa04c67b26362fff2c8c374e451207c060de05effde6e6610ef8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assume an employee and employer contact. When may the employee refuse under subsection 333M(1)? Treat reasonableness as supplied.",
+  "usage": {
+    "elapsed_ms": 1339.31,
+    "prompt_sha256": "877be4149b8238ad58fbab7cbe138303d55f3c085d65067075ffb91205cbaccf",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 381,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 113,
+    "load_duration_ns": 134886888,
+    "input_vocabulary": [
+      "outside_working_hours",
+      "refusal_unreasonable"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1339.31,
+        "prompt_sha256": "877be4149b8238ad58fbab7cbe138303d55f3c085d65067075ffb91205cbaccf",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 381,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 113,
+        "load_duration_ns": 134886888,
+        "input_vocabulary": [
+          "outside_working_hours",
+          "refusal_unreasonable"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "refusal_unreasonable",
+    "meaning": "true means the refusal is not reasonable",
+    "inputs": [
+      "outside_working_hours"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "outside_working_hours",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness is treated as supplied but not modeled",
+      "no explicit criteria for reasonableness provided in the source"
+    ]
+  },
+  "formula": {
+    "var": "outside_working_hours"
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 215,
+    "sha256": "f9adde164baa2501b646277926743575674659ac72fc30638d01014f861d7fd4"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-61 indexed versions and 96 supplementary Lean files.
+61 indexed versions and 97 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -53,7 +53,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Defence Act 1903](https://www.legislation.gov.au/C1903A00020/2026-09-29/2026-09-29/text/original/epub) | Commonwealth | C2026C00436 | structure only | 0 |
 | [Environment Protection and Biodiversity Conservation Act 1999](https://www.legislation.gov.au/C2004A00485/2026-08-24/2026-08-24/text/original/epub) | Commonwealth | C2026C00369 | historical | 4 |
 | [Evidence Act 1995](https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub) | Commonwealth | C2025C00340 | source-linked | 2 |
-| [Fair Work Act 2009](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub) | Commonwealth | C2026C00355 | source-linked | 0 |
+| [Fair Work Act 2009](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub) | Commonwealth | C2026C00355 | source-linked | 1 |
 | [Fair Work Regulations 2009](https://www.legislation.gov.au/F2009L02356/2026-12-11/2026-12-11/text/original/epub) | Commonwealth | F2026C01347 | source-linked | 0 |
 | [Family Law Act 1975](https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub) | Commonwealth | C2025C00341 | source-linked | 2 |
 | [Freedom of Information Act 1982](https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub) | Commonwealth | C2026C00433 | source-linked | 0 |

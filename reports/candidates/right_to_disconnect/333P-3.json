@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:16:52.070444+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "333P",
+  "provision_key": "v3:60d6fcee839a99b4db7af273c9f41aa9989fb8688e993447b7bf8b6bda0393e2",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 6 — Employee right to disconnect / Subdivision C — Orders to stop refusing contact or to stop taking certain actions / section 333P Orders to stop refusing contact or to stop taking certain actions",
+  "extractor_version": 5,
+  "provision_sha256": "5b8af4a3a1024de29ad9a394580363bcffdab7522f10024601cf207e288c2f13",
+  "focus": "3",
+  "focus_span": {
+    "start": 1670,
+    "end": 1964,
+    "sha256": "4bb35722f81b036ab03dca9d5dbffdc145d77db06496feb0077bc17a24ec4f27"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the FWC start dealing with an application for an order under this section?",
+  "usage": {
+    "elapsed_ms": 2492.2,
+    "prompt_sha256": "0aefcea42556fcc91b75fa72d577336db1fdd67d653525dda0f797b4e495d9df",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 410,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 154,
+    "load_duration_ns": 137090644
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2492.2,
+        "prompt_sha256": "0aefcea42556fcc91b75fa72d577336db1fdd67d653525dda0f797b4e495d9df",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 410,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 137090644
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_start_deal_with_application",
+    "meaning": "true means the FWC begins processing the application within 14 days of its submission",
+    "inputs": [
+      "application_submitted",
+      "fwc_has_capacity"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_submitted",
+          "value": true
+        },
+        {
+          "input": "fwc_has_capacity",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the definition of 'reasonably practicable' in L3",
+      "does not model the exact timeline for 'as soon as is reasonably practicable'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_submitted"
+      },
+      {
+        "var": "fwc_has_capacity"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1670,
+    "end": 1858,
+    "sha256": "087f1ef1ac9aba6f326c9df32c2f053171ae070071ae3141731842e7415cf261"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

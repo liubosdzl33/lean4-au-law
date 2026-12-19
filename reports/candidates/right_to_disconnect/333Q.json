@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:17:03.887260+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "333Q",
+  "provision_key": "v3:d16cbbb81e971428ad5040aff60f1f0def0b149ea853c248e02681caa9a0ac69",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 6 — Employee right to disconnect / Subdivision C — Orders to stop refusing contact or to stop taking certain actions / section 333Q Contravening an order",
+  "extractor_version": 5,
+  "provision_sha256": "1aba62edab04e00f69f8ea57c6a11dc833e6eaf04296e7480b15012efe09926f",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 185,
+    "sha256": "1aba62edab04e00f69f8ea57c6a11dc833e6eaf04296e7480b15012efe09926f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a person contravene section 333Q?",
+  "usage": {
+    "elapsed_ms": 1698.64,
+    "prompt_sha256": "cfb4621ffad0e75fff139cb214548da1772cb05eddd9bb80451291e7ea4cffaa",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 385,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 128,
+    "load_duration_ns": 137956228
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1698.64,
+        "prompt_sha256": "cfb4621ffad0e75fff139cb214548da1772cb05eddd9bb80451291e7ea4cffaa",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 385,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 128,
+        "load_duration_ns": 137956228
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "contravene_section_333q",
+    "meaning": "true means the person violates a term of the order under section 333P",
+    "inputs": [
+      "order_under_333p_applies",
+      "term_of_order_violated"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_under_333p_applies",
+          "value": true
+        },
+        {
+          "input": "term_of_order_violated",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "intent to contravene not modeled",
+      "specific terms of order not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_under_333p_applies"
+      },
+      {
+        "var": "term_of_order_violated"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 27,
+    "end": 120,
+    "sha256": "32a798bbff62aa77f7cd163741d0dc9925d544441fc6d581295151a4399acd16"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

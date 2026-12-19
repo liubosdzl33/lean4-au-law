@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:17:10.064978+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "333R",
+  "provision_key": "v3:09f6b68c2a95bea361fe67c62cce6baf1bf8d47434be2dc987990001ee1444ef",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 6 — Employee right to disconnect / Subdivision C — Orders to stop refusing contact or to stop taking certain actions / section 333R Actions under work health and safety laws permitted",
+  "extractor_version": 5,
+  "provision_sha256": "7dc929b3f2b6ae6f636c280be2b6dd4829d492a439f9793dffdc737262fd0bb6",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 771,
+    "sha256": "7dc929b3f2b6ae6f636c280be2b6dd4829d492a439f9793dffdc737262fd0bb6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the section 115 WHS bar displaced by section 333R?",
+  "usage": {
+    "elapsed_ms": 2105.06,
+    "prompt_sha256": "e09fc26d52be3fa82766ee8d2874c562e3861c2c052677c5e96281067038c430",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 517,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 170,
+    "load_duration_ns": 140573198
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2105.06,
+        "prompt_sha256": "e09fc26d52be3fa82766ee8d2874c562e3861c2c052677c5e96281067038c430",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 517,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 140573198
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "whs_bar_displaced",
+    "meaning": "true means section 115 WHS bar is displaced by section 333R",
+    "inputs": [
+      "application_under_333n3",
+      "order_under_333p"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_under_333n3",
+          "value": true
+        },
+        {
+          "input": "order_under_333p",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "does_not_address_other_provisions_of_wHS_laws",
+      "does_not_address_scope_of_application",
+      "does_not_address_causation_or_conduct"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_under_333n3"
+      },
+      {
+        "var": "order_under_333p"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 57,
+    "end": 771,
+    "sha256": "6398e4635d402d0189f0555aeb8565db213e6765666b2d2ff26a4ff2ada7606e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

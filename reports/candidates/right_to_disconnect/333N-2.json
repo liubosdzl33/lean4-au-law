@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:16:11.027429+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "333N",
+  "provision_key": "v3:eaab2915a04907b9bde98e01b4b54d3fee8a9d2175b0db1efa0b7a8b1ef8123f",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 6 — Employee right to disconnect / Subdivision B — Disputes about the employee right to disconnect / section 333N Disputes about the employee right to disconnect",
+  "extractor_version": 5,
+  "provision_sha256": "c25312f3850034efbb93eecc52baf216cd562e673069ffa0ac68a68ef04a9ef5",
+  "focus": "2",
+  "focus_span": {
+    "start": 614,
+    "end": 803,
+    "sha256": "27928c73a53158d2c3a38f0a6ec4d996455c12c2e28167e4aa28d3e39f44be31"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What must parties to the dispute do in the first instance?",
+  "usage": {
+    "elapsed_ms": 1530.18,
+    "prompt_sha256": "ba92066110a5011bfd8de1450ec9f0a2ee51730b34d73edd61d0b69d8c9d1675",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 365,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 127,
+    "load_duration_ns": 138899804
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1530.18,
+        "prompt_sha256": "ba92066110a5011bfd8de1450ec9f0a2ee51730b34d73edd61d0b69d8c9d1675",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 365,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 127,
+        "load_duration_ns": 138899804
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_attempt_resolve_at_workplace_level",
+    "meaning": "true means the parties to the dispute have attempted to resolve the dispute through discussions at the workplace level before seeking external resolution",
+    "inputs": [
+      "parties_to_dispute",
+      "dispute_resolution_attempts"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "parties_to_dispute",
+          "value": true
+        },
+        {
+          "input": "dispute_resolution_attempts",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not specify the duration or method of discussions",
+      "does not address consequences of failure to attempt resolution"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "parties_to_dispute"
+      },
+      {
+        "var": "dispute_resolution_attempts"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 614,
+    "end": 762,
+    "sha256": "379dc50c5844e369b254dfe4439095dcfb4171cf17fa6c6df584072a70eb71f4"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

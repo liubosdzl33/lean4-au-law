@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-19T12:18:04.667772+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "333M",
+  "provision_key": "v3:68da906dc40f1b6c6c5abd8955f1ee593293e299f639356eae111eb5eae4b268",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 6 — Employee right to disconnect / Subdivision A — Employee right to disconnect / section 333M Employee right to disconnect",
+  "extractor_version": 5,
+  "provision_sha256": "dbdba4d4c57071edd951d7cdc0eaf733772e69ff7f0fa139275cdbef9d7c1243",
+  "focus": "2",
+  "focus_span": {
+    "start": 216,
+    "end": 465,
+    "sha256": "8729442bcb9811f8c1df970e4c213a2dc6d26cdc7e8e9a297c8eeada38c6686f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assume an employee and third party contact. When may the employee refuse under subsection 333M(2)? Treat reasonableness as supplied.",
+  "usage": {
+    "elapsed_ms": 1926.96,
+    "prompt_sha256": "647467b20920cc24716685f2c9baf44d4f5faf2cdddbed3b68a8f8bef1526d2b",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 401,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 151,
+    "load_duration_ns": 136539823,
+    "input_vocabulary": [
+      "outside_working_hours",
+      "contact_relates_to_work",
+      "refusal_unreasonable"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1926.96,
+        "prompt_sha256": "647467b20920cc24716685f2c9baf44d4f5faf2cdddbed3b68a8f8bef1526d2b",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 401,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 151,
+        "load_duration_ns": 136539823,
+        "input_vocabulary": [
+          "outside_working_hours",
+          "contact_relates_to_work",
+          "refusal_unreasonable"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "refusal_unreasonable",
+    "meaning": "true means the refusal to monitor, read or respond to contact is not reasonable",
+    "inputs": [
+      "outside_working_hours",
+      "contact_relates_to_work"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "outside_working_hours",
+          "value": true
+        },
+        {
+          "input": "contact_relates_to_work",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness is treated as supplied but not modeled",
+      "no modeling of the employee's intent or context",
+      "no modeling of the third party's intent or context"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "outside_working_hours"
+      },
+      {
+        "var": "contact_relates_to_work"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 216,
+    "end": 464,
+    "sha256": "44f5f4211ae00feaabd607de3d559a4b7849589f441e4123c3663cbd0baccd1c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

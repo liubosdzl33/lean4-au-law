@@ -766,5 +766,13 @@
     "model_path": "LeanAuLaw/Queensland/CommunityHousing.lean",
     "label": "Residential tenancies community housing",
     "short_label": "Community housing"
+  },
+  {
+    "source_key": "fair-work-act-2009",
+    "version_id": "C2026C00355",
+    "source_pins": "data/review_specs/fair_right_to_disconnect.json",
+    "model_path": "LeanAuLaw/Commonwealth/RightToDisconnect.lean",
+    "label": "Fair Work right to disconnect",
+    "short_label": "Disconnect"
   }
 ]

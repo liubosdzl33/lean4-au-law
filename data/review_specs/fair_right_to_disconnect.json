@@ -1,0 +1,31 @@
+{
+  "manifest": "data/manifest_reviewed_rules.json",
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "model_path": "LeanAuLaw/Commonwealth/RightToDisconnect.lean",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "extractor_version": 5,
+  "provisions": {
+    "333M": {
+      "provision_key": "v3:68da906dc40f1b6c6c5abd8955f1ee593293e299f639356eae111eb5eae4b268",
+      "text_sha256": "dbdba4d4c57071edd951d7cdc0eaf733772e69ff7f0fa139275cdbef9d7c1243"
+    },
+    "333N": {
+      "provision_key": "v3:eaab2915a04907b9bde98e01b4b54d3fee8a9d2175b0db1efa0b7a8b1ef8123f",
+      "text_sha256": "c25312f3850034efbb93eecc52baf216cd562e673069ffa0ac68a68ef04a9ef5"
+    },
+    "333P": {
+      "provision_key": "v3:60d6fcee839a99b4db7af273c9f41aa9989fb8688e993447b7bf8b6bda0393e2",
+      "text_sha256": "5b8af4a3a1024de29ad9a394580363bcffdab7522f10024601cf207e288c2f13"
+    },
+    "333Q": {
+      "provision_key": "v3:d16cbbb81e971428ad5040aff60f1f0def0b149ea853c248e02681caa9a0ac69",
+      "text_sha256": "1aba62edab04e00f69f8ea57c6a11dc833e6eaf04296e7480b15012efe09926f"
+    },
+    "333R": {
+      "provision_key": "v3:09f6b68c2a95bea361fe67c62cce6baf1bf8d47434be2dc987990001ee1444ef",
+      "text_sha256": "7dc929b3f2b6ae6f636c280be2b6dd4829d492a439f9793dffdc737262fd0bb6"
+    }
+  },
+  "scope": "Selected rights, dispute and order rules. Legal findings and discretion are supplied."
+}

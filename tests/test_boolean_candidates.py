@@ -28,6 +28,30 @@ def candidate():
 
 
 class BooleanCandidateTests(unittest.TestCase):
+    def test_cli_rejects_missing_required_vocabulary_inputs(self):
+        source = {"key": "test-source", "sha256": "a" * 64}
+        provision = {"label": "1", "provision_key": "v3:test", "text": TEXT}
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "candidate.json"
+            failure = Path(directory) / "failure.json"
+            argv = ["propose", "--source-key", "test-source", "--provision", "1",
+                    "--focus", "1", "--task", "Test gate", "--output", str(output),
+                    "--failure-report", str(failure), "--attempts", "1",
+                    "--input-vocabulary", "request_made,hours_reasonable,other_finding",
+                    "--require-all-inputs"]
+            with patch("sys.argv", argv), \
+                 patch("tools.propose_boolean_rule.validate_manifest", return_value=[source]), \
+                 patch("tools.propose_boolean_rule.fetch_or_load_source", return_value=(b"", "cache")), \
+                 patch("tools.propose_boolean_rule.extract_provisions", return_value=[provision]), \
+                 patch("tools.propose_boolean_rule.ollama_models", return_value=["qwen3:8b"]), \
+                 patch("tools.propose_boolean_rule.acquire_model_workload_lock"), \
+                 patch("tools.propose_boolean_rule.request_candidate", return_value=(candidate(), {})) as request:
+                with self.assertRaisesRegex(ValueError, "no valid candidate"):
+                    main()
+            self.assertTrue(request.call_args.kwargs["require_all_inputs"])
+            self.assertIn("every requested input", json.loads(failure.read_text())["attempts"][0]["validation_error"])
+            self.assertFalse(output.exists())
+
     def test_bound_request_requires_all_inputs(self):
         names = ("request_made", "hours_reasonable")
         response = BytesIO(json.dumps({"message": {"content": "{}"}}).encode())

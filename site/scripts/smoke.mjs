@@ -236,6 +236,13 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem thirteen_days_is_insufficient');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem thirteen_days_is_insufficient/).waitFor();
+  await page.goto(base + '#/laws/' + encodeURIComponent('fair-work-act-2009:C2026C00355'));
+  const disconnect = page.getByRole('link', { name: 'Lean — Fair Work right to disconnect', exact: true });
+  assert.equal(await disconnect.innerText(), 'Disconnect');
+  await disconnect.click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem pecuniary_order_excluded');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem pecuniary_order_excluded/).waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();

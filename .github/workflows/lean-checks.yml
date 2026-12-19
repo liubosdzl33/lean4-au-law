@@ -965,6 +965,12 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/acts_interpretation_commencement.json --output reports/acts_interpretation_commencement_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/acts_interpretation_commencement_checkpoint.json,reports/candidates/acts_interpretation_commencement --batch reports/acts_interpretation_commencement_retry_checkpoint.json,reports/candidates/acts_interpretation_commencement_retry --output reports/acts_interpretation_commencement_usage.json --check
           for candidate in reports/candidates/acts_interpretation_commencement/*.lean reports/candidates/acts_interpretation_commencement_retry/*.lean; do lake env lean "$candidate"; done
+      - name: Check Fair Work right to disconnect
+        run: |
+          python3 -m tools.verify_fair_right_to_disconnect
+          python3 -m tools.check_fair_right_to_disconnect --check --verify-lean
+          python3 -m tools.check_fair_disconnect_interactions --check --verify-lean
+          for candidate in reports/candidates/right_to_disconnect/*.lean; do lake env lean "$candidate"; done
       - name: Check Fair Work guaranteed earnings
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/fw_guarantee_*.json

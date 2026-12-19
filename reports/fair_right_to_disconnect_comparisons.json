@@ -1,0 +1,141 @@
+{
+  "model_sha256": "29ab537b5004cd022caefd970057fe7fb7a934844cb3ba24fe449855b744017e",
+  "source_pins_sha256": "2ddc833a177b2601e21d67b6b7b3cddc8c8a05f0415eb3cd48ff76607ab04bbb",
+  "usage": {
+    "attempts": 11,
+    "prompt_tokens": 4691,
+    "generated_tokens": 1601,
+    "model_elapsed_ms": 20227.86
+  },
+  "comparisons": [
+    {
+      "section": "333M",
+      "candidate": "reports/candidates/right_to_disconnect/333M-1.json",
+      "status": "unreviewed",
+      "sha256": "f08cc23a6294b51e7fba35b145735d59b90cff9bd34efe4e2aba51f4d57b5dd8",
+      "assumptions": "Employee and employer contact; contact is not legally required. Candidate meaning incorrectly describes unreasonableness.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "outside": true,
+            "unreasonable": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "333M",
+      "candidate": "reports/candidates/right_to_disconnect/333M-2.json",
+      "status": "unreviewed",
+      "sha256": "6c86c228372186c425d32f24a83cfbee0324dc0e5d869ff2e8a5ca4b0c167ae3",
+      "assumptions": "Employee and third-party contact; contact is not legally required. Candidate omits reasonableness and misstates its meaning.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "outside": true,
+            "related": true,
+            "unreasonable": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "333M",
+      "candidate": "reports/candidates/right_to_disconnect/333M-5.json",
+      "status": "unreviewed",
+      "sha256": "979ff6d147f6b8d10af1deeef883e2b54e68251f4846ff4dd9d438836846f0f7",
+      "assumptions": "Required means required under Commonwealth, State or Territory law.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "333M",
+      "candidate": "reports/candidates/right_to_disconnect/333M-1-gate.json",
+      "status": "unreviewed",
+      "sha256": "ac144c7aca91a3767e4691f360ed4cd0bf7ac7ca54261391614ff11d0e346065",
+      "assumptions": "Employee and employer contact; contact is not legally required.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "333M",
+      "candidate": "reports/candidates/right_to_disconnect/333M-2-gate.json",
+      "status": "unreviewed",
+      "sha256": "7eadec109418d15a0777bb522107af0e51508d2d6bec77a6e4041138fcb0d5ac",
+      "assumptions": "Employee and third-party contact; contact is not legally required. Candidate meaning reverses the permission.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "333N",
+      "candidate": "reports/candidates/right_to_disconnect/333N-2.json",
+      "status": "unreviewed",
+      "sha256": "33643e7d86146168e1eef45293dfb19e0c8fef461d7d8dc8e55b15d107029207",
+      "assumptions": "A dispute under 333N exists. Compare compliance with the duty to attempt workplace discussions.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "333P",
+      "candidate": "reports/candidates/right_to_disconnect/333P-3.json",
+      "status": "unreviewed",
+      "sha256": "1dd7193237565d2b84fd6d26a4aa199febdf5f49985b5b881eecd37d5bb69bc3",
+      "assumptions": "Compare the duty to start within 14 days. Capacity is not a statutory condition. Candidate describes actual timing.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "application": true,
+            "capacity": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "333P",
+      "candidate": "reports/candidates/right_to_disconnect/333P-3-duty.json",
+      "status": "unreviewed",
+      "sha256": "4c2649f42315d5b07db0ec3b577303466d9406d2e1c1493d29828d9a95f79014",
+      "assumptions": "Application means an application for an order under section 333P.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "333Q",
+      "candidate": "reports/candidates/right_to_disconnect/333Q.json",
+      "status": "unreviewed",
+      "sha256": "47973821a01155a5796e7ab2591024067ffacf6cc34bccfd3425b3c3c1b7c39b",
+      "assumptions": "Order means an order under section 333P.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "333R",
+      "candidate": "reports/candidates/right_to_disconnect/333R.json",
+      "status": "unreviewed",
+      "sha256": "04e360f7d1f1a6c56eccb4a6de7659f574c49da2b6f45c6dbe982c488bc0a900",
+      "assumptions": "Order means the application includes a request for an order under 333P, not that an order has been made.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ],
+  "limits": "Restricted hypothetical bindings. Semantic mismatches remain unapproved."
+}

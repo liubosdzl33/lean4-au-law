@@ -84,8 +84,8 @@ function Footer() {
 function ExamplePreview() {
   const [scenario, setScenario] = useState(0);
   const examples = [
-    { label: 'Witness route', findings: [true, true, true, false, false, true, false], note: 'A qualifying witness and undue delay satisfy the selected conditions.' },
-    { label: 'Document route', findings: [true, true, false, true, true, false, false], note: 'A qualifying document and undue expense satisfy the selected conditions.' },
+    { label: 'Witness', findings: [true, true, true, false, false, true, false], note: 'A qualifying witness and undue delay satisfy the selected conditions.' },
+    { label: 'Document', findings: [true, true, false, true, true, false, false], note: 'A qualifying document and undue expense satisfy the selected conditions.' },
     { label: 'No reason', findings: [true, true, true, false, false, false, false], note: 'Neither undue expense, undue delay nor impracticability is supplied.' },
   ];
   const selected = examples[scenario];
@@ -503,7 +503,7 @@ function DocsPage({ id, section }: { id?: string; section: string | null }) {
         {doc.summary && <p className="doc-lead">{doc.summary}</p>}
         <div className="doc-source"><code>{doc.path}</code><a href={repo + '/blob/main/' + doc.path}>View source <Icon name="external" size={14}/></a></div>
         <Suspense fallback={<p>Loading document…</p>}><MarkdownDoc key={doc.path} doc={doc} section={section}/></Suspense>
-      </> : <><h1>Document not found</h1><a href="#/docs">Return to documentation</a></>}
+      </> : <><h1>Document not found</h1><a href="#/docs">Docs</a></>}
     </article>
   </div>;
 }
@@ -601,7 +601,7 @@ function App() {
   else if (route.path === '/learn') page = <Suspense fallback={<div className="page-width feature-page">Loading example…</div>}><Walkthrough section={route.section}/></Suspense>;
   else if (route.path.startsWith('/guide/')) page = <GuidePage slug={route.path.slice(7)}/>;
   else if (route.path === '/docs' || route.path.startsWith('/docs/')) page = <DocsPage id={route.path.split('/')[2] ? decodeURIComponent(route.path.split('/')[2]) : undefined} section={route.section}/>;
-  else page = <div className="page-width feature-page"><h1>Page not found</h1><a href="#/">Return to overview</a></div>;
+  else page = <div className="page-width feature-page"><h1>Page not found</h1><a href="#/">Home</a></div>;
   return <><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to content</a>
     <Header path={route.path} onSearch={() => setSearchOpen(true)} theme={theme} onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}/>
     <main id="main-content" className="main-content" tabIndex={-1}>{page}</main><Footer/>

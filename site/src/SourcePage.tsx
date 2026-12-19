@@ -40,8 +40,8 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
       return () => cancelAnimationFrame(frame);
     }
   }, [lines, line, selected]);
-  if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a href="#/laws">Back to laws</a></div>;
-  if (!path) return <div className="page-width feature-page"><h1>Source file unavailable</h1><a href={'#/laws/' + encodeURIComponent(lawKey)}>Back to record</a></div>;
+  if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a href="#/laws">Laws</a></div>;
+  if (!path) return <div className="page-width feature-page"><h1>Source file unavailable</h1><a href={'#/laws/' + encodeURIComponent(lawKey)}>Record</a></div>;
   const href = (n: number) => sourceHref(law.key, law.version, kind, n);
   const nextMatch = () => matches.find(n => n > selected) || matches[0];
   return <article className="page-width feature-page source-reader">
@@ -57,7 +57,8 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
         </a>)}
       {extras.map((model, index) => <a key={model.model_path}
         href={sourceHref(law.key, law.version, `extra-${index}`)}
-        aria-current={kind === `extra-${index}` ? 'page' : undefined}>{model.label}</a>)}
+        title={model.label} aria-label={model.short_label === model.label ? model.label : model.short_label + ' — ' + model.label}
+        aria-current={kind === `extra-${index}` ? 'page' : undefined}>{model.short_label}</a>)}
     </div>
     <div className="reader-filebar"><code>{path}</code><a className="text-link" href={repo + '/blob/main/' + path}>GitHub ↗</a></div>
     {error ? <p role="alert">Could not load the source file. <a href={repo + '/blob/main/' + path}>GitHub</a>.</p> :

@@ -4,286 +4,327 @@
     "version_id": "C2026C00486",
     "source_pins": "data/acl_neg_source.json",
     "model_path": "LeanAuLaw/Commonwealth/UnsolicitedAgreements.lean",
-    "label": "Unsolicited agreements"
+    "label": "Unsolicited agreements",
+    "short_label": "Unsolicited"
   },
   {
     "source_key": "family-law-act-1975",
     "version_id": "C2025C00341",
     "source_pins": "data/family_filing_source.json",
     "model_path": "LeanAuLaw/Commonwealth/FamilyProceedings.lean",
-    "label": "Filing limits"
+    "label": "Filing limits",
+    "short_label": "Filing limits"
   },
   {
     "source_key": "goods-and-services-tax-act-1999",
     "version_id": "C2026C00081",
     "source_pins": "data/gst_registration_source.json",
     "model_path": "LeanAuLaw/Commonwealth/GstRegistration.lean",
-    "label": "GST registration and cancellation"
+    "label": "GST registration and cancellation",
+    "short_label": "GST registration"
   },
   {
     "source_key": "goods-and-services-tax-act-1999",
     "version_id": "C2026C00081",
     "source_pins": "data/gst_periods_attribution_source.json",
     "model_path": "LeanAuLaw/Commonwealth/GstPeriodsAttribution.lean",
-    "label": "GST periods and attribution"
+    "label": "GST periods and attribution",
+    "short_label": "GST periods"
   },
   {
     "source_key": "goods-and-services-tax-act-1999",
     "version_id": "C2026C00081",
     "source_pins": "data/gst_returns_payments_source.json",
     "model_path": "LeanAuLaw/Commonwealth/GstReturnsPayments.lean",
-    "label": "GST returns, payments and refunds"
+    "label": "GST returns, payments and refunds",
+    "short_label": "GST returns"
   },
   {
     "source_key": "goods-and-services-tax-act-1999",
     "version_id": "C2026C00081",
     "source_pins": "data/gst_adjustments_source.json",
     "model_path": "LeanAuLaw/Commonwealth/GstAdjustments.lean",
-    "label": "GST adjustments and bad debts"
+    "label": "GST adjustments and bad debts",
+    "short_label": "GST adjustments"
   },
   {
     "source_key": "competition-consumer-act-2010",
     "version_id": "C2026C00486",
     "source_pins": "data/competition_conduct_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CompetitionConduct.lean",
-    "label": "Competition conduct and acquisitions"
+    "label": "Competition conduct and acquisitions",
+    "short_label": "Competition"
   },
   {
     "source_key": "income-tax-assessment-act-1997",
     "version_id": "C2026C00471",
     "source_pins": "data/capital_gains_discount_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CapitalGainsDiscount.lean",
-    "label": "Capital gains discount"
+    "label": "Capital gains discount",
+    "short_label": "Capital gains"
   },
   {
     "source_key": "income-tax-assessment-act-1997",
     "version_id": "C2026C00558",
     "source_pins": "data/foreign_resident_discount_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ForeignResidentDiscount.lean",
-    "label": "Foreign-resident capital gains discount"
+    "label": "Foreign-resident capital gains discount",
+    "short_label": "Foreign residents"
   },
   {
     "source_key": "income-tax-assessment-act-1997",
     "version_id": "C2026C00558",
     "source_pins": "data/discount_acquisition_timing_source.json",
     "model_path": "LeanAuLaw/Commonwealth/DiscountAcquisitionTiming.lean",
-    "label": "Discount acquisition timing"
+    "label": "Discount acquisition timing",
+    "short_label": "Acquisition timing"
   },
   {
     "source_key": "income-tax-assessment-act-1997",
     "version_id": "C2026C00558",
     "source_pins": "data/trust_capital_gains_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TrustCapitalGains.lean",
-    "label": "Trust capital gains"
+    "label": "Trust capital gains",
+    "short_label": "Trust gains"
   },
   {
     "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
     "version_id": "C2026C00369",
     "source_pins": "data/environmental_referrals_source.json",
     "model_path": "LeanAuLaw/Commonwealth/EnvironmentalReferrals.lean",
-    "label": "Environmental referrals, August 2026 compilation"
+    "label": "Environmental referrals, August 2026 compilation",
+    "short_label": "Referrals"
   },
   {
     "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
     "version_id": "C2026C00369",
     "source_pins": "data/environmental_referral_reform_source.json",
     "model_path": "LeanAuLaw/Commonwealth/EnvironmentalReferralReform.lean",
-    "label": "Environmental referral reform"
+    "label": "Environmental referral reform",
+    "short_label": "Referral reform"
   },
   {
     "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
     "version_id": "C2026C00369",
     "source_pins": "data/environmental_assessment_source.json",
     "model_path": "LeanAuLaw/Commonwealth/EnvironmentalAssessment.lean",
-    "label": "Environmental assessment"
+    "label": "Environmental assessment",
+    "short_label": "Assessment"
   },
   {
     "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
     "version_id": "C2026C00369",
     "source_pins": "data/environmental_assessment_change_source.json",
     "model_path": "LeanAuLaw/Commonwealth/EnvironmentalAssessmentChange.lean",
-    "label": "Environmental assessment changes"
+    "label": "Environmental assessment changes",
+    "short_label": "Assessment changes"
   },
   {
     "source_key": "corporations-act-2001",
     "version_id": "C2026C00553",
     "source_pins": "data/corporate_document_sending_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CorporateDocumentSending.lean",
-    "label": "Corporate document sending"
+    "label": "Corporate document sending",
+    "short_label": "Sending documents"
   },
   {
     "source_key": "corporations-act-2001",
     "version_id": "C2026C00553",
     "source_pins": "data/corporate_uncontactable_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CorporateUncontactable.lean",
-    "label": "Uncontactable corporate members"
+    "label": "Uncontactable corporate members",
+    "short_label": "Uncontactable members"
   },
   {
     "source_key": "commonwealth-of-australia-constitution-act",
     "version_id": "C2013Q00005",
     "source_pins": "data/constitution_new_states_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ConstitutionNewStates.lean",
-    "label": "Constitution new States and territories"
+    "label": "Constitution new States and territories",
+    "short_label": "New states"
   },
   {
     "source_key": "commonwealth-of-australia-constitution-act",
     "version_id": "C2013Q00005",
     "source_pins": "data/constitution_founding_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ConstitutionFounding.lean",
-    "label": "Constitution founding provisions"
+    "label": "Constitution founding provisions",
+    "short_label": "Founding"
   },
   {
     "source_key": "evidence-act-1995",
     "version_id": "C2025C00340",
     "source_pins": "data/evidence_tendency_source.json",
     "model_path": "LeanAuLaw/Commonwealth/EvidenceTendency.lean",
-    "label": "Evidence tendency and coincidence"
+    "label": "Evidence tendency and coincidence",
+    "short_label": "Tendency"
   },
   {
     "source_key": "evidence-act-1995",
     "version_id": "C2025C00340",
     "source_pins": "data/evidence_credibility_source.json",
     "model_path": "LeanAuLaw/Commonwealth/EvidenceCredibility.lean",
-    "label": "Evidence credibility"
+    "label": "Evidence credibility",
+    "short_label": "Credibility"
   },
   {
     "source_key": "goods-and-services-tax-act-1999",
     "version_id": "C2026C00081",
     "source_pins": "data/gst_tax_documents_source.json",
     "model_path": "LeanAuLaw/Commonwealth/GstTaxDocuments.lean",
-    "label": "GST tax documents"
+    "label": "GST tax documents",
+    "short_label": "Tax documents"
   },
   {
     "source_key": "commonwealth-electoral-act-1918",
     "version_id": "C2026C00260",
     "source_pins": "data/electoral_nominations_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ElectoralNominations.lean",
-    "label": "Electoral nominations"
+    "label": "Electoral nominations",
+    "short_label": "Nominations"
   },
   {
     "source_key": "acts-interpretation-act-1901",
     "version_id": "C2026C00117",
     "source_pins": "data/acts_construction_defaults_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ActsConstructionDefaults.lean",
-    "label": "Acts construction defaults"
+    "label": "Acts construction defaults",
+    "short_label": "Construction"
   },
   {
     "source_key": "acts-interpretation-act-1901",
     "version_id": "C2026C00117",
     "source_pins": "data/acts_instrument_powers_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ActsInstrumentPowers.lean",
-    "label": "Acts instrument powers"
+    "label": "Acts instrument powers",
+    "short_label": "Instrument powers"
   },
   {
     "source_key": "income-tax-assessment-act-1997",
     "version_id": "C2026C00471",
     "source_pins": "data/tax_gift_education_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TaxGiftEducation.lean",
-    "label": "Education gift conditions"
+    "label": "Education gift conditions",
+    "short_label": "Education gifts"
   },
   {
     "source_key": "social-security-act-1991",
     "version_id": "C2026C00519",
     "source_pins": "data/jobseeker_payability_source.json",
     "model_path": "LeanAuLaw/Commonwealth/JobseekerPayability.lean",
-    "label": "Jobseeker payability"
+    "label": "Jobseeker payability",
+    "short_label": "Jobseeker"
   },
   {
     "source_key": "vic-residential-tenancies-act-1997",
     "version_id": "115",
     "source_pins": "data/vic_rooming_information_source.json",
     "model_path": "LeanAuLaw/Victoria/RoomingHouseRulesAndInformation.lean",
-    "label": "Rooming-house rules and information"
+    "label": "Rooming-house rules and information",
+    "short_label": "Rooming rules"
   },
   {
     "source_key": "vic-residential-tenancies-act-1997",
     "version_id": "115",
     "source_pins": "data/vic_rooming_repairs_source.json",
     "model_path": "LeanAuLaw/Victoria/RoomingHouseRepairs.lean",
-    "label": "Rooming-house repairs"
+    "label": "Rooming-house repairs",
+    "short_label": "Rooming repairs"
   },
   {
     "source_key": "vic-residential-tenancies-act-1997",
     "version_id": "115",
     "source_pins": "data/vic_rooming_entry_source.json",
     "model_path": "LeanAuLaw/Victoria/RoomingHouseEntry.lean",
-    "label": "Rooming-house entry"
+    "label": "Rooming-house entry",
+    "short_label": "Rooming entry"
   },
   {
     "source_key": "vic-residential-tenancies-act-1997",
     "version_id": "115",
     "source_pins": "data/vic_rooming_standards_act_source.json",
     "model_path": "LeanAuLaw/Victoria/RoomingHouseStandards.lean",
-    "label": "Rooming-house standards duties"
+    "label": "Rooming-house standards duties",
+    "short_label": "Rooming standards"
   },
   {
     "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
     "version_id": "002",
     "source_pins": "data/vic_room_facilities_boundaries.json",
     "model_path": "LeanAuLaw/Victoria/RoomingHouseFacilities.lean",
-    "label": "Rooming-house facilities"
+    "label": "Rooming-house facilities",
+    "short_label": "Facilities"
   },
   {
     "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
     "version_id": "002",
     "source_pins": "data/vic_room_building_boundaries.json",
     "model_path": "LeanAuLaw/Victoria/RoomingHouseBuilding.lean",
-    "label": "Rooming-house building"
+    "label": "Rooming-house building",
+    "short_label": "Building"
   },
   {
     "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
     "version_id": "002",
     "source_pins": "data/vic_room_envelope_boundaries.json",
     "model_path": "LeanAuLaw/Victoria/RoomingHouseEnvelope.lean",
-    "label": "Rooming-house envelope"
+    "label": "Rooming-house envelope",
+    "short_label": "Envelope"
   },
   {
     "source_key": "corporations-act-2001",
     "version_id": "C2026C00545",
     "source_pins": "data/corporate_benefit_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CorporateRelatedBenefits.lean",
-    "label": "Related-party benefits"
+    "label": "Related-party benefits",
+    "short_label": "Related benefits"
   },
   {
     "source_key": "corporations-act-2001",
     "version_id": "C2026C00545",
     "source_pins": "data/corporate_approval_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CorporateMemberApproval.lean",
-    "label": "Member approval"
+    "label": "Member approval",
+    "short_label": "Member approval"
   },
   {
     "source_key": "corporations-act-2001",
     "version_id": "C2026C00545",
     "source_pins": "data/corporate_related_party_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CorporateRelatedParty.lean",
-    "label": "Related-party classification"
+    "label": "Related-party classification",
+    "short_label": "Related parties"
   },
   {
     "source_key": "income-tax-assessment-act-1997",
     "version_id": "C2026C00471",
     "source_pins": "data/tax_depreciation_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TaxDepreciation.lean",
-    "label": "Capital allowances and depreciation"
+    "label": "Capital allowances and depreciation",
+    "short_label": "Capital allowances"
   },
   {
     "source_key": "income-tax-assessment-act-1997",
     "version_id": "C2026C00471",
     "source_pins": "data/tax_method_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TaxDepreciationMethods.lean",
-    "label": "Depreciation methods and notices"
+    "label": "Depreciation methods and notices",
+    "short_label": "Depreciation methods"
   },
   {
     "source_key": "income-tax-assessment-act-1997",
     "version_id": "C2026C00471",
     "source_pins": "data/tax_calculation_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TaxDepreciationCalculations.lean",
-    "label": "Depreciation calculations"
+    "label": "Depreciation calculations",
+    "short_label": "Depreciation"
   },
   {
     "source_key": "income-tax-assessment-act-1997",
     "version_id": "C2026C00471",
     "source_pins": "data/tax_effective_life_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TaxEffectiveLife.lean",
-    "label": "Adjustable values and effective life"
+    "label": "Adjustable values and effective life",
+    "short_label": "Effective life"
   }
 ]

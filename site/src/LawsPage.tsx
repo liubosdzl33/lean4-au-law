@@ -19,7 +19,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
   }, [query, jurisdiction, status]);
   if (lawKey) {
     const law = laws.find(item => item.key + ':' + item.version === lawKey);
-    if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a className="text-link" href="#/laws">Back to laws</a></div>;
+    if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a className="text-link" href="#/laws">Laws</a></div>;
     const extras = additionalModels(law.key, law.version);
     return <article className="page-width feature-page law-detail">
       <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span><a href="#/laws">Law index</a><span>/</span> Source record</div>
@@ -50,8 +50,10 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
       {!!extras.length && <section className="data-card supplementary-models">
         <span className="overline">MORE SELECTED MODELS</span><h2>Additional Lean files</h2>
         <ul>{extras.map((model, index) => <li key={model.model_path}>
-          <a className="text-link" href={sourceHref(law.key, law.version, `extra-${index}`)}>{model.label} →</a>
-          <a className="supplementary-pins" href={repo + '/blob/main/' + model.source_pins}>Source pins ↗</a>
+          <a className="text-link" title={model.label} aria-label={model.short_label === model.label ? model.label : model.short_label + ' — ' + model.label}
+            href={sourceHref(law.key, law.version, `extra-${index}`)}>{model.short_label} →</a>
+          <a className="supplementary-pins" href={repo + '/blob/main/' + model.source_pins}
+            aria-label={'Source pins for ' + model.label}>Source info ↗</a>
         </li>)}</ul>
       </section>}
       <div className="notice"><p>Models cover selected provisions and supplied assumptions. {law.status.includes('Provisional') && 'The source bytes for this provisional entry remain unverified. '}Read the <a href={repo + '/blob/main/' + law.manifest}>source manifest</a> and <a href={docHref('formalization_gap')}>coverage methodology</a> for context.</p></div>

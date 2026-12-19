@@ -1,0 +1,40 @@
+{
+  "source_key": "a-new-tax-system-family-assistance-act-1999",
+  "version_id": "C2026C00559",
+  "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+  "source_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefit.lean",
+  "extractor_version": 5,
+  "sections": {
+    "21": {
+      "provision_key": "v3:e8cbf91255839ba2a8f7d1d75507d7d91c3ed2cb17a4d8682a00084c43746b7d",
+      "locator": "Part 3 — Eligibility for family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Eligibility for family tax benefit / Subdivision A — Eligibility of individuals for family tax benefit in normal circumstances / section 21 When an individual is eligible for family tax benefit in normal circumstances",
+      "sha256": "94d603aba28307c530eb04162ab479d9a0b12c1b37e4a5ae17bfd9d58239deeb"
+    },
+    "22": {
+      "provision_key": "v3:8a569ea6b37bc0ccc00d2fef1d54c2d979997a9c78a20741cd48a1b0b34d58e9",
+      "locator": "Part 3 — Eligibility for family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Eligibility for family tax benefit / Subdivision A — Eligibility of individuals for family tax benefit in normal circumstances / section 22 When an individual is an FTB child of another individual",
+      "sha256": "9b8c4330e39908a046bc76352783512d4c718fba7c9d7c1ce4d1d21cabe92047"
+    },
+    "23": {
+      "provision_key": "v3:c9f74fe44329588e0d6f0adb15c9bccbd31cd41c00b70b4bd6e2769284437182",
+      "locator": "Part 3 — Eligibility for family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Eligibility for family tax benefit / Subdivision A — Eligibility of individuals for family tax benefit in normal circumstances / section 23 Effect of FTB child ceasing to be in individual’s care without consent",
+      "sha256": "4d3014be5d7e1c5e735cd55bc6e52fc2c5f69b022893a0c955730ad1a4d5f479"
+    },
+    "24": {
+      "provision_key": "v3:c46b060d141decaeaca858f2830985b7be02856e978fd21e99099b394d9bc982",
+      "locator": "Part 3 — Eligibility for family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Eligibility for family tax benefit / Subdivision A — Eligibility of individuals for family tax benefit in normal circumstances / section 24 Effect of certain absences of FTB child etc. from Australia",
+      "sha256": "7b08a8f1533ef3e0b196834eb06eb6f60809ad4498d4b8fcff5065486bdb575c"
+    },
+    "25": {
+      "provision_key": "v3:563a4380aaca4d134f93223d1ec89d4bbbfb24e7a4714088ecb0ba00c960ce53",
+      "locator": "Part 3 — Eligibility for family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Eligibility for family tax benefit / Subdivision A — Eligibility of individuals for family tax benefit in normal circumstances / section 25 Effect of an individual’s percentage of care for a child being less than 35%",
+      "sha256": "0b083b91012f3d9f78c812dfb3cd4d931d7c9f31fcfad2cc472de259428d2e1e"
+    },
+    "26": {
+      "provision_key": "v3:3e730590410d2b8a3119bb0190acaa95a15a107f0c2f38a69e4f4769c24d4b12",
+      "locator": "Part 3 — Eligibility for family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Eligibility for family tax benefit / Subdivision A — Eligibility of individuals for family tax benefit in normal circumstances / section 26 Only 1 member of a couple eligible for family tax benefit",
+      "sha256": "66a2f2bf849484ef80d53370af6754d07e2fecccf7077b002dbf3794ee258e12"
+    }
+  }
+}

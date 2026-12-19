@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "a8c2b7744a453466200ea09aac7b2b1574019c1e72c590f7722f067602e0fe86",
+  "manifest_sha256": "95fa2fda10c70b8caed3c178f6cf4cd4f7498c2397ba95bb54670d421bf24260",
   "extractor_version": 5,
   "sources": [
     {
@@ -278,6 +278,28 @@
       "lean_sha256": "bb47701b88f8a239b782933ff55c6232c0bd3cb60beffc4f1e5bc8d39953c014"
     },
     {
+      "source_key": "a-new-tax-system-family-assistance-act-1999",
+      "version_id": "C2026C00559",
+      "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+      "extractor_version": 5,
+      "heading_candidates": 313,
+      "local_label_candidates": 153,
+      "reference_candidates": 1089,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceANewTaxSystemFamilyAssistanceAct1999.lean",
+      "lean_sha256": "4fedd283c9979f965f2b68b92ee5d7b0073df7f814d66878a3f5f061ca5ad6e0"
+    },
+    {
+      "source_key": "a-new-tax-system-family-assistance-administration-act-1999",
+      "version_id": "C2026C00541",
+      "source_sha256": "a17d2ed8e3eb15c678baf926ec858f39fb938b290d7a46acb64837688a4d521c",
+      "extractor_version": 5,
+      "heading_candidates": 491,
+      "local_label_candidates": 539,
+      "reference_candidates": 1302,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceANewTaxSystemFamilyAssistanceAdministrationAct1999.lean",
+      "lean_sha256": "b2c4cf0c5d24ba66683aca1e9d2476851b98b98cf59d828245296246e937c17f"
+    },
+    {
       "source_key": "administrative-decisions-judicial-review-act-1977",
       "version_id": "C2026C00448",
       "source_sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328",
@@ -443,8 +465,8 @@
       "lean_sha256": "ee28f221b31b7177bd1aa89d7319d8c257414bf3321639394bc96ef71531851f"
     }
   ],
-  "heading_candidates": 40764,
-  "local_label_candidates": 26748,
-  "reference_candidates": 95748,
+  "heading_candidates": 41568,
+  "local_label_candidates": 27440,
+  "reference_candidates": 98139,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

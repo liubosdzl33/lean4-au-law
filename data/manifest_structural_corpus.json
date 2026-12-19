@@ -1,6 +1,8 @@
 {
   "inputs_sha256": {
     "data/manifest_reviewed_rules.json": "777b5b37e0452c7998e50f8348c14b278a02973c7e3bf06bed2a2c0b52500ad8",
+    "data/campaign_manifests/a-new-tax-system-family-assistance-act-1999-C2026C00559.json": "3b7af1bbbd4f139b5a5e1e529703cd30235e537b64ae71e215d70a8cc663a9c6",
+    "data/campaign_manifests/a-new-tax-system-family-assistance-administration-act-1999-C2026C00541.json": "3bfc5b4b5b4cbcea86ac2daf23a3f04b051c28b2af4df1d3f868a86a97aea1c6",
     "data/campaign_manifests/administrative-decisions-judicial-review-act-1977-C2026C00448.json": "ee4487867b1e5553a9a4c972ba39825caa843921b1b8bf69ed207f6438458990",
     "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json": "6a2bca1185bcc7e233894261f0811e59ba73013c24f014cd57ed35cee9f0e8ee",
     "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
@@ -379,6 +381,34 @@
       "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
       "origin_manifest": "data/manifest_reviewed_rules.json",
       "module_name": "SourceFreedomOfInformationAct1982"
+    },
+    {
+      "key": "a-new-tax-system-family-assistance-act-1999",
+      "title": "A New Tax System (Family Assistance) Act 1999",
+      "series_id": "C2004A00490",
+      "version_id": "C2026C00559",
+      "version_date": "2026-12-18",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
+      "sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+      "origin_manifest": "data/campaign_manifests/a-new-tax-system-family-assistance-act-1999-C2026C00559.json",
+      "module_name": "SourceANewTaxSystemFamilyAssistanceAct1999"
+    },
+    {
+      "key": "a-new-tax-system-family-assistance-administration-act-1999",
+      "title": "A New Tax System (Family Assistance) (Administration) Act 1999",
+      "series_id": "C2004A00491",
+      "version_id": "C2026C00541",
+      "version_date": "2026-11-27",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A00491/2026-11-27/2026-11-27/text/original/epub",
+      "sha256": "a17d2ed8e3eb15c678baf926ec858f39fb938b290d7a46acb64837688a4d521c",
+      "origin_manifest": "data/campaign_manifests/a-new-tax-system-family-assistance-administration-act-1999-C2026C00541.json",
+      "module_name": "SourceANewTaxSystemFamilyAssistanceAdministrationAct1999"
     },
     {
       "key": "administrative-decisions-judicial-review-act-1977",

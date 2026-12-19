@@ -1,0 +1,580 @@
+{
+  "model": "qwen3:8b",
+  "drafts": {
+    "child_16_17": {
+      "binding": {
+        "source_key": "a-new-tax-system-family-assistance-act-1999",
+        "version_id": "C2026C00559",
+        "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+        "provision_key": "v3:8a569ea6b37bc0ccc00d2fef1d54c2d979997a9c78a20741cd48a1b0b34d58e9",
+        "section": "22",
+        "focus": "3",
+        "start": 636,
+        "end": 1150,
+        "sha256": "2e281091ca0128bb2f7711c3a34a2f1a38d778bdf6ad2843a27954f539907d8d"
+      },
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_route_22_3",
+            "meaning": "true means the individual is an FTB child of the adult under section 22(3) before other statutory exclusions",
+            "inputs": [
+              "aged_16_or_17",
+              "in_adult_care",
+              "residence_route",
+              "responsibility_route",
+              "senior_secondary"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "aged_16_or_17",
+                  "value": true
+                },
+                {
+                  "input": "in_adult_care",
+                  "value": true
+                },
+                {
+                  "input": "residence_route",
+                  "value": true
+                },
+                {
+                  "input": "responsibility_route",
+                  "value": true
+                },
+                {
+                  "input": "senior_secondary",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "aged_16_or_17",
+                  "value": true
+                },
+                {
+                  "input": "in_adult_care",
+                  "value": true
+                },
+                {
+                  "input": "residence_route",
+                  "value": true
+                },
+                {
+                  "input": "responsibility_route",
+                  "value": true
+                },
+                {
+                  "input": "senior_secondary",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "aged_16_or_17",
+                  "value": true
+                },
+                {
+                  "input": "in_adult_care",
+                  "value": true
+                },
+                {
+                  "input": "residence_route",
+                  "value": true
+                },
+                {
+                  "input": "responsibility_route",
+                  "value": true
+                },
+                {
+                  "input": "senior_secondary",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "aged_16_or_17",
+                  "value": true
+                },
+                {
+                  "input": "in_adult_care",
+                  "value": true
+                },
+                {
+                  "input": "residence_route",
+                  "value": true
+                },
+                {
+                  "input": "responsibility_route",
+                  "value": true
+                },
+                {
+                  "input": "senior_secondary",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the legal responsibility for care is not explicitly modeled",
+              "the exact definition of 'special category visa holder' is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 5832.11,
+            "prompt_sha256": "79d28bd12860dd43c8797390ce6246045371017b4ab2eb8fa8e9f96b35ddd8ce",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 530,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 417,
+            "load_duration_ns": 131724498,
+            "input_vocabulary": [
+              "aged_16_or_17",
+              "in_adult_care",
+              "residence_route",
+              "responsibility_route",
+              "senior_secondary"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "aged_16_or_17"
+                    },
+                    {
+                      "var": "in_adult_care"
+                    },
+                    {
+                      "var": "residence_route"
+                    },
+                    {
+                      "var": "responsibility_route"
+                    },
+                    {
+                      "var": "senior_secondary"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "aged_16_or_17"
+                    },
+                    {
+                      "var": "in_adult_care"
+                    },
+                    {
+                      "var": "residence_route"
+                    },
+                    {
+                      "var": "responsibility_route"
+                    },
+                    {
+                      "var": "senior_secondary"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "aged_16_or_17"
+                    },
+                    {
+                      "var": "in_adult_care"
+                    },
+                    {
+                      "var": "residence_route"
+                    },
+                    {
+                      "var": "responsibility_route"
+                    },
+                    {
+                      "var": "senior_secondary"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "aged_16_or_17"
+                    },
+                    {
+                      "var": "in_adult_care"
+                    },
+                    {
+                      "var": "residence_route"
+                    },
+                    {
+                      "var": "responsibility_route"
+                    },
+                    {
+                      "var": "senior_secondary"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 156,
+              "sha256": "82450c984b4b7b9d9f3303ec3b430c675051d1e178e074f31e7b9c21b5dcbab9",
+              "truth_table_rows": 32,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 32,
+            "disagreements": []
+          }
+        }
+      ],
+      "status": "unreviewed"
+    },
+    "bank_statement": {
+      "binding": {
+        "source_key": "a-new-tax-system-family-assistance-administration-act-1999",
+        "version_id": "C2026C00541",
+        "source_sha256": "a17d2ed8e3eb15c678baf926ec858f39fb938b290d7a46acb64837688a4d521c",
+        "provision_key": "v3:cf097a0715a5ac0b713e26dfa583952dbc68f5de0f66d8641389e15376dbca92",
+        "section": "7A",
+        "focus": "2",
+        "start": 368,
+        "end": 755,
+        "sha256": "2b4cfb5d8c48564477b1a7059ed50680f3fe07e5badf2e1c07e61ed7c9b8b5d6"
+      },
+      "attempts": [
+        {
+          "candidate": {
+            "name": "gate_to_screen_bank_requirement",
+            "meaning": "true means the claimant must provide either bank account details or a statement of intent to provide them within 28 days",
+            "inputs": [
+              "details_in_claim",
+              "undertaking_in_claim"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "details_in_claim",
+                  "value": true
+                },
+                {
+                  "input": "undertaking_in_claim",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "details_in_claim",
+                  "value": true
+                },
+                {
+                  "input": "undertaking_in_claim",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "exclusion of exemption not modeled",
+              "timing of 28 days not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1791.34,
+            "prompt_sha256": "65d02e34ce82aef1135afc0cf83b34bf53a2a075d88e7e205d6db9db130e3ef8",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 462,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 155,
+            "load_duration_ns": 130661602,
+            "input_vocabulary": [
+              "details_in_claim",
+              "undertaking_in_claim"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "details_in_claim"
+                    },
+                    {
+                      "var": "undertaking_in_claim"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "details_in_claim"
+                    },
+                    {
+                      "var": "undertaking_in_claim"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 349,
+              "sha256": "7253135ae9d403298dbe1983149172b6e8dc429b92ab19ca147c85f20def4172",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "details_in_claim": false,
+                  "undertaking_in_claim": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "details_in_claim": true,
+                  "undertaking_in_claim": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "gate_to_screen_bank_requirement",
+            "meaning": "true means the claimant must provide bank account details or a statement of intent to provide them within 28 days, excluding exemptions",
+            "inputs": [
+              "details_in_claim",
+              "undertaking_in_claim"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "details_in_claim",
+                  "value": true
+                },
+                {
+                  "input": "undertaking_in_claim",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "details_in_claim",
+                  "value": true
+                },
+                {
+                  "input": "undertaking_in_claim",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "exclusion of exemption not modeled",
+              "timing of 28 days not modeled",
+              "exemption not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2227.89,
+            "prompt_sha256": "18db1d55fce7997b4ebfe3ef258c23eda91189f35d9de1ef23ae7d6a7127463e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 639,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 127830669,
+            "input_vocabulary": [
+              "details_in_claim",
+              "undertaking_in_claim"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "details_in_claim"
+                    },
+                    {
+                      "var": "undertaking_in_claim"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "details_in_claim"
+                    },
+                    {
+                      "var": "undertaking_in_claim"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 349,
+              "sha256": "7253135ae9d403298dbe1983149172b6e8dc429b92ab19ca147c85f20def4172",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "details_in_claim": false,
+                  "undertaking_in_claim": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "details_in_claim": true,
+                  "undertaking_in_claim": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "gate_to_screen_bank_requirement",
+            "meaning": "true means the claimant must provide bank account details or a statement of intent to provide them within 28 days, excluding exemptions",
+            "inputs": [
+              "details_in_claim",
+              "undertaking_in_claim"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "details_in_claim",
+                  "value": true
+                },
+                {
+                  "input": "undertaking_in_claim",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "details_in_claim",
+                  "value": true
+                },
+                {
+                  "input": "undertaking_in_claim",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "exclusion of exemption not modeled",
+              "timing of 28 days not modeled",
+              "exemption not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2024.51,
+            "prompt_sha256": "865fd38387edd0771fe6f09f91376045c96bef3477d1d734e9aadfd0bf1a61ec",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 703,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 130125973,
+            "input_vocabulary": [
+              "details_in_claim",
+              "undertaking_in_claim"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "details_in_claim"
+                    },
+                    {
+                      "var": "undertaking_in_claim"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "details_in_claim"
+                    },
+                    {
+                      "var": "undertaking_in_claim"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 349,
+              "sha256": "7253135ae9d403298dbe1983149172b6e8dc429b92ab19ca147c85f20def4172",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "details_in_claim": false,
+                  "undertaking_in_claim": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "details_in_claim": true,
+                  "undertaking_in_claim": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ],
+      "status": "unreviewed"
+    }
+  }
+}

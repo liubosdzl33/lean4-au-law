@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/FAMILY_TAX_BENEFIT.md': ['Legal models', 'Family tax benefit', 'Explore eligibility, care rules and claim requirements.'],
   'docs/CORPORATE_REPORT_DISCLOSURES.md': ['Legal models', 'Corporate report disclosures', 'Explore selected report content and remuneration rules.'],
   'docs/CORPORATE_DIRECTORS_REPORT.md': ['Legal models', 'Corporate directors’ reports', 'Explore report duties, content and omissions.'],
   'docs/CORPORATE_FINANCIAL_REPORTING.md': ['Legal models', 'Corporate financial reporting', 'Inspect reporting duties, audit exceptions and deadlines.'],

@@ -1,0 +1,40 @@
+{
+  "source_key": "a-new-tax-system-family-assistance-administration-act-1999",
+  "version_id": "C2026C00541",
+  "source_sha256": "a17d2ed8e3eb15c678baf926ec858f39fb938b290d7a46acb64837688a4d521c",
+  "source_url": "https://www.legislation.gov.au/C2004A00491/2026-11-27/2026-11-27/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefitClaims.lean",
+  "extractor_version": 5,
+  "sections": {
+    "5": {
+      "provision_key": "v3:a69276235095c30da3bde28509be3708fb1d33cfaef2f4b067ecdd1572cac5c1",
+      "locator": "Part 3 — Payment of family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Family tax benefit / Subdivision A — Making claims / section 5 Need for a claim",
+      "sha256": "fd076def514103e2e83ebf21c305562d5cea2d9a32cc05366156d489b88dca06"
+    },
+    "6": {
+      "provision_key": "v3:209b0410eac679a7083a0ec1c74fb14efbc2c36dd81c4a728c7ee72b10d02354",
+      "locator": "Part 3 — Payment of family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Family tax benefit / Subdivision A — Making claims / section 6 Who can claim",
+      "sha256": "9279440afbc16171d3f377c51d63524174c2366914f59aeb751f59524c40ef3b"
+    },
+    "7": {
+      "provision_key": "v3:dbd6582348c9c47acf752ae7a73f278d56449b33beea934e565c4aef80ca3347",
+      "locator": "Part 3 — Payment of family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Family tax benefit / Subdivision A — Making claims / section 7 How to claim",
+      "sha256": "a9883d278191398e875d662201eea342179660067e5b850ac39516a661749cbd"
+    },
+    "7A": {
+      "provision_key": "v3:cf097a0715a5ac0b713e26dfa583952dbc68f5de0f66d8641389e15376dbca92",
+      "locator": "Part 3 — Payment of family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Family tax benefit / Subdivision A — Making claims / section 7A Bank account details or statement to be provided for claims for family tax benefit by instalment to be effective",
+      "sha256": "026afd64eb502a66a73e17f51ab3ff5eadcc5f78d4298b11c0d4db852adeb674"
+    },
+    "8": {
+      "provision_key": "v3:78db48d91aee358820176d777f5d67c5fba170cd173f12bdff467d7e824f77aa",
+      "locator": "Part 3 — Payment of family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Family tax benefit / Subdivision A — Making claims / section 8 Tax file number requirement to be satisfied for claims for family tax benefit by instalment or for a past period to be effective",
+      "sha256": "a16afaf50268a625488a8f75f53a0f6184c49eb52f9ca142d883bc1ac321eb68"
+    },
+    "8A": {
+      "provision_key": "v3:96393bd0a6b138f8dd00157a67a51effa407c1819acd664e429707da5fad876b",
+      "locator": "Part 3 — Payment of family assistance (other than child care subsidy and additional child care subsidy) / Division 1 — Family tax benefit / Subdivision A — Making claims / section 8A Tax file number requirement to be satisfied for claim in substitution because of the death of another individual to be effective",
+      "sha256": "1cff45ca02478aadacc39c9c45f2cadb1d1089817ba525e8641812f0237a5c18"
+    }
+  }
+}

@@ -610,6 +610,8 @@ import LeanAuLaw.Commonwealth.ModernAwardTerms
 
 import LeanAuLaw.Commonwealth.ModernAwardPowers
 
+import LeanAuLaw.Commonwealth.FamilyTaxBenefit
+import LeanAuLaw.Commonwealth.FamilyTaxBenefitClaims
 import LeanAuLaw.Commonwealth.StructuralCorpus
 
 import LeanAuLaw.Kernel.StructureLookup

@@ -1,5 +1,31 @@
 [
   {
+    "key": "a-new-tax-system-family-assistance-administration-act-1999",
+    "title": "A New Tax System (Family Assistance) (Administration) Act 1999",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00541",
+    "date": "2026-11-27",
+    "official_url": "https://www.legislation.gov.au/C2004A00491/2026-11-27/2026-11-27/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A00491/2026-11-27/2026-11-27/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefitClaims.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceANewTaxSystemFamilyAssistanceAdministrationAct1999.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/a-new-tax-system-family-assistance-administration-act-1999-C2026C00541.json"
+  },
+  {
+    "key": "a-new-tax-system-family-assistance-act-1999",
+    "title": "A New Tax System (Family Assistance) Act 1999",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00559",
+    "date": "2026-12-18",
+    "official_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefit.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceANewTaxSystemFamilyAssistanceAct1999.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/a-new-tax-system-family-assistance-act-1999-C2026C00559.json"
+  },
+  {
     "key": "goods-and-services-tax-act-1999",
     "title": "A New Tax System (Goods and Services Tax) Act 1999",
     "jurisdiction": "Commonwealth",

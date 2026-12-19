@@ -778,6 +778,16 @@ try {
   await page.locator('.reader-filebar').getByText(/StandardDefinitions.lean/).waitFor();
   await page.locator('.source-tabs').getByRole('link', { name: /South Australian profession references/ }).click();
   await page.locator('.reader-filebar').getByText(/ProfessionReferences.lean/).waitFor();
+  for (const [key, version, definition] of [
+    ['a-new-tax-system-family-assistance-act-1999', 'C2026C00559', 'normalEligibility'],
+    ['a-new-tax-system-family-assistance-administration-act-1999', 'C2026C00541', 'effectiveClaim'],
+  ]) {
+    await page.goto(base + '#/laws/' + key + '%3A' + version);
+    await page.getByRole('link', { name: 'Model', exact: false }).first().click();
+    await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def ' + definition);
+    await page.getByRole('button', { name: 'Next match' }).click();
+    await page.locator('.selected-line').getByText('def ' + definition, { exact: false }).waitFor();
+  }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

@@ -1,0 +1,41 @@
+{
+  "models": {
+    "eligibility": "f6b4b9fe01750881f9eac3cfb04a584c51d22feaf16050e7e8ad841ec8fa4870",
+    "claims": "b21f426cb0789e27740d05d4e9ec9bb2b37c7bb654b8f1dcc16b58e08fe6fa54"
+  },
+  "pins": {
+    "eligibility": "e2ee7cc9958522d8d62a0e03d59211ec6aadc526921a01f35dc21fd7b6be37d1",
+    "claims": "022b9d982bbd07c8ec7d6ff9da85547f141473e187149e644fc161dbaeeae12d"
+  },
+  "checks": {
+    "specialVisaRoute": 32,
+    "labourMobilityRoute": 8,
+    "normalEligibility": 128,
+    "eligibilityAfterExceptions": 4,
+    "legalResponsibilityRoute": 8,
+    "ftb-child": 5376,
+    "interruptionApplies": 16,
+    "qualifying-period": 32,
+    "childContinuesWithAdult": 32,
+    "otherAdultBarred": 4,
+    "childAbsenceBar": 8,
+    "childReentryBar": 8,
+    "adultAbsenceBar": 8,
+    "adultReentryBar": 4,
+    "eventExtensionAvailable": 64,
+    "medicalExtensionAvailable": 8,
+    "adultDeploymentExtension": 8,
+    "selectedMemberEligible": 8,
+    "couple-selection": 24,
+    "claim-type": 12,
+    "effective-claim": 384,
+    "bankRequirement": 8,
+    "ordinaryTfnStatement": 32,
+    "ordinaryTfnExemption": 8,
+    "substitutionTfnStatement": 64,
+    "substitutionTfnExemption": 8,
+    "claimNeeded": 2
+  },
+  "total": 6298,
+  "limits": "Selected statutory screens. Dates, rates, legal findings and other exclusions are supplied."
+}

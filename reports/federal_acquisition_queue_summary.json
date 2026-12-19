@@ -17,6 +17,8 @@
     "data/inventory_snapshots/commonwealth_frl_notifiableinstrument_in_force_500_overlap50_adjustedstride_2026-12-14.json": "d81a04bdabb9f7c503e3197760a1c5d708db1fb99da3a674e30a6392f9db5a28",
     "data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-17.json": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c",
     "data/manifest_reviewed_rules.json": "777b5b37e0452c7998e50f8348c14b278a02973c7e3bf06bed2a2c0b52500ad8",
+    "data/campaign_manifests/a-new-tax-system-family-assistance-act-1999-C2026C00559.json": "3b7af1bbbd4f139b5a5e1e529703cd30235e537b64ae71e215d70a8cc663a9c6",
+    "data/campaign_manifests/a-new-tax-system-family-assistance-administration-act-1999-C2026C00541.json": "3bfc5b4b5b4cbcea86ac2daf23a3f04b051c28b2af4df1d3f868a86a97aea1c6",
     "data/campaign_manifests/administrative-decisions-judicial-review-act-1977-C2026C00448.json": "ee4487867b1e5553a9a4c972ba39825caa843921b1b8bf69ed207f6438458990",
     "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json": "6a2bca1185bcc7e233894261f0811e59ba73013c24f014cd57ed35cee9f0e8ee",
     "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
@@ -61,17 +63,17 @@
   "stage_counts": {
     "current_version_missing": 27,
     "has_reviewed_rules": 18,
-    "pinned_needs_review": 11,
+    "pinned_needs_review": 12,
     "registered_version_missing": 269,
-    "source_pin_missing": 51372,
+    "source_pin_missing": 51371,
     "title_metadata_missing": 54
   },
   "collection_stage_counts": {
     "Act": {
       "has_reviewed_rules": 15,
-      "pinned_needs_review": 11,
+      "pinned_needs_review": 12,
       "registered_version_missing": 141,
-      "source_pin_missing": 4632
+      "source_pin_missing": 4631
     },
     "AdministrativeArrangementsOrder": {
       "source_pin_missing": 1
@@ -106,9 +108,9 @@
   },
   "principal_act_stage_counts": {
     "has_reviewed_rules": 15,
-    "pinned_needs_review": 11,
+    "pinned_needs_review": 12,
     "registered_version_missing": 17,
-    "source_pin_missing": 1221
+    "source_pin_missing": 1220
   },
   "first_queue_rows": [
     {
@@ -203,6 +205,30 @@
           "key": "goods-and-services-tax-act-1999",
           "version_id": "C2026C00081",
           "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C2004A00491",
+      "titles": [
+        "A New Tax System (Family Assistance) (Administration) Act 1999"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00541",
+          "start": "2026-11-27T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "a-new-tax-system-family-assistance-administration-act-1999",
+          "version_id": "C2026C00541",
+          "sha256": "a17d2ed8e3eb15c678baf926ec858f39fb938b290d7a46acb64837688a4d521c"
         }
       ],
       "reviewed_rule_count": 0
@@ -566,30 +592,6 @@
         }
       ],
       "reviewed_rule_count": 1059
-    },
-    {
-      "title_id": "C2004A00275",
-      "titles": [
-        "Family Law Act 1975"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2025C00341",
-          "start": "2025-06-10T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "family-law-act-1975",
-          "version_id": "C2025C00341",
-          "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
-        }
-      ],
-      "reviewed_rule_count": 276
     }
   ],
   "limits": [

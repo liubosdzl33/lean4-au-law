@@ -838,6 +838,12 @@ jobs:
           python3 -m tools.compare_privacy_small_business_drafts --check --verify-lean
           python3 -m tools.refine_privacy_small_business_drafts --check --verify-lean
           lake env lean examples/PrivacySmallBusiness.lean
+      - name: Check family tax benefit rules
+        run: |
+          python3 -m tools.verify_family_tax_benefit_source
+          python3 -m tools.check_family_tax_benefit --check --verify-lean
+          python3 -m tools.draft_family_tax_benefit --check --verify-lean
+          lake env lean examples/FamilyTaxBenefit.lean
       - name: Check corporate report disclosures
         run: |
           python3 -m tools.verify_corporate_report_disclosures_source

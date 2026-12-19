@@ -2,11 +2,11 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-57 indexed versions and 87 supplementary Lean files.
+59 indexed versions and 87 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
-| Commonwealth | 41 | historical: 1, no model: 1, selected model: 10, source-linked: 25, structure only: 3, version-bridged: 1 |
+| Commonwealth | 43 | historical: 1, no model: 1, selected model: 12, source-linked: 25, structure only: 3, version-bridged: 1 |
 | Australian Capital Territory | 0 | No indexed versions |
 | New South Wales | 1 | provisional: 1 |
 | Northern Territory | 1 | selected model: 1 |
@@ -18,7 +18,7 @@ Counts describe indexed versions and recorded status labels only. Selected model
 
 ## Federal snapshot comparison
 
-The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 30 of 41 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
+The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 31 of 43 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
 
 This comparison uses version IDs only. The snapshot includes instruments beyond Acts and does not contain law text or establish formalisation coverage.
 
@@ -29,6 +29,8 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 
 | Law | Jurisdiction | Version | Stage | Extra files |
 | --- | --- | --- | --- | ---: |
+| [A New Tax System (Family Assistance) (Administration) Act 1999](https://www.legislation.gov.au/C2004A00491/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00541 | selected model | 0 |
+| [A New Tax System (Family Assistance) Act 1999](https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub) | Commonwealth | C2026C00559 | selected model | 0 |
 | [A New Tax System (Goods and Services Tax) Act 1999](https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | C2026C00081 | selected model | 5 |
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2008-12-04/2008-12-04/text/original/epub) | Commonwealth | C2008C00640 | no model | 0 |
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub) | Commonwealth | C2026C00117 | source-linked | 3 |

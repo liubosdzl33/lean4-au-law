@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 213,
-    "counted_rows": 1514,
-    "assignments": 32643,
-    "disagreements": 9830,
-    "reports_with_disagreements": 166,
-    "uncounted_rows": 274,
+    "reports": 215,
+    "counted_rows": 1522,
+    "assignments": 32683,
+    "disagreements": 9833,
+    "reports_with_disagreements": 168,
+    "uncounted_rows": 277,
     "unbound_rows": 29,
     "unsupported_containers": 0
   },
@@ -3709,6 +3709,42 @@
           "row": 5,
           "label": "214",
           "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_long_leases_comparisons.json",
+      "sha256": "6fe8a64dabba8f3be55e097372dfff5bb5f34700706ea7a53e9d6a0d3e696348",
+      "counted_rows": 3,
+      "assignments": 16,
+      "disagreements": 1,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "523",
+          "assignments": 8,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_miscellaneous_comparisons.json",
+      "sha256": "cb1369169f0c00984c35d08b0bfe71b709e8e62f0a0db5e80c2c35b30b2ce7d7",
+      "counted_rows": 5,
+      "assignments": 24,
+      "disagreements": 2,
+      "uncounted_rows": 2,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "515",
+          "assignments": 6,
           "disagreements": 2
         }
       ],

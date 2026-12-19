@@ -1434,3 +1434,33 @@ it can keep itself meaningfully busy. It must never promote model output
 directly to “verified”:
 Lean proves the encoded proposition, while evidence-based source review links
 that model to the published law.
+
+## 19 December 2026 checkpoint comparison
+
+The [19 December checkpoint comparison](../reports/completion_estimate_20261219.json)
+uses the [earlier snapshot](../reports/segment_campaign_estimate_20261219_045232_aedt.json)
+and [later snapshot](../reports/segment_campaign_estimate_20261219_223152_aedt.json).
+Reproduce it without inference using
+
+```sh
+python3 -m tools.summarize_completion_estimate --check
+```
+
+At 22:31 AEDT on 19 December, the pinned Commonwealth campaign had 43,155
+segments across 44 source versions. It recorded 34,203 unreviewed drafts,
+3,881 failed segments and 5,071 pending segments. The common cohort gained
+5,776 unreviewed and 363 failed segments over 17.66 hours, or about 348
+first-pass segments per hour. Four source versions were added between
+snapshots and their progress is excluded from the rate.
+
+At that rate, the pending first pass would take about 14.6 hours, reaching
+approximately 13:07 AEDT on 20 December. This assumes uninterrupted processing
+and a stable source set. Failed segments need further work. Drafts need
+semantic review and integration into the Lean model. The projection excludes
+both and does not include new sources.
+
+There is no defensible completion date for all Australian law yet. The
+[national index](../reports/national_index_coverage.md) records selected
+models and structural coverage, and is not a complete national inventory.
+The campaign's segment rate does not measure accepted legal rules. The
+second GPU's rate is excluded until representative work is measured.

@@ -1,0 +1,53 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "8a850c754a97214a906f038d4eee8b535d7b512a961685238c8e7c10cfe292b4",
+  "lean_sha256": "aa5d144e9c98786cbb6f35427c567e9b0c020a5840038d8db567f30b2dea2fb6",
+  "usage": {
+    "attempts": 7,
+    "missing_usage": 0,
+    "prompt_tokens": 5002,
+    "generated_tokens": 1420,
+    "model_elapsed_ms": 20681.45
+  },
+  "comparisons": [
+    {
+      "section": "521",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "522",
+      "status": "unreviewed",
+      "assumptions": "The provision has commenced. The term includes renewal options and is the assessed lease's own term. Residential purpose does not restrict exclusion.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "523",
+      "status": "unreviewed",
+      "assumptions": "The provision has commenced. The term includes renewal options and is the assessed lease's own term. Residential purpose does not restrict exclusion.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "lease_is_long_term": true,
+            "premises_within_pacific_mirage": true,
+            "lease_for_residential_purposes": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "524",
+      "status": "unreviewed",
+      "assumptions": "The provision has commenced. The term includes renewal options and is the assessed lease's own term. Residential purpose does not restrict exclusion.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

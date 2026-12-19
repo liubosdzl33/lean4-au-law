@@ -1,0 +1,83 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "b7fce40de71b8b78d7ccb23aafc43e2314ed2da71bf50123422973b15d6ae26c",
+  "lean_sha256": "99f44db008b754fda7fd42e90a777c5c4524dca4eee48588642b255c04968b41",
+  "usage": {
+    "attempts": 8,
+    "missing_usage": 0,
+    "prompt_tokens": 3767,
+    "generated_tokens": 1354,
+    "model_elapsed_ms": 16317.39
+  },
+  "comparisons": [
+    {
+      "section": "515",
+      "status": "unreviewed",
+      "assumptions": "A provided address can be found outdated by the tribunal. Missing and provided-outdated are mutually exclusive.",
+      "assignments": 6,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "application_made_to_tribunal": true,
+            "address_of_party_not_provided": false,
+            "address_provided_not_current": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "application_made_to_tribunal": true,
+            "address_of_party_not_provided": true,
+            "address_provided_not_current": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "516",
+      "status": "unreviewed",
+      "assumptions": "The relief sought is payment. The court has jurisdiction for the amount.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "517",
+      "status": "unreviewed",
+      "assumptions": "The actor is an official and any act or omission is under this Act.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "518",
+      "status": "unreviewed",
+      "assumptions": "The section applies to a relevant employee when the specified financial interest could conflict with duties.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "519",
+      "status": "unreviewed",
+      "assumptions": "The proposed forms are for use under the Act.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "519A",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "520",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    }
+  ]
+}

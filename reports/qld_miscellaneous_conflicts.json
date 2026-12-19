@@ -1,0 +1,68 @@
+{
+  "limits": "Selected supplied findings only. Expected overlap does not establish a legal conflict.",
+  "model_sha256": "99f44db008b754fda7fd42e90a777c5c4524dca4eee48588642b255c04968b41",
+  "source_pins_sha256": "5fa7e1d0d379083e21c14e937e9b3c39d5d7bc32b5af6e96b2923c7b6e214d19",
+  "scenarios": [
+    {
+      "scenario": "current_address",
+      "assignments": 8,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "A current supplied address excludes the request gateway."
+    },
+    {
+      "scenario": "court_without_jurisdiction",
+      "assignments": 16,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Substitution requires a court with jurisdiction for the amount or value."
+    },
+    {
+      "scenario": "negligent_immunity",
+      "assignments": 16,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Negligent conduct does not meet the statutory immunity test."
+    },
+    {
+      "scenario": "immunity_and_state_liability",
+      "assignments": 32,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "official": true,
+          "under_act": true,
+          "honest": true,
+          "non_negligent": true,
+          "otherwise_liable": true
+        }
+      ],
+      "interpretation": "An otherwise attaching liability transfers to the State when immunity applies."
+    },
+    {
+      "scenario": "disclosure_before_awareness",
+      "assignments": 32,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "The disclosure timing duty is triggered by awareness of the applicable facts."
+    },
+    {
+      "scenario": "special_penalty_above_general_cap",
+      "assignments": 4,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "conduct": true,
+          "contravention": true
+        }
+      ],
+      "interpretation": "Section 519A permits up to 50 units despite the general 20-unit limit in section 520."
+    }
+  ]
+}

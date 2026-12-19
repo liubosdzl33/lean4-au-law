@@ -734,5 +734,21 @@
     "model_path": "LeanAuLaw/Queensland/LegalProceedings.lean",
     "label": "Residential tenancies legal proceedings",
     "short_label": "Proceedings"
+  },
+  {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_pins": "data/qld_miscellaneous_source.json",
+    "model_path": "LeanAuLaw/Queensland/Miscellaneous.lean",
+    "label": "Residential tenancies miscellaneous provisions",
+    "short_label": "Miscellaneous"
+  },
+  {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_pins": "data/qld_long_leases_source.json",
+    "model_path": "LeanAuLaw/Queensland/LongTermLeases.lean",
+    "label": "Residential tenancies long-term leases",
+    "short_label": "Long leases"
   }
 ]

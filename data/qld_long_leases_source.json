@@ -1,0 +1,13 @@
+{
+  "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+  "version_id": "2026-08-17",
+  "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+  "model_path": "LeanAuLaw/Queensland/LongTermLeases.lean",
+  "extractor": "pdftotext-layout-whitespace-v1",
+  "section_sha256": {
+    "521": "14e8765fac58307b090f008447f20572218abed8036f4a0844f17023eb673f73",
+    "522": "1a31c9ab27e0f3b30dc9c25792868cf361d862cc0971c28ee837d68afd625f75",
+    "523": "42287aefcfe241e7286c78259d7a32557fc98dfae4506ec4f828568258433c00",
+    "524": "c4b2244d5ecefe7e12faa8055e5aed5186b7e337a37f4a72706c4ff9894c2329"
+  }
+}

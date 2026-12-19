@@ -109,3 +109,90 @@ Follow the GPU guide's source ownership and checkpoint handoff before starting
 a second campaign. The existing campaign runner covers pinned Commonwealth
 sources; Queensland drafting uses a separate runner. No automatic SSH dispatch
 or checkpoint sync is configured.
+
+## Private Strata GPU tunnel
+
+The optional [tunnel service](../systemd/lean-au-law-gpu-tunnel.service)
+forwards a remote loopback API to a local loopback port. It verifies the
+configured Ed25519 fingerprint before each connection. Keep the configuration
+outside the repository at `~/.config/lean-au-law/second-gpu.json`. For example
+
+```json
+{
+  "host": "192.0.2.10",
+  "user": "worker",
+  "ssh_port": 2222,
+  "local_port": 18382,
+  "remote_port": 18380,
+  "identity": "~/.ssh/gpu-worker",
+  "fingerprint": "SHA256:REPLACE_WITH_VERIFIED_FINGERPRINT"
+}
+```
+
+The example address and fingerprint are placeholders. Verify the fingerprint
+on the worker and restrict the configuration to your account. The service
+expects the checkout at `~/lean-au-law`.
+
+```sh
+chmod 600 ~/.config/lean-au-law/second-gpu.json
+mkdir -p ~/.config/systemd/user
+cp systemd/lean-au-law-gpu-tunnel.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now lean-au-law-gpu-tunnel.service
+curl --fail http://127.0.0.1:18382/v1/models
+```
+
+The tunnel does not allocate jobs. The [Strata benchmark](../tools/benchmark_strata.py)
+uses the same ten pinned samples as the Luna prompt. Its checkpoint contains
+measured usage and returned timings when the server supplies them.
+
+```sh
+python3 -m tools.benchmark_strata --disable-thinking --output /path/to/benchmark.json
+```
+
+The Queensland draft runner can explicitly select the remote backend with
+`--backend strata --model MODEL_ID --output /path/to/separate-drafts.json`.
+It uses a separate inference lock and the same source and Lean validation
+as the local runner. Keep output files separate from Ollama drafts. Do not
+run competing jobs on the same GPU. Drafts remain unreviewed.
+
+## Two MacBooks
+
+Set up each Mac separately. In System Settings, open General → Sharing →
+Remote Login and allow only the intended account. See
+[Apple's Remote Login guide](https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac).
+In Terminal, collect the following information on each Mac
+
+```sh
+whoami
+hostname
+uname -m
+sysctl -n hw.memsize
+ipconfig getifaddr en0
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+Use a private LAN or authenticated VPN. If Wi-Fi uses a different interface,
+find the address in Network settings. Install a local model server such as
+[Ollama](https://docs.ollama.com/quickstart), and check its local model list.
+The project operator can install a dedicated public SSH key after verifying
+the fingerprint. Share the username, reachable address, fingerprint, chip,
+RAM and installed model tag for each Mac. Never share private keys.
+
+Each Mac can have its own configuration under
+`~/.config/lean-au-law/workers/` on the primary. Use a unique local port
+and set the remote port to the local model server's port. The
+`lean-au-law-gpu-tunnel@NAME.service` template uses `NAME.json`. For a Mac,
+add `"idle_seconds": 600` to its configuration. Test the idle check
+
+```sh
+python3 -m tools.mac_idle_gate --config ~/.config/lean-au-law/workers/NAME.json
+```
+
+For an OpenAI-compatible draft worker, set
+`LEAN_AU_LAW_IDLE_WORKER_CONFIG` to that configuration path before starting
+the draft command. The worker waits for the configured input-idle period
+before each inference request. A request already running may finish after
+you start typing. Unreachable Macs wait without sending work. Sleep and
+power settings are left unchanged. Verify the idle check and benchmark on
+each Mac before assigning a long queue. No Mac is connected by this guide.

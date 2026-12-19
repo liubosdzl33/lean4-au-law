@@ -330,6 +330,23 @@ TERMINATION_APPLICATION_JOBS = {
     "299": "When may a lessor apply for repeated breaches?",
 }
 
+LONG_LEASE_JOBS = {
+    "521": "When does the Act not apply to a Hamilton Island long-term lease?",
+    "522": "When does the Act not apply to a Hayman Island long-term lease?",
+    "523": "When does the Act not apply to a Pacific Mirage long-term lease?",
+    "524": "When does the Act not apply to a long-term lease within prescribed land?",
+}
+
+MISCELLANEOUS_JOBS = {
+    "515": "When may the tribunal request a party's address from the authority?",
+    "516": "When does a reference to the tribunal instead refer to a court?",
+    "517": "When does an official avoid civil liability for an act or omission?",
+    "518": "When must a relevant employee disclose a financial interest?",
+    "519": "Who may approve forms for use under this Act?",
+    "519A": "When may a regulation impose a penalty for contravening a conduct provision?",
+    "520": "When may a regulation impose a penalty under subsection 2(b)?",
+}
+
 PROCEEDINGS_JOBS = {
     "502": "When must an appointment be presumed?",
     "503": "When is a purported signature evidence of the signature?",
@@ -677,6 +694,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=KEYS, required=True)
     parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--backend", choices=("ollama", "strata"), default="ollama")
+    parser.add_argument("--api-base", default="http://127.0.0.1:18382/v1")
     batch = parser.add_mutually_exclusive_group()
     batch.add_argument("--followup", action="store_true", help="use the next source-bound batch")
     batch.add_argument("--rooming", action="store_true", help="use the rooming-accommodation batch")
@@ -695,6 +714,8 @@ def main() -> None:
     batch.add_argument("--relocation", action="store_true", help="use the moveable dwelling relocation batch")
     batch.add_argument("--park-rules", action="store_true", help="use the park-rule proposal batch")
     batch.add_argument("--transfers", action="store_true", help="use the transfer and subletting batch")
+    batch.add_argument("--long-leases", action="store_true", help="use long-term lease exclusions")
+    batch.add_argument("--miscellaneous", action="store_true", help="use miscellaneous provisions rules")
     batch.add_argument("--proceedings", action="store_true", help="use legal proceedings rules")
     batch.add_argument("--employing-office", action="store_true", help="use employing office rules")
     batch.add_argument("--authority-administration", action="store_true", help="use authority administration rules")
@@ -728,6 +749,8 @@ def main() -> None:
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
     args = parser.parse_args()
+    if args.backend == "strata" and (args.output is None or args.model == "qwen3:8b"):
+        parser.error("Strata requires an explicit --model and separate --output")
     if shutil.which("lean") is None:
         parser.error("Lean is required for draft validation; add the elan bin directory to PATH")
     if args.check and args.retry_failed:
@@ -738,9 +761,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.proceedings or args.employing_office or args.authority_administration or args.governance or args.tenancy_information or args.enforcement or args.tribunal_powers or args.dispute_resolution or args.rooming_property or args.rooming_tribunal or args.rooming_resident or args.rooming_ending or args.left_property or args.compensation or args.possession or args.tribunal_considerations or args.termination_orders or args.notice_procedure or args.mortgagees or args.tenant_applications or args.tenant_remedies or args.termination_applications or args.notice_grounds or args.tenancy_ending or args.house_rules or args.room_entry or args.rooming_pets or args.rooming_obligations or args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers or args.replacement) and args.source != "tenancies":
+    if (args.long_leases or args.miscellaneous or args.proceedings or args.employing_office or args.authority_administration or args.governance or args.tenancy_information or args.enforcement or args.tribunal_powers or args.dispute_resolution or args.rooming_property or args.rooming_tribunal or args.rooming_resident or args.rooming_ending or args.left_property or args.compensation or args.possession or args.tribunal_considerations or args.termination_orders or args.notice_procedure or args.mortgagees or args.tenant_applications or args.tenant_remedies or args.termination_applications or args.notice_grounds or args.tenancy_ending or args.house_rules or args.room_entry or args.rooming_pets or args.rooming_obligations or args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers or args.replacement) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.proceedings, PROCEEDINGS_JOBS, "_proceedings"), (args.employing_office, EMPLOYING_OFFICE_JOBS, "_employing_office"), (args.authority_administration, AUTHORITY_ADMINISTRATION_JOBS, "_authority_administration"), (args.governance, GOVERNANCE_JOBS, "_governance"), (args.tenancy_information, TENANCY_INFORMATION_JOBS, "_tenancy_information"), (args.enforcement, ENFORCEMENT_JOBS, "_enforcement"), (args.tribunal_powers, TRIBUNAL_POWERS_JOBS, "_tribunal_powers"), (args.dispute_resolution, DISPUTE_RESOLUTION_JOBS, "_dispute_resolution"), (args.rooming_property, ROOMING_PROPERTY_JOBS, "_rooming_property"), (args.rooming_tribunal, ROOMING_TRIBUNAL_JOBS, "_rooming_tribunal"), (args.rooming_resident, ROOMING_RESIDENT_JOBS, "_rooming_resident"), (args.rooming_ending, ROOMING_ENDING_JOBS, "_rooming_ending"), (args.left_property, LEFT_PROPERTY_JOBS, "_left_property"), (args.compensation, COMPENSATION_JOBS, "_compensation"), (args.possession, POSSESSION_JOBS, "_possession"), (args.tribunal_considerations, TRIBUNAL_JOBS, "_tribunal_considerations"), (args.termination_orders, ORDER_JOBS, "_termination_orders"), (args.notice_procedure, PROCEDURE_JOBS, "_notice_procedure"), (args.mortgagees, MORTGAGEE_JOBS, "_mortgagees"), (args.tenant_applications, TENANT_APPLICATION_JOBS, "_tenant_applications"), (args.tenant_remedies, TENANT_REMEDY_JOBS, "_tenant_remedies"), (args.termination_applications, TERMINATION_APPLICATION_JOBS, "_termination_applications"), (args.notice_grounds, NOTICE_GROUNDS_JOBS, "_notice_grounds"), (args.tenancy_ending, TENANCY_ENDING_JOBS, "_tenancy_ending"), (args.house_rules, ROOMING_HOUSE_RULE_JOBS, "_house_rules"), (args.room_entry, ROOM_ENTRY_JOBS, "_room_entry"), (args.rooming_pets, ROOMING_PET_JOBS, "_rooming_pets"), (args.rooming_obligations, ROOMING_OBLIGATIONS_JOBS, "_rooming_obligations"), (args.replacement, REPLACEMENT_JOBS, "_replacement"), (args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.long_leases, LONG_LEASE_JOBS, "_long_leases"), (args.miscellaneous, MISCELLANEOUS_JOBS, "_miscellaneous"), (args.proceedings, PROCEEDINGS_JOBS, "_proceedings"), (args.employing_office, EMPLOYING_OFFICE_JOBS, "_employing_office"), (args.authority_administration, AUTHORITY_ADMINISTRATION_JOBS, "_authority_administration"), (args.governance, GOVERNANCE_JOBS, "_governance"), (args.tenancy_information, TENANCY_INFORMATION_JOBS, "_tenancy_information"), (args.enforcement, ENFORCEMENT_JOBS, "_enforcement"), (args.tribunal_powers, TRIBUNAL_POWERS_JOBS, "_tribunal_powers"), (args.dispute_resolution, DISPUTE_RESOLUTION_JOBS, "_dispute_resolution"), (args.rooming_property, ROOMING_PROPERTY_JOBS, "_rooming_property"), (args.rooming_tribunal, ROOMING_TRIBUNAL_JOBS, "_rooming_tribunal"), (args.rooming_resident, ROOMING_RESIDENT_JOBS, "_rooming_resident"), (args.rooming_ending, ROOMING_ENDING_JOBS, "_rooming_ending"), (args.left_property, LEFT_PROPERTY_JOBS, "_left_property"), (args.compensation, COMPENSATION_JOBS, "_compensation"), (args.possession, POSSESSION_JOBS, "_possession"), (args.tribunal_considerations, TRIBUNAL_JOBS, "_tribunal_considerations"), (args.termination_orders, ORDER_JOBS, "_termination_orders"), (args.notice_procedure, PROCEDURE_JOBS, "_notice_procedure"), (args.mortgagees, MORTGAGEE_JOBS, "_mortgagees"), (args.tenant_applications, TENANT_APPLICATION_JOBS, "_tenant_applications"), (args.tenant_remedies, TENANT_REMEDY_JOBS, "_tenant_remedies"), (args.termination_applications, TERMINATION_APPLICATION_JOBS, "_termination_applications"), (args.notice_grounds, NOTICE_GROUNDS_JOBS, "_notice_grounds"), (args.tenancy_ending, TENANCY_ENDING_JOBS, "_tenancy_ending"), (args.house_rules, ROOMING_HOUSE_RULE_JOBS, "_house_rules"), (args.room_entry, ROOM_ENTRY_JOBS, "_room_entry"), (args.rooming_pets, ROOMING_PET_JOBS, "_rooming_pets"), (args.rooming_obligations, ROOMING_OBLIGATIONS_JOBS, "_rooming_obligations"), (args.replacement, REPLACEMENT_JOBS, "_replacement"), (args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],
@@ -748,6 +771,9 @@ def main() -> None:
     output = args.output or ROOT / f"reports/qld_{args.source}{suffix}_drafts.json"
     config = {"source_key": key, "version_id": source["version_id"],
               "source_sha256": source["sha256"], "model": args.model, "jobs": jobs}
+    if args.backend == "strata":
+        from tools.strata_api import endpoint
+        config.update(backend="strata", api_base=endpoint(args.api_base))
     report = json.loads(output.read_text()) if output.exists() else {"config": config, "drafts": {}}
     if report["config"] != config:
         raise ValueError("draft configuration differs")
@@ -800,7 +826,11 @@ def main() -> None:
                     continue
         attempts = list(existing["attempts"]) if existing else []
         draft = {"binding": binding, "status": "failed", "attempts": attempts}
-        lock = acquire_model_workload_lock()
+        if args.backend == "strata":
+            from tools.strata_api import acquire_lock
+            lock = acquire_lock(args.api_base)
+        else:
+            lock = acquire_model_workload_lock()
         try:
             last_error = existing["attempts"][-1].get("error", "validation failed") if existing else ""
             previous = existing["attempts"][-1].get("candidate") if existing else None
@@ -839,7 +869,7 @@ def main() -> None:
                     candidate, usage = request_candidate(args.model, source,
                         {"label": section, "locator": f"{source['title']}, s {section}"},
                         "", excerpt, task, feedback, previous_candidate=previous, refine=bool(feedback),
-                        constrain_evidence=args.retry_failed)
+                        constrain_evidence=args.retry_failed, backend=args.backend, api_base=args.api_base)
                 except Exception as exc:
                     attempts.append({"error": f"{type(exc).__name__}: {exc}"})
                     break

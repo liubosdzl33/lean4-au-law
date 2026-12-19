@@ -902,3 +902,57 @@ python3 tools/draft_queensland.py --source tenancies --proceedings --check
 python3 -m tools.compare_queensland_legal_proceedings --check --verify-lean
 python3 -m tools.check_qld_legal_proceedings_conflicts --check --verify-lean
 ```
+
+## Residential Tenancies Miscellaneous Provisions
+
+[Miscellaneous.lean](../LeanAuLaw/Queensland/Miscellaneous.lean) models
+sections 515–520, including 519A, of the pinned 17 August 2026 reprint.
+The [section pins](../data/qld_miscellaneous_source.json) bind the model
+to the official PDF. The model separates the tribunal's address request
+from the authority's permission to disclose, court jurisdiction from the
+monetary threshold, and official immunity from liability transferred to
+the State. It also models disclosure timing and the special conduct-code
+penalty limit. Relevant relationships, awareness, jurisdiction and
+reasonableness are supplied findings.
+
+Seven local Qwen3 8B jobs took eight attempts, 3,767 prompt tokens and
+1,354 generated tokens over 16.32 seconds of model-call time. The
+[restricted comparisons](../reports/qld_miscellaneous_comparisons.json)
+found two differences in 24 assignments. Section 515's draft incorrectly
+requires both a missing and an outdated address. Sections 519A and 520
+lack comparable penalty findings. All drafts remain unapproved.
+
+The [interaction report](../reports/qld_miscellaneous_conflicts.json)
+checks six scenarios across 108 assignments. It records the intended
+overlap between immunity and transferred liability and the special
+50-unit limit despite the general 20-unit limit. Other interactions
+remain outside these checks.
+
+```sh
+python3 -m tools.verify_qld_miscellaneous
+python3 tools/draft_queensland.py --source tenancies --miscellaneous --check
+python3 -m tools.compare_queensland_miscellaneous --check --verify-lean
+python3 -m tools.check_qld_miscellaneous_conflicts --check --verify-lean
+```
+
+## Long-term lease exclusions
+
+[LongTermLeases.lean](../LeanAuLaw/Queensland/LongTermLeases.lean) models
+sections 521–524 of the pinned reprint. The [source pins](../data/qld_long_leases_source.json)
+bind the text. The model checks the 99-year threshold including renewal
+options, commencement, land classification and the sublease's own term.
+The numeric examples use whole years. Boundary and commencement findings
+are supplied. Earlier grants can be covered after commencement.
+
+The [local draft comparisons](../reports/qld_long_leases_comparisons.json)
+record a failed section 521 draft and one section 523 difference. The latter
+incorrectly requires a residential purpose for the exclusion. Drafts remain
+unapproved. The [boundary checks](../reports/qld_long_leases_conflicts.json)
+cover selected term and commencement combinations.
+
+```sh
+python3 -m tools.verify_qld_long_leases
+python3 tools/draft_queensland.py --source tenancies --long-leases --check
+python3 -m tools.compare_queensland_long_leases --check --verify-lean
+python3 -m tools.check_qld_long_leases_conflicts --check --verify-lean
+```

@@ -61,3 +61,14 @@ The [draft comparisons](../reports/qld_legal_proceedings_comparisons.json)
 record local model disagreements separately. Reproduce the checks with
 `python3 -m tools.check_qld_legal_proceedings_conflicts --check --verify-lean`
 after building Lean.
+
+The [Queensland miscellaneous interaction report](../reports/qld_miscellaneous_conflicts.json)
+checks address requests, court jurisdiction, official immunity, disclosure
+and the special conduct-code penalty. The special penalty can exceed the
+general limit by express exception. The [draft comparisons](../reports/qld_miscellaneous_comparisons.json)
+record local model differences separately.
+
+The [long-lease boundary checks](../reports/qld_long_leases_conflicts.json)
+test selected commencement and duration combinations for sections 521–524.
+A short sublease remains outside these exclusions even when its parent
+lease is long. Other provisions may independently affect application.

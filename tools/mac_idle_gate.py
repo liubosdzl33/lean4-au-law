@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Wait for a pinned SSH Mac to report sufficient input idle time."""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+import time
+
+from tools.ssh_gpu_tunnel import known_hosts_path, make_command
+
+
+def idle_seconds_from_ioreg(text):
+    values = [int(x) / 1_000_000_000 for x in re.findall(r'"HIDIdleTime"\s*=\s*(\d+)', text)]
+    if not values:
+        raise ValueError("Mac did not report HIDIdleTime")
+    return min(values)
+
+
+def check_idle(config_path):
+    config = json.loads(config_path.expanduser().read_text())
+    threshold = config.get("idle_seconds", 600)
+    if type(threshold) is not int or threshold < 60:
+        raise ValueError("idle_seconds must be at least 60")
+    command = make_command(config, known_hosts_path(config_path))
+    ssh = ["ssh", *command[2:command.index("-L")], command[-1],
+           "/usr/sbin/ioreg", "-c", "IOHIDSystem", "-d", "4"]
+    result = subprocess.run(ssh, capture_output=True, text=True, timeout=25, check=True)
+    return idle_seconds_from_ioreg(result.stdout), threshold
+
+
+def wait_until_idle(config_path):
+    while True:
+        try:
+            idle, threshold = check_idle(config_path)
+            if idle >= threshold:
+                return
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"Mac idle check unavailable ({type(exc).__name__}); waiting", flush=True)
+        time.sleep(60)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", required=True, type=Path)
+    parser.add_argument("--wait", action="store_true")
+    args = parser.parse_args()
+    if args.wait:
+        wait_until_idle(args.config)
+        return
+    idle, threshold = check_idle(args.config)
+    print(f"idle_seconds={idle:.0f} required_seconds={threshold}")
+    raise SystemExit(0 if idle >= threshold else 75)
+
+
+if __name__ == "__main__":
+    main()

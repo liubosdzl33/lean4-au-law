@@ -1215,6 +1215,11 @@ jobs:
           python3 -m tools.check_qld_employing_office_conflicts --check --verify-lean
           python3 -m tools.compare_queensland_legal_proceedings --check --verify-lean
           python3 -m tools.check_qld_legal_proceedings_conflicts --check --verify-lean
+          python3 -m tools.compare_queensland_miscellaneous --check --verify-lean
+          python3 -m tools.check_qld_miscellaneous_conflicts --check --verify-lean
+          python3 -m tools.compare_queensland_long_leases --check --verify-lean
+          python3 -m tools.check_qld_long_leases_conflicts --check --verify-lean
+          python3 -m tools.summarize_completion_estimate --check
           python3 -m tools.compare_queensland_employing_office --check --verify-lean
           python3 -m tools.check_qld_employing_office_conflicts --check --verify-lean
       - name: Check Victorian references and service
@@ -1375,6 +1380,10 @@ jobs:
           python3 tools/draft_queensland.py --source tenancies --employing-office --check
           python3 -m tools.verify_qld_legal_proceedings
           python3 tools/draft_queensland.py --source tenancies --proceedings --check
+          python3 -m tools.verify_qld_miscellaneous
+          python3 tools/draft_queensland.py --source tenancies --miscellaneous --check
+          python3 -m tools.verify_qld_long_leases
+          python3 tools/draft_queensland.py --source tenancies --long-leases --check
           python3 -m tools.verify_qld_employing_office
           python3 tools/draft_queensland.py --source tenancies --employing-office --check
           python3 tools/draft_queensland.py --source interpretation --check

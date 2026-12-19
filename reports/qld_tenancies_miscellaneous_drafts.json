@@ -1,0 +1,568 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "515": "When may the tribunal request a party's address from the authority?",
+      "516": "When does a reference to the tribunal instead refer to a court?",
+      "517": "When does an official avoid civil liability for an act or omission?",
+      "518": "When must a relevant employee disclose a financial interest?",
+      "519": "Who may approve forms for use under this Act?",
+      "519A": "When may a regulation impose a penalty for contravening a conduct provision?",
+      "520": "When may a regulation impose a penalty under subsection 2(b)?"
+    }
+  },
+  "drafts": {
+    "515": {
+      "binding": {
+        "section": "515",
+        "text_sha256": "f010c7ea438f0379cd845f1eab91e442c94d21128c470f264a3053c6ca7eb47a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2722.9,
+            "prompt_sha256": "78876c6a3ed4e0e3fa733362b9470b3625c5327af7d2fba1847763e6c1bf8e6f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 488,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 128416171
+          }
+        }
+      ],
+      "candidate": {
+        "name": "request_address_from_authority",
+        "meaning": "true means the tribunal may request the authority to provide the tribunal with the address for the party",
+        "inputs": [
+          "application_made_to_tribunal",
+          "address_of_party_not_provided",
+          "address_provided_not_current"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_to_tribunal",
+              "value": true
+            },
+            {
+              "input": "address_of_party_not_provided",
+              "value": true
+            },
+            {
+              "input": "address_provided_not_current",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L9, L12",
+        "limitations": [
+          "the condition is based on the tribunal's satisfaction, which is not modeled as a literal",
+          "the authority's ability to provide the address is not modeled as a condition",
+          "the act of providing the address is not modeled as a condition"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made_to_tribunal"
+          },
+          {
+            "var": "address_of_party_not_provided"
+          },
+          {
+            "var": "address_provided_not_current"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 870,
+        "sha256": "40abf736155263fae013faad32a9ca6b844f3be1baaf95ca8c63f6a3709bb94c",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L9",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_request_address_from_authority (arg_application_made_to_tribunal arg_address_of_party_not_provided arg_address_provided_not_current : Bool) : Bool :=\n  (arg_application_made_to_tribunal && arg_address_of_party_not_provided && arg_address_provided_not_current)\ntheorem candidate_request_address_from_authority_has_true_case : candidate_request_address_from_authority true true true = true := by decide\ntheorem candidate_request_address_from_authority_has_false_case : candidate_request_address_from_authority false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "516": {
+      "binding": {
+        "section": "516",
+        "text_sha256": "d024e273483618c2a7e8f413cacb6a0134e6e1e8107328b5feede6fa2603ae76"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2332.54,
+            "prompt_sha256": "646bce15ceaa02c61398c6e52f91ac05593f708ece7dfaec843800dccbf2ae95",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 461,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 132083893
+          },
+          "input_renames": {
+            "provision_of_act_provides_application_to_tribunal": "provision_of_act_provides_application_t_eff913b0",
+            "person_seeks_payment_of_amount_greater_than_prescribed_amount": "person_seeks_payment_of_amount_greater__37b1da42"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reference_to_tribunal_refers_to_court",
+        "meaning": "true means the reference to the tribunal is treated as a reference to a court when the conditions in subsection (1) are met",
+        "inputs": [
+          "provision_of_act_provides_application_t_eff913b0",
+          "person_seeks_payment_of_amount_greater__37b1da42"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provision_of_act_provides_application_t_eff913b0",
+              "value": true
+            },
+            {
+              "input": "person_seeks_payment_of_amount_greater__37b1da42",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L5, L6, L7",
+        "limitations": [
+          "the specific provision of the Act must be identified",
+          "the prescribed amount under the QCAT Act must be determined",
+          "the jurisdiction of the court must be established"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "provision_of_act_provides_application_t_eff913b0"
+          },
+          {
+            "var": "person_seeks_payment_of_amount_greater__37b1da42"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 442,
+        "sha256": "4723d19237f1434ac146d010257bccf8cf7f96cb783875e86a67d73dff5efcf2",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reference_to_tribunal_refers_to_court (arg_provision_of_act_provides_application_t_eff913b0 arg_person_seeks_payment_of_amount_greater__37b1da42 : Bool) : Bool :=\n  (arg_provision_of_act_provides_application_t_eff913b0 && arg_person_seeks_payment_of_amount_greater__37b1da42)\ntheorem candidate_reference_to_tribunal_refers_to_court_has_true_case : candidate_reference_to_tribunal_refers_to_court true true = true := by decide\ntheorem candidate_reference_to_tribunal_refers_to_court_has_false_case : candidate_reference_to_tribunal_refers_to_court false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "517": {
+      "binding": {
+        "section": "517",
+        "text_sha256": "f1bfd2bfb291e1398b7cefea993a9b6e8acb1e5675566f72eea930c6bd96add0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2193.97,
+            "prompt_sha256": "605452ebc9baaa20a8b8b04e9c00a38678dff8b6c87b460fc292cf0ae5e54336",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 554,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 132896511
+          }
+        }
+      ],
+      "candidate": {
+        "name": "official_liability_exemption",
+        "meaning": "true means the official acted honestly and without negligence",
+        "inputs": [
+          "act_or_omission",
+          "honesty",
+          "negligence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "act_or_omission",
+              "value": true
+            },
+            {
+              "input": "honesty",
+              "value": true
+            },
+            {
+              "input": "negligence",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L17",
+        "limitations": [
+          "does not model the definition of 'official' as per L3-L16",
+          "does not model the transfer of liability to the State as per L19",
+          "does not model the scope of the Act as per L1-L2"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "act_or_omission"
+          },
+          {
+            "var": "honesty"
+          },
+          {
+            "not": {
+              "var": "negligence"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 838,
+        "end": 917,
+        "sha256": "54302d71c7bfe527d3e4e15753a16b53d68ea13cc1fbb449f218748814bad7b1",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_official_liability_exemption (arg_act_or_omission arg_honesty arg_negligence : Bool) : Bool :=\n  (arg_act_or_omission && arg_honesty && (!arg_negligence))\ntheorem candidate_official_liability_exemption_has_true_case : candidate_official_liability_exemption true true false = true := by decide\ntheorem candidate_official_liability_exemption_has_false_case : candidate_official_liability_exemption false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "518": {
+      "binding": {
+        "section": "518",
+        "text_sha256": "1072578d901c665fe7157f96d03997b2b7c1812de0f71bceebcb1d4d3c7ad5a0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1642.72,
+            "prompt_sha256": "6250ee341dfc0371ae6a8f6074cba197653c50859ea78ecde3b5405a9f67a8a6",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 540,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 135,
+            "load_duration_ns": 133796489
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_disclose_interest",
+        "meaning": "true means the relevant employee must disclose a financial interest as soon as practicable after becoming aware of the facts causing this section to apply",
+        "inputs": [
+          "aware_of_facts",
+          "section_applies"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "aware_of_facts",
+              "value": true
+            },
+            {
+              "input": "section_applies",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L12",
+        "limitations": [
+          "the nature of the interest must be disclosed",
+          "the disclosure must be made to the authority",
+          "the obligation arises only if the section applies"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "aware_of_facts"
+          },
+          {
+            "var": "section_applies"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 595,
+        "end": 813,
+        "sha256": "6d4778260807ed3543a800ca6c41d9e07259a8ab5fa3ee12b85375400a016624",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_disclose_interest (arg_aware_of_facts arg_section_applies : Bool) : Bool :=\n  (arg_aware_of_facts && arg_section_applies)\ntheorem candidate_must_disclose_interest_has_true_case : candidate_must_disclose_interest true true = true := by decide\ntheorem candidate_must_disclose_interest_has_false_case : candidate_must_disclose_interest false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "519": {
+      "binding": {
+        "section": "519",
+        "text_sha256": "52a15c8601fe8faf1875f69e873d80391ca5164a8db0cad21e03c9eb1dd1b985"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1579.72,
+            "prompt_sha256": "79eb483f06af9ed55ac4e3743422b7b3081d517807005c7ddcc798c8793774cf",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 363,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 126,
+            "load_duration_ns": 131480585
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_approve_forms",
+        "meaning": "true means the chief executive officer has the authority to approve forms for use under this Act",
+        "inputs": [
+          "chief_executive_officer"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "chief_executive_officer",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "the scope of forms that may be approved is not modeled",
+          "the process or criteria for approval are not modeled"
+        ]
+      },
+      "formula": {
+        "var": "chief_executive_officer"
+      },
+      "evidence": {
+        "start": 26,
+        "end": 100,
+        "sha256": "51d3a40e285ee7c460e5d0db5ff70721396def357a5f9a4471ced2e96506e99a",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_approve_forms (arg_chief_executive_officer : Bool) : Bool :=\n  arg_chief_executive_officer\ntheorem candidate_may_approve_forms_has_true_case : candidate_may_approve_forms true = true := by decide\ntheorem candidate_may_approve_forms_has_false_case : candidate_may_approve_forms false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "519A": {
+      "binding": {
+        "section": "519A",
+        "text_sha256": "511be79b1375e449198de5293c6873f943a68150443907b1c087480dbbf974bd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2502.52,
+            "prompt_sha256": "fdfc9c090c56e60cdb095d53f8cfb675d45c50b5df2be648b94679f41f330202",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 461,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 140498701
+          }
+        }
+      ],
+      "candidate": {
+        "name": "penalty_imposed_for_conduct_provision",
+        "meaning": "true means a regulation may impose a penalty for contravening a conduct provision",
+        "inputs": [
+          "regulation_exists",
+          "conduct_provision_exists",
+          "penalty_unit_limit_reached"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "regulation_exists",
+              "value": true
+            },
+            {
+              "input": "conduct_provision_exists",
+              "value": true
+            },
+            {
+              "input": "penalty_unit_limit_reached",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "does not model the specific content of the conduct provision",
+          "does not model the exact nature of the contravening conduct",
+          "does not model the legal context of the regulation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "regulation_exists"
+          },
+          {
+            "var": "conduct_provision_exists"
+          },
+          {
+            "var": "penalty_unit_limit_reached"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 486,
+        "end": 658,
+        "sha256": "8989b414c23e9fc04cb2f448d30f5b3e2688f445720e2cb542d887b48a334b9f",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_penalty_imposed_for_conduct_provision (arg_regulation_exists arg_conduct_provision_exists arg_penalty_unit_limit_reached : Bool) : Bool :=\n  (arg_regulation_exists && arg_conduct_provision_exists && arg_penalty_unit_limit_reached)\ntheorem candidate_penalty_imposed_for_conduct_provision_has_true_case : candidate_penalty_imposed_for_conduct_provision true true true = true := by decide\ntheorem candidate_penalty_imposed_for_conduct_provision_has_false_case : candidate_penalty_imposed_for_conduct_provision false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "520": {
+      "binding": {
+        "section": "520",
+        "text_sha256": "c77fdf580b197c46de5eba303f2f702e0f142376f9da18604634ef2a3d59e81b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1751.51,
+            "prompt_sha256": "79df5ed64fddde48a9a2c052aed92bce4e925b62db82f4694b78fc77e45f4dec",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 354,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 128133964
+          },
+          "candidate": {
+            "name": "may_impose_penalty",
+            "meaning": "true means a regulation may impose a penalty of not more than 20 penalty units for a contravention of a regulation",
+            "inputs": [
+              "subsection_2b"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "subsection_2b",
+                  "value": true
+                },
+                {
+                  "input": "contravention",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "regulation",
+                  "value": true
+                },
+                {
+                  "input": "penalty_units",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6",
+            "limitations": [
+              "the specific contravention must be defined in the regulation",
+              "the penalty must not exceed 20 penalty units"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1591.51,
+            "prompt_sha256": "fdedc3079b8ea79b322655f8f9e88800ce36dcd1545947561c0504fdf3c15ffc",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 546,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 115,
+            "load_duration_ns": 131439037
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_impose_penalty",
+        "meaning": "true means a regulation may impose a penalty of not more than 20 penalty units for a contravention of a regulation",
+        "inputs": [
+          "subsection_2b"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "subsection_2b",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "the specific contravention must be defined in the regulation",
+          "the penalty must not exceed 20 penalty units",
+          "the regulation must be made under this Act"
+        ]
+      },
+      "formula": {
+        "var": "subsection_2b"
+      },
+      "evidence": {
+        "start": 186,
+        "end": 263,
+        "sha256": "ee0dd3e19a97edd0aa4a4e253f82998b7d05a12c74da1e150d8703f55d58b74e",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_impose_penalty (arg_subsection_2b : Bool) : Bool :=\n  arg_subsection_2b\ntheorem candidate_may_impose_penalty_has_true_case : candidate_may_impose_penalty true = true := by decide\ntheorem candidate_may_impose_penalty_has_false_case : candidate_may_impose_penalty false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

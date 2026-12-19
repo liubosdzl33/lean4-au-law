@@ -1,0 +1,24 @@
+{
+  "model_sha256": "aa5d144e9c98786cbb6f35427c567e9b0c020a5840038d8db567f30b2dea2fb6",
+  "source_pins_sha256": "777a55555995c35bbdeb2c6c59cfc41e4166d04380d71435c3afc3a7c045b883",
+  "sections": [
+    {
+      "section": "521",
+      "assignments": 24
+    },
+    {
+      "section": "522",
+      "assignments": 24
+    },
+    {
+      "section": "523",
+      "assignments": 24
+    },
+    {
+      "section": "524",
+      "assignments": 24
+    }
+  ],
+  "sublease_assignments": 24,
+  "limits": "Selected boundary values only. Land classification and commencement are supplied. Other provisions may independently affect application."
+}

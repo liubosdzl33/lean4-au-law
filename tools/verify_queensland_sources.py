@@ -727,6 +727,21 @@ _governance["headings"].update({
     "511": "Attempts to commit offences", "512": "Responsibility for act or omission of representative",
     "514": "False or misleading documents", "515": "Authority may provide addresses to tribunal",
 })
+_governance["headings"].update({
+    "516": "Applications for more than prescribed amount", "517": "Protection from liability",
+    "518": "Disclosure of interests", "519": "Approved forms", "519A": "Code of conduct",
+    "520": "Regulation-making power", "521": "Non-application of Act to long-term leases on Hamilton",
+})
+_governance["headings"].update({
+    "522": "Non-application of Act to long-term leases for Hayman",
+    "523": "Non-application of Act to long-term leases for Pacific",
+    "524": "Non-application of Act to long-term leases within",
+    "525": "Giving notice to resident with impaired or limited",
+})
+_lease_sections = ["521", "522", "523", "524", "525"]
+_governance["pairs"].extend(zip(_lease_sections, _lease_sections[1:]))
+_misc_sections = ["515", "516", "517", "518", "519", "519A", "520", "521"]
+_governance["pairs"].extend(zip(_misc_sections, _misc_sections[1:]))
 _proceedings_sections = [*map(str, range(501, 513)), "514", "515"]
 _governance["pairs"].extend(zip(_proceedings_sections, _proceedings_sections[1:]))
 
@@ -803,7 +818,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "396AA": "requiring", "396B": "after", "396C": "after", "406": "not",
                         "416": "to", "417": "includes", "421": "for", "428": "of",
                         "429": "or", "430": "rental", "433": "a", "439": "identity",
-                        "454": "serious", "455": "from", "457B": "ch", "481": "Financial"})
+                        "454": "serious", "455": "from", "457B": "ch", "481": "Financial", "521": "Hamilton", "522": "Hayman", "523": "Pacific",
+                        "524": "within", "525": "limited"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

@@ -308,7 +308,8 @@ def request_candidate(model: str, source: dict, provision: dict, focus: str, exc
                       constrain_evidence: bool = False,
                       input_vocabulary: tuple[str, ...] | None = None,
                       strict_identifiers: bool = False,
-                      require_all_inputs: bool = False) -> tuple[dict | None, dict]:
+                      require_all_inputs: bool = False, backend: str = "ollama",
+                      api_base: str = "http://127.0.0.1:18382/v1") -> tuple[dict | None, dict]:
     if require_all_inputs and not input_vocabulary:
         raise ValueError("requiring all inputs needs an input vocabulary")
     labelled = "\n".join(f"{label}: {excerpt[start:end]}" for label, (start, end) in focus_lines(excerpt).items())
@@ -344,6 +345,26 @@ def request_candidate(model: str, source: dict, provision: dict, focus: str, exc
         if input_vocabulary:
             raise ValueError("strict identifiers and a fixed vocabulary cannot be combined")
         schema = identifier_schema(schema)
+    if backend == "strata":
+        from tools.strata_api import chat
+        prompt += "\nReturn a JSON object matching this schema: " + json.dumps(schema, separators=(",", ":"))
+        result, elapsed = chat(api_base, model, [{"role": "user", "content": prompt}], 900)
+        usage = result.get("usage") or {}
+        telemetry = {"elapsed_ms": elapsed, "prompt_sha256": hash_text(prompt),
+                     "prompt_variant": "boolean-strata-v1", "backend": "strata",
+                     "returned_model": result.get("model"), "prompt_tokens": usage.get("prompt_tokens"),
+                     "prompt_cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
+                     "generated_tokens": usage.get("completion_tokens"),
+                     "timings": result.get("timings")}
+        if input_vocabulary:
+            telemetry["input_vocabulary"] = list(input_vocabulary)
+        try:
+            candidate = json.loads(result["choices"][0]["message"]["content"])
+        except (KeyError, IndexError, TypeError, json.JSONDecodeError):
+            candidate = None
+        return candidate, telemetry
+    if backend != "ollama":
+        raise ValueError("unknown inference backend")
     body = {"model": model, "keep_alive": -1, "stream": False, "think": False, "format": schema,
             "messages": [{"role": "user", "content": prompt}],
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 900}}

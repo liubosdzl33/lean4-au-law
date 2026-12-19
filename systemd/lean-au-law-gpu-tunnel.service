@@ -1,0 +1,12 @@
+[Unit]
+Description=Private pinned SSH tunnel to GPU worker
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/env python3 %h/lean-au-law/tools/ssh_gpu_tunnel.py --config %h/.config/lean-au-law/second-gpu.json
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

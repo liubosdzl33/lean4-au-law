@@ -1,0 +1,435 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "178_1": {
+        "task": "Screen refund failure. Name refund_failure.",
+        "inputs": [
+          "supplier_under_agreement",
+          "terminated_under_82",
+          "notified",
+          "consideration_given",
+          "immediate_full_return_or_refund"
+        ]
+      },
+      "179_1a": {
+        "task": "Screen a supply, acceptance or requirement event. Name event.",
+        "inputs": [
+          "supplied",
+          "accepted",
+          "required"
+        ]
+      },
+      "179_1b": {
+        "task": "Screen the applicable period. Name period.",
+        "inputs": [
+          "on_or_after_agreement",
+          "telephone",
+          "by_agreement_deadline",
+          "by_document_deadline"
+        ]
+      },
+      "180_1b": {
+        "task": "Screen a qualifying payment. Name payment.",
+        "inputs": [
+          "after_termination",
+          "consumer_or_agent",
+          "purports_under_agreement_or_related"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "178_1": {
+      "binding": {
+        "section": "178",
+        "focus": "1",
+        "start": 44,
+        "end": 567,
+        "sha256": "70b8e81a951a194e41e9bdb5f856d398c08198f5898ad4e31f5731a39ee1627c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2787.32,
+            "prompt_sha256": "5c1955d9d8eebf03fc3cf91307028772e2b8a0c6646a46f461f0c2446ecd12fc",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 441,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 137413322,
+            "input_vocabulary": [
+              "supplier_under_agreement",
+              "terminated_under_82",
+              "notified",
+              "consideration_given",
+              "immediate_full_return_or_refund"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "refund_failure",
+        "meaning": "the supplier fails to provide immediate full return or refund",
+        "inputs": [
+          "supplier_under_agreement",
+          "terminated_under_82",
+          "notified",
+          "consideration_given",
+          "immediate_full_return_or_refund"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supplier_under_agreement",
+              "value": true
+            },
+            {
+              "input": "terminated_under_82",
+              "value": true
+            },
+            {
+              "input": "notified",
+              "value": true
+            },
+            {
+              "input": "consideration_given",
+              "value": true
+            },
+            {
+              "input": "immediate_full_return_or_refund",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "does not model the legal intent behind the refund requirement",
+          "does not model the definition of 'consideration' or 'related contract'",
+          "does not model the consequences of the refund failure beyond the gate"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_under_agreement"
+          },
+          {
+            "var": "terminated_under_82"
+          },
+          {
+            "var": "notified"
+          },
+          {
+            "var": "consideration_given"
+          },
+          {
+            "not": {
+              "var": "immediate_full_return_or_refund"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 147,
+        "end": 412,
+        "sha256": "967953acaf017b8ad82daa6792e229f65fc4c4a3022af0daf72c7a60019a4544",
+        "truth_table_rows": 32,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_refund_failure (arg_supplier_under_agreement arg_terminated_under_82 arg_notified arg_consideration_given arg_immediate_full_return_or_refund : Bool) : Bool :=\n  (arg_supplier_under_agreement && arg_terminated_under_82 && arg_notified && arg_consideration_given && (!arg_immediate_full_return_or_refund))\ntheorem candidate_refund_failure_has_true_case : candidate_refund_failure true true true true false = true := by decide\ntheorem candidate_refund_failure_has_false_case : candidate_refund_failure false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "179_1a": {
+      "binding": {
+        "section": "179",
+        "focus": "1(a)",
+        "start": 113,
+        "end": 446,
+        "sha256": "66c057ec01927979df44f4b2976f27ae3c523841fc27719cd2dfd2a3ddd5faf3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1966.18,
+            "prompt_sha256": "54ad9a62d65bf8c93f83a30b2b464defb56c4c83ae1dd308d3b7d39cec8952bf",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 371,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 128696436,
+            "input_vocabulary": [
+              "supplied",
+              "accepted",
+              "required"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "event",
+        "meaning": "true means the supplier has performed an action that constitutes a supply, acceptance, or requirement under the agreement",
+        "inputs": [
+          "supplied",
+          "accepted",
+          "required"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supplied",
+              "value": true
+            },
+            {
+              "input": "accepted",
+              "value": true
+            },
+            {
+              "input": "required",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the nature of the goods or services",
+          "does not model the existence of an agreement",
+          "does not model the consumer's identity"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "supplied"
+          },
+          {
+            "var": "accepted"
+          },
+          {
+            "var": "required"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 228,
+        "sha256": "299c3840f4dd7fd7cfd4db5e62f4e1ae7216efe3c7fd77ad074724a2b457ca6c",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_event (arg_supplied arg_accepted arg_required : Bool) : Bool :=\n  (arg_supplied && arg_accepted && arg_required)\ntheorem candidate_event_has_true_case : candidate_event true true true = true := by decide\ntheorem candidate_event_has_false_case : candidate_event false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "179_1b": {
+      "binding": {
+        "section": "179",
+        "focus": "1",
+        "start": 33,
+        "end": 1084,
+        "sha256": "96ab1fa535cc2095cff689f47f384b60e7ca776cf167f8517e1ead763156cd43"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3593.14,
+            "prompt_sha256": "bcf19788857badb0156508590394c044cacb60e16e6e12edd92f9aec937e4bb5",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 567,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 228,
+            "load_duration_ns": 131886840,
+            "input_vocabulary": [
+              "on_or_after_agreement",
+              "telephone",
+              "by_agreement_deadline",
+              "by_document_deadline"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "period",
+        "meaning": "the time during which the supplier is liable for the offence described in subsection (1) of section 179",
+        "inputs": [
+          "on_or_after_agreement",
+          "telephone",
+          "by_agreement_deadline",
+          "by_document_deadline"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "on_or_after_agreement",
+              "value": true
+            },
+            {
+              "input": "by_agreement_deadline",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "telephone",
+              "value": true
+            },
+            {
+              "input": "by_document_deadline",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8",
+        "limitations": [
+          "the exact definition of 'business day' is not modeled",
+          "the distinction between 'negotiated by telephone' and 'not negotiated by telephone' is not fully modeled",
+          "the effect of 'on or after agreement' is not explicitly modeled in relation to the period"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "on_or_after_agreement"
+              },
+              {
+                "var": "by_agreement_deadline"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "telephone"
+              },
+              {
+                "var": "by_document_deadline"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 470,
+        "end": 940,
+        "sha256": "dc8becdda8368cb0decbb2ffa9fda0dc1ae9bd1754e7728c1d6a58f8ec044c9b",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_period (arg_on_or_after_agreement arg_telephone arg_by_agreement_deadline arg_by_document_deadline : Bool) : Bool :=\n  ((arg_on_or_after_agreement && arg_by_agreement_deadline) || (arg_telephone && arg_by_document_deadline))\ntheorem candidate_period_has_true_case : candidate_period false true false true = true := by decide\ntheorem candidate_period_has_false_case : candidate_period false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "180_1b": {
+      "binding": {
+        "section": "180",
+        "focus": "1",
+        "start": 53,
+        "end": 608,
+        "sha256": "1816deb433233dcd21b55fc2a8af2806d4eb7d57c3e07ba0e804fb08d9719c19"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2530.19,
+            "prompt_sha256": "a2b6f4eac503f6796fa1724a8eb196425d1e068f54a5584702bfd1f377bcd129",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 455,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 135188175,
+            "input_vocabulary": [
+              "after_termination",
+              "consumer_or_agent",
+              "purports_under_agreement_or_related"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "payment",
+        "meaning": "true means the payment is made by the consumer or a person acting on the consumer’s behalf after termination and purports to be made under the agreement or a related contract or instrument",
+        "inputs": [
+          "after_termination",
+          "consumer_or_agent",
+          "purports_under_agreement_or_related"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "after_termination",
+              "value": true
+            },
+            {
+              "input": "consumer_or_agent",
+              "value": true
+            },
+            {
+              "input": "purports_under_agreement_or_related",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5",
+        "limitations": [
+          "Does not model the refund obligation or the offence itself",
+          "Does not model the penalty amounts or the body corporate status",
+          "Does not model the termination process under section 82"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "after_termination"
+          },
+          {
+            "var": "consumer_or_agent"
+          },
+          {
+            "var": "purports_under_agreement_or_related"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 241,
+        "end": 444,
+        "sha256": "6bd43c607d5201017c2d1150b8d260f645da0ac32b9eff2376c2d46567451cf3",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_payment (arg_after_termination arg_consumer_or_agent arg_purports_under_agreement_or_related : Bool) : Bool :=\n  (arg_after_termination && arg_consumer_or_agent && arg_purports_under_agreement_or_related)\ntheorem candidate_payment_has_true_case : candidate_payment true true true = true := by decide\ntheorem candidate_payment_has_false_case : candidate_payment false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

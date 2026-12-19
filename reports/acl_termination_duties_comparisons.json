@@ -1,0 +1,150 @@
+{
+  "drafts_sha256": "dcae5d00be1bbb2e5a9aa3dbcba18ea3d10619c04410bf220b49f399a4a77892",
+  "model_sha256": "176ac3f423065b392eed40ed122906f9ac920b08d255f77b809f3487b95aa7e4",
+  "checks_sha256": "659e8bd4d2d4c5c30ed0a6caeaff27f499fd5b8b0df76f91bc5faea69b103036",
+  "comparisons": [
+    {
+      "section": "178_1",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 441,
+        "generated_tokens": 221,
+        "elapsed_ms": 2787.32,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "179_1a",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "supplied": false,
+            "accepted": false,
+            "required": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "supplied": false,
+            "accepted": true,
+            "required": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "supplied": false,
+            "accepted": true,
+            "required": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "supplied": true,
+            "accepted": false,
+            "required": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "supplied": true,
+            "accepted": false,
+            "required": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "supplied": true,
+            "accepted": true,
+            "required": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 371,
+        "generated_tokens": 157,
+        "elapsed_ms": 1966.18,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "179_1b",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 3,
+      "witnesses": [
+        {
+          "inputs": {
+            "on_or_after_agreement": false,
+            "telephone": true,
+            "by_agreement_deadline": false,
+            "by_document_deadline": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "on_or_after_agreement": false,
+            "telephone": true,
+            "by_agreement_deadline": true,
+            "by_document_deadline": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "on_or_after_agreement": true,
+            "telephone": true,
+            "by_agreement_deadline": true,
+            "by_document_deadline": false
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 567,
+        "generated_tokens": 228,
+        "elapsed_ms": 3593.14,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "180_1b",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 455,
+        "generated_tokens": 200,
+        "elapsed_ms": 2530.19,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

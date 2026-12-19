@@ -33321,6 +33321,84 @@
               "sha256": "c9cb1b9aa0d3895245586083a906aefdb033011457123b9d724a95a2c36b7289"
             }
           }
+        },
+        "178": {
+          "provision_key": "v3:1107c48f14454bfbf6299652beedd8ef6d12429e548aa80d45dac3c7777d27e7",
+          "text_sha256": "1861fb017f563ff75bc8abe9dd55aa259b79551df232a937d0cc487a2cc77c58",
+          "passages": {
+            "178": {
+              "start": 0,
+              "end": 620,
+              "sha256": "1861fb017f563ff75bc8abe9dd55aa259b79551df232a937d0cc487a2cc77c58"
+            },
+            "178(1)": {
+              "start": 44,
+              "end": 566,
+              "sha256": "967822c5e8925867ffecd1ddb18787eec35cadf0a7337c89b7b1429ecd08500d"
+            },
+            "178(1)(a)": {
+              "start": 124,
+              "end": 190,
+              "sha256": "a648f342a7e28746bf2f9945f8eca5125f48876faf4b83bf5c603d692902f847"
+            },
+            "178(1)(b)": {
+              "start": 191,
+              "end": 456,
+              "sha256": "967953acaf017b8ad82daa6792e229f65fc4c4a3022af0daf72c7a60019a4544"
+            }
+          }
+        },
+        "179": {
+          "provision_key": "v3:930442c9f7dd47c542fc5457a4e6292573283d7414cd9fef995494257c788c24",
+          "text_sha256": "63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186",
+          "passages": {
+            "179": {
+              "start": 0,
+              "end": 1134,
+              "sha256": "63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186"
+            },
+            "179(1)": {
+              "start": 33,
+              "end": 1083,
+              "sha256": "b2ee5f904d318f63609c5899b8c5069c222744c58101fa1fe1638bd833b44dcb"
+            },
+            "179(1)(a)": {
+              "start": 113,
+              "end": 445,
+              "sha256": "7812152200b8df91537f5088942c93fbe9977ebf2f30f5d8b646243932a0036a"
+            },
+            "179(1)(b)": {
+              "start": 446,
+              "end": 973,
+              "sha256": "b7f83e4fbd41d0025d0f55beea955967577ea19bdeb01196174a9367548e52d5"
+            }
+          }
+        },
+        "180": {
+          "provision_key": "v3:3029da9eb9970db567f47c48f1c7eae063b6cb6b1d594b61f1599a6ea6e8d171",
+          "text_sha256": "ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab",
+          "passages": {
+            "180": {
+              "start": 0,
+              "end": 661,
+              "sha256": "ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab"
+            },
+            "180(1)": {
+              "start": 53,
+              "end": 607,
+              "sha256": "9f9d9935c6b1628cb60797e0b3c7bea5d2e92360da21c8043bee0d28b6f17568"
+            },
+            "180(1)(a)": {
+              "start": 133,
+              "end": 199,
+              "sha256": "a648f342a7e28746bf2f9945f8eca5125f48876faf4b83bf5c603d692902f847"
+            },
+            "180(1)(b)": {
+              "start": 200,
+              "end": 497,
+              "sha256": "397b876a34c75d601a83cafc5670eea415fe0a57f3b03571aa4d3a3056cb759f"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -36176,6 +36254,51 @@
         ],
         "acl_agreement_documents_individual_177": [
           "177(1)"
+        ],
+        "acl_termination_duties_refund_failure": [
+          "178(1)",
+          "178(1)(a)",
+          "178(1)(b)"
+        ],
+        "acl_termination_duties_corporate_178": [
+          "178(1)"
+        ],
+        "acl_termination_duties_individual_178": [
+          "178(1)"
+        ],
+        "acl_termination_duties_event": [
+          "179(1)",
+          "179(1)(a)"
+        ],
+        "acl_termination_duties_period": [
+          "179(1)",
+          "179(1)(b)"
+        ],
+        "acl_termination_duties_offence": [
+          "179(1)",
+          "179(1)(a)",
+          "179(1)(b)"
+        ],
+        "acl_termination_duties_corporate_179": [
+          "179(1)"
+        ],
+        "acl_termination_duties_individual_179": [
+          "179(1)"
+        ],
+        "acl_termination_duties_payment": [
+          "180(1)",
+          "180(1)(b)"
+        ],
+        "acl_termination_duties_offence_180": [
+          "180(1)",
+          "180(1)(a)",
+          "180(1)(b)"
+        ],
+        "acl_termination_duties_corporate_180": [
+          "180(1)"
+        ],
+        "acl_termination_duties_individual_180": [
+          "180(1)"
         ]
       }
     },

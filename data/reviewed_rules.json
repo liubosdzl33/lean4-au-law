@@ -234550,6 +234550,337 @@
       "excerpt_sha256": "68740f8164d099b7110b4074f2bed8cf804a116bb342bb2a6e6be7f78e12c7ab",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 177 Requirements for amendments of unsolicited consumer agreements / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_refund_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Screen for failure immediately on notification to return or refund all consideration or its value given under the agreement or related instrument.",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "terminatedUnder82",
+        "notified",
+        "considerationGiven",
+        "immediateFullReturnOrRefund"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "notified"
+          },
+          {
+            "var": "considerationGiven"
+          },
+          {
+            "not": {
+              "var": "immediateFullReturnOrRefund"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "178",
+      "provision_key": "v3:1107c48f14454bfbf6299652beedd8ef6d12429e548aa80d45dac3c7777d27e7",
+      "extractor_version": 5,
+      "excerpt_sha256": "1861fb017f563ff75bc8abe9dd55aa259b79551df232a937d0cc487a2cc77c58",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 178 Obligations of suppliers on termination / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_corporate_178",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "178",
+      "provision_key": "v3:1107c48f14454bfbf6299652beedd8ef6d12429e548aa80d45dac3c7777d27e7",
+      "extractor_version": 5,
+      "excerpt_sha256": "1861fb017f563ff75bc8abe9dd55aa259b79551df232a937d0cc487a2cc77c58",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 178 Obligations of suppliers on termination / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_individual_178",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "178",
+      "provision_key": "v3:1107c48f14454bfbf6299652beedd8ef6d12429e548aa80d45dac3c7777d27e7",
+      "extractor_version": 5,
+      "excerpt_sha256": "1861fb017f563ff75bc8abe9dd55aa259b79551df232a937d0cc487a2cc77c58",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 178 Obligations of suppliers on termination / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A single event supplies the goods or services, accepts consideration or requires consideration in connection with them.",
+      "boolean_inputs": [
+        "supplied",
+        "accepted",
+        "required"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "supplied"
+          },
+          {
+            "var": "accepted"
+          },
+          {
+            "var": "required"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "179",
+      "provision_key": "v3:930442c9f7dd47c542fc5457a4e6292573283d7414cd9fef995494257c788c24",
+      "extractor_version": 5,
+      "excerpt_sha256": "63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 179 Prohibition on supplies etc. / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The period starts on the agreement day. The inclusive end is the tenth business day after agreement or, for telephone negotiation, after the agreement document was given.",
+      "boolean_inputs": [
+        "onOrAfterAgreement",
+        "telephone",
+        "byAgreementDeadline",
+        "byDocumentDeadline"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onOrAfterAgreement"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "telephone"
+                    }
+                  },
+                  {
+                    "var": "byAgreementDeadline"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "telephone"
+                  },
+                  {
+                    "var": "byDocumentDeadline"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "179",
+      "provision_key": "v3:930442c9f7dd47c542fc5457a4e6292573283d7414cd9fef995494257c788c24",
+      "extractor_version": 5,
+      "excerpt_sha256": "63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 179 Prohibition on supplies etc. / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Screen one qualifying event occurring in the applicable period. Subsection 2 applies strict liability to paragraph 1(a) only.",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "qualifyingEvent",
+        "inPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "qualifyingEvent"
+          },
+          {
+            "var": "inPeriod"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "179",
+      "provision_key": "v3:930442c9f7dd47c542fc5457a4e6292573283d7414cd9fef995494257c788c24",
+      "extractor_version": 5,
+      "excerpt_sha256": "63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 179 Prohibition on supplies etc. / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_corporate_179",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "179",
+      "provision_key": "v3:930442c9f7dd47c542fc5457a4e6292573283d7414cd9fef995494257c788c24",
+      "extractor_version": 5,
+      "excerpt_sha256": "63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 179 Prohibition on supplies etc. / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_individual_179",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "179",
+      "provision_key": "v3:930442c9f7dd47c542fc5457a4e6292573283d7414cd9fef995494257c788c24",
+      "extractor_version": 5,
+      "excerpt_sha256": "63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 179 Prohibition on supplies etc. / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A payment made after termination by the consumer or someone acting on their behalf must purport to be under the agreement or a related contract or instrument.",
+      "boolean_inputs": [
+        "afterTermination",
+        "consumerOrAgent",
+        "purportsUnderAgreementOrRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterTermination"
+          },
+          {
+            "var": "consumerOrAgent"
+          },
+          {
+            "var": "purportsUnderAgreementOrRelated"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "180",
+      "provision_key": "v3:3029da9eb9970db567f47c48f1c7eae063b6cb6b1d594b61f1599a6ea6e8d171",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 180 Repayment of payments received after termination / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_offence_180",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Screen failure to immediately refund a qualifying post-termination payment. Subsection 2 declares strict liability.",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "terminatedUnder82",
+        "qualifyingPayment",
+        "immediatelyRefunded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "qualifyingPayment"
+          },
+          {
+            "not": {
+              "var": "immediatelyRefunded"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "180",
+      "provision_key": "v3:3029da9eb9970db567f47c48f1c7eae063b6cb6b1d594b61f1599a6ea6e8d171",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 180 Repayment of payments received after termination / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_corporate_180",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "180",
+      "provision_key": "v3:3029da9eb9970db567f47c48f1c7eae063b6cb6b1d594b61f1599a6ea6e8d171",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 180 Repayment of payments received after termination / subsection (1)"
+    },
+    {
+      "id": "acl_termination_duties_individual_180",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "180",
+      "provision_key": "v3:3029da9eb9970db567f47c48f1c7eae063b6cb6b1d594b61f1599a6ea6e8d171",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 180 Repayment of payments received after termination / subsection (1)"
     }
   ]
 }

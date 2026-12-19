@@ -1,0 +1,19 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "178": {
+      "provision_key": "v3:1107c48f14454bfbf6299652beedd8ef6d12429e548aa80d45dac3c7777d27e7",
+      "text": "178 Obligations of suppliers on termination\n(1) The supplier under an unsolicited consumer agreement commits an offence if:\n(a) the agreement is terminated in accordance with section 82; and\n(b) the supplier does not, immediately upon being notified of the termination, return or refund to the consumer under the agreement any consideration (or the value of any consideration) that the consumer gave under the agreement or a related contract or instrument.\nPenalty:\n(a) if the person is a body corporate—$50,000; or\n(b) if the person is not a body corporate—$10,000.\n(2) Subsection (1) is an offence of strict liability."
+    },
+    "179": {
+      "provision_key": "v3:930442c9f7dd47c542fc5457a4e6292573283d7414cd9fef995494257c788c24",
+      "text": "179 Prohibition on supplies etc.\n(1) The supplier under an unsolicited consumer agreement commits an offence if:\n(a) the supplier:\n(i) supplies to the consumer under the agreement the goods or services to be supplied under the agreement; or\n(ii) accepts any payment, or any other consideration, in connection with those goods or services; or\n(iii) requires any payment, or any other consideration, in connection with those goods or services; and\n(b) the supply, acceptance or requirement occurs during:\n(i) if the agreement was not negotiated by telephone—the period starting on the day on which the agreement was made and ending at the end of the tenth business day after the day on which the agreement was made; or\n(ii) if the agreement was negotiated by telephone—the period starting on the day on which the agreement was made and ending at the end of the tenth business day after the day on which the consumer was given the agreement document relating to the agreement.\nPenalty:\n(a) if the person is a body corporate—$50,000; or\n(b) if the person is not a body corporate—$10,000.\n(2) Strict liability applies to subsection (1)(a)."
+    },
+    "180": {
+      "provision_key": "v3:3029da9eb9970db567f47c48f1c7eae063b6cb6b1d594b61f1599a6ea6e8d171",
+      "text": "180 Repayment of payments received after termination\n(1) The supplier under an unsolicited consumer agreement commits an offence if:\n(a) the agreement is terminated in accordance with section 82; and\n(b) the supplier does not immediately refund to the consumer under the agreement any payment:\n(i) that the consumer, or a person acting on the consumer’s behalf, makes to the supplier after the termination; and\n(ii) that purports to be made under the agreement or a related contract or instrument.\nPenalty:\n(a) if the person is a body corporate—$50,000; or\n(b) if the person is not a body corporate—$10,000.\n(2) Subsection (1) is an offence of strict liability."
+    }
+  }
+}

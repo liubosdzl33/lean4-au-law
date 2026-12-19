@@ -1,0 +1,133 @@
+{
+  "rules": [
+    {
+      "id": "acl_termination_duties_refund_failure",
+      "rule_sha256": "cfee5126f75a35fab56855e2c2703a835a21e5a0e370ce85ca8c861b26b76919",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "178",
+      "provision_key": "v3:1107c48f14454bfbf6299652beedd8ef6d12429e548aa80d45dac3c7777d27e7",
+      "inputs": [
+        "supplierUnderAgreement",
+        "terminatedUnder82",
+        "notified",
+        "considerationGiven",
+        "immediateFullReturnOrRefund"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "notified"
+          },
+          {
+            "var": "considerationGiven"
+          },
+          {
+            "not": {
+              "var": "immediateFullReturnOrRefund"
+            }
+          }
+        ]
+      },
+      "assignments": 32
+    },
+    {
+      "id": "acl_termination_duties_period",
+      "rule_sha256": "5fed18ada2dbbab56b1c0e6bca597d1062cfae151f1d3ce9668b6360c7f9fcb6",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "179",
+      "provision_key": "v3:930442c9f7dd47c542fc5457a4e6292573283d7414cd9fef995494257c788c24",
+      "inputs": [
+        "onOrAfterAgreement",
+        "telephone",
+        "byAgreementDeadline",
+        "byDocumentDeadline"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "onOrAfterAgreement"
+              },
+              {
+                "var": "byAgreementDeadline"
+              },
+              {
+                "var": "byDocumentDeadline"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "onOrAfterAgreement"
+              },
+              {
+                "not": {
+                  "var": "telephone"
+                }
+              },
+              {
+                "var": "byAgreementDeadline"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "onOrAfterAgreement"
+              },
+              {
+                "var": "telephone"
+              },
+              {
+                "var": "byDocumentDeadline"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 16
+    },
+    {
+      "id": "acl_termination_duties_offence_180",
+      "rule_sha256": "cf7a820e7330087847c9baede593d26255cbe7fcd39eb9858b76855ad590c6f9",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "180",
+      "provision_key": "v3:3029da9eb9970db567f47c48f1c7eae063b6cb6b1d594b61f1599a6ea6e8d171",
+      "inputs": [
+        "supplierUnderAgreement",
+        "terminatedUnder82",
+        "qualifyingPayment",
+        "immediatelyRefunded"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "qualifyingPayment"
+          },
+          {
+            "not": {
+              "var": "immediatelyRefunded"
+            }
+          }
+        ]
+      },
+      "assignments": 16
+    }
+  ],
+  "lean_sha256": "8f36146b11ceaaf31b9cd5bcba6c5a479b9c92ca01a2354efcc8aa64f7e4d9d2",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

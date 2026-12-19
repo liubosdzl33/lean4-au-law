@@ -1,0 +1,26 @@
+{
+  "evidence_sha256": "a9f7bc0e6691f5d5d0442b33560490e9bdf00c905d4b2d8a8bdf9513cec0315a",
+  "specs_sha256": {
+    "acl_termination_duties_178.json": "0a1cbc13f7e9ad5a9106e853a37453c2e9a2e6142860a33c8510e73264a9f347",
+    "acl_termination_duties_179.json": "13d563181c9cc2c78c720b5207e0aa47f975f36dfcb525f4effdc01f7acd6e2d",
+    "acl_termination_duties_180.json": "85c50d6c9ecb8ba9696b27087e479ff96533cbf546fcff42b433fd7b855d6f7c"
+  },
+  "model_sha256": "176ac3f423065b392eed40ed122906f9ac920b08d255f77b809f3487b95aa7e4",
+  "generated_sha256": "240dd86c738c2fc8274762a2434a676bb485a3c684d30601871a0446398398a0",
+  "cases": {
+    "refund_failure": 32,
+    "event": 8,
+    "period": 16,
+    "offence": 8,
+    "payment": 8,
+    "offence_180": 16,
+    "corporate_178": 2,
+    "individual_178": 2,
+    "corporate_179": 2,
+    "individual_179": 2,
+    "corporate_180": 2,
+    "individual_180": 2
+  },
+  "assignments": 100,
+  "limits": "Selected ACL sections 178–180. Event timing, classifications and findings are supplied."
+}

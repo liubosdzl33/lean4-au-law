@@ -19423,6 +19423,234 @@ theorem acl_agreement_documents_individual_177_depends_on_bodyCorporate :
 theorem acl_agreement_documents_individual_177_rejecting_assignment :
     acl_agreement_documents_individual_177 true = false := rfl
 
+/- Reviewed on 2026-12-19. Screen for failure immediately on notification to return or refund all consideration or its value given under the agreement or related instrument.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 178 Obligations of suppliers on termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1861fb017f563ff75bc8abe9dd55aa259b79551df232a937d0cc487a2cc77c58. -/
+def acl_termination_duties_refund_failure (supplierUnderAgreement terminatedUnder82 notified considerationGiven immediateFullReturnOrRefund : Bool) : Bool :=
+  (supplierUnderAgreement && terminatedUnder82 && notified && considerationGiven && (!immediateFullReturnOrRefund))
+theorem acl_termination_duties_refund_failure_satisfying_assignment :
+    acl_termination_duties_refund_failure true true true true false = true := rfl
+theorem acl_termination_duties_refund_failure_depends_on_supplierUnderAgreement :
+    (acl_termination_duties_refund_failure false true true true false = false) ∧
+      acl_termination_duties_refund_failure true true true true false = true := by constructor <;> rfl
+theorem acl_termination_duties_refund_failure_depends_on_terminatedUnder82 :
+    (acl_termination_duties_refund_failure true false true true false = false) ∧
+      acl_termination_duties_refund_failure true true true true false = true := by constructor <;> rfl
+theorem acl_termination_duties_refund_failure_depends_on_notified :
+    (acl_termination_duties_refund_failure true true false true false = false) ∧
+      acl_termination_duties_refund_failure true true true true false = true := by constructor <;> rfl
+theorem acl_termination_duties_refund_failure_depends_on_considerationGiven :
+    (acl_termination_duties_refund_failure true true true false false = false) ∧
+      acl_termination_duties_refund_failure true true true true false = true := by constructor <;> rfl
+theorem acl_termination_duties_refund_failure_depends_on_immediateFullReturnOrRefund :
+    (acl_termination_duties_refund_failure true true true true false = true) ∧
+      acl_termination_duties_refund_failure true true true true true = false := by constructor <;> rfl
+theorem acl_termination_duties_refund_failure_rejecting_assignment :
+    acl_termination_duties_refund_failure false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 178 Obligations of suppliers on termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1861fb017f563ff75bc8abe9dd55aa259b79551df232a937d0cc487a2cc77c58. -/
+def acl_termination_duties_corporate_178 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_termination_duties_corporate_178_satisfying_assignment :
+    acl_termination_duties_corporate_178 true = true := rfl
+theorem acl_termination_duties_corporate_178_depends_on_bodyCorporate :
+    (acl_termination_duties_corporate_178 false = false) ∧
+      acl_termination_duties_corporate_178 true = true := by constructor <;> rfl
+theorem acl_termination_duties_corporate_178_rejecting_assignment :
+    acl_termination_duties_corporate_178 false = false := rfl
+
+/- Reviewed on 2026-12-19. Specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 178 Obligations of suppliers on termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1861fb017f563ff75bc8abe9dd55aa259b79551df232a937d0cc487a2cc77c58. -/
+def acl_termination_duties_individual_178 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_termination_duties_individual_178_satisfying_assignment :
+    acl_termination_duties_individual_178 false = true := rfl
+theorem acl_termination_duties_individual_178_depends_on_bodyCorporate :
+    (acl_termination_duties_individual_178 false = true) ∧
+      acl_termination_duties_individual_178 true = false := by constructor <;> rfl
+theorem acl_termination_duties_individual_178_rejecting_assignment :
+    acl_termination_duties_individual_178 true = false := rfl
+
+/- Reviewed on 2026-12-19. A single event supplies the goods or services, accepts consideration or requires consideration in connection with them.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 179 Prohibition on supplies etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186. -/
+def acl_termination_duties_event (supplied accepted required : Bool) : Bool :=
+  (supplied || accepted || required)
+theorem acl_termination_duties_event_satisfying_assignment :
+    acl_termination_duties_event false false true = true := rfl
+theorem acl_termination_duties_event_depends_on_supplied :
+    (acl_termination_duties_event false false false = false) ∧
+      acl_termination_duties_event true false false = true := by constructor <;> rfl
+theorem acl_termination_duties_event_depends_on_accepted :
+    (acl_termination_duties_event false false false = false) ∧
+      acl_termination_duties_event false true false = true := by constructor <;> rfl
+theorem acl_termination_duties_event_depends_on_required :
+    (acl_termination_duties_event false false false = false) ∧
+      acl_termination_duties_event false false true = true := by constructor <;> rfl
+theorem acl_termination_duties_event_rejecting_assignment :
+    acl_termination_duties_event false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The period starts on the agreement day. The inclusive end is the tenth business day after agreement or, for telephone negotiation, after the agreement document was given.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 179 Prohibition on supplies etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186. -/
+def acl_termination_duties_period (onOrAfterAgreement telephone byAgreementDeadline byDocumentDeadline : Bool) : Bool :=
+  (onOrAfterAgreement && (((!telephone) && byAgreementDeadline) || (telephone && byDocumentDeadline)))
+theorem acl_termination_duties_period_satisfying_assignment :
+    acl_termination_duties_period true false true false = true := rfl
+theorem acl_termination_duties_period_depends_on_onOrAfterAgreement :
+    (acl_termination_duties_period false false true false = false) ∧
+      acl_termination_duties_period true false true false = true := by constructor <;> rfl
+theorem acl_termination_duties_period_depends_on_telephone :
+    (acl_termination_duties_period true false false true = false) ∧
+      acl_termination_duties_period true true false true = true := by constructor <;> rfl
+theorem acl_termination_duties_period_depends_on_byAgreementDeadline :
+    (acl_termination_duties_period true false false false = false) ∧
+      acl_termination_duties_period true false true false = true := by constructor <;> rfl
+theorem acl_termination_duties_period_depends_on_byDocumentDeadline :
+    (acl_termination_duties_period true true false false = false) ∧
+      acl_termination_duties_period true true false true = true := by constructor <;> rfl
+theorem acl_termination_duties_period_rejecting_assignment :
+    acl_termination_duties_period false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Screen one qualifying event occurring in the applicable period. Subsection 2 applies strict liability to paragraph 1(a) only.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 179 Prohibition on supplies etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186. -/
+def acl_termination_duties_offence (supplierUnderAgreement qualifyingEvent inPeriod : Bool) : Bool :=
+  (supplierUnderAgreement && qualifyingEvent && inPeriod)
+theorem acl_termination_duties_offence_satisfying_assignment :
+    acl_termination_duties_offence true true true = true := rfl
+theorem acl_termination_duties_offence_depends_on_supplierUnderAgreement :
+    (acl_termination_duties_offence false true true = false) ∧
+      acl_termination_duties_offence true true true = true := by constructor <;> rfl
+theorem acl_termination_duties_offence_depends_on_qualifyingEvent :
+    (acl_termination_duties_offence true false true = false) ∧
+      acl_termination_duties_offence true true true = true := by constructor <;> rfl
+theorem acl_termination_duties_offence_depends_on_inPeriod :
+    (acl_termination_duties_offence true true false = false) ∧
+      acl_termination_duties_offence true true true = true := by constructor <;> rfl
+theorem acl_termination_duties_offence_rejecting_assignment :
+    acl_termination_duties_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 179 Prohibition on supplies etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186. -/
+def acl_termination_duties_corporate_179 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_termination_duties_corporate_179_satisfying_assignment :
+    acl_termination_duties_corporate_179 true = true := rfl
+theorem acl_termination_duties_corporate_179_depends_on_bodyCorporate :
+    (acl_termination_duties_corporate_179 false = false) ∧
+      acl_termination_duties_corporate_179 true = true := by constructor <;> rfl
+theorem acl_termination_duties_corporate_179_rejecting_assignment :
+    acl_termination_duties_corporate_179 false = false := rfl
+
+/- Reviewed on 2026-12-19. Specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 179 Prohibition on supplies etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 63858a6c1cd1b382d410f6d9ab4a27a697111396c9a70fb3375f321e6cd18186. -/
+def acl_termination_duties_individual_179 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_termination_duties_individual_179_satisfying_assignment :
+    acl_termination_duties_individual_179 false = true := rfl
+theorem acl_termination_duties_individual_179_depends_on_bodyCorporate :
+    (acl_termination_duties_individual_179 false = true) ∧
+      acl_termination_duties_individual_179 true = false := by constructor <;> rfl
+theorem acl_termination_duties_individual_179_rejecting_assignment :
+    acl_termination_duties_individual_179 true = false := rfl
+
+/- Reviewed on 2026-12-19. A payment made after termination by the consumer or someone acting on their behalf must purport to be under the agreement or a related contract or instrument.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 180 Repayment of payments received after termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab. -/
+def acl_termination_duties_payment (afterTermination consumerOrAgent purportsUnderAgreementOrRelated : Bool) : Bool :=
+  (afterTermination && consumerOrAgent && purportsUnderAgreementOrRelated)
+theorem acl_termination_duties_payment_satisfying_assignment :
+    acl_termination_duties_payment true true true = true := rfl
+theorem acl_termination_duties_payment_depends_on_afterTermination :
+    (acl_termination_duties_payment false true true = false) ∧
+      acl_termination_duties_payment true true true = true := by constructor <;> rfl
+theorem acl_termination_duties_payment_depends_on_consumerOrAgent :
+    (acl_termination_duties_payment true false true = false) ∧
+      acl_termination_duties_payment true true true = true := by constructor <;> rfl
+theorem acl_termination_duties_payment_depends_on_purportsUnderAgreementOrRelated :
+    (acl_termination_duties_payment true true false = false) ∧
+      acl_termination_duties_payment true true true = true := by constructor <;> rfl
+theorem acl_termination_duties_payment_rejecting_assignment :
+    acl_termination_duties_payment false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Screen failure to immediately refund a qualifying post-termination payment. Subsection 2 declares strict liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 180 Repayment of payments received after termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab. -/
+def acl_termination_duties_offence_180 (supplierUnderAgreement terminatedUnder82 qualifyingPayment immediatelyRefunded : Bool) : Bool :=
+  (supplierUnderAgreement && terminatedUnder82 && qualifyingPayment && (!immediatelyRefunded))
+theorem acl_termination_duties_offence_180_satisfying_assignment :
+    acl_termination_duties_offence_180 true true true false = true := rfl
+theorem acl_termination_duties_offence_180_depends_on_supplierUnderAgreement :
+    (acl_termination_duties_offence_180 false true true false = false) ∧
+      acl_termination_duties_offence_180 true true true false = true := by constructor <;> rfl
+theorem acl_termination_duties_offence_180_depends_on_terminatedUnder82 :
+    (acl_termination_duties_offence_180 true false true false = false) ∧
+      acl_termination_duties_offence_180 true true true false = true := by constructor <;> rfl
+theorem acl_termination_duties_offence_180_depends_on_qualifyingPayment :
+    (acl_termination_duties_offence_180 true true false false = false) ∧
+      acl_termination_duties_offence_180 true true true false = true := by constructor <;> rfl
+theorem acl_termination_duties_offence_180_depends_on_immediatelyRefunded :
+    (acl_termination_duties_offence_180 true true true false = true) ∧
+      acl_termination_duties_offence_180 true true true true = false := by constructor <;> rfl
+theorem acl_termination_duties_offence_180_rejecting_assignment :
+    acl_termination_duties_offence_180 false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 180 Repayment of payments received after termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab. -/
+def acl_termination_duties_corporate_180 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_termination_duties_corporate_180_satisfying_assignment :
+    acl_termination_duties_corporate_180 true = true := rfl
+theorem acl_termination_duties_corporate_180_depends_on_bodyCorporate :
+    (acl_termination_duties_corporate_180 false = false) ∧
+      acl_termination_duties_corporate_180 true = true := by constructor <;> rfl
+theorem acl_termination_duties_corporate_180_rejecting_assignment :
+    acl_termination_duties_corporate_180 false = false := rfl
+
+/- Reviewed on 2026-12-19. Specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 180 Repayment of payments received after termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab. -/
+def acl_termination_duties_individual_180 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_termination_duties_individual_180_satisfying_assignment :
+    acl_termination_duties_individual_180 false = true := rfl
+theorem acl_termination_duties_individual_180_depends_on_bodyCorporate :
+    (acl_termination_duties_individual_180 false = true) ∧
+      acl_termination_duties_individual_180 true = false := by constructor <;> rfl
+theorem acl_termination_duties_individual_180_rejecting_assignment :
+    acl_termination_duties_individual_180 true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -30642,5 +30870,149 @@ theorem acl_agreement_documents_individual_177_input_assignments_are_distinct : 
 theorem acl_agreement_documents_individual_177_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_agreement_documents_individual_177_truth_table_true_count : booleanTrueCount acl_agreement_documents_individual_177_truth_table = 1 := by decide
 theorem acl_agreement_documents_individual_177_truth_table_false_count : booleanFalseCount acl_agreement_documents_individual_177_truth_table = 1 := by decide
+
+def acl_termination_duties_refund_failure_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [supplierUnderAgreement, terminatedUnder82, notified, considerationGiven, immediateFullReturnOrRefund] =>
+        acl_termination_duties_refund_failure supplierUnderAgreement terminatedUnder82 notified considerationGiven immediateFullReturnOrRefund
+    | _ => false)
+theorem acl_termination_duties_refund_failure_truth_table_row_count : acl_termination_duties_refund_failure_truth_table.length = 32 := by simp [acl_termination_duties_refund_failure_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_refund_failure_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_termination_duties_refund_failure_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_termination_duties_refund_failure_truth_table_true_count : booleanTrueCount acl_termination_duties_refund_failure_truth_table = 1 := by decide
+theorem acl_termination_duties_refund_failure_truth_table_false_count : booleanFalseCount acl_termination_duties_refund_failure_truth_table = 31 := by decide
+
+def acl_termination_duties_corporate_178_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_termination_duties_corporate_178 bodyCorporate
+    | _ => false)
+theorem acl_termination_duties_corporate_178_truth_table_row_count : acl_termination_duties_corporate_178_truth_table.length = 2 := by simp [acl_termination_duties_corporate_178_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_corporate_178_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_termination_duties_corporate_178_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_termination_duties_corporate_178_truth_table_true_count : booleanTrueCount acl_termination_duties_corporate_178_truth_table = 1 := by decide
+theorem acl_termination_duties_corporate_178_truth_table_false_count : booleanFalseCount acl_termination_duties_corporate_178_truth_table = 1 := by decide
+
+def acl_termination_duties_individual_178_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_termination_duties_individual_178 bodyCorporate
+    | _ => false)
+theorem acl_termination_duties_individual_178_truth_table_row_count : acl_termination_duties_individual_178_truth_table.length = 2 := by simp [acl_termination_duties_individual_178_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_individual_178_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_termination_duties_individual_178_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_termination_duties_individual_178_truth_table_true_count : booleanTrueCount acl_termination_duties_individual_178_truth_table = 1 := by decide
+theorem acl_termination_duties_individual_178_truth_table_false_count : booleanFalseCount acl_termination_duties_individual_178_truth_table = 1 := by decide
+
+def acl_termination_duties_event_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplied, accepted, required] =>
+        acl_termination_duties_event supplied accepted required
+    | _ => false)
+theorem acl_termination_duties_event_truth_table_row_count : acl_termination_duties_event_truth_table.length = 8 := by simp [acl_termination_duties_event_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_event_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_termination_duties_event_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_termination_duties_event_truth_table_true_count : booleanTrueCount acl_termination_duties_event_truth_table = 7 := by decide
+theorem acl_termination_duties_event_truth_table_false_count : booleanFalseCount acl_termination_duties_event_truth_table = 1 := by decide
+
+def acl_termination_duties_period_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [onOrAfterAgreement, telephone, byAgreementDeadline, byDocumentDeadline] =>
+        acl_termination_duties_period onOrAfterAgreement telephone byAgreementDeadline byDocumentDeadline
+    | _ => false)
+theorem acl_termination_duties_period_truth_table_row_count : acl_termination_duties_period_truth_table.length = 16 := by simp [acl_termination_duties_period_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_period_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_termination_duties_period_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_termination_duties_period_truth_table_true_count : booleanTrueCount acl_termination_duties_period_truth_table = 4 := by decide
+theorem acl_termination_duties_period_truth_table_false_count : booleanFalseCount acl_termination_duties_period_truth_table = 12 := by decide
+
+def acl_termination_duties_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierUnderAgreement, qualifyingEvent, inPeriod] =>
+        acl_termination_duties_offence supplierUnderAgreement qualifyingEvent inPeriod
+    | _ => false)
+theorem acl_termination_duties_offence_truth_table_row_count : acl_termination_duties_offence_truth_table.length = 8 := by simp [acl_termination_duties_offence_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_termination_duties_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_termination_duties_offence_truth_table_true_count : booleanTrueCount acl_termination_duties_offence_truth_table = 1 := by decide
+theorem acl_termination_duties_offence_truth_table_false_count : booleanFalseCount acl_termination_duties_offence_truth_table = 7 := by decide
+
+def acl_termination_duties_corporate_179_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_termination_duties_corporate_179 bodyCorporate
+    | _ => false)
+theorem acl_termination_duties_corporate_179_truth_table_row_count : acl_termination_duties_corporate_179_truth_table.length = 2 := by simp [acl_termination_duties_corporate_179_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_corporate_179_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_termination_duties_corporate_179_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_termination_duties_corporate_179_truth_table_true_count : booleanTrueCount acl_termination_duties_corporate_179_truth_table = 1 := by decide
+theorem acl_termination_duties_corporate_179_truth_table_false_count : booleanFalseCount acl_termination_duties_corporate_179_truth_table = 1 := by decide
+
+def acl_termination_duties_individual_179_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_termination_duties_individual_179 bodyCorporate
+    | _ => false)
+theorem acl_termination_duties_individual_179_truth_table_row_count : acl_termination_duties_individual_179_truth_table.length = 2 := by simp [acl_termination_duties_individual_179_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_individual_179_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_termination_duties_individual_179_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_termination_duties_individual_179_truth_table_true_count : booleanTrueCount acl_termination_duties_individual_179_truth_table = 1 := by decide
+theorem acl_termination_duties_individual_179_truth_table_false_count : booleanFalseCount acl_termination_duties_individual_179_truth_table = 1 := by decide
+
+def acl_termination_duties_payment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [afterTermination, consumerOrAgent, purportsUnderAgreementOrRelated] =>
+        acl_termination_duties_payment afterTermination consumerOrAgent purportsUnderAgreementOrRelated
+    | _ => false)
+theorem acl_termination_duties_payment_truth_table_row_count : acl_termination_duties_payment_truth_table.length = 8 := by simp [acl_termination_duties_payment_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_payment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_termination_duties_payment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_termination_duties_payment_truth_table_true_count : booleanTrueCount acl_termination_duties_payment_truth_table = 1 := by decide
+theorem acl_termination_duties_payment_truth_table_false_count : booleanFalseCount acl_termination_duties_payment_truth_table = 7 := by decide
+
+def acl_termination_duties_offence_180_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supplierUnderAgreement, terminatedUnder82, qualifyingPayment, immediatelyRefunded] =>
+        acl_termination_duties_offence_180 supplierUnderAgreement terminatedUnder82 qualifyingPayment immediatelyRefunded
+    | _ => false)
+theorem acl_termination_duties_offence_180_truth_table_row_count : acl_termination_duties_offence_180_truth_table.length = 16 := by simp [acl_termination_duties_offence_180_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_offence_180_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_termination_duties_offence_180_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_termination_duties_offence_180_truth_table_true_count : booleanTrueCount acl_termination_duties_offence_180_truth_table = 1 := by decide
+theorem acl_termination_duties_offence_180_truth_table_false_count : booleanFalseCount acl_termination_duties_offence_180_truth_table = 15 := by decide
+
+def acl_termination_duties_corporate_180_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_termination_duties_corporate_180 bodyCorporate
+    | _ => false)
+theorem acl_termination_duties_corporate_180_truth_table_row_count : acl_termination_duties_corporate_180_truth_table.length = 2 := by simp [acl_termination_duties_corporate_180_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_corporate_180_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_termination_duties_corporate_180_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_termination_duties_corporate_180_truth_table_true_count : booleanTrueCount acl_termination_duties_corporate_180_truth_table = 1 := by decide
+theorem acl_termination_duties_corporate_180_truth_table_false_count : booleanFalseCount acl_termination_duties_corporate_180_truth_table = 1 := by decide
+
+def acl_termination_duties_individual_180_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_termination_duties_individual_180 bodyCorporate
+    | _ => false)
+theorem acl_termination_duties_individual_180_truth_table_row_count : acl_termination_duties_individual_180_truth_table.length = 2 := by simp [acl_termination_duties_individual_180_truth_table, booleanAssignments_length]
+theorem acl_termination_duties_individual_180_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_termination_duties_individual_180_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_termination_duties_individual_180_truth_table_true_count : booleanTrueCount acl_termination_duties_individual_180_truth_table = 1 := by decide
+theorem acl_termination_duties_individual_180_truth_table_false_count : booleanFalseCount acl_termination_duties_individual_180_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

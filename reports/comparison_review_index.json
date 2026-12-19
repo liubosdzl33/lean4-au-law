@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 191,
-    "counted_rows": 1411,
-    "assignments": 31695,
-    "disagreements": 9711,
-    "reports_with_disagreements": 150,
+    "reports": 192,
+    "counted_rows": 1415,
+    "assignments": 31759,
+    "disagreements": 9720,
+    "reports_with_disagreements": 151,
     "uncounted_rows": 260,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -429,6 +429,30 @@
           "label": "159_2",
           "assignments": 128,
           "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "acl_termination_duties_comparisons.json",
+      "sha256": "cf926318c9e7c1e92936381c53d6d868d0cfdf39f13ced26232992501d252ba2",
+      "counted_rows": 4,
+      "assignments": 64,
+      "disagreements": 9,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "179_1a",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 3,
+          "label": "179_1b",
+          "assignments": 16,
+          "disagreements": 3
         }
       ],
       "container": "list"

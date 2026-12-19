@@ -786,3 +786,5 @@ import LeanAuLaw.Commonwealth.ConsumerPricingPractices
 import LeanAuLaw.Commonwealth.ConsumerTransactionOffences
 import LeanAuLaw.Commonwealth.ConsumerAgreementOffences
 import LeanAuLaw.Commonwealth.ConsumerAgreementDocuments
+
+import LeanAuLaw.Commonwealth.ConsumerTerminationDuties

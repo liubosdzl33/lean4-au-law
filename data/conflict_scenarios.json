@@ -59002,6 +59002,332 @@
       },
       "expect": "disjoint",
       "interpretation": "Corporate and non-corporate penalties are separate branches."
+    },
+    {
+      "id": "acl-termination-duties-refund",
+      "variables": [
+        "supplierUnderAgreement",
+        "terminatedUnder82",
+        "notified",
+        "considerationGiven",
+        "immediateFullReturnOrRefund"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_termination_duties_refund_failure",
+          "inputs": {
+            "supplierUnderAgreement": {
+              "var": "supplierUnderAgreement"
+            },
+            "terminatedUnder82": {
+              "var": "terminatedUnder82"
+            },
+            "notified": {
+              "var": "notified"
+            },
+            "considerationGiven": {
+              "var": "considerationGiven"
+            },
+            "immediateFullReturnOrRefund": {
+              "var": "immediateFullReturnOrRefund"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "immediateFullReturnOrRefund"
+      },
+      "expect": "disjoint",
+      "interpretation": "An immediate full return or refund excludes the section 178 failure screen."
+    },
+    {
+      "id": "acl-termination-duties-telephone-period",
+      "variables": [
+        "onOrAfterAgreement",
+        "telephone",
+        "byAgreementDeadline",
+        "byDocumentDeadline"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_termination_duties_period",
+              "inputs": {
+                "onOrAfterAgreement": {
+                  "var": "onOrAfterAgreement"
+                },
+                "telephone": {
+                  "var": "telephone"
+                },
+                "byAgreementDeadline": {
+                  "var": "byAgreementDeadline"
+                },
+                "byDocumentDeadline": {
+                  "var": "byDocumentDeadline"
+                }
+              }
+            }
+          },
+          {
+            "var": "telephone"
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "byDocumentDeadline"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The telephone branch uses the document deadline."
+    },
+    {
+      "id": "acl-termination-duties-other-period",
+      "variables": [
+        "onOrAfterAgreement",
+        "telephone",
+        "byAgreementDeadline",
+        "byDocumentDeadline"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_termination_duties_period",
+              "inputs": {
+                "onOrAfterAgreement": {
+                  "var": "onOrAfterAgreement"
+                },
+                "telephone": {
+                  "var": "telephone"
+                },
+                "byAgreementDeadline": {
+                  "var": "byAgreementDeadline"
+                },
+                "byDocumentDeadline": {
+                  "var": "byDocumentDeadline"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "var": "telephone"
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "byAgreementDeadline"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The non-telephone branch uses the agreement deadline."
+    },
+    {
+      "id": "acl-termination-duties-supply",
+      "variables": [
+        "supplierUnderAgreement",
+        "qualifyingEvent",
+        "inPeriod"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_termination_duties_offence",
+          "inputs": {
+            "supplierUnderAgreement": {
+              "var": "supplierUnderAgreement"
+            },
+            "qualifyingEvent": {
+              "var": "qualifyingEvent"
+            },
+            "inPeriod": {
+              "var": "inPeriod"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "qualifyingEvent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 179 screen requires a qualifying event."
+    },
+    {
+      "id": "acl-termination-duties-repayment",
+      "variables": [
+        "supplierUnderAgreement",
+        "terminatedUnder82",
+        "qualifyingPayment",
+        "immediatelyRefunded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_termination_duties_offence_180",
+          "inputs": {
+            "supplierUnderAgreement": {
+              "var": "supplierUnderAgreement"
+            },
+            "terminatedUnder82": {
+              "var": "terminatedUnder82"
+            },
+            "qualifyingPayment": {
+              "var": "qualifyingPayment"
+            },
+            "immediatelyRefunded": {
+              "var": "immediatelyRefunded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "immediatelyRefunded"
+      },
+      "expect": "disjoint",
+      "interpretation": "An immediate refund excludes the section 180 repayment failure screen."
+    },
+    {
+      "id": "acl-termination-duties-distinct-duties",
+      "variables": [
+        "supplierUnderAgreement",
+        "terminatedUnder82",
+        "notified",
+        "considerationGiven",
+        "immediateFullReturnOrRefund",
+        "qualifyingPayment",
+        "immediatelyRefunded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_termination_duties_refund_failure",
+          "inputs": {
+            "supplierUnderAgreement": {
+              "var": "supplierUnderAgreement"
+            },
+            "terminatedUnder82": {
+              "var": "terminatedUnder82"
+            },
+            "notified": {
+              "var": "notified"
+            },
+            "considerationGiven": {
+              "var": "considerationGiven"
+            },
+            "immediateFullReturnOrRefund": {
+              "var": "immediateFullReturnOrRefund"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_termination_duties_offence_180",
+          "inputs": {
+            "supplierUnderAgreement": {
+              "var": "supplierUnderAgreement"
+            },
+            "terminatedUnder82": {
+              "var": "terminatedUnder82"
+            },
+            "qualifyingPayment": {
+              "var": "qualifyingPayment"
+            },
+            "immediatelyRefunded": {
+              "var": "immediatelyRefunded"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Failure to return consideration and failure to refund a later payment can coexist. These are distinct duties and the overlap alone is not a contradiction."
+    },
+    {
+      "id": "acl-termination-duties-penalty-178",
+      "variables": [
+        "bodyCorporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_termination_duties_corporate_178",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_termination_duties_individual_178",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-termination-duties-penalty-179",
+      "variables": [
+        "bodyCorporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_termination_duties_corporate_179",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_termination_duties_individual_179",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-termination-duties-penalty-180",
+      "variables": [
+        "bodyCorporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_termination_duties_corporate_180",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_termination_duties_individual_180",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive."
     }
   ]
 }

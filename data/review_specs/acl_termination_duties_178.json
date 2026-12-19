@@ -1,0 +1,105 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "178",
+  "provision_key": "v3:1107c48f14454bfbf6299652beedd8ef6d12429e548aa80d45dac3c7777d27e7",
+  "provision_sha256": "1861fb017f563ff75bc8abe9dd55aa259b79551df232a937d0cc487a2cc77c58",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "178": {
+      "start": 0,
+      "end": 620,
+      "sha256": "1861fb017f563ff75bc8abe9dd55aa259b79551df232a937d0cc487a2cc77c58"
+    },
+    "178(1)": {
+      "start": 44,
+      "end": 566,
+      "sha256": "967822c5e8925867ffecd1ddb18787eec35cadf0a7337c89b7b1429ecd08500d"
+    },
+    "178(1)(a)": {
+      "start": 124,
+      "end": 190,
+      "sha256": "a648f342a7e28746bf2f9945f8eca5125f48876faf4b83bf5c603d692902f847"
+    },
+    "178(1)(b)": {
+      "start": 191,
+      "end": 456,
+      "sha256": "967953acaf017b8ad82daa6792e229f65fc4c4a3022af0daf72c7a60019a4544"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_termination_duties_refund_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "terminatedUnder82",
+        "notified",
+        "considerationGiven",
+        "immediateFullReturnOrRefund"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "notified"
+          },
+          {
+            "var": "considerationGiven"
+          },
+          {
+            "not": {
+              "var": "immediateFullReturnOrRefund"
+            }
+          }
+        ]
+      },
+      "review_note": "Screen for failure immediately on notification to return or refund all consideration or its value given under the agreement or related instrument.",
+      "passage_ids": [
+        "178(1)",
+        "178(1)(a)",
+        "178(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_termination_duties_corporate_178",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "Specified corporate penalty is $50,000.",
+      "passage_ids": [
+        "178(1)"
+      ]
+    },
+    {
+      "id": "acl_termination_duties_individual_178",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "Specified non-corporate penalty is $10,000.",
+      "passage_ids": [
+        "178(1)"
+      ]
+    }
+  ]
+}

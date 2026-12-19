@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "478818f63613d7a25774d6c2e51466ba4705df2f7145ae77b1d6dd271f9d1ad7",
+  "scenarios_sha256": "4b8b3b05b185ccad3793b28346768834c88e80fa48481f0748ae3f7fd39cafd6",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -35932,6 +35932,211 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "177",
           "sha256": "aedb9d5067a723bd30f5b3c96e8c3ee07007c07ec45bc4c3a69ca1d1836fffaa"
+        }
+      ]
+    },
+    {
+      "id": "acl-termination-duties-refund",
+      "interpretation": "An immediate full return or refund excludes the section 178 failure screen.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_termination_duties_refund_failure",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "178",
+          "sha256": "cfee5126f75a35fab56855e2c2703a835a21e5a0e370ce85ca8c861b26b76919"
+        }
+      ]
+    },
+    {
+      "id": "acl-termination-duties-telephone-period",
+      "interpretation": "The telephone branch uses the document deadline.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_termination_duties_period",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "179",
+          "sha256": "5fed18ada2dbbab56b1c0e6bca597d1062cfae151f1d3ce9668b6360c7f9fcb6"
+        }
+      ]
+    },
+    {
+      "id": "acl-termination-duties-other-period",
+      "interpretation": "The non-telephone branch uses the agreement deadline.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_termination_duties_period",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "179",
+          "sha256": "5fed18ada2dbbab56b1c0e6bca597d1062cfae151f1d3ce9668b6360c7f9fcb6"
+        }
+      ]
+    },
+    {
+      "id": "acl-termination-duties-supply",
+      "interpretation": "The section 179 screen requires a qualifying event.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_termination_duties_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "179",
+          "sha256": "4885262d6ea2a33451a0f30ea4bca7154df038b4d6b1a6117f9460430551ac12"
+        }
+      ]
+    },
+    {
+      "id": "acl-termination-duties-repayment",
+      "interpretation": "An immediate refund excludes the section 180 repayment failure screen.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_termination_duties_offence_180",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "180",
+          "sha256": "cf7a820e7330087847c9baede593d26255cbe7fcd39eb9858b76855ad590c6f9"
+        }
+      ]
+    },
+    {
+      "id": "acl-termination-duties-distinct-duties",
+      "interpretation": "Failure to return consideration and failure to refund a later payment can coexist. These are distinct duties and the overlap alone is not a contradiction.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 4,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "supplierUnderAgreement": true,
+          "terminatedUnder82": true,
+          "notified": true,
+          "considerationGiven": true,
+          "immediateFullReturnOrRefund": false,
+          "qualifyingPayment": true,
+          "immediatelyRefunded": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_termination_duties_offence_180",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "180",
+          "sha256": "cf7a820e7330087847c9baede593d26255cbe7fcd39eb9858b76855ad590c6f9"
+        },
+        {
+          "id": "acl_termination_duties_refund_failure",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "178",
+          "sha256": "cfee5126f75a35fab56855e2c2703a835a21e5a0e370ce85ca8c861b26b76919"
+        }
+      ]
+    },
+    {
+      "id": "acl-termination-duties-penalty-178",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_termination_duties_corporate_178",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "178",
+          "sha256": "067bf5889ad4eda10de6a528edad142ed2a76b09204ce2f468e50d7557d1f94e"
+        },
+        {
+          "id": "acl_termination_duties_individual_178",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "178",
+          "sha256": "17a9f6b7b6a673a7aaf54360cea2a15af5068b92168292dfbf9bcf44808c1662"
+        }
+      ]
+    },
+    {
+      "id": "acl-termination-duties-penalty-179",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_termination_duties_corporate_179",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "179",
+          "sha256": "2c25cf7fceff8b8e30808ff2dd3df8858188299ee533b5495c736ca4a1205d2d"
+        },
+        {
+          "id": "acl_termination_duties_individual_179",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "179",
+          "sha256": "abff0022ac6a1b835fcface2854177a219aa2a8596ae6be7d73648d1c822892e"
+        }
+      ]
+    },
+    {
+      "id": "acl-termination-duties-penalty-180",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_termination_duties_corporate_180",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "180",
+          "sha256": "f8092056fa3e71eedf10ba70882b212d455e2b57e53cb47dffcb86e9da6d2802"
+        },
+        {
+          "id": "acl_termination_duties_individual_180",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "180",
+          "sha256": "37bc0b508f5b50816c1b12579230e1a12125eb03d5c9ab845d3687f85525bb76"
         }
       ]
     }

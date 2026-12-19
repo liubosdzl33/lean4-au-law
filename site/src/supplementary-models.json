@@ -510,5 +510,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerEntriesAndPricing.lean",
     "label": "Consumer entries and pricing",
     "short_label": "Pricing"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_termination_duties_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerTerminationDuties.lean",
+    "label": "Consumer termination duties",
+    "short_label": "Termination duties"
   }
 ]

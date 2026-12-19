@@ -450,3 +450,27 @@ completed work from the rate calculation. Failed drafts, source review and
 formalisation require additional time. This is not a national completion date.
 Run `python3 tools/estimate_segment_campaign.py` for a fresh observation.
 Removed versions or changed segment plans require a compatible baseline.
+
+## 20 December first-pass snapshot
+
+The [10:11 AEDT snapshot](../reports/segment_campaign_snapshot_20261220_1011_aedt.json)
+records 51 pinned Commonwealth source versions and 46,152 expected segments.
+There are 40,699 unreviewed drafts, 3,902 failed segments and 1,551 pending
+segments. The [comparison](../reports/completion_estimate_20261220_1011_aedt.json)
+uses the compatible 19 December baseline and measures approximately 206 net
+first-pass segments per hour over 10.55 hours. At that rate, pending work
+would take about 7.5 hours from the snapshot time.
+
+The projection excludes failed-segment retries, legal review and promotion.
+The separate schedule campaigns are not included in these counts. The queue
+covers pinned Commonwealth sources and does not establish a national
+completion date. Models and worker availability can change the observed rate.
+
+Reproduce the saved comparison with
+
+```sh
+python3 -m tools.summarize_completion_estimate \
+  --baseline reports/segment_campaign_estimate_20261219_233722_aedt.json \
+  --current reports/segment_campaign_snapshot_20261220_1011_aedt.json \
+  --output reports/completion_estimate_20261220_1011_aedt.json --check
+```

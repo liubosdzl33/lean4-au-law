@@ -1,0 +1,57 @@
+{
+  "baseline_sha256": "4bad9b61d1aafa608d5e640c31f99a738540a5ffc2d0a31bc964e53740719319",
+  "current_sha256": "e6c8629911b3d6a4ead51f8369be53b9500d23e2a70169add3bc3965f7a0267e",
+  "scope": "Pinned Commonwealth segment campaign only, not all Australian law.",
+  "observed_at_utc": "2026-12-19T23:11:00.652814+00:00",
+  "baseline_utc": "2026-12-19T12:37:57.136134+00:00",
+  "sources": 51,
+  "expected_segments": 46152,
+  "unreviewed": 40699,
+  "failed": 3902,
+  "pending": 1551,
+  "observed_hours": 10.550976855555556,
+  "baseline_cohort_sources": 45,
+  "added_sources": [
+    {
+      "source": "aged-care-act-2024",
+      "version": "C2026C00490"
+    },
+    {
+      "source": "bankruptcy-act-1966",
+      "version": "C2026C00215"
+    },
+    {
+      "source": "disability-discrimination-act-1992",
+      "version": "C2026C00456"
+    },
+    {
+      "source": "marriage-act-1961",
+      "version": "C2026C00129"
+    },
+    {
+      "source": "social-security-administration-act-1999",
+      "version": "C2026C00442"
+    },
+    {
+      "source": "superannuation-guarantee-administration-act-1992",
+      "version": "C2026C00272"
+    }
+  ],
+  "net_new_successes": 2308,
+  "net_new_failures": -134,
+  "net_reused_first_pass": 2754,
+  "segments_per_hour": 206.04727218743665,
+  "first_pass_hours_remaining": 7.52739885141061,
+  "first_pass_finish_utc": "2026-12-20T06:42:39.288679+00:00",
+  "full_formalisation_eta": null,
+  "limits": [
+    "Projection assumes the observed net rate continues with uninterrupted service.",
+    "Failed segments, retries, legal review and formalization are not included in the finish estimate.",
+    "The queue is not an inventory of all Australian law. Counts are source segments, not verified rules.",
+    "Rates use only source versions present in the baseline with unchanged workers. Added and excluded sources contribute to remaining work.",
+    "Retries can change net success and failure counts; rates are approximate.",
+    "No measured national semantic review or formalisation rate is available.",
+    "A first-pass finish includes failed attempts and unreviewed drafts.",
+    "Additional GPU throughput is excluded until measured on representative work."
+  ]
+}

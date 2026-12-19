@@ -204,8 +204,12 @@ def validate_candidate(candidate: dict, focus_text: str) -> tuple[dict, dict]:
             if not isinstance(literal, dict) or set(literal) != {"input", "value"}:
                 raise ValueError("invalid literal")
             var, value = literal["input"], literal["value"]
-            if var not in inputs or var in seen or type(value) is not bool:
-                raise ValueError("unknown or repeated input, or non-Boolean literal")
+            if not isinstance(var, str) or var not in inputs:
+                raise ValueError("literal input must be one of the declared inputs")
+            if var in seen:
+                raise ValueError("a conjunction cannot repeat an input")
+            if type(value) is not bool:
+                raise ValueError("literal value must be a JSON Boolean")
             seen.add(var)
             node = {"var": var}
             literals.append(node if value else {"not": node})

@@ -127,6 +127,7 @@ def draft_segment(source: dict, provision: dict, segment: dict, model: str,
     excerpt = provision["text"][segment["start"]:segment["end"]]
     attempts = []
     feedback = ""
+    previous_candidate = None
     if backend in ("strata", "splash"):
         from tools.strata_api import acquire_lock
         lock = acquire_lock(api_base)
@@ -138,6 +139,7 @@ def draft_segment(source: dict, provision: dict, segment: dict, model: str,
                 candidate, usage = request_candidate(
                     model, source, provision, "", excerpt, task, feedback,
                     context_label=f"characters {segment['start']}–{segment['end']}",
+                    previous_candidate=previous_candidate if refine else None,
                     backend=backend, refine=refine, constrain_evidence=constrain_evidence,
                     strict_identifiers=strict_identifiers,
                     **({"api_base": api_base} if api_base else {}))
@@ -154,6 +156,7 @@ def draft_segment(source: dict, provision: dict, segment: dict, model: str,
                     raise ValueError(f"Lean check failed: {lean_result['output']}")
             except (ValueError, TypeError, KeyError, subprocess.TimeoutExpired) as exc:
                 feedback = str(exc)
+                previous_candidate = candidate
                 attempts.append({"usage": usage, "error": feedback})
                 continue
             attempts.append({"usage": usage})

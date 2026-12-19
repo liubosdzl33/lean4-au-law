@@ -28,7 +28,7 @@ explains local development and deployment.
 | Explore state and territory source structure | [State corpus guide](docs/STATE_STRUCTURAL_CORPUS.md) |
 | Explore South Australian source structure | [South Australian corpus guide](docs/SA_STRUCTURAL_CORPUS.md) |
 | Explore source structure and citation checks | [Structural corpus guide](docs/STRUCTURAL_CORPUS.md) |
-| See what is covered | [Coverage gap](docs/FORMALIZATION_GAP.md) and [source audit](reports/reviewed_source_audit.json) |
+| See what is covered | [National index](reports/national_index_coverage.md), [coverage gap](docs/FORMALIZATION_GAP.md) and [source audit](reports/reviewed_source_audit.json) |
 | Track changes between compilations | [Corporations Act version review](docs/SOURCE_VERSION_DRIFT.md) |
 | Read the conflict findings | [Logic conflict report](reports/logic_conflict_report.md) and [checks](docs/CONFLICT_CHECKS.md) |
 | Run or extend the project | [Quick start](#quick-start) and [contributing guide](CONTRIBUTING.md) |

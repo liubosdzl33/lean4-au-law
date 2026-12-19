@@ -1,0 +1,8 @@
+{
+  "source_key": "vic-interpretation-of-legislation-act-1984",
+  "version_id": "134",
+  "source_sha256": "c21cc4563c4fde7ce04a7cc94bad6e92627186042e7858df2a253c8ef5a02d7a",
+  "model_path": "LeanAuLaw/Victoria/InterpretationPowers.lean",
+  "evidence_path": "data/vic_powers_boundaries.json",
+  "evidence_sha256": "a59db3bea8958fdc50dcc3ed99ad429b53d068f37b1cebceea6bcf1368a4f48e"
+}

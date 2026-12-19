@@ -1,0 +1,179 @@
+{
+  "drafts_sha256": "3a7ea593df77b8a27c522129337ec666154069f27b98f28b5bf59b32549f3745",
+  "model_sha256": "aff672dfc558dd4ef106a0706f5fa3d20f05d0687d5f77189cb769f9c926b5a1",
+  "pins_sha256": "a59db3bea8958fdc50dcc3ed99ad429b53d068f37b1cebceea6bcf1368a4f48e",
+  "comparisons": [
+    {
+      "section": "40",
+      "status": "compared",
+      "assignments": 16,
+      "disagreements": 4,
+      "witnesses": [
+        {
+          "inputs": {
+            "conferred": false,
+            "occasion": false,
+            "office_power": true,
+            "holder": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "inputs": {
+            "conferred": false,
+            "occasion": true,
+            "office_power": true,
+            "holder": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "inputs": {
+            "conferred": true,
+            "occasion": false,
+            "office_power": true,
+            "holder": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "inputs": {
+            "conferred": true,
+            "occasion": true,
+            "office_power": true,
+            "holder": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "42",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "subjective": false,
+            "delegated": true,
+            "contrary": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "42C",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 4,
+      "witnesses": [
+        {
+          "inputs": {
+            "appointment_or_act": false,
+            "appointment_defect": false,
+            "sole_ground": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "inputs": {
+            "appointment_or_act": true,
+            "appointment_defect": false,
+            "sole_ground": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "inputs": {
+            "appointment_or_act": true,
+            "appointment_defect": false,
+            "sole_ground": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "inputs": {
+            "appointment_or_act": true,
+            "appointment_defect": true,
+            "sole_ground": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "44",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "saturday": false,
+            "sunday": false,
+            "public_in_place": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "saturday": false,
+            "sunday": true,
+            "public_in_place": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "saturday": false,
+            "sunday": true,
+            "public_in_place": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "saturday": true,
+            "sunday": false,
+            "public_in_place": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "saturday": true,
+            "sunday": false,
+            "public_in_place": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "saturday": true,
+            "sunday": true,
+            "public_in_place": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ],
+  "limits": "Selected Boolean screens only. Drafts remain unreviewed."
+}

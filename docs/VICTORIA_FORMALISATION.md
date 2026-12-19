@@ -13,6 +13,10 @@ before reproducing source text.
 
 ## Models
 
+The [interpretation powers model](VIC_INTERPRETATION_POWERS.md) extends the
+Victorian interpretation work to selected appointments, delegations and time
+rules. Its checks and local drafting evidence are recorded separately.
+
 The [interpretation model](../LeanAuLaw/Victoria/InterpretationOfLegislationAct1984.lean)
 covers selected rules in sections 6–8, 10A, 11, 12, 35, 36 and 45.
 It includes supplied commencement days, expiry boundaries, interpretation

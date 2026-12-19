@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 201,
+    "reports": 202,
     "counted_rows": 1448,
     "assignments": 32077,
     "disagreements": 9736,
     "reports_with_disagreements": 156,
-    "uncounted_rows": 263,
+    "uncounted_rows": 267,
     "unbound_rows": 29,
     "unsupported_containers": 0
   },
@@ -5810,6 +5810,17 @@
           "disagreements": 7
         }
       ],
+      "container": "list"
+    },
+    {
+      "file": "vic_powers_comparisons.json",
+      "sha256": "864f129f9b8e66e465d3448a8850459fa52c5de1495ac66f52a21aa9fe3004af",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 4,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
       "container": "list"
     },
     {

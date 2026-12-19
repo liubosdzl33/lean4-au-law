@@ -1,0 +1,462 @@
+{
+  "config": {
+    "source_key": "vic-interpretation-of-legislation-act-1984",
+    "version_id": "134",
+    "source_sha256": "c21cc4563c4fde7ce04a7cc94bad6e92627186042e7858df2a253c8ef5a02d7a",
+    "model": "qwen3:8b",
+    "jobs": {
+      "40": {
+        "task": "Screen exercise of a power, including the office-holder condition.",
+        "inputs": [
+          "conferred",
+          "occasion",
+          "office_power",
+          "holder"
+        ]
+      },
+      "42": {
+        "task": "Screen use of the delegate's own opinion or state of mind.",
+        "inputs": [
+          "subjective",
+          "delegated",
+          "contrary"
+        ]
+      },
+      "42C": {
+        "task": "Screen protection against invalidity solely for an appointment defect.",
+        "inputs": [
+          "appointment_or_act",
+          "appointment_defect",
+          "sole_ground"
+        ]
+      },
+      "44": {
+        "task": "Screen whether a day is a holiday under subsection 44(4).",
+        "inputs": [
+          "saturday",
+          "sunday",
+          "public_in_place"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "40": {
+      "binding": {
+        "section": "40",
+        "text_sha256": "a0ee9edb72f250d08c7330d6c8c23d480e21377c843b6f1812e98a3134576d2b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1783.68,
+            "prompt_sha256": "bb9f409546501ec9d8426ceba67c22dcf2c4dafe4e17e1fc77e92d962943c60f",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 518,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 137526895,
+            "input_vocabulary": [
+              "conferred",
+              "occasion",
+              "office_power",
+              "holder"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_exercise",
+        "meaning": "true means the power is exercised in accordance with the conditions of the office-holder's role",
+        "inputs": [
+          "conferred",
+          "occasion",
+          "office_power",
+          "holder"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "conferred",
+              "value": true
+            },
+            {
+              "input": "occasion",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "office_power",
+              "value": true
+            },
+            {
+              "input": "holder",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "the text does not model the legal intent behind the exercise of power",
+          "does not model the specific duties or responsibilities of the office-holder"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "conferred"
+              },
+              {
+                "var": "occasion"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "office_power"
+              },
+              {
+                "var": "holder"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 326,
+        "end": 500,
+        "sha256": "ca9669c9c62af334b34901f8a9dec2c1a52cd18f61384bcdb40d238c0fb4b2ed",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_exercise (arg_conferred arg_occasion arg_office_power arg_holder : Bool) : Bool :=\n  ((arg_conferred && arg_occasion) || (arg_office_power && arg_holder))\ntheorem candidate_screen_exercise_has_true_case : candidate_screen_exercise false false true true = true := by decide\ntheorem candidate_screen_exercise_has_false_case : candidate_screen_exercise false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "42": {
+      "binding": {
+        "section": "42",
+        "text_sha256": "8707334d1f1a2f3957d9b496c2801b86128ea88dd0a156304b72a6d41c7523bd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2501.57,
+            "prompt_sha256": "a37899208310c5c0d3b8fe2cd2a2c1f9437a25968250c2d85e3019885297d4d8",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 550,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 140278630,
+            "input_vocabulary": [
+              "subjective",
+              "delegated",
+              "contrary"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_delegate_opinion",
+        "meaning": "true means the delegate may use their own opinion, belief, or state of mind in the exercise of delegated powers",
+        "inputs": [
+          "delegated",
+          "contrary",
+          "subjective"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "delegated",
+              "value": true
+            },
+            {
+              "input": "contrary",
+              "value": false
+            },
+            {
+              "input": "subjective",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "delegated",
+              "value": true
+            },
+            {
+              "input": "contrary",
+              "value": true
+            },
+            {
+              "input": "subjective",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "Does not model the legal context of the Act or subordinate instrument",
+          "Does not model the specific matter in question",
+          "Does not model the requirement for the delegate's opinion to be 'as the case requires'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "delegated"
+              },
+              {
+                "not": {
+                  "var": "contrary"
+                }
+              },
+              {
+                "var": "subjective"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "delegated"
+              },
+              {
+                "var": "contrary"
+              },
+              {
+                "not": {
+                  "var": "subjective"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 507,
+        "end": 678,
+        "sha256": "f37b926dc63053dded8a3ce5b9e5a0851d74e73610a1c95de47e07b488223e5f",
+        "truth_table_rows": 8,
+        "true_rows": 2,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_delegate_opinion (arg_delegated arg_contrary arg_subjective : Bool) : Bool :=\n  ((arg_delegated && (!arg_contrary) && arg_subjective) || (arg_delegated && arg_contrary && (!arg_subjective)))\ntheorem candidate_screen_delegate_opinion_has_true_case : candidate_screen_delegate_opinion true false true = true := by decide\ntheorem candidate_screen_delegate_opinion_has_false_case : candidate_screen_delegate_opinion false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "42C": {
+      "binding": {
+        "section": "42C",
+        "text_sha256": "92395cd430a151cd38482538527735384124e3617cefe27fa7495f99cd4cff10"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1833.95,
+            "prompt_sha256": "741cda7a2c2afef5f5eee4ef505694cd58302eaba84de29326a7357d7f4768b3",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 519,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 139185954,
+            "input_vocabulary": [
+              "appointment_or_act",
+              "appointment_defect",
+              "sole_ground"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_protection_invalidity_appointment_defect",
+        "meaning": "true means the appointment is not invalid solely due to a defect in the appointment process",
+        "inputs": [
+          "appointment_defect",
+          "appointment_or_act",
+          "sole_ground"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "appointment_defect",
+              "value": false
+            },
+            {
+              "input": "appointment_or_act",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "sole_ground",
+              "value": true
+            },
+            {
+              "input": "appointment_defect",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "does not model the effect of other grounds for invalidity",
+          "does not model the effect of other types of defects or irregularities"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "appointment_defect"
+                }
+              },
+              {
+                "var": "appointment_or_act"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "sole_ground"
+              },
+              {
+                "not": {
+                  "var": "appointment_defect"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 436,
+        "end": 593,
+        "sha256": "5fce409eaef22b5bbbad9fe5344e1a8a7e03b377c7ee5c791d484d96f9109782",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_protection_invalidity_appointment_defect (arg_appointment_defect arg_appointment_or_act arg_sole_ground : Bool) : Bool :=\n  (((!arg_appointment_defect) && arg_appointment_or_act) || (arg_sole_ground && (!arg_appointment_defect)))\ntheorem candidate_screen_protection_invalidity_appointment_defect_has_true_case : candidate_screen_protection_invalidity_appointment_defect false false true = true := by decide\ntheorem candidate_screen_protection_invalidity_appointment_defect_has_false_case : candidate_screen_protection_invalidity_appointment_defect false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "44": {
+      "binding": {
+        "section": "44",
+        "text_sha256": "7b0b48e8c703530215b39a175311b75b3e3d5d1a3335e5ba67e1ed5e5034c464"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3205.11,
+            "prompt_sha256": "a4729653b59b39ddbde63c4567d8fa28cb24d3d2b353c17fd7744688de81f803",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1411,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 138047162,
+            "input_vocabulary": [
+              "saturday",
+              "sunday",
+              "public_in_place"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_holiday",
+        "meaning": "true means the day is a holiday under subsection 44(4) of the Interpretation of Legislation Act 1984",
+        "inputs": [
+          "saturday",
+          "sunday",
+          "public_in_place"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "saturday",
+              "value": true
+            },
+            {
+              "input": "sunday",
+              "value": true
+            },
+            {
+              "input": "public_in_place",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L24, L25, L26",
+        "limitations": [
+          "Does not account for exceptions or modifications to public holidays",
+          "Does not consider the specific place where the act or thing is to be done",
+          "Does not account for changes to public holidays over time"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "saturday"
+          },
+          {
+            "var": "sunday"
+          },
+          {
+            "var": "public_in_place"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1387,
+        "end": 1470,
+        "sha256": "a575eb0d8197f31c22aa4fffcfbe4f9d5299f7d6f31effda100e648fd62d9674",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L24",
+          "L25",
+          "L26"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_holiday (arg_saturday arg_sunday arg_public_in_place : Bool) : Bool :=\n  (arg_saturday && arg_sunday && arg_public_in_place)\ntheorem candidate_is_holiday_has_true_case : candidate_is_holiday true true true = true := by decide\ntheorem candidate_is_holiday_has_false_case : candidate_is_holiday false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

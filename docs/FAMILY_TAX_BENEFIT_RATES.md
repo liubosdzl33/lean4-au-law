@@ -75,3 +75,18 @@ are available for review.
 ```sh
 python3 -m tools.check_family_tax_benefit_rent_offsets --check --verify-lean
 ```
+
+## Multiple births and Part A supplement
+
+The [supplement model](../LeanAuLaw/Commonwealth/FamilyTaxBenefitSupplements.lean)
+checks clauses 36–38 and 38A. It covers qualifying children from the same
+multiple birth, the section 59A determination route, the Part A income cutoff
+and shared-care amounts. Birth grouping and child eligibility are supplied.
+The model uses the pinned amounts and does not calculate indexed amounts.
+[Source pins](../data/family_tax_benefit_supplements_source.json) and
+[96 finite checks](../reports/family_tax_benefit_supplement_checks.json)
+are available for review.
+
+```sh
+python3 -m tools.check_family_tax_benefit_supplements --check --verify-lean
+```

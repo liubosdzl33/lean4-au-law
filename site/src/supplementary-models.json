@@ -32,6 +32,14 @@
     "short_label": "FTB rent offsets"
   },
   {
+    "source_key": "a-new-tax-system-family-assistance-act-1999",
+    "version_id": "C2026C00559",
+    "source_pins": "data/family_tax_benefit_supplements_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefitSupplements.lean",
+    "label": "Family Tax Benefit supplements",
+    "short_label": "FTB supplements"
+  },
+  {
     "source_key": "competition-consumer-act-2010",
     "version_id": "C2026C00486",
     "source_pins": "data/acl_neg_source.json",

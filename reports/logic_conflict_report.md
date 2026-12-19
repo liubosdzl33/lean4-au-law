@@ -5849,3 +5849,10 @@ the order of clauses 38J and 38K, their different partner exclusions and
 annualisation factors, and the floor for a recalculation. No contradiction
 is established for the modeled cases. Payment rates and decision facts are
 supplied, and the checks reject inconsistent negative differences.
+
+## Family Tax Benefit supplements
+
+The [supplement checks](family_tax_benefit_supplement_checks.json) cover
+multiple-birth counts, the section 59A determination route and the Part A
+income cutoff. The income cutoff takes precedence over the per-child
+calculation. The checks establish no contradiction for the modeled cases.

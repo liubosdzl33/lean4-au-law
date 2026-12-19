@@ -956,3 +956,20 @@ python3 tools/draft_queensland.py --source tenancies --long-leases --check
 python3 -m tools.compare_queensland_long_leases --check --verify-lean
 python3 -m tools.check_qld_long_leases_conflicts --check --verify-lean
 ```
+
+### Second GPU long-lease trial
+
+The [Strata drafts](../reports/qld_tenancies_long_leases_strata_drafts.json)
+cover the same four sections for comparison with the local Qwen run. Seven
+attempts took 644.03 seconds of model-call time, using 6,951 prompt and 2,648
+generated tokens. Sections 521, 523 and 524 produced unreviewed drafts.
+Section 522 failed evidence validation. The [restricted comparisons](../reports/qld_long_leases_strata_comparisons.json)
+found no differences in 20 supplied assignments for the three drafts.
+The local run produced drafts for 522–524 and failed on 521. Neither run
+establishes legal fidelity. The trial used the earlier Strata prompt.
+Future Strata retries request shorter, consecutive evidence citations.
+
+```sh
+python3 tools/draft_queensland.py --source tenancies --long-leases --backend strata --model qwen3.8-flash-next-gyro-gyro-s --output reports/qld_tenancies_long_leases_strata_drafts.json --check
+python3 -m tools.compare_queensland_long_leases --drafts reports/qld_tenancies_long_leases_strata_drafts.json --output reports/qld_long_leases_strata_comparisons.json --check --verify-lean
+```

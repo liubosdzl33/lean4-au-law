@@ -347,11 +347,13 @@ def request_candidate(model: str, source: dict, provision: dict, focus: str, exc
         schema = identifier_schema(schema)
     if backend == "strata":
         from tools.strata_api import chat
-        prompt += "\nReturn a JSON object matching this schema: " + json.dumps(schema, separators=(",", ":"))
+        prompt += ("\nCite one to three consecutive supplied line IDs, with a span of at most "
+                   "2000 characters. Return a JSON object matching this schema: "
+                   + json.dumps(schema, separators=(",", ":")))
         result, elapsed = chat(api_base, model, [{"role": "user", "content": prompt}], 900)
         usage = result.get("usage") or {}
         telemetry = {"elapsed_ms": elapsed, "prompt_sha256": hash_text(prompt),
-                     "prompt_variant": "boolean-strata-v1", "backend": "strata",
+                     "prompt_variant": "boolean-strata-v2", "backend": "strata",
                      "returned_model": result.get("model"), "prompt_tokens": usage.get("prompt_tokens"),
                      "prompt_cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
                      "generated_tokens": usage.get("completion_tokens"),

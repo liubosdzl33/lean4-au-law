@@ -1,0 +1,567 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3.8-flash-next-gyro-gyro-s",
+    "jobs": {
+      "521": "When does the Act not apply to a Hamilton Island long-term lease?",
+      "522": "When does the Act not apply to a Hayman Island long-term lease?",
+      "523": "When does the Act not apply to a Pacific Mirage long-term lease?",
+      "524": "When does the Act not apply to a long-term lease within prescribed land?"
+    },
+    "backend": "strata",
+    "api_base": "http://127.0.0.1:18382/v1"
+  },
+  "drafts": {
+    "521": {
+      "binding": {
+        "section": "521",
+        "text_sha256": "4e76ddf56068e87c36033b4679cbb938dfbfd0e0317bdc8b586b5cb8dd7e80b8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 89194.45,
+            "prompt_sha256": "fc23801be4349037e785d0900d8746535512f4c9a7a288d3606a41b730869ce7",
+            "prompt_variant": "boolean-strata-v1",
+            "backend": "strata",
+            "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+            "prompt_tokens": 846,
+            "prompt_cached_tokens": 0,
+            "generated_tokens": 344,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 846,
+              "prompt_ms": 9358.0,
+              "prompt_per_token_ms": 11.061,
+              "prompt_per_second": 90.4,
+              "predicted_n": 344,
+              "predicted_ms": 79815.0,
+              "predicted_per_token_ms": 232.02,
+              "predicted_per_second": 4.3,
+              "draft_n": 257,
+              "draft_n_accepted": 234
+            }
+          },
+          "original_name": "act_not_applies_to_hamilton_island_long_term_lease",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_521",
+        "meaning": "The Act does not apply to a long-term lease entered into in relation to premises on Hamilton Island, regardless of residential purpose, provided the lease meets the definition of a long-term lease (term including renewal options of at least 99 years).",
+        "inputs": [
+          "premises_on_hamilton_island",
+          "lease_is_long_term",
+          "lease_entered_in_relation_to_premises"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_on_hamilton_island",
+              "value": true
+            },
+            {
+              "input": "lease_is_long_term",
+              "value": true
+            },
+            {
+              "input": "lease_entered_in_relation_to_premises",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5, L20, L21",
+        "limitations": [
+          "Does not model the exclusion for subleases that are not long-term leases (L7-L9).",
+          "Does not model the temporal scope regarding commencement day or leases entered before commencement (L15-L17).",
+          "Does not verify legal interpretation of 'entered into' or 'premises' beyond the text.",
+          "Does not account for external legal judgments or reasonableness standards not present in the source text."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "premises_on_hamilton_island"
+          },
+          {
+            "var": "lease_is_long_term"
+          },
+          {
+            "var": "lease_entered_in_relation_to_premises"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 80,
+        "end": 1201,
+        "sha256": "59f8164d7fd2be729163a95d3706647dbcfd3eee17a005f3715d0f298637b376",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5",
+          "L20",
+          "L21"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_521 (arg_premises_on_hamilton_island arg_lease_is_long_term arg_lease_entered_in_relation_to_premises : Bool) : Bool :=\n  (arg_premises_on_hamilton_island && arg_lease_is_long_term && arg_lease_entered_in_relation_to_premises)\ntheorem candidate_qld_section_521_has_true_case : candidate_qld_section_521 true true true = true := by decide\ntheorem candidate_qld_section_521_has_false_case : candidate_qld_section_521 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "522": {
+      "binding": {
+        "section": "522",
+        "text_sha256": "755b505395b2233b59665f2649d768851205a5e2603284b3c03bc6218a448b6e"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 105843.68,
+            "prompt_sha256": "82e210f2d95a6a1f285cd146eef16f5d7324c770f05c70e2abe8e222fa1e1537",
+            "prompt_variant": "boolean-strata-v1",
+            "backend": "strata",
+            "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+            "prompt_tokens": 773,
+            "prompt_cached_tokens": 0,
+            "generated_tokens": 410,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 773,
+              "prompt_ms": 10471.2,
+              "prompt_per_token_ms": 13.546,
+              "prompt_per_second": 73.8,
+              "predicted_n": 410,
+              "predicted_ms": 95313.7,
+              "predicted_per_token_ms": 232.472,
+              "predicted_per_second": 4.3,
+              "draft_n": 310,
+              "draft_n_accepted": 278
+            }
+          },
+          "candidate": {
+            "name": "act_not_applied_to_hayman_long_term_lease",
+            "meaning": "The Residential Tenancies and Rooming Accommodation Act 2008 does not apply to the lease.",
+            "inputs": [
+              "is_hayman_island_premises",
+              "is_long_term_lease",
+              "is_sublease_of_long_term_lease",
+              "is_sublease_long_term",
+              "commencement_day_passed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "is_hayman_island_premises",
+                  "value": true
+                },
+                {
+                  "input": "is_long_term_lease",
+                  "value": true
+                },
+                {
+                  "input": "is_sublease_of_long_term_lease",
+                  "value": false
+                },
+                {
+                  "input": "commencement_day_passed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5, L6, L7, L8, L9, L11, L12, L15, L16",
+            "limitations": [
+              "The gate does not model the definition of 'long-term lease' (term >= 99 years including renewal options) as a direct boolean input, relying on the identifier is_long_term_lease.",
+              "The gate does not model the specific condition that a sublease of a long-term lease is excluded from the non-application if the sublease itself is not a long-term lease, beyond the boolean is_sublease_long_term.",
+              "The gate assumes commencement_day_passed is true for the current analysis, as the Act applies to leases entered into before the commencement day (L11-L12)."
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 95190.27,
+            "prompt_sha256": "36f72df229c8f7c96a59d3e080bd5f8cf19bfb1bf8ca14172c07dc180dff7482",
+            "prompt_variant": "boolean-strata-v1",
+            "backend": "strata",
+            "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+            "prompt_tokens": 1148,
+            "prompt_cached_tokens": 0,
+            "generated_tokens": 410,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 1148,
+              "prompt_ms": 11180.6,
+              "prompt_per_token_ms": 9.739,
+              "prompt_per_second": 102.7,
+              "predicted_n": 410,
+              "predicted_ms": 83914.3,
+              "predicted_per_token_ms": 204.669,
+              "predicted_per_second": 4.9,
+              "draft_n": 341,
+              "draft_n_accepted": 336
+            }
+          },
+          "candidate": {
+            "name": "act_not_applied_to_hayman_long_term_lease",
+            "meaning": "The Residential Tenancies and Rooming Accommodation Act 2008 does not apply to the lease.",
+            "inputs": [
+              "is_hayman_island_premises",
+              "is_long_term_lease",
+              "is_sublease_of_long_term_lease",
+              "is_sublease_long_term",
+              "commencement_day_passed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "is_hayman_island_premises",
+                  "value": true
+                },
+                {
+                  "input": "is_long_term_lease",
+                  "value": true
+                },
+                {
+                  "input": "is_sublease_of_long_term_lease",
+                  "value": false
+                },
+                {
+                  "input": "commencement_day_passed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5, L6, L7, L8, L9, L11, L12, L15, L16",
+            "limitations": [
+              "The gate does not model the definition of 'long-term lease' (term >= 99 years including renewal options) as a direct boolean input, relying on the identifier is_long_term_lease.",
+              "The gate does not model the specific condition that a sublease of a long-term lease is excluded from the non-application if the sublease itself is not a long-term lease, beyond the boolean is_sublease_long_term.",
+              "The gate assumes commencement_day_passed is true for the current analysis, as the Act applies to leases entered into before the commencement day (L11-L12)."
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 83957.99,
+            "prompt_sha256": "36f72df229c8f7c96a59d3e080bd5f8cf19bfb1bf8ca14172c07dc180dff7482",
+            "prompt_variant": "boolean-strata-v1",
+            "backend": "strata",
+            "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+            "prompt_tokens": 1148,
+            "prompt_cached_tokens": 1141,
+            "generated_tokens": 410,
+            "timings": {
+              "cache_n": 1141,
+              "prompt_n": 7,
+              "prompt_ms": 880.1,
+              "prompt_per_token_ms": 125.729,
+              "prompt_per_second": 8.0,
+              "predicted_n": 410,
+              "predicted_ms": 82983.9,
+              "predicted_per_token_ms": 202.4,
+              "predicted_per_second": 4.9,
+              "draft_n": 342,
+              "draft_n_accepted": 335
+            }
+          },
+          "candidate": {
+            "name": "act_not_applied_to_hayman_long_term_lease",
+            "meaning": "The Residential Tenancies and Rooming Accommodation Act 2008 does not apply to the lease.",
+            "inputs": [
+              "is_hayman_island_premises",
+              "is_long_term_lease",
+              "is_sublease_of_long_term_lease",
+              "is_sublease_long_term",
+              "commencement_day_passed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "is_hayman_island_premises",
+                  "value": true
+                },
+                {
+                  "input": "is_long_term_lease",
+                  "value": true
+                },
+                {
+                  "input": "is_sublease_of_long_term_lease",
+                  "value": false
+                },
+                {
+                  "input": "commencement_day_passed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5, L6, L7, L8, L9, L11, L12, L15, L16",
+            "limitations": [
+              "The gate does not model the definition of 'long-term lease' (term >= 99 years including renewal options) as a direct boolean input, relying on the identifier is_long_term_lease.",
+              "The gate does not model the specific condition that a sublease of a long-term lease is excluded from the non-application if the sublease itself is not a long-term lease, beyond the boolean is_sublease_long_term.",
+              "The gate assumes commencement_day_passed is true for the current analysis, as the Act applies to leases entered into before the commencement day (L11-L12)."
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        }
+      ]
+    },
+    "523": {
+      "binding": {
+        "section": "523",
+        "text_sha256": "707d8b98524d3c88488093efe72bae80aa1d8d449b55c0a330642d6ebd0739b1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 92763.74,
+            "prompt_sha256": "00cfcc356f102eec665957015dcd0a786789a807e78c4a52ca68df8d3892579e",
+            "prompt_variant": "boolean-strata-v1",
+            "backend": "strata",
+            "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+            "prompt_tokens": 947,
+            "prompt_cached_tokens": 0,
+            "generated_tokens": 361,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 947,
+              "prompt_ms": 9920.7,
+              "prompt_per_token_ms": 10.476,
+              "prompt_per_second": 95.5,
+              "predicted_n": 361,
+              "predicted_ms": 82783.3,
+              "predicted_per_token_ms": 229.317,
+              "predicted_per_second": 4.4,
+              "draft_n": 286,
+              "draft_n_accepted": 252
+            }
+          },
+          "original_name": "act_not_applied_to_pacific_mirage_long_term_lease",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_523",
+        "meaning": "The Residential Tenancies and Rooming Accommodation Act 2008 does not apply to a long-term lease entered into in relation to premises within Pacific Mirage land, regardless of residential purpose.",
+        "inputs": [
+          "is_long_term_lease",
+          "premises_within_pacific_mirage",
+          "lease_entered_in_relation_to_premises"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_long_term_lease",
+              "value": true
+            },
+            {
+              "input": "premises_within_pacific_mirage",
+              "value": true
+            },
+            {
+              "input": "lease_entered_in_relation_to_premises",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5, L6, L20, L22",
+        "limitations": [
+          "Does not model the exclusion for subleases that are not long-term leases (L12-L14).",
+          "Does not model the temporal scope regarding commencement day (L3, L15-L17).",
+          "Does not model the definition of Pacific Mirage land boundaries (L22-L25).",
+          "Does not model the definition of long-term lease term length including renewal options (L20-L21).",
+          "Does not model the inclusion of sub-subleases and sub-sub-subleases (L26)."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_long_term_lease"
+          },
+          {
+            "var": "premises_within_pacific_mirage"
+          },
+          {
+            "var": "lease_entered_in_relation_to_premises"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 84,
+        "end": 1446,
+        "sha256": "a69490f578b862d570c689b88d6286bca0c69894c87dbe42af6d6e79a6ac69b7",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L20",
+          "L22"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_523 (arg_is_long_term_lease arg_premises_within_pacific_mirage arg_lease_entered_in_relation_to_premises : Bool) : Bool :=\n  (arg_is_long_term_lease && arg_premises_within_pacific_mirage && arg_lease_entered_in_relation_to_premises)\ntheorem candidate_qld_section_523_has_true_case : candidate_qld_section_523 true true true = true := by decide\ntheorem candidate_qld_section_523_has_false_case : candidate_qld_section_523 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "524": {
+      "binding": {
+        "section": "524",
+        "text_sha256": "9d5b8c8e3b7314a1293235d563716c2bbcf49dd64cb63474d48e3410a0d8dc9b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 94035.58,
+            "prompt_sha256": "0ca1c8cb2b35082b328f68a31cd0d19220380aa0caaeb5313a664ffa0986c957",
+            "prompt_variant": "boolean-strata-v1",
+            "backend": "strata",
+            "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+            "prompt_tokens": 863,
+            "prompt_cached_tokens": 0,
+            "generated_tokens": 373,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 863,
+              "prompt_ms": 9846.2,
+              "prompt_per_token_ms": 11.409,
+              "prompt_per_second": 87.6,
+              "predicted_n": 373,
+              "predicted_ms": 84134.0,
+              "predicted_per_token_ms": 225.56,
+              "predicted_per_second": 4.4,
+              "draft_n": 274,
+              "draft_n_accepted": 251
+            }
+          },
+          "original_name": "act_not_applied_to_long_term_lease_in_prescribed_land",
+          "name_normalized": true,
+          "candidate": {
+            "name": "qld_section_524",
+            "meaning": "The Residential Tenancies and Rooming Accommodation Act 2008 does not apply to a lease that is a long-term lease (term of at least 99 years including renewal options) entered into in relation to premises within prescribed land, regardless of whether the lease is for residential purposes.",
+            "inputs": [
+              "is_long_term_lease",
+              "premises_within_prescribed_land",
+              "is_sublease",
+              "sublease_is_long_term"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "is_long_term_lease",
+                  "value": true
+                },
+                {
+                  "input": "premises_within_prescribed_land",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5, L15, L17",
+            "limitations": [
+              "The gate does not model the exclusion for subleases that are not long-term leases (L6-L9).",
+              "The gate does not model the temporal application rule regarding leases entered into before the regulation commenced (L10-L13).",
+              "The gate does not model the definition of 'prescribed land' beyond the requirement that it is prescribed under a regulation (L17).",
+              "The gate does not model the definition of 'sublease' including sub-subleases (L23).",
+              "The gate does not incorporate external legal judgments or reasonableness assessments as inputs, as none are expressly stated in the source text."
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['is_sublease', 'sublease_is_long_term']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 83043.08,
+            "prompt_sha256": "e18ab69b7d54c3cb26bbe22fd8a7a84459e3f37a2a974a95f816b609d65dc42d",
+            "prompt_variant": "boolean-strata-v1",
+            "backend": "strata",
+            "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+            "prompt_tokens": 1226,
+            "prompt_cached_tokens": 0,
+            "generated_tokens": 340,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 1226,
+              "prompt_ms": 10190.1,
+              "prompt_per_token_ms": 8.312,
+              "prompt_per_second": 120.3,
+              "predicted_n": 340,
+              "predicted_ms": 72757.4,
+              "predicted_per_token_ms": 213.992,
+              "predicted_per_second": 4.7,
+              "draft_n": 291,
+              "draft_n_accepted": 271
+            }
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_524_non_application",
+        "meaning": "The Act does not apply to a lease that is a long-term lease (term of at least 99 years including renewal options) entered into in relation to premises within prescribed land, regardless of whether the lease is for residential purposes.",
+        "inputs": [
+          "is_long_term_lease",
+          "premises_within_prescribed_land"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_long_term_lease",
+              "value": true
+            },
+            {
+              "input": "premises_within_prescribed_land",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5, L15, L17",
+        "limitations": [
+          "The gate does not model the exclusion for subleases that are not long-term leases (L6-L9).",
+          "The gate does not model the temporal application rule regarding leases entered into before the regulation commenced (L10-L13).",
+          "The gate does not model the definition of 'prescribed land' beyond the requirement that it is prescribed under a regulation (L17).",
+          "The gate does not model the definition of 'sublease' including sub-subleases (L23).",
+          "The gate does not incorporate external legal judgments or reasonableness assessments as inputs, as none are expressly stated in the source text."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_long_term_lease"
+          },
+          {
+            "var": "premises_within_prescribed_land"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 84,
+        "end": 1063,
+        "sha256": "ec6ff4678ad09f3c24e0df97015680a2c35c523333b68fa3535ad0b6e2f79275",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5",
+          "L15",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_524_non_application (arg_is_long_term_lease arg_premises_within_prescribed_land : Bool) : Bool :=\n  (arg_is_long_term_lease && arg_premises_within_prescribed_land)\ntheorem candidate_qld_section_524_non_application_has_true_case : candidate_qld_section_524_non_application true true = true := by decide\ntheorem candidate_qld_section_524_non_application_has_false_case : candidate_qld_section_524_non_application false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

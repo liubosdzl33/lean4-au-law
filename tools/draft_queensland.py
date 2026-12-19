@@ -869,7 +869,8 @@ def main() -> None:
                     candidate, usage = request_candidate(args.model, source,
                         {"label": section, "locator": f"{source['title']}, s {section}"},
                         "", excerpt, task, feedback, previous_candidate=previous, refine=bool(feedback),
-                        constrain_evidence=args.retry_failed, backend=args.backend, api_base=args.api_base)
+                        constrain_evidence=args.retry_failed or (args.backend == "strata" and bool(feedback)),
+                        backend=args.backend, api_base=args.api_base)
                 except Exception as exc:
                     attempts.append({"error": f"{type(exc).__name__}: {exc}"})
                     break

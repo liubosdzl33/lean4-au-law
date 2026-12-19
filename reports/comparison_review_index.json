@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 215,
-    "counted_rows": 1522,
-    "assignments": 32683,
+    "reports": 216,
+    "counted_rows": 1525,
+    "assignments": 32703,
     "disagreements": 9833,
     "reports_with_disagreements": 168,
-    "uncounted_rows": 277,
+    "uncounted_rows": 278,
     "unbound_rows": 29,
     "unsupported_containers": 0
   },
@@ -3730,6 +3730,17 @@
           "disagreements": 1
         }
       ],
+      "container": "list"
+    },
+    {
+      "file": "qld_long_leases_strata_comparisons.json",
+      "sha256": "c9cac4e2b7bc410aa5a16821de53d53024c02b18c96a0c734b27267760df6526",
+      "counted_rows": 3,
+      "assignments": 20,
+      "disagreements": 0,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
       "container": "list"
     },
     {

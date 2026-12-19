@@ -20,6 +20,10 @@ def reference(section, x):
                                        "lease_entered_in_relation_to_premises"}:
         land = x["premises_on_hamilton_island"] and x["lease_entered_in_relation_to_premises"]
         long = x["lease_is_long_term"]
+    elif section == "523" and set(x) == {"is_long_term_lease", "premises_within_pacific_mirage",
+                                       "lease_entered_in_relation_to_premises"}:
+        land = x["premises_within_pacific_mirage"] and x["lease_entered_in_relation_to_premises"]
+        long = x["is_long_term_lease"]
     elif section == "522" and set(x) == {"location", "lease_term"}:
         land, long = x["location"], x["lease_term"]
     elif section == "523" and set(x) == {"lease_is_long_term", "premises_within_pacific_mirage",
@@ -27,6 +31,8 @@ def reference(section, x):
         land, long = x["premises_within_pacific_mirage"], x["lease_is_long_term"]
     elif section == "524" and set(x) == {"lease_is_long_term", "land_is_prescribed"}:
         land, long = x["land_is_prescribed"], x["lease_is_long_term"]
+    elif section == "524" and set(x) == {"is_long_term_lease", "premises_within_prescribed_land"}:
+        land, long = x["premises_within_prescribed_land"], x["is_long_term_lease"]
     else:
         return None
     return long and land, f"{functions[section]} true {b(land)} (if {b(long)} then 99 else 98) 0", \

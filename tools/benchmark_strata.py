@@ -52,9 +52,9 @@ def request(base, model, prompt, timeout, disable_thinking):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base-url", default="http://127.0.0.1:18381/v1")
+    parser.add_argument("--base-url", default="http://127.0.0.1:18382/v1")
     parser.add_argument("--model", default=MODEL)
-    parser.add_argument("--output", type=Path, default=ROOT / "reports/strata_ten_source_benchmark.json")
+    parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--limit", type=int, default=10)
     parser.add_argument("--disable-thinking", action="store_true")

@@ -1,0 +1,43 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "08e3c6c1c4feecf3b75b7e4432b573c7f9b7b88b2eccbeec2a351e24e53cee48",
+  "lean_sha256": "aa5d144e9c98786cbb6f35427c567e9b0c020a5840038d8db567f30b2dea2fb6",
+  "usage": {
+    "attempts": 7,
+    "missing_usage": 0,
+    "prompt_tokens": 6951,
+    "generated_tokens": 2648,
+    "model_elapsed_ms": 644028.79
+  },
+  "comparisons": [
+    {
+      "section": "521",
+      "status": "unreviewed",
+      "assumptions": "The provision has commenced. The term includes renewal options and is the assessed lease's own term. Residential purpose does not restrict exclusion.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "522",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "523",
+      "status": "unreviewed",
+      "assumptions": "The provision has commenced. The term includes renewal options and is the assessed lease's own term. Residential purpose does not restrict exclusion.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "524",
+      "status": "unreviewed",
+      "assumptions": "The provision has commenced. The term includes renewal options and is the assessed lease's own term. Residential purpose does not restrict exclusion.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

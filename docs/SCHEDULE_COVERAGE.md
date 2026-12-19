@@ -65,6 +65,8 @@ Drafts require human review before promotion. `--retry-failed` permits one
 additional round per failed segment, with up to three model attempts per round.
 The [fixed-size pilot](../reports/ndis_schedule_campaign.jsonl) and numbered
 campaign preserve unsuccessful attempts as well as successful drafts.
+The [NDIS draft review](NDIS_SCHEDULE_DRAFT_REVIEW.md) records concrete
+source mismatches found despite successful compilation.
 
 ## Parallel Mac assignments
 
@@ -75,6 +77,12 @@ files and a pinned SSH tunnel per machine. It checks input idle time before
 each inference request. A request already underway may finish after input
 resumes. Model IDs are checked against the API, but the API does not attest
 the model weights.
+
+The PC also completed a [Social Security Administration schedule pilot](../reports/ss_admin_schedule_strata_campaign.jsonl).
+Its [usage summary](../reports/ss_admin_schedule_strata_summary.json) records
+five unreviewed drafts, 16,446 prompt tokens and 1,043 generated tokens.
+This is a different source from the NDIS pilot, so the timings do not form a
+controlled hardware comparison. The remote API did not provide a weight digest.
 
 The supervisor waits for a private token at
 `~/.config/lean-au-law/NAME.token` and SSH configuration at

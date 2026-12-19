@@ -1132,12 +1132,19 @@ jobs:
           python3 -m tools.inventory_schedule_candidates --source ndis-supports-for-participants-rules-2013 --check
           python3 -m tools.run_schedule_campaign --source ndis-supports-for-participants-rules-2013 --version F2025C00323 --schedule 1 --output reports/ndis_schedule_campaign.jsonl --check --verify-lean
           python3 -m tools.summarize_schedule_campaign reports/ndis_schedule_campaign.jsonl --output reports/ndis_schedule_campaign_summary.json --check
+          python3 -m tools.run_schedule_campaign --source ndis-supports-for-participants-rules-2013 --version F2025C00323 --schedule 1 --segmentation pdf-numbered --output reports/ndis_schedule_paragraph_campaign.jsonl --check --verify-lean
+          python3 -m tools.summarize_schedule_campaign reports/ndis_schedule_paragraph_campaign.jsonl --output reports/ndis_schedule_paragraph_summary.json --check
+          python3 -m tools.check_schedule_counterexamples data/schedule_counterexamples/ndis_schedule_1.json --output reports/ndis_schedule_counterexamples.json --check
+          python3 -m tools.run_schedule_campaign --source social-security-administration-act-1999 --version C2026C00442 --schedule 2 --output reports/ss_admin_schedule_strata_campaign.jsonl --backend strata --api-base http://127.0.0.1:18382/v1 --model qwen3.8-flash-next-gyro-gyro-s --check --verify-lean
+          python3 -m tools.summarize_schedule_campaign reports/ss_admin_schedule_strata_campaign.jsonl --output reports/ss_admin_schedule_strata_summary.json --check
           python3 -m tools.verify_ndis_schedule_health_source
           python3 -m tools.check_ndis_schedule_health --check --verify-lean
           python3 -m tools.draft_ndis_schedule_health --check --verify-lean
           python3 -m tools.verify_ndis_schedule_child_source
           python3 -m tools.check_ndis_schedule_child --check --verify-lean
           python3 -m tools.draft_ndis_schedule_child --check --verify-lean
+          python3 -m tools.verify_ndis_schedule_family_source
+          python3 -m tools.check_ndis_schedule_family --check --verify-lean
           python3 -m tools.check_marriage_consent --check --verify-lean
           python3 -m tools.draft_marriage_consent --check --verify-lean
       - name: Check disability preliminary provisions

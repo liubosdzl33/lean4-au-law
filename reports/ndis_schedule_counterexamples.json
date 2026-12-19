@@ -1,0 +1,75 @@
+{
+  "checkpoint": "reports/ndis_schedule_paragraph_campaign.jsonl",
+  "checkpoint_sha256": "f7f537227b95d1688a34b9e760c82f8e1855bf39a012a4e2e38ee51435c35957",
+  "counterexamples": [
+    {
+      "draft_result": false,
+      "inputs": {
+        "allied_health_services": false,
+        "dental_care": false,
+        "diagnosis_and_treatment": true,
+        "general_practitioner_services": false,
+        "hospital_care_services": false,
+        "medical_specialist_services": false,
+        "nursing_services": false,
+        "preventive_health": false
+      },
+      "paragraph": "7.5",
+      "reason": "Paragraph 7.5(a) separately lists diagnosis and clinical treatment. The draft requires all listed health services at once.",
+      "segment_id": "a0306033ea2936d10037e6750996eeae592105f84e5f9e18b12f17bd56dc47db",
+      "source_reading": true,
+      "true_inputs": [
+        "diagnosis_and_treatment"
+      ]
+    },
+    {
+      "draft_result": false,
+      "inputs": {
+        "clinical_health_support": true,
+        "early_childhood_education": false,
+        "newborn_follow_up": false
+      },
+      "paragraph": "7.10",
+      "reason": "Paragraph 7.10(b) separately excludes clinical supports provided in the health system. The draft also requires early childhood education and newborn follow-up.",
+      "segment_id": "3205c4695e44d4158f5e27bce27b95760a00a82a2614c1a4805e3ff710800fef",
+      "source_reading": true,
+      "true_inputs": [
+        "clinical_health_support"
+      ]
+    },
+    {
+      "draft_result": false,
+      "inputs": {
+        "general_parenting_programs": false,
+        "out_of_home_care_supports": false,
+        "statutory_child_protection_services": true
+      },
+      "paragraph": "7.12",
+      "reason": "Paragraph 7.12(a) separately excludes statutory child protection services. The draft conjoins the separate exclusions.",
+      "segment_id": "0c9020366e050f6e4932214168bba3d25908b37fa190cc34a54de8a659d1b89d",
+      "source_reading": true,
+      "true_inputs": [
+        "statutory_child_protection_services"
+      ]
+    },
+    {
+      "draft_result": false,
+      "inputs": {
+        "community_corrections": false,
+        "criminal_justice_access": false,
+        "day_to_day_care": true,
+        "general_population_programs": false,
+        "secure_mental_health": false
+      },
+      "paragraph": "7.25",
+      "reason": "Paragraph 7.25(a) separately excludes day-to-day care in custody. The draft requires all five categories together.",
+      "segment_id": "4efa0dfaa39614a66e3c0e421f92de730291f368b06eefb5e19abd994a380417",
+      "source_reading": true,
+      "true_inputs": [
+        "day_to_day_care"
+      ]
+    }
+  ],
+  "limits": "Source readings are manual. These are draft/source mismatches, not conflicts between laws.",
+  "source_version": "F2025C00323"
+}

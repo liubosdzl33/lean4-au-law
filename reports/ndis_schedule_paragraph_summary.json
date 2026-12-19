@@ -1,0 +1,20 @@
+{
+  "attempts": 27,
+  "attempts_with_incomplete_usage": 0,
+  "checkpoint": "ndis_schedule_paragraph_campaign.jsonl",
+  "elapsed_ms": 72676.34,
+  "failed": 0,
+  "generated_tokens": 6156,
+  "limits": "Elapsed time sums recorded model calls. Drafts remain unreviewed.",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "processed_segments": 25,
+  "prompt_tokens": 13530,
+  "schedule": "1",
+  "segmentation": "pdf-numbered",
+  "sha256": "f7f537227b95d1688a34b9e760c82f8e1855bf39a012a4e2e38ee51435c35957",
+  "source_key": "ndis-supports-for-participants-rules-2013",
+  "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+  "source_version": "F2025C00323",
+  "unreviewed": 25
+}

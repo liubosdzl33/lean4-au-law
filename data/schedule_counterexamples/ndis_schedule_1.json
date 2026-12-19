@@ -1,0 +1,11 @@
+{
+  "checkpoint": "reports/ndis_schedule_paragraph_campaign.jsonl",
+  "checkpoint_sha256": "f7f537227b95d1688a34b9e760c82f8e1855bf39a012a4e2e38ee51435c35957",
+  "source_version": "F2025C00323",
+  "cases": [
+    {"paragraph": "7.5", "true_inputs": ["diagnosis_and_treatment"], "source_reading": true, "reason": "Paragraph 7.5(a) separately lists diagnosis and clinical treatment. The draft requires all listed health services at once."},
+    {"paragraph": "7.10", "true_inputs": ["clinical_health_support"], "source_reading": true, "reason": "Paragraph 7.10(b) separately excludes clinical supports provided in the health system. The draft also requires early childhood education and newborn follow-up."},
+    {"paragraph": "7.12", "true_inputs": ["statutory_child_protection_services"], "source_reading": true, "reason": "Paragraph 7.12(a) separately excludes statutory child protection services. The draft conjoins the separate exclusions."},
+    {"paragraph": "7.25", "true_inputs": ["day_to_day_care"], "source_reading": true, "reason": "Paragraph 7.25(a) separately excludes day-to-day care in custody. The draft requires all five categories together."}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "attempts": 5,
+  "attempts_with_incomplete_usage": 0,
+  "checkpoint": "ss_admin_schedule_strata_campaign.jsonl",
+  "elapsed_ms": 144437.29,
+  "failed": 0,
+  "generated_tokens": 1043,
+  "limits": "Elapsed time sums recorded model calls. Drafts remain unreviewed.",
+  "model": "qwen3.8-flash-next-gyro-gyro-s",
+  "model_digest": null,
+  "processed_segments": 5,
+  "prompt_tokens": 16446,
+  "schedule": "2",
+  "segmentation": "fixed",
+  "sha256": "5761be487c8e53123c7a3f9e38f509ba05a27d61f6830a9c65ca3ffa0e64ca71",
+  "source_key": "social-security-administration-act-1999",
+  "source_sha256": "1fa501502e5277e287c711c46c509eee9a1e4c8be610438b5b9d7ff3426d83c1",
+  "source_version": "C2026C00442",
+  "unreviewed": 5
+}

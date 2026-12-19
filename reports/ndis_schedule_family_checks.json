@@ -1,0 +1,11 @@
+{
+  "model_sha256": "dcb22d62a3c1a09b1f1fa22511360cb465d92bc6cf39afa4ab32a3836dabfe22",
+  "pins_sha256": "aae1eb35b449965a0af23f55381bbce1fb86b1aa1774d3b42f28ef5331df9569",
+  "cases_sha256": "f9f5e6d22279599f0fe0d51af5447f5cbea5bd7b1e9a781ea3f831f4a36522c7",
+  "counts": {
+    "familyCombinations": 64,
+    "protectionCombinations": 16
+  },
+  "total": 80,
+  "limits": "Checks supplied findings only. Classification and funding decisions require separate review."
+}

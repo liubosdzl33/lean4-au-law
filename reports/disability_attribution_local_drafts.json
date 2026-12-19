@@ -1,0 +1,1219 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "exemption": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:b293c318873df66c84f42b8b8ead27e7b8319f135dd3d21e92a87988e48794dd",
+        "section": "58",
+        "focus": "",
+        "start": 0,
+        "end": 362,
+        "excerpt_sha256": "7d63ec3f84d77940cf80aacf435f8d8026fd5c6ada81dc6a379c8a50127aef71"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "exemption_granted",
+            "meaning": "true means an exemption under Division 1 or 2 has been granted",
+            "inputs": [
+              "exemption_granted",
+              "person_granted",
+              "employee_of_grantee",
+              "under_direction_control",
+              "act_in_accordance"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "exemption_granted",
+                  "value": true
+                },
+                {
+                  "input": "person_granted",
+                  "value": true
+                },
+                {
+                  "input": "employee_of_grantee",
+                  "value": true
+                },
+                {
+                  "input": "under_direction_control",
+                  "value": true
+                },
+                {
+                  "input": "act_in_accordance",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "the text does not specify the exact conditions under which an exemption is granted",
+              "the relationship between the grantee and the person in employment or under direction/control is not explicitly modeled",
+              "the phrase 'act in accordance with the provisions of the instrument' is not fully captured by the 'act_in_accordance' input"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2733.62,
+            "prompt_sha256": "0ce4e22d7f0ebef904d47195788b8c6288b09b9a6a0cd24c6816b96d00fd23dc",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 445,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 248,
+            "load_duration_ns": 136082823,
+            "input_vocabulary": [
+              "exemption_granted",
+              "person_granted",
+              "employee_of_grantee",
+              "under_direction_control",
+              "act_in_accordance"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "exemption_granted"
+                },
+                {
+                  "var": "person_granted"
+                },
+                {
+                  "var": "employee_of_grantee"
+                },
+                {
+                  "var": "under_direction_control"
+                },
+                {
+                  "var": "act_in_accordance"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 362,
+              "sha256": "7d63ec3f84d77940cf80aacf435f8d8026fd5c6ada81dc6a379c8a50127aef71",
+              "truth_table_rows": 32,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2"
+              ]
+            },
+            "assignments": 32,
+            "disagreements": [
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": false,
+                  "employee_of_grantee": false,
+                  "under_direction_control": true,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": false,
+                  "employee_of_grantee": true,
+                  "under_direction_control": false,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": false,
+                  "employee_of_grantee": true,
+                  "under_direction_control": true,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": true,
+                  "employee_of_grantee": false,
+                  "under_direction_control": false,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": true,
+                  "employee_of_grantee": false,
+                  "under_direction_control": true,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": true,
+                  "employee_of_grantee": true,
+                  "under_direction_control": false,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "exemption_granted",
+            "meaning": "true means an exemption under Division 1 or 2 has been granted",
+            "inputs": [
+              "exemption_granted",
+              "person_granted",
+              "employee_of_grantee",
+              "under_direction_control",
+              "act_in_accordance"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "exemption_granted",
+                  "value": true
+                },
+                {
+                  "input": "person_granted",
+                  "value": true
+                },
+                {
+                  "input": "employee_of_grantee",
+                  "value": true
+                },
+                {
+                  "input": "under_direction_control",
+                  "value": true
+                },
+                {
+                  "input": "act_in_accordance",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "the text does not specify the exact conditions under which an exemption is granted",
+              "the relationship between the grantee and the person in employment or under direction/control is not explicitly modeled",
+              "the phrase 'act in accordance with the provisions of the instrument' is not fully captured by the 'act_in_accordance' input"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2636.97,
+            "prompt_sha256": "bf24f0f0f5eba95d570418baa74838d7ca1cc2964f7ccd77e2e628688e038f43",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 889,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 240,
+            "load_duration_ns": 127865817,
+            "input_vocabulary": [
+              "exemption_granted",
+              "person_granted",
+              "employee_of_grantee",
+              "under_direction_control",
+              "act_in_accordance"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "exemption_granted"
+                },
+                {
+                  "var": "person_granted"
+                },
+                {
+                  "var": "employee_of_grantee"
+                },
+                {
+                  "var": "under_direction_control"
+                },
+                {
+                  "var": "act_in_accordance"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 362,
+              "sha256": "7d63ec3f84d77940cf80aacf435f8d8026fd5c6ada81dc6a379c8a50127aef71",
+              "truth_table_rows": 32,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2"
+              ]
+            },
+            "assignments": 32,
+            "disagreements": [
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": false,
+                  "employee_of_grantee": false,
+                  "under_direction_control": true,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": false,
+                  "employee_of_grantee": true,
+                  "under_direction_control": false,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": false,
+                  "employee_of_grantee": true,
+                  "under_direction_control": true,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": true,
+                  "employee_of_grantee": false,
+                  "under_direction_control": false,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": true,
+                  "employee_of_grantee": false,
+                  "under_direction_control": true,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "exemption_granted": true,
+                  "person_granted": true,
+                  "employee_of_grantee": true,
+                  "under_direction_control": false,
+                  "act_in_accordance": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "involvement": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:cd00fe96e5af54264c0b0501e0e18ae9f5aa025e97b2df34ba3f4132fd277e91",
+        "section": "122",
+        "focus": "",
+        "start": 0,
+        "end": 261,
+        "excerpt_sha256": "f92f24a48679f6df5c6441deb42adb687243eb03d3d36dae8c9d5b3ccc46efac"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_122",
+            "meaning": "true means the person is liable for the act as if they had done it themselves",
+            "inputs": [
+              "specified_unlawful_act",
+              "involvement"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "specified_unlawful_act",
+                  "value": true
+                },
+                {
+                  "input": "involvement",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "does not model the specific Division of Part 2 referenced",
+              "does not model the nature of the unlawful act beyond being specified",
+              "does not model the type of involvement (causing, instructing, etc.)"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2073.12,
+            "prompt_sha256": "4af7195b4d0c918a3806b058fb274d9fa431da079f416902618abfe6b0ac14fb",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 412,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 141332047,
+            "input_vocabulary": [
+              "specified_unlawful_act",
+              "involvement"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "specified_unlawful_act"
+                },
+                {
+                  "var": "involvement"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 261,
+              "sha256": "f92f24a48679f6df5c6441deb42adb687243eb03d3d36dae8c9d5b3ccc46efac",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "conduct": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:0da01d4e58594b3e6a41af1e78225c06263267c2cd9614eeb05768c19aa919b9",
+        "section": "123",
+        "focus": "2",
+        "start": 433,
+        "end": 836,
+        "excerpt_sha256": "bb6c04ea47b36d0d7c3dc969279cd2679c4f6fbc5dc657436cedf56a4fd73791"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "covered_conduct",
+            "meaning": "true means the conduct is attributable to the body corporate for the purposes of this Act",
+            "inputs": [
+              "on_behalf",
+              "within_authority",
+              "reasonable_precautions",
+              "due_diligence",
+              "covered_conduct"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "on_behalf",
+                  "value": true
+                },
+                {
+                  "input": "within_authority",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "reasonable_precautions",
+                  "value": true
+                },
+                {
+                  "input": "due_diligence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "excludes attribution if body corporate establishes both reasonable precautions and due diligence",
+              "does not model the legal consequences of attribution",
+              "does not model the definition of 'body corporate'",
+              "does not model the definition of 'actual or apparent authority'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2674.03,
+            "prompt_sha256": "7a200d379ac4497ca7304e01ce53fcd8ad88d74265d6342f68081f89d7591a10",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 431,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 136736019,
+            "input_vocabulary": [
+              "covered_conduct",
+              "on_behalf",
+              "within_authority",
+              "reasonable_precautions",
+              "due_diligence"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['covered_conduct']"
+        },
+        {
+          "candidate": {
+            "name": "covered_conduct",
+            "meaning": "true means the conduct is attributable to the body corporate for the purposes of this Act",
+            "inputs": [
+              "on_behalf",
+              "within_authority",
+              "reasonable_precautions",
+              "due_diligence",
+              "covered_conduct"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "on_behalf",
+                  "value": true
+                },
+                {
+                  "input": "within_authority",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "reasonable_precautions",
+                  "value": true
+                },
+                {
+                  "input": "due_diligence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "excludes attribution if body corporate establishes both reasonable precautions and due diligence",
+              "does not model the legal consequences of attribution",
+              "does not model the definition of 'body corporate'",
+              "does not model the definition of 'actual or apparent authority'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2990.51,
+            "prompt_sha256": "a642dd80fe13e2f010ac36f5e54ec215dc573f68c2dec4746c35c9dfa9e7b5ea",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 640,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 129729228,
+            "input_vocabulary": [
+              "covered_conduct",
+              "on_behalf",
+              "within_authority",
+              "reasonable_precautions",
+              "due_diligence"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['covered_conduct']"
+        }
+      ]
+    },
+    "action": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:657b11ca60668629c170cc6c51af77d039a05761e8640e5ac46cd124917d75a8",
+        "section": "125",
+        "focus": "1",
+        "start": 72,
+        "end": 271,
+        "excerpt_sha256": "30a071367e55824359e73c671cc138ad70da7dc1aa6070ad85e63b7987da92b1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_125_1",
+            "meaning": "true means the act is unlawful under part_two_unlawful and the act does not expressly confer a right of action",
+            "inputs": [
+              "part_two_unlawful",
+              "express_right_of_action"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "part_two_unlawful",
+                  "value": true
+                },
+                {
+                  "input": "express_right_of_action",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the specific provisions of Part 2 that may make an act unlawful",
+              "does not model the specific provisions of this Act that may expressly confer a right of action"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1952.35,
+            "prompt_sha256": "28cdcd4d4d70ff1e692d523c392562f812db1f9afd5d15e7e7182f3c9cc68022",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 376,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 137512130,
+            "input_vocabulary": [
+              "part_two_unlawful",
+              "express_right_of_action"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "part_two_unlawful"
+                },
+                {
+                  "not": {
+                    "var": "express_right_of_action"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 198,
+              "sha256": "413907863e1f00ded39b3f5c24fcec293b4505eff95f1c7541925accecf05ff7",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "submission": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:ad1e74bef471224dd81b43e863e92669e9e7aca9c1a211947b030d4c952b9628",
+        "section": "126",
+        "focus": "2",
+        "start": 744,
+        "end": 1129,
+        "excerpt_sha256": "378c71c79d516b347b4e96ad2d8bbdeec0effac9b4b1777adf2a7361e7c209cc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_126_2",
+            "meaning": "true means the submission, document, information or evidence was provided to the Commission or Commissioner, and the loss is suffered only because it was provided.",
+            "inputs": [
+              "provided_to_commission",
+              "covered_material",
+              "loss_only_because_provided"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "provided_to_commission",
+                  "value": true
+                },
+                {
+                  "input": "covered_material",
+                  "value": true
+                },
+                {
+                  "input": "loss_only_because_provided",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the condition of being 'covered material' is not explicitly defined in the source text",
+              "the legal effect of 'loss only because provided' is not fully modeled",
+              "the relationship between 'covered material' and 'loss only because provided' is not explicitly stated"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2242.76,
+            "prompt_sha256": "365b1ce14bf948fb1b7d54b8a3dc38f144b965d600dc73b0aa645065f9781f20",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 413,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 139926758,
+            "input_vocabulary": [
+              "provided_to_commission",
+              "covered_material",
+              "loss_only_because_provided"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "provided_to_commission"
+                },
+                {
+                  "var": "covered_material"
+                },
+                {
+                  "var": "loss_only_because_provided"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 385,
+              "sha256": "378c71c79d516b347b4e96ad2d8bbdeec0effac9b4b1777adf2a7361e7c209cc",
+              "truth_table_rows": 8,
+              "true_rows": 1
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "exemption_actor": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:b293c318873df66c84f42b8b8ead27e7b8319f135dd3d21e92a87988e48794dd",
+        "section": "58",
+        "focus": "",
+        "start": 0,
+        "end": 362,
+        "excerpt_sha256": "7d63ec3f84d77940cf80aacf435f8d8026fd5c6ada81dc6a379c8a50127aef71"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "exemption_applies",
+            "meaning": "true means the actor is the grantee, employed by the grantee, or under the grantee's direction or control",
+            "inputs": [
+              "person_granted",
+              "employee_of_grantee",
+              "under_direction_control"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "person_granted",
+                  "value": true
+                },
+                {
+                  "input": "employee_of_grantee",
+                  "value": true
+                },
+                {
+                  "input": "under_direction_control",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "does not model the specific exemption instrument or its provisions",
+              "does not model the nature of the act being performed",
+              "does not model the legal status of the exemption grant"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2261.01,
+            "prompt_sha256": "a5c91177a26c925e9ba26179125b50438ca3c8ce7e28971bb723d2c53a556929",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 420,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 129283864,
+            "input_vocabulary": [
+              "person_granted",
+              "employee_of_grantee",
+              "under_direction_control"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "person_granted"
+                },
+                {
+                  "var": "employee_of_grantee"
+                },
+                {
+                  "var": "under_direction_control"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 362,
+              "sha256": "7d63ec3f84d77940cf80aacf435f8d8026fd5c6ada81dc6a379c8a50127aef71",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "person_granted": false,
+                  "employee_of_grantee": false,
+                  "under_direction_control": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "person_granted": false,
+                  "employee_of_grantee": true,
+                  "under_direction_control": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "person_granted": false,
+                  "employee_of_grantee": true,
+                  "under_direction_control": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "person_granted": true,
+                  "employee_of_grantee": false,
+                  "under_direction_control": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "person_granted": true,
+                  "employee_of_grantee": false,
+                  "under_direction_control": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "person_granted": true,
+                  "employee_of_grantee": true,
+                  "under_direction_control": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "exemption_applies",
+            "meaning": "true means the actor is the grantee, employed by the grantee, or under the grantee's direction or control",
+            "inputs": [
+              "person_granted",
+              "employee_of_grantee",
+              "under_direction_control"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "person_granted",
+                  "value": true
+                },
+                {
+                  "input": "employee_of_grantee",
+                  "value": true
+                },
+                {
+                  "input": "under_direction_control",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "person_granted",
+                  "value": true
+                },
+                {
+                  "input": "employee_of_grantee",
+                  "value": true
+                },
+                {
+                  "input": "under_direction_control",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "person_granted",
+                  "value": true
+                },
+                {
+                  "input": "employee_of_grantee",
+                  "value": false
+                },
+                {
+                  "input": "under_direction_control",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "person_granted",
+                  "value": false
+                },
+                {
+                  "input": "employee_of_grantee",
+                  "value": true
+                },
+                {
+                  "input": "under_direction_control",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "does not model the specific exemption instrument or its provisions",
+              "does not model the nature of the act being performed",
+              "does not model the legal status of the exemption grant"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2972.77,
+            "prompt_sha256": "f411b947caeecd642035ac17d6cf8ca190bb961ddb8b8fa4be352b9a51d84815",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 734,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 274,
+            "load_duration_ns": 129149430,
+            "input_vocabulary": [
+              "person_granted",
+              "employee_of_grantee",
+              "under_direction_control"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "person_granted"
+                    },
+                    {
+                      "var": "employee_of_grantee"
+                    },
+                    {
+                      "var": "under_direction_control"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "person_granted"
+                    },
+                    {
+                      "var": "employee_of_grantee"
+                    },
+                    {
+                      "not": {
+                        "var": "under_direction_control"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "person_granted"
+                    },
+                    {
+                      "not": {
+                        "var": "employee_of_grantee"
+                      }
+                    },
+                    {
+                      "var": "under_direction_control"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "not": {
+                        "var": "person_granted"
+                      }
+                    },
+                    {
+                      "var": "employee_of_grantee"
+                    },
+                    {
+                      "var": "under_direction_control"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 362,
+              "sha256": "7d63ec3f84d77940cf80aacf435f8d8026fd5c6ada81dc6a379c8a50127aef71",
+              "truth_table_rows": 8,
+              "true_rows": 4,
+              "line_ids": [
+                "L1",
+                "L2"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "person_granted": false,
+                  "employee_of_grantee": false,
+                  "under_direction_control": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "person_granted": false,
+                  "employee_of_grantee": true,
+                  "under_direction_control": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "person_granted": true,
+                  "employee_of_grantee": false,
+                  "under_direction_control": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "conduct_scope": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:0da01d4e58594b3e6a41af1e78225c06263267c2cd9614eeb05768c19aa919b9",
+        "section": "123",
+        "focus": "2",
+        "start": 433,
+        "end": 836,
+        "excerpt_sha256": "bb6c04ea47b36d0d7c3dc969279cd2679c4f6fbc5dc657436cedf56a4fd73791"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_conduct_on_behalf",
+            "meaning": "true means the actor is a director, employee or agent of the body corporate and the conduct was within actual or apparent authority",
+            "inputs": [
+              "on_behalf",
+              "within_actual_or_apparent_authority"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "on_behalf",
+                  "value": true
+                },
+                {
+                  "input": "within_actual_or_apparent_authority",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the requirement for the body corporate to establish reasonable precautions and due diligence",
+              "does not model the exception where the body corporate takes such precautions"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2073.58,
+            "prompt_sha256": "f529adeee1bc8b57ef807f7ace91224abbfa4839b9a26f4ab27ad69eec05e570",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 403,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 132524356,
+            "input_vocabulary": [
+              "on_behalf",
+              "within_actual_or_apparent_authority"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "on_behalf"
+                },
+                {
+                  "var": "within_actual_or_apparent_authority"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 402,
+              "sha256": "40603fac1f09f955122c0a1155548a5104b8d2febaf2cc0e8972a2eca50f5473",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "conduct_defence": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:0da01d4e58594b3e6a41af1e78225c06263267c2cd9614eeb05768c19aa919b9",
+        "section": "123",
+        "focus": "2",
+        "start": 433,
+        "end": 836,
+        "excerpt_sha256": "bb6c04ea47b36d0d7c3dc969279cd2679c4f6fbc5dc657436cedf56a4fd73791"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_123_2_defence",
+            "meaning": "true means the body corporate took reasonable precautions and exercised due diligence to avoid the conduct",
+            "inputs": [
+              "reasonable_precautions",
+              "due_diligence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reasonable_precautions",
+                  "value": true
+                },
+                {
+                  "input": "due_diligence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the conduct must be within the scope of actual or apparent authority",
+              "the body corporate must be the one engaging in the conduct",
+              "the Act applies to conduct 'on behalf of a body corporate'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1918.97,
+            "prompt_sha256": "0ed0c12849ce18bd7e43f74d86cdcca13b26030f2680796658f4cc0ad6538750",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 397,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 130465386,
+            "input_vocabulary": [
+              "reasonable_precautions",
+              "due_diligence"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "reasonable_precautions"
+                },
+                {
+                  "var": "due_diligence"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 402,
+              "sha256": "40603fac1f09f955122c0a1155548a5104b8d2febaf2cc0e8972a2eca50f5473",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

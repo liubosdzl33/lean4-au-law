@@ -225,3 +225,44 @@ python3 -m tools.verify_disability_authority
 python3 -m tools.check_disability_authority --check --verify-lean
 python3 -m tools.draft_disability_authority --check --verify-lean
 ```
+
+## Attribution and civil protections
+
+The [attribution model](../LeanAuLaw/Commonwealth/DisabilityAttribution.lean)
+covers selected conditions in sections 58, 58A and 122–126. The
+[source pins](../data/disability_attribution_source.json) identify seven
+sections of the official compilation.
+
+Section 58 requires an applicable granted exemption and conduct in accordance
+with its instrument. Section 58A uses the victimisation grounds also found
+in section 42(2), with a distinct unlawful-conduct provision.
+Section 122 covers specified involvement in another person's unlawful act.
+Section 123 distinguishes sufficient state-of-mind evidence from attributed
+conduct. The conduct defence requires both reasonable precautions and due
+diligence to be established. Its non-corporate imprisonment limit has a
+separate counterfactual condition.
+
+Section 124 treats the Commonwealth as employer of Commonwealth employees.
+Section 125 limits rights of action conferred by this Act, subject to express
+provisions. Section 126 distinguishes protection for specified persons
+acting in good faith from protection where loss arises only from material
+provided to the Commission or Commissioner.
+
+The [local draft evidence](../reports/disability_attribution_local_drafts.json)
+records eight Qwen3 8B tasks. Five matched their reference tables.
+The exemption and actor drafts disagreed with their references, and the
+combined conduct drafts omitted a declared input. Separate conduct-scope
+and defence drafts matched. Recorded inference used 5,560 prompt tokens and
+2,241 generated tokens over 26.530 seconds. Cached-token counts were unavailable.
+
+The [finite checks](../reports/disability_attribution_checks.json) cover
+864 assignments. The model takes conduct, authority, good faith and other
+legal findings as inputs. The attribution conditions are sufficient routes
+under the specified subsections. Other sources of liability and remedies
+require separate analysis.
+
+```sh
+python3 -m tools.verify_disability_attribution
+python3 -m tools.check_disability_attribution --check --verify-lean
+python3 -m tools.draft_disability_attribution --check --verify-lean
+```

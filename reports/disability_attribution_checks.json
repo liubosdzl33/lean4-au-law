@@ -1,0 +1,21 @@
+{
+  "model_sha256": "b36dbcd6c3c91483493b20e34032f11898405a4ae51d0ad10221ac46a79dff36",
+  "pins_sha256": "64d0762d5a217e533d6db5ef2518ddcbc054ebcf5faf46ea60395cb016b17deb",
+  "cases_sha256": "c6b3a490689c2bc5e87ffd006e4a74a3d860014ed8623de76ef8371a94c1330c",
+  "counts": {
+    "exemption_58": 32,
+    "victimisation_58a": 16,
+    "deemed_act_122": 60,
+    "mind_definition_123": 10,
+    "mind_123": 128,
+    "conduct_123": 512,
+    "engage_123": 8,
+    "submission_126": 8,
+    "imprisonment_123": 4,
+    "action_125": 4,
+    "employer_124": 2,
+    "damages_126": 80
+  },
+  "total": 864,
+  "limits": "Representative authority, conduct, state of mind, diligence and liability findings are supplied. Attribution routes are sufficient screens and do not exclude other routes."
+}

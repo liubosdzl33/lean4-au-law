@@ -85,3 +85,21 @@ This is a drafting estimate for the pinned queue. It excludes failed-segment
 retries, legal review, formalization and legislation outside that queue.
 The estimate includes historical source versions and cannot establish when
 all Australian law will be formally verified.
+
+## Queue estimate and worker changes
+
+The [20 December snapshot](../reports/segment_campaign_estimate_20261220_063722_aedt.json)
+has 46,152 segments across 51 pinned sources. Of these, 40,037 are
+unreviewed drafts, 3,761 failed and 2,354 remain pending. The observed
+2.44-hour rate was about 158 net first-pass segments per hour, giving a
+rough 14.9-hour projection for pending segments. It excludes retries,
+legal review and Lean formalisation. The aged-care source changed workers
+and is excluded from the rate calculation while remaining in the queue totals.
+The benchmark also competed for the local inference lock during this period.
+
+```sh
+python3 -m tools.estimate_segment_campaign \
+  --baseline reports/segment_campaign_estimate_20261220_041036_aedt.json \
+  --current-snapshot reports/segment_campaign_snapshot_20261220_063722_aedt.json \
+  --exclude-reassigned
+```

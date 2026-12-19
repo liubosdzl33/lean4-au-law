@@ -72,6 +72,27 @@ class EstimateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "worker assignment changed"):
             estimate(snapshot(0, 10, 1), current)
 
+    def test_reassigned_source_can_be_excluded_from_rate(self):
+        baseline, current = snapshot(0, 10, 1), snapshot(2, 20, 1)
+        current["sources"][0].update(worker_model="remote", worker_backend="strata")
+        baseline["sources"].append({"source": "other", "version": "v1", "unreviewed": 5,
+                                    "failed": 0, "segments": 30})
+        current["sources"].append({"source": "other", "version": "v1", "unreviewed": 15,
+                                   "failed": 0, "segments": 30})
+        result = estimate(baseline, current, exclude_reassigned=True)
+        self.assertEqual(result["first_pass_segments_per_hour"], 5)
+        self.assertEqual(result["pending"], 94)
+        self.assertEqual(result["reassigned_sources_excluded_from_rate"],
+                         [{"source": "example", "version": "v1"}])
+
+    def test_saved_reassignment_estimate_is_reproducible(self):
+        root = Path(__file__).resolve().parents[1] / "reports"
+        baseline = read_snapshot(root / "segment_campaign_estimate_20261220_041036_aedt.json")
+        current = read_snapshot(root / "segment_campaign_snapshot_20261220_063722_aedt.json")
+        recorded = json.loads((root / "segment_campaign_estimate_20261220_063722_aedt.json").read_text())
+        for key, value in estimate(baseline, current, exclude_reassigned=True).items():
+            self.assertEqual(recorded[key], value)
+
     def test_assignments_bind_exact_source_hash(self):
         source = {"key": "example", "version_id": "v1", "sha256": "a" * 64}
         assignment = {"source": "example", "version": "v1", "source_sha256": "a" * 64,

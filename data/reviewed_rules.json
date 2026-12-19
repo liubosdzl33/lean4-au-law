@@ -232672,6 +232672,470 @@
       "excerpt_sha256": "c110f0ce63551a986e6269298dbb80d0631fa75f8cc183c4f95dc32b19ca4f07",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 5 — Other unfair practices / section 168 Harassment and coercion / subsection (2B)"
+    },
+    {
+      "id": "acl_transaction_offences_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supply must be to a consumer, with relevant guarantees and a subsection 66(1) determination applying.",
+      "boolean_inputs": [
+        "supply",
+        "consumer",
+        "guarantees",
+        "determination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supply"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "guarantees"
+          },
+          {
+            "var": "determination"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "169",
+      "provision_key": "v3:78d8bfd61452a59ef80ed2d25861111e0799c2a2c868ce867fd6c8ae9ebb328b",
+      "extractor_version": 5,
+      "excerpt_sha256": "96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_notice_route",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Delivery at the supplier premises requires display there. Otherwise the notice must be drawn to the consumer attention before agreement.",
+      "boolean_inputs": [
+        "takesAtPremises",
+        "displayed",
+        "attentionBeforeAgreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "takesAtPremises"
+              },
+              {
+                "var": "displayed"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "takesAtPremises"
+                }
+              },
+              {
+                "var": "attentionBeforeAgreement"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "169",
+      "provision_key": "v3:78d8bfd61452a59ef80ed2d25861111e0799c2a2c868ce867fd6c8ae9ebb328b",
+      "extractor_version": 5,
+      "excerpt_sha256": "96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_notice_complies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must meet and be handled in accordance with the determination and the applicable delivery route.",
+      "boolean_inputs": [
+        "meetsRequirements",
+        "accordance",
+        "routeComplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetsRequirements"
+          },
+          {
+            "var": "accordance"
+          },
+          {
+            "var": "routeComplies"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "169",
+      "provision_key": "v3:78d8bfd61452a59ef80ed2d25861111e0799c2a2c868ce867fd6c8ae9ebb328b",
+      "extractor_version": 5,
+      "excerpt_sha256": "96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_offence_169",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The qualifying supply and failure of the applicable notice requirement are required.",
+      "boolean_inputs": [
+        "scope",
+        "noticeComplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "not": {
+              "var": "noticeComplies"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "169",
+      "provision_key": "v3:78d8bfd61452a59ef80ed2d25861111e0799c2a2c868ce867fd6c8ae9ebb328b",
+      "extractor_version": 5,
+      "excerpt_sha256": "96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_corporate_169",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "169",
+      "provision_key": "v3:78d8bfd61452a59ef80ed2d25861111e0799c2a2c868ce867fd6c8ae9ebb328b",
+      "extractor_version": 5,
+      "excerpt_sha256": "96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_individual_169",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "169",
+      "provision_key": "v3:78d8bfd61452a59ef80ed2d25861111e0799c2a2c868ce867fd6c8ae9ebb328b",
+      "extractor_version": 5,
+      "excerpt_sha256": "96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_prohibited_hours",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sunday or a public holiday is prohibited throughout. Other days have a 9 am start and a 6 pm end, except Saturday ends at 5 pm. Clock findings must be consistent.",
+      "boolean_inputs": [
+        "sunday",
+        "publicHoliday",
+        "beforeNine",
+        "saturday",
+        "afterFive",
+        "afterSix"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sunday"
+          },
+          {
+            "var": "publicHoliday"
+          },
+          {
+            "var": "beforeNine"
+          },
+          {
+            "and": [
+              {
+                "var": "saturday"
+              },
+              {
+                "var": "afterFive"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "saturday"
+                }
+              },
+              {
+                "var": "afterSix"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "170",
+      "provision_key": "v3:119c1fb378847b147b848ff18cf09f659595b19b55f05fb6387d7be1bc31131c",
+      "extractor_version": 5,
+      "excerpt_sha256": "04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_contact",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The dealer calls on a person for negotiating an unsolicited consumer agreement or an incidental or related purpose.",
+      "boolean_inputs": [
+        "dealer",
+        "callsOn",
+        "negotiationPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealer"
+          },
+          {
+            "var": "callsOn"
+          },
+          {
+            "var": "negotiationPurpose"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "170",
+      "provision_key": "v3:119c1fb378847b147b848ff18cf09f659595b19b55f05fb6387d7be1bc31131c",
+      "extractor_version": 5,
+      "excerpt_sha256": "04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The contact must accord with consent given to the dealer or agent outside their presence.",
+      "boolean_inputs": [
+        "inAccordance",
+        "givenToDealerOrAgent",
+        "givenInPresence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inAccordance"
+          },
+          {
+            "var": "givenToDealerOrAgent"
+          },
+          {
+            "not": {
+              "var": "givenInPresence"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "170",
+      "provision_key": "v3:119c1fb378847b147b848ff18cf09f659595b19b55f05fb6387d7be1bc31131c",
+      "extractor_version": 5,
+      "excerpt_sha256": "04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (2)"
+    },
+    {
+      "id": "acl_transaction_offences_offence_170",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prohibited-hours contact is screened subject to the subsection 170(2) consent exception.",
+      "boolean_inputs": [
+        "contact",
+        "prohibited",
+        "consent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contact"
+          },
+          {
+            "var": "prohibited"
+          },
+          {
+            "not": {
+              "var": "consent"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "170",
+      "provision_key": "v3:119c1fb378847b147b848ff18cf09f659595b19b55f05fb6387d7be1bc31131c",
+      "extractor_version": 5,
+      "excerpt_sha256": "04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_corporate_170",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "170",
+      "provision_key": "v3:119c1fb378847b147b848ff18cf09f659595b19b55f05fb6387d7be1bc31131c",
+      "extractor_version": 5,
+      "excerpt_sha256": "04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_individual_170",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "170",
+      "provision_key": "v3:119c1fb378847b147b848ff18cf09f659595b19b55f05fb6387d7be1bc31131c",
+      "extractor_version": 5,
+      "excerpt_sha256": "04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All three disclosures must be made as soon as practicable and before negotiation. Advice about purpose and leaving must be clear.",
+      "boolean_inputs": [
+        "asap",
+        "beforeNegotiating",
+        "purposeAdvised",
+        "leaveAdvised",
+        "identityProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asap"
+          },
+          {
+            "var": "beforeNegotiating"
+          },
+          {
+            "var": "purposeAdvised"
+          },
+          {
+            "var": "leaveAdvised"
+          },
+          {
+            "var": "identityProvided"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "171",
+      "provision_key": "v3:a38b4d5ec7474a73acdb0e1dc21b3a4b53c43d69ca75b1b02b289400e1676466",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 171 Disclosing purpose and identity / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_offence_171",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying dealer call with any missing or untimely required disclosure meets this selected screen.",
+      "boolean_inputs": [
+        "contact",
+        "disclosureComplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contact"
+          },
+          {
+            "not": {
+              "var": "disclosureComplies"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "171",
+      "provision_key": "v3:a38b4d5ec7474a73acdb0e1dc21b3a4b53c43d69ca75b1b02b289400e1676466",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 171 Disclosing purpose and identity / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_corporate_171",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "171",
+      "provision_key": "v3:a38b4d5ec7474a73acdb0e1dc21b3a4b53c43d69ca75b1b02b289400e1676466",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 171 Disclosing purpose and identity / subsection (1)"
+    },
+    {
+      "id": "acl_transaction_offences_individual_171",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "171",
+      "provision_key": "v3:a38b4d5ec7474a73acdb0e1dc21b3a4b53c43d69ca75b1b02b289400e1676466",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 171 Disclosing purpose and identity / subsection (1)"
     }
   ]
 }

@@ -18184,6 +18184,318 @@ theorem acl_pricing_practices_individual_168_depends_on_bodyCorporate :
 theorem acl_pricing_practices_individual_168_rejecting_assignment :
     acl_pricing_practices_individual_168 true = false := rfl
 
+/- Reviewed on 2026-12-19. The supply must be to a consumer, with relevant guarantees and a subsection 66(1) determination applying.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2. -/
+def acl_transaction_offences_scope (supply consumer guarantees determination : Bool) : Bool :=
+  (supply && consumer && guarantees && determination)
+theorem acl_transaction_offences_scope_satisfying_assignment :
+    acl_transaction_offences_scope true true true true = true := rfl
+theorem acl_transaction_offences_scope_depends_on_supply :
+    (acl_transaction_offences_scope false true true true = false) ∧
+      acl_transaction_offences_scope true true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_scope_depends_on_consumer :
+    (acl_transaction_offences_scope true false true true = false) ∧
+      acl_transaction_offences_scope true true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_scope_depends_on_guarantees :
+    (acl_transaction_offences_scope true true false true = false) ∧
+      acl_transaction_offences_scope true true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_scope_depends_on_determination :
+    (acl_transaction_offences_scope true true true false = false) ∧
+      acl_transaction_offences_scope true true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_scope_rejecting_assignment :
+    acl_transaction_offences_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Delivery at the supplier premises requires display there. Otherwise the notice must be drawn to the consumer attention before agreement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2. -/
+def acl_transaction_offences_notice_route (takesAtPremises displayed attentionBeforeAgreement : Bool) : Bool :=
+  ((takesAtPremises && displayed) || ((!takesAtPremises) && attentionBeforeAgreement))
+theorem acl_transaction_offences_notice_route_satisfying_assignment :
+    acl_transaction_offences_notice_route false false true = true := rfl
+theorem acl_transaction_offences_notice_route_depends_on_takesAtPremises :
+    (acl_transaction_offences_notice_route false false true = true) ∧
+      acl_transaction_offences_notice_route true false true = false := by constructor <;> rfl
+theorem acl_transaction_offences_notice_route_depends_on_displayed :
+    (acl_transaction_offences_notice_route true false false = false) ∧
+      acl_transaction_offences_notice_route true true false = true := by constructor <;> rfl
+theorem acl_transaction_offences_notice_route_depends_on_attentionBeforeAgreement :
+    (acl_transaction_offences_notice_route false false false = false) ∧
+      acl_transaction_offences_notice_route false false true = true := by constructor <;> rfl
+theorem acl_transaction_offences_notice_route_rejecting_assignment :
+    acl_transaction_offences_notice_route false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice must meet and be handled in accordance with the determination and the applicable delivery route.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2. -/
+def acl_transaction_offences_notice_complies (meetsRequirements accordance routeComplies : Bool) : Bool :=
+  (meetsRequirements && accordance && routeComplies)
+theorem acl_transaction_offences_notice_complies_satisfying_assignment :
+    acl_transaction_offences_notice_complies true true true = true := rfl
+theorem acl_transaction_offences_notice_complies_depends_on_meetsRequirements :
+    (acl_transaction_offences_notice_complies false true true = false) ∧
+      acl_transaction_offences_notice_complies true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_notice_complies_depends_on_accordance :
+    (acl_transaction_offences_notice_complies true false true = false) ∧
+      acl_transaction_offences_notice_complies true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_notice_complies_depends_on_routeComplies :
+    (acl_transaction_offences_notice_complies true true false = false) ∧
+      acl_transaction_offences_notice_complies true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_notice_complies_rejecting_assignment :
+    acl_transaction_offences_notice_complies false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The qualifying supply and failure of the applicable notice requirement are required.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2. -/
+def acl_transaction_offences_offence_169 (scope noticeComplies : Bool) : Bool :=
+  (scope && (!noticeComplies))
+theorem acl_transaction_offences_offence_169_satisfying_assignment :
+    acl_transaction_offences_offence_169 true false = true := rfl
+theorem acl_transaction_offences_offence_169_depends_on_scope :
+    (acl_transaction_offences_offence_169 false false = false) ∧
+      acl_transaction_offences_offence_169 true false = true := by constructor <;> rfl
+theorem acl_transaction_offences_offence_169_depends_on_noticeComplies :
+    (acl_transaction_offences_offence_169 true false = true) ∧
+      acl_transaction_offences_offence_169 true true = false := by constructor <;> rfl
+theorem acl_transaction_offences_offence_169_rejecting_assignment :
+    acl_transaction_offences_offence_169 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2. -/
+def acl_transaction_offences_corporate_169 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_transaction_offences_corporate_169_satisfying_assignment :
+    acl_transaction_offences_corporate_169 true = true := rfl
+theorem acl_transaction_offences_corporate_169_depends_on_bodyCorporate :
+    (acl_transaction_offences_corporate_169 false = false) ∧
+      acl_transaction_offences_corporate_169 true = true := by constructor <;> rfl
+theorem acl_transaction_offences_corporate_169_rejecting_assignment :
+    acl_transaction_offences_corporate_169 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 1 — Consumer guarantees / section 169 Display notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 96f10038b6e5e0f6fb5b94494d1010da48c10c5b931d84b1e32b28d74c5d89a2. -/
+def acl_transaction_offences_individual_169 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_transaction_offences_individual_169_satisfying_assignment :
+    acl_transaction_offences_individual_169 false = true := rfl
+theorem acl_transaction_offences_individual_169_depends_on_bodyCorporate :
+    (acl_transaction_offences_individual_169 false = true) ∧
+      acl_transaction_offences_individual_169 true = false := by constructor <;> rfl
+theorem acl_transaction_offences_individual_169_rejecting_assignment :
+    acl_transaction_offences_individual_169 true = false := rfl
+
+/- Reviewed on 2026-12-19. Sunday or a public holiday is prohibited throughout. Other days have a 9 am start and a 6 pm end, except Saturday ends at 5 pm. Clock findings must be consistent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363. -/
+def acl_transaction_offences_prohibited_hours (sunday publicHoliday beforeNine saturday afterFive afterSix : Bool) : Bool :=
+  (sunday || publicHoliday || beforeNine || (saturday && afterFive) || ((!saturday) && afterSix))
+theorem acl_transaction_offences_prohibited_hours_satisfying_assignment :
+    acl_transaction_offences_prohibited_hours false false false false false true = true := rfl
+theorem acl_transaction_offences_prohibited_hours_depends_on_sunday :
+    (acl_transaction_offences_prohibited_hours false false false false false false = false) ∧
+      acl_transaction_offences_prohibited_hours true false false false false false = true := by constructor <;> rfl
+theorem acl_transaction_offences_prohibited_hours_depends_on_publicHoliday :
+    (acl_transaction_offences_prohibited_hours false false false false false false = false) ∧
+      acl_transaction_offences_prohibited_hours false true false false false false = true := by constructor <;> rfl
+theorem acl_transaction_offences_prohibited_hours_depends_on_beforeNine :
+    (acl_transaction_offences_prohibited_hours false false false false false false = false) ∧
+      acl_transaction_offences_prohibited_hours false false true false false false = true := by constructor <;> rfl
+theorem acl_transaction_offences_prohibited_hours_depends_on_saturday :
+    (acl_transaction_offences_prohibited_hours false false false false false true = true) ∧
+      acl_transaction_offences_prohibited_hours false false false true false true = false := by constructor <;> rfl
+theorem acl_transaction_offences_prohibited_hours_depends_on_afterFive :
+    (acl_transaction_offences_prohibited_hours false false false true false false = false) ∧
+      acl_transaction_offences_prohibited_hours false false false true true false = true := by constructor <;> rfl
+theorem acl_transaction_offences_prohibited_hours_depends_on_afterSix :
+    (acl_transaction_offences_prohibited_hours false false false false false false = false) ∧
+      acl_transaction_offences_prohibited_hours false false false false false true = true := by constructor <;> rfl
+theorem acl_transaction_offences_prohibited_hours_rejecting_assignment :
+    acl_transaction_offences_prohibited_hours false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The dealer calls on a person for negotiating an unsolicited consumer agreement or an incidental or related purpose.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363. -/
+def acl_transaction_offences_contact (dealer callsOn negotiationPurpose : Bool) : Bool :=
+  (dealer && callsOn && negotiationPurpose)
+theorem acl_transaction_offences_contact_satisfying_assignment :
+    acl_transaction_offences_contact true true true = true := rfl
+theorem acl_transaction_offences_contact_depends_on_dealer :
+    (acl_transaction_offences_contact false true true = false) ∧
+      acl_transaction_offences_contact true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_contact_depends_on_callsOn :
+    (acl_transaction_offences_contact true false true = false) ∧
+      acl_transaction_offences_contact true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_contact_depends_on_negotiationPurpose :
+    (acl_transaction_offences_contact true true false = false) ∧
+      acl_transaction_offences_contact true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_contact_rejecting_assignment :
+    acl_transaction_offences_contact false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The contact must accord with consent given to the dealer or agent outside their presence.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363. -/
+def acl_transaction_offences_consent (inAccordance givenToDealerOrAgent givenInPresence : Bool) : Bool :=
+  (inAccordance && givenToDealerOrAgent && (!givenInPresence))
+theorem acl_transaction_offences_consent_satisfying_assignment :
+    acl_transaction_offences_consent true true false = true := rfl
+theorem acl_transaction_offences_consent_depends_on_inAccordance :
+    (acl_transaction_offences_consent false true false = false) ∧
+      acl_transaction_offences_consent true true false = true := by constructor <;> rfl
+theorem acl_transaction_offences_consent_depends_on_givenToDealerOrAgent :
+    (acl_transaction_offences_consent true false false = false) ∧
+      acl_transaction_offences_consent true true false = true := by constructor <;> rfl
+theorem acl_transaction_offences_consent_depends_on_givenInPresence :
+    (acl_transaction_offences_consent true true false = true) ∧
+      acl_transaction_offences_consent true true true = false := by constructor <;> rfl
+theorem acl_transaction_offences_consent_rejecting_assignment :
+    acl_transaction_offences_consent false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The prohibited-hours contact is screened subject to the subsection 170(2) consent exception.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363. -/
+def acl_transaction_offences_offence_170 (contact prohibited consent : Bool) : Bool :=
+  (contact && prohibited && (!consent))
+theorem acl_transaction_offences_offence_170_satisfying_assignment :
+    acl_transaction_offences_offence_170 true true false = true := rfl
+theorem acl_transaction_offences_offence_170_depends_on_contact :
+    (acl_transaction_offences_offence_170 false true false = false) ∧
+      acl_transaction_offences_offence_170 true true false = true := by constructor <;> rfl
+theorem acl_transaction_offences_offence_170_depends_on_prohibited :
+    (acl_transaction_offences_offence_170 true false false = false) ∧
+      acl_transaction_offences_offence_170 true true false = true := by constructor <;> rfl
+theorem acl_transaction_offences_offence_170_depends_on_consent :
+    (acl_transaction_offences_offence_170 true true false = true) ∧
+      acl_transaction_offences_offence_170 true true true = false := by constructor <;> rfl
+theorem acl_transaction_offences_offence_170_rejecting_assignment :
+    acl_transaction_offences_offence_170 false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363. -/
+def acl_transaction_offences_corporate_170 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_transaction_offences_corporate_170_satisfying_assignment :
+    acl_transaction_offences_corporate_170 true = true := rfl
+theorem acl_transaction_offences_corporate_170_depends_on_bodyCorporate :
+    (acl_transaction_offences_corporate_170 false = false) ∧
+      acl_transaction_offences_corporate_170 true = true := by constructor <;> rfl
+theorem acl_transaction_offences_corporate_170_rejecting_assignment :
+    acl_transaction_offences_corporate_170 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 170 Permitted hours for negotiating an unsolicited consumer agreement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363. -/
+def acl_transaction_offences_individual_170 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_transaction_offences_individual_170_satisfying_assignment :
+    acl_transaction_offences_individual_170 false = true := rfl
+theorem acl_transaction_offences_individual_170_depends_on_bodyCorporate :
+    (acl_transaction_offences_individual_170 false = true) ∧
+      acl_transaction_offences_individual_170 true = false := by constructor <;> rfl
+theorem acl_transaction_offences_individual_170_rejecting_assignment :
+    acl_transaction_offences_individual_170 true = false := rfl
+
+/- Reviewed on 2026-12-19. All three disclosures must be made as soon as practicable and before negotiation. Advice about purpose and leaving must be clear.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 171 Disclosing purpose and identity / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389. -/
+def acl_transaction_offences_disclosure (asap beforeNegotiating purposeAdvised leaveAdvised identityProvided : Bool) : Bool :=
+  (asap && beforeNegotiating && purposeAdvised && leaveAdvised && identityProvided)
+theorem acl_transaction_offences_disclosure_satisfying_assignment :
+    acl_transaction_offences_disclosure true true true true true = true := rfl
+theorem acl_transaction_offences_disclosure_depends_on_asap :
+    (acl_transaction_offences_disclosure false true true true true = false) ∧
+      acl_transaction_offences_disclosure true true true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_disclosure_depends_on_beforeNegotiating :
+    (acl_transaction_offences_disclosure true false true true true = false) ∧
+      acl_transaction_offences_disclosure true true true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_disclosure_depends_on_purposeAdvised :
+    (acl_transaction_offences_disclosure true true false true true = false) ∧
+      acl_transaction_offences_disclosure true true true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_disclosure_depends_on_leaveAdvised :
+    (acl_transaction_offences_disclosure true true true false true = false) ∧
+      acl_transaction_offences_disclosure true true true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_disclosure_depends_on_identityProvided :
+    (acl_transaction_offences_disclosure true true true true false = false) ∧
+      acl_transaction_offences_disclosure true true true true true = true := by constructor <;> rfl
+theorem acl_transaction_offences_disclosure_rejecting_assignment :
+    acl_transaction_offences_disclosure false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A qualifying dealer call with any missing or untimely required disclosure meets this selected screen.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 171 Disclosing purpose and identity / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389. -/
+def acl_transaction_offences_offence_171 (contact disclosureComplies : Bool) : Bool :=
+  (contact && (!disclosureComplies))
+theorem acl_transaction_offences_offence_171_satisfying_assignment :
+    acl_transaction_offences_offence_171 true false = true := rfl
+theorem acl_transaction_offences_offence_171_depends_on_contact :
+    (acl_transaction_offences_offence_171 false false = false) ∧
+      acl_transaction_offences_offence_171 true false = true := by constructor <;> rfl
+theorem acl_transaction_offences_offence_171_depends_on_disclosureComplies :
+    (acl_transaction_offences_offence_171 true false = true) ∧
+      acl_transaction_offences_offence_171 true true = false := by constructor <;> rfl
+theorem acl_transaction_offences_offence_171_rejecting_assignment :
+    acl_transaction_offences_offence_171 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 171 Disclosing purpose and identity / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389. -/
+def acl_transaction_offences_corporate_171 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_transaction_offences_corporate_171_satisfying_assignment :
+    acl_transaction_offences_corporate_171 true = true := rfl
+theorem acl_transaction_offences_corporate_171_depends_on_bodyCorporate :
+    (acl_transaction_offences_corporate_171 false = false) ∧
+      acl_transaction_offences_corporate_171 true = true := by constructor <;> rfl
+theorem acl_transaction_offences_corporate_171_rejecting_assignment :
+    acl_transaction_offences_corporate_171 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 171 Disclosing purpose and identity / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389. -/
+def acl_transaction_offences_individual_171 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_transaction_offences_individual_171_satisfying_assignment :
+    acl_transaction_offences_individual_171 false = true := rfl
+theorem acl_transaction_offences_individual_171_depends_on_bodyCorporate :
+    (acl_transaction_offences_individual_171 false = true) ∧
+      acl_transaction_offences_individual_171 true = false := by constructor <;> rfl
+theorem acl_transaction_offences_individual_171_rejecting_assignment :
+    acl_transaction_offences_individual_171 true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -28647,5 +28959,197 @@ theorem acl_pricing_practices_individual_168_input_assignments_are_distinct : (b
 theorem acl_pricing_practices_individual_168_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_pricing_practices_individual_168_truth_table_true_count : booleanTrueCount acl_pricing_practices_individual_168_truth_table = 1 := by decide
 theorem acl_pricing_practices_individual_168_truth_table_false_count : booleanFalseCount acl_pricing_practices_individual_168_truth_table = 1 := by decide
+
+def acl_transaction_offences_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supply, consumer, guarantees, determination] =>
+        acl_transaction_offences_scope supply consumer guarantees determination
+    | _ => false)
+theorem acl_transaction_offences_scope_truth_table_row_count : acl_transaction_offences_scope_truth_table.length = 16 := by simp [acl_transaction_offences_scope_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_transaction_offences_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_transaction_offences_scope_truth_table_true_count : booleanTrueCount acl_transaction_offences_scope_truth_table = 1 := by decide
+theorem acl_transaction_offences_scope_truth_table_false_count : booleanFalseCount acl_transaction_offences_scope_truth_table = 15 := by decide
+
+def acl_transaction_offences_notice_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [takesAtPremises, displayed, attentionBeforeAgreement] =>
+        acl_transaction_offences_notice_route takesAtPremises displayed attentionBeforeAgreement
+    | _ => false)
+theorem acl_transaction_offences_notice_route_truth_table_row_count : acl_transaction_offences_notice_route_truth_table.length = 8 := by simp [acl_transaction_offences_notice_route_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_notice_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_transaction_offences_notice_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_transaction_offences_notice_route_truth_table_true_count : booleanTrueCount acl_transaction_offences_notice_route_truth_table = 4 := by decide
+theorem acl_transaction_offences_notice_route_truth_table_false_count : booleanFalseCount acl_transaction_offences_notice_route_truth_table = 4 := by decide
+
+def acl_transaction_offences_notice_complies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [meetsRequirements, accordance, routeComplies] =>
+        acl_transaction_offences_notice_complies meetsRequirements accordance routeComplies
+    | _ => false)
+theorem acl_transaction_offences_notice_complies_truth_table_row_count : acl_transaction_offences_notice_complies_truth_table.length = 8 := by simp [acl_transaction_offences_notice_complies_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_notice_complies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_transaction_offences_notice_complies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_transaction_offences_notice_complies_truth_table_true_count : booleanTrueCount acl_transaction_offences_notice_complies_truth_table = 1 := by decide
+theorem acl_transaction_offences_notice_complies_truth_table_false_count : booleanFalseCount acl_transaction_offences_notice_complies_truth_table = 7 := by decide
+
+def acl_transaction_offences_offence_169_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [scope, noticeComplies] =>
+        acl_transaction_offences_offence_169 scope noticeComplies
+    | _ => false)
+theorem acl_transaction_offences_offence_169_truth_table_row_count : acl_transaction_offences_offence_169_truth_table.length = 4 := by simp [acl_transaction_offences_offence_169_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_offence_169_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_transaction_offences_offence_169_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_transaction_offences_offence_169_truth_table_true_count : booleanTrueCount acl_transaction_offences_offence_169_truth_table = 1 := by decide
+theorem acl_transaction_offences_offence_169_truth_table_false_count : booleanFalseCount acl_transaction_offences_offence_169_truth_table = 3 := by decide
+
+def acl_transaction_offences_corporate_169_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_transaction_offences_corporate_169 bodyCorporate
+    | _ => false)
+theorem acl_transaction_offences_corporate_169_truth_table_row_count : acl_transaction_offences_corporate_169_truth_table.length = 2 := by simp [acl_transaction_offences_corporate_169_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_corporate_169_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_transaction_offences_corporate_169_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_transaction_offences_corporate_169_truth_table_true_count : booleanTrueCount acl_transaction_offences_corporate_169_truth_table = 1 := by decide
+theorem acl_transaction_offences_corporate_169_truth_table_false_count : booleanFalseCount acl_transaction_offences_corporate_169_truth_table = 1 := by decide
+
+def acl_transaction_offences_individual_169_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_transaction_offences_individual_169 bodyCorporate
+    | _ => false)
+theorem acl_transaction_offences_individual_169_truth_table_row_count : acl_transaction_offences_individual_169_truth_table.length = 2 := by simp [acl_transaction_offences_individual_169_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_individual_169_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_transaction_offences_individual_169_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_transaction_offences_individual_169_truth_table_true_count : booleanTrueCount acl_transaction_offences_individual_169_truth_table = 1 := by decide
+theorem acl_transaction_offences_individual_169_truth_table_false_count : booleanFalseCount acl_transaction_offences_individual_169_truth_table = 1 := by decide
+
+def acl_transaction_offences_prohibited_hours_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [sunday, publicHoliday, beforeNine, saturday, afterFive, afterSix] =>
+        acl_transaction_offences_prohibited_hours sunday publicHoliday beforeNine saturday afterFive afterSix
+    | _ => false)
+theorem acl_transaction_offences_prohibited_hours_truth_table_row_count : acl_transaction_offences_prohibited_hours_truth_table.length = 64 := by simp [acl_transaction_offences_prohibited_hours_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_prohibited_hours_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_transaction_offences_prohibited_hours_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_transaction_offences_prohibited_hours_truth_table_true_count : booleanTrueCount acl_transaction_offences_prohibited_hours_truth_table = 60 := by decide
+theorem acl_transaction_offences_prohibited_hours_truth_table_false_count : booleanFalseCount acl_transaction_offences_prohibited_hours_truth_table = 4 := by decide
+
+def acl_transaction_offences_contact_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [dealer, callsOn, negotiationPurpose] =>
+        acl_transaction_offences_contact dealer callsOn negotiationPurpose
+    | _ => false)
+theorem acl_transaction_offences_contact_truth_table_row_count : acl_transaction_offences_contact_truth_table.length = 8 := by simp [acl_transaction_offences_contact_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_contact_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_transaction_offences_contact_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_transaction_offences_contact_truth_table_true_count : booleanTrueCount acl_transaction_offences_contact_truth_table = 1 := by decide
+theorem acl_transaction_offences_contact_truth_table_false_count : booleanFalseCount acl_transaction_offences_contact_truth_table = 7 := by decide
+
+def acl_transaction_offences_consent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [inAccordance, givenToDealerOrAgent, givenInPresence] =>
+        acl_transaction_offences_consent inAccordance givenToDealerOrAgent givenInPresence
+    | _ => false)
+theorem acl_transaction_offences_consent_truth_table_row_count : acl_transaction_offences_consent_truth_table.length = 8 := by simp [acl_transaction_offences_consent_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_consent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_transaction_offences_consent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_transaction_offences_consent_truth_table_true_count : booleanTrueCount acl_transaction_offences_consent_truth_table = 1 := by decide
+theorem acl_transaction_offences_consent_truth_table_false_count : booleanFalseCount acl_transaction_offences_consent_truth_table = 7 := by decide
+
+def acl_transaction_offences_offence_170_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [contact, prohibited, consent] =>
+        acl_transaction_offences_offence_170 contact prohibited consent
+    | _ => false)
+theorem acl_transaction_offences_offence_170_truth_table_row_count : acl_transaction_offences_offence_170_truth_table.length = 8 := by simp [acl_transaction_offences_offence_170_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_offence_170_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_transaction_offences_offence_170_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_transaction_offences_offence_170_truth_table_true_count : booleanTrueCount acl_transaction_offences_offence_170_truth_table = 1 := by decide
+theorem acl_transaction_offences_offence_170_truth_table_false_count : booleanFalseCount acl_transaction_offences_offence_170_truth_table = 7 := by decide
+
+def acl_transaction_offences_corporate_170_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_transaction_offences_corporate_170 bodyCorporate
+    | _ => false)
+theorem acl_transaction_offences_corporate_170_truth_table_row_count : acl_transaction_offences_corporate_170_truth_table.length = 2 := by simp [acl_transaction_offences_corporate_170_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_corporate_170_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_transaction_offences_corporate_170_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_transaction_offences_corporate_170_truth_table_true_count : booleanTrueCount acl_transaction_offences_corporate_170_truth_table = 1 := by decide
+theorem acl_transaction_offences_corporate_170_truth_table_false_count : booleanFalseCount acl_transaction_offences_corporate_170_truth_table = 1 := by decide
+
+def acl_transaction_offences_individual_170_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_transaction_offences_individual_170 bodyCorporate
+    | _ => false)
+theorem acl_transaction_offences_individual_170_truth_table_row_count : acl_transaction_offences_individual_170_truth_table.length = 2 := by simp [acl_transaction_offences_individual_170_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_individual_170_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_transaction_offences_individual_170_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_transaction_offences_individual_170_truth_table_true_count : booleanTrueCount acl_transaction_offences_individual_170_truth_table = 1 := by decide
+theorem acl_transaction_offences_individual_170_truth_table_false_count : booleanFalseCount acl_transaction_offences_individual_170_truth_table = 1 := by decide
+
+def acl_transaction_offences_disclosure_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [asap, beforeNegotiating, purposeAdvised, leaveAdvised, identityProvided] =>
+        acl_transaction_offences_disclosure asap beforeNegotiating purposeAdvised leaveAdvised identityProvided
+    | _ => false)
+theorem acl_transaction_offences_disclosure_truth_table_row_count : acl_transaction_offences_disclosure_truth_table.length = 32 := by simp [acl_transaction_offences_disclosure_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_disclosure_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_transaction_offences_disclosure_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_transaction_offences_disclosure_truth_table_true_count : booleanTrueCount acl_transaction_offences_disclosure_truth_table = 1 := by decide
+theorem acl_transaction_offences_disclosure_truth_table_false_count : booleanFalseCount acl_transaction_offences_disclosure_truth_table = 31 := by decide
+
+def acl_transaction_offences_offence_171_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contact, disclosureComplies] =>
+        acl_transaction_offences_offence_171 contact disclosureComplies
+    | _ => false)
+theorem acl_transaction_offences_offence_171_truth_table_row_count : acl_transaction_offences_offence_171_truth_table.length = 4 := by simp [acl_transaction_offences_offence_171_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_offence_171_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_transaction_offences_offence_171_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_transaction_offences_offence_171_truth_table_true_count : booleanTrueCount acl_transaction_offences_offence_171_truth_table = 1 := by decide
+theorem acl_transaction_offences_offence_171_truth_table_false_count : booleanFalseCount acl_transaction_offences_offence_171_truth_table = 3 := by decide
+
+def acl_transaction_offences_corporate_171_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_transaction_offences_corporate_171 bodyCorporate
+    | _ => false)
+theorem acl_transaction_offences_corporate_171_truth_table_row_count : acl_transaction_offences_corporate_171_truth_table.length = 2 := by simp [acl_transaction_offences_corporate_171_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_corporate_171_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_transaction_offences_corporate_171_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_transaction_offences_corporate_171_truth_table_true_count : booleanTrueCount acl_transaction_offences_corporate_171_truth_table = 1 := by decide
+theorem acl_transaction_offences_corporate_171_truth_table_false_count : booleanFalseCount acl_transaction_offences_corporate_171_truth_table = 1 := by decide
+
+def acl_transaction_offences_individual_171_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_transaction_offences_individual_171 bodyCorporate
+    | _ => false)
+theorem acl_transaction_offences_individual_171_truth_table_row_count : acl_transaction_offences_individual_171_truth_table.length = 2 := by simp [acl_transaction_offences_individual_171_truth_table, booleanAssignments_length]
+theorem acl_transaction_offences_individual_171_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_transaction_offences_individual_171_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_transaction_offences_individual_171_truth_table_true_count : booleanTrueCount acl_transaction_offences_individual_171_truth_table = 1 := by decide
+theorem acl_transaction_offences_individual_171_truth_table_false_count : booleanFalseCount acl_transaction_offences_individual_171_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

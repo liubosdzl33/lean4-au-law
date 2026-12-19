@@ -1,0 +1,198 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "170",
+  "provision_key": "v3:119c1fb378847b147b848ff18cf09f659595b19b55f05fb6387d7be1bc31131c",
+  "provision_sha256": "04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "170": {
+      "start": 0,
+      "end": 870,
+      "sha256": "04706ff1aead0a74bb4b56c0b3fdc5342338205602ca41928038f79483e72363"
+    },
+    "170(1)": {
+      "start": 70,
+      "end": 519,
+      "sha256": "ded95abfa377e3a4de896c5e5c99b641274df7b35fd13433b45a48ff0997614a"
+    },
+    "170(2)": {
+      "start": 520,
+      "end": 816,
+      "sha256": "bffbf185e7853db403aee069d7a1b335377cef49b80be885276b362fad56b6bf"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_transaction_offences_prohibited_hours",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "sunday",
+        "publicHoliday",
+        "beforeNine",
+        "saturday",
+        "afterFive",
+        "afterSix"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sunday"
+          },
+          {
+            "var": "publicHoliday"
+          },
+          {
+            "var": "beforeNine"
+          },
+          {
+            "and": [
+              {
+                "var": "saturday"
+              },
+              {
+                "var": "afterFive"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "saturday"
+                }
+              },
+              {
+                "var": "afterSix"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Sunday or a public holiday is prohibited throughout. Other days have a 9 am start and a 6 pm end, except Saturday ends at 5 pm. Clock findings must be consistent.",
+      "passage_ids": [
+        "170(1)"
+      ]
+    },
+    {
+      "id": "acl_transaction_offences_contact",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "dealer",
+        "callsOn",
+        "negotiationPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealer"
+          },
+          {
+            "var": "callsOn"
+          },
+          {
+            "var": "negotiationPurpose"
+          }
+        ]
+      },
+      "review_note": "The dealer calls on a person for negotiating an unsolicited consumer agreement or an incidental or related purpose.",
+      "passage_ids": [
+        "170(1)"
+      ]
+    },
+    {
+      "id": "acl_transaction_offences_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inAccordance",
+        "givenToDealerOrAgent",
+        "givenInPresence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inAccordance"
+          },
+          {
+            "var": "givenToDealerOrAgent"
+          },
+          {
+            "not": {
+              "var": "givenInPresence"
+            }
+          }
+        ]
+      },
+      "review_note": "The contact must accord with consent given to the dealer or agent outside their presence.",
+      "passage_ids": [
+        "170(2)"
+      ]
+    },
+    {
+      "id": "acl_transaction_offences_offence_170",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "contact",
+        "prohibited",
+        "consent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contact"
+          },
+          {
+            "var": "prohibited"
+          },
+          {
+            "not": {
+              "var": "consent"
+            }
+          }
+        ]
+      },
+      "review_note": "The prohibited-hours contact is screened subject to the subsection 170(2) consent exception.",
+      "passage_ids": [
+        "170(1)"
+      ]
+    },
+    {
+      "id": "acl_transaction_offences_corporate_170",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $50,000.",
+      "passage_ids": [
+        "170(1)"
+      ]
+    },
+    {
+      "id": "acl_transaction_offences_individual_170",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "passage_ids": [
+        "170(1)"
+      ]
+    }
+  ]
+}

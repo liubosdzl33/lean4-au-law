@@ -57630,6 +57630,424 @@
       },
       "expect": "disjoint",
       "interpretation": "The determinable-benefit and turnover corporate penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-transactions-premises",
+      "variables": [
+        "at",
+        "display",
+        "attention"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_notice_route",
+          "inputs": {
+            "takesAtPremises": {
+              "var": "at"
+            },
+            "displayed": {
+              "var": "display"
+            },
+            "attentionBeforeAgreement": {
+              "var": "attention"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "at"
+          },
+          {
+            "not": {
+              "var": "display"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "At-premises delivery requires display at the premises."
+    },
+    {
+      "id": "acl-transactions-other-delivery",
+      "variables": [
+        "at",
+        "display",
+        "attention"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_notice_route",
+          "inputs": {
+            "takesAtPremises": {
+              "var": "at"
+            },
+            "displayed": {
+              "var": "display"
+            },
+            "attentionBeforeAgreement": {
+              "var": "attention"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "at"
+            }
+          },
+          {
+            "not": {
+              "var": "attention"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Other delivery requires attention before agreement."
+    },
+    {
+      "id": "acl-transactions-scope",
+      "variables": [
+        "supply",
+        "consumer",
+        "guarantees",
+        "determination",
+        "complies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_offence_169",
+          "inputs": {
+            "scope": {
+              "rule": {
+                "id": "acl_transaction_offences_scope",
+                "inputs": {
+                  "supply": {
+                    "var": "supply"
+                  },
+                  "consumer": {
+                    "var": "consumer"
+                  },
+                  "guarantees": {
+                    "var": "guarantees"
+                  },
+                  "determination": {
+                    "var": "determination"
+                  }
+                }
+              }
+            },
+            "noticeComplies": {
+              "var": "complies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "determination"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The display offence requires an applicable determination."
+    },
+    {
+      "id": "acl-transactions-sunday",
+      "variables": [
+        "sun",
+        "holiday",
+        "before",
+        "sat",
+        "five",
+        "six"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_prohibited_hours",
+          "inputs": {
+            "sunday": {
+              "var": "sun"
+            },
+            "publicHoliday": {
+              "var": "holiday"
+            },
+            "beforeNine": {
+              "var": "before"
+            },
+            "saturday": {
+              "var": "sat"
+            },
+            "afterFive": {
+              "var": "five"
+            },
+            "afterSix": {
+              "var": "six"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "sun"
+          },
+          {
+            "var": "holiday"
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "Sunday and public holiday calls fall within the prohibited hours."
+    },
+    {
+      "id": "acl-transactions-consent-presence",
+      "variables": [
+        "accord",
+        "given",
+        "present"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_consent",
+          "inputs": {
+            "inAccordance": {
+              "var": "accord"
+            },
+            "givenToDealerOrAgent": {
+              "var": "given"
+            },
+            "givenInPresence": {
+              "var": "present"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "present"
+      },
+      "expect": "disjoint",
+      "interpretation": "Consent given in the dealer or agent presence cannot satisfy the exception."
+    },
+    {
+      "id": "acl-transactions-consent-excludes-hours",
+      "variables": [
+        "contact",
+        "prohibited",
+        "consent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_offence_170",
+          "inputs": {
+            "contact": {
+              "var": "contact"
+            },
+            "prohibited": {
+              "var": "prohibited"
+            },
+            "consent": {
+              "var": "consent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "consent"
+      },
+      "expect": "disjoint",
+      "interpretation": "Qualifying consent excludes the hours screen."
+    },
+    {
+      "id": "acl-transactions-disclosure-independent",
+      "variables": [
+        "contact",
+        "consent",
+        "disclosure"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_offence_171",
+          "inputs": {
+            "contact": {
+              "var": "contact"
+            },
+            "disclosureComplies": {
+              "var": "disclosure"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "consent"
+      },
+      "expect": "overlap",
+      "interpretation": "Section 170 consent can coexist with a section 171 disclosure failure."
+    },
+    {
+      "id": "acl-transactions-disclosure-timing",
+      "variables": [
+        "asap",
+        "before",
+        "purpose",
+        "leave",
+        "identity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_disclosure",
+          "inputs": {
+            "asap": {
+              "var": "asap"
+            },
+            "beforeNegotiating": {
+              "var": "before"
+            },
+            "purposeAdvised": {
+              "var": "purpose"
+            },
+            "leaveAdvised": {
+              "var": "leave"
+            },
+            "identityProvided": {
+              "var": "identity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "before"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "All disclosures must precede negotiation."
+    },
+    {
+      "id": "acl-transactions-identity",
+      "variables": [
+        "asap",
+        "before",
+        "purpose",
+        "leave",
+        "identity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_disclosure",
+          "inputs": {
+            "asap": {
+              "var": "asap"
+            },
+            "beforeNegotiating": {
+              "var": "before"
+            },
+            "purposeAdvised": {
+              "var": "purpose"
+            },
+            "leaveAdvised": {
+              "var": "leave"
+            },
+            "identityProvided": {
+              "var": "identity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "identity"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The prescribed identity information must be provided."
+    },
+    {
+      "id": "acl-transactions-penalty-169",
+      "variables": [
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_corporate_169",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_transaction_offences_individual_169",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalties are separate branches."
+    },
+    {
+      "id": "acl-transactions-penalty-170",
+      "variables": [
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_corporate_170",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_transaction_offences_individual_170",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalties are separate branches."
+    },
+    {
+      "id": "acl-transactions-penalty-171",
+      "variables": [
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_transaction_offences_corporate_171",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_transaction_offences_individual_171",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalties are separate branches."
     }
   ]
 }

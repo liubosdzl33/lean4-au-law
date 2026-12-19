@@ -1,0 +1,129 @@
+{
+  "rules": [
+    {
+      "id": "acl_transaction_offences_prohibited_hours",
+      "rule_sha256": "265696ebfe45cf060a2c83dc6de20ca7c3d96bb93f49b8ebcd173799c532e5bb",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "170",
+      "provision_key": "v3:119c1fb378847b147b848ff18cf09f659595b19b55f05fb6387d7be1bc31131c",
+      "inputs": [
+        "sunday",
+        "publicHoliday",
+        "beforeNine",
+        "saturday",
+        "afterFive",
+        "afterSix"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "var": "beforeNine"
+          },
+          {
+            "var": "publicHoliday"
+          },
+          {
+            "var": "sunday"
+          },
+          {
+            "and": [
+              {
+                "var": "afterFive"
+              },
+              {
+                "var": "afterSix"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "saturday"
+                }
+              },
+              {
+                "var": "afterSix"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "saturday"
+              },
+              {
+                "var": "afterFive"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 64
+    },
+    {
+      "id": "acl_transaction_offences_consent",
+      "rule_sha256": "14630a4cf33b431aa27a70fee8be6bddafd02cb1085ebc8ea089dcd8945a95d4",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "170",
+      "provision_key": "v3:119c1fb378847b147b848ff18cf09f659595b19b55f05fb6387d7be1bc31131c",
+      "inputs": [
+        "inAccordance",
+        "givenToDealerOrAgent",
+        "givenInPresence"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "inAccordance"
+          },
+          {
+            "var": "givenToDealerOrAgent"
+          },
+          {
+            "not": {
+              "var": "givenInPresence"
+            }
+          }
+        ]
+      },
+      "assignments": 8
+    },
+    {
+      "id": "acl_transaction_offences_disclosure",
+      "rule_sha256": "e767e264e23649e553bfa3c1f7fafed43d64a8deeb8454564919e84e55ea18ce",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "171",
+      "provision_key": "v3:a38b4d5ec7474a73acdb0e1dc21b3a4b53c43d69ca75b1b02b289400e1676466",
+      "inputs": [
+        "asap",
+        "beforeNegotiating",
+        "purposeAdvised",
+        "leaveAdvised",
+        "identityProvided"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "asap"
+          },
+          {
+            "var": "beforeNegotiating"
+          },
+          {
+            "var": "purposeAdvised"
+          },
+          {
+            "var": "leaveAdvised"
+          },
+          {
+            "var": "identityProvided"
+          }
+        ]
+      },
+      "assignments": 32
+    }
+  ],
+  "lean_sha256": "5c8d45e858b83ab01e32b289ae3f827a7b6f79a01b3a5890b901becd0bcd44c4",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

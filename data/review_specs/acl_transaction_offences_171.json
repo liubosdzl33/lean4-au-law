@@ -1,0 +1,116 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "171",
+  "provision_key": "v3:a38b4d5ec7474a73acdb0e1dc21b3a4b53c43d69ca75b1b02b289400e1676466",
+  "provision_sha256": "1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "171": {
+      "start": 0,
+      "end": 867,
+      "sha256": "1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389"
+    },
+    "171(1)": {
+      "start": 36,
+      "end": 813,
+      "sha256": "38ac15a602e185cb88ad7aa9de66bde5c9dd9117b38b3fad1882c3f2f186b06b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_transaction_offences_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asap",
+        "beforeNegotiating",
+        "purposeAdvised",
+        "leaveAdvised",
+        "identityProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asap"
+          },
+          {
+            "var": "beforeNegotiating"
+          },
+          {
+            "var": "purposeAdvised"
+          },
+          {
+            "var": "leaveAdvised"
+          },
+          {
+            "var": "identityProvided"
+          }
+        ]
+      },
+      "review_note": "All three disclosures must be made as soon as practicable and before negotiation. Advice about purpose and leaving must be clear.",
+      "passage_ids": [
+        "171(1)"
+      ]
+    },
+    {
+      "id": "acl_transaction_offences_offence_171",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "contact",
+        "disclosureComplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contact"
+          },
+          {
+            "not": {
+              "var": "disclosureComplies"
+            }
+          }
+        ]
+      },
+      "review_note": "A qualifying dealer call with any missing or untimely required disclosure meets this selected screen.",
+      "passage_ids": [
+        "171(1)"
+      ]
+    },
+    {
+      "id": "acl_transaction_offences_corporate_171",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $50,000.",
+      "passage_ids": [
+        "171(1)"
+      ]
+    },
+    {
+      "id": "acl_transaction_offences_individual_171",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "passage_ids": [
+        "171(1)"
+      ]
+    }
+  ]
+}

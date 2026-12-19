@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "7da3473ae8f3202a9de0499ed926654613e60370b2e1b45836ef488d6efe1897",
+  "scenarios_sha256": "7fbad7dcc11b4f76337ee94d40d45ab817d716eba21adc27f03ad9f4a14127a9",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -35066,6 +35066,305 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "168",
           "sha256": "3dedf47ee963628333b9d862df843227b1c0b490fdfcba986f656ff415ed893a"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-premises",
+      "interpretation": "At-premises delivery requires display at the premises.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_notice_route",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "169",
+          "sha256": "33ef04d0ebdc485bb60ff5f7c51fe04939245aaee1a1335735f81e098162be02"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-other-delivery",
+      "interpretation": "Other delivery requires attention before agreement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_notice_route",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "169",
+          "sha256": "33ef04d0ebdc485bb60ff5f7c51fe04939245aaee1a1335735f81e098162be02"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-scope",
+      "interpretation": "The display offence requires an applicable determination.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_offence_169",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "169",
+          "sha256": "a5d60cc42d31a0f9bd2d4120d1bdd951cc75b380e8dcaf1393f184bbd188cee3"
+        },
+        {
+          "id": "acl_transaction_offences_scope",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "169",
+          "sha256": "7191b2649c40dac0142afe90a2fd19e85c0915956828532a63070974080a9111"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-sunday",
+      "interpretation": "Sunday and public holiday calls fall within the prohibited hours.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 60,
+      "barred": 48,
+      "overlap": 48,
+      "witnesses": [
+        {
+          "sun": false,
+          "holiday": true,
+          "before": false,
+          "sat": false,
+          "five": false,
+          "six": false
+        },
+        {
+          "sun": false,
+          "holiday": true,
+          "before": false,
+          "sat": false,
+          "five": false,
+          "six": true
+        },
+        {
+          "sun": false,
+          "holiday": true,
+          "before": false,
+          "sat": false,
+          "five": true,
+          "six": false
+        },
+        {
+          "sun": false,
+          "holiday": true,
+          "before": false,
+          "sat": false,
+          "five": true,
+          "six": true
+        },
+        {
+          "sun": false,
+          "holiday": true,
+          "before": false,
+          "sat": true,
+          "five": false,
+          "six": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_prohibited_hours",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "170",
+          "sha256": "265696ebfe45cf060a2c83dc6de20ca7c3d96bb93f49b8ebcd173799c532e5bb"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-consent-presence",
+      "interpretation": "Consent given in the dealer or agent presence cannot satisfy the exception.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_consent",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "170",
+          "sha256": "14630a4cf33b431aa27a70fee8be6bddafd02cb1085ebc8ea089dcd8945a95d4"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-consent-excludes-hours",
+      "interpretation": "Qualifying consent excludes the hours screen.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_offence_170",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "170",
+          "sha256": "0cc5dbcd2a3bb469888f46a7069c76b995b21f60d35b3376afe1c90a8619f87e"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-disclosure-independent",
+      "interpretation": "Section 170 consent can coexist with a section 171 disclosure failure.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "contact": true,
+          "consent": true,
+          "disclosure": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_offence_171",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "171",
+          "sha256": "a17984f1668a32cac1d443c5a9b187086fe9f42f64978fede6f06d9305302ec3"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-disclosure-timing",
+      "interpretation": "All disclosures must precede negotiation.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_disclosure",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "171",
+          "sha256": "e767e264e23649e553bfa3c1f7fafed43d64a8deeb8454564919e84e55ea18ce"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-identity",
+      "interpretation": "The prescribed identity information must be provided.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_disclosure",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "171",
+          "sha256": "e767e264e23649e553bfa3c1f7fafed43d64a8deeb8454564919e84e55ea18ce"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-penalty-169",
+      "interpretation": "Corporate and non-corporate penalties are separate branches.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_corporate_169",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "169",
+          "sha256": "b706ea2fe7744fc8e1523cc42d67839a28017a80bed2d3004cc4d658c1ffc91e"
+        },
+        {
+          "id": "acl_transaction_offences_individual_169",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "169",
+          "sha256": "e509a3e9d7874ba26dd4d34230ea9a41926711440a150ff9890f96c10e231af9"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-penalty-170",
+      "interpretation": "Corporate and non-corporate penalties are separate branches.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_corporate_170",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "170",
+          "sha256": "eb681926375017e0b0da11e76daff30e69ea1842808a2412590e5edf9d830723"
+        },
+        {
+          "id": "acl_transaction_offences_individual_170",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "170",
+          "sha256": "b859da287d65a54b44a90ae20859ca8ffd9a50df54e7e2bbeddf0fc1801be493"
+        }
+      ]
+    },
+    {
+      "id": "acl-transactions-penalty-171",
+      "interpretation": "Corporate and non-corporate penalties are separate branches.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_transaction_offences_corporate_171",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "171",
+          "sha256": "9bf5521920a9ab4aff8198e57833656bcb341af532e181cde9ce3377800593de"
+        },
+        {
+          "id": "acl_transaction_offences_individual_171",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "171",
+          "sha256": "078e68e55ff9b5f2471625fb793bef084807af83eb2898d74e95da5dd2899ebc"
         }
       ]
     }

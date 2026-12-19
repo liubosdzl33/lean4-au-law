@@ -1,0 +1,476 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "169_1": {
+        "task": "Evaluate the display notice supply scope. Name scope.",
+        "inputs": [
+          "supply",
+          "consumer",
+          "guarantees",
+          "determination"
+        ]
+      },
+      "170_1": {
+        "task": "Evaluate prohibited hours from the supplied clock findings. Name prohibited_hours.",
+        "inputs": [
+          "sunday",
+          "public_holiday",
+          "before_nine",
+          "saturday",
+          "after_five",
+          "after_six"
+        ]
+      },
+      "170_2": {
+        "task": "Evaluate the consent exception. Name consent.",
+        "inputs": [
+          "in_accordance",
+          "given_to_dealer_or_agent",
+          "given_in_presence"
+        ]
+      },
+      "171_1": {
+        "task": "Evaluate timely disclosure compliance. Name disclosure.",
+        "inputs": [
+          "as_soon_as_practicable",
+          "before_negotiating",
+          "purpose_advised",
+          "leave_advised",
+          "identity_provided"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "169_1": {
+      "binding": {
+        "section": "169",
+        "focus": "1",
+        "start": 20,
+        "end": 665,
+        "sha256": "990130e63af485c3019ea9446dbb53e11dcb1ee426946fd387ac255fa49211cc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2008.39,
+            "prompt_sha256": "4b8ac1a2ddce9c6fddfc35e49fc44b2c2fde2c52909bcfc697a1ad78532af96e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 491,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 138423700,
+            "input_vocabulary": [
+              "supply",
+              "consumer",
+              "guarantees",
+              "determination"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "scope",
+        "meaning": "true means the notice is displayed at the premises or drawn to attention before agreement",
+        "inputs": [
+          "supply",
+          "consumer",
+          "guarantees",
+          "determination"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supply",
+              "value": true
+            },
+            {
+              "input": "consumer",
+              "value": true
+            },
+            {
+              "input": "guarantees",
+              "value": true
+            },
+            {
+              "input": "determination",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the determination's requirements are not modeled",
+          "the notice's content is not modeled",
+          "the consumer's agreement is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "supply"
+          },
+          {
+            "var": "consumer"
+          },
+          {
+            "var": "guarantees"
+          },
+          {
+            "var": "determination"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 146,
+        "sha256": "b0f4890c72b8d687dc9deef2e994944b2835bd459295dc236840bcb2dfc31feb",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_scope (arg_supply arg_consumer arg_guarantees arg_determination : Bool) : Bool :=\n  (arg_supply && arg_consumer && arg_guarantees && arg_determination)\ntheorem candidate_scope_has_true_case : candidate_scope true true true true = true := by decide\ntheorem candidate_scope_has_false_case : candidate_scope false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "170_1": {
+      "binding": {
+        "section": "170",
+        "focus": "1",
+        "start": 70,
+        "end": 520,
+        "sha256": "acd2a30e4c9cf14ed79cfd3e1619d7429e9dd8e6a31587945d517efc54df337d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2969.2,
+            "prompt_sha256": "e107678f2b4a1bd18040c9e9d2314fe624567feaeb70106b54a3819933c64f7f",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 453,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 243,
+            "load_duration_ns": 130677261,
+            "input_vocabulary": [
+              "sunday",
+              "public_holiday",
+              "before_nine",
+              "saturday",
+              "after_five",
+              "after_six"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_hours",
+        "meaning": "true means the dealer is calling on a person during prohibited hours as defined by the Act",
+        "inputs": [
+          "sunday",
+          "public_holiday",
+          "before_nine",
+          "saturday",
+          "after_five",
+          "after_six"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "sunday",
+              "value": true
+            },
+            {
+              "input": "public_holiday",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "before_nine",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "saturday",
+              "value": true
+            },
+            {
+              "input": "after_five",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "after_six",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'unsolicited consumer agreement'",
+          "does not model the definition of 'dealer'",
+          "does not model the definition of 'person'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "sunday"
+              },
+              {
+                "var": "public_holiday"
+              }
+            ]
+          },
+          {
+            "var": "before_nine"
+          },
+          {
+            "and": [
+              {
+                "var": "saturday"
+              },
+              {
+                "var": "after_five"
+              }
+            ]
+          },
+          {
+            "var": "after_six"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 259,
+        "sha256": "d4450a6a290820e3f01bb24bab4ca08acb5dd6c7abd68736ff744deb7c3de9cd",
+        "truth_table_rows": 64,
+        "true_rows": 55,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_hours (arg_sunday arg_public_holiday arg_before_nine arg_saturday arg_after_five arg_after_six : Bool) : Bool :=\n  ((arg_sunday && arg_public_holiday) || arg_before_nine || (arg_saturday && arg_after_five) || arg_after_six)\ntheorem candidate_prohibited_hours_has_true_case : candidate_prohibited_hours false false false false false true = true := by decide\ntheorem candidate_prohibited_hours_has_false_case : candidate_prohibited_hours false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "170_2": {
+      "binding": {
+        "section": "170",
+        "focus": "2",
+        "start": 520,
+        "end": 817,
+        "sha256": "09061b094220946340a44b27e77bf1b0100d024382be6d43655b785f7ee97c4f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2885.13,
+            "prompt_sha256": "3332b2fa43e88a05e013ececf4b80d590e132418d9e85e811ce31b7de92d036b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 374,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 220,
+            "load_duration_ns": 128736741,
+            "input_vocabulary": [
+              "in_accordance",
+              "given_to_dealer_or_agent",
+              "given_in_presence"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "consent",
+        "meaning": "true means the person gave consent to the dealer or a person acting on the dealer’s behalf, and the consent was not given in the presence of the dealer or a person acting on the dealer’s behalf",
+        "inputs": [
+          "in_accordance",
+          "given_to_dealer_or_agent",
+          "given_in_presence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "in_accordance",
+              "value": true
+            },
+            {
+              "input": "given_to_dealer_or_agent",
+              "value": true
+            },
+            {
+              "input": "given_in_presence",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the nature or scope of the consent",
+          "Does not model the requirement that the dealer must call on or telephone the person in accordance with the consent",
+          "Does not model the context or circumstances under which the consent was given"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "in_accordance"
+          },
+          {
+            "var": "given_to_dealer_or_agent"
+          },
+          {
+            "not": {
+              "var": "given_in_presence"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 296,
+        "sha256": "bffbf185e7853db403aee069d7a1b335377cef49b80be885276b362fad56b6bf",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_consent (arg_in_accordance arg_given_to_dealer_or_agent arg_given_in_presence : Bool) : Bool :=\n  (arg_in_accordance && arg_given_to_dealer_or_agent && (!arg_given_in_presence))\ntheorem candidate_consent_has_true_case : candidate_consent true true false = true := by decide\ntheorem candidate_consent_has_false_case : candidate_consent false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "171_1": {
+      "binding": {
+        "section": "171",
+        "focus": "1",
+        "start": 36,
+        "end": 814,
+        "sha256": "8544a41b6ece35bfae3bd616ffcc9432363ac75afc43985f13c103bfa721fc7a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2747.68,
+            "prompt_sha256": "2a0274bf70c4043bb32e114d7cd322732add48fedc4be713cdd2c8dfa6e027a1",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 514,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 226,
+            "load_duration_ns": 133760428,
+            "input_vocabulary": [
+              "as_soon_as_practicable",
+              "before_negotiating",
+              "purpose_advised",
+              "leave_advised",
+              "identity_provided"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "disclosure",
+        "meaning": "true means all three conditions of subsection (1)(b) are met",
+        "inputs": [
+          "as_soon_as_practicable",
+          "before_negotiating",
+          "purpose_advised",
+          "leave_advised",
+          "identity_provided"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "as_soon_as_practicable",
+              "value": true
+            },
+            {
+              "input": "before_negotiating",
+              "value": true
+            },
+            {
+              "input": "purpose_advised",
+              "value": true
+            },
+            {
+              "input": "leave_advised",
+              "value": true
+            },
+            {
+              "input": "identity_provided",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "does not account for the timing of the disclosure relative to the negotiation",
+          "does not account for the clarity of the disclosure",
+          "does not account for the adequacy of the information provided"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "as_soon_as_practicable"
+          },
+          {
+            "var": "before_negotiating"
+          },
+          {
+            "var": "purpose_advised"
+          },
+          {
+            "var": "leave_advised"
+          },
+          {
+            "var": "identity_provided"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 180,
+        "end": 512,
+        "sha256": "5fa9fb50188770f868655e2c8fb39230337b64ae8a8d0118aed8e5c3dfcfc39c",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_disclosure (arg_as_soon_as_practicable arg_before_negotiating arg_purpose_advised arg_leave_advised arg_identity_provided : Bool) : Bool :=\n  (arg_as_soon_as_practicable && arg_before_negotiating && arg_purpose_advised && arg_leave_advised && arg_identity_provided)\ntheorem candidate_disclosure_has_true_case : candidate_disclosure true true true true true = true := by decide\ntheorem candidate_disclosure_has_false_case : candidate_disclosure false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

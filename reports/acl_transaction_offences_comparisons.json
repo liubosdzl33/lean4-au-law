@@ -1,0 +1,215 @@
+{
+  "drafts_sha256": "02a80c82933469c84903e7879624ae0e12e2e600f0768746fd7435ce886be5e9",
+  "model_sha256": "3f8937ed703051bb128652a663feb0437527541ed4715f32b42e9a212de247d3",
+  "checks_sha256": "09efc1f8d105df1bc14dd9840d88003760229d7b53358e05741cf7caeeeaf4da",
+  "comparisons": [
+    {
+      "section": "169_1",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 491,
+        "generated_tokens": 176,
+        "elapsed_ms": 2008.39,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "170_1",
+      "status": "compared",
+      "cases": 64,
+      "disagreements": 7,
+      "witnesses": [
+        {
+          "inputs": {
+            "sunday": false,
+            "public_holiday": false,
+            "before_nine": false,
+            "saturday": true,
+            "after_five": false,
+            "after_six": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "sunday": false,
+            "public_holiday": true,
+            "before_nine": false,
+            "saturday": false,
+            "after_five": false,
+            "after_six": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "sunday": false,
+            "public_holiday": true,
+            "before_nine": false,
+            "saturday": false,
+            "after_five": true,
+            "after_six": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "sunday": false,
+            "public_holiday": true,
+            "before_nine": false,
+            "saturday": true,
+            "after_five": false,
+            "after_six": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "sunday": true,
+            "public_holiday": false,
+            "before_nine": false,
+            "saturday": false,
+            "after_five": false,
+            "after_six": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "sunday": true,
+            "public_holiday": false,
+            "before_nine": false,
+            "saturday": false,
+            "after_five": true,
+            "after_six": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "sunday": true,
+            "public_holiday": false,
+            "before_nine": false,
+            "saturday": true,
+            "after_five": false,
+            "after_six": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 453,
+        "generated_tokens": 243,
+        "elapsed_ms": 2969.2,
+        "attempts_without_usage": 0
+      },
+      "clock_domain": {
+        "assignments": 24,
+        "disagreements": 5,
+        "witnesses": [
+          {
+            "inputs": {
+              "sunday": false,
+              "public_holiday": true,
+              "before_nine": false,
+              "saturday": false,
+              "after_five": false,
+              "after_six": false
+            },
+            "draft": false,
+            "model": true
+          },
+          {
+            "inputs": {
+              "sunday": false,
+              "public_holiday": true,
+              "before_nine": false,
+              "saturday": false,
+              "after_five": true,
+              "after_six": false
+            },
+            "draft": false,
+            "model": true
+          },
+          {
+            "inputs": {
+              "sunday": false,
+              "public_holiday": true,
+              "before_nine": false,
+              "saturday": true,
+              "after_five": false,
+              "after_six": false
+            },
+            "draft": false,
+            "model": true
+          },
+          {
+            "inputs": {
+              "sunday": true,
+              "public_holiday": false,
+              "before_nine": false,
+              "saturday": false,
+              "after_five": false,
+              "after_six": false
+            },
+            "draft": false,
+            "model": true
+          },
+          {
+            "inputs": {
+              "sunday": true,
+              "public_holiday": false,
+              "before_nine": false,
+              "saturday": false,
+              "after_five": true,
+              "after_six": false
+            },
+            "draft": false,
+            "model": true
+          }
+        ]
+      }
+    },
+    {
+      "section": "170_2",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 374,
+        "generated_tokens": 220,
+        "elapsed_ms": 2885.13,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "171_1",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 514,
+        "generated_tokens": 226,
+        "elapsed_ms": 2747.68,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

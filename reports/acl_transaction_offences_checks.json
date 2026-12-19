@@ -1,0 +1,30 @@
+{
+  "evidence_sha256": "855b980752b66a65de975b764f5f6f18d9fef0ce3a57c127f03b0551b81d94ef",
+  "specs_sha256": {
+    "acl_transaction_offences_169.json": "f3fa42e0012e002bacbfef0193c32f160393d20e8f65ed282272fa73998da6a5",
+    "acl_transaction_offences_170.json": "d38b3c7f2eeb745500a6897035083cf9dba73c0d07cd772ce0da435eddccb15d",
+    "acl_transaction_offences_171.json": "8b3491de22f9c6377e488e0cb847f7225a70e473e54bf325580f9b5eaa04d66b"
+  },
+  "model_sha256": "3f8937ed703051bb128652a663feb0437527541ed4715f32b42e9a212de247d3",
+  "generated_sha256": "7f74fd20acc759b781e2f56c2cea5a1ea32843022520badafa4bae6a858b8d41",
+  "cases": {
+    "scope": 16,
+    "notice_route": 8,
+    "notice_complies": 8,
+    "offence_169": 4,
+    "prohibited_hours": 64,
+    "contact": 8,
+    "consent": 8,
+    "offence_170": 8,
+    "disclosure": 32,
+    "offence_171": 4,
+    "corporate_169": 2,
+    "individual_169": 2,
+    "corporate_170": 2,
+    "individual_170": 2,
+    "corporate_171": 2,
+    "individual_171": 2
+  },
+  "assignments": 172,
+  "limits": "Selected ACL sections 169–171. Classifications, offence findings and penalty inputs are supplied."
+}

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 188,
-    "counted_rows": 1399,
-    "assignments": 31471,
-    "disagreements": 9689,
-    "reports_with_disagreements": 147,
+    "reports": 189,
+    "counted_rows": 1403,
+    "assignments": 31591,
+    "disagreements": 9696,
+    "reports_with_disagreements": 148,
     "uncounted_rows": 260,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -411,6 +411,24 @@
           "label": "83_2",
           "assignments": 32,
           "disagreements": 4
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "acl_transaction_offences_comparisons.json",
+      "sha256": "694c3ec62da0ce1a28e85966a97e485b17d29524507dcc3d987f9c56f894f776",
+      "counted_rows": 4,
+      "assignments": 120,
+      "disagreements": 7,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "170_1",
+          "assignments": 64,
+          "disagreements": 7
         }
       ],
       "container": "list"

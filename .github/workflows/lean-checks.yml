@@ -1149,6 +1149,7 @@ jobs:
           python3 -m tools.check_semantic_review_calibration
           python3 -m tools.generate_norm_readings --check
           python3 -m tools.compare_matched_benchmarks --check
+          python3 -m tools.review_benchmark_fidelity --check
           python3 -m tools.check_ten_source_response_review --check
           python3 -m tools.compare_scoped_ollama --check
           python3 -m tools.compare_scoped_ollama --scoped reports/qwen3_8b_scoped_v2_benchmark.json --output reports/qwen3_8b_scoped_v2_comparison.json --check

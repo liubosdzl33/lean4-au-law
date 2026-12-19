@@ -1,0 +1,808 @@
+{
+  "method": "Provisional assistant review of the complete recorded responses against the supplied excerpts. Criteria are selected salient features, not a complete legal opinion. S means supported, P partial, M missing, C contradicted or materially mischaracterised. Scores count S only.",
+  "annotations_sha256": "7af3cc23e90a5991647f8bbff6991d7ea4bce6eb3d3e73e3c720e8c0676b3538",
+  "benchmark_sha256": {
+    "ollama": "10f503335ec1725c89aebb703d8f6f26826f60fa17edb176b6fa6784b97482fb",
+    "strata": "3ee8c698fb46cc260d21026d1619415ca586bed46c0598ca8f9d0732548d3189",
+    "luna": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb"
+  },
+  "grades": {
+    "S": "supported",
+    "P": "partial",
+    "M": "missing",
+    "C": "contradicted or materially mischaracterised"
+  },
+  "totals": {
+    "ollama": {
+      "S": 11,
+      "P": 22,
+      "M": 11,
+      "C": 4
+    },
+    "strata": {
+      "S": 21,
+      "P": 18,
+      "M": 6,
+      "C": 3
+    },
+    "luna": {
+      "S": 38,
+      "P": 9,
+      "M": 1,
+      "C": 0
+    }
+  },
+  "sources": [
+    {
+      "key": "acts-interpretation-act-1901",
+      "pin": {
+        "version_id": "C2026C00117",
+        "source_sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
+        "excerpt_sha256": "b8e94e2cc2eb96fe022300979676e8a2bc5e94d59b48c626a6cf918a5e3f5f8c",
+        "prompt_sha256": "4aec8effd15846ec2db3ba36ed24783259d984a98bf8de7c9c97e11944afa5a8",
+        "provision": "15AA"
+      },
+      "response_sha256": {
+        "ollama": "5a0265619455137d601e358f55df8041741a89db5b2d2d76d7d6fe29f3b5f41c",
+        "strata": "cf745157f28fbfd7b63c8bb1a785465a150f32ea712eb5e3b6656401caa057b1",
+        "luna": "893ce5c5d2c6ac57da981d9e72ac9d331e4d51e48be7e2f96b056d4f754bef77"
+      },
+      "source_anchors": [
+        "best achieve the purpose or object",
+        "whether or not that",
+        "to each other interpretation"
+      ],
+      "criteria": [
+        "Interpreting a provision of an Act",
+        "Prefer the interpretation best achieving the Act's purpose or object to each other interpretation",
+        "Purpose or object need not be expressly stated"
+      ],
+      "models": {
+        "ollama": {
+          "grades": [
+            "M",
+            "P",
+            "M"
+          ],
+          "counts": {
+            "S": 0,
+            "P": 1,
+            "M": 2,
+            "C": 0
+          },
+          "note": "The purpose preference is recognised, but the provision context, comparison with each alternative and express-or-not qualification are absent."
+        },
+        "strata": {
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 3,
+            "P": 0,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response identifies the context, preference over alternatives and unstated purposes."
+        },
+        "luna": {
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 3,
+            "P": 0,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response states the comparison with each other interpretation and the express-or-not qualification."
+        }
+      }
+    },
+    {
+      "key": "corporations-act-2001",
+      "pin": {
+        "version_id": "C2026C00545",
+        "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+        "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+        "prompt_sha256": "aece0ebf11cf83db49f5da61ca1dbb1d9bce7277dd99e6e591fd1c109c89b8be",
+        "provision": "5A"
+      },
+      "response_sha256": {
+        "ollama": "2a3bc99556e7f4a09b568aa686b28e045e54b9071eb67237ab8c19db4f7c4047",
+        "strata": "a25ed892b7290f5ef5a3035a47f0d40e8c022802bbbeb6b1a6615961b671f1d6",
+        "luna": "6673f5fb46f696a0d2dbf745ddeab4d7a8fc3e87d6b533a8145e0dac4917e8c8"
+      },
+      "source_anchors": [
+        "Chapter 5 (except Part 5.8)",
+        "do not bind the Crown in right of any State",
+        "only binds the Crown in a particular capacity",
+        "pecuniary penalty"
+      ],
+      "criteria": [
+        "Crown includes agencies and instrumentalities of the same right",
+        "Chapter 5 except Part 5.8 binds Commonwealth, States, ACT and NT",
+        "Chapters 6, 6A, 6B, 6C, 6D bind Commonwealth but not State or Territory Crowns",
+        "Chapters 5D, 6CA and 7 capacity binding requires prescribed circumstances",
+        "No Crown pecuniary penalty or offence prosecution under Act"
+      ],
+      "models": {
+        "ollama": {
+          "grades": [
+            "S",
+            "C",
+            "S",
+            "P",
+            "S"
+          ],
+          "counts": {
+            "S": 3,
+            "P": 1,
+            "M": 0,
+            "C": 1
+          },
+          "note": "The response identifies agency inclusion, the chapter and penalty rules, but omits the Part 5.8 exclusion and the requirement that capacity circumstances be prescribed in regulations."
+        },
+        "strata": {
+          "grades": [
+            "M",
+            "S",
+            "S",
+            "M",
+            "S"
+          ],
+          "counts": {
+            "S": 3,
+            "P": 0,
+            "M": 2,
+            "C": 0
+          },
+          "note": "The response captures Chapter 5's exception and Commonwealth-only chapters, but omits agency inclusion and the capacity rule. The sketch's Chapters 5–6D shorthand is overbroad."
+        },
+        "luna": {
+          "grades": [
+            "S",
+            "S",
+            "S",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 5,
+            "P": 0,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response identifies the specified rights, chapter exceptions, capacity condition and penalty/prosecution limitation."
+        }
+      }
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "pin": {
+        "version_id": "F2026C00854",
+        "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+        "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+        "prompt_sha256": "48d0a7cb9bf8dea2bc4538808c190c6b0f29c416c1ce71d2cc9b00aac565d167",
+        "provision": "1.0.02AA"
+      },
+      "response_sha256": {
+        "ollama": "535421dc76a8892c2d6c298088682f3dbe1141dd2cd199e5e80161dedb2d5072",
+        "strata": "78fee7313aa8da7fa4c472933d9ece26540550848b806572eb31680186facaef",
+        "luna": "b32ec56f9635774814e85aa92d515839fe179e499fd9e2b903ee0c4ef5e13fec"
+      },
+      "source_anchors": [
+        "for the purposes of subparagraph (d)(ii)",
+        "a period of not more than 7 days",
+        "entitled under the Banking Act 1959",
+        "building society"
+      ],
+      "criteria": [
+        "Purpose is subparagraph (d)(ii) of basic deposit product definition in section 9",
+        "ADI entitled under Banking Act to use one of four specified expressions for financial business",
+        "Notice before withdrawal or transfer from ADI-provided facility",
+        "Period no more than seven days"
+      ],
+      "models": {
+        "ollama": {
+          "grades": [
+            "P",
+            "M",
+            "M",
+            "S"
+          ],
+          "counts": {
+            "S": 1,
+            "P": 1,
+            "M": 2,
+            "C": 0
+          },
+          "note": "The response gives the seven-day cap and names the basic-deposit-product definition. It omits the specific paragraph, class details and withdrawal/transfer facility link."
+        },
+        "strata": {
+          "grades": [
+            "M",
+            "C",
+            "P",
+            "S"
+          ],
+          "counts": {
+            "S": 1,
+            "P": 1,
+            "M": 1,
+            "C": 1
+          },
+          "note": "The response identifies the four expressions but treats being a credit union or similar as sufficient, omitting entitlement under the Banking Act. The facility link is absent."
+        },
+        "luna": {
+          "grades": [
+            "P",
+            "S",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 3,
+            "P": 1,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response names the class, entitlement, facility and limit. Its citation to section 9 does not identify subparagraph (d)(ii)."
+        }
+      }
+    },
+    {
+      "key": "fair-work-act-2009",
+      "pin": {
+        "version_id": "C2026C00355",
+        "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+        "excerpt_sha256": "4725f4f3b0150abd850ba5596fbac263a13b45e243f43bab62df803249829895",
+        "prompt_sha256": "59ccc9053ba5e981403bb267050df92eb58c8012565f46cc9945a868556fb144",
+        "provision": "3"
+      },
+      "response_sha256": {
+        "ollama": "08c90b7d4abf819d15be6864188d216dc46fc347edff3c44c5b541cbe50a4400",
+        "strata": "99fa448793ee24e02341d96500495c753b209e3993dd49b881ca383fc8712010",
+        "luna": "4c7cb8c0e949536b0850723463875ca0c8ae6a2bcf1173be6cad87704f56188f"
+      },
+      "source_anchors": [
+        "balanced framework for cooperative and productive workplace relations",
+        "National Employment Standards, modern awards and national minimum wage orders",
+        "regulated workers",
+        "road transport contractual chain orders"
+      ],
+      "criteria": [
+        "Section states the balanced framework object for cooperative and productive relations, prosperity and inclusion",
+        "Fair laws and safety net through NES, awards and minimum wage orders, protected from statutory individual agreements",
+        "Regulated-worker and road-transport safety nets and unfair services-contract remedies",
+        "Flexibility, representation, bargaining and small-business circumstances are objects"
+      ],
+      "models": {
+        "ollama": {
+          "grades": [
+            "S",
+            "M",
+            "M",
+            "M"
+          ],
+          "counts": {
+            "S": 1,
+            "P": 0,
+            "M": 3,
+            "C": 0
+          },
+          "note": "The general object is recognised. The remaining mechanisms and specific objects are not described."
+        },
+        "strata": {
+          "grades": [
+            "S",
+            "P",
+            "P",
+            "P"
+          ],
+          "counts": {
+            "S": 1,
+            "P": 3,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response names the safety net, protection and sector-specific measures and small businesses. It omits the services-contract remedy and most other objects. The sketch's mandates should be read as objects."
+        },
+        "luna": {
+          "grades": [
+            "S",
+            "M",
+            "P",
+            "P"
+          ],
+          "counts": {
+            "S": 1,
+            "P": 2,
+            "M": 1,
+            "C": 0
+          },
+          "note": "The response correctly treats the text as an object and mentions small businesses. The sketch lists paragraph labels without their substantive content."
+        }
+      }
+    },
+    {
+      "key": "governor-general-act-1974",
+      "pin": {
+        "version_id": "C2026C00257",
+        "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+        "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+        "prompt_sha256": "cdda723e54465cd149ec844edb31a42ffd1e3612fd1d49b2ecf1f1e2a06252dc",
+        "provision": "4AA(1)"
+      },
+      "response_sha256": {
+        "ollama": "2c16a28379569308781fe74ea51eac68d564eae722afe34c09e2633fdad365ac",
+        "strata": "cfb4d9546ffc64d4b40d22b9134b5155597899899f9d2f0735b43dc4f8070872",
+        "luna": "668ac0ebffcbd0d573db3a7eca0e342f181396d5386f65a9441d4425687101b8"
+      },
+      "source_anchors": [
+        "without leaving a spouse",
+        "death of the last surviving",
+        "the person was not a qualified employee"
+      ],
+      "criteria": [
+        "Current or former Governor-General",
+        "No-spouse death on or after 1 July 2006",
+        "One spouse or all spouses dead, last death on or after the date",
+        "Not qualified employee on last day of office applies to both paths",
+        "Section application, without specifying benefit entitlement"
+      ],
+      "models": {
+        "ollama": {
+          "grades": [
+            "P",
+            "P",
+            "P",
+            "C",
+            "P"
+          ],
+          "counts": {
+            "S": 0,
+            "P": 4,
+            "M": 0,
+            "C": 1
+          },
+          "note": "The conditions omit the date on the no-spouse path and last-survivor timing. The last-day qualification is presented as a consequence. The sketch does not establish application of the section."
+        },
+        "strata": {
+          "grades": [
+            "P",
+            "P",
+            "S",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 3,
+            "P": 2,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response gives the all-spouse and last-day tests. It does not distinguish current from former officeholders, and its sketch says post-2006 rather than the exact inclusive date."
+        },
+        "luna": {
+          "grades": [
+            "S",
+            "S",
+            "S",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 5,
+            "P": 0,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The conditions preserve both death paths, last-survivor timing and the shared last-day qualification. The consequence is section application."
+        }
+      }
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "pin": {
+        "version_id": "C2026C00471",
+        "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+        "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+        "prompt_sha256": "95a6d1e15f7a5f84ccbc914b5bc91678a9ab772901168870a3bf5a97eea61784",
+        "provision": "6-5"
+      },
+      "response_sha256": {
+        "ollama": "8dcd9f9a3570b73114a7df720c7b0bd85c0e4785b295ab3e9822ce32da5dae38",
+        "strata": "451a8d9e61a78317c46d34534c09667fc91a67b314f69a09824f9fda9ab5d749",
+        "luna": "1a83f044ef4f1b1d5e6a23f92da9b162aef019da6876154b9300b67bb730408e"
+      },
+      "source_anchors": [
+        "from all sources, whether in or out of Australia",
+        "Australian sources during the income year",
+        "on some basis other than having an * Australian source",
+        "as soon as it is applied or dealt with"
+      ],
+      "criteria": [
+        "Ordinary income included in assessable income",
+        "Resident ordinary income derived directly or indirectly from all sources during income year",
+        "Foreign resident Australian-source income and other amounts included on another basis during income year",
+        "Deemed receipt on application or dealing on behalf or as directed, for derivation and timing"
+      ],
+      "models": {
+        "ollama": {
+          "grades": [
+            "S",
+            "P",
+            "P",
+            "P"
+          ],
+          "counts": {
+            "S": 1,
+            "P": 3,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response recognises ordinary income, residency and timing, but omits worldwide and Australian-source details, the other-provision route, and the precise deemed receipt test."
+        },
+        "strata": {
+          "grades": [
+            "S",
+            "P",
+            "P",
+            "P"
+          ],
+          "counts": {
+            "S": 1,
+            "P": 3,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response captures worldwide resident income and both foreign routes, but omits income-year and direct/indirect detail. Its timing summary omits dealing on behalf and the derivation inquiry."
+        },
+        "luna": {
+          "grades": [
+            "S",
+            "S",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 4,
+            "P": 0,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response states the source and residency routes, other-provision route, income-year scope and deemed-receipt rule."
+        }
+      }
+    },
+    {
+      "key": "migration-act-1958",
+      "pin": {
+        "version_id": "C2026C00522",
+        "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+        "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+        "prompt_sha256": "9f46dd658fefddfb72ef1bae7afd761a00f5d7220796d45c29ef0d9ec4e62636",
+        "provision": "3A"
+      },
+      "response_sha256": {
+        "ollama": "25587f8748a8e3dae15bc9eeb2556f9db971beccc3226b2f76c7c7fbc26bf3aa",
+        "strata": "684d61b475c0393c1cc0c023aae9d2afa76c89c28a908c442bf3f601d0398999",
+        "luna": "f59fb0f36da244c9d845d42ff3e24355cf256c4705ba09f7138374ecf4930d94"
+      },
+      "source_anchors": [
+        "would, apart from this section, have an invalid application",
+        "also has at least one valid application",
+        "a particular valid application",
+        "different in a substantial respect",
+        "does not limit the cases"
+      ],
+      "criteria": [
+        "Mixed valid and invalid applications and default preservation of valid applications",
+        "Contrary intention limits subsection 1",
+        "Clear conditional intention assessed from context and purpose under 2(a)",
+        "Substantial difference compared with operation if every invalid application were within power",
+        "Subsection 3 is non-exhaustive and subsection 4 is independent of enactment date",
+        "Application includes classes and valid/invalid are defined by legislative power"
+      ],
+      "models": {
+        "ollama": {
+          "grades": [
+            "P",
+            "S",
+            "P",
+            "P",
+            "M",
+            "M"
+          ],
+          "counts": {
+            "S": 1,
+            "P": 3,
+            "M": 2,
+            "C": 0
+          },
+          "note": "The response describes preserving valid applications and excluding invalid ones but omits the mixed-application trigger. It mentions tied applications and substantial difference without the full tests. Subsections 3–5 are absent."
+        },
+        "strata": {
+          "grades": [
+            "S",
+            "S",
+            "M",
+            "C",
+            "M",
+            "P"
+          ],
+          "counts": {
+            "S": 2,
+            "P": 1,
+            "M": 2,
+            "C": 1
+          },
+          "note": "The sketch treats substantial difference as a general exception to severance, rather than a test for the particular valid application. It mentions definitions without stating them."
+        },
+        "luna": {
+          "grades": [
+            "S",
+            "S",
+            "P",
+            "P",
+            "S",
+            "P"
+          ],
+          "counts": {
+            "S": 3,
+            "P": 3,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The sketch distinguishes subsection 2 from the default and notes subsections 3 and 4. It refers to the subsection 2 tests without setting out their comparators, and leaves power findings as parameters."
+        }
+      }
+    },
+    {
+      "key": "migration-regulations-1994",
+      "pin": {
+        "version_id": "F2026C01289",
+        "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+        "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+        "prompt_sha256": "f0805f06fbe0ff52fe03d23adf02ce09a2343abd03bde3683c775636d22e17c4",
+        "provision": "1.04"
+      },
+      "response_sha256": {
+        "ollama": "87348dabfae2c54f333540d3befe505309e38e227bfc38a7a99e047411ff286e",
+        "strata": "b654b3490a3ada06632d7f4da167d9256251bfdde78d2af90bc2f7a2686b1501",
+        "luna": "cb67c0bf08b1ea0b311934f0583fb23444dc0b1353d716888335211c33d54386"
+      },
+      "source_anchors": [
+        "before the adoptee attained the age of 18 years",
+        "ceased to be so recognised",
+        "significantly closer",
+        "the arrangements have not been contrived"
+      ],
+      "criteria": [
+        "Parental role assumed before age 18",
+        "Australian formal arrangements in accordance with or recognised under relevant law",
+        "Foreign formal arrangements replace legally recognised parents with adopter",
+        "Other arrangements entered outside Australia follow usual practice or recognised custom",
+        "Significantly closer relationship considering nature and duration",
+        "Minister satisfied formal adoption unavailable or not reasonably practicable and no circumvention contrivance",
+        "Adoptee taken to have been adopted"
+      ],
+      "models": {
+        "ollama": {
+          "grades": [
+            "S",
+            "P",
+            "P",
+            "P",
+            "M",
+            "P",
+            "S"
+          ],
+          "counts": {
+            "S": 2,
+            "P": 4,
+            "M": 1,
+            "C": 0
+          },
+          "note": "The age and deemed adoption are present. Formal routes omit recognition and foreign parent replacement. The custom route omits overseas scope and the closer-relationship test. Ministerial conditions are abbreviated."
+        },
+        "strata": {
+          "grades": [
+            "S",
+            "P",
+            "P",
+            "P",
+            "M",
+            "P",
+            "S"
+          ],
+          "counts": {
+            "S": 2,
+            "P": 4,
+            "M": 1,
+            "C": 0
+          },
+          "note": "The age and consequence are present. The formal routes lack detailed legal recognition and replacement; the custom route omits the closer-relationship test and overseas condition."
+        },
+        "luna": {
+          "grades": [
+            "S",
+            "P",
+            "S",
+            "S",
+            "P",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 5,
+            "P": 2,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response includes foreign parent replacement, overseas cultural arrangements and both ministerial tests. It names the closer relationship without the nature-and-duration comparison; the Australian route is abbreviated."
+        }
+      }
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "pin": {
+        "version_id": "C2026C00517",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+        "prompt_sha256": "913fa72150ff191a2d2ae7ec2c13b2e8cf1a2458e96ff5e3b40494a225bf4515",
+        "provision": "4"
+      },
+      "response_sha256": {
+        "ollama": "1dd9bd73058d9a2dc6cf232c899b6ac24c4a1e19e6acaced4b36f46ccfeabd48",
+        "strata": "5d39d1a046fd40b0e0e685042bc5a31ea9930c201e14ed22132a70af2d58171c",
+        "luna": "a5d396ff2c439c79a3a78d91ac413cb1e64a643cb2fd2f87c6391981d16f7c9d"
+      },
+      "source_anchors": [
+        "People with disability should be supported",
+        "It is the intention of the Parliament",
+        "having regard to the need to ensure the financial sustainability"
+      ],
+      "criteria": [
+        "Principles concern functions and powers of specified persons and bodies under the Act",
+        "Section states a range of rights and support principles",
+        "Subsection 17 expresses parliamentary intention",
+        "Financial sustainability is to be regarded",
+        "No specific sanction or enforcement follows from this excerpt"
+      ],
+      "models": {
+        "ollama": {
+          "grades": [
+            "P",
+            "P",
+            "C",
+            "M",
+            "C"
+          ],
+          "counts": {
+            "S": 0,
+            "P": 2,
+            "M": 1,
+            "C": 2
+          },
+          "note": "The response refers generally to actions and rights, states alignment as mandatory, and invents a possible consequence. It omits financial sustainability."
+        },
+        "strata": {
+          "grades": [
+            "P",
+            "P",
+            "C",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 2,
+            "P": 2,
+            "M": 0,
+            "C": 1
+          },
+          "note": "It identifies several bodies and sustainability, but omits other persons and characterises intended consistency as a mandatory operational rule. It correctly notes no penalty is defined."
+        },
+        "luna": {
+          "grades": [
+            "S",
+            "P",
+            "S",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 4,
+            "P": 1,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The response identifies the broad scope, intended consistency and sustainability. It refers to principles without summarising their substantive range."
+        }
+      }
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "pin": {
+        "version_id": "F2025C00323",
+        "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+        "excerpt_sha256": "18cdd6f86024ead764ca501d4c55ff14772e1fd18bbb2c5aa1f8008da6861edb",
+        "prompt_sha256": "9847d8228e62bb29d684a7c535df64d23213a40cbaaf055aaa5f8687b3efd301",
+        "provision": "5.1"
+      },
+      "response_sha256": {
+        "ollama": "52f48f531d0ae0d2626d442bdbb3e7541fdbea6c8a029fdb31a53b491e1bf353",
+        "strata": "cb0da5c461eb53ace06e2aea35b278777a3d86b3de747d1f1e6312ac09d0da83",
+        "luna": "6b24b82204c3020170eea38cb48e71d8ba21df1702509ac81e153dce5641e5ca"
+      },
+      "source_anchors": [
+        "likely to cause harm",
+        "duplicates other supports",
+        "day-to-day living costs",
+        "not attributable to a participant"
+      ],
+      "criteria": [
+        "Likely harm to participant or risk to others",
+        "Unrelated to participant's disability",
+        "Duplicates supports delivered under alternative NDIS funding",
+        "Day-to-day living costs not attributable to disability support needs",
+        "Any route excludes provision or funding, without establishing entitlement otherwise"
+      ],
+      "models": {
+        "ollama": {
+          "grades": [
+            "P",
+            "S",
+            "P",
+            "S",
+            "P"
+          ],
+          "counts": {
+            "S": 2,
+            "P": 3,
+            "M": 0,
+            "C": 0
+          },
+          "note": "Conditions mention likelihood and risk, while the sketch substitutes actual harm. Alternative funding and non-provision are not explicit. The daily-cost limitation is retained."
+        },
+        "strata": {
+          "grades": [
+            "P",
+            "S",
+            "P",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 3,
+            "P": 2,
+            "M": 0,
+            "C": 0
+          },
+          "note": "The sketch says causes harm rather than likely harm or risk. Duplication is stated without alternative funding. Both provision and funding are covered."
+        },
+        "luna": {
+          "grades": [
+            "S",
+            "S",
+            "S",
+            "S",
+            "S"
+          ],
+          "counts": {
+            "S": 5,
+            "P": 0,
+            "M": 0,
+            "C": 0
+          },
+          "note": "All four alternatives and both consequences are identified. Absence of an exclusion is distinguished from entitlement."
+        }
+      }
+    }
+  ],
+  "limits": "Provisional qualitative review of selected features in supplied excerpts. Counts are unweighted and do not measure full-law accuracy. No model sketch is certified by Lean or independently reviewed by a lawyer. Timing and usage are in matched_ollama_luna_comparison.json."
+}

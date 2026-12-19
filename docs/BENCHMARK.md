@@ -383,3 +383,29 @@ require legal review.
 
 The [local prompt experiment](LOCAL_PROMPT_EXPERIMENT.md) compares four
 scope-preserving and extractive variants on the same ten excerpts.
+
+## Feature-level fidelity review
+
+The [review](../reports/benchmark_fidelity_review.json) assesses the complete
+saved responses against selected features of each supplied excerpt. The
+[annotations](../data/benchmark_fidelity_annotations.json) record the
+criteria and reasons. Source, prompt and response hashes bind the review to
+the original runs. This supplements the earlier
+[per-response review](../reports/ten_source_response_review.json).
+
+| Model | Supported | Partial | Missing | Material error |
+| --- | ---: | ---: | ---: | ---: |
+| ollama | 11 | 22 | 11 | 4 |
+| strata | 21 | 18 | 6 | 3 |
+| luna | 38 | 9 | 1 | 0 |
+
+Each model has the same 48 selected features. These are provisional,
+unweighted assistant assessments. The features differ in complexity, the
+responses were constrained to short fields, and no independent legal
+review or general accuracy ranking is established. Timing and usage remain
+in the [matched comparison](../reports/matched_ollama_luna_comparison.json).
+
+```sh
+python3 -m tools.review_benchmark_fidelity --check
+python3 -m tools.review_benchmark_fidelity --check --verify-sources
+```

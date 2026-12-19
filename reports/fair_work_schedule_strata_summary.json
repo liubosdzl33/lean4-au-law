@@ -1,0 +1,20 @@
+{
+  "attempts": 18,
+  "attempts_with_incomplete_usage": 0,
+  "checkpoint": "fair_work_schedule_strata_campaign.jsonl",
+  "elapsed_ms": 563284.6,
+  "failed": 0,
+  "generated_tokens": 3978,
+  "limits": "Elapsed time sums recorded model calls. Drafts remain unreviewed.",
+  "model": "qwen3.8-flash-next-gyro-gyro-s",
+  "model_digest": null,
+  "processed_segments": 18,
+  "prompt_tokens": 59518,
+  "schedule": "1",
+  "segmentation": "fixed",
+  "sha256": "9881d73295024a564562ea3b73d9a5ca9f9e640d6f6f5b94df6891dc0a9938e4",
+  "source_key": "fair-work-act-2009",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "source_version": "C2026C00355",
+  "unreviewed": 18
+}

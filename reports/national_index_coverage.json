@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
-  "supplementary_sha256": "42a1820e5507eaec27886e82f7aa80c25f1e4898c84c6228d6ccb9f54bf3c652",
+  "supplementary_sha256": "2c00b1549368120b175b1c48b37de018e86dca27941a64999b2ef4325bba21d8",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "indexed_versions": 71,
-  "supplementary_models": 109,
+  "supplementary_models": 110,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -566,7 +566,7 @@
       "official_url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceNdisSupportsForParticipantsRules2013.lean",
-      "supplementary_models": 5
+      "supplementary_models": 6
     },
     {
       "key": "national-disability-insurance-scheme-act-2013",

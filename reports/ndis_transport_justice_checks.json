@@ -1,0 +1,11 @@
+{
+  "model_sha256": "b3adb1cc7e4f7d0db8e45cc7fdc5de7c7d459afaabf65fc802725a70ba83ac90",
+  "pins_sha256": "debc386521ff21f0a25c465068cd215db55a0b44e7af6a918139bd8c221a0f25",
+  "cases_sha256": "f6905b8b51078f9cdafec1c099b8a35bbb15c6bc62a0dd6f9cffd91294f42082",
+  "counts": {
+    "transportCombinations": 1024,
+    "justiceCombinations": 4096
+  },
+  "total": 5120,
+  "limits": "Screens use supplied classifications. Overlapping descriptions require review. These checks do not determine funding eligibility or resolve custody and justice findings."
+}

@@ -6,6 +6,18 @@ Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
 
+The [Fair Work schedule draft review](../docs/FAIR_WORK_SCHEDULE_DRAFT_REVIEW.md)
+identifies naming and context risks in the PC proposals. These are draft
+quality findings and do not establish conflicts in the Act.
+
+## NDIS transport and justice review
+
+The [transport and justice checks](ndis_transport_justice_checks.json) cover
+5,120 supplied fact combinations for Schedule 1 paragraphs 7.21–7.25.
+They flag overlapping responsibility descriptions for review. Custody,
+reasonable necessity and functional impairment remain supplied findings.
+No statutory contradiction is established by these checks.
+
 ## NDIS work and housing review
 
 The [NDIS work and housing checks](ndis_work_housing_checks.json) cover

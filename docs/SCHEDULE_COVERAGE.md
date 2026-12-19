@@ -71,6 +71,8 @@ The [education interaction report](EDUCATION_FUNDING_INTERACTION.md) checks
 selected NDIS and disability discrimination screens together.
 The [work and housing report](NDIS_WORK_HOUSING.md) covers paragraphs 7.17–7.20
 and the interaction with disability discrimination in employment.
+The [transport and justice report](NDIS_TRANSPORT_JUSTICE.md) covers selected
+paragraphs 7.21–7.25.
 
 ## Parallel Mac assignments
 
@@ -110,3 +112,14 @@ The services wait without making inference requests until access is configured.
 They stop after their assigned jobs finish. Verify the resulting checkpoints
 with the same source, version, schedule, model and backend options and
 `--check --verify-lean` before reviewing or publishing them.
+
+## Fair Work schedule pilot on the GPU worker
+
+The [Schedule 1 checkpoint](../reports/fair_work_schedule_strata_campaign.jsonl)
+contains 18 unreviewed drafts. The [usage summary](../reports/fair_work_schedule_strata_summary.json)
+records 59,518 prompt tokens, 3,978 generated tokens and about 563 seconds
+of model calls. The worker did not expose a weight digest. Compilation
+checks do not establish legal fidelity. Schedule 3 is a separate drafting
+assignment and its live checkpoint is not included in the pilot.
+The [draft review](FAIR_WORK_SCHEDULE_DRAFT_REVIEW.md) records examples of
+ambiguous names and missing legal context.

@@ -870,5 +870,13 @@
     "model_path": "LeanAuLaw/Commonwealth/WorkSupportDiscriminationInteraction.lean",
     "label": "Work support and disability discrimination interaction",
     "short_label": "Work support interaction"
+  },
+  {
+    "source_key": "ndis-supports-for-participants-rules-2013",
+    "version_id": "F2025C00323",
+    "source_pins": "data/ndis_transport_justice_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/NDISScheduleTransportJustice.lean",
+    "label": "NDIS transport and justice responsibilities",
+    "short_label": "NDIS transport and justice"
   }
 ]

@@ -1,0 +1,35 @@
+{
+  "source_key": "ndis-supports-for-participants-rules-2013",
+  "version_id": "F2025C00323",
+  "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+  "source_url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
+  "model_path": "LeanAuLaw/Commonwealth/NDISScheduleTransportJustice.lean",
+  "extractor": "pdf-layout-v1",
+  "provisions": {
+    "7.21": {
+      "text_sha256": "64d5a634bed28e93166a1062674feeb3ad8d75e534650576abebd8d2a23cde88",
+      "start_page": 18,
+      "end_page": 19
+    },
+    "7.22": {
+      "text_sha256": "e04f8910358290d17cfdf899efb39389af31f5d47345ab791695e628789f0e6b",
+      "start_page": 19,
+      "end_page": 19
+    },
+    "7.23": {
+      "text_sha256": "1d787a29053014acf0cdc0d102a4558de08086ab2c4be42fefd24752cb10c573",
+      "start_page": 19,
+      "end_page": 19
+    },
+    "7.24": {
+      "text_sha256": "60a1835fb13a0f5faf4c7b30e0656ef1745dc8b124d6f927e6eff4f68a3277e7",
+      "start_page": 19,
+      "end_page": 19
+    },
+    "7.25": {
+      "text_sha256": "8fbceee380e245c59d27a7c5e24c7511735ad87e7c6c3d64e31181f67e2d5e96",
+      "start_page": 19,
+      "end_page": 20
+    }
+  }
+}

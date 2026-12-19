@@ -429,3 +429,31 @@ on eight and two assignments respectively in both attempts. Recorded
 inference used 3,727 prompt tokens and 1,222 generated tokens over
 14.300 seconds. Cached-token counts were unavailable. All proposals
 remain unreviewed.
+
+## Defence and peacekeeping exceptions
+
+The [service exceptions model](../LeanAuLaw/Commonwealth/DisabilityServiceExceptions.lean)
+screens sections 53 and 54. Section 53 has separate position,
+prescribed-circumstances and support-position routes. Section 54
+concerns selection for peacekeeping duties as part of a force raised or
+organised for peacekeeping outside Australia. The operative text does
+not add an AFP membership condition.
+
+The [104 finite checks](../reports/disability_service_checks.json)
+include the interaction with other selected Part 2 exceptions.
+Duty classifications, prescribed circumstances and scope are supplied.
+Section 7's associate extension excludes both sections.
+
+```sh
+python3 -m tools.verify_disability_service
+python3 -m tools.check_disability_service --check --verify-lean
+python3 -m tools.draft_disability_service --check --verify-lean
+python3 -m tools.report_disability_formal_scope --check --verify-lean
+```
+
+The [local draft evidence](../reports/disability_service_local_drafts.json)
+records three Qwen3 8B tasks. The peacekeeping-selection draft matched.
+The defence-service draft disagreed on six assignments in both attempts,
+and the force-definition draft returned invalid identifiers. Recorded
+inference used 2,593 prompt tokens and 918 generated tokens over 10.578
+seconds. Cached-token counts were unavailable. Proposals remain unreviewed.

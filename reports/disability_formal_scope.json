@@ -4,7 +4,7 @@
   "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
   "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
   "extractor_version": 5,
-  "registry_sha256": "e7f85c8dfe293a5cf460cbdd35fcf9ff8fee97b6effee19ad4a33bb244ae58e8",
+  "registry_sha256": "19a88a1b2937fe152f4cf98f969940ca6bdaba616093bcbaaeb1c9d28bf2531d",
   "model_sha256": {
     "LeanAuLaw.Commonwealth.DisabilityActionPlans": "0f5e9e1336699a12c52fa7e4bb1a936dcec889b2462ef5f1ec3e6c4f6212317c",
     "LeanAuLaw.Commonwealth.DisabilityApplication": "6df23a0f66e114367b4b8d8aeee3bd3e5724726dada342fe8f18b903b2b07adb",
@@ -16,13 +16,14 @@
     "LeanAuLaw.Commonwealth.DisabilityHarassment": "bb34d0d19ddf2f446223af53052dae507b18285238e3fb67e8f15a17bee0890d",
     "LeanAuLaw.Commonwealth.DisabilityInformationRequests": "e567c01de2cdcdff5f6557aa30038263040e40deb0c6c7746c11447014bbd5fc",
     "LeanAuLaw.Commonwealth.DisabilityParticipation": "548530bddd5fb58b6e7daef3d125f0bd212101801eedd8f7eaa84d10488d9c39",
+    "LeanAuLaw.Commonwealth.DisabilityServiceExceptions": "017f4267f1a9f3eccb5136a54fcf3fca2a01e270a065c538909a8ddbe201e015",
     "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions": "3e825ba0084674a2908a5e7524f41993b605e7f5da6d333d2b525711670c23e6",
     "LeanAuLaw.Commonwealth.DisabilityWorkRelationships": "6ff03bca9af24695f6583bd06378b1da4bd1b895af2b155926da4c2b47f21b2e"
   },
   "counts": {
     "extracted_sections": 87,
-    "selected_screen": 66,
-    "unmapped": 21,
+    "selected_screen": 68,
+    "unmapped": 19,
     "fully_formalised": 0
   },
   "limits": "Explicitly registered screens only. A declaration check proves existence, not legal fidelity or complete section coverage. Extraction may omit source material.",
@@ -559,15 +560,24 @@
       "section": "53",
       "provision_key": "v3:38aa11477445a63de86bf733fb0b9b4c593c5605be6afa21749bd58a47d4de14",
       "text_sha256": "2c6cf5684d4611912d5a9ef3929b28342f27d78472ecee6f65f66833a1042c1e",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:position53OneA",
+        "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:supportPosition53OneC",
+        "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:medicalSupport53Two",
+        "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:serviceException53",
+        "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:selectedPart2Discrimination"
+      ]
     },
     {
       "section": "54",
       "provision_key": "v3:b09a959f62a9ba75a47fc38dc75c0743fce81e10a36e74a361bc8ab35f3450bd",
       "text_sha256": "f1f44176628ecd5d514a605e95cdfb4ad947609d2dedb49fba7e369c32eebc2b",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:peacekeepingForce54Two",
+        "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:selectionException54"
+      ]
     },
     {
       "section": "54A",

@@ -282,6 +282,17 @@
     "14": [
       "LeanAuLaw.Commonwealth.DisabilityApplication:bindsCrown14One",
       "LeanAuLaw.Commonwealth.DisabilityApplication:crownProsecutionExcluded14Two"
+    ],
+    "53": [
+      "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:position53OneA",
+      "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:supportPosition53OneC",
+      "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:medicalSupport53Two",
+      "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:serviceException53",
+      "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:selectedPart2Discrimination"
+    ],
+    "54": [
+      "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:peacekeepingForce54Two",
+      "LeanAuLaw.Commonwealth.DisabilityServiceExceptions:selectionException54"
     ]
   }
 }

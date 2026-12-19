@@ -1,0 +1,480 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "defence_service": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:38aa11477445a63de86bf733fb0b9b4c593c5605be6afa21749bd58a47d4de14",
+        "section": "53",
+        "focus": "1",
+        "start": 43,
+        "end": 707,
+        "excerpt_sha256": "3c31c0a24d01bc2aa50145a85c2813c8ff61421a7533fa7767dc0b671c648278"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "gate_discrimination_defence_force",
+            "meaning": "true means the discrimination on the disability ground is allowed in connection with Defence Force employment, engagement or appointment",
+            "inputs": [
+              "specified_position",
+              "prescribed_circumstances",
+              "specified_support"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "specified_position",
+                  "value": true
+                },
+                {
+                  "input": "prescribed_circumstances",
+                  "value": true
+                },
+                {
+                  "input": "specified_support",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the exact nature of the disability or the specific duties involved",
+              "does not model the legal definition of 'Defence Force'",
+              "does not model the legal definition of 'prescribed circumstances'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2103.73,
+            "prompt_sha256": "61d31d36922165b4d5ab488bdad125bf89098d423c70048315fe4e4974452949",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 491,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 134269474,
+            "input_vocabulary": [
+              "specified_position",
+              "prescribed_circumstances",
+              "specified_support"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "specified_position"
+                },
+                {
+                  "var": "prescribed_circumstances"
+                },
+                {
+                  "var": "specified_support"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 447,
+              "sha256": "6f052bf8912c35e82c9aec25bf1c8d44d1bd5454d47afc1a56aec6cc157a0ed4",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "specified_position": false,
+                  "prescribed_circumstances": false,
+                  "specified_support": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "specified_position": false,
+                  "prescribed_circumstances": true,
+                  "specified_support": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "specified_position": false,
+                  "prescribed_circumstances": true,
+                  "specified_support": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "specified_position": true,
+                  "prescribed_circumstances": false,
+                  "specified_support": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "specified_position": true,
+                  "prescribed_circumstances": false,
+                  "specified_support": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "specified_position": true,
+                  "prescribed_circumstances": true,
+                  "specified_support": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "gate_discrimination_defence_force",
+            "meaning": "true means the discrimination on the disability ground is allowed in connection with Defence Force employment, engagement or appointment",
+            "inputs": [
+              "specified_position",
+              "prescribed_circumstances",
+              "specified_support"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "specified_position",
+                  "value": true
+                },
+                {
+                  "input": "prescribed_circumstances",
+                  "value": true
+                },
+                {
+                  "input": "specified_support",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the exact nature of the disability or the specific duties involved",
+              "does not model the legal definition of 'Defence Force'",
+              "does not model the legal definition of 'prescribed circumstances'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2305.82,
+            "prompt_sha256": "2ab988dfda04f61278260f848afc63e1b0d8dd5160511a89de328186cc215cf3",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 814,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 130437901,
+            "input_vocabulary": [
+              "specified_position",
+              "prescribed_circumstances",
+              "specified_support"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "specified_position"
+                },
+                {
+                  "var": "prescribed_circumstances"
+                },
+                {
+                  "var": "specified_support"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 447,
+              "sha256": "6f052bf8912c35e82c9aec25bf1c8d44d1bd5454d47afc1a56aec6cc157a0ed4",
+              "truth_table_rows": 8,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "specified_position": false,
+                  "prescribed_circumstances": false,
+                  "specified_support": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "specified_position": false,
+                  "prescribed_circumstances": true,
+                  "specified_support": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "specified_position": false,
+                  "prescribed_circumstances": true,
+                  "specified_support": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "specified_position": true,
+                  "prescribed_circumstances": false,
+                  "specified_support": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "specified_position": true,
+                  "prescribed_circumstances": false,
+                  "specified_support": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "specified_position": true,
+                  "prescribed_circumstances": true,
+                  "specified_support": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "peacekeeping_selection": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:b09a959f62a9ba75a47fc38dc75c0743fce81e10a36e74a361bc8ab35f3450bd",
+        "section": "54",
+        "focus": "1",
+        "start": 36,
+        "end": 263,
+        "excerpt_sha256": "d1a4364fd6d45a9b864ce1ce958fa3cb21407e32eb8fa0a5e2091795938b6152"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "disability_ground",
+            "meaning": "true means discrimination on the ground of disability is permitted in the context of selection for peacekeeping duties as part of a Peacekeeping Force",
+            "inputs": [
+              "disability_ground",
+              "selection",
+              "peacekeeping_duties",
+              "part_of_force"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "disability_ground",
+                  "value": true
+                },
+                {
+                  "input": "selection",
+                  "value": true
+                },
+                {
+                  "input": "peacekeeping_duties",
+                  "value": true
+                },
+                {
+                  "input": "part_of_force",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the gate does not model the intent or legal justification for the exemption",
+              "the gate does not model the scope of 'Peacekeeping Force' or the specific duties involved",
+              "the gate does not model the legal context of 'Part 2 — Prohibition of disability discrimination etc.'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2395.41,
+            "prompt_sha256": "786e4ffe9142abe69698218def7d85bee04fd1cf2b4d2f28fcb21662cf00fbbc",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 385,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 220,
+            "load_duration_ns": 137091825,
+            "input_vocabulary": [
+              "disability_ground",
+              "selection",
+              "peacekeeping_duties",
+              "part_of_force"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "disability_ground"
+                },
+                {
+                  "var": "selection"
+                },
+                {
+                  "var": "peacekeeping_duties"
+                },
+                {
+                  "var": "part_of_force"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 226,
+              "sha256": "e882d4e35cbb22b681410f3a626ea96530dd607d2910cc6c2787a7e161624770",
+              "truth_table_rows": 16,
+              "true_rows": 1
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "force_definition": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:b09a959f62a9ba75a47fc38dc75c0743fce81e10a36e74a361bc8ab35f3450bd",
+        "section": "54",
+        "focus": "2",
+        "start": 263,
+        "end": 439,
+        "excerpt_sha256": "77a326c1c8c0c1e27a7a4a0fc219b90d05a4b7fecc93118476519f0cbb7273da"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "peacekeeping_force_raised_organised_for_peacekeeping",
+            "meaning": "true means the force is raised or organised for peacekeeping in an area outside Australia",
+            "inputs": [
+              "organised_for_peacekeeping",
+              "outside_australia"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "organised_for_peacekeeping",
+                  "value": true
+                },
+                {
+                  "input": "outside_australia",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3",
+            "limitations": [
+              "does not model the specific intent of the force",
+              "does not model the legal status of the force under the Act",
+              "does not model the definition of 'peacekeeping' beyond the text provided"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1960.93,
+            "prompt_sha256": "5ec3e8d6d28c44057eb697274b5650b20b552044d433d6fa5c4faf54fa6f3bc2",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 368,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 134028334,
+            "input_vocabulary": [
+              "organised_for_peacekeeping",
+              "outside_australia"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "candidate": {
+            "name": "peacekeeping_force_raised_organised_for_peacekeeping",
+            "meaning": "true means the force is raised or organised for peacekeeping in an area outside Australia",
+            "inputs": [
+              "organised_for_peacekeeping",
+              "outside_australia"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "organised_for_peacekeeping",
+                  "value": true
+                },
+                {
+                  "input": "outside_australia",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3",
+            "limitations": [
+              "does not model the specific intent of the force",
+              "does not model the legal status of the force under the Act",
+              "does not model the definition of 'peacekeeping' beyond the text provided"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1812.52,
+            "prompt_sha256": "73ef7e5e6670f62fdd4be872ba68903505eeaee3ce8ce00962110f8a0186123a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 535,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 132872154,
+            "input_vocabulary": [
+              "organised_for_peacekeeping",
+              "outside_australia"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        }
+      ]
+    }
+  }
+}

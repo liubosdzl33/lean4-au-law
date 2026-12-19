@@ -1,0 +1,16 @@
+{
+  "model_sha256": "017f4267f1a9f3eccb5136a54fcf3fca2a01e270a065c538909a8ddbe201e015",
+  "pins_sha256": "fdacc1a466c8e244e9e5605da290659769712493ad49b9442405bdacfab9ea0f",
+  "cases_sha256": "7b0d5680d0a58711175245b9cd4a72b02b6efbd9586edbc19cd7c4a299648142",
+  "counts": {
+    "position53OneA": 8,
+    "supportPosition53OneC": 8,
+    "medicalSupport53Two": 4,
+    "peacekeepingForce54Two": 4,
+    "serviceException53": 32,
+    "selectedPart2Discrimination": 32,
+    "selectionException54": 16
+  },
+  "total": 104,
+  "limits": "Duty and role classifications, prescribed circumstances and scope are supplied. Selected exceptions concern the specified Part only."
+}

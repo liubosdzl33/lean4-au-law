@@ -882,3 +882,5 @@ import LeanAuLaw.Queensland.CommunityHousing
 import LeanAuLaw.Commonwealth.DisabilityAssistanceAnimals
 
 import LeanAuLaw.Commonwealth.DisabilityApplication
+
+import LeanAuLaw.Commonwealth.DisabilityServiceExceptions

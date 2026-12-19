@@ -1,0 +1,42 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "145",
+  "provision_key": "v3:bc418b3399ce9f4880d8dfd332944a8233acfd4a8d2ec16c4bbd6776bbb39ad8",
+  "provision_sha256": "164b3c0a879b6e10643e4cb1c0c2b5685b00603c7020785441f7fb213c57371f",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "145": {
+      "start": 0,
+      "end": 157,
+      "sha256": "164b3c0a879b6e10643e4cb1c0c2b5685b00603c7020785441f7fb213c57371f"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_actions_survival",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "divisionOneAction",
+        "applicableStateTerritorySurvivalLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionOneAction"
+          },
+          {
+            "var": "applicableStateTerritorySurvivalLaw"
+          }
+        ]
+      },
+      "review_note": "Applicable State or Territory laws about survival of causes of action of persons who die apply to Division 1 actions.",
+      "passage_ids": [
+        "145"
+      ]
+    }
+  ]
+}

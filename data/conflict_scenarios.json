@@ -55160,6 +55160,279 @@
       },
       "expect": "disjoint",
       "interpretation": "The three-year limit also applies within the ten-year limit."
+    },
+    {
+      "id": "acl-actions-same-loss",
+      "variables": [
+        "multiple",
+        "same"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_actions_joint_several",
+          "inputs": {
+            "twoOrMoreLiable": {
+              "var": "multiple"
+            },
+            "sameLoss": {
+              "var": "same"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "same"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Joint and several liability under section 144 requires the same loss."
+    },
+    {
+      "id": "acl-actions-workers-exclusion",
+      "variables": [
+        "recovered",
+        "law",
+        "workers",
+        "agreement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_actions_excluded",
+          "inputs": {
+            "amountRecoveredOrRecoverable": {
+              "var": "recovered"
+            },
+            "relevantAustralianLaw": {
+              "var": "law"
+            },
+            "workersCompensation": {
+              "var": "workers"
+            },
+            "internationalAgreement": {
+              "var": "agreement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "recovered"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 146 requires an amount recovered or recoverable under the specified law."
+    },
+    {
+      "id": "acl-actions-knowledge-defence",
+      "variables": [
+        "deemed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_actions_deeming_scope",
+          "inputs": {
+            "deemedManufacturer": {
+              "var": "deemed"
+            },
+            "forSection142c": true
+          }
+        }
+      },
+      "barred": {
+        "var": "deemed"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 147 does not deem the supplier manufacturer for section 142(c)."
+    },
+    {
+      "id": "acl-actions-notice-not-liability",
+      "variables": [
+        "notice",
+        "copy",
+        "defence",
+        "finding",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_actions_commonwealth_joined",
+          "inputs": {
+            "noticeGiven": {
+              "var": "notice"
+            },
+            "defenceCopyGiven": {
+              "var": "copy"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "finding"
+            }
+          },
+          {
+            "var": "defence"
+          },
+          {
+            "var": "other"
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "Joinder by notice can occur before the court makes the finding needed for liability shift."
+    },
+    {
+      "id": "acl-actions-shift-finding",
+      "variables": [
+        "defence",
+        "finding",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_actions_liability_shift",
+          "inputs": {
+            "specifiedDefence": {
+              "var": "defence"
+            },
+            "courtButForSuccess": {
+              "var": "finding"
+            },
+            "againstOtherPerson": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "finding"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A liability shift requires the specified court finding."
+    },
+    {
+      "id": "acl-actions-consent",
+      "variables": [
+        "regulator",
+        "application",
+        "identified",
+        "related",
+        "consent"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "acl_actions_application",
+              "inputs": {
+                "regulator": {
+                  "var": "regulator"
+                },
+                "application": {
+                  "var": "application"
+                },
+                "identifiedSufferers": {
+                  "var": "identified"
+                },
+                "actionRelatedLoss": {
+                  "var": "related"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "acl_actions_consent",
+              "inputs": {
+                "application": {
+                  "var": "application"
+                },
+                "allPersonsWrittenConsent": {
+                  "var": "consent"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "consent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A representative application requires written consent from every represented person."
+    },
+    {
+      "id": "acl-actions-implied-application",
+      "variables": [
+        "effect",
+        "express",
+        "inconsistent",
+        "right",
+        "liability"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_actions_void",
+          "inputs": {
+            "applicationExclusion": {
+              "rule": {
+                "id": "acl_actions_application_exclusion",
+                "inputs": {
+                  "purportsOrEffectsApplication": {
+                    "var": "effect"
+                  },
+                  "express": {
+                    "var": "express"
+                  },
+                  "inconsistent": {
+                    "var": "inconsistent"
+                  }
+                }
+              }
+            },
+            "rightExclusion": {
+              "var": "right"
+            },
+            "liabilityExclusion": {
+              "var": "liability"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "express"
+            }
+          },
+          {
+            "not": {
+              "var": "inconsistent"
+            }
+          },
+          {
+            "not": {
+              "var": "right"
+            }
+          },
+          {
+            "not": {
+              "var": "liability"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A term without express or inconsistent application exclusion, right exclusion or liability exclusion is not void on these grounds."
     }
   ]
 }

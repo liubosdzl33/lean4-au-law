@@ -1,0 +1,532 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "147_2": {
+        "task": "When is a requested supplier deemed manufacturer after 30 days? Name deemed_manufacturer.",
+        "inputs": [
+          "request_made",
+          "thirty_days",
+          "still_unknown",
+          "supplier_requested",
+          "noncompliant"
+        ]
+      },
+      "148_3": {
+        "task": "When does liability shift to the Commonwealth on the specified defence? Name liability_shift.",
+        "inputs": [
+          "specified_defence",
+          "court_but_for_success",
+          "other_defendant"
+        ]
+      },
+      "149_2": {
+        "task": "The consent screen passes if no application is made or all represented persons consent in writing. Name consent.",
+        "inputs": [
+          "application_made",
+          "all_written_consent"
+        ]
+      },
+      "150_1": {
+        "task": "When is a contract term void under this provision? Name void.",
+        "inputs": [
+          "application_exclusion",
+          "right_exclusion",
+          "liability_exclusion"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "147_2": {
+      "binding": {
+        "section": "147",
+        "focus": "2",
+        "start": 458,
+        "end": 838,
+        "sha256": "55f0f6bfc99abd9c109e697ecf1092c8ad54c8e362e6168c86a0ff695b41156b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3343.4,
+            "prompt_sha256": "85f5a579f81e8a4b1caea57c76aad7df3cbb450bdd677e28755af6c3a4bbdb40",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 393,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 129786634,
+            "input_vocabulary": [
+              "request_made",
+              "thirty_days",
+              "still_unknown",
+              "supplier_requested",
+              "noncompliant"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "deemed_manufacturer",
+        "meaning": "true means the supplier is taken to be the manufacturer of the goods",
+        "inputs": [
+          "request_made",
+          "thirty_days",
+          "still_unknown",
+          "supplier_requested",
+          "noncompliant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_made",
+              "value": true
+            },
+            {
+              "input": "thirty_days",
+              "value": true
+            },
+            {
+              "input": "still_unknown",
+              "value": true
+            },
+            {
+              "input": "supplier_requested",
+              "value": true
+            },
+            {
+              "input": "noncompliant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the specific goods involved",
+          "Does not model the legal action or liability context",
+          "Does not model the exclusion from section 142(c)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "request_made"
+          },
+          {
+            "var": "thirty_days"
+          },
+          {
+            "var": "still_unknown"
+          },
+          {
+            "var": "supplier_requested"
+          },
+          {
+            "var": "noncompliant"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 230,
+        "sha256": "97efe5ec42a2d14d06286f79c594802723291dbff556d57e255d46334a757aa4",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_deemed_manufacturer (arg_request_made arg_thirty_days arg_still_unknown arg_supplier_requested arg_noncompliant : Bool) : Bool :=\n  (arg_request_made && arg_thirty_days && arg_still_unknown && arg_supplier_requested && arg_noncompliant)\ntheorem candidate_deemed_manufacturer_has_true_case : candidate_deemed_manufacturer true true true true true = true := by decide\ntheorem candidate_deemed_manufacturer_has_false_case : candidate_deemed_manufacturer false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "148_3": {
+      "binding": {
+        "section": "148",
+        "focus": "3",
+        "start": 652,
+        "end": 1282,
+        "sha256": "a81e12155d0c855e0d53a924fb3a810569593bbf73e5d05e15394a651d2b1210"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2446.84,
+            "prompt_sha256": "7b2ede6d0b375a99e74200f19a46b2d3fa62ebd871fa938ad9ca6db00a1c49d5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 432,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 131793784,
+            "input_vocabulary": [
+              "specified_defence",
+              "court_but_for_success",
+              "other_defendant"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "liability_shift",
+        "meaning": "true means the Commonwealth becomes liable to pay the plaintiff for the loss or damage caused by the safety defect",
+        "inputs": [
+          "specified_defence",
+          "court_but_for_success",
+          "other_defendant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "specified_defence",
+              "value": true
+            },
+            {
+              "input": "court_but_for_success",
+              "value": true
+            },
+            {
+              "input": "other_defendant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2",
+        "limitations": [
+          "the condition of the safety defect not being modeled",
+          "the nature of the plaintiff's success not being modeled",
+          "the absence of modeling for the Commonwealth's liability in other contexts"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "specified_defence"
+          },
+          {
+            "var": "court_but_for_success"
+          },
+          {
+            "var": "other_defendant"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 475,
+        "sha256": "d67befe769b27d75cf31bf84959bacf8ed0816a1625530fe046bbf7e2721335b",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_liability_shift (arg_specified_defence arg_court_but_for_success arg_other_defendant : Bool) : Bool :=\n  (arg_specified_defence && arg_court_but_for_success && arg_other_defendant)\ntheorem candidate_liability_shift_has_true_case : candidate_liability_shift true true true = true := by decide\ntheorem candidate_liability_shift_has_false_case : candidate_liability_shift false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "149_2": {
+      "binding": {
+        "section": "149",
+        "focus": "2",
+        "start": 263,
+        "end": 435,
+        "sha256": "7fa7d5c9f83df65c13ee4f74320528462a6743469bbfaae37a97cfc4d909d8d6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2340.81,
+            "prompt_sha256": "1a455efb5c8a97564c3ead9fc56223d8fb78203dc95354f752b830d2a9baa2d2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 313,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 141,
+            "load_duration_ns": 128615731,
+            "input_vocabulary": [
+              "application",
+              "all_written_consent"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "consent",
+            "meaning": "true means the regulator has obtained the written consent of the person, or each of the persons, on whose behalf the application is being made",
+            "inputs": [
+              "all_written_consent"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "all_written_consent",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the requirement applies only to the regulator application",
+              "the consent must be written",
+              "the consent must be obtained from the person or persons on whose behalf the application is being made"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1787.91,
+            "prompt_sha256": "b18d6da1a609a2701c6d565ad441de0c295da6b7897f5ad1f82034d4532f711b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 449,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 125,
+            "load_duration_ns": 127425949,
+            "input_vocabulary": [
+              "application",
+              "all_written_consent"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "consent",
+            "meaning": "true means the regulator has obtained the written consent of the person, or each of the persons, on whose behalf the application is being made",
+            "inputs": [
+              "all_written_consent"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "all_written_consent",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the requirement applies only to the regulator application",
+              "the consent must be written",
+              "the consent must be obtained from the person or persons on whose behalf the application is being made"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2863.98,
+            "prompt_sha256": "92040ed0e260f9b0c073c85808de7125bc778f1312f3931a5dd67bd679cc1fd9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 353,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 127946377,
+            "input_vocabulary": [
+              "application_made",
+              "all_written_consent"
+            ]
+          }
+        }
+      ],
+      "prior_configuration": {
+        "task": "When is the consent requirement met for the regulator application? Name consent.",
+        "inputs": [
+          "application",
+          "all_written_consent"
+        ]
+      },
+      "candidate": {
+        "name": "consent",
+        "meaning": "true means the consent screen passes when no application is made or all represented persons consent in writing",
+        "inputs": [
+          "application_made",
+          "all_written_consent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "all_written_consent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the regulator's role or the specific persons on whose behalf the application is made",
+          "does not model the legal obligation to obtain written consent",
+          "does not model the condition of 'each of the persons' in the original text"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "application_made"
+            }
+          },
+          {
+            "var": "all_written_consent"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 172,
+        "sha256": "7fa7d5c9f83df65c13ee4f74320528462a6743469bbfaae37a97cfc4d909d8d6",
+        "truth_table_rows": 4,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_consent (arg_application_made arg_all_written_consent : Bool) : Bool :=\n  ((!arg_application_made) || arg_all_written_consent)\ntheorem candidate_consent_has_true_case : candidate_consent false false = true := by decide\ntheorem candidate_consent_has_false_case : candidate_consent true false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "150_1": {
+      "binding": {
+        "section": "150",
+        "focus": "1",
+        "start": 90,
+        "end": 539,
+        "sha256": "18f4dba8ce4268da4cdd124b1488240ff65918e3d2a0d059c6174b95a9b7f75e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2367.09,
+            "prompt_sha256": "753ba08f7c9041e7a274c1bb0d6a694da312ff9c63b250921f98b69d76941fc1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 390,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 140409084,
+            "input_vocabulary": [
+              "application_exclusion",
+              "right_exclusion",
+              "liability_exclusion"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "void",
+        "meaning": "true means the term is void under this provision",
+        "inputs": [
+          "application_exclusion",
+          "right_exclusion",
+          "liability_exclusion"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_exclusion",
+              "value": true
+            },
+            {
+              "input": "right_exclusion",
+              "value": true
+            },
+            {
+              "input": "liability_exclusion",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the provision does not address terms that are not in the contract but are incorporated by another term",
+          "the provision does not specify the nature of the term that is void",
+          "the provision does not define 'purports to exclude, restrict or modify'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_exclusion"
+          },
+          {
+            "var": "right_exclusion"
+          },
+          {
+            "var": "liability_exclusion"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 399,
+        "sha256": "5c7041d16aa85366d014ae14d300c7d265c3ccdebbff22637ddbb65d2c83c076",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_void (arg_application_exclusion arg_right_exclusion arg_liability_exclusion : Bool) : Bool :=\n  (arg_application_exclusion && arg_right_exclusion && arg_liability_exclusion)\ntheorem candidate_void_has_true_case : candidate_void true true true = true := by decide\ntheorem candidate_void_has_false_case : candidate_void false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  },
+  "configuration_history": [
+    {
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "model": "qwen3:8b",
+      "jobs": {
+        "147_2": {
+          "task": "When is a requested supplier deemed manufacturer after 30 days? Name deemed_manufacturer.",
+          "inputs": [
+            "request_made",
+            "thirty_days",
+            "still_unknown",
+            "supplier_requested",
+            "noncompliant"
+          ]
+        },
+        "148_3": {
+          "task": "When does liability shift to the Commonwealth on the specified defence? Name liability_shift.",
+          "inputs": [
+            "specified_defence",
+            "court_but_for_success",
+            "other_defendant"
+          ]
+        },
+        "149_2": {
+          "task": "When is the consent requirement met for the regulator application? Name consent.",
+          "inputs": [
+            "application",
+            "all_written_consent"
+          ]
+        },
+        "150_1": {
+          "task": "When is a contract term void under this provision? Name void.",
+          "inputs": [
+            "application_exclusion",
+            "right_exclusion",
+            "liability_exclusion"
+          ]
+        }
+      }
+    }
+  ]
+}

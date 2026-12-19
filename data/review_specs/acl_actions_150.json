@@ -1,0 +1,87 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "150",
+  "provision_key": "v3:7dc4cedbcb0e20a694f436f1f6f5dc93e88abf37adfdb6b65b7e82da4378a50e",
+  "provision_sha256": "047732babd50505c288789cf2006bc22fb0a6ca663269c3e4dbbe09aa3fb6762",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "150": {
+      "start": 0,
+      "end": 725,
+      "sha256": "047732babd50505c288789cf2006bc22fb0a6ca663269c3e4dbbe09aa3fb6762"
+    },
+    "150(1)": {
+      "start": 90,
+      "end": 538,
+      "sha256": "768fa80e54092a043fa986a0ee75ba7975ea0fb692f6a1c29eb9fb15873d5be9"
+    },
+    "150(2)": {
+      "start": 539,
+      "end": 725,
+      "sha256": "dd726970cb23c37d6e5aeb56a5da9c139aa65ad1e7437cfaeb149a237575c0ff"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_actions_application_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "purportsOrEffectsApplication",
+        "express",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportsOrEffectsApplication"
+          },
+          {
+            "or": [
+              {
+                "var": "express"
+              },
+              {
+                "var": "inconsistent"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A term is not taken to exclude, restrict or modify application unless it does so expressly or is inconsistent with the provision.",
+      "passage_ids": [
+        "150(2)"
+      ]
+    },
+    {
+      "id": "acl_actions_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "applicationExclusion",
+        "rightExclusion",
+        "liabilityExclusion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "applicationExclusion"
+          },
+          {
+            "var": "rightExclusion"
+          },
+          {
+            "var": "liabilityExclusion"
+          }
+        ]
+      },
+      "review_note": "A term excluding, restricting or modifying application, exercise of a right or liability is void, including incorporated terms.",
+      "passage_ids": [
+        "150(1)"
+      ]
+    }
+  ]
+}

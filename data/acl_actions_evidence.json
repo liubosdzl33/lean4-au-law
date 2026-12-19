@@ -1,0 +1,35 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "144": {
+      "provision_key": "v3:cc16876ae333b77dc94618c5833d403dba9daf64a704cd2e097d098c10f82e34",
+      "text": "144 Liability joint and several\nIf 2 or more persons are liable under Division 1 for the same loss or damage, they are jointly and severally liable."
+    },
+    "145": {
+      "provision_key": "v3:bc418b3399ce9f4880d8dfd332944a8233acfd4a8d2ec16c4bbd6776bbb39ad8",
+      "text": "145 Survival of actions\nA law of a State or a Territory about the survival of causes of action vested in persons who die applies to actions under Division 1."
+    },
+    "146": {
+      "provision_key": "v3:2de64cd89bd2550915ac33452b6efdb6ca3b21640f37952e2327fe0d297eebe9",
+      "text": "146 No defective goods action where workers’ compensation law etc. applies\nDivision 1 does not apply to a loss or damage in respect of which an amount has been, or could be, recovered under a law of the Commonwealth, a State or a Territory that:\n(a) relates to workers’ compensation; or\n(b) gives effect to an international agreement."
+    },
+    "147": {
+      "provision_key": "v3:6aa67add66f725a2db40fc87344d9baba07f78328ca3dbf26fcc860221b532f9",
+      "text": "147 Unidentified manufacturer\n(1) A person who:\n(a) wishes to institute a defective goods action; but\n(b) does not know who is the manufacturer of the goods to which the action would relate;\nmay, by written notice given to a supplier, or each supplier, of the goods who is known to the person, request the supplier or suppliers to give the person particulars identifying the manufacturer of the goods, or the supplier of the goods to the supplier requested.\n(2) If, 30 days after the person made the request or requests, the person still does not know who is the manufacturer of the goods, then each supplier:\n(a) to whom the request was made; and\n(b) who did not comply with the request;\nis taken, for the purposes of the defective goods liability action (but not for the purposes of section 142(c)), to be the manufacturer of the goods."
+    },
+    "148": {
+      "provision_key": "v3:9f3b7b8da4913b749533b244f15e265f142b60c482ba2e794f1cc6798012b53e",
+      "text": "148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard\n(1) If a person (however described) against whom a defective goods action is brought raises the defence that the goods had the alleged safety defect only because there was compliance with a Commonwealth mandatory standard for the goods, the person must, as soon as practicable after raising that defence, give the Commonwealth:\n(a) a prescribed notice of the action and of that defence; and\n(b) a copy of the person’s defence in the action.\n(2) The giving of the notice and defence makes the Commonwealth a defendant in the action.\n(3) If, in the action, the court finds that the person (the plaintiff ) by whom the action is brought would, but for the defence referred to in subsection (1), have succeeded against the person (other than the Commonwealth) against which the action is brought, then:\n(a) the Commonwealth, and not the person (other than the Commonwealth) against which the action is brought, is liable to pay the plaintiff for the amount of the loss or damage caused by the safety defect; and\n(b) the court is to enter judgment against the Commonwealth for that amount; and\n(c) the court may make such orders for costs as the court considers just."
+    },
+    "149": {
+      "provision_key": "v3:9e9fddb9a23c03b374e6d0d8616f28320e84ce98bd83bf8b91f3d28aa3f54cd4",
+      "text": "149 Representative actions by the regulator\n(1) The regulator may, by application, commence a defective goods action on behalf of one or more persons identified in the application who have suffered the loss or damage in relation to which the action is commenced.\n(2) The regulator may only make the application if it has obtained the written consent of the person, or each of the persons, on whose behalf the application is being made."
+    },
+    "150": {
+      "provision_key": "v3:7dc4cedbcb0e20a694f436f1f6f5dc93e88abf37adfdb6b65b7e82da4378a50e",
+      "text": "150 Application of all or any provisions of this Part etc. not to be excluded or modified\n(1) Any term of a contract (including a term that is not set out in the contract but is incorporated in the contract by another term) that purports to exclude, restrict or modify, or has the effect of excluding, restricting or modifying, any of the following is void:\n(a) the application of all or any of the provisions of this Part;\n(b) the exercise of a right conferred by any of those provisions;\n(c) any liability under any of those provisions.\n(2) A term of a contract is not taken to exclude, restrict or modify the application of a provision of this Part unless the term does so expressly or is inconsistent with that provision."
+    }
+  }
+}

@@ -430,5 +430,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerDefectiveGoods.lean",
     "label": "Consumer defective goods",
     "short_label": "Defective goods"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_actions_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerDefectiveActions.lean",
+    "label": "Consumer defective actions",
+    "short_label": "Defective actions"
   }
 ]

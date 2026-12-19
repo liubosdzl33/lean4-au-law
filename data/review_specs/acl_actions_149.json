@@ -1,0 +1,85 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "149",
+  "provision_key": "v3:9e9fddb9a23c03b374e6d0d8616f28320e84ce98bd83bf8b91f3d28aa3f54cd4",
+  "provision_sha256": "3a8f47d91784f546b2a0fe6bc5832c876979bfeb29926561ee3f4220da861722",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "149": {
+      "start": 0,
+      "end": 435,
+      "sha256": "3a8f47d91784f546b2a0fe6bc5832c876979bfeb29926561ee3f4220da861722"
+    },
+    "149(1)": {
+      "start": 44,
+      "end": 262,
+      "sha256": "19cefc0add87f0745f472b768a2ea3c235f857e61371daa6aa6a6011ec6bd914"
+    },
+    "149(2)": {
+      "start": 263,
+      "end": 435,
+      "sha256": "7fa7d5c9f83df65c13ee4f74320528462a6743469bbfaae37a97cfc4d909d8d6"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_actions_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "regulator",
+        "application",
+        "identifiedSufferers",
+        "actionRelatedLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulator"
+          },
+          {
+            "var": "application"
+          },
+          {
+            "var": "identifiedSufferers"
+          },
+          {
+            "var": "actionRelatedLoss"
+          }
+        ]
+      },
+      "review_note": "The regulator may apply on behalf of one or more identified persons who suffered the loss in relation to which the action is commenced.",
+      "passage_ids": [
+        "149(1)"
+      ]
+    },
+    {
+      "id": "acl_actions_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "application",
+        "allPersonsWrittenConsent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "application"
+            }
+          },
+          {
+            "var": "allPersonsWrittenConsent"
+          }
+        ]
+      },
+      "review_note": "The regulator may make the application only with written consent of each represented person.",
+      "passage_ids": [
+        "149(2)"
+      ]
+    }
+  ]
+}

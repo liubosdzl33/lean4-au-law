@@ -1,0 +1,34 @@
+{
+  "evidence_sha256": "7f53f2a527277ce0ca589c2908126e28c7c711f3f56b1877dbe481f1528b7280",
+  "specs_sha256": {
+    "acl_actions_144.json": "4d4f96a7d959a6b130c87db6235357f3a2bdc467e7cd678e58bee2de0a48de6d",
+    "acl_actions_145.json": "0665953518d7773e2a5e44ddd1699e6c848647237b2be87f9cc5f9b527fcfaee",
+    "acl_actions_146.json": "6c52c28240721bb7b1323cc6e5c969c33cff112471fbb22fa2d32587c0a8917c",
+    "acl_actions_147.json": "6468d9c58d65ea2ace18c6340c8c0ea258269924ccf3cf8048c6534c39867cf6",
+    "acl_actions_148.json": "3ec1030cceee71c1fe432e90dfa96dd3d34224533a634813924e78e53d370646",
+    "acl_actions_149.json": "69b90af785c86ab5c9c73e1556be5b8331ec87adb22be78a1a5cce7d62569ea2",
+    "acl_actions_150.json": "3a38e8e5f308e09252b5a176d0e15066117f85934fe5b828ac543b5b95d08446"
+  },
+  "model_sha256": "6035fe6665be933092f2f2501f4494dc404cf243fc3841eb22e3989a7f61b719",
+  "generated_sha256": "3dad0f44f0f65039382a57ec4b1170713c27a5ab2220958460ca76cb4ad0435d",
+  "cases": {
+    "joint_several": 4,
+    "survival": 4,
+    "excluded": 16,
+    "request": 64,
+    "deemed_manufacturer": 32,
+    "deeming_scope": 4,
+    "notice_duty": 8,
+    "notice_complies": 16,
+    "commonwealth_joined": 4,
+    "liability_shift": 8,
+    "judgment": 4,
+    "cost_order": 8,
+    "application": 16,
+    "consent": 4,
+    "application_exclusion": 8,
+    "void": 8
+  },
+  "assignments": 208,
+  "limits": "Selected ACL sections 144–150. Legal findings, notice status and dates are supplied."
+}

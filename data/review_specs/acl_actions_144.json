@@ -1,0 +1,42 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "144",
+  "provision_key": "v3:cc16876ae333b77dc94618c5833d403dba9daf64a704cd2e097d098c10f82e34",
+  "provision_sha256": "fd346ae790f4d8efe9e08cc177e93902e4c6bf12cd469d9f2d2d0d22a01b5469",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "144": {
+      "start": 0,
+      "end": 148,
+      "sha256": "fd346ae790f4d8efe9e08cc177e93902e4c6bf12cd469d9f2d2d0d22a01b5469"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_actions_joint_several",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "twoOrMoreLiable",
+        "sameLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twoOrMoreLiable"
+          },
+          {
+            "var": "sameLoss"
+          }
+        ]
+      },
+      "review_note": "Two or more persons liable under Division 1 for the same loss or damage are jointly and severally liable.",
+      "passage_ids": [
+        "144"
+      ]
+    }
+  ]
+}

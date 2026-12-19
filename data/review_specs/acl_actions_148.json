@@ -1,0 +1,200 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "148",
+  "provision_key": "v3:9f3b7b8da4913b749533b244f15e265f142b60c482ba2e794f1cc6798012b53e",
+  "provision_sha256": "e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "148": {
+      "start": 0,
+      "end": 1282,
+      "sha256": "e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178"
+    },
+    "148(1)": {
+      "start": 120,
+      "end": 560,
+      "sha256": "f5d593decf69df87c12d1df0b561097be6b246478e449f58a66a462e022ab874"
+    },
+    "148(2)": {
+      "start": 561,
+      "end": 651,
+      "sha256": "37ee7d3112b7d13972f4c5f9b3d118940a8594742eb167622c21838c4f2a4850"
+    },
+    "148(3)": {
+      "start": 652,
+      "end": 1282,
+      "sha256": "a81e12155d0c855e0d53a924fb3a810569593bbf73e5d05e15394a651d2b1210"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_actions_notice_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "defendantInAction",
+        "defenceRaised",
+        "assertsOnlyCommonwealthCompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defendantInAction"
+          },
+          {
+            "var": "defenceRaised"
+          },
+          {
+            "var": "assertsOnlyCommonwealthCompliance"
+          }
+        ]
+      },
+      "review_note": "A defendant raising the specified Commonwealth mandatory-standard defence must notify the Commonwealth as soon as practicable after raising it.",
+      "passage_ids": [
+        "148(1)"
+      ]
+    },
+    {
+      "id": "acl_actions_notice_complies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "duty",
+        "asSoonAsPracticable",
+        "prescribedNotice",
+        "defenceCopy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "asSoonAsPracticable"
+              },
+              {
+                "var": "prescribedNotice"
+              },
+              {
+                "var": "defenceCopy"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The notice and defence copy must be given as soon as practicable after the defence is raised.",
+      "passage_ids": [
+        "148(1)"
+      ]
+    },
+    {
+      "id": "acl_actions_commonwealth_joined",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noticeGiven",
+        "defenceCopyGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "defenceCopyGiven"
+          }
+        ]
+      },
+      "review_note": "Giving both the notice and defence makes the Commonwealth a defendant.",
+      "passage_ids": [
+        "148(2)"
+      ]
+    },
+    {
+      "id": "acl_actions_liability_shift",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "specifiedDefence",
+        "courtButForSuccess",
+        "againstOtherPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedDefence"
+          },
+          {
+            "var": "courtButForSuccess"
+          },
+          {
+            "var": "againstOtherPerson"
+          }
+        ]
+      },
+      "review_note": "If the court finds the plaintiff would have succeeded against the other defendant but for the specified defence, the Commonwealth is liable instead.",
+      "passage_ids": [
+        "148(3)"
+      ]
+    },
+    {
+      "id": "acl_actions_judgment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "liabilityShift",
+        "judgmentAgainstCommonwealth"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "liabilityShift"
+            }
+          },
+          {
+            "var": "judgmentAgainstCommonwealth"
+          }
+        ]
+      },
+      "review_note": "On the specified finding the court is to enter judgment against the Commonwealth for the amount of loss or damage caused by the defect.",
+      "passage_ids": [
+        "148(3)"
+      ]
+    },
+    {
+      "id": "acl_actions_cost_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "specifiedFinding",
+        "proposedCostsOrder",
+        "courtConsidersJust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedFinding"
+          },
+          {
+            "var": "proposedCostsOrder"
+          },
+          {
+            "var": "courtConsidersJust"
+          }
+        ]
+      },
+      "review_note": "On the specified finding, the court may make such costs orders as it considers just.",
+      "passage_ids": [
+        "148(3)"
+      ]
+    }
+  ]
+}

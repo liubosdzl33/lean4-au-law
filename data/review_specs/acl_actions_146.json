@@ -1,0 +1,54 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "146",
+  "provision_key": "v3:2de64cd89bd2550915ac33452b6efdb6ca3b21640f37952e2327fe0d297eebe9",
+  "provision_sha256": "fc9243fabdce99f280780f63778669551737298e7208ba5624363fb26d6d638b",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "146": {
+      "start": 0,
+      "end": 334,
+      "sha256": "fc9243fabdce99f280780f63778669551737298e7208ba5624363fb26d6d638b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_actions_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "amountRecoveredOrRecoverable",
+        "relevantAustralianLaw",
+        "workersCompensation",
+        "internationalAgreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amountRecoveredOrRecoverable"
+          },
+          {
+            "var": "relevantAustralianLaw"
+          },
+          {
+            "or": [
+              {
+                "var": "workersCompensation"
+              },
+              {
+                "var": "internationalAgreement"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Division 1 does not apply to loss for which an amount has been or could be recovered under the specified laws.",
+      "passage_ids": [
+        "146"
+      ]
+    }
+  ]
+}

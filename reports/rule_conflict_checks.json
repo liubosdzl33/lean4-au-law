@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "092654302bfe57ca22a4ff40d573a58865c7638a3ff6b1f27cda26548899f7bc",
+  "scenarios_sha256": "f587cdb876bf31ce7ee43d1003ba7d035e9a98151cae546576fa02b1ba1b88ac",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -33514,6 +33514,159 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "143",
           "sha256": "ba47cbe5df4aeede70f869df4ed72404f00ba8abe83e57305ab62e1acdd02e45"
+        }
+      ]
+    },
+    {
+      "id": "acl-actions-same-loss",
+      "interpretation": "Joint and several liability under section 144 requires the same loss.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_actions_joint_several",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "144",
+          "sha256": "f9ad4ff64dabb5f8862f8ab1b91be4f851c4f78d5d3087052e29081f869a1461"
+        }
+      ]
+    },
+    {
+      "id": "acl-actions-workers-exclusion",
+      "interpretation": "Section 146 requires an amount recovered or recoverable under the specified law.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_actions_excluded",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "146",
+          "sha256": "0c0b608fe4d12ff684cbfbc646540b47363b7c42c6fa0f6ef45375f846b9b00c"
+        }
+      ]
+    },
+    {
+      "id": "acl-actions-knowledge-defence",
+      "interpretation": "Section 147 does not deem the supplier manufacturer for section 142(c).",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 0,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_actions_deeming_scope",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "147",
+          "sha256": "0733c6c480c34f81f3d89eee7c68714889bef9b8700afdde273384e74b8034a6"
+        }
+      ]
+    },
+    {
+      "id": "acl-actions-notice-not-liability",
+      "interpretation": "Joinder by notice can occur before the court makes the finding needed for liability shift.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "notice": true,
+          "copy": true,
+          "defence": true,
+          "finding": false,
+          "other": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_actions_commonwealth_joined",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "148",
+          "sha256": "e0150f273e8a2553c09ef4ae1adb3b7118c3bf322d6a8b453511b3b54e4ff2a6"
+        }
+      ]
+    },
+    {
+      "id": "acl-actions-shift-finding",
+      "interpretation": "A liability shift requires the specified court finding.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_actions_liability_shift",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "148",
+          "sha256": "90377e553f147a8588d0d6105743e44f89f5b0a9b7139028d84be29c1d79aa58"
+        }
+      ]
+    },
+    {
+      "id": "acl-actions-consent",
+      "interpretation": "A representative application requires written consent from every represented person.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_actions_application",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "149",
+          "sha256": "8f0070148a05137c693c4e90b2ad9cb90894226aa6687fd3bed266b0e7e2a42d"
+        },
+        {
+          "id": "acl_actions_consent",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "149",
+          "sha256": "188edf98be1d5a49e2797c6d1d8a6e5c4bfd401571fcdf863d67bb38585a511e"
+        }
+      ]
+    },
+    {
+      "id": "acl-actions-implied-application",
+      "interpretation": "A term without express or inconsistent application exclusion, right exclusion or liability exclusion is not void on these grounds.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 27,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_actions_application_exclusion",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "150",
+          "sha256": "934b61bc3c2f3e053bc0be60bccea8526beaff96236fd8b54f1bcbff9705cb8f"
+        },
+        {
+          "id": "acl_actions_void",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "150",
+          "sha256": "b9713dff365ecd07ec3b6ada29282887da45f5715ae6b02734abeb39816f3695"
         }
       ]
     }

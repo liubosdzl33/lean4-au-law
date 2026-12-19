@@ -15055,6 +15055,348 @@ theorem acl_liability_time_allowed_depends_on_withinTenYears :
 theorem acl_liability_time_allowed_rejecting_assignment :
     acl_liability_time_allowed false false = false := rfl
 
+/- Reviewed on 2026-12-19. Two or more persons liable under Division 1 for the same loss or damage are jointly and severally liable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 144 Liability joint and several.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fd346ae790f4d8efe9e08cc177e93902e4c6bf12cd469d9f2d2d0d22a01b5469. -/
+def acl_actions_joint_several (twoOrMoreLiable sameLoss : Bool) : Bool :=
+  (twoOrMoreLiable && sameLoss)
+theorem acl_actions_joint_several_satisfying_assignment :
+    acl_actions_joint_several true true = true := rfl
+theorem acl_actions_joint_several_depends_on_twoOrMoreLiable :
+    (acl_actions_joint_several false true = false) ∧
+      acl_actions_joint_several true true = true := by constructor <;> rfl
+theorem acl_actions_joint_several_depends_on_sameLoss :
+    (acl_actions_joint_several true false = false) ∧
+      acl_actions_joint_several true true = true := by constructor <;> rfl
+theorem acl_actions_joint_several_rejecting_assignment :
+    acl_actions_joint_several false false = false := rfl
+
+/- Reviewed on 2026-12-19. Applicable State or Territory laws about survival of causes of action of persons who die apply to Division 1 actions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 145 Survival of actions.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 164b3c0a879b6e10643e4cb1c0c2b5685b00603c7020785441f7fb213c57371f. -/
+def acl_actions_survival (divisionOneAction applicableStateTerritorySurvivalLaw : Bool) : Bool :=
+  (divisionOneAction && applicableStateTerritorySurvivalLaw)
+theorem acl_actions_survival_satisfying_assignment :
+    acl_actions_survival true true = true := rfl
+theorem acl_actions_survival_depends_on_divisionOneAction :
+    (acl_actions_survival false true = false) ∧
+      acl_actions_survival true true = true := by constructor <;> rfl
+theorem acl_actions_survival_depends_on_applicableStateTerritorySurvivalLaw :
+    (acl_actions_survival true false = false) ∧
+      acl_actions_survival true true = true := by constructor <;> rfl
+theorem acl_actions_survival_rejecting_assignment :
+    acl_actions_survival false false = false := rfl
+
+/- Reviewed on 2026-12-19. Division 1 does not apply to loss for which an amount has been or could be recovered under the specified laws.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 146 No defective goods action where workers’ compensation law etc. applies.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc9243fabdce99f280780f63778669551737298e7208ba5624363fb26d6d638b. -/
+def acl_actions_excluded (amountRecoveredOrRecoverable relevantAustralianLaw workersCompensation internationalAgreement : Bool) : Bool :=
+  (amountRecoveredOrRecoverable && relevantAustralianLaw && (workersCompensation || internationalAgreement))
+theorem acl_actions_excluded_satisfying_assignment :
+    acl_actions_excluded true true false true = true := rfl
+theorem acl_actions_excluded_depends_on_amountRecoveredOrRecoverable :
+    (acl_actions_excluded false true false true = false) ∧
+      acl_actions_excluded true true false true = true := by constructor <;> rfl
+theorem acl_actions_excluded_depends_on_relevantAustralianLaw :
+    (acl_actions_excluded true false false true = false) ∧
+      acl_actions_excluded true true false true = true := by constructor <;> rfl
+theorem acl_actions_excluded_depends_on_workersCompensation :
+    (acl_actions_excluded true true false false = false) ∧
+      acl_actions_excluded true true true false = true := by constructor <;> rfl
+theorem acl_actions_excluded_depends_on_internationalAgreement :
+    (acl_actions_excluded true true false false = false) ∧
+      acl_actions_excluded true true false true = true := by constructor <;> rfl
+theorem acl_actions_excluded_rejecting_assignment :
+    acl_actions_excluded false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A prospective claimant who does not know the manufacturer may request identifying particulars from each known supplier by written notice.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 147 Unidentified manufacturer / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 12055992727c5edfa1d09a8dcaf69e4e6c3ac8f06d875eec1f4e3de8ff6a2a39. -/
+def acl_actions_request (wishesAction manufacturerUnknown knownSupplier writtenNotice manufacturerParticulars upstreamSupplierParticulars : Bool) : Bool :=
+  (wishesAction && manufacturerUnknown && knownSupplier && writtenNotice && (manufacturerParticulars || upstreamSupplierParticulars))
+theorem acl_actions_request_satisfying_assignment :
+    acl_actions_request true true true true false true = true := rfl
+theorem acl_actions_request_depends_on_wishesAction :
+    (acl_actions_request false true true true false true = false) ∧
+      acl_actions_request true true true true false true = true := by constructor <;> rfl
+theorem acl_actions_request_depends_on_manufacturerUnknown :
+    (acl_actions_request true false true true false true = false) ∧
+      acl_actions_request true true true true false true = true := by constructor <;> rfl
+theorem acl_actions_request_depends_on_knownSupplier :
+    (acl_actions_request true true false true false true = false) ∧
+      acl_actions_request true true true true false true = true := by constructor <;> rfl
+theorem acl_actions_request_depends_on_writtenNotice :
+    (acl_actions_request true true true false false true = false) ∧
+      acl_actions_request true true true true false true = true := by constructor <;> rfl
+theorem acl_actions_request_depends_on_manufacturerParticulars :
+    (acl_actions_request true true true true false false = false) ∧
+      acl_actions_request true true true true true false = true := by constructor <;> rfl
+theorem acl_actions_request_depends_on_upstreamSupplierParticulars :
+    (acl_actions_request true true true true false false = false) ∧
+      acl_actions_request true true true true false true = true := by constructor <;> rfl
+theorem acl_actions_request_rejecting_assignment :
+    acl_actions_request false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. At the statutory 30-day point, each requested noncomplying supplier is deemed manufacturer for the action, except section 142(c).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 147 Unidentified manufacturer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 12055992727c5edfa1d09a8dcaf69e4e6c3ac8f06d875eec1f4e3de8ff6a2a39. -/
+def acl_actions_deemed_manufacturer (requestMade thirtyDayPoint manufacturerStillUnknown supplierRequested supplierNoncompliant : Bool) : Bool :=
+  (requestMade && thirtyDayPoint && manufacturerStillUnknown && supplierRequested && supplierNoncompliant)
+theorem acl_actions_deemed_manufacturer_satisfying_assignment :
+    acl_actions_deemed_manufacturer true true true true true = true := rfl
+theorem acl_actions_deemed_manufacturer_depends_on_requestMade :
+    (acl_actions_deemed_manufacturer false true true true true = false) ∧
+      acl_actions_deemed_manufacturer true true true true true = true := by constructor <;> rfl
+theorem acl_actions_deemed_manufacturer_depends_on_thirtyDayPoint :
+    (acl_actions_deemed_manufacturer true false true true true = false) ∧
+      acl_actions_deemed_manufacturer true true true true true = true := by constructor <;> rfl
+theorem acl_actions_deemed_manufacturer_depends_on_manufacturerStillUnknown :
+    (acl_actions_deemed_manufacturer true true false true true = false) ∧
+      acl_actions_deemed_manufacturer true true true true true = true := by constructor <;> rfl
+theorem acl_actions_deemed_manufacturer_depends_on_supplierRequested :
+    (acl_actions_deemed_manufacturer true true true false true = false) ∧
+      acl_actions_deemed_manufacturer true true true true true = true := by constructor <;> rfl
+theorem acl_actions_deemed_manufacturer_depends_on_supplierNoncompliant :
+    (acl_actions_deemed_manufacturer true true true true false = false) ∧
+      acl_actions_deemed_manufacturer true true true true true = true := by constructor <;> rfl
+theorem acl_actions_deemed_manufacturer_rejecting_assignment :
+    acl_actions_deemed_manufacturer false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The deemed manufacturer rule does not apply for section 142(c).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 147 Unidentified manufacturer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 12055992727c5edfa1d09a8dcaf69e4e6c3ac8f06d875eec1f4e3de8ff6a2a39. -/
+def acl_actions_deeming_scope (deemedManufacturer forSection142c : Bool) : Bool :=
+  (deemedManufacturer && (!forSection142c))
+theorem acl_actions_deeming_scope_satisfying_assignment :
+    acl_actions_deeming_scope true false = true := rfl
+theorem acl_actions_deeming_scope_depends_on_deemedManufacturer :
+    (acl_actions_deeming_scope false false = false) ∧
+      acl_actions_deeming_scope true false = true := by constructor <;> rfl
+theorem acl_actions_deeming_scope_depends_on_forSection142c :
+    (acl_actions_deeming_scope true false = true) ∧
+      acl_actions_deeming_scope true true = false := by constructor <;> rfl
+theorem acl_actions_deeming_scope_rejecting_assignment :
+    acl_actions_deeming_scope false false = false := rfl
+
+/- Reviewed on 2026-12-19. A defendant raising the specified Commonwealth mandatory-standard defence must notify the Commonwealth as soon as practicable after raising it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178. -/
+def acl_actions_notice_duty (defendantInAction defenceRaised assertsOnlyCommonwealthCompliance : Bool) : Bool :=
+  (defendantInAction && defenceRaised && assertsOnlyCommonwealthCompliance)
+theorem acl_actions_notice_duty_satisfying_assignment :
+    acl_actions_notice_duty true true true = true := rfl
+theorem acl_actions_notice_duty_depends_on_defendantInAction :
+    (acl_actions_notice_duty false true true = false) ∧
+      acl_actions_notice_duty true true true = true := by constructor <;> rfl
+theorem acl_actions_notice_duty_depends_on_defenceRaised :
+    (acl_actions_notice_duty true false true = false) ∧
+      acl_actions_notice_duty true true true = true := by constructor <;> rfl
+theorem acl_actions_notice_duty_depends_on_assertsOnlyCommonwealthCompliance :
+    (acl_actions_notice_duty true true false = false) ∧
+      acl_actions_notice_duty true true true = true := by constructor <;> rfl
+theorem acl_actions_notice_duty_rejecting_assignment :
+    acl_actions_notice_duty false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice and defence copy must be given as soon as practicable after the defence is raised.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178. -/
+def acl_actions_notice_complies (duty asSoonAsPracticable prescribedNotice defenceCopy : Bool) : Bool :=
+  ((!duty) || (asSoonAsPracticable && prescribedNotice && defenceCopy))
+theorem acl_actions_notice_complies_satisfying_assignment :
+    acl_actions_notice_complies false false false false = true := rfl
+theorem acl_actions_notice_complies_depends_on_duty :
+    (acl_actions_notice_complies false false false false = true) ∧
+      acl_actions_notice_complies true false false false = false := by constructor <;> rfl
+theorem acl_actions_notice_complies_depends_on_asSoonAsPracticable :
+    (acl_actions_notice_complies true false true true = false) ∧
+      acl_actions_notice_complies true true true true = true := by constructor <;> rfl
+theorem acl_actions_notice_complies_depends_on_prescribedNotice :
+    (acl_actions_notice_complies true true false true = false) ∧
+      acl_actions_notice_complies true true true true = true := by constructor <;> rfl
+theorem acl_actions_notice_complies_depends_on_defenceCopy :
+    (acl_actions_notice_complies true true true false = false) ∧
+      acl_actions_notice_complies true true true true = true := by constructor <;> rfl
+theorem acl_actions_notice_complies_rejecting_assignment :
+    acl_actions_notice_complies true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Giving both the notice and defence makes the Commonwealth a defendant.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178. -/
+def acl_actions_commonwealth_joined (noticeGiven defenceCopyGiven : Bool) : Bool :=
+  (noticeGiven && defenceCopyGiven)
+theorem acl_actions_commonwealth_joined_satisfying_assignment :
+    acl_actions_commonwealth_joined true true = true := rfl
+theorem acl_actions_commonwealth_joined_depends_on_noticeGiven :
+    (acl_actions_commonwealth_joined false true = false) ∧
+      acl_actions_commonwealth_joined true true = true := by constructor <;> rfl
+theorem acl_actions_commonwealth_joined_depends_on_defenceCopyGiven :
+    (acl_actions_commonwealth_joined true false = false) ∧
+      acl_actions_commonwealth_joined true true = true := by constructor <;> rfl
+theorem acl_actions_commonwealth_joined_rejecting_assignment :
+    acl_actions_commonwealth_joined false false = false := rfl
+
+/- Reviewed on 2026-12-19. If the court finds the plaintiff would have succeeded against the other defendant but for the specified defence, the Commonwealth is liable instead.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178. -/
+def acl_actions_liability_shift (specifiedDefence courtButForSuccess againstOtherPerson : Bool) : Bool :=
+  (specifiedDefence && courtButForSuccess && againstOtherPerson)
+theorem acl_actions_liability_shift_satisfying_assignment :
+    acl_actions_liability_shift true true true = true := rfl
+theorem acl_actions_liability_shift_depends_on_specifiedDefence :
+    (acl_actions_liability_shift false true true = false) ∧
+      acl_actions_liability_shift true true true = true := by constructor <;> rfl
+theorem acl_actions_liability_shift_depends_on_courtButForSuccess :
+    (acl_actions_liability_shift true false true = false) ∧
+      acl_actions_liability_shift true true true = true := by constructor <;> rfl
+theorem acl_actions_liability_shift_depends_on_againstOtherPerson :
+    (acl_actions_liability_shift true true false = false) ∧
+      acl_actions_liability_shift true true true = true := by constructor <;> rfl
+theorem acl_actions_liability_shift_rejecting_assignment :
+    acl_actions_liability_shift false false false = false := rfl
+
+/- Reviewed on 2026-12-19. On the specified finding the court is to enter judgment against the Commonwealth for the amount of loss or damage caused by the defect.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178. -/
+def acl_actions_judgment (liabilityShift judgmentAgainstCommonwealth : Bool) : Bool :=
+  ((!liabilityShift) || judgmentAgainstCommonwealth)
+theorem acl_actions_judgment_satisfying_assignment :
+    acl_actions_judgment false false = true := rfl
+theorem acl_actions_judgment_depends_on_liabilityShift :
+    (acl_actions_judgment false false = true) ∧
+      acl_actions_judgment true false = false := by constructor <;> rfl
+theorem acl_actions_judgment_depends_on_judgmentAgainstCommonwealth :
+    (acl_actions_judgment true false = false) ∧
+      acl_actions_judgment true true = true := by constructor <;> rfl
+theorem acl_actions_judgment_rejecting_assignment :
+    acl_actions_judgment true false = false := rfl
+
+/- Reviewed on 2026-12-19. On the specified finding, the court may make such costs orders as it considers just.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178. -/
+def acl_actions_cost_order (specifiedFinding proposedCostsOrder courtConsidersJust : Bool) : Bool :=
+  (specifiedFinding && proposedCostsOrder && courtConsidersJust)
+theorem acl_actions_cost_order_satisfying_assignment :
+    acl_actions_cost_order true true true = true := rfl
+theorem acl_actions_cost_order_depends_on_specifiedFinding :
+    (acl_actions_cost_order false true true = false) ∧
+      acl_actions_cost_order true true true = true := by constructor <;> rfl
+theorem acl_actions_cost_order_depends_on_proposedCostsOrder :
+    (acl_actions_cost_order true false true = false) ∧
+      acl_actions_cost_order true true true = true := by constructor <;> rfl
+theorem acl_actions_cost_order_depends_on_courtConsidersJust :
+    (acl_actions_cost_order true true false = false) ∧
+      acl_actions_cost_order true true true = true := by constructor <;> rfl
+theorem acl_actions_cost_order_rejecting_assignment :
+    acl_actions_cost_order false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The regulator may apply on behalf of one or more identified persons who suffered the loss in relation to which the action is commenced.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 149 Representative actions by the regulator / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3a8f47d91784f546b2a0fe6bc5832c876979bfeb29926561ee3f4220da861722. -/
+def acl_actions_application (regulator application identifiedSufferers actionRelatedLoss : Bool) : Bool :=
+  (regulator && application && identifiedSufferers && actionRelatedLoss)
+theorem acl_actions_application_satisfying_assignment :
+    acl_actions_application true true true true = true := rfl
+theorem acl_actions_application_depends_on_regulator :
+    (acl_actions_application false true true true = false) ∧
+      acl_actions_application true true true true = true := by constructor <;> rfl
+theorem acl_actions_application_depends_on_application :
+    (acl_actions_application true false true true = false) ∧
+      acl_actions_application true true true true = true := by constructor <;> rfl
+theorem acl_actions_application_depends_on_identifiedSufferers :
+    (acl_actions_application true true false true = false) ∧
+      acl_actions_application true true true true = true := by constructor <;> rfl
+theorem acl_actions_application_depends_on_actionRelatedLoss :
+    (acl_actions_application true true true false = false) ∧
+      acl_actions_application true true true true = true := by constructor <;> rfl
+theorem acl_actions_application_rejecting_assignment :
+    acl_actions_application false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The regulator may make the application only with written consent of each represented person.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 149 Representative actions by the regulator / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3a8f47d91784f546b2a0fe6bc5832c876979bfeb29926561ee3f4220da861722. -/
+def acl_actions_consent (application allPersonsWrittenConsent : Bool) : Bool :=
+  ((!application) || allPersonsWrittenConsent)
+theorem acl_actions_consent_satisfying_assignment :
+    acl_actions_consent false false = true := rfl
+theorem acl_actions_consent_depends_on_application :
+    (acl_actions_consent false false = true) ∧
+      acl_actions_consent true false = false := by constructor <;> rfl
+theorem acl_actions_consent_depends_on_allPersonsWrittenConsent :
+    (acl_actions_consent true false = false) ∧
+      acl_actions_consent true true = true := by constructor <;> rfl
+theorem acl_actions_consent_rejecting_assignment :
+    acl_actions_consent true false = false := rfl
+
+/- Reviewed on 2026-12-19. A term is not taken to exclude, restrict or modify application unless it does so expressly or is inconsistent with the provision.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 3 — Miscellaneous / section 150 Application of all or any provisions of this Part etc. not to be excluded or modified / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 047732babd50505c288789cf2006bc22fb0a6ca663269c3e4dbbe09aa3fb6762. -/
+def acl_actions_application_exclusion (purportsOrEffectsApplication express inconsistent : Bool) : Bool :=
+  (purportsOrEffectsApplication && (express || inconsistent))
+theorem acl_actions_application_exclusion_satisfying_assignment :
+    acl_actions_application_exclusion true false true = true := rfl
+theorem acl_actions_application_exclusion_depends_on_purportsOrEffectsApplication :
+    (acl_actions_application_exclusion false false true = false) ∧
+      acl_actions_application_exclusion true false true = true := by constructor <;> rfl
+theorem acl_actions_application_exclusion_depends_on_express :
+    (acl_actions_application_exclusion true false false = false) ∧
+      acl_actions_application_exclusion true true false = true := by constructor <;> rfl
+theorem acl_actions_application_exclusion_depends_on_inconsistent :
+    (acl_actions_application_exclusion true false false = false) ∧
+      acl_actions_application_exclusion true false true = true := by constructor <;> rfl
+theorem acl_actions_application_exclusion_rejecting_assignment :
+    acl_actions_application_exclusion false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A term excluding, restricting or modifying application, exercise of a right or liability is void, including incorporated terms.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 3 — Miscellaneous / section 150 Application of all or any provisions of this Part etc. not to be excluded or modified / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 047732babd50505c288789cf2006bc22fb0a6ca663269c3e4dbbe09aa3fb6762. -/
+def acl_actions_void (applicationExclusion rightExclusion liabilityExclusion : Bool) : Bool :=
+  (applicationExclusion || rightExclusion || liabilityExclusion)
+theorem acl_actions_void_satisfying_assignment :
+    acl_actions_void false false true = true := rfl
+theorem acl_actions_void_depends_on_applicationExclusion :
+    (acl_actions_void false false false = false) ∧
+      acl_actions_void true false false = true := by constructor <;> rfl
+theorem acl_actions_void_depends_on_rightExclusion :
+    (acl_actions_void false false false = false) ∧
+      acl_actions_void false true false = true := by constructor <;> rfl
+theorem acl_actions_void_depends_on_liabilityExclusion :
+    (acl_actions_void false false false = false) ∧
+      acl_actions_void false false true = true := by constructor <;> rfl
+theorem acl_actions_void_rejecting_assignment :
+    acl_actions_void false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -23694,5 +24036,197 @@ theorem acl_liability_time_allowed_input_assignments_are_distinct : (booleanAssi
 theorem acl_liability_time_allowed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem acl_liability_time_allowed_truth_table_true_count : booleanTrueCount acl_liability_time_allowed_truth_table = 1 := by decide
 theorem acl_liability_time_allowed_truth_table_false_count : booleanFalseCount acl_liability_time_allowed_truth_table = 3 := by decide
+
+def acl_actions_joint_several_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [twoOrMoreLiable, sameLoss] =>
+        acl_actions_joint_several twoOrMoreLiable sameLoss
+    | _ => false)
+theorem acl_actions_joint_several_truth_table_row_count : acl_actions_joint_several_truth_table.length = 4 := by simp [acl_actions_joint_several_truth_table, booleanAssignments_length]
+theorem acl_actions_joint_several_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_actions_joint_several_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_actions_joint_several_truth_table_true_count : booleanTrueCount acl_actions_joint_several_truth_table = 1 := by decide
+theorem acl_actions_joint_several_truth_table_false_count : booleanFalseCount acl_actions_joint_several_truth_table = 3 := by decide
+
+def acl_actions_survival_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [divisionOneAction, applicableStateTerritorySurvivalLaw] =>
+        acl_actions_survival divisionOneAction applicableStateTerritorySurvivalLaw
+    | _ => false)
+theorem acl_actions_survival_truth_table_row_count : acl_actions_survival_truth_table.length = 4 := by simp [acl_actions_survival_truth_table, booleanAssignments_length]
+theorem acl_actions_survival_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_actions_survival_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_actions_survival_truth_table_true_count : booleanTrueCount acl_actions_survival_truth_table = 1 := by decide
+theorem acl_actions_survival_truth_table_false_count : booleanFalseCount acl_actions_survival_truth_table = 3 := by decide
+
+def acl_actions_excluded_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [amountRecoveredOrRecoverable, relevantAustralianLaw, workersCompensation, internationalAgreement] =>
+        acl_actions_excluded amountRecoveredOrRecoverable relevantAustralianLaw workersCompensation internationalAgreement
+    | _ => false)
+theorem acl_actions_excluded_truth_table_row_count : acl_actions_excluded_truth_table.length = 16 := by simp [acl_actions_excluded_truth_table, booleanAssignments_length]
+theorem acl_actions_excluded_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_actions_excluded_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_actions_excluded_truth_table_true_count : booleanTrueCount acl_actions_excluded_truth_table = 3 := by decide
+theorem acl_actions_excluded_truth_table_false_count : booleanFalseCount acl_actions_excluded_truth_table = 13 := by decide
+
+def acl_actions_request_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [wishesAction, manufacturerUnknown, knownSupplier, writtenNotice, manufacturerParticulars, upstreamSupplierParticulars] =>
+        acl_actions_request wishesAction manufacturerUnknown knownSupplier writtenNotice manufacturerParticulars upstreamSupplierParticulars
+    | _ => false)
+theorem acl_actions_request_truth_table_row_count : acl_actions_request_truth_table.length = 64 := by simp [acl_actions_request_truth_table, booleanAssignments_length]
+theorem acl_actions_request_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_actions_request_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_actions_request_truth_table_true_count : booleanTrueCount acl_actions_request_truth_table = 3 := by decide
+theorem acl_actions_request_truth_table_false_count : booleanFalseCount acl_actions_request_truth_table = 61 := by decide
+
+def acl_actions_deemed_manufacturer_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [requestMade, thirtyDayPoint, manufacturerStillUnknown, supplierRequested, supplierNoncompliant] =>
+        acl_actions_deemed_manufacturer requestMade thirtyDayPoint manufacturerStillUnknown supplierRequested supplierNoncompliant
+    | _ => false)
+theorem acl_actions_deemed_manufacturer_truth_table_row_count : acl_actions_deemed_manufacturer_truth_table.length = 32 := by simp [acl_actions_deemed_manufacturer_truth_table, booleanAssignments_length]
+theorem acl_actions_deemed_manufacturer_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_actions_deemed_manufacturer_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_actions_deemed_manufacturer_truth_table_true_count : booleanTrueCount acl_actions_deemed_manufacturer_truth_table = 1 := by decide
+theorem acl_actions_deemed_manufacturer_truth_table_false_count : booleanFalseCount acl_actions_deemed_manufacturer_truth_table = 31 := by decide
+
+def acl_actions_deeming_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [deemedManufacturer, forSection142c] =>
+        acl_actions_deeming_scope deemedManufacturer forSection142c
+    | _ => false)
+theorem acl_actions_deeming_scope_truth_table_row_count : acl_actions_deeming_scope_truth_table.length = 4 := by simp [acl_actions_deeming_scope_truth_table, booleanAssignments_length]
+theorem acl_actions_deeming_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_actions_deeming_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_actions_deeming_scope_truth_table_true_count : booleanTrueCount acl_actions_deeming_scope_truth_table = 1 := by decide
+theorem acl_actions_deeming_scope_truth_table_false_count : booleanFalseCount acl_actions_deeming_scope_truth_table = 3 := by decide
+
+def acl_actions_notice_duty_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [defendantInAction, defenceRaised, assertsOnlyCommonwealthCompliance] =>
+        acl_actions_notice_duty defendantInAction defenceRaised assertsOnlyCommonwealthCompliance
+    | _ => false)
+theorem acl_actions_notice_duty_truth_table_row_count : acl_actions_notice_duty_truth_table.length = 8 := by simp [acl_actions_notice_duty_truth_table, booleanAssignments_length]
+theorem acl_actions_notice_duty_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_actions_notice_duty_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_actions_notice_duty_truth_table_true_count : booleanTrueCount acl_actions_notice_duty_truth_table = 1 := by decide
+theorem acl_actions_notice_duty_truth_table_false_count : booleanFalseCount acl_actions_notice_duty_truth_table = 7 := by decide
+
+def acl_actions_notice_complies_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [duty, asSoonAsPracticable, prescribedNotice, defenceCopy] =>
+        acl_actions_notice_complies duty asSoonAsPracticable prescribedNotice defenceCopy
+    | _ => false)
+theorem acl_actions_notice_complies_truth_table_row_count : acl_actions_notice_complies_truth_table.length = 16 := by simp [acl_actions_notice_complies_truth_table, booleanAssignments_length]
+theorem acl_actions_notice_complies_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_actions_notice_complies_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_actions_notice_complies_truth_table_true_count : booleanTrueCount acl_actions_notice_complies_truth_table = 9 := by decide
+theorem acl_actions_notice_complies_truth_table_false_count : booleanFalseCount acl_actions_notice_complies_truth_table = 7 := by decide
+
+def acl_actions_commonwealth_joined_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeGiven, defenceCopyGiven] =>
+        acl_actions_commonwealth_joined noticeGiven defenceCopyGiven
+    | _ => false)
+theorem acl_actions_commonwealth_joined_truth_table_row_count : acl_actions_commonwealth_joined_truth_table.length = 4 := by simp [acl_actions_commonwealth_joined_truth_table, booleanAssignments_length]
+theorem acl_actions_commonwealth_joined_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_actions_commonwealth_joined_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_actions_commonwealth_joined_truth_table_true_count : booleanTrueCount acl_actions_commonwealth_joined_truth_table = 1 := by decide
+theorem acl_actions_commonwealth_joined_truth_table_false_count : booleanFalseCount acl_actions_commonwealth_joined_truth_table = 3 := by decide
+
+def acl_actions_liability_shift_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specifiedDefence, courtButForSuccess, againstOtherPerson] =>
+        acl_actions_liability_shift specifiedDefence courtButForSuccess againstOtherPerson
+    | _ => false)
+theorem acl_actions_liability_shift_truth_table_row_count : acl_actions_liability_shift_truth_table.length = 8 := by simp [acl_actions_liability_shift_truth_table, booleanAssignments_length]
+theorem acl_actions_liability_shift_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_actions_liability_shift_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_actions_liability_shift_truth_table_true_count : booleanTrueCount acl_actions_liability_shift_truth_table = 1 := by decide
+theorem acl_actions_liability_shift_truth_table_false_count : booleanFalseCount acl_actions_liability_shift_truth_table = 7 := by decide
+
+def acl_actions_judgment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [liabilityShift, judgmentAgainstCommonwealth] =>
+        acl_actions_judgment liabilityShift judgmentAgainstCommonwealth
+    | _ => false)
+theorem acl_actions_judgment_truth_table_row_count : acl_actions_judgment_truth_table.length = 4 := by simp [acl_actions_judgment_truth_table, booleanAssignments_length]
+theorem acl_actions_judgment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_actions_judgment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_actions_judgment_truth_table_true_count : booleanTrueCount acl_actions_judgment_truth_table = 3 := by decide
+theorem acl_actions_judgment_truth_table_false_count : booleanFalseCount acl_actions_judgment_truth_table = 1 := by decide
+
+def acl_actions_cost_order_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specifiedFinding, proposedCostsOrder, courtConsidersJust] =>
+        acl_actions_cost_order specifiedFinding proposedCostsOrder courtConsidersJust
+    | _ => false)
+theorem acl_actions_cost_order_truth_table_row_count : acl_actions_cost_order_truth_table.length = 8 := by simp [acl_actions_cost_order_truth_table, booleanAssignments_length]
+theorem acl_actions_cost_order_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_actions_cost_order_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_actions_cost_order_truth_table_true_count : booleanTrueCount acl_actions_cost_order_truth_table = 1 := by decide
+theorem acl_actions_cost_order_truth_table_false_count : booleanFalseCount acl_actions_cost_order_truth_table = 7 := by decide
+
+def acl_actions_application_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [regulator, application, identifiedSufferers, actionRelatedLoss] =>
+        acl_actions_application regulator application identifiedSufferers actionRelatedLoss
+    | _ => false)
+theorem acl_actions_application_truth_table_row_count : acl_actions_application_truth_table.length = 16 := by simp [acl_actions_application_truth_table, booleanAssignments_length]
+theorem acl_actions_application_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_actions_application_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_actions_application_truth_table_true_count : booleanTrueCount acl_actions_application_truth_table = 1 := by decide
+theorem acl_actions_application_truth_table_false_count : booleanFalseCount acl_actions_application_truth_table = 15 := by decide
+
+def acl_actions_consent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [application, allPersonsWrittenConsent] =>
+        acl_actions_consent application allPersonsWrittenConsent
+    | _ => false)
+theorem acl_actions_consent_truth_table_row_count : acl_actions_consent_truth_table.length = 4 := by simp [acl_actions_consent_truth_table, booleanAssignments_length]
+theorem acl_actions_consent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_actions_consent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_actions_consent_truth_table_true_count : booleanTrueCount acl_actions_consent_truth_table = 3 := by decide
+theorem acl_actions_consent_truth_table_false_count : booleanFalseCount acl_actions_consent_truth_table = 1 := by decide
+
+def acl_actions_application_exclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [purportsOrEffectsApplication, express, inconsistent] =>
+        acl_actions_application_exclusion purportsOrEffectsApplication express inconsistent
+    | _ => false)
+theorem acl_actions_application_exclusion_truth_table_row_count : acl_actions_application_exclusion_truth_table.length = 8 := by simp [acl_actions_application_exclusion_truth_table, booleanAssignments_length]
+theorem acl_actions_application_exclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_actions_application_exclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_actions_application_exclusion_truth_table_true_count : booleanTrueCount acl_actions_application_exclusion_truth_table = 3 := by decide
+theorem acl_actions_application_exclusion_truth_table_false_count : booleanFalseCount acl_actions_application_exclusion_truth_table = 5 := by decide
+
+def acl_actions_void_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [applicationExclusion, rightExclusion, liabilityExclusion] =>
+        acl_actions_void applicationExclusion rightExclusion liabilityExclusion
+    | _ => false)
+theorem acl_actions_void_truth_table_row_count : acl_actions_void_truth_table.length = 8 := by simp [acl_actions_void_truth_table, booleanAssignments_length]
+theorem acl_actions_void_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_actions_void_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_actions_void_truth_table_true_count : booleanTrueCount acl_actions_void_truth_table = 7 := by decide
+theorem acl_actions_void_truth_table_false_count : booleanFalseCount acl_actions_void_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

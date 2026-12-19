@@ -1,0 +1,132 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "147",
+  "provision_key": "v3:6aa67add66f725a2db40fc87344d9baba07f78328ca3dbf26fcc860221b532f9",
+  "provision_sha256": "12055992727c5edfa1d09a8dcaf69e4e6c3ac8f06d875eec1f4e3de8ff6a2a39",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "147": {
+      "start": 0,
+      "end": 838,
+      "sha256": "12055992727c5edfa1d09a8dcaf69e4e6c3ac8f06d875eec1f4e3de8ff6a2a39"
+    },
+    "147(1)": {
+      "start": 30,
+      "end": 457,
+      "sha256": "3f0d97ba45c07e95d236cb44a0f3f41f7e5f1f35f9a843dea67df4c1e2c5c2e9"
+    },
+    "147(2)": {
+      "start": 458,
+      "end": 838,
+      "sha256": "55f0f6bfc99abd9c109e697ecf1092c8ad54c8e362e6168c86a0ff695b41156b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_actions_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "wishesAction",
+        "manufacturerUnknown",
+        "knownSupplier",
+        "writtenNotice",
+        "manufacturerParticulars",
+        "upstreamSupplierParticulars"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wishesAction"
+          },
+          {
+            "var": "manufacturerUnknown"
+          },
+          {
+            "var": "knownSupplier"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "or": [
+              {
+                "var": "manufacturerParticulars"
+              },
+              {
+                "var": "upstreamSupplierParticulars"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A prospective claimant who does not know the manufacturer may request identifying particulars from each known supplier by written notice.",
+      "passage_ids": [
+        "147(1)"
+      ]
+    },
+    {
+      "id": "acl_actions_deemed_manufacturer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "requestMade",
+        "thirtyDayPoint",
+        "manufacturerStillUnknown",
+        "supplierRequested",
+        "supplierNoncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestMade"
+          },
+          {
+            "var": "thirtyDayPoint"
+          },
+          {
+            "var": "manufacturerStillUnknown"
+          },
+          {
+            "var": "supplierRequested"
+          },
+          {
+            "var": "supplierNoncompliant"
+          }
+        ]
+      },
+      "review_note": "At the statutory 30-day point, each requested noncomplying supplier is deemed manufacturer for the action, except section 142(c).",
+      "passage_ids": [
+        "147(2)"
+      ]
+    },
+    {
+      "id": "acl_actions_deeming_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "deemedManufacturer",
+        "forSection142c"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deemedManufacturer"
+          },
+          {
+            "not": {
+              "var": "forSection142c"
+            }
+          }
+        ]
+      },
+      "review_note": "The deemed manufacturer rule does not apply for section 142(c).",
+      "passage_ids": [
+        "147(2)"
+      ]
+    }
+  ]
+}

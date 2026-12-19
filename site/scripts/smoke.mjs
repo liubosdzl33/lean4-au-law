@@ -575,6 +575,14 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem longStopControls');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem longStopControls/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  const actionsLink = page.locator('.supplementary-models .text-link').filter({ hasText: /^Defective actions →$/ });
+  assert.equal(await actionsLink.innerText(), 'Defective actions →');
+  await actionsLink.click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer defective actions/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem thirtyDayBoundary');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem thirtyDayBoundary/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

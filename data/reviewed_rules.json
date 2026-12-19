@@ -228064,6 +228064,518 @@
       "excerpt_sha256": "0981c6b26c9cfb55a7029ce206703b5639bc4e7220ee6634c4b6e8fede0b88e8",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 143 Time for commencing defective goods actions / subsection (1)"
+    },
+    {
+      "id": "acl_actions_joint_several",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Two or more persons liable under Division 1 for the same loss or damage are jointly and severally liable.",
+      "boolean_inputs": [
+        "twoOrMoreLiable",
+        "sameLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twoOrMoreLiable"
+          },
+          {
+            "var": "sameLoss"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "144",
+      "provision_key": "v3:cc16876ae333b77dc94618c5833d403dba9daf64a704cd2e097d098c10f82e34",
+      "extractor_version": 5,
+      "excerpt_sha256": "fd346ae790f4d8efe9e08cc177e93902e4c6bf12cd469d9f2d2d0d22a01b5469",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 144 Liability joint and several"
+    },
+    {
+      "id": "acl_actions_survival",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Applicable State or Territory laws about survival of causes of action of persons who die apply to Division 1 actions.",
+      "boolean_inputs": [
+        "divisionOneAction",
+        "applicableStateTerritorySurvivalLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionOneAction"
+          },
+          {
+            "var": "applicableStateTerritorySurvivalLaw"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "145",
+      "provision_key": "v3:bc418b3399ce9f4880d8dfd332944a8233acfd4a8d2ec16c4bbd6776bbb39ad8",
+      "extractor_version": 5,
+      "excerpt_sha256": "164b3c0a879b6e10643e4cb1c0c2b5685b00603c7020785441f7fb213c57371f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 145 Survival of actions"
+    },
+    {
+      "id": "acl_actions_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Division 1 does not apply to loss for which an amount has been or could be recovered under the specified laws.",
+      "boolean_inputs": [
+        "amountRecoveredOrRecoverable",
+        "relevantAustralianLaw",
+        "workersCompensation",
+        "internationalAgreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amountRecoveredOrRecoverable"
+          },
+          {
+            "var": "relevantAustralianLaw"
+          },
+          {
+            "or": [
+              {
+                "var": "workersCompensation"
+              },
+              {
+                "var": "internationalAgreement"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "146",
+      "provision_key": "v3:2de64cd89bd2550915ac33452b6efdb6ca3b21640f37952e2327fe0d297eebe9",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc9243fabdce99f280780f63778669551737298e7208ba5624363fb26d6d638b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 146 No defective goods action where workers’ compensation law etc. applies"
+    },
+    {
+      "id": "acl_actions_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prospective claimant who does not know the manufacturer may request identifying particulars from each known supplier by written notice.",
+      "boolean_inputs": [
+        "wishesAction",
+        "manufacturerUnknown",
+        "knownSupplier",
+        "writtenNotice",
+        "manufacturerParticulars",
+        "upstreamSupplierParticulars"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wishesAction"
+          },
+          {
+            "var": "manufacturerUnknown"
+          },
+          {
+            "var": "knownSupplier"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "or": [
+              {
+                "var": "manufacturerParticulars"
+              },
+              {
+                "var": "upstreamSupplierParticulars"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "147",
+      "provision_key": "v3:6aa67add66f725a2db40fc87344d9baba07f78328ca3dbf26fcc860221b532f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "12055992727c5edfa1d09a8dcaf69e4e6c3ac8f06d875eec1f4e3de8ff6a2a39",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 147 Unidentified manufacturer / subsection (1)"
+    },
+    {
+      "id": "acl_actions_deemed_manufacturer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At the statutory 30-day point, each requested noncomplying supplier is deemed manufacturer for the action, except section 142(c).",
+      "boolean_inputs": [
+        "requestMade",
+        "thirtyDayPoint",
+        "manufacturerStillUnknown",
+        "supplierRequested",
+        "supplierNoncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestMade"
+          },
+          {
+            "var": "thirtyDayPoint"
+          },
+          {
+            "var": "manufacturerStillUnknown"
+          },
+          {
+            "var": "supplierRequested"
+          },
+          {
+            "var": "supplierNoncompliant"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "147",
+      "provision_key": "v3:6aa67add66f725a2db40fc87344d9baba07f78328ca3dbf26fcc860221b532f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "12055992727c5edfa1d09a8dcaf69e4e6c3ac8f06d875eec1f4e3de8ff6a2a39",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 147 Unidentified manufacturer / subsection (2)"
+    },
+    {
+      "id": "acl_actions_deeming_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The deemed manufacturer rule does not apply for section 142(c).",
+      "boolean_inputs": [
+        "deemedManufacturer",
+        "forSection142c"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deemedManufacturer"
+          },
+          {
+            "not": {
+              "var": "forSection142c"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "147",
+      "provision_key": "v3:6aa67add66f725a2db40fc87344d9baba07f78328ca3dbf26fcc860221b532f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "12055992727c5edfa1d09a8dcaf69e4e6c3ac8f06d875eec1f4e3de8ff6a2a39",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 147 Unidentified manufacturer / subsection (2)"
+    },
+    {
+      "id": "acl_actions_notice_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A defendant raising the specified Commonwealth mandatory-standard defence must notify the Commonwealth as soon as practicable after raising it.",
+      "boolean_inputs": [
+        "defendantInAction",
+        "defenceRaised",
+        "assertsOnlyCommonwealthCompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defendantInAction"
+          },
+          {
+            "var": "defenceRaised"
+          },
+          {
+            "var": "assertsOnlyCommonwealthCompliance"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "148",
+      "provision_key": "v3:9f3b7b8da4913b749533b244f15e265f142b60c482ba2e794f1cc6798012b53e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (1)"
+    },
+    {
+      "id": "acl_actions_notice_complies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice and defence copy must be given as soon as practicable after the defence is raised.",
+      "boolean_inputs": [
+        "duty",
+        "asSoonAsPracticable",
+        "prescribedNotice",
+        "defenceCopy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "asSoonAsPracticable"
+              },
+              {
+                "var": "prescribedNotice"
+              },
+              {
+                "var": "defenceCopy"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "148",
+      "provision_key": "v3:9f3b7b8da4913b749533b244f15e265f142b60c482ba2e794f1cc6798012b53e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (1)"
+    },
+    {
+      "id": "acl_actions_commonwealth_joined",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Giving both the notice and defence makes the Commonwealth a defendant.",
+      "boolean_inputs": [
+        "noticeGiven",
+        "defenceCopyGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "defenceCopyGiven"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "148",
+      "provision_key": "v3:9f3b7b8da4913b749533b244f15e265f142b60c482ba2e794f1cc6798012b53e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (2)"
+    },
+    {
+      "id": "acl_actions_liability_shift",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the court finds the plaintiff would have succeeded against the other defendant but for the specified defence, the Commonwealth is liable instead.",
+      "boolean_inputs": [
+        "specifiedDefence",
+        "courtButForSuccess",
+        "againstOtherPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedDefence"
+          },
+          {
+            "var": "courtButForSuccess"
+          },
+          {
+            "var": "againstOtherPerson"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "148",
+      "provision_key": "v3:9f3b7b8da4913b749533b244f15e265f142b60c482ba2e794f1cc6798012b53e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (3)"
+    },
+    {
+      "id": "acl_actions_judgment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On the specified finding the court is to enter judgment against the Commonwealth for the amount of loss or damage caused by the defect.",
+      "boolean_inputs": [
+        "liabilityShift",
+        "judgmentAgainstCommonwealth"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "liabilityShift"
+            }
+          },
+          {
+            "var": "judgmentAgainstCommonwealth"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "148",
+      "provision_key": "v3:9f3b7b8da4913b749533b244f15e265f142b60c482ba2e794f1cc6798012b53e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (3)"
+    },
+    {
+      "id": "acl_actions_cost_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On the specified finding, the court may make such costs orders as it considers just.",
+      "boolean_inputs": [
+        "specifiedFinding",
+        "proposedCostsOrder",
+        "courtConsidersJust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedFinding"
+          },
+          {
+            "var": "proposedCostsOrder"
+          },
+          {
+            "var": "courtConsidersJust"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "148",
+      "provision_key": "v3:9f3b7b8da4913b749533b244f15e265f142b60c482ba2e794f1cc6798012b53e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 148 Commonwealth liability for goods that are defective only because of compliance with Commonwealth mandatory standard / subsection (3)"
+    },
+    {
+      "id": "acl_actions_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The regulator may apply on behalf of one or more identified persons who suffered the loss in relation to which the action is commenced.",
+      "boolean_inputs": [
+        "regulator",
+        "application",
+        "identifiedSufferers",
+        "actionRelatedLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulator"
+          },
+          {
+            "var": "application"
+          },
+          {
+            "var": "identifiedSufferers"
+          },
+          {
+            "var": "actionRelatedLoss"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "149",
+      "provision_key": "v3:9e9fddb9a23c03b374e6d0d8616f28320e84ce98bd83bf8b91f3d28aa3f54cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3a8f47d91784f546b2a0fe6bc5832c876979bfeb29926561ee3f4220da861722",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 149 Representative actions by the regulator / subsection (1)"
+    },
+    {
+      "id": "acl_actions_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The regulator may make the application only with written consent of each represented person.",
+      "boolean_inputs": [
+        "application",
+        "allPersonsWrittenConsent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "application"
+            }
+          },
+          {
+            "var": "allPersonsWrittenConsent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "149",
+      "provision_key": "v3:9e9fddb9a23c03b374e6d0d8616f28320e84ce98bd83bf8b91f3d28aa3f54cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3a8f47d91784f546b2a0fe6bc5832c876979bfeb29926561ee3f4220da861722",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 2 — Defective goods actions / section 149 Representative actions by the regulator / subsection (2)"
+    },
+    {
+      "id": "acl_actions_application_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term is not taken to exclude, restrict or modify application unless it does so expressly or is inconsistent with the provision.",
+      "boolean_inputs": [
+        "purportsOrEffectsApplication",
+        "express",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportsOrEffectsApplication"
+          },
+          {
+            "or": [
+              {
+                "var": "express"
+              },
+              {
+                "var": "inconsistent"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "150",
+      "provision_key": "v3:7dc4cedbcb0e20a694f436f1f6f5dc93e88abf37adfdb6b65b7e82da4378a50e",
+      "extractor_version": 5,
+      "excerpt_sha256": "047732babd50505c288789cf2006bc22fb0a6ca663269c3e4dbbe09aa3fb6762",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 3 — Miscellaneous / section 150 Application of all or any provisions of this Part etc. not to be excluded or modified / subsection (2)"
+    },
+    {
+      "id": "acl_actions_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term excluding, restricting or modifying application, exercise of a right or liability is void, including incorporated terms.",
+      "boolean_inputs": [
+        "applicationExclusion",
+        "rightExclusion",
+        "liabilityExclusion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "applicationExclusion"
+          },
+          {
+            "var": "rightExclusion"
+          },
+          {
+            "var": "liabilityExclusion"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "150",
+      "provision_key": "v3:7dc4cedbcb0e20a694f436f1f6f5dc93e88abf37adfdb6b65b7e82da4378a50e",
+      "extractor_version": 5,
+      "excerpt_sha256": "047732babd50505c288789cf2006bc22fb0a6ca663269c3e4dbbe09aa3fb6762",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 5 — Liability of manufacturers for goods with safety defects / Division 3 — Miscellaneous / section 150 Application of all or any provisions of this Part etc. not to be excluded or modified / subsection (1)"
     }
   ]
 }

@@ -32132,6 +32132,128 @@
               "sha256": "0250fbc01d3242cccabbca62a6f1ffab3287652822b4c4ea67033d78302ddaa7"
             }
           }
+        },
+        "144": {
+          "provision_key": "v3:cc16876ae333b77dc94618c5833d403dba9daf64a704cd2e097d098c10f82e34",
+          "text_sha256": "fd346ae790f4d8efe9e08cc177e93902e4c6bf12cd469d9f2d2d0d22a01b5469",
+          "passages": {
+            "144": {
+              "start": 0,
+              "end": 148,
+              "sha256": "fd346ae790f4d8efe9e08cc177e93902e4c6bf12cd469d9f2d2d0d22a01b5469"
+            }
+          }
+        },
+        "145": {
+          "provision_key": "v3:bc418b3399ce9f4880d8dfd332944a8233acfd4a8d2ec16c4bbd6776bbb39ad8",
+          "text_sha256": "164b3c0a879b6e10643e4cb1c0c2b5685b00603c7020785441f7fb213c57371f",
+          "passages": {
+            "145": {
+              "start": 0,
+              "end": 157,
+              "sha256": "164b3c0a879b6e10643e4cb1c0c2b5685b00603c7020785441f7fb213c57371f"
+            }
+          }
+        },
+        "146": {
+          "provision_key": "v3:2de64cd89bd2550915ac33452b6efdb6ca3b21640f37952e2327fe0d297eebe9",
+          "text_sha256": "fc9243fabdce99f280780f63778669551737298e7208ba5624363fb26d6d638b",
+          "passages": {
+            "146": {
+              "start": 0,
+              "end": 334,
+              "sha256": "fc9243fabdce99f280780f63778669551737298e7208ba5624363fb26d6d638b"
+            }
+          }
+        },
+        "147": {
+          "provision_key": "v3:6aa67add66f725a2db40fc87344d9baba07f78328ca3dbf26fcc860221b532f9",
+          "text_sha256": "12055992727c5edfa1d09a8dcaf69e4e6c3ac8f06d875eec1f4e3de8ff6a2a39",
+          "passages": {
+            "147": {
+              "start": 0,
+              "end": 838,
+              "sha256": "12055992727c5edfa1d09a8dcaf69e4e6c3ac8f06d875eec1f4e3de8ff6a2a39"
+            },
+            "147(1)": {
+              "start": 30,
+              "end": 457,
+              "sha256": "3f0d97ba45c07e95d236cb44a0f3f41f7e5f1f35f9a843dea67df4c1e2c5c2e9"
+            },
+            "147(2)": {
+              "start": 458,
+              "end": 838,
+              "sha256": "55f0f6bfc99abd9c109e697ecf1092c8ad54c8e362e6168c86a0ff695b41156b"
+            }
+          }
+        },
+        "148": {
+          "provision_key": "v3:9f3b7b8da4913b749533b244f15e265f142b60c482ba2e794f1cc6798012b53e",
+          "text_sha256": "e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178",
+          "passages": {
+            "148": {
+              "start": 0,
+              "end": 1282,
+              "sha256": "e053057175d09dc21f1baa3cbb20ce945177af46c03ce7369f046d9932cd2178"
+            },
+            "148(1)": {
+              "start": 120,
+              "end": 560,
+              "sha256": "f5d593decf69df87c12d1df0b561097be6b246478e449f58a66a462e022ab874"
+            },
+            "148(2)": {
+              "start": 561,
+              "end": 651,
+              "sha256": "37ee7d3112b7d13972f4c5f9b3d118940a8594742eb167622c21838c4f2a4850"
+            },
+            "148(3)": {
+              "start": 652,
+              "end": 1282,
+              "sha256": "a81e12155d0c855e0d53a924fb3a810569593bbf73e5d05e15394a651d2b1210"
+            }
+          }
+        },
+        "149": {
+          "provision_key": "v3:9e9fddb9a23c03b374e6d0d8616f28320e84ce98bd83bf8b91f3d28aa3f54cd4",
+          "text_sha256": "3a8f47d91784f546b2a0fe6bc5832c876979bfeb29926561ee3f4220da861722",
+          "passages": {
+            "149": {
+              "start": 0,
+              "end": 435,
+              "sha256": "3a8f47d91784f546b2a0fe6bc5832c876979bfeb29926561ee3f4220da861722"
+            },
+            "149(1)": {
+              "start": 44,
+              "end": 262,
+              "sha256": "19cefc0add87f0745f472b768a2ea3c235f857e61371daa6aa6a6011ec6bd914"
+            },
+            "149(2)": {
+              "start": 263,
+              "end": 435,
+              "sha256": "7fa7d5c9f83df65c13ee4f74320528462a6743469bbfaae37a97cfc4d909d8d6"
+            }
+          }
+        },
+        "150": {
+          "provision_key": "v3:7dc4cedbcb0e20a694f436f1f6f5dc93e88abf37adfdb6b65b7e82da4378a50e",
+          "text_sha256": "047732babd50505c288789cf2006bc22fb0a6ca663269c3e4dbbe09aa3fb6762",
+          "passages": {
+            "150": {
+              "start": 0,
+              "end": 725,
+              "sha256": "047732babd50505c288789cf2006bc22fb0a6ca663269c3e4dbbe09aa3fb6762"
+            },
+            "150(1)": {
+              "start": 90,
+              "end": 538,
+              "sha256": "768fa80e54092a043fa986a0ee75ba7975ea0fb692f6a1c29eb9fb15873d5be9"
+            },
+            "150(2)": {
+              "start": 539,
+              "end": 725,
+              "sha256": "dd726970cb23c37d6e5aeb56a5da9c139aa65ad1e7437cfaeb149a237575c0ff"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -34319,6 +34441,54 @@
         "acl_liability_time_allowed": [
           "143(1)",
           "143(2)"
+        ],
+        "acl_actions_joint_several": [
+          "144"
+        ],
+        "acl_actions_survival": [
+          "145"
+        ],
+        "acl_actions_excluded": [
+          "146"
+        ],
+        "acl_actions_request": [
+          "147(1)"
+        ],
+        "acl_actions_deemed_manufacturer": [
+          "147(2)"
+        ],
+        "acl_actions_deeming_scope": [
+          "147(2)"
+        ],
+        "acl_actions_notice_duty": [
+          "148(1)"
+        ],
+        "acl_actions_notice_complies": [
+          "148(1)"
+        ],
+        "acl_actions_commonwealth_joined": [
+          "148(2)"
+        ],
+        "acl_actions_liability_shift": [
+          "148(3)"
+        ],
+        "acl_actions_judgment": [
+          "148(3)"
+        ],
+        "acl_actions_cost_order": [
+          "148(3)"
+        ],
+        "acl_actions_application": [
+          "149(1)"
+        ],
+        "acl_actions_consent": [
+          "149(2)"
+        ],
+        "acl_actions_application_exclusion": [
+          "150(2)"
+        ],
+        "acl_actions_void": [
+          "150(1)"
         ]
       }
     },

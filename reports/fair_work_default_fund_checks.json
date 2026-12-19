@@ -1,0 +1,7 @@
+{
+  "model_sha256": "24ae3b0d135633ea86f8bf0a51927d21da832c7bf7091dc6c249a840f65c8fe4",
+  "pins_sha256": "7e1e2bef3f2826a26851b38c76eb9cf51f5f09f488f6c5a66589f657a21b0759",
+  "cases_sha256": "5d24d2200127ce6748cc9f82f70676f6306c5cb30484fa9db6eeaa22f2ee4fe3",
+  "cases": 54,
+  "limits": "Boundary dates and supplied findings only. Dates are valid ordered calendar dates supplied by the caller. Other substantive requirements are not determined."
+}

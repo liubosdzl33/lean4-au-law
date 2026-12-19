@@ -886,5 +886,21 @@
     "model_path": "LeanAuLaw/Commonwealth/FairWorkScheduleTransitions.lean",
     "label": "Fair Work Schedule 1 transition timing",
     "short_label": "Schedule transitions"
+  },
+  {
+    "source_key": "fair-work-act-2009",
+    "version_id": "C2026C00355",
+    "source_pins": "data/fair_work_default_fund_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FairWorkDefaultFundTransitions.lean",
+    "label": "Fair Work default fund transitions",
+    "short_label": "Default fund transitions"
+  },
+  {
+    "source_key": "fair-work-act-2009",
+    "version_id": "C2026C00355",
+    "source_pins": "data/fair_work_enterprise_transitions_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FairWorkEnterpriseTransitions.lean",
+    "label": "Fair Work enterprise transitions",
+    "short_label": "Enterprise transitions"
   }
 ]

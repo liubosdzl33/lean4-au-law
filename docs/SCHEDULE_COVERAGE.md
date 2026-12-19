@@ -123,3 +123,9 @@ checks do not establish legal fidelity. Schedule 3 is a separate drafting
 assignment and its live checkpoint is not included in the pilot.
 The [draft review](FAIR_WORK_SCHEDULE_DRAFT_REVIEW.md) records examples of
 ambiguous names and missing legal context.
+
+The [default fund transition guide](FAIR_WORK_DEFAULT_FUND_TRANSITIONS.md)
+covers selected Schedule 3 clauses and their date boundaries.
+
+The [enterprise transition guide](FAIR_WORK_ENTERPRISE_TRANSITIONS.md) covers
+selected Schedule 3 timing, election and regulation-saving conditions.

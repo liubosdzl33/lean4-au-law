@@ -56,3 +56,12 @@ deceased-person bar and the preserved costs power.
 ```sh
 python3 -m tools.check_privacy_limitation --check --verify-lean
 ```
+
+## Schedule drafting pass
+
+The PC completed the [Schedule 2 drafting pass](../reports/privacy_schedule_2_strata_summary.json)
+for all 26 extracted segments. The [coverage report](../reports/privacy_schedule_2_strata_coverage.json)
+records 25,512 extracted characters and 26 unreviewed proposals. The worker
+recorded 28,250 prompt tokens, 6,359 generated tokens and 901.36 seconds of
+model-call time. Each proposal covers one condition. The pass does not
+establish that every condition in a segment is formalised.

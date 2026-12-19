@@ -1,0 +1,20 @@
+{
+  "attempts": 26,
+  "attempts_with_incomplete_usage": 0,
+  "checkpoint": "privacy_schedule_2_strata_campaign.jsonl",
+  "elapsed_ms": 901361.77,
+  "failed": 0,
+  "generated_tokens": 6359,
+  "limits": "Elapsed time sums recorded model calls. Drafts remain unreviewed.",
+  "model": "qwen3.8-flash-next-gyro-gyro-s",
+  "model_digest": null,
+  "processed_segments": 26,
+  "prompt_tokens": 28250,
+  "schedule": "2",
+  "segmentation": "epub-clause",
+  "sha256": "efc512ee1f2bb10857bbb706864ec769d03bb13376ae9698cfd2955d41ebf20d",
+  "source_key": "privacy-act-1988",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "source_version": "C2026C00555",
+  "unreviewed": 26
+}

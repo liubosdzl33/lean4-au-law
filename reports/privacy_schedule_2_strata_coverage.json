@@ -1,0 +1,18 @@
+{
+  "characters": 25512,
+  "characters_by_status": {
+    "unreviewed": 25512
+  },
+  "checkpoint": "privacy_schedule_2_strata_campaign.jsonl",
+  "clauses_with_all_segments_unreviewed": 26,
+  "limits": "Coverage measures extracted text segments with a draft status. Each draft proposes one condition. It does not establish clause or legal coverage.",
+  "recognized_clauses": 26,
+  "schedule": "2",
+  "segment_status": {
+    "unreviewed": 26
+  },
+  "segmentation": "epub-clause",
+  "segments": 26,
+  "source_key": "privacy-act-1988",
+  "source_version": "C2026C00555"
+}

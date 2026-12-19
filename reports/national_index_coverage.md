@@ -2,11 +2,11 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-63 indexed versions and 97 supplementary Lean files.
+68 indexed versions and 101 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
-| Commonwealth | 47 | historical: 1, no model: 1, selected model: 16, source-linked: 25, structure only: 3, version-bridged: 1 |
+| Commonwealth | 52 | historical: 1, no model: 1, selected model: 21, source-linked: 25, structure only: 3, version-bridged: 1 |
 | Australian Capital Territory | 0 | No indexed versions |
 | New South Wales | 1 | provisional: 1 |
 | Northern Territory | 1 | selected model: 1 |
@@ -18,7 +18,7 @@ Counts describe indexed versions and recorded status labels only. Selected model
 
 ## Federal snapshot comparison
 
-The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 35 of 47 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
+The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 40 of 52 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
 
 This comparison uses version IDs only. The snapshot includes instruments beyond Acts and does not contain law text or establish formalisation coverage.
 
@@ -36,9 +36,11 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub) | Commonwealth | C2026C00117 | source-linked | 3 |
 | [Administrative Decisions (Judicial Review) Act 1977](https://www.legislation.gov.au/C2004A01697/2026-09-29/2026-09-29/text/original/epub) | Commonwealth | C2026C00448 | selected model | 0 |
 | [Administrative Review Tribunal Act 2024](https://www.legislation.gov.au/C2024A00040/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00529 | selected model | 0 |
+| [Aged Care Act 2024](https://www.legislation.gov.au/C2024A00104/2026-10-31/2026-10-31/text/original/epub) | Commonwealth | C2026C00490 | selected model | 2 |
 | [Australian Citizenship Act 2007](https://www.legislation.gov.au/C2007A00020/2026-06-04/2026-06-04/text/original/epub) | Commonwealth | C2026C00236 | selected model | 0 |
 | [Australian Securities and Investments Commission Act 2001](https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub) | Commonwealth | C2026C00504 | source-linked | 0 |
 | [Banking Act 1959](https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub) | Commonwealth | C2026C00104 | source-linked | 0 |
+| [Bankruptcy Act 1966](https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub) | Commonwealth | C2026C00215 | selected model | 0 |
 | [Biosecurity Act 2015](https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/epub) | Commonwealth | C2026C00403 | structure only | 0 |
 | [Commonwealth Electoral Act 1918](https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text/original/epub) | Commonwealth | C2026C00260 | selected model | 1 |
 | [Commonwealth of Australia Constitution Act](https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub) | Commonwealth | C2013Q00005 | source-linked | 2 |
@@ -55,7 +57,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Disability Discrimination Act 1992](https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub) | Commonwealth | C2026C00456 | selected model | 0 |
 | [Environment Protection and Biodiversity Conservation Act 1999](https://www.legislation.gov.au/C2004A00485/2026-08-24/2026-08-24/text/original/epub) | Commonwealth | C2026C00369 | historical | 4 |
 | [Evidence Act 1995](https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub) | Commonwealth | C2025C00340 | source-linked | 2 |
-| [Fair Work Act 2009](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub) | Commonwealth | C2026C00355 | source-linked | 1 |
+| [Fair Work Act 2009](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub) | Commonwealth | C2026C00355 | source-linked | 2 |
 | [Fair Work Regulations 2009](https://www.legislation.gov.au/F2009L02356/2026-12-11/2026-12-11/text/original/epub) | Commonwealth | F2026C01347 | source-linked | 0 |
 | [Family Law Act 1975](https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub) | Commonwealth | C2025C00341 | source-linked | 2 |
 | [Freedom of Information Act 1982](https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub) | Commonwealth | C2026C00433 | source-linked | 0 |
@@ -65,6 +67,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Income Tax Assessment Act 1997](https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub) | Commonwealth | C2026C00558 | selected model | 3 |
 | [Judiciary Act 1903](https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub) | Commonwealth | C2024C00864 | source-linked | 0 |
 | [Legislation Act 2003](https://www.legislation.gov.au/C2004A01224/2019-02-24/2019-02-24/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | C2019C00084 | selected model | 0 |
+| [Marriage Act 1961](https://www.legislation.gov.au/C1961A00012/2026-03-28/2026-03-28/text/original/epub) | Commonwealth | C2026C00129 | selected model | 0 |
 | [Migration Act 1958](https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00522 | source-linked | 0 |
 | [Migration Regulations 1994](https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub) | Commonwealth | F2026C01289 | source-linked | 0 |
 | [National Disability Insurance Scheme (Supports for Participants) Rules 2013](https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf) | Commonwealth | F2025C00323 | source-linked | 0 |
@@ -74,7 +77,9 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Privacy Act 1988](https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub) | Commonwealth | C2026C00555 | source-linked | 1 |
 | [Public Governance, Performance and Accountability Act 2013](https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | C2026C00499 | selected model | 0 |
 | [Public Governance, Performance and Accountability Rule 2014](https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | F2026C01353 | selected model | 0 |
+| [Social Security (Administration) Act 1999](https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub) | Commonwealth | C2026C00442 | selected model | 0 |
 | [Social Security Act 1991](https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00519 | source-linked | 1 |
+| [Superannuation Guarantee (Administration) Act 1992](https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf) | Commonwealth | C2026C00272 | selected model | 1 |
 | [Taxation Administration Act 1953](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00516 | source-linked | 1 |
 | [Interpretation Act 1987](https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-09-15/act-1987-015) | New South Wales | 2025-09-15 | provisional | 0 |
 | [Interpretation Act 1978](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865) | Northern Territory | REPI005 | selected model | 0 |

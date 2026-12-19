@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "index_sha256": "987e04dc3d822530b66099e59526781a48be18fc5f680cf8e4d52b24546ee29a",
-  "supplementary_sha256": "04ba8bc68ad6990c95c9105f403b3635dc9d9f8af8d27958cb323616e6e66a30",
-  "indexed_versions": 63,
-  "supplementary_models": 97,
+  "index_sha256": "061f5a2d4e72f1a7da064bdbcb893bff2155836429f4438df624d2640b99b451",
+  "supplementary_sha256": "8b7691a5fb4e38044187744a64df37b8883d8bff414d6a557b78984e8afab7d7",
+  "indexed_versions": 68,
+  "supplementary_models": 101,
   "jurisdictions": [
     {
       "name": "Commonwealth",
-      "indexed_versions": 47,
+      "indexed_versions": 52,
       "stages": {
         "historical": 1,
         "no model": 1,
-        "selected model": 16,
+        "selected model": 21,
         "source-linked": 25,
         "structure only": 3,
         "version-bridged": 1
@@ -151,6 +151,17 @@
       "supplementary_models": 0
     },
     {
+      "key": "aged-care-act-2024",
+      "version": "C2026C00490",
+      "title": "Aged Care Act 2024",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C2024A00104/2026-10-31/2026-10-31/text/original/epub",
+      "manifest": "data/campaign_manifests/aged-care-act-2024-C2026C00490.json",
+      "model_path": "LeanAuLaw/Commonwealth/AgedCareGovernance.lean",
+      "supplementary_models": 2
+    },
+    {
       "key": "australian-citizenship-act-2007",
       "version": "C2026C00236",
       "title": "Australian Citizenship Act 2007",
@@ -181,6 +192,17 @@
       "official_url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceBankingAct1959.lean",
+      "supplementary_models": 0
+    },
+    {
+      "key": "bankruptcy-act-1966",
+      "version": "C2026C00215",
+      "title": "Bankruptcy Act 1966",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub",
+      "manifest": "data/campaign_manifests/bankruptcy-act-1966-C2026C00215.json",
+      "model_path": "LeanAuLaw/Commonwealth/BankruptcyApplication.lean",
       "supplementary_models": 0
     },
     {
@@ -368,7 +390,7 @@
       "official_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceFairWorkAct2009.lean",
-      "supplementary_models": 1
+      "supplementary_models": 2
     },
     {
       "key": "fair-work-regulations-2009",
@@ -467,6 +489,17 @@
       "official_url": "https://www.legislation.gov.au/C2004A01224/2019-02-24/2019-02-24/text/original/epub/OEBPS/document_1/document_1.html",
       "manifest": "data/campaign_manifests/legislation-act-2003-C2019C00084.json",
       "model_path": "LeanAuLaw/Commonwealth/LegislationRegistration.lean",
+      "supplementary_models": 0
+    },
+    {
+      "key": "marriage-act-1961",
+      "version": "C2026C00129",
+      "title": "Marriage Act 1961",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C1961A00012/2026-03-28/2026-03-28/text/original/epub",
+      "manifest": "data/campaign_manifests/marriage-act-1961-C2026C00129.json",
+      "model_path": "LeanAuLaw/Commonwealth/MarriageCommencement.lean",
       "supplementary_models": 0
     },
     {
@@ -569,6 +602,17 @@
       "supplementary_models": 0
     },
     {
+      "key": "social-security-administration-act-1999",
+      "version": "C2026C00442",
+      "title": "Social Security (Administration) Act 1999",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub",
+      "manifest": "data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json",
+      "model_path": "LeanAuLaw/Commonwealth/SocialSecurityAdministrationCommencement.lean",
+      "supplementary_models": 0
+    },
+    {
       "key": "social-security-act-1991",
       "version": "C2026C00519",
       "title": "Social Security Act 1991",
@@ -577,6 +621,17 @@
       "official_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceSocialSecurityAct1991.lean",
+      "supplementary_models": 1
+    },
+    {
+      "key": "superannuation-guarantee-administration-act-1992",
+      "version": "C2026C00272",
+      "title": "Superannuation Guarantee (Administration) Act 1992",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf",
+      "manifest": "data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json",
+      "model_path": "LeanAuLaw/Commonwealth/SuperannuationAuthority.lean",
       "supplementary_models": 1
     },
     {
@@ -770,8 +825,8 @@
   "federal_metadata": {
     "snapshot_date": "2026-12-17",
     "inventory_records": 51724,
-    "indexed_versions": 47,
-    "exact_register_id_matches": 35,
+    "indexed_versions": 52,
+    "exact_register_id_matches": 40,
     "versions": [
       {
         "key": "a-new-tax-system-family-assistance-administration-act-1999",
@@ -809,6 +864,11 @@
         "title_id": "C2024A00040"
       },
       {
+        "key": "aged-care-act-2024",
+        "version": "C2026C00490",
+        "title_id": "C2024A00104"
+      },
+      {
         "key": "australian-citizenship-act-2007",
         "version": "C2026C00236",
         "title_id": "C2007A00020"
@@ -822,6 +882,11 @@
         "key": "banking-act-1959",
         "version": "C2026C00104",
         "title_id": "C1959A00006"
+      },
+      {
+        "key": "bankruptcy-act-1966",
+        "version": "C2026C00215",
+        "title_id": "C1966A00033"
       },
       {
         "key": "biosecurity-act-2015",
@@ -954,6 +1019,11 @@
         "title_id": "C2004A01224"
       },
       {
+        "key": "marriage-act-1961",
+        "version": "C2026C00129",
+        "title_id": "C1961A00012"
+      },
+      {
         "key": "migration-act-1958",
         "version": "C2026C00522",
         "title_id": "C1958A00062"
@@ -999,9 +1069,19 @@
         "title_id": null
       },
       {
+        "key": "social-security-administration-act-1999",
+        "version": "C2026C00442",
+        "title_id": "C2004A00580"
+      },
+      {
         "key": "social-security-act-1991",
         "version": "C2026C00519",
         "title_id": "C2004A04121"
+      },
+      {
+        "key": "superannuation-guarantee-administration-act-1992",
+        "version": "C2026C00272",
+        "title_id": "C2004A04402"
       },
       {
         "key": "taxation-administration-act-1953",

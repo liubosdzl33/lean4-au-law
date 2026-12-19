@@ -774,5 +774,37 @@
     "model_path": "LeanAuLaw/Commonwealth/RightToDisconnect.lean",
     "label": "Fair Work right to disconnect",
     "short_label": "Disconnect"
+  },
+  {
+    "source_key": "aged-care-act-2024",
+    "version_id": "C2026C00490",
+    "source_pins": "data/aged_care_delivery_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/AgedCareDelivery.lean",
+    "label": "Aged Care service access and delivery",
+    "short_label": "Service delivery"
+  },
+  {
+    "source_key": "aged-care-act-2024",
+    "version_id": "C2026C00490",
+    "source_pins": "data/aged_care_preliminary_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/AgedCarePreliminary.lean",
+    "label": "Aged Care preliminary provisions",
+    "short_label": "Preliminary"
+  },
+  {
+    "source_key": "superannuation-guarantee-administration-act-1992",
+    "version_id": "C2026C00272",
+    "source_pins": "data/superannuation_preliminary_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/SuperannuationPreliminary.lean",
+    "label": "Superannuation preliminary provisions",
+    "short_label": "Preliminary"
+  },
+  {
+    "source_key": "fair-work-act-2009",
+    "version_id": "C2026C00355",
+    "source_pins": "data/fair_work_crown_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FairWorkCrown.lean",
+    "label": "Fair Work Crown exceptions",
+    "short_label": "Crown exceptions"
   }
 ]

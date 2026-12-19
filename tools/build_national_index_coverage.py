@@ -22,6 +22,7 @@ STAGES = {
     "Historical compilation, selected Lean model": "historical",
     "Provisional, source bytes unverified": "provisional",
     "Source structure only": "structure only",
+    "Source structure and unreviewed pilots": "structure with unreviewed pilots",
     "No Lean model indexed": "no model",
 }
 

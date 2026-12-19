@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 from urllib.request import urlopen
 
 from tools.benchmark_local import OLLAMA_URL
@@ -51,7 +52,9 @@ def validate_response(response, spans, symbols):
     return dict(response, evidence_quote=spans[response["evidence_id"]]["text"])
 
 
-def build_items(pin_paths):
+def build_items(pin_paths, model_revision=None):
+    if model_revision is not None and not re.fullmatch(r"[0-9a-f]{7,40}", model_revision):
+        raise ValueError("model revision must be a commit hash")
     manifests = dict(PINS)
     items = []
     if len(set(pin_paths)) != len(pin_paths):
@@ -61,7 +64,11 @@ def build_items(pin_paths):
             raise ValueError("pin is not registered for source verification")
         check_pin(pin_path, manifests[pin_path], verify_source=True)
         pin = json.loads((ROOT / pin_path).read_text())
-        model_text = (ROOT / pin["model_path"]).read_text()
+        if model_revision:
+            model_text = subprocess.run(["git", "show", f"{model_revision}:{pin['model_path']}"], cwd=ROOT,
+                                        check=True, capture_output=True, text=True).stdout
+        else:
+            model_text = (ROOT / pin["model_path"]).read_text()
         symbols = sorted(set(re.findall(r"^(?:def|structure|inductive|theorem|abbrev)\s+([A-Za-z][A-Za-z0-9_]*)", model_text, re.M)))
         if not symbols:
             raise ValueError("no model symbols")
@@ -126,12 +133,15 @@ def main():
     parser.add_argument("command", choices=("run", "check"))
     parser.add_argument("--pin", action="append", help="registered source pin, repeatable")
     parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--model-revision", help="check model text from this Git commit for historical reviews")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--summary", type=Path, required=True)
     args = parser.parse_args()
     if args.output.resolve() == args.summary.resolve():
         parser.error("output and summary must be different files")
-    items = build_items(args.pin or DEFAULT_PINS)
+    if args.model_revision and args.command != "check":
+        parser.error("model revision is only supported for historical checks")
+    items = build_items(args.pin or DEFAULT_PINS, args.model_revision)
     if args.command == "check":
         config = json.loads(args.output.open().readline())["config"]
         expected = dict(version=1, model=args.model, model_digest=config["model_digest"],

@@ -36,6 +36,11 @@ class NationalIndexCoverageTests(unittest.TestCase):
         self.assertEqual(act["indexed_versions"], 0)
         self.assertIn("not a national inventory", report["limits"])
 
+    def test_unreviewed_pilots_do_not_count_as_selected_models(self):
+        self.index.write_text(json.dumps([{**self.law, "status": "Source structure and unreviewed pilots"}]))
+        report = coverage.build()
+        self.assertEqual(report["records"][0]["stage"], "structure with unreviewed pilots")
+
     def test_duplicate_and_missing_paths_rejected(self):
         self.index.write_text(json.dumps([self.law, self.law]))
         with self.assertRaises(ValueError):

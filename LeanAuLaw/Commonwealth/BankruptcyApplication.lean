@@ -10,8 +10,17 @@ def debtorStatusWithinScope (isDebtor _citizen _parliamentaryPrivilege _adult : 
 theorem minorNonCitizenWithinScope (debtor citizen privilege : Prop) (h : debtor) :
     debtorStatusWithinScope debtor citizen privilege False := h
 
-def orderOrPetitionBar (corporation registeredWindingUpEntity : Prop) : Prop :=
-  corporation ∨ registeredWindingUpEntity
+structure EntityFacts where
+  corporation : Prop
+  partnership : Prop
+  association : Prop
+  registered : Prop
+  registrationUnderCommonwealthStateOrTerritoryLaw : Prop
+  thatLawProvidesWindingUpOfRegisteredEntity : Prop
+
+def orderOrPetitionBar (f : EntityFacts) : Prop :=
+  f.corporation ∨ ((f.partnership ∨ f.association) ∧ f.registered ∧
+    f.registrationUnderCommonwealthStateOrTerritoryLaw ∧ f.thatLawProvidesWindingUpOfRegisteredEntity)
 
 /-- Section 7(3) applies ordinary partnership rules with prescribed modifications. -/
 def ordinaryPartnershipTreatment (limitedPartnership : Prop) : Prop := limitedPartnership
@@ -23,8 +32,16 @@ def assetsVest (limitedPartnership allGeneralPartnersBecomeBankrupt : Prop) : Pr
 def stateLawUnaffected (expresslyDealtWith necessarilyImplied : Prop) : Prop :=
   ¬ expresslyDealtWith ∧ ¬ necessarilyImplied
 
-theorem corporationBarred (c r : Prop) (h : c) : orderOrPetitionBar c r := Or.inl h
-theorem registeredEntityBarred (c r : Prop) (h : r) : orderOrPetitionBar c r := Or.inr h
+theorem corporationBarred (f : EntityFacts) (h : f.corporation) : orderOrPetitionBar f := Or.inl h
+theorem registeredEntityBarred (f : EntityFacts) (kind : f.partnership ∨ f.association)
+    (registered : f.registered) (jurisdiction : f.registrationUnderCommonwealthStateOrTerritoryLaw)
+    (windingUp : f.thatLawProvidesWindingUpOfRegisteredEntity) : orderOrPetitionBar f :=
+  Or.inr ⟨kind, registered, jurisdiction, windingUp⟩
+
+theorem unregisteredNonCorporationNotBarredHere (f : EntityFacts)
+    (notCorporation : ¬ f.corporation) (notRegistered : ¬ f.registered) : ¬ orderOrPetitionBar f := by
+  intro h
+  exact h.elim notCorporation (fun registered => notRegistered registered.2.1)
 theorem vestingRequiresAll (limited allBankrupt : Prop) (h : assetsVest limited allBankrupt) : allBankrupt := h.2
 theorem expressMatterOutsideSaving (e n : Prop) (h : e) : ¬ stateLawUnaffected e n := fun s => s.1 h
 theorem impliedMatterOutsideSaving (e n : Prop) (h : n) : ¬ stateLawUnaffected e n := fun s => s.2 h

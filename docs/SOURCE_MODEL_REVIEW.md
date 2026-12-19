@@ -21,6 +21,10 @@ paths when definitions change. Checks bind the review to the exact model text.
 The result is a review lead, and a valid symbol or source span cannot establish
 that the model's explanation is correct.
 
+After the Bankruptcy model was refined, the initial review can be checked with
+`--model-revision 7fdee8fb` on the `check` command. This reads the original model
+from Git while checking the same pinned legislation.
+
 ## Initial review findings
 
 The [initial report](../reports/governance_source_model_review.json) records five
@@ -41,3 +45,13 @@ include their source spans and model symbols.
   implication. The review did not identify a concrete counterexample.
 
 The review verdicts are model outputs, not approved legal conclusions.
+
+## Bankruptcy refinement
+
+The [second review](../reports/bankruptcy_refined_model_review.json) assessed the
+updated model with explicit entity type, registration, jurisdiction and the
+winding-up law. Its [responses](../reports/bankruptcy_refined_model_review.jsonl)
+again marked both sections as missing conditions. The section 7 explanation
+overlooks the conjunction with the winding-up-law condition. The section 9
+explanation overlooks the two negations. The [interaction proofs](../LeanAuLaw/Commonwealth/BankruptcyInteractionChecks.lean)
+check these cases directly. The review did not establish a new legal conflict.

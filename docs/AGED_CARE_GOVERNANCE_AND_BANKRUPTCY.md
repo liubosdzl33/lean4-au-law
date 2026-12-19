@@ -17,8 +17,9 @@ The [Bankruptcy model](../LeanAuLaw/Commonwealth/BankruptcyApplication.lean)
 binds to [sections 7 and 9](../data/bankruptcy_application_source.json) of
 compilation C2026C00215. It covers debtor status, the order and petition bar,
 limited-partnership vesting and the State or Territory saving in section 9(1).
-The registered-entity input requires registration under a law providing for
-winding up. Other requirements for an order, petition or vesting remain separate.
+The model explicitly requires a partnership or association, registration under
+a Commonwealth, State or Territory law, and that law's winding-up provision.
+Other requirements for an order, petition or vesting remain separate.
 
 The [source checker](../tools/check_commencement_models.py) re-extracts the
 pinned sections and compiles the models with `--verify-source --verify-lean`.

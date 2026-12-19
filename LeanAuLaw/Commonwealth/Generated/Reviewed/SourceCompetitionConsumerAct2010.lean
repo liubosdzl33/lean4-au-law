@@ -16513,6 +16513,471 @@ theorem acl_promotion_individual_156_depends_on_bodyCorporate :
 theorem acl_promotion_individual_156_rejecting_assignment :
     acl_promotion_individual_156 true = false := rfl
 
+/- Reviewed on 2026-12-19. Advertising for supply at a specified price in trade or commerce with reasonable grounds for believing supply cannot be offered at that price for a reasonable period and quantity.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c. -/
+def acl_supply_offence_bait_grounds (trade advertisedAtPrice reasonableGrounds : Bool) : Bool :=
+  (trade && advertisedAtPrice && reasonableGrounds)
+theorem acl_supply_offence_bait_grounds_satisfying_assignment :
+    acl_supply_offence_bait_grounds true true true = true := rfl
+theorem acl_supply_offence_bait_grounds_depends_on_trade :
+    (acl_supply_offence_bait_grounds false true true = false) ∧
+      acl_supply_offence_bait_grounds true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_bait_grounds_depends_on_advertisedAtPrice :
+    (acl_supply_offence_bait_grounds true false true = false) ∧
+      acl_supply_offence_bait_grounds true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_bait_grounds_depends_on_reasonableGrounds :
+    (acl_supply_offence_bait_grounds true true false = false) ∧
+      acl_supply_offence_bait_grounds true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_bait_grounds_rejecting_assignment :
+    acl_supply_offence_bait_grounds false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The advertiser fails to offer at the advertised price for a reasonable period and quantity, having regard to the market and advertisement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c. -/
+def acl_supply_offence_bait_failure (trade advertisedAtPrice failedReasonableOffer : Bool) : Bool :=
+  (trade && advertisedAtPrice && failedReasonableOffer)
+theorem acl_supply_offence_bait_failure_satisfying_assignment :
+    acl_supply_offence_bait_failure true true true = true := rfl
+theorem acl_supply_offence_bait_failure_depends_on_trade :
+    (acl_supply_offence_bait_failure false true true = false) ∧
+      acl_supply_offence_bait_failure true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_bait_failure_depends_on_advertisedAtPrice :
+    (acl_supply_offence_bait_failure true false true = false) ∧
+      acl_supply_offence_bait_failure true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_bait_failure_depends_on_failedReasonableOffer :
+    (acl_supply_offence_bait_failure true true false = false) ∧
+      acl_supply_offence_bait_failure true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_bait_failure_rejecting_assignment :
+    acl_supply_offence_bait_failure false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For subsection (2), the defendant proves a qualifying offer under either paragraph (a) route and, if accepted, supply or procurement as offered.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c. -/
+def acl_supply_offence_bait_defence (advertisedOffer equivalentOffer accepted suppliedAsOffered : Bool) : Bool :=
+  ((advertisedOffer || equivalentOffer) && ((!accepted) || suppliedAsOffered))
+theorem acl_supply_offence_bait_defence_satisfying_assignment :
+    acl_supply_offence_bait_defence false true false false = true := rfl
+theorem acl_supply_offence_bait_defence_depends_on_advertisedOffer :
+    (acl_supply_offence_bait_defence false false false false = false) ∧
+      acl_supply_offence_bait_defence true false false false = true := by constructor <;> rfl
+theorem acl_supply_offence_bait_defence_depends_on_equivalentOffer :
+    (acl_supply_offence_bait_defence false false false false = false) ∧
+      acl_supply_offence_bait_defence false true false false = true := by constructor <;> rfl
+theorem acl_supply_offence_bait_defence_depends_on_accepted :
+    (acl_supply_offence_bait_defence false true false false = true) ∧
+      acl_supply_offence_bait_defence false true true false = false := by constructor <;> rfl
+theorem acl_supply_offence_bait_defence_depends_on_suppliedAsOffered :
+    (acl_supply_offence_bait_defence false true true false = false) ∧
+      acl_supply_offence_bait_defence false true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_bait_defence_rejecting_assignment :
+    acl_supply_offence_bait_defence false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The subsection (4) defence is available for the subsection (2) prosecution described there.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c. -/
+def acl_supply_offence_bait_applies (rawFailure defence : Bool) : Bool :=
+  (rawFailure && (!defence))
+theorem acl_supply_offence_bait_applies_satisfying_assignment :
+    acl_supply_offence_bait_applies true false = true := rfl
+theorem acl_supply_offence_bait_applies_depends_on_rawFailure :
+    (acl_supply_offence_bait_applies false false = false) ∧
+      acl_supply_offence_bait_applies true false = true := by constructor <;> rfl
+theorem acl_supply_offence_bait_applies_depends_on_defence :
+    (acl_supply_offence_bait_applies true false = true) ∧
+      acl_supply_offence_bait_applies true true = false := by constructor <;> rfl
+theorem acl_supply_offence_bait_applies_rejecting_assignment :
+    acl_supply_offence_bait_applies false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c. -/
+def acl_supply_offence_benefit_157 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_supply_offence_benefit_157_satisfying_assignment :
+    acl_supply_offence_benefit_157 true true = true := rfl
+theorem acl_supply_offence_benefit_157_depends_on_bodyCorporate :
+    (acl_supply_offence_benefit_157 false true = false) ∧
+      acl_supply_offence_benefit_157 true true = true := by constructor <;> rfl
+theorem acl_supply_offence_benefit_157_depends_on_benefitDetermined :
+    (acl_supply_offence_benefit_157 true false = false) ∧
+      acl_supply_offence_benefit_157 true true = true := by constructor <;> rfl
+theorem acl_supply_offence_benefit_157_rejecting_assignment :
+    acl_supply_offence_benefit_157 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c. -/
+def acl_supply_offence_turnover_157 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_supply_offence_turnover_157_satisfying_assignment :
+    acl_supply_offence_turnover_157 true false = true := rfl
+theorem acl_supply_offence_turnover_157_depends_on_bodyCorporate :
+    (acl_supply_offence_turnover_157 false false = false) ∧
+      acl_supply_offence_turnover_157 true false = true := by constructor <;> rfl
+theorem acl_supply_offence_turnover_157_depends_on_benefitDetermined :
+    (acl_supply_offence_turnover_157 true false = true) ∧
+      acl_supply_offence_turnover_157 true true = false := by constructor <;> rfl
+theorem acl_supply_offence_turnover_157_rejecting_assignment :
+    acl_supply_offence_turnover_157 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for a convicted person other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c. -/
+def acl_supply_offence_individual_157 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_supply_offence_individual_157_satisfying_assignment :
+    acl_supply_offence_individual_157 false = true := rfl
+theorem acl_supply_offence_individual_157_depends_on_bodyCorporate :
+    (acl_supply_offence_individual_157 false = true) ∧
+      acl_supply_offence_individual_157 true = false := by constructor <;> rfl
+theorem acl_supply_offence_individual_157_rejecting_assignment :
+    acl_supply_offence_individual_157 true = false := rfl
+
+/- Reviewed on 2026-12-19. At acceptance of payment or other consideration for goods or services in trade or commerce, the person intends not to supply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_accept_no_supply (trade accepted intendsNoSupply : Bool) : Bool :=
+  (trade && accepted && intendsNoSupply)
+theorem acl_supply_offence_accept_no_supply_satisfying_assignment :
+    acl_supply_offence_accept_no_supply true true true = true := rfl
+theorem acl_supply_offence_accept_no_supply_depends_on_trade :
+    (acl_supply_offence_accept_no_supply false true true = false) ∧
+      acl_supply_offence_accept_no_supply true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_accept_no_supply_depends_on_accepted :
+    (acl_supply_offence_accept_no_supply true false true = false) ∧
+      acl_supply_offence_accept_no_supply true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_accept_no_supply_depends_on_intendsNoSupply :
+    (acl_supply_offence_accept_no_supply true true false = false) ∧
+      acl_supply_offence_accept_no_supply true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_accept_no_supply_rejecting_assignment :
+    acl_supply_offence_accept_no_supply false false false = false := rfl
+
+/- Reviewed on 2026-12-19. At acceptance the person intends to supply materially different goods or services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_accept_different (trade accepted intendsMaterialDifference : Bool) : Bool :=
+  (trade && accepted && intendsMaterialDifference)
+theorem acl_supply_offence_accept_different_satisfying_assignment :
+    acl_supply_offence_accept_different true true true = true := rfl
+theorem acl_supply_offence_accept_different_depends_on_trade :
+    (acl_supply_offence_accept_different false true true = false) ∧
+      acl_supply_offence_accept_different true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_accept_different_depends_on_accepted :
+    (acl_supply_offence_accept_different true false true = false) ∧
+      acl_supply_offence_accept_different true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_accept_different_depends_on_intendsMaterialDifference :
+    (acl_supply_offence_accept_different true true false = false) ∧
+      acl_supply_offence_accept_different true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_accept_different_rejecting_assignment :
+    acl_supply_offence_accept_different false false false = false := rfl
+
+/- Reviewed on 2026-12-19. At acceptance the person is reckless as to ability to supply within the specified period or, if none specified by or on behalf of the person by acceptance, a reasonable time.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_accept_reckless (trade accepted recklessAsToTimelySupply : Bool) : Bool :=
+  (trade && accepted && recklessAsToTimelySupply)
+theorem acl_supply_offence_accept_reckless_satisfying_assignment :
+    acl_supply_offence_accept_reckless true true true = true := rfl
+theorem acl_supply_offence_accept_reckless_depends_on_trade :
+    (acl_supply_offence_accept_reckless false true true = false) ∧
+      acl_supply_offence_accept_reckless true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_accept_reckless_depends_on_accepted :
+    (acl_supply_offence_accept_reckless true false true = false) ∧
+      acl_supply_offence_accept_reckless true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_accept_reckless_depends_on_recklessAsToTimelySupply :
+    (acl_supply_offence_accept_reckless true true false = false) ∧
+      acl_supply_offence_accept_reckless true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_accept_reckless_rejecting_assignment :
+    acl_supply_offence_accept_reckless false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Use the period specified by or on behalf of the person at or before acceptance, or a reasonable time if none was specified then.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_time_missed (specifiedAtAcceptance missedSpecified missedReasonable : Bool) : Bool :=
+  ((specifiedAtAcceptance && missedSpecified) || ((!specifiedAtAcceptance) && missedReasonable))
+theorem acl_supply_offence_time_missed_satisfying_assignment :
+    acl_supply_offence_time_missed false false true = true := rfl
+theorem acl_supply_offence_time_missed_depends_on_specifiedAtAcceptance :
+    (acl_supply_offence_time_missed false false true = true) ∧
+      acl_supply_offence_time_missed true false true = false := by constructor <;> rfl
+theorem acl_supply_offence_time_missed_depends_on_missedSpecified :
+    (acl_supply_offence_time_missed true false false = false) ∧
+      acl_supply_offence_time_missed true true false = true := by constructor <;> rfl
+theorem acl_supply_offence_time_missed_depends_on_missedReasonable :
+    (acl_supply_offence_time_missed false false false = false) ∧
+      acl_supply_offence_time_missed false false true = true := by constructor <;> rfl
+theorem acl_supply_offence_time_missed_rejecting_assignment :
+    acl_supply_offence_time_missed false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The person accepts consideration in trade or commerce and fails to supply all goods or services by the applicable time.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_supply_failure (trade accepted failedAll timeMissed : Bool) : Bool :=
+  (trade && accepted && failedAll && timeMissed)
+theorem acl_supply_offence_supply_failure_satisfying_assignment :
+    acl_supply_offence_supply_failure true true true true = true := rfl
+theorem acl_supply_offence_supply_failure_depends_on_trade :
+    (acl_supply_offence_supply_failure false true true true = false) ∧
+      acl_supply_offence_supply_failure true true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_supply_failure_depends_on_accepted :
+    (acl_supply_offence_supply_failure true false true true = false) ∧
+      acl_supply_offence_supply_failure true true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_supply_failure_depends_on_failedAll :
+    (acl_supply_offence_supply_failure true true false true = false) ∧
+      acl_supply_offence_supply_failure true true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_supply_failure_depends_on_timeMissed :
+    (acl_supply_offence_supply_failure true true true false = false) ∧
+      acl_supply_offence_supply_failure true true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_supply_failure_rejecting_assignment :
+    acl_supply_offence_supply_failure false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The failure is due to another person or other cause beyond control, and reasonable precautions and due diligence were exercised to avoid it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_external_exception (externalCause reasonablePrecautions dueDiligence : Bool) : Bool :=
+  (externalCause && reasonablePrecautions && dueDiligence)
+theorem acl_supply_offence_external_exception_satisfying_assignment :
+    acl_supply_offence_external_exception true true true = true := rfl
+theorem acl_supply_offence_external_exception_depends_on_externalCause :
+    (acl_supply_offence_external_exception false true true = false) ∧
+      acl_supply_offence_external_exception true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_external_exception_depends_on_reasonablePrecautions :
+    (acl_supply_offence_external_exception true false true = false) ∧
+      acl_supply_offence_external_exception true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_external_exception_depends_on_dueDiligence :
+    (acl_supply_offence_external_exception true true false = false) ∧
+      acl_supply_offence_external_exception true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_external_exception_rejecting_assignment :
+    acl_supply_offence_external_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The customer agrees to receive different goods or services offered as a replacement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_replacement_exception (differentReplacementOffered customerAgreed : Bool) : Bool :=
+  (differentReplacementOffered && customerAgreed)
+theorem acl_supply_offence_replacement_exception_satisfying_assignment :
+    acl_supply_offence_replacement_exception true true = true := rfl
+theorem acl_supply_offence_replacement_exception_depends_on_differentReplacementOffered :
+    (acl_supply_offence_replacement_exception false true = false) ∧
+      acl_supply_offence_replacement_exception true true = true := by constructor <;> rfl
+theorem acl_supply_offence_replacement_exception_depends_on_customerAgreed :
+    (acl_supply_offence_replacement_exception true false = false) ∧
+      acl_supply_offence_replacement_exception true true = true := by constructor <;> rfl
+theorem acl_supply_offence_replacement_exception_rejecting_assignment :
+    acl_supply_offence_replacement_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. The subsection (8) and (9) exclusions apply to the subsection (7) failure route.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_failure_applies (rawFailure externalException replacementException : Bool) : Bool :=
+  (rawFailure && (!externalException) && (!replacementException))
+theorem acl_supply_offence_failure_applies_satisfying_assignment :
+    acl_supply_offence_failure_applies true false false = true := rfl
+theorem acl_supply_offence_failure_applies_depends_on_rawFailure :
+    (acl_supply_offence_failure_applies false false false = false) ∧
+      acl_supply_offence_failure_applies true false false = true := by constructor <;> rfl
+theorem acl_supply_offence_failure_applies_depends_on_externalException :
+    (acl_supply_offence_failure_applies true false false = true) ∧
+      acl_supply_offence_failure_applies true true false = false := by constructor <;> rfl
+theorem acl_supply_offence_failure_applies_depends_on_replacementException :
+    (acl_supply_offence_failure_applies true false false = true) ∧
+      acl_supply_offence_failure_applies true false true = false := by constructor <;> rfl
+theorem acl_supply_offence_failure_applies_rejecting_assignment :
+    acl_supply_offence_failure_applies false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (10A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_benefit_158 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_supply_offence_benefit_158_satisfying_assignment :
+    acl_supply_offence_benefit_158 true true = true := rfl
+theorem acl_supply_offence_benefit_158_depends_on_bodyCorporate :
+    (acl_supply_offence_benefit_158 false true = false) ∧
+      acl_supply_offence_benefit_158 true true = true := by constructor <;> rfl
+theorem acl_supply_offence_benefit_158_depends_on_benefitDetermined :
+    (acl_supply_offence_benefit_158 true false = false) ∧
+      acl_supply_offence_benefit_158 true true = true := by constructor <;> rfl
+theorem acl_supply_offence_benefit_158_rejecting_assignment :
+    acl_supply_offence_benefit_158 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (10A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_turnover_158 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_supply_offence_turnover_158_satisfying_assignment :
+    acl_supply_offence_turnover_158 true false = true := rfl
+theorem acl_supply_offence_turnover_158_depends_on_bodyCorporate :
+    (acl_supply_offence_turnover_158 false false = false) ∧
+      acl_supply_offence_turnover_158 true false = true := by constructor <;> rfl
+theorem acl_supply_offence_turnover_158_depends_on_benefitDetermined :
+    (acl_supply_offence_turnover_158 true false = true) ∧
+      acl_supply_offence_turnover_158 true true = false := by constructor <;> rfl
+theorem acl_supply_offence_turnover_158_rejecting_assignment :
+    acl_supply_offence_turnover_158 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for a convicted person other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (10B).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d. -/
+def acl_supply_offence_individual_158 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_supply_offence_individual_158_satisfying_assignment :
+    acl_supply_offence_individual_158 false = true := rfl
+theorem acl_supply_offence_individual_158_depends_on_bodyCorporate :
+    (acl_supply_offence_individual_158 false = true) ∧
+      acl_supply_offence_individual_158 true = false := by constructor <;> rfl
+theorem acl_supply_offence_individual_158_rejecting_assignment :
+    acl_supply_offence_individual_158 true = false := rfl
+
+/- Reviewed on 2026-12-19. A material false or misleading representation concerns profitability, risk or another material aspect of an activity represented as capable of being carried on to a considerable extent at or from a residence.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8. -/
+def acl_supply_offence_residence_business (trade representation materiallyMisleading materialBusinessAspect residenceBusiness : Bool) : Bool :=
+  (trade && representation && materiallyMisleading && materialBusinessAspect && residenceBusiness)
+theorem acl_supply_offence_residence_business_satisfying_assignment :
+    acl_supply_offence_residence_business true true true true true = true := rfl
+theorem acl_supply_offence_residence_business_depends_on_trade :
+    (acl_supply_offence_residence_business false true true true true = false) ∧
+      acl_supply_offence_residence_business true true true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_residence_business_depends_on_representation :
+    (acl_supply_offence_residence_business true false true true true = false) ∧
+      acl_supply_offence_residence_business true true true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_residence_business_depends_on_materiallyMisleading :
+    (acl_supply_offence_residence_business true true false true true = false) ∧
+      acl_supply_offence_residence_business true true true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_residence_business_depends_on_materialBusinessAspect :
+    (acl_supply_offence_residence_business true true true false true = false) ∧
+      acl_supply_offence_residence_business true true true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_residence_business_depends_on_residenceBusiness :
+    (acl_supply_offence_residence_business true true true true false = false) ∧
+      acl_supply_offence_residence_business true true true true true = true := by constructor <;> rfl
+theorem acl_supply_offence_residence_business_rejecting_assignment :
+    acl_supply_offence_residence_business false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A material false or misleading representation concerns a material aspect of a business activity inviting others to participate and requiring their work or their investment and associated work.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8. -/
+def acl_supply_offence_invited_business (trade representation materiallyMisleading materialBusinessAspect invitation workRequired investmentAndWork : Bool) : Bool :=
+  (trade && representation && materiallyMisleading && materialBusinessAspect && invitation && (workRequired || investmentAndWork))
+theorem acl_supply_offence_invited_business_satisfying_assignment :
+    acl_supply_offence_invited_business true true true true true false true = true := rfl
+theorem acl_supply_offence_invited_business_depends_on_trade :
+    (acl_supply_offence_invited_business false true true true true false true = false) ∧
+      acl_supply_offence_invited_business true true true true true false true = true := by constructor <;> rfl
+theorem acl_supply_offence_invited_business_depends_on_representation :
+    (acl_supply_offence_invited_business true false true true true false true = false) ∧
+      acl_supply_offence_invited_business true true true true true false true = true := by constructor <;> rfl
+theorem acl_supply_offence_invited_business_depends_on_materiallyMisleading :
+    (acl_supply_offence_invited_business true true false true true false true = false) ∧
+      acl_supply_offence_invited_business true true true true true false true = true := by constructor <;> rfl
+theorem acl_supply_offence_invited_business_depends_on_materialBusinessAspect :
+    (acl_supply_offence_invited_business true true true false true false true = false) ∧
+      acl_supply_offence_invited_business true true true true true false true = true := by constructor <;> rfl
+theorem acl_supply_offence_invited_business_depends_on_invitation :
+    (acl_supply_offence_invited_business true true true true false false true = false) ∧
+      acl_supply_offence_invited_business true true true true true false true = true := by constructor <;> rfl
+theorem acl_supply_offence_invited_business_depends_on_workRequired :
+    (acl_supply_offence_invited_business true true true true true false false = false) ∧
+      acl_supply_offence_invited_business true true true true true true false = true := by constructor <;> rfl
+theorem acl_supply_offence_invited_business_depends_on_investmentAndWork :
+    (acl_supply_offence_invited_business true true true true true false false = false) ∧
+      acl_supply_offence_invited_business true true true true true false true = true := by constructor <;> rfl
+theorem acl_supply_offence_invited_business_rejecting_assignment :
+    acl_supply_offence_invited_business false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8. -/
+def acl_supply_offence_benefit_159 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_supply_offence_benefit_159_satisfying_assignment :
+    acl_supply_offence_benefit_159 true true = true := rfl
+theorem acl_supply_offence_benefit_159_depends_on_bodyCorporate :
+    (acl_supply_offence_benefit_159 false true = false) ∧
+      acl_supply_offence_benefit_159 true true = true := by constructor <;> rfl
+theorem acl_supply_offence_benefit_159_depends_on_benefitDetermined :
+    (acl_supply_offence_benefit_159 true false = false) ∧
+      acl_supply_offence_benefit_159 true true = true := by constructor <;> rfl
+theorem acl_supply_offence_benefit_159_rejecting_assignment :
+    acl_supply_offence_benefit_159 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8. -/
+def acl_supply_offence_turnover_159 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_supply_offence_turnover_159_satisfying_assignment :
+    acl_supply_offence_turnover_159 true false = true := rfl
+theorem acl_supply_offence_turnover_159_depends_on_bodyCorporate :
+    (acl_supply_offence_turnover_159 false false = false) ∧
+      acl_supply_offence_turnover_159 true false = true := by constructor <;> rfl
+theorem acl_supply_offence_turnover_159_depends_on_benefitDetermined :
+    (acl_supply_offence_turnover_159 true false = true) ∧
+      acl_supply_offence_turnover_159 true true = false := by constructor <;> rfl
+theorem acl_supply_offence_turnover_159_rejecting_assignment :
+    acl_supply_offence_turnover_159 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for a convicted person other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8. -/
+def acl_supply_offence_individual_159 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_supply_offence_individual_159_satisfying_assignment :
+    acl_supply_offence_individual_159 false = true := rfl
+theorem acl_supply_offence_individual_159_depends_on_bodyCorporate :
+    (acl_supply_offence_individual_159 false = true) ∧
+      acl_supply_offence_individual_159 true = false := by constructor <;> rfl
+theorem acl_supply_offence_individual_159_rejecting_assignment :
+    acl_supply_offence_individual_159 true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -25968,5 +26433,281 @@ theorem acl_promotion_individual_156_input_assignments_are_distinct : (booleanAs
 theorem acl_promotion_individual_156_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_promotion_individual_156_truth_table_true_count : booleanTrueCount acl_promotion_individual_156_truth_table = 1 := by decide
 theorem acl_promotion_individual_156_truth_table_false_count : booleanFalseCount acl_promotion_individual_156_truth_table = 1 := by decide
+
+def acl_supply_offence_bait_grounds_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [trade, advertisedAtPrice, reasonableGrounds] =>
+        acl_supply_offence_bait_grounds trade advertisedAtPrice reasonableGrounds
+    | _ => false)
+theorem acl_supply_offence_bait_grounds_truth_table_row_count : acl_supply_offence_bait_grounds_truth_table.length = 8 := by simp [acl_supply_offence_bait_grounds_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_bait_grounds_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_supply_offence_bait_grounds_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_supply_offence_bait_grounds_truth_table_true_count : booleanTrueCount acl_supply_offence_bait_grounds_truth_table = 1 := by decide
+theorem acl_supply_offence_bait_grounds_truth_table_false_count : booleanFalseCount acl_supply_offence_bait_grounds_truth_table = 7 := by decide
+
+def acl_supply_offence_bait_failure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [trade, advertisedAtPrice, failedReasonableOffer] =>
+        acl_supply_offence_bait_failure trade advertisedAtPrice failedReasonableOffer
+    | _ => false)
+theorem acl_supply_offence_bait_failure_truth_table_row_count : acl_supply_offence_bait_failure_truth_table.length = 8 := by simp [acl_supply_offence_bait_failure_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_bait_failure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_supply_offence_bait_failure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_supply_offence_bait_failure_truth_table_true_count : booleanTrueCount acl_supply_offence_bait_failure_truth_table = 1 := by decide
+theorem acl_supply_offence_bait_failure_truth_table_false_count : booleanFalseCount acl_supply_offence_bait_failure_truth_table = 7 := by decide
+
+def acl_supply_offence_bait_defence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [advertisedOffer, equivalentOffer, accepted, suppliedAsOffered] =>
+        acl_supply_offence_bait_defence advertisedOffer equivalentOffer accepted suppliedAsOffered
+    | _ => false)
+theorem acl_supply_offence_bait_defence_truth_table_row_count : acl_supply_offence_bait_defence_truth_table.length = 16 := by simp [acl_supply_offence_bait_defence_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_bait_defence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_supply_offence_bait_defence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_supply_offence_bait_defence_truth_table_true_count : booleanTrueCount acl_supply_offence_bait_defence_truth_table = 9 := by decide
+theorem acl_supply_offence_bait_defence_truth_table_false_count : booleanFalseCount acl_supply_offence_bait_defence_truth_table = 7 := by decide
+
+def acl_supply_offence_bait_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [rawFailure, defence] =>
+        acl_supply_offence_bait_applies rawFailure defence
+    | _ => false)
+theorem acl_supply_offence_bait_applies_truth_table_row_count : acl_supply_offence_bait_applies_truth_table.length = 4 := by simp [acl_supply_offence_bait_applies_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_bait_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_supply_offence_bait_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_supply_offence_bait_applies_truth_table_true_count : booleanTrueCount acl_supply_offence_bait_applies_truth_table = 1 := by decide
+theorem acl_supply_offence_bait_applies_truth_table_false_count : booleanFalseCount acl_supply_offence_bait_applies_truth_table = 3 := by decide
+
+def acl_supply_offence_benefit_157_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_supply_offence_benefit_157 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_supply_offence_benefit_157_truth_table_row_count : acl_supply_offence_benefit_157_truth_table.length = 4 := by simp [acl_supply_offence_benefit_157_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_benefit_157_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_supply_offence_benefit_157_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_supply_offence_benefit_157_truth_table_true_count : booleanTrueCount acl_supply_offence_benefit_157_truth_table = 1 := by decide
+theorem acl_supply_offence_benefit_157_truth_table_false_count : booleanFalseCount acl_supply_offence_benefit_157_truth_table = 3 := by decide
+
+def acl_supply_offence_turnover_157_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_supply_offence_turnover_157 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_supply_offence_turnover_157_truth_table_row_count : acl_supply_offence_turnover_157_truth_table.length = 4 := by simp [acl_supply_offence_turnover_157_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_turnover_157_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_supply_offence_turnover_157_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_supply_offence_turnover_157_truth_table_true_count : booleanTrueCount acl_supply_offence_turnover_157_truth_table = 1 := by decide
+theorem acl_supply_offence_turnover_157_truth_table_false_count : booleanFalseCount acl_supply_offence_turnover_157_truth_table = 3 := by decide
+
+def acl_supply_offence_individual_157_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_supply_offence_individual_157 bodyCorporate
+    | _ => false)
+theorem acl_supply_offence_individual_157_truth_table_row_count : acl_supply_offence_individual_157_truth_table.length = 2 := by simp [acl_supply_offence_individual_157_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_individual_157_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_supply_offence_individual_157_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_supply_offence_individual_157_truth_table_true_count : booleanTrueCount acl_supply_offence_individual_157_truth_table = 1 := by decide
+theorem acl_supply_offence_individual_157_truth_table_false_count : booleanFalseCount acl_supply_offence_individual_157_truth_table = 1 := by decide
+
+def acl_supply_offence_accept_no_supply_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [trade, accepted, intendsNoSupply] =>
+        acl_supply_offence_accept_no_supply trade accepted intendsNoSupply
+    | _ => false)
+theorem acl_supply_offence_accept_no_supply_truth_table_row_count : acl_supply_offence_accept_no_supply_truth_table.length = 8 := by simp [acl_supply_offence_accept_no_supply_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_accept_no_supply_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_supply_offence_accept_no_supply_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_supply_offence_accept_no_supply_truth_table_true_count : booleanTrueCount acl_supply_offence_accept_no_supply_truth_table = 1 := by decide
+theorem acl_supply_offence_accept_no_supply_truth_table_false_count : booleanFalseCount acl_supply_offence_accept_no_supply_truth_table = 7 := by decide
+
+def acl_supply_offence_accept_different_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [trade, accepted, intendsMaterialDifference] =>
+        acl_supply_offence_accept_different trade accepted intendsMaterialDifference
+    | _ => false)
+theorem acl_supply_offence_accept_different_truth_table_row_count : acl_supply_offence_accept_different_truth_table.length = 8 := by simp [acl_supply_offence_accept_different_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_accept_different_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_supply_offence_accept_different_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_supply_offence_accept_different_truth_table_true_count : booleanTrueCount acl_supply_offence_accept_different_truth_table = 1 := by decide
+theorem acl_supply_offence_accept_different_truth_table_false_count : booleanFalseCount acl_supply_offence_accept_different_truth_table = 7 := by decide
+
+def acl_supply_offence_accept_reckless_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [trade, accepted, recklessAsToTimelySupply] =>
+        acl_supply_offence_accept_reckless trade accepted recklessAsToTimelySupply
+    | _ => false)
+theorem acl_supply_offence_accept_reckless_truth_table_row_count : acl_supply_offence_accept_reckless_truth_table.length = 8 := by simp [acl_supply_offence_accept_reckless_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_accept_reckless_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_supply_offence_accept_reckless_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_supply_offence_accept_reckless_truth_table_true_count : booleanTrueCount acl_supply_offence_accept_reckless_truth_table = 1 := by decide
+theorem acl_supply_offence_accept_reckless_truth_table_false_count : booleanFalseCount acl_supply_offence_accept_reckless_truth_table = 7 := by decide
+
+def acl_supply_offence_time_missed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specifiedAtAcceptance, missedSpecified, missedReasonable] =>
+        acl_supply_offence_time_missed specifiedAtAcceptance missedSpecified missedReasonable
+    | _ => false)
+theorem acl_supply_offence_time_missed_truth_table_row_count : acl_supply_offence_time_missed_truth_table.length = 8 := by simp [acl_supply_offence_time_missed_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_time_missed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_supply_offence_time_missed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_supply_offence_time_missed_truth_table_true_count : booleanTrueCount acl_supply_offence_time_missed_truth_table = 4 := by decide
+theorem acl_supply_offence_time_missed_truth_table_false_count : booleanFalseCount acl_supply_offence_time_missed_truth_table = 4 := by decide
+
+def acl_supply_offence_supply_failure_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, accepted, failedAll, timeMissed] =>
+        acl_supply_offence_supply_failure trade accepted failedAll timeMissed
+    | _ => false)
+theorem acl_supply_offence_supply_failure_truth_table_row_count : acl_supply_offence_supply_failure_truth_table.length = 16 := by simp [acl_supply_offence_supply_failure_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_supply_failure_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_supply_offence_supply_failure_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_supply_offence_supply_failure_truth_table_true_count : booleanTrueCount acl_supply_offence_supply_failure_truth_table = 1 := by decide
+theorem acl_supply_offence_supply_failure_truth_table_false_count : booleanFalseCount acl_supply_offence_supply_failure_truth_table = 15 := by decide
+
+def acl_supply_offence_external_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [externalCause, reasonablePrecautions, dueDiligence] =>
+        acl_supply_offence_external_exception externalCause reasonablePrecautions dueDiligence
+    | _ => false)
+theorem acl_supply_offence_external_exception_truth_table_row_count : acl_supply_offence_external_exception_truth_table.length = 8 := by simp [acl_supply_offence_external_exception_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_external_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_supply_offence_external_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_supply_offence_external_exception_truth_table_true_count : booleanTrueCount acl_supply_offence_external_exception_truth_table = 1 := by decide
+theorem acl_supply_offence_external_exception_truth_table_false_count : booleanFalseCount acl_supply_offence_external_exception_truth_table = 7 := by decide
+
+def acl_supply_offence_replacement_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [differentReplacementOffered, customerAgreed] =>
+        acl_supply_offence_replacement_exception differentReplacementOffered customerAgreed
+    | _ => false)
+theorem acl_supply_offence_replacement_exception_truth_table_row_count : acl_supply_offence_replacement_exception_truth_table.length = 4 := by simp [acl_supply_offence_replacement_exception_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_replacement_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_supply_offence_replacement_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_supply_offence_replacement_exception_truth_table_true_count : booleanTrueCount acl_supply_offence_replacement_exception_truth_table = 1 := by decide
+theorem acl_supply_offence_replacement_exception_truth_table_false_count : booleanFalseCount acl_supply_offence_replacement_exception_truth_table = 3 := by decide
+
+def acl_supply_offence_failure_applies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rawFailure, externalException, replacementException] =>
+        acl_supply_offence_failure_applies rawFailure externalException replacementException
+    | _ => false)
+theorem acl_supply_offence_failure_applies_truth_table_row_count : acl_supply_offence_failure_applies_truth_table.length = 8 := by simp [acl_supply_offence_failure_applies_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_failure_applies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_supply_offence_failure_applies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_supply_offence_failure_applies_truth_table_true_count : booleanTrueCount acl_supply_offence_failure_applies_truth_table = 1 := by decide
+theorem acl_supply_offence_failure_applies_truth_table_false_count : booleanFalseCount acl_supply_offence_failure_applies_truth_table = 7 := by decide
+
+def acl_supply_offence_benefit_158_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_supply_offence_benefit_158 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_supply_offence_benefit_158_truth_table_row_count : acl_supply_offence_benefit_158_truth_table.length = 4 := by simp [acl_supply_offence_benefit_158_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_benefit_158_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_supply_offence_benefit_158_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_supply_offence_benefit_158_truth_table_true_count : booleanTrueCount acl_supply_offence_benefit_158_truth_table = 1 := by decide
+theorem acl_supply_offence_benefit_158_truth_table_false_count : booleanFalseCount acl_supply_offence_benefit_158_truth_table = 3 := by decide
+
+def acl_supply_offence_turnover_158_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_supply_offence_turnover_158 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_supply_offence_turnover_158_truth_table_row_count : acl_supply_offence_turnover_158_truth_table.length = 4 := by simp [acl_supply_offence_turnover_158_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_turnover_158_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_supply_offence_turnover_158_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_supply_offence_turnover_158_truth_table_true_count : booleanTrueCount acl_supply_offence_turnover_158_truth_table = 1 := by decide
+theorem acl_supply_offence_turnover_158_truth_table_false_count : booleanFalseCount acl_supply_offence_turnover_158_truth_table = 3 := by decide
+
+def acl_supply_offence_individual_158_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_supply_offence_individual_158 bodyCorporate
+    | _ => false)
+theorem acl_supply_offence_individual_158_truth_table_row_count : acl_supply_offence_individual_158_truth_table.length = 2 := by simp [acl_supply_offence_individual_158_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_individual_158_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_supply_offence_individual_158_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_supply_offence_individual_158_truth_table_true_count : booleanTrueCount acl_supply_offence_individual_158_truth_table = 1 := by decide
+theorem acl_supply_offence_individual_158_truth_table_false_count : booleanFalseCount acl_supply_offence_individual_158_truth_table = 1 := by decide
+
+def acl_supply_offence_residence_business_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [trade, representation, materiallyMisleading, materialBusinessAspect, residenceBusiness] =>
+        acl_supply_offence_residence_business trade representation materiallyMisleading materialBusinessAspect residenceBusiness
+    | _ => false)
+theorem acl_supply_offence_residence_business_truth_table_row_count : acl_supply_offence_residence_business_truth_table.length = 32 := by simp [acl_supply_offence_residence_business_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_residence_business_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_supply_offence_residence_business_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_supply_offence_residence_business_truth_table_true_count : booleanTrueCount acl_supply_offence_residence_business_truth_table = 1 := by decide
+theorem acl_supply_offence_residence_business_truth_table_false_count : booleanFalseCount acl_supply_offence_residence_business_truth_table = 31 := by decide
+
+def acl_supply_offence_invited_business_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [trade, representation, materiallyMisleading, materialBusinessAspect, invitation, workRequired, investmentAndWork] =>
+        acl_supply_offence_invited_business trade representation materiallyMisleading materialBusinessAspect invitation workRequired investmentAndWork
+    | _ => false)
+theorem acl_supply_offence_invited_business_truth_table_row_count : acl_supply_offence_invited_business_truth_table.length = 128 := by simp [acl_supply_offence_invited_business_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_invited_business_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_supply_offence_invited_business_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_supply_offence_invited_business_truth_table_true_count : booleanTrueCount acl_supply_offence_invited_business_truth_table = 3 := by decide
+theorem acl_supply_offence_invited_business_truth_table_false_count : booleanFalseCount acl_supply_offence_invited_business_truth_table = 125 := by decide
+
+def acl_supply_offence_benefit_159_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_supply_offence_benefit_159 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_supply_offence_benefit_159_truth_table_row_count : acl_supply_offence_benefit_159_truth_table.length = 4 := by simp [acl_supply_offence_benefit_159_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_benefit_159_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_supply_offence_benefit_159_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_supply_offence_benefit_159_truth_table_true_count : booleanTrueCount acl_supply_offence_benefit_159_truth_table = 1 := by decide
+theorem acl_supply_offence_benefit_159_truth_table_false_count : booleanFalseCount acl_supply_offence_benefit_159_truth_table = 3 := by decide
+
+def acl_supply_offence_turnover_159_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_supply_offence_turnover_159 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_supply_offence_turnover_159_truth_table_row_count : acl_supply_offence_turnover_159_truth_table.length = 4 := by simp [acl_supply_offence_turnover_159_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_turnover_159_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_supply_offence_turnover_159_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_supply_offence_turnover_159_truth_table_true_count : booleanTrueCount acl_supply_offence_turnover_159_truth_table = 1 := by decide
+theorem acl_supply_offence_turnover_159_truth_table_false_count : booleanFalseCount acl_supply_offence_turnover_159_truth_table = 3 := by decide
+
+def acl_supply_offence_individual_159_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_supply_offence_individual_159 bodyCorporate
+    | _ => false)
+theorem acl_supply_offence_individual_159_truth_table_row_count : acl_supply_offence_individual_159_truth_table.length = 2 := by simp [acl_supply_offence_individual_159_truth_table, booleanAssignments_length]
+theorem acl_supply_offence_individual_159_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_supply_offence_individual_159_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_supply_offence_individual_159_truth_table_true_count : booleanTrueCount acl_supply_offence_individual_159_truth_table = 1 := by decide
+theorem acl_supply_offence_individual_159_truth_table_false_count : booleanFalseCount acl_supply_offence_individual_159_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -454,5 +454,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerPromotionOffences.lean",
     "label": "Consumer promotions and conduct",
     "short_label": "Promotions"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_supply_offence_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerSupplyOffences.lean",
+    "label": "Consumer supply and business offences",
+    "short_label": "Supply offences"
   }
 ]

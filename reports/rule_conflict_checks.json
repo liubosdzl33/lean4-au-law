@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "185e7d19ba42dcee649759fb3ff62171aebda5185ecb7d912d4ec547d78ea7ab",
+  "scenarios_sha256": "0149b98ef8e38fb203f7f4af390b792dee8657df53c93cc890747961a548f259",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -33996,6 +33996,183 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "154",
           "sha256": "33574c2ec9ceb369b0194a9cbd31e5774e6f61885a959f136bae9bd0b46c49ce"
+        }
+      ]
+    },
+    {
+      "id": "acl-supply-bait-defence",
+      "interpretation": "A proved subsection 157(4) defence excludes the subsection (2) route.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 18,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_supply_offence_bait_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "157",
+          "sha256": "681130a62a7d96cdf77fb2cbb5ee088836530384e86df9bdc99464a0e8b07e0b"
+        },
+        {
+          "id": "acl_supply_offence_bait_defence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "157",
+          "sha256": "67330ac0644d0ef6fee68f219ed56e94b15b926d60ed8f12c76bacb5619b16b8"
+        }
+      ]
+    },
+    {
+      "id": "acl-supply-bait-grounds",
+      "interpretation": "The defence to subsection (2) does not exclude the separate reasonable-grounds route.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "trade": true,
+          "advertised": true,
+          "grounds": true,
+          "failure": true,
+          "defence": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_supply_offence_bait_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "157",
+          "sha256": "681130a62a7d96cdf77fb2cbb5ee088836530384e86df9bdc99464a0e8b07e0b"
+        },
+        {
+          "id": "acl_supply_offence_bait_grounds",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "157",
+          "sha256": "3e21276e45269b838e22fa31f56c7fbca7590e873f79e095277e2863025f41cc"
+        }
+      ]
+    },
+    {
+      "id": "acl-supply-bait-acceptance",
+      "interpretation": "An accepted qualifying offer requires supply or procurement as offered for this defence.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 9,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_supply_offence_bait_defence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "157",
+          "sha256": "67330ac0644d0ef6fee68f219ed56e94b15b926d60ed8f12c76bacb5619b16b8"
+        }
+      ]
+    },
+    {
+      "id": "acl-supply-payment-replacement",
+      "interpretation": "An agreed different replacement excludes the subsection 158(7) route.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_supply_offence_failure_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "158",
+          "sha256": "11e07c49e737f70eca7e7c89a808288356b311e2630c050894ff3159e9c8971b"
+        },
+        {
+          "id": "acl_supply_offence_replacement_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "158",
+          "sha256": "48d835df0c31b157e5d0240baa40a685476aba8a598d1ac31d9c622935613084"
+        }
+      ]
+    },
+    {
+      "id": "acl-supply-payment-time",
+      "interpretation": "Where no time was specified at acceptance, the reasonable-time finding controls.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_supply_offence_time_missed",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "158",
+          "sha256": "515325cd8784e7ab6a116d59b555dd64d4e43565e0ea833bf4b94f80f257804b"
+        }
+      ]
+    },
+    {
+      "id": "acl-supply-business-routes",
+      "interpretation": "The supplied residence and invitation findings can both hold for a business representation.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 8,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "trade": true,
+          "representation": true,
+          "misleading": true,
+          "aspect": true,
+          "residence": true,
+          "invitation": true,
+          "work": false,
+          "investment": true
+        },
+        {
+          "trade": true,
+          "representation": true,
+          "misleading": true,
+          "aspect": true,
+          "residence": true,
+          "invitation": true,
+          "work": true,
+          "investment": false
+        },
+        {
+          "trade": true,
+          "representation": true,
+          "misleading": true,
+          "aspect": true,
+          "residence": true,
+          "invitation": true,
+          "work": true,
+          "investment": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_supply_offence_invited_business",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "159",
+          "sha256": "551b20d7e288cf3aeaa6aef059b3775b8e429b8bf0ba312b10a1f98961d8adcd"
+        },
+        {
+          "id": "acl_supply_offence_residence_business",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "159",
+          "sha256": "9e9123a86b96d159216a9633811fd62532e248bf2fdfc7aec5aa60a2a45160c0"
         }
       ]
     }

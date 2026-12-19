@@ -1,0 +1,71 @@
+{
+  "rules": [
+    {
+      "id": "acl_supply_offence_invited_business",
+      "rule_sha256": "551b20d7e288cf3aeaa6aef059b3775b8e429b8bf0ba312b10a1f98961d8adcd",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "159",
+      "provision_key": "v3:2ccc82dfd81ca4677041a0bad05e8c92dbd6072ef416c396290ff42af8f5c16e",
+      "inputs": [
+        "trade",
+        "representation",
+        "materiallyMisleading",
+        "materialBusinessAspect",
+        "invitation",
+        "workRequired",
+        "investmentAndWork"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "trade"
+              },
+              {
+                "var": "representation"
+              },
+              {
+                "var": "materiallyMisleading"
+              },
+              {
+                "var": "materialBusinessAspect"
+              },
+              {
+                "var": "invitation"
+              },
+              {
+                "var": "investmentAndWork"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "trade"
+              },
+              {
+                "var": "representation"
+              },
+              {
+                "var": "materiallyMisleading"
+              },
+              {
+                "var": "materialBusinessAspect"
+              },
+              {
+                "var": "invitation"
+              },
+              {
+                "var": "workRequired"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 128
+    }
+  ],
+  "lean_sha256": "9289b60c24178871583db30ac4fec29cb96a6eb3a45bbd78fffb971be6ff0bbc",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

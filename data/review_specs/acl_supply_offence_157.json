@@ -1,0 +1,234 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "157",
+  "provision_key": "v3:4e52905a309a88135e5729ce536d67a6f8f30b448f84b3b65c39279dfb58479e",
+  "provision_sha256": "8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "157": {
+      "start": 0,
+      "end": 2607,
+      "sha256": "8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c"
+    },
+    "157(1)": {
+      "start": 21,
+      "end": 490,
+      "sha256": "522ef2547c9a7175b23177918b9ad92373b80303427d8f324d73580314e18421"
+    },
+    "157(2)": {
+      "start": 491,
+      "end": 899,
+      "sha256": "ae4e117a88dfa73c1b3f458ec9f1b7fe9c1892cd9795cb84adb7e62cfef87ef8"
+    },
+    "157(3)": {
+      "start": 900,
+      "end": 969,
+      "sha256": "bf0c224e8b8899e23c2b410b438e615f2ea9c394df74e81c438bd81de6bcbe15"
+    },
+    "157(3A)": {
+      "start": 970,
+      "end": 1581,
+      "sha256": "fe75511b3f345ddff5b2ddcdb060243f9f6a1bac293b8e8da48d8e6582f5bad4"
+    },
+    "157(3B)": {
+      "start": 1582,
+      "end": 1752,
+      "sha256": "67c2604a75d0a6fe16152d10acffaa75cddf71ab0334023a1929fd0ac84d6256"
+    },
+    "157(4)": {
+      "start": 1753,
+      "end": 2607,
+      "sha256": "6510f6f8673330a154b4c2e17e7490e981c2ae63e84ceba8de04ef6b3a657a5e"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_supply_offence_bait_grounds",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "advertisedAtPrice",
+        "reasonableGrounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "advertisedAtPrice"
+          },
+          {
+            "var": "reasonableGrounds"
+          }
+        ]
+      },
+      "review_note": "Advertising for supply at a specified price in trade or commerce with reasonable grounds for believing supply cannot be offered at that price for a reasonable period and quantity.",
+      "passage_ids": [
+        "157(1)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_bait_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "trade",
+        "advertisedAtPrice",
+        "failedReasonableOffer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "advertisedAtPrice"
+          },
+          {
+            "var": "failedReasonableOffer"
+          }
+        ]
+      },
+      "review_note": "The advertiser fails to offer at the advertised price for a reasonable period and quantity, having regard to the market and advertisement.",
+      "passage_ids": [
+        "157(2)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_bait_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "advertisedOffer",
+        "equivalentOffer",
+        "accepted",
+        "suppliedAsOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "advertisedOffer"
+              },
+              {
+                "var": "equivalentOffer"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "accepted"
+                }
+              },
+              {
+                "var": "suppliedAsOffered"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For subsection (2), the defendant proves a qualifying offer under either paragraph (a) route and, if accepted, supply or procurement as offered.",
+      "passage_ids": [
+        "157(4)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_bait_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "rawFailure",
+        "defence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawFailure"
+          },
+          {
+            "not": {
+              "var": "defence"
+            }
+          }
+        ]
+      },
+      "review_note": "The subsection (4) defence is available for the subsection (2) prosecution described there.",
+      "passage_ids": [
+        "157(2)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_benefit_157",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "passage_ids": [
+        "157(3A)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_turnover_157",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "passage_ids": [
+        "157(3A)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_individual_157",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "157(3B)"
+      ]
+    }
+  ]
+}

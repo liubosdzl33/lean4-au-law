@@ -1,0 +1,68 @@
+{
+  "rules": [
+    {
+      "id": "acl_supply_offence_bait_defence",
+      "rule_sha256": "67330ac0644d0ef6fee68f219ed56e94b15b926d60ed8f12c76bacb5619b16b8",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "157",
+      "provision_key": "v3:4e52905a309a88135e5729ce536d67a6f8f30b448f84b3b65c39279dfb58479e",
+      "inputs": [
+        "advertisedOffer",
+        "equivalentOffer",
+        "accepted",
+        "suppliedAsOffered"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "equivalentOffer"
+              },
+              {
+                "var": "suppliedAsOffered"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "advertisedOffer"
+              },
+              {
+                "not": {
+                  "var": "accepted"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "equivalentOffer"
+              },
+              {
+                "not": {
+                  "var": "accepted"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "advertisedOffer"
+              },
+              {
+                "var": "suppliedAsOffered"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 16
+    }
+  ],
+  "lean_sha256": "39dd3b1ea934f62ef1bcc14e351c12f7d4b69351535562b28e63fd5e018a5677",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

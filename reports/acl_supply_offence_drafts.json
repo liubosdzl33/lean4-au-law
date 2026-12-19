@@ -1,0 +1,475 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "157_4": {
+        "task": "Evaluate the defence, including supply if the qualifying offer is accepted. Name bait_defence.",
+        "inputs": [
+          "advertised_offer",
+          "equivalent_offer",
+          "accepted_offer",
+          "supplied_as_offered"
+        ]
+      },
+      "158_5": {
+        "task": "Evaluate the reckless supply offence at acceptance. Name accept_reckless.",
+        "inputs": [
+          "trade_commerce",
+          "accepted_payment",
+          "reckless_timely_supply"
+        ]
+      },
+      "158_7": {
+        "task": "Evaluate the failure to supply all by the applicable time. Name supply_failure.",
+        "inputs": [
+          "trade_commerce",
+          "accepted_payment",
+          "failed_all",
+          "time_missed"
+        ]
+      },
+      "159_2": {
+        "task": "Evaluate the invited business representation screen. Name invited_business.",
+        "inputs": [
+          "trade_commerce",
+          "representation_made",
+          "material_false_or_misleading",
+          "material_business_aspect",
+          "invitation_to_participate",
+          "work_required",
+          "investment_and_work"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "157_4": {
+      "binding": {
+        "section": "157",
+        "focus": "4",
+        "start": 1753,
+        "end": 2607,
+        "sha256": "6510f6f8673330a154b4c2e17e7490e981c2ae63e84ceba8de04ef6b3a657a5e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2445.15,
+            "prompt_sha256": "422fa2a821531c7f350b3ac15cc251d55f4ed4e12c63785da4871472c40c1b6d",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 501,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 132633041,
+            "input_vocabulary": [
+              "advertised_offer",
+              "equivalent_offer",
+              "accepted_offer",
+              "supplied_as_offered"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "bait_defence",
+        "meaning": "true means the defendant has met the conditions for the defence under subsection (4) of section 157",
+        "inputs": [
+          "advertised_offer",
+          "equivalent_offer",
+          "accepted_offer",
+          "supplied_as_offered"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "advertised_offer",
+              "value": true
+            },
+            {
+              "input": "supplied_as_offered",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "equivalent_offer",
+              "value": true
+            },
+            {
+              "input": "accepted_offer",
+              "value": true
+            },
+            {
+              "input": "supplied_as_offered",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "reasonableness is not modeled",
+          "time and quantity are not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "advertised_offer"
+              },
+              {
+                "var": "supplied_as_offered"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "equivalent_offer"
+              },
+              {
+                "var": "accepted_offer"
+              },
+              {
+                "var": "supplied_as_offered"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 409,
+        "sha256": "e3cefdad22879dff1f80146e88adbb7c9384fa34cafa7267cede99b6fb2571b5",
+        "truth_table_rows": 16,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_bait_defence (arg_advertised_offer arg_equivalent_offer arg_accepted_offer arg_supplied_as_offered : Bool) : Bool :=\n  ((arg_advertised_offer && arg_supplied_as_offered) || (arg_equivalent_offer && arg_accepted_offer && arg_supplied_as_offered))\ntheorem candidate_bait_defence_has_true_case : candidate_bait_defence false true true true = true := by decide\ntheorem candidate_bait_defence_has_false_case : candidate_bait_defence false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "158_5": {
+      "binding": {
+        "section": "158",
+        "focus": "5",
+        "start": 701,
+        "end": 1187,
+        "sha256": "ffc445d56f60d8d3aab108b55f8629c6ddbb9f79ee2c8e128be689f3ff450160"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2344.44,
+            "prompt_sha256": "e26e547f25bb5669ba34a99e2f044262703c84848343b6a633852c54454d961d",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 419,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 198,
+            "load_duration_ns": 139859672,
+            "input_vocabulary": [
+              "trade_commerce",
+              "accepted_payment",
+              "reckless_timely_supply"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "accept_reckless",
+        "meaning": "true means the person accepted payment or other consideration in trade or commerce, and was reckless as to whether they could supply the goods or services within the specified or reasonable time.",
+        "inputs": [
+          "trade_commerce",
+          "accepted_payment",
+          "reckless_timely_supply"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_commerce",
+              "value": true
+            },
+            {
+              "input": "accepted_payment",
+              "value": true
+            },
+            {
+              "input": "reckless_timely_supply",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the specific period or reasonableness standard is not modeled",
+          "the person's subjective state of recklessness is not modeled",
+          "the nature of the goods or services is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_commerce"
+          },
+          {
+            "var": "accepted_payment"
+          },
+          {
+            "var": "reckless_timely_supply"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 269,
+        "sha256": "229b242d551b16e27a0a586e36173be1374678ec73163b942445fc9a076e38ba",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_accept_reckless (arg_trade_commerce arg_accepted_payment arg_reckless_timely_supply : Bool) : Bool :=\n  (arg_trade_commerce && arg_accepted_payment && arg_reckless_timely_supply)\ntheorem candidate_accept_reckless_has_true_case : candidate_accept_reckless true true true = true := by decide\ntheorem candidate_accept_reckless_has_false_case : candidate_accept_reckless false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "158_7": {
+      "binding": {
+        "section": "158",
+        "focus": "7",
+        "start": 1238,
+        "end": 1652,
+        "sha256": "45cfcb56cf3b207c7bc271f5e8134da1e03a61b4afad28314cee5b5df557984d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2149.75,
+            "prompt_sha256": "2b3bf62512edb5318fd53c85de7291444b9d27947e2243031c1e7b75d610d319",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 406,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 129507013,
+            "input_vocabulary": [
+              "trade_commerce",
+              "accepted_payment",
+              "failed_all",
+              "time_missed"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "supply_failure",
+        "meaning": "failure to supply all goods or services within the applicable time",
+        "inputs": [
+          "time_missed",
+          "trade_commerce",
+          "accepted_payment",
+          "failed_all"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_commerce",
+              "value": true
+            },
+            {
+              "input": "accepted_payment",
+              "value": true
+            },
+            {
+              "input": "failed_all",
+              "value": true
+            },
+            {
+              "input": "time_missed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5",
+        "limitations": [
+          "reasonableness of time not quantified",
+          "no period specified is not explicitly modeled",
+          "context of 'other consideration' not captured"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_commerce"
+          },
+          {
+            "var": "accepted_payment"
+          },
+          {
+            "var": "failed_all"
+          },
+          {
+            "var": "time_missed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 198,
+        "end": 413,
+        "sha256": "8383a4dd9f05e7bc28d2c96a036cbaec040281c6494b65a4157895b01ab8004a",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_supply_failure (arg_time_missed arg_trade_commerce arg_accepted_payment arg_failed_all : Bool) : Bool :=\n  (arg_trade_commerce && arg_accepted_payment && arg_failed_all && arg_time_missed)\ntheorem candidate_supply_failure_has_true_case : candidate_supply_failure true true true true = true := by decide\ntheorem candidate_supply_failure_has_false_case : candidate_supply_failure false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "159_2": {
+      "binding": {
+        "section": "159",
+        "focus": "2",
+        "start": 494,
+        "end": 1121,
+        "sha256": "b305fd7af5a51367f0f3418c7f6ec41ed52333d141c1edd84b253aaf6194fea8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3486.11,
+            "prompt_sha256": "8e606c00f317d55168760cff9fef1ae24bc70cd79c518bdbcb026629d879a7ae",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 459,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 271,
+            "load_duration_ns": 138749475,
+            "input_vocabulary": [
+              "trade_commerce",
+              "representation_made",
+              "material_false_or_misleading",
+              "material_business_aspect",
+              "invitation_to_participate",
+              "work_required",
+              "investment_and_work"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "invited_business",
+        "meaning": "true means the representation concerns a business activity that invites participation and requires work or investment",
+        "inputs": [
+          "trade_commerce",
+          "representation_made",
+          "material_false_or_misleading",
+          "material_business_aspect",
+          "invitation_to_participate",
+          "work_required",
+          "investment_and_work"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade_commerce",
+              "value": true
+            },
+            {
+              "input": "representation_made",
+              "value": true
+            },
+            {
+              "input": "material_false_or_misleading",
+              "value": true
+            },
+            {
+              "input": "material_business_aspect",
+              "value": true
+            },
+            {
+              "input": "invitation_to_participate",
+              "value": true
+            },
+            {
+              "input": "work_required",
+              "value": true
+            },
+            {
+              "input": "investment_and_work",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the intent or knowledge of the person making the representation",
+          "does not model the nature or extent of the business activity",
+          "does not model the specific material aspect of the business activity"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade_commerce"
+          },
+          {
+            "var": "representation_made"
+          },
+          {
+            "var": "material_false_or_misleading"
+          },
+          {
+            "var": "material_business_aspect"
+          },
+          {
+            "var": "invitation_to_participate"
+          },
+          {
+            "var": "work_required"
+          },
+          {
+            "var": "investment_and_work"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 177,
+        "sha256": "4f7df677c19156280790e7e4c567d309f0023a78e184d5f28d94addffab1218a",
+        "truth_table_rows": 128,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_invited_business (arg_trade_commerce arg_representation_made arg_material_false_or_misleading arg_material_business_aspect arg_invitation_to_participate arg_work_required arg_investment_and_work : Bool) : Bool :=\n  (arg_trade_commerce && arg_representation_made && arg_material_false_or_misleading && arg_material_business_aspect && arg_invitation_to_participate && arg_work_required && arg_investment_and_work)\ntheorem candidate_invited_business_has_true_case : candidate_invited_business true true true true true true true = true := by decide\ntheorem candidate_invited_business_has_false_case : candidate_invited_business false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

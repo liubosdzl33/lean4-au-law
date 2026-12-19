@@ -55939,6 +55939,304 @@
       },
       "expect": "disjoint",
       "interpretation": "The corporate benefit and turnover routes have opposite determinability conditions."
+    },
+    {
+      "id": "acl-supply-bait-defence",
+      "variables": [
+        "raw",
+        "advertised",
+        "equivalent",
+        "accepted",
+        "supplied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_supply_offence_bait_applies",
+          "inputs": {
+            "rawFailure": {
+              "var": "raw"
+            },
+            "defence": {
+              "rule": {
+                "id": "acl_supply_offence_bait_defence",
+                "inputs": {
+                  "advertisedOffer": {
+                    "var": "advertised"
+                  },
+                  "equivalentOffer": {
+                    "var": "equivalent"
+                  },
+                  "accepted": {
+                    "var": "accepted"
+                  },
+                  "suppliedAsOffered": {
+                    "var": "supplied"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_supply_offence_bait_defence",
+          "inputs": {
+            "advertisedOffer": {
+              "var": "advertised"
+            },
+            "equivalentOffer": {
+              "var": "equivalent"
+            },
+            "accepted": {
+              "var": "accepted"
+            },
+            "suppliedAsOffered": {
+              "var": "supplied"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A proved subsection 157(4) defence excludes the subsection (2) route."
+    },
+    {
+      "id": "acl-supply-bait-grounds",
+      "variables": [
+        "trade",
+        "advertised",
+        "grounds",
+        "failure",
+        "defence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_supply_offence_bait_grounds",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "advertisedAtPrice": {
+              "var": "advertised"
+            },
+            "reasonableGrounds": {
+              "var": "grounds"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_supply_offence_bait_applies",
+          "inputs": {
+            "rawFailure": {
+              "var": "failure"
+            },
+            "defence": {
+              "var": "defence"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The defence to subsection (2) does not exclude the separate reasonable-grounds route."
+    },
+    {
+      "id": "acl-supply-bait-acceptance",
+      "variables": [
+        "advertised",
+        "equivalent",
+        "accepted",
+        "supplied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_supply_offence_bait_defence",
+          "inputs": {
+            "advertisedOffer": {
+              "var": "advertised"
+            },
+            "equivalentOffer": {
+              "var": "equivalent"
+            },
+            "accepted": {
+              "var": "accepted"
+            },
+            "suppliedAsOffered": {
+              "var": "supplied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "accepted"
+          },
+          {
+            "not": {
+              "var": "supplied"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An accepted qualifying offer requires supply or procurement as offered for this defence."
+    },
+    {
+      "id": "acl-supply-payment-replacement",
+      "variables": [
+        "raw",
+        "external",
+        "offered",
+        "agreed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_supply_offence_failure_applies",
+          "inputs": {
+            "rawFailure": {
+              "var": "raw"
+            },
+            "externalException": {
+              "var": "external"
+            },
+            "replacementException": {
+              "rule": {
+                "id": "acl_supply_offence_replacement_exception",
+                "inputs": {
+                  "differentReplacementOffered": {
+                    "var": "offered"
+                  },
+                  "customerAgreed": {
+                    "var": "agreed"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_supply_offence_replacement_exception",
+          "inputs": {
+            "differentReplacementOffered": {
+              "var": "offered"
+            },
+            "customerAgreed": {
+              "var": "agreed"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An agreed different replacement excludes the subsection 158(7) route."
+    },
+    {
+      "id": "acl-supply-payment-time",
+      "variables": [
+        "specified",
+        "specifiedMissed",
+        "reasonableMissed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_supply_offence_time_missed",
+          "inputs": {
+            "specifiedAtAcceptance": {
+              "var": "specified"
+            },
+            "missedSpecified": {
+              "var": "specifiedMissed"
+            },
+            "missedReasonable": {
+              "var": "reasonableMissed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "specified"
+            }
+          },
+          {
+            "not": {
+              "var": "reasonableMissed"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Where no time was specified at acceptance, the reasonable-time finding controls."
+    },
+    {
+      "id": "acl-supply-business-routes",
+      "variables": [
+        "trade",
+        "representation",
+        "misleading",
+        "aspect",
+        "residence",
+        "invitation",
+        "work",
+        "investment"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_supply_offence_residence_business",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "representation": {
+              "var": "representation"
+            },
+            "materiallyMisleading": {
+              "var": "misleading"
+            },
+            "materialBusinessAspect": {
+              "var": "aspect"
+            },
+            "residenceBusiness": {
+              "var": "residence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_supply_offence_invited_business",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "representation": {
+              "var": "representation"
+            },
+            "materiallyMisleading": {
+              "var": "misleading"
+            },
+            "materialBusinessAspect": {
+              "var": "aspect"
+            },
+            "invitation": {
+              "var": "invitation"
+            },
+            "workRequired": {
+              "var": "work"
+            },
+            "investmentAndWork": {
+              "var": "investment"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The supplied residence and invitation findings can both hold for a business representation."
     }
   ]
 }

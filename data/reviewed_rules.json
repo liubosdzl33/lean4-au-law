@@ -230191,6 +230191,705 @@
       "excerpt_sha256": "5cc328c341924819a4359ece354d8031ad8db0967c4c1cb2d589ad9024c8bad6",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 156 Misleading conduct as to the nature etc. of services / subsection (4)"
+    },
+    {
+      "id": "acl_supply_offence_bait_grounds",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Advertising for supply at a specified price in trade or commerce with reasonable grounds for believing supply cannot be offered at that price for a reasonable period and quantity.",
+      "boolean_inputs": [
+        "trade",
+        "advertisedAtPrice",
+        "reasonableGrounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "advertisedAtPrice"
+          },
+          {
+            "var": "reasonableGrounds"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "157",
+      "provision_key": "v3:4e52905a309a88135e5729ce536d67a6f8f30b448f84b3b65c39279dfb58479e",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (1)"
+    },
+    {
+      "id": "acl_supply_offence_bait_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The advertiser fails to offer at the advertised price for a reasonable period and quantity, having regard to the market and advertisement.",
+      "boolean_inputs": [
+        "trade",
+        "advertisedAtPrice",
+        "failedReasonableOffer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "advertisedAtPrice"
+          },
+          {
+            "var": "failedReasonableOffer"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "157",
+      "provision_key": "v3:4e52905a309a88135e5729ce536d67a6f8f30b448f84b3b65c39279dfb58479e",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (2)"
+    },
+    {
+      "id": "acl_supply_offence_bait_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsection (2), the defendant proves a qualifying offer under either paragraph (a) route and, if accepted, supply or procurement as offered.",
+      "boolean_inputs": [
+        "advertisedOffer",
+        "equivalentOffer",
+        "accepted",
+        "suppliedAsOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "advertisedOffer"
+              },
+              {
+                "var": "equivalentOffer"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "accepted"
+                }
+              },
+              {
+                "var": "suppliedAsOffered"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "157",
+      "provision_key": "v3:4e52905a309a88135e5729ce536d67a6f8f30b448f84b3b65c39279dfb58479e",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (4)"
+    },
+    {
+      "id": "acl_supply_offence_bait_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subsection (4) defence is available for the subsection (2) prosecution described there.",
+      "boolean_inputs": [
+        "rawFailure",
+        "defence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawFailure"
+          },
+          {
+            "not": {
+              "var": "defence"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "157",
+      "provision_key": "v3:4e52905a309a88135e5729ce536d67a6f8f30b448f84b3b65c39279dfb58479e",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (2)"
+    },
+    {
+      "id": "acl_supply_offence_benefit_157",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "157",
+      "provision_key": "v3:4e52905a309a88135e5729ce536d67a6f8f30b448f84b3b65c39279dfb58479e",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (3A)"
+    },
+    {
+      "id": "acl_supply_offence_turnover_157",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "157",
+      "provision_key": "v3:4e52905a309a88135e5729ce536d67a6f8f30b448f84b3b65c39279dfb58479e",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (3A)"
+    },
+    {
+      "id": "acl_supply_offence_individual_157",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "157",
+      "provision_key": "v3:4e52905a309a88135e5729ce536d67a6f8f30b448f84b3b65c39279dfb58479e",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b148186f1d0ed7e0319316368d375272d79e32952cd5eb30ff8898c34b3c91c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 157 Bait advertising / subsection (3B)"
+    },
+    {
+      "id": "acl_supply_offence_accept_no_supply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At acceptance of payment or other consideration for goods or services in trade or commerce, the person intends not to supply.",
+      "boolean_inputs": [
+        "trade",
+        "accepted",
+        "intendsNoSupply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "accepted"
+          },
+          {
+            "var": "intendsNoSupply"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (1)"
+    },
+    {
+      "id": "acl_supply_offence_accept_different",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At acceptance the person intends to supply materially different goods or services.",
+      "boolean_inputs": [
+        "trade",
+        "accepted",
+        "intendsMaterialDifference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "accepted"
+          },
+          {
+            "var": "intendsMaterialDifference"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (3)"
+    },
+    {
+      "id": "acl_supply_offence_accept_reckless",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At acceptance the person is reckless as to ability to supply within the specified period or, if none specified by or on behalf of the person by acceptance, a reasonable time.",
+      "boolean_inputs": [
+        "trade",
+        "accepted",
+        "recklessAsToTimelySupply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "accepted"
+          },
+          {
+            "var": "recklessAsToTimelySupply"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (5)"
+    },
+    {
+      "id": "acl_supply_offence_time_missed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use the period specified by or on behalf of the person at or before acceptance, or a reasonable time if none was specified then.",
+      "boolean_inputs": [
+        "specifiedAtAcceptance",
+        "missedSpecified",
+        "missedReasonable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "specifiedAtAcceptance"
+              },
+              {
+                "var": "missedSpecified"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "specifiedAtAcceptance"
+                }
+              },
+              {
+                "var": "missedReasonable"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (7)"
+    },
+    {
+      "id": "acl_supply_offence_supply_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person accepts consideration in trade or commerce and fails to supply all goods or services by the applicable time.",
+      "boolean_inputs": [
+        "trade",
+        "accepted",
+        "failedAll",
+        "timeMissed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "accepted"
+          },
+          {
+            "var": "failedAll"
+          },
+          {
+            "var": "timeMissed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (7)"
+    },
+    {
+      "id": "acl_supply_offence_external_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The failure is due to another person or other cause beyond control, and reasonable precautions and due diligence were exercised to avoid it.",
+      "boolean_inputs": [
+        "externalCause",
+        "reasonablePrecautions",
+        "dueDiligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "externalCause"
+          },
+          {
+            "var": "reasonablePrecautions"
+          },
+          {
+            "var": "dueDiligence"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (8)"
+    },
+    {
+      "id": "acl_supply_offence_replacement_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The customer agrees to receive different goods or services offered as a replacement.",
+      "boolean_inputs": [
+        "differentReplacementOffered",
+        "customerAgreed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "differentReplacementOffered"
+          },
+          {
+            "var": "customerAgreed"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (9)"
+    },
+    {
+      "id": "acl_supply_offence_failure_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subsection (8) and (9) exclusions apply to the subsection (7) failure route.",
+      "boolean_inputs": [
+        "rawFailure",
+        "externalException",
+        "replacementException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawFailure"
+          },
+          {
+            "not": {
+              "var": "externalException"
+            }
+          },
+          {
+            "not": {
+              "var": "replacementException"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (7)"
+    },
+    {
+      "id": "acl_supply_offence_benefit_158",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (10A)"
+    },
+    {
+      "id": "acl_supply_offence_turnover_158",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (10A)"
+    },
+    {
+      "id": "acl_supply_offence_individual_158",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "158",
+      "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 158 Wrongly accepting payment / subsection (10B)"
+    },
+    {
+      "id": "acl_supply_offence_residence_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A material false or misleading representation concerns profitability, risk or another material aspect of an activity represented as capable of being carried on to a considerable extent at or from a residence.",
+      "boolean_inputs": [
+        "trade",
+        "representation",
+        "materiallyMisleading",
+        "materialBusinessAspect",
+        "residenceBusiness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "representation"
+          },
+          {
+            "var": "materiallyMisleading"
+          },
+          {
+            "var": "materialBusinessAspect"
+          },
+          {
+            "var": "residenceBusiness"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "159",
+      "provision_key": "v3:2ccc82dfd81ca4677041a0bad05e8c92dbd6072ef416c396290ff42af8f5c16e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (1)"
+    },
+    {
+      "id": "acl_supply_offence_invited_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A material false or misleading representation concerns a material aspect of a business activity inviting others to participate and requiring their work or their investment and associated work.",
+      "boolean_inputs": [
+        "trade",
+        "representation",
+        "materiallyMisleading",
+        "materialBusinessAspect",
+        "invitation",
+        "workRequired",
+        "investmentAndWork"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "representation"
+          },
+          {
+            "var": "materiallyMisleading"
+          },
+          {
+            "var": "materialBusinessAspect"
+          },
+          {
+            "var": "invitation"
+          },
+          {
+            "or": [
+              {
+                "var": "workRequired"
+              },
+              {
+                "var": "investmentAndWork"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "159",
+      "provision_key": "v3:2ccc82dfd81ca4677041a0bad05e8c92dbd6072ef416c396290ff42af8f5c16e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (2)"
+    },
+    {
+      "id": "acl_supply_offence_benefit_159",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "159",
+      "provision_key": "v3:2ccc82dfd81ca4677041a0bad05e8c92dbd6072ef416c396290ff42af8f5c16e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (4)"
+    },
+    {
+      "id": "acl_supply_offence_turnover_159",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "159",
+      "provision_key": "v3:2ccc82dfd81ca4677041a0bad05e8c92dbd6072ef416c396290ff42af8f5c16e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (4)"
+    },
+    {
+      "id": "acl_supply_offence_individual_159",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "159",
+      "provision_key": "v3:2ccc82dfd81ca4677041a0bad05e8c92dbd6072ef416c396290ff42af8f5c16e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ece5453ea78f769f15b9ecf458e17aaa321733040b77ee93aeec984bb1e6eea8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 159 Misleading representations about certain business activities / subsection (5)"
     }
   ]
 }

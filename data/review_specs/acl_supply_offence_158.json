@@ -1,0 +1,382 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "158",
+  "provision_key": "v3:878feb83b01b9f97056629b8244c3381b5ce7ea31b7188f757490c535cf78460",
+  "provision_sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "158": {
+      "start": 0,
+      "end": 3354,
+      "sha256": "8f0dd0b15ec282f7fddb9cf9bc9e122100b0c116d5ab81024903669a90ce5f7d"
+    },
+    "158(1)": {
+      "start": 30,
+      "end": 260,
+      "sha256": "5b9747b4822b44655b1e9aeaeb7ca9d4922f3d281311b55523c043714c0ac419"
+    },
+    "158(2)": {
+      "start": 261,
+      "end": 311,
+      "sha256": "4949b3508792ae29bf944b2e0395dd28c62e2d6e697b3210ffbf42211738d2fd"
+    },
+    "158(3)": {
+      "start": 312,
+      "end": 649,
+      "sha256": "2f49a950df878df3c4ec4f0fdc6ea68aded3571d7dd8303981bc6d42964645fd"
+    },
+    "158(4)": {
+      "start": 650,
+      "end": 700,
+      "sha256": "7364c147f0d5e0cb9f0d82a4cdfb8037ad37bec1f422853ae5d31cf331129a32"
+    },
+    "158(5)": {
+      "start": 701,
+      "end": 1186,
+      "sha256": "0130e775a278c333ae0e4b009042f5efc53dc3746c0ba24dfb37c7160a180456"
+    },
+    "158(6)": {
+      "start": 1187,
+      "end": 1237,
+      "sha256": "67f043c64e6e2e1cc7225a7738059947d0e1d799b28a422e0bfab7128b9817ee"
+    },
+    "158(7)": {
+      "start": 1238,
+      "end": 1651,
+      "sha256": "e48730d5d5bdf64cde9a028413667c1f93cdef021799475ea66a110ced700a65"
+    },
+    "158(8)": {
+      "start": 1652,
+      "end": 1997,
+      "sha256": "0dace87b32bb2fb965cf01ba5ef78b23616342e4ff050cf46a855841216e961d"
+    },
+    "158(9)": {
+      "start": 1998,
+      "end": 2258,
+      "sha256": "57544350b22432834d14d701b4f2873b1bf688ad87d76b7ba25ebd31a8698157"
+    },
+    "158(10)": {
+      "start": 2259,
+      "end": 2321,
+      "sha256": "fbd77e9a1d4dd4c691feb8f36d877709a77b042eebf63062cd554daab7462d2c"
+    },
+    "158(10A)": {
+      "start": 2322,
+      "end": 2944,
+      "sha256": "1be7dce975425b33eb0414b32d48d123dacb7c4bcaba643b689ec6825a99d267"
+    },
+    "158(10B)": {
+      "start": 2945,
+      "end": 3124,
+      "sha256": "bc3a655c0913e79c49dfa59273d9882124dd3390d9844e9518a46de6de3ce436"
+    },
+    "158(11)": {
+      "start": 3125,
+      "end": 3354,
+      "sha256": "9024c452182d0accf4d55032d08ecd26d94f447e7549892651042299a465970d"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_supply_offence_accept_no_supply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "accepted",
+        "intendsNoSupply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "accepted"
+          },
+          {
+            "var": "intendsNoSupply"
+          }
+        ]
+      },
+      "review_note": "At acceptance of payment or other consideration for goods or services in trade or commerce, the person intends not to supply.",
+      "passage_ids": [
+        "158(1)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_accept_different",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "trade",
+        "accepted",
+        "intendsMaterialDifference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "accepted"
+          },
+          {
+            "var": "intendsMaterialDifference"
+          }
+        ]
+      },
+      "review_note": "At acceptance the person intends to supply materially different goods or services.",
+      "passage_ids": [
+        "158(3)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_accept_reckless",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "trade",
+        "accepted",
+        "recklessAsToTimelySupply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "accepted"
+          },
+          {
+            "var": "recklessAsToTimelySupply"
+          }
+        ]
+      },
+      "review_note": "At acceptance the person is reckless as to ability to supply within the specified period or, if none specified by or on behalf of the person by acceptance, a reasonable time.",
+      "passage_ids": [
+        "158(5)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_time_missed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "specifiedAtAcceptance",
+        "missedSpecified",
+        "missedReasonable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "specifiedAtAcceptance"
+              },
+              {
+                "var": "missedSpecified"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "specifiedAtAcceptance"
+                }
+              },
+              {
+                "var": "missedReasonable"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Use the period specified by or on behalf of the person at or before acceptance, or a reasonable time if none was specified then.",
+      "passage_ids": [
+        "158(7)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_supply_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "trade",
+        "accepted",
+        "failedAll",
+        "timeMissed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "accepted"
+          },
+          {
+            "var": "failedAll"
+          },
+          {
+            "var": "timeMissed"
+          }
+        ]
+      },
+      "review_note": "The person accepts consideration in trade or commerce and fails to supply all goods or services by the applicable time.",
+      "passage_ids": [
+        "158(7)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_external_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "externalCause",
+        "reasonablePrecautions",
+        "dueDiligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "externalCause"
+          },
+          {
+            "var": "reasonablePrecautions"
+          },
+          {
+            "var": "dueDiligence"
+          }
+        ]
+      },
+      "review_note": "The failure is due to another person or other cause beyond control, and reasonable precautions and due diligence were exercised to avoid it.",
+      "passage_ids": [
+        "158(8)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_replacement_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "differentReplacementOffered",
+        "customerAgreed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "differentReplacementOffered"
+          },
+          {
+            "var": "customerAgreed"
+          }
+        ]
+      },
+      "review_note": "The customer agrees to receive different goods or services offered as a replacement.",
+      "passage_ids": [
+        "158(9)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_failure_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "rawFailure",
+        "externalException",
+        "replacementException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawFailure"
+          },
+          {
+            "not": {
+              "var": "externalException"
+            }
+          },
+          {
+            "not": {
+              "var": "replacementException"
+            }
+          }
+        ]
+      },
+      "review_note": "The subsection (8) and (9) exclusions apply to the subsection (7) failure route.",
+      "passage_ids": [
+        "158(7)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_benefit_158",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "The corporate maximum uses the greater of $100 million and three times attributable benefit when determinable.",
+      "passage_ids": [
+        "158(10A)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_turnover_158",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "If benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "passage_ids": [
+        "158(10A)"
+      ]
+    },
+    {
+      "id": "acl_supply_offence_individual_158",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10B",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "158(10B)"
+      ]
+    }
+  ]
+}

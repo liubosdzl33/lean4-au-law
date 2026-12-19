@@ -6,7 +6,7 @@
     "acl_offences_153.json": "889f654dbe899e1e1c753196b929d7daa400873bd8ea7c7d20829f4bd81daeb1"
   },
   "model_sha256": "1df1c7ad947d30b42d0db4b4161046a1f6cdcb92a46b1b8247a9a46860da65f5",
-  "generated_sha256": "4e1768ce21afc28e312c057b5cddf223f724992e37cc8f28dc3ed587963d19f1",
+  "generated_sha256": "8b48b80692d5aee41b8963baf78b029120dc4dd21d1bcfb69378021dfb7abd9c",
   "cases": {
     "goods_quality_history": 16,
     "services_quality": 16,

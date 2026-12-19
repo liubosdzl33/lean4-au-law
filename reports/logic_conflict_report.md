@@ -34,6 +34,10 @@ selected Schedule 3 clauses 25–30. Different offices permit different written
 directions. The model retains the original date when an amended provision
 governs effect from commencement. The checks use supplied findings about
 scope and timing and establish no statutory contradiction.
+The [amendment application checks](fair_work_amendment_application_checks.json)
+distinguish event types and timing for further Schedule 3 clauses. The model
+also records the prior-election exception, regulation savings and complaint
+route. The exact commencement instant remains unresolved for clauses 6 and 18.
 
 ## FOI secrecy and requester access
 

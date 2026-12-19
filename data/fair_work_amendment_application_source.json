@@ -1,0 +1,62 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+  "schedule": "3",
+  "candidate_sha256": "01c6613963db3d9ad34d12d53091b4efd70830e6cd099095cbdf1537bcfc0c87",
+  "model_path": "LeanAuLaw/Commonwealth/FairWorkAmendmentApplication.lean",
+  "clauses": {
+    "5": {
+      "text_sha256": "12623b62a80b0c464ce57b2ea376870e5921f65c5287369467183a5b285b0e30"
+    },
+    "6": {
+      "text_sha256": "261c205567426e1944f961148caef9182a1b5f7629f4ecb0d5a1e4e20c14112b"
+    },
+    "7": {
+      "text_sha256": "de624feda47a88dbb32a1db8589aad5b90585a71b588ef1694b4fea2d3c92b5e"
+    },
+    "8": {
+      "text_sha256": "882918605830fdc5d39ab9b6f86575fcd5df2f221cbe7dcc4601ab6b084f5277"
+    },
+    "11": {
+      "text_sha256": "6c338da74761fdf6048da08c37fcd7765a6e4d88a159ebfa5e4c372d23d02f65"
+    },
+    "12": {
+      "text_sha256": "71883fed29fb5c5b6cde7bde34275460b3ea236dc30de5bf35263c11edc15542"
+    },
+    "13": {
+      "text_sha256": "85481c9af8b9c83298c0f93ed67d348d39baa9c58980438af3beba2d0972df4d"
+    },
+    "15": {
+      "text_sha256": "81526d8c7c2c74642884cc2535f79c40226f44fcc7d0fac4f7d1fafaa011ea14"
+    },
+    "16": {
+      "text_sha256": "219dcdca76fb8bce3dde70c2eb0270806df55d0f809fc36ca98c2e0bce282f73"
+    },
+    "18": {
+      "text_sha256": "862be32b2c9be513f97f94143ebb5fbac4798516aea8c21bdea0902177b3ad5e"
+    },
+    "19": {
+      "text_sha256": "90cf0530a943db274f30460ffae6c0ed89d6c5b2e12da747d1cb0ab1f024d561"
+    },
+    "20": {
+      "text_sha256": "b8707206c1d90970cc3f5b83159b9e6b993707cd74b0275886ad75adf0111539"
+    },
+    "21": {
+      "text_sha256": "71bb6055232cd7101759498418f72740110cc47067c852210583e6d1e04635af"
+    },
+    "22": {
+      "text_sha256": "2d69fc5bbde7c1960f65ab11e31e2790f09204755711139e0d7d7e9ec26e1176"
+    },
+    "23": {
+      "text_sha256": "a4832d7b7d6134f79df38ab0bf139dff18fb5efd7df7c51bd4148338a03c0a6e"
+    },
+    "31": {
+      "text_sha256": "562af07462834e1d5b1ffa0d68932245f56423425b93a6d76652c7c4abf7903d"
+    },
+    "32": {
+      "text_sha256": "28f82db3e72458d386d6f7434aa6ae7f7ccbe028101e720489d82b4142a55312"
+    }
+  }
+}

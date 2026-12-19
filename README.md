@@ -1,5 +1,7 @@
 # Lean4 AU Law
 
+[![CI](https://github.com/liubosdzl33/lean4-au-law/actions/workflows/ci.yml/badge.svg)](https://github.com/liubosdzl33/lean4-au-law/actions/workflows/ci.yml)
+
 A source-linked research project for translating Australian legislation into
 [Lean 4](https://lean-lang.org/), a programming language and proof assistant.
 
@@ -33,7 +35,7 @@ explains local development and deployment.
 | Check current progress and timing | [Dated progress report](reports/PROJECT_PROGRESS_20261220.md) |
 | Read the conflict findings | [Logic conflict report](reports/logic_conflict_report.md) and [checks](docs/CONFLICT_CHECKS.md) |
 | Explore tax objections | [Tax objection guide](docs/TAX_OBJECTIONS.md) and [Lean model](LeanAuLaw/Commonwealth/TaxObjections.lean) |
-| Run or extend the project | [Quick start](#quick-start) and [contributing guide](CONTRIBUTING.md) |
+| Run or extend the project | [Quick start](#quick-start) and [contributing guide](CONTRIBUTING.md) and [CI guide](docs/CI.md) |
 | Understand the AI experiments | [Ten-document benchmark](docs/BENCHMARK.md), [local queue](docs/CONTINUOUS_QUEUE.md), [Lean draft exports](docs/SEGMENT_LEAN_EXPORT.md) and [local semantic review](docs/LOCAL_SEMANTIC_REVIEW.md) |
 | Explore typed statutory readings | [Norm readings and verification limits](docs/NORM_READINGS.md) |
 | Check draft coverage | [Bundle inventory comparison](reports/bundle_inventory_coverage.json) and [export guide](docs/SEGMENT_LEAN_EXPORT.md) |

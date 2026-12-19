@@ -80,3 +80,7 @@ not certify the legal interpretation.
 Keep raw source files and local model weights outside Git. Check source
 licences and attribution before including derived material. For code reuse,
 check the repository's applicable licensing terms before redistribution.
+
+## Continuous integration
+
+See the [CI guide](docs/CI.md) for the checks on each commit and how to run them locally.

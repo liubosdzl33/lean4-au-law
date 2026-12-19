@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean build and axioms
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Audit theorem dependencies
+        run: python3 tools/audit_lean_axioms.py
+
+  python:
+    name: Python and index integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Run Python tests
+        run: python3 -m unittest discover -s tests
+      - name: Check generated indexes and discovery reports
+        run: |
+          python3 tools/build_law_index.py --check
+          python3 -m tools.build_national_index_coverage --check
+          python3 -m tools.build_federal_discovery_queue --check
+      - name: Check saved benchmark evidence
+        run: |
+          python3 -m tools.review_benchmark_fidelity --check
+          python3 -m tools.summarize_luna_benchmark --check
+          python3 -m tools.summarize_strata_benchmark --check
+
+  portal:
+    name: Portal build and browser smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Check template provenance
+        run: python3 site/scripts/check-template.py
+      - name: Install portal dependencies
+        working-directory: site
+        run: npm ci
+      - name: Build portal
+        working-directory: site
+        run: npm run build
+      - name: Install Chromium
+        working-directory: site
+        run: npx playwright install --with-deps chromium
+      - name: Test portal at project subpath
+        working-directory: site
+        run: npm run test:portal

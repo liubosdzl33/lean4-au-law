@@ -13,6 +13,11 @@ on:
 permissions:
   contents: read
 
+# Keep the full regression on the latest revision of each branch or PR.
+concurrency:
+  group: full-regression-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest

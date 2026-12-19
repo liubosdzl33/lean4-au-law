@@ -1,0 +1,1257 @@
+{
+  "sources": [
+    {
+      "key": "a-new-tax-system-family-assistance-act-1999",
+      "version": "C2026C00559",
+      "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Family tax benefit rate calculator",
+          "paragraphs": 1196,
+          "sha256": "a65c7ea201706242b6fbfc8bbc6948e8b0859211d21f0e6dd5a4a658731afa3f",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Amounts of child care subsidy and additional child care subsidy",
+          "paragraphs": 336,
+          "sha256": "576e55bc4cfb522522766d9c834edaf997fd56b0337e1b47025eb0983ca1076f",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Adjusted taxable income",
+          "paragraphs": 105,
+          "sha256": "7aab1a29278d8d5e886ae4aa1aece7880ed6e31136536322825f2f86f48f33fc",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "4",
+          "heading": "Schedule 4 — Indexation and adjustment of amounts",
+          "paragraphs": 307,
+          "sha256": "f2efc8d172ce3e5688ddb57af2ec5a162e9771112d3378ba41249f574c673ecb",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "a-new-tax-system-family-assistance-administration-act-1999",
+      "version": "C2026C00541",
+      "source_sha256": "a17d2ed8e3eb15c678baf926ec858f39fb938b290d7a46acb64837688a4d521c",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "acts-interpretation-act-1901",
+      "version": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "administrative-decisions-judicial-review-act-1977",
+      "version": "C2026C00448",
+      "source_sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Classes of decisions that are not decisions to which this Act applies",
+          "paragraphs": 112,
+          "sha256": "ea340a618d817e2ada3640ebedfda6f59e914ec8a2ec5a50a0b8da4b688e7bc2",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Classes of decisions that are not decisions to which section 13 applies",
+          "paragraphs": 72,
+          "sha256": "ca086baa104f8c89d2de917e921f805c936db5f8874376959fde51a6b953edd9",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — State, ACT and NT Acts, and parts of such Acts, that are enactments for the purposes of this Act",
+          "paragraphs": 23,
+          "sha256": "f1ca3623bc624d66baa4101fb879df1b7baa6514500c816fa24f3e936c52567c",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "administrative-review-tribunal-act-2024",
+      "version": "C2026C00529",
+      "source_sha256": "9281fb88a7559ea1190ae5e506b5541d0035d64d901cf90635c7c7d08f5ec4c4",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "aged-care-act-2024",
+      "version": "C2026C00490",
+      "source_sha256": "1a3b1177b780a4e75c3602c5672a0fec780fcdc1633e4159d631f070225b4ad4",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "australian-citizenship-act-2007",
+      "version": "C2026C00236",
+      "source_sha256": "3898b168c9362a51b8327a3d518de44fd1ab29979959a098af19263eb298f228",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Pledge of commitment as a citizen of the Commonwealth of Australia",
+          "paragraphs": 13,
+          "sha256": "96271090a28b829ece0500bf2cb76281f8b28ed011bd7e91eaf9432d4d4e705d",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "australian-securities-and-investments-commission-act-2001",
+      "version": "C2026C00504",
+      "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "banking-act-1959",
+      "version": "C2026C00104",
+      "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — State and Territory laws relating to ADI mergers",
+          "paragraphs": 17,
+          "sha256": "f29b64c03f4613a817f3432a389d30dcdff719f1fa437cd25090779ab865ceac",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Civil penalties",
+          "paragraphs": 46,
+          "sha256": "c66ffbb07c75f9b7b0a40871dd93503a615044dec085b6169b01cd51c5b25d63",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "bankruptcy-act-1966",
+      "version": "C2026C00215",
+      "source_sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Acts repealed",
+          "paragraphs": 14,
+          "sha256": "e8fbf37da2cdb9b240a9c167e90f43fa0d0b3d42f306e9c365e719e35a21e0d3",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Insolvency Practice Schedule (Bankruptcy)",
+          "paragraphs": 1630,
+          "sha256": "3ae98927a812c47edfab9d80920ea6ea5809189e0c362c7886c5010c0655aa41",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "biosecurity-act-2015",
+      "version": "C2026C00403",
+      "source_sha256": "0ee036a04e471d50f327e0e61f9b645ae79089234a88edec17ca72310db35f0d",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "commonwealth-electoral-act-1918",
+      "version": "C2026C00260",
+      "source_sha256": "df9b4584944f3f8a5ed6e98af77fe9252256b84209c15a5495aa3eb0568c8cfb",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Forms",
+          "paragraphs": 266,
+          "sha256": "b369a7a3c57d4e6a6063a5814739481591f5c1ddb7c4c47ded2db59be415ef00",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Grounds of application for postal or pre ‑ poll vote",
+          "paragraphs": 26,
+          "sha256": "58efedf3f19f4e66b129a76584885a22eec9ed40e17291368677401737bdcf68",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Rules for the conduct of a preliminary scrutiny of declaration votes",
+          "paragraphs": 91,
+          "sha256": "bd76124a3bf45c37c0321a157765c06b3d6644661489d27b37baf04ba8e24a5c",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "commonwealth-of-australia-constitution-act",
+      "version": "C2013Q00005",
+      "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "competition-and-consumer-regulations-2010",
+      "version": "F2026C01330",
+      "source_sha256": "25851a0bf798ee973726dd50a407580a41300f6e0eb6612433425c2ec5171b8d",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Forms—General",
+          "paragraphs": 254,
+          "sha256": "964949db5ca2a5bb17a62d8de0ab868fd8f7119319829f3fb7d25a893704dc3e",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "1A",
+          "heading": "Schedule 1A — Matters for which no fee is payable",
+          "paragraphs": 17,
+          "sha256": "af04a8fd5cb5ef9bfcccf011d76da550822cee36e3d3f625a478f20c8f9e4e45",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "1B",
+          "heading": "Schedule 1B — Fees payable to Commission for applications and notices",
+          "paragraphs": 35,
+          "sha256": "5d98c140ab0617028f0bb9d2c85cd78e05a074255ea6b05aeda855de3f998405",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Fees—registration of conference agreements",
+          "paragraphs": 19,
+          "sha256": "1c7caab16b1266a0535641821238337385f9b7e32f9dd43b9502f228935fdc2d",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Forms—registration of conference agreements",
+          "paragraphs": 64,
+          "sha256": "b28dc21cb15613f0208eb6d81f38cadc5dba7ecc6463d85dc7eff4b2aaf6e684",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "competition-consumer-act-2010",
+      "version": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — The Schedule version of Part IV",
+          "paragraphs": 757,
+          "sha256": "f57d33aab12a90870658a2291118ccf5a6d6c2ee74bf626db15ac6c26dbb724f",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — The Australian Consumer Law",
+          "paragraphs": 4574,
+          "sha256": "2d9d84c80b36088198344f92309187600d6625c13f0ce95ce962188eb30e41c2",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "copyright-act-1968",
+      "version": "C2026C00138",
+      "source_sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "corporations-act-2001",
+      "version": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Insolvency Practice Schedule (Corporations)",
+          "paragraphs": 2031,
+          "sha256": "24c9bebbad34c040b91c66284ba247ce9ff419a96ec94415b472dd3aa3447eb7",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Penalties",
+          "paragraphs": 1810,
+          "sha256": "d39d94d8560606f4c1af6d3498750ee8482207d680b3ad151fd278dca0d3f0d1",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "4",
+          "heading": "Schedule 4 — Transfer of financial institutions and friendly societies",
+          "paragraphs": 407,
+          "sha256": "7711446d07ed8b9a74fa62ea6dfd8d507e3968b29b942958013bb7ed69c3a54c",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "corporations-act-2001",
+      "version": "C2026C00553",
+      "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Insolvency Practice Schedule (Corporations)",
+          "paragraphs": 2031,
+          "sha256": "24c9bebbad34c040b91c66284ba247ce9ff419a96ec94415b472dd3aa3447eb7",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Penalties",
+          "paragraphs": 1824,
+          "sha256": "de714d8c09608c7d7b9ff82bc80ffd276f2e6910870cc147d37bb16cb3f00df1",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "4",
+          "heading": "Schedule 4 — Transfer of financial institutions and friendly societies",
+          "paragraphs": 407,
+          "sha256": "7711446d07ed8b9a74fa62ea6dfd8d507e3968b29b942958013bb7ed69c3a54c",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "version": "F2026C00854",
+      "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — List of forms in Schedule 2",
+          "paragraphs": 208,
+          "sha256": "99b608bd24459bb8bc8452c5091e722e69093b0687d40618879d1777fbbac82a",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Forms",
+          "paragraphs": 864,
+          "sha256": "e42d25a3d074c83e32c6078566ae6b0c442a8d1436c3f291071f7489fab3b039",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2A",
+          "heading": "Schedule 2A — Forms of transfer of Division 3 securities",
+          "paragraphs": 288,
+          "sha256": "414c3ba6282412e8b47d6d2d2f0c8bc8ba6bfa375b73656150363b12fcca0357",
+          "heading_occurrences": 1,
+          "end_boundary": "document_boundary_unresolved"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Specified offices",
+          "paragraphs": 159,
+          "sha256": "ddd3bef1f2ce163df00be6f38f54ab7229bb84c91d5778defc4b41540359b590",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "4",
+          "heading": "Schedule 4 — Prescribed amounts",
+          "paragraphs": 84,
+          "sha256": "c25efabe914f997f19f9fd853f07a5d58e10c320ea864f562894651c11094ae4",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "5C",
+          "heading": "Schedule 5C — Conduct of auditor—relevant relationships",
+          "paragraphs": 41,
+          "sha256": "98f6dd90254ff1b4237fc03c2228848c9cc1d94834a6681e1ac62fbaf606598c",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "6",
+          "heading": "Schedule 6 — Availability of names",
+          "paragraphs": 197,
+          "sha256": "48717d72cfdca5b82c9c6c879e137aa3d25e070d10d9bdee8c3589c6a576982b",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "7",
+          "heading": "Schedule 7 — Exemptions from requirements to set out certain corporate particulars",
+          "paragraphs": 51,
+          "sha256": "97864ee51124cf088a9c5887570063068b11a6d9b3fa5133d98beb136d9fcef7",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "7A",
+          "heading": "Schedule 7A — Content of annual transparency report",
+          "paragraphs": 65,
+          "sha256": "3dc807f51aca6d6c9174d21077ba0f16fa2ebec188352d4e7e74a9c981b6c7a4",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "8",
+          "heading": "Schedule 8 — Schemes of arrangement under Part 5.1 of the Act",
+          "paragraphs": 91,
+          "sha256": "4f08075984d27267ad9ddf976f81ecf1129cebafe1f8001ff2852793913c8354",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "8A",
+          "heading": "Schedule 8A — Deed of company arrangement—prescribed provisions",
+          "paragraphs": 79,
+          "sha256": "23a1627e67cc7fb50e6f43cb72765081eafd1af8e7f01e5ebd60028c4f29cc58",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "8AA",
+          "heading": "Schedule 8AA — Trustee companies",
+          "paragraphs": 61,
+          "sha256": "72e27e24f565791bb147f88c26ef0777cc0caa203f285d865b1281c184b75852",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "8AB",
+          "heading": "Schedule 8AB — Prescribed State and Territory provisions for paragraph 601RAE(4)(a) of the Act",
+          "paragraphs": 13,
+          "sha256": "a01a68a7265df97f6bfd44b3a16bb371ad35831913c414036eaa8d38c70b0f74",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "8AC",
+          "heading": "Schedule 8AC — Prescribed State and Territory laws and provisions for paragraph 601RAE(4)(b) of the Act—estate administration",
+          "paragraphs": 33,
+          "sha256": "d11a30a6de53d0cbfab5dd8d311ebe316a6201bdca9ca2160ba1cc041e8cd3d8",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "8AD",
+          "heading": "Schedule 8AD — Prescribed State and Territory laws and provisions for paragraph 601RAE(4)(b) of the Act",
+          "paragraphs": 97,
+          "sha256": "b98127c13bcffb1b76b6ef1cda1a673a84183e2e5dd6b467b9ff374799fecc32",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "8AE",
+          "heading": "Schedule 8AE — Relevant State and Territory provisions",
+          "paragraphs": 19,
+          "sha256": "2794d8f6d879b82c75824660e36db82a68932779f9be7c4c504dd585654c27fe",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "8C",
+          "heading": "Schedule 8C — Modifications of Part 7.5 of the Act—compensation regimes",
+          "paragraphs": 73,
+          "sha256": "dabe78f9a507905cd3c1bdf7a318018430d21c017473efd1c07176854b65f662",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "8D",
+          "heading": "Schedule 8D — Tables for reporting portfolio holding information",
+          "paragraphs": 178,
+          "sha256": "555d4bbc5158a814f145fd193f3e404127eb6de326795b4a9d95f8a4f9930650",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "9",
+          "heading": "Schedule 9 — Companies authorised to effect transfers under Part 7.11 of the Act",
+          "paragraphs": 21,
+          "sha256": "87b70304c0e587ee53f12dd03398abb4d2a5c441f4cb14313f8f9c12c99fd0f1",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "10",
+          "heading": "Schedule 10 — Disclosure of fees and other costs",
+          "paragraphs": 436,
+          "sha256": "82c0a981b5561e9aea723cb61ad5a794edadc47c2428d46f0380c9c5de2fb633",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "10A",
+          "heading": "Schedule 10A — Modifications of Part 7.9 of the Act",
+          "paragraphs": 624,
+          "sha256": "6ed58ba933ca16b7cb18b01367c90824c712616ac78ea92a0bcb66cc8f70efe0",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "10AA",
+          "heading": "Schedule 10AA — Modifications of the Act in relation to their application in respect of a recognised offer or a proposed offer of securities that may become a recognised offer",
+          "paragraphs": 36,
+          "sha256": "be352cedc42b2f8720df893066a3f7b4e7ef84238ef4c43ecc206fcebcf4824d",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "10BA",
+          "heading": "Schedule 10BA — Modifications of the Act relating to Short ‑ Form Product Disclosure Statements",
+          "paragraphs": 228,
+          "sha256": "153004d2dd63969535ef3b3b9ddd82af30fad5c19a01366a0ecff4bfa29f5e09",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "10C",
+          "heading": "Schedule 10C — Form and content of Product Disclosure Statement—standard margin lending facility",
+          "paragraphs": 133,
+          "sha256": "1af63c05c8a2b136865b6e194a2386601de90b347bb01747027c9d206dbe8fc8",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "10D",
+          "heading": "Schedule 10D — Form and content of Product Disclosure Statement—superannuation product to which Subdivision 4.2B of Division 4 of Part 7.9 applies",
+          "paragraphs": 227,
+          "sha256": "e7766055dbab6d372baee918725f41e4c5a88954905175681a2982abba8802e9",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "10E",
+          "heading": "Schedule 10E — Form and content of Product Disclosure Statement—simple managed investment scheme",
+          "paragraphs": 188,
+          "sha256": "faab6b13db8d9db861847cd2f486d52b3541db827371dd32f9747f12ae5055c9",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "10F",
+          "heading": "Schedule 10F — Form and content of Product Disclosure Statement—simple sub ‑ fund products",
+          "paragraphs": 196,
+          "sha256": "5bf0ebeb7042d9c6a3d4dfa908aaa56d3efd93175f57433134feef31dd29be3d",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "11",
+          "heading": "Schedule 11 — Persons who are not covered by section 1433 of the Act",
+          "paragraphs": 49,
+          "sha256": "8391bbaf17d6e8d5d553e74593d2efe77abd0622b7a8c78bf3ec2e9ff509f9c9",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "12",
+          "heading": "Schedule 12 — ASIC transitional standards",
+          "paragraphs": 22,
+          "sha256": "a8321a029475ee3cd1559271f6fafc1ceed2087d565ad55bf8e2f7caf6dc3468",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "13",
+          "heading": "Schedule 13 — Transition to Part 3 of the Insolvency Practice Schedule (Corporations)",
+          "paragraphs": 138,
+          "sha256": "c69671d7f3e1d05506d625cfd60f63454853ee4f04bcf4e414e2e2e57377a9a3",
+          "heading_occurrences": 1,
+          "end_boundary": "document_boundary_unresolved"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "crimes-act-1914",
+      "version": "C2026C00528",
+      "source_sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "UNNUMBERED",
+          "heading": "Schedule — Form of explanation under section 23V",
+          "paragraphs": 6,
+          "sha256": "121cbf95ee4d14f0015840720c9821360f9b04777614e6c849600ebee3c014b3",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "criminal-code-act-1995",
+      "version": "C2026C00538",
+      "source_sha256": "0c87cc16b6f95193ff50ce50d88a72ea03436e2e56a7bb22391732c73a04eb9d",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "UNNUMBERED",
+          "heading": "Schedule — The Criminal Code",
+          "paragraphs": 18576,
+          "sha256": "368bbb714c0a4a88c655cf1a8d0a129f9356bcfbe05456f7101733df9d415ef6",
+          "heading_occurrences": 3,
+          "end_boundary": "next_top_level_heading"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "criminal-code-act-1995",
+      "version": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "UNNUMBERED",
+          "heading": "Schedule — The Criminal Code",
+          "paragraphs": 18614,
+          "sha256": "4d8e653b0f9c352d098d11ef352f129ae92c3dbdaa22a0dfd735bc770b693711",
+          "heading_occurrences": 3,
+          "end_boundary": "next_top_level_heading"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "defence-act-1903",
+      "version": "C2026C00436",
+      "source_sha256": "52c5ffab4d14a0c2263a5704a77569437188fa72066458e785dcd25cc63698b5",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Ranks and corresponding ranks",
+          "paragraphs": 92,
+          "sha256": "2e215ca39f6b43ded8b5e23d18b9145ffea6ae59385bab1c6e7208c0f3ceb09b",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "disability-discrimination-act-1992",
+      "version": "C2026C00456",
+      "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "environment-protection-and-biodiversity-conservation-act-1999",
+      "version": "C2026C00369",
+      "source_sha256": "603ad41f62b3f51c88f5c6e4cdd152ad72aa9b083122873c6022778c152b410f",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Provisions relating to detention of suspected foreign offenders",
+          "paragraphs": 771,
+          "sha256": "fe260161381c23e4ed3cce4c8814e0c5206326aa0008db06cb6d98ca58f2c567",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Catchment area of the Great Barrier Reef Marine Park",
+          "paragraphs": 1,
+          "sha256": "3fdddd54eb3353bb4220dfaf8238e328b10c44f235ad3e09c28705e0ae26b8ae",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "evidence-act-1995",
+      "version": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "UNNUMBERED",
+          "heading": "Schedule — Oaths and Affirmations",
+          "paragraphs": 9,
+          "sha256": "9d642b9e1e46ace17fb8d850aeadb6d0d027e5db0b211bf09bbd01eebfdd525f",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "fair-work-act-2009",
+      "version": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Application, saving and transitional provisions relating to amendments of this Act",
+          "paragraphs": 889,
+          "sha256": "2a5f300b024416eeb8ec29301b061e99c342de62b20e90801fd43f80365410c1",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Amendments made by the Fair Work Amendment (Transfer of Business) Act 2012",
+          "paragraphs": 7,
+          "sha256": "1fac8a2da35be08e3f95b5e08830ef9eb66374c0fa34e79f226a5acf10402586",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Amendments made by the Fair Work Amendment Act 2012",
+          "paragraphs": 175,
+          "sha256": "01c6613963db3d9ad34d12d53091b4efd70830e6cd099095cbdf1537bcfc0c87",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "4",
+          "heading": "Schedule 4 — Amendments made by the Fair Work Amendment Act 2013",
+          "paragraphs": 50,
+          "sha256": "d835b120737b62aa66ac2c6b84a45e96240f2716e492d0d0fe00873e539d08a3",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "5",
+          "heading": "Schedule 5 — Amendments made by the Fair Work Amendment Act 2015",
+          "paragraphs": 12,
+          "sha256": "6988c6a192802522a86d6070045f9e068335d7b079c17d5c9e39b92903b0cba4",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "fair-work-regulations-2009",
+      "version": "F2026C01347",
+      "source_sha256": "1c5cecfd13661f82f87ae5464f9d5552b60b5122e0ef7f2afb30904f88fbc8ee",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "family-law-act-1975",
+      "version": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Child Protection Convention",
+          "paragraphs": 274,
+          "sha256": "103561fda9d78ca602cd9659478c4d2da7c6baf2abda7a22bdc3099b8895079c",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "freedom-of-information-act-1982",
+      "version": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Courts and tribunals exempt in respect of non ‑ administrative matters",
+          "paragraphs": 4,
+          "sha256": "b487df5af052f4d8bc026050f2c2e419a9aefba062fb038407e12b027cc415d4",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2",
+          "paragraphs": 70,
+          "sha256": "f226cba191ab26512f137a613ccdc2754d7de1796bfe807e9d7588d8d629a261",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Secrecy provisions",
+          "paragraphs": 36,
+          "sha256": "4e6712368623b28ba111013c42cd7ea4e9b535addba39f372003add64a862697",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "4",
+          "heading": "Schedule 4 — Research institutions",
+          "paragraphs": 3,
+          "sha256": "85a30fbe27a368b77cc9bc4a0925f841f9db0b2191900510d84c6ea0f0f0086a",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "goods-and-services-tax-act-1999",
+      "version": "C2026C00081",
+      "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Food that is not GST ‑ free",
+          "paragraphs": 88,
+          "sha256": "b987d1cc5536a8e04158b9490f36e22f20aab569dda51664f32032b571c1efa7",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Beverages that are GST ‑ free",
+          "paragraphs": 49,
+          "sha256": "c861a918c3cdb292122fdc73e254ccc9d4cfa7da70da5b6ec8a96a57ea2a4b7b",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Medical aids and appliances",
+          "paragraphs": 349,
+          "sha256": "4e3a5d27d9c00e9a969c23b57c83090d40bada7ace99da09806147828ebfc914",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "governor-general-act-1974",
+      "version": "C2026C00257",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "format": "pdf",
+      "candidates": [],
+      "status": "pdf_not_scanned"
+    },
+    {
+      "key": "health-insurance-act-1973",
+      "version": "C2026C00491",
+      "source_sha256": "7d4f873d3036b24284aecab5fe2cef058073994dd601faaa48f2a93731c884be",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "version": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "version": "C2026C00558",
+      "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "judiciary-act-1903",
+      "version": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "legislation-act-2003",
+      "version": "C2019C00084",
+      "source_sha256": "766d99d317e143d89d4dbf8f253bea026a14f81af73df4f8e01e4d4f790c923b",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "marriage-act-1961",
+      "version": "C2026C00129",
+      "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Consent to the marriage of a minor",
+          "paragraphs": 29,
+          "sha256": "22f83b1e77738357397d588225d09644be38746de029cb27457ee0cf16529ef4",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "migration-act-1958",
+      "version": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "migration-regulations-1994",
+      "version": "F2026C01289",
+      "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Classes of visa",
+          "paragraphs": 5306,
+          "sha256": "cb31c86298eb05aadbd1b0249c019efdefba43204ae23513ba4e5bf685152f45",
+          "heading_occurrences": 1,
+          "end_boundary": "document_boundary_unresolved"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Provisions with respect to the grant of Subclasses of visas",
+          "paragraphs": 12346,
+          "sha256": "8b99c64d53897154e717e25b8a4c6445c862512d6677869a8e43b63758c6deb3",
+          "heading_occurrences": 2,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Additional criteria applicable to unlawful non ‑ citizens and certain bridging visa holders",
+          "paragraphs": 52,
+          "sha256": "32e43c0bed90e504607d114de90a6be7acaef645bcff66c749715f0bd1472200",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "4",
+          "heading": "Schedule 4 — Public interest criteria and related provisions",
+          "paragraphs": 285,
+          "sha256": "f758ba0ca7f3652134e3b9269c413a688608cf2686e36970a3b001343d5c0cdf",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "5",
+          "heading": "Schedule 5 — Special return criteria",
+          "paragraphs": 52,
+          "sha256": "3891907c20a081020918bfffc66b721aa2b3c742526efb778e6557f407783ee2",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "6D",
+          "heading": "Schedule 6D — General points test for General Skilled Migration visas mentioned in subregulation 2.26AC(1)",
+          "paragraphs": 189,
+          "sha256": "60b47336f2ac43a046a5b77e8ffe6208e1270d72c900e78d0162a6afa005d0c6",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "7A",
+          "heading": "Schedule 7A — Business innovation and investment points test—attributes and points (Business Skills (Provisional) (Class EB) visas)",
+          "paragraphs": 167,
+          "sha256": "0d1865666215f07bcb5d36c02e5b8175c71cd370c756a1d7d3e2761ffb40240e",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "8",
+          "heading": "Schedule 8 — Visa conditions",
+          "paragraphs": 537,
+          "sha256": "24b10b379367a1b022970fc94c17e8f155a0ccda005b0aa07dcdefc67b25a54d",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "9",
+          "heading": "Schedule 9 — Special entry and clearance arrangements",
+          "paragraphs": 147,
+          "sha256": "1bd5ce38dbe4d36dded2abacaa46d3ff5358599278f94ee9a6cf0acbce01d704",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "10",
+          "heading": "Schedule 10 — Prescribed forms",
+          "paragraphs": 37,
+          "sha256": "72833837af363db4315f2c575c81818bba25a9a95d6b7135318a1a4214c9f6d9",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "13",
+          "heading": "Schedule 13 — Transitional arrangements",
+          "paragraphs": 1757,
+          "sha256": "1a1980f97ac00449a5e48899dde8283bd93d2378a98c854433f1c71bf5f65d8f",
+          "heading_occurrences": 1,
+          "end_boundary": "document_boundary_unresolved"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "version": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "national-health-act-1953",
+      "version": "C2026C00540",
+      "source_sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "version": "F2025C00323",
+      "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+      "format": "pdf",
+      "candidates": [],
+      "status": "pdf_not_scanned"
+    },
+    {
+      "key": "ombudsman-act-1976",
+      "version": "C2026C00475",
+      "source_sha256": "63036cacf9f4ad331ab0312f9fd1821cceb21815def95a2a1b4a60e2b764514a",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "privacy-act-1988",
+      "version": "C2026C00555",
+      "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Australian Privacy Principles",
+          "paragraphs": 353,
+          "sha256": "1f1840defba4617412a4aac1add20c9539cb4601017b6010d8de86381eb9228c",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Statutory Tort for Serious Invasions of Privacy",
+          "paragraphs": 279,
+          "sha256": "14667e86237d9100947cd7123bf6eaeef2b865742e4a1456f672e999d226a97d",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "public-governance-performance-and-accountability-act-2013",
+      "version": "C2026C00499",
+      "source_sha256": "8a305f2c72f7ae4389c5102fcd4980e53a553de76c2bf7109839d70f088de7fe",
+      "format": "epub",
+      "candidates": [],
+      "status": "no_candidate_heading"
+    },
+    {
+      "key": "public-governance-performance-and-accountability-rule-2014",
+      "version": "F2026C01353",
+      "source_sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Listed entities",
+          "paragraphs": 212,
+          "sha256": "f8c84ee1c30b72bde9aefbc17d3559fa92d459765d833114fdcff13375431de5",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — List of requirements—non ‑ corporate Commonwealth entities",
+          "paragraphs": 264,
+          "sha256": "ef74b7c22216f7865107906d1a17a64f0be45a8cc44c5222726f1261d1a74d87",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2A",
+          "heading": "Schedule 2A — List of requirements—corporate Commonwealth entities",
+          "paragraphs": 117,
+          "sha256": "5cba337929ecc515d2734194242f446d120b2c2c8c1eca2156476daba4b7fb52",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2B",
+          "heading": "Schedule 2B — List of requirements—Commonwealth companies",
+          "paragraphs": 101,
+          "sha256": "f0173b78b52fffa6aa333fefdfd81232d7e33f1a223946514c2c0d3a131da414",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "3",
+          "heading": "Schedule 3 — Information about executive remuneration",
+          "paragraphs": 50,
+          "sha256": "4b2562bb9c781b641eee175e754b05e35ea0fcf429d5207cc09b4cfb638137c9",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "social-security-act-1991",
+      "version": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1A",
+          "heading": "Schedule 1A — Savings and transitional provisions",
+          "paragraphs": 842,
+          "sha256": "3a505e6403f75d1406bb2d12ad38d3e477f642735a4f2d585b7435d2ff6de2f9",
+          "heading_occurrences": 1,
+          "end_boundary": "document_boundary_unresolved"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "social-security-administration-act-1999",
+      "version": "C2026C00442",
+      "source_sha256": "1fa501502e5277e287c711c46c509eee9a1e4c8be610438b5b9d7ff3426d83c1",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Dictionary",
+          "paragraphs": 105,
+          "sha256": "e1c2cef011cd001d6a6330e4e75427f54ab02008c8a991794b747edc2ef742ae",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "2",
+          "heading": "Schedule 2 — Rules for working out start day",
+          "paragraphs": 278,
+          "sha256": "e99efeb79831863e3335d808e0a69121f147355ee48130101d48b2a7d8eb5713",
+          "heading_occurrences": 1,
+          "end_boundary": "next_top_level_heading"
+        },
+        {
+          "label": "5",
+          "heading": "Schedule 5 — Provisions relating to the Chief Executive Centrelink etc.",
+          "paragraphs": 29,
+          "sha256": "cd28d014f7e117a8fa915a9d7689682689183bc228cffc6df53fbb7cf87e0300",
+          "heading_occurrences": 1,
+          "end_boundary": "endnotes"
+        }
+      ],
+      "status": "candidate_headings_found"
+    },
+    {
+      "key": "superannuation-guarantee-administration-act-1992",
+      "version": "C2026C00272",
+      "source_sha256": "0f4b17c8d3276fe07c3e01c1f708be7908e35838ebea2110f68445c17c7ca321",
+      "format": "pdf",
+      "candidates": [],
+      "status": "pdf_not_scanned"
+    },
+    {
+      "key": "taxation-administration-act-1953",
+      "version": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "format": "epub",
+      "candidates": [
+        {
+          "label": "1",
+          "heading": "Schedule 1 — Collection and recovery of income tax and other liabilities",
+          "paragraphs": 16240,
+          "sha256": "29525cf7f3256f2492060bfb7027e8e4598fc3b73fe423e3f9e899952beeaf92",
+          "heading_occurrences": 3,
+          "end_boundary": "document_boundary_unresolved"
+        }
+      ],
+      "status": "candidate_headings_found"
+    }
+  ],
+  "limits": "EPUB ActHead1 schedule candidates and paragraph text only. No detected heading does not prove absence of schedules. Tables, images, other heading styles and PDF sources require separate review. Candidate hashes include paragraph roles and boundary metadata. No legal rules are certified."
+}

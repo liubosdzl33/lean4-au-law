@@ -1127,6 +1127,7 @@ jobs:
           python3 -m tools.check_marriage_age --check --verify-lean
           python3 -m tools.draft_marriage_age --check --verify-lean
           python3 -m tools.verify_marriage_consent_source
+          python3 -m tools.inventory_schedule_candidates --source marriage-act-1961 --check
           python3 -m tools.check_marriage_consent --check --verify-lean
           python3 -m tools.draft_marriage_consent --check --verify-lean
       - name: Check disability preliminary provisions

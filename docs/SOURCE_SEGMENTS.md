@@ -50,3 +50,7 @@ threshold from one side without the full immediate-deduction conditions.
 The fourth uses an underspecified income-year input. The separately reviewed
 [loan model](../LeanAuLaw/Commonwealth/SpecificDeductions.lean) carries the
 amount calculation and explicit inputs.
+
+## Schedules
+
+See the [schedule inventory and export guide](SCHEDULE_COVERAGE.md) for separate table and schedule candidates.

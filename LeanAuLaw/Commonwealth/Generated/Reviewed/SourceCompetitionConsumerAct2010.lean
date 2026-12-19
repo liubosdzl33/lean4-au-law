@@ -14497,6 +14497,228 @@ theorem acl_information_content_options_depends_on_provisionToPerson :
 theorem acl_information_content_options_rejecting_assignment :
     acl_information_content_options false false false false false false false false false = false := rfl
 
+/- Reviewed on 2026-12-19. The specified requirement must be contravened by conduct related to the trade supply or offer. Goods intended for use outside Australia are excluded.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137AA Other non ‑ compliance with information standards / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c2ec5883d179e308188f5de5528bb266a82da850e12e1cda8f2b390f22bcfabf. -/
+def acl_info_followup_conduct (standardInForce tradePastSupplyOrOffer subjectToSpecifiedRequirement relatedConduct contravenesRequirement goods intendedOutsideAustralia : Bool) : Bool :=
+  (standardInForce && tradePastSupplyOrOffer && subjectToSpecifiedRequirement && relatedConduct && contravenesRequirement && (!(goods && intendedOutsideAustralia)))
+theorem acl_info_followup_conduct_satisfying_assignment :
+    acl_info_followup_conduct true true true true true false false = true := rfl
+theorem acl_info_followup_conduct_depends_on_standardInForce :
+    (acl_info_followup_conduct false true true true true false false = false) ∧
+      acl_info_followup_conduct true true true true true false false = true := by constructor <;> rfl
+theorem acl_info_followup_conduct_depends_on_tradePastSupplyOrOffer :
+    (acl_info_followup_conduct true false true true true false false = false) ∧
+      acl_info_followup_conduct true true true true true false false = true := by constructor <;> rfl
+theorem acl_info_followup_conduct_depends_on_subjectToSpecifiedRequirement :
+    (acl_info_followup_conduct true true false true true false false = false) ∧
+      acl_info_followup_conduct true true true true true false false = true := by constructor <;> rfl
+theorem acl_info_followup_conduct_depends_on_relatedConduct :
+    (acl_info_followup_conduct true true true false true false false = false) ∧
+      acl_info_followup_conduct true true true true true false false = true := by constructor <;> rfl
+theorem acl_info_followup_conduct_depends_on_contravenesRequirement :
+    (acl_info_followup_conduct true true true true false false false = false) ∧
+      acl_info_followup_conduct true true true true true false false = true := by constructor <;> rfl
+theorem acl_info_followup_conduct_depends_on_goods :
+    (acl_info_followup_conduct true true true true true false true = true) ∧
+      acl_info_followup_conduct true true true true true true true = false := by constructor <;> rfl
+theorem acl_info_followup_conduct_depends_on_intendedOutsideAustralia :
+    (acl_info_followup_conduct true true true true true true false = true) ∧
+      acl_info_followup_conduct true true true true true true true = false := by constructor <;> rfl
+theorem acl_info_followup_conduct_rejecting_assignment :
+    acl_info_followup_conduct false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The person must be subject to a requirement under a provision designated by the standard for this section.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137AA Other non ‑ compliance with information standards / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c2ec5883d179e308188f5de5528bb266a82da850e12e1cda8f2b390f22bcfabf. -/
+def acl_info_followup_specified (requirementApplies standardDesignates : Bool) : Bool :=
+  (requirementApplies && standardDesignates)
+theorem acl_info_followup_specified_satisfying_assignment :
+    acl_info_followup_specified true true = true := rfl
+theorem acl_info_followup_specified_depends_on_requirementApplies :
+    (acl_info_followup_specified false true = false) ∧
+      acl_info_followup_specified true true = true := by constructor <;> rfl
+theorem acl_info_followup_specified_depends_on_standardDesignates :
+    (acl_info_followup_specified true false = false) ∧
+      acl_info_followup_specified true true = true := by constructor <;> rfl
+theorem acl_info_followup_specified_rejecting_assignment :
+    acl_info_followup_specified false false = false := rfl
+
+/- Reviewed on 2026-12-19. The section 136(6) and (7) rules apply with necessary changes for this section. The existing export presumption model supplies their conditions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137AA Other non ‑ compliance with information standards / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c2ec5883d179e308188f5de5528bb266a82da850e12e1cda8f2b390f22bcfabf. -/
+def acl_info_followup_export_rules (section137AA goods : Bool) : Bool :=
+  (section137AA && goods)
+theorem acl_info_followup_export_rules_satisfying_assignment :
+    acl_info_followup_export_rules true true = true := rfl
+theorem acl_info_followup_export_rules_depends_on_section137AA :
+    (acl_info_followup_export_rules false true = false) ∧
+      acl_info_followup_export_rules true true = true := by constructor <;> rfl
+theorem acl_info_followup_export_rules_depends_on_goods :
+    (acl_info_followup_export_rules true false = false) ∧
+      acl_info_followup_export_rules true true = true := by constructor <;> rfl
+theorem acl_info_followup_export_rules_rejecting_assignment :
+    acl_info_followup_export_rules false false = false := rfl
+
+/- Reviewed on 2026-12-19. Only the listed provisions are excluded for free-range labelling or display while all relevant requirements in the egg information standard are met.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625. -/
+def acl_info_followup_safe_harbour (listedProvision labellingOrDisplaying asFreeRange standardForEggs allRelevantCompliedAtTime : Bool) : Bool :=
+  (listedProvision && labellingOrDisplaying && asFreeRange && standardForEggs && allRelevantCompliedAtTime)
+theorem acl_info_followup_safe_harbour_satisfying_assignment :
+    acl_info_followup_safe_harbour true true true true true = true := rfl
+theorem acl_info_followup_safe_harbour_depends_on_listedProvision :
+    (acl_info_followup_safe_harbour false true true true true = false) ∧
+      acl_info_followup_safe_harbour true true true true true = true := by constructor <;> rfl
+theorem acl_info_followup_safe_harbour_depends_on_labellingOrDisplaying :
+    (acl_info_followup_safe_harbour true false true true true = false) ∧
+      acl_info_followup_safe_harbour true true true true true = true := by constructor <;> rfl
+theorem acl_info_followup_safe_harbour_depends_on_asFreeRange :
+    (acl_info_followup_safe_harbour true true false true true = false) ∧
+      acl_info_followup_safe_harbour true true true true true = true := by constructor <;> rfl
+theorem acl_info_followup_safe_harbour_depends_on_standardForEggs :
+    (acl_info_followup_safe_harbour true true true false true = false) ∧
+      acl_info_followup_safe_harbour true true true true true = true := by constructor <;> rfl
+theorem acl_info_followup_safe_harbour_depends_on_allRelevantCompliedAtTime :
+    (acl_info_followup_safe_harbour true true true true false = false) ∧
+      acl_info_followup_safe_harbour true true true true true = true := by constructor <;> rfl
+theorem acl_info_followup_safe_harbour_rejecting_assignment :
+    acl_info_followup_safe_harbour false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The safe harbour concerns section 18 or paragraph 29(1)(a) or 151(1)(a).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625. -/
+def acl_info_followup_listed_provision (section18 paragraph29a paragraph151a : Bool) : Bool :=
+  (section18 || paragraph29a || paragraph151a)
+theorem acl_info_followup_listed_provision_satisfying_assignment :
+    acl_info_followup_listed_provision false false true = true := rfl
+theorem acl_info_followup_listed_provision_depends_on_section18 :
+    (acl_info_followup_listed_provision false false false = false) ∧
+      acl_info_followup_listed_provision true false false = true := by constructor <;> rfl
+theorem acl_info_followup_listed_provision_depends_on_paragraph29a :
+    (acl_info_followup_listed_provision false false false = false) ∧
+      acl_info_followup_listed_provision false true false = true := by constructor <;> rfl
+theorem acl_info_followup_listed_provision_depends_on_paragraph151a :
+    (acl_info_followup_listed_provision false false false = false) ∧
+      acl_info_followup_listed_provision false false true = true := by constructor <;> rfl
+theorem acl_info_followup_listed_provision_rejecting_assignment :
+    acl_info_followup_listed_provision false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A person relying on subsection (1) in the specified proceedings bears an evidential burden.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625. -/
+def acl_info_followup_burden (listedProceedings reliesOnSafeHarbour : Bool) : Bool :=
+  (listedProceedings && reliesOnSafeHarbour)
+theorem acl_info_followup_burden_satisfying_assignment :
+    acl_info_followup_burden true true = true := rfl
+theorem acl_info_followup_burden_depends_on_listedProceedings :
+    (acl_info_followup_burden false true = false) ∧
+      acl_info_followup_burden true true = true := by constructor <;> rfl
+theorem acl_info_followup_burden_depends_on_reliesOnSafeHarbour :
+    (acl_info_followup_burden true false = false) ∧
+      acl_info_followup_burden true true = true := by constructor <;> rfl
+theorem acl_info_followup_burden_rejecting_assignment :
+    acl_info_followup_burden false false = false := rfl
+
+/- Reviewed on 2026-12-19. An egg for this section is laid by a female domestic chicken of the specified species.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625. -/
+def acl_info_followup_egg (laidByFemaleDomesticChicken : Bool) : Bool :=
+  laidByFemaleDomesticChicken
+theorem acl_info_followup_egg_satisfying_assignment :
+    acl_info_followup_egg true = true := rfl
+theorem acl_info_followup_egg_depends_on_laidByFemaleDomesticChicken :
+    (acl_info_followup_egg false = false) ∧
+      acl_info_followup_egg true = true := by constructor <;> rfl
+theorem acl_info_followup_egg_rejecting_assignment :
+    acl_info_followup_egg false = false := rfl
+
+/- Reviewed on 2026-12-19. The meaning of free range egg is supplied by the relevant information standard for eggs.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625. -/
+def acl_info_followup_free_range_meaning (meaningFromRelevantEggStandard : Bool) : Bool :=
+  meaningFromRelevantEggStandard
+theorem acl_info_followup_free_range_meaning_satisfying_assignment :
+    acl_info_followup_free_range_meaning true = true := rfl
+theorem acl_info_followup_free_range_meaning_depends_on_meaningFromRelevantEggStandard :
+    (acl_info_followup_free_range_meaning false = false) ∧
+      acl_info_followup_free_range_meaning true = true := by constructor <;> rfl
+theorem acl_info_followup_free_range_meaning_rejecting_assignment :
+    acl_info_followup_free_range_meaning false = false := rfl
+
+/- Reviewed on 2026-12-19. A written regulator request to determine past, current or future compliance triggers the duty for the relevant trade supply or offer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137B Requirement to give information or documents.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6ec42004391dee122a2e20cbc4994501242881ce0bf8503f9a2dac96cd668117. -/
+def acl_info_followup_request_duty (standardInForce trade pastSupplyOrOffer currentSupplyOrOffer intendedSupplyOrOffer regulatorWrittenRequest compliancePurpose : Bool) : Bool :=
+  (standardInForce && trade && (pastSupplyOrOffer || currentSupplyOrOffer || intendedSupplyOrOffer) && regulatorWrittenRequest && compliancePurpose)
+theorem acl_info_followup_request_duty_satisfying_assignment :
+    acl_info_followup_request_duty true true false false true true true = true := rfl
+theorem acl_info_followup_request_duty_depends_on_standardInForce :
+    (acl_info_followup_request_duty false true false false true true true = false) ∧
+      acl_info_followup_request_duty true true false false true true true = true := by constructor <;> rfl
+theorem acl_info_followup_request_duty_depends_on_trade :
+    (acl_info_followup_request_duty true false false false true true true = false) ∧
+      acl_info_followup_request_duty true true false false true true true = true := by constructor <;> rfl
+theorem acl_info_followup_request_duty_depends_on_pastSupplyOrOffer :
+    (acl_info_followup_request_duty true true false false false true true = false) ∧
+      acl_info_followup_request_duty true true true false false true true = true := by constructor <;> rfl
+theorem acl_info_followup_request_duty_depends_on_currentSupplyOrOffer :
+    (acl_info_followup_request_duty true true false false false true true = false) ∧
+      acl_info_followup_request_duty true true false true false true true = true := by constructor <;> rfl
+theorem acl_info_followup_request_duty_depends_on_intendedSupplyOrOffer :
+    (acl_info_followup_request_duty true true false false false true true = false) ∧
+      acl_info_followup_request_duty true true false false true true true = true := by constructor <;> rfl
+theorem acl_info_followup_request_duty_depends_on_regulatorWrittenRequest :
+    (acl_info_followup_request_duty true true false false true false true = false) ∧
+      acl_info_followup_request_duty true true false false true true true = true := by constructor <;> rfl
+theorem acl_info_followup_request_duty_depends_on_compliancePurpose :
+    (acl_info_followup_request_duty true true false false true true false = false) ∧
+      acl_info_followup_request_duty true true false false true true true = true := by constructor <;> rfl
+theorem acl_info_followup_request_duty_rejecting_assignment :
+    acl_info_followup_request_duty false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The requested information or documents must be given to the regulator within the period specified in the request.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137B Requirement to give information or documents.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6ec42004391dee122a2e20cbc4994501242881ce0bf8503f9a2dac96cd668117. -/
+def acl_info_followup_request_complies (duty informationOrDocumentsGiven toRegulator withinSpecifiedPeriod : Bool) : Bool :=
+  ((!duty) || (informationOrDocumentsGiven && toRegulator && withinSpecifiedPeriod))
+theorem acl_info_followup_request_complies_satisfying_assignment :
+    acl_info_followup_request_complies false false false false = true := rfl
+theorem acl_info_followup_request_complies_depends_on_duty :
+    (acl_info_followup_request_complies false false false false = true) ∧
+      acl_info_followup_request_complies true false false false = false := by constructor <;> rfl
+theorem acl_info_followup_request_complies_depends_on_informationOrDocumentsGiven :
+    (acl_info_followup_request_complies true false true true = false) ∧
+      acl_info_followup_request_complies true true true true = true := by constructor <;> rfl
+theorem acl_info_followup_request_complies_depends_on_toRegulator :
+    (acl_info_followup_request_complies true true false true = false) ∧
+      acl_info_followup_request_complies true true true true = true := by constructor <;> rfl
+theorem acl_info_followup_request_complies_depends_on_withinSpecifiedPeriod :
+    (acl_info_followup_request_complies true true true false = false) ∧
+      acl_info_followup_request_complies true true true true = true := by constructor <;> rfl
+theorem acl_info_followup_request_complies_rejecting_assignment :
+    acl_info_followup_request_complies true false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -22824,5 +23046,125 @@ theorem acl_information_content_options_input_assignments_are_distinct : (boolea
 theorem acl_information_content_options_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
 theorem acl_information_content_options_truth_table_true_count : booleanTrueCount acl_information_content_options_truth_table = 255 := by decide
 theorem acl_information_content_options_truth_table_false_count : booleanFalseCount acl_information_content_options_truth_table = 257 := by decide
+
+def acl_info_followup_conduct_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [standardInForce, tradePastSupplyOrOffer, subjectToSpecifiedRequirement, relatedConduct, contravenesRequirement, goods, intendedOutsideAustralia] =>
+        acl_info_followup_conduct standardInForce tradePastSupplyOrOffer subjectToSpecifiedRequirement relatedConduct contravenesRequirement goods intendedOutsideAustralia
+    | _ => false)
+theorem acl_info_followup_conduct_truth_table_row_count : acl_info_followup_conduct_truth_table.length = 128 := by simp [acl_info_followup_conduct_truth_table, booleanAssignments_length]
+theorem acl_info_followup_conduct_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_info_followup_conduct_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_info_followup_conduct_truth_table_true_count : booleanTrueCount acl_info_followup_conduct_truth_table = 3 := by decide
+theorem acl_info_followup_conduct_truth_table_false_count : booleanFalseCount acl_info_followup_conduct_truth_table = 125 := by decide
+
+def acl_info_followup_specified_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [requirementApplies, standardDesignates] =>
+        acl_info_followup_specified requirementApplies standardDesignates
+    | _ => false)
+theorem acl_info_followup_specified_truth_table_row_count : acl_info_followup_specified_truth_table.length = 4 := by simp [acl_info_followup_specified_truth_table, booleanAssignments_length]
+theorem acl_info_followup_specified_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_info_followup_specified_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_info_followup_specified_truth_table_true_count : booleanTrueCount acl_info_followup_specified_truth_table = 1 := by decide
+theorem acl_info_followup_specified_truth_table_false_count : booleanFalseCount acl_info_followup_specified_truth_table = 3 := by decide
+
+def acl_info_followup_export_rules_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section137AA, goods] =>
+        acl_info_followup_export_rules section137AA goods
+    | _ => false)
+theorem acl_info_followup_export_rules_truth_table_row_count : acl_info_followup_export_rules_truth_table.length = 4 := by simp [acl_info_followup_export_rules_truth_table, booleanAssignments_length]
+theorem acl_info_followup_export_rules_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_info_followup_export_rules_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_info_followup_export_rules_truth_table_true_count : booleanTrueCount acl_info_followup_export_rules_truth_table = 1 := by decide
+theorem acl_info_followup_export_rules_truth_table_false_count : booleanFalseCount acl_info_followup_export_rules_truth_table = 3 := by decide
+
+def acl_info_followup_safe_harbour_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [listedProvision, labellingOrDisplaying, asFreeRange, standardForEggs, allRelevantCompliedAtTime] =>
+        acl_info_followup_safe_harbour listedProvision labellingOrDisplaying asFreeRange standardForEggs allRelevantCompliedAtTime
+    | _ => false)
+theorem acl_info_followup_safe_harbour_truth_table_row_count : acl_info_followup_safe_harbour_truth_table.length = 32 := by simp [acl_info_followup_safe_harbour_truth_table, booleanAssignments_length]
+theorem acl_info_followup_safe_harbour_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_info_followup_safe_harbour_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_info_followup_safe_harbour_truth_table_true_count : booleanTrueCount acl_info_followup_safe_harbour_truth_table = 1 := by decide
+theorem acl_info_followup_safe_harbour_truth_table_false_count : booleanFalseCount acl_info_followup_safe_harbour_truth_table = 31 := by decide
+
+def acl_info_followup_listed_provision_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [section18, paragraph29a, paragraph151a] =>
+        acl_info_followup_listed_provision section18 paragraph29a paragraph151a
+    | _ => false)
+theorem acl_info_followup_listed_provision_truth_table_row_count : acl_info_followup_listed_provision_truth_table.length = 8 := by simp [acl_info_followup_listed_provision_truth_table, booleanAssignments_length]
+theorem acl_info_followup_listed_provision_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_info_followup_listed_provision_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_info_followup_listed_provision_truth_table_true_count : booleanTrueCount acl_info_followup_listed_provision_truth_table = 7 := by decide
+theorem acl_info_followup_listed_provision_truth_table_false_count : booleanFalseCount acl_info_followup_listed_provision_truth_table = 1 := by decide
+
+def acl_info_followup_burden_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedProceedings, reliesOnSafeHarbour] =>
+        acl_info_followup_burden listedProceedings reliesOnSafeHarbour
+    | _ => false)
+theorem acl_info_followup_burden_truth_table_row_count : acl_info_followup_burden_truth_table.length = 4 := by simp [acl_info_followup_burden_truth_table, booleanAssignments_length]
+theorem acl_info_followup_burden_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_info_followup_burden_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_info_followup_burden_truth_table_true_count : booleanTrueCount acl_info_followup_burden_truth_table = 1 := by decide
+theorem acl_info_followup_burden_truth_table_false_count : booleanFalseCount acl_info_followup_burden_truth_table = 3 := by decide
+
+def acl_info_followup_egg_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [laidByFemaleDomesticChicken] =>
+        acl_info_followup_egg laidByFemaleDomesticChicken
+    | _ => false)
+theorem acl_info_followup_egg_truth_table_row_count : acl_info_followup_egg_truth_table.length = 2 := by simp [acl_info_followup_egg_truth_table, booleanAssignments_length]
+theorem acl_info_followup_egg_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_info_followup_egg_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_info_followup_egg_truth_table_true_count : booleanTrueCount acl_info_followup_egg_truth_table = 1 := by decide
+theorem acl_info_followup_egg_truth_table_false_count : booleanFalseCount acl_info_followup_egg_truth_table = 1 := by decide
+
+def acl_info_followup_free_range_meaning_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [meaningFromRelevantEggStandard] =>
+        acl_info_followup_free_range_meaning meaningFromRelevantEggStandard
+    | _ => false)
+theorem acl_info_followup_free_range_meaning_truth_table_row_count : acl_info_followup_free_range_meaning_truth_table.length = 2 := by simp [acl_info_followup_free_range_meaning_truth_table, booleanAssignments_length]
+theorem acl_info_followup_free_range_meaning_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_info_followup_free_range_meaning_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_info_followup_free_range_meaning_truth_table_true_count : booleanTrueCount acl_info_followup_free_range_meaning_truth_table = 1 := by decide
+theorem acl_info_followup_free_range_meaning_truth_table_false_count : booleanFalseCount acl_info_followup_free_range_meaning_truth_table = 1 := by decide
+
+def acl_info_followup_request_duty_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [standardInForce, trade, pastSupplyOrOffer, currentSupplyOrOffer, intendedSupplyOrOffer, regulatorWrittenRequest, compliancePurpose] =>
+        acl_info_followup_request_duty standardInForce trade pastSupplyOrOffer currentSupplyOrOffer intendedSupplyOrOffer regulatorWrittenRequest compliancePurpose
+    | _ => false)
+theorem acl_info_followup_request_duty_truth_table_row_count : acl_info_followup_request_duty_truth_table.length = 128 := by simp [acl_info_followup_request_duty_truth_table, booleanAssignments_length]
+theorem acl_info_followup_request_duty_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_info_followup_request_duty_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_info_followup_request_duty_truth_table_true_count : booleanTrueCount acl_info_followup_request_duty_truth_table = 7 := by decide
+theorem acl_info_followup_request_duty_truth_table_false_count : booleanFalseCount acl_info_followup_request_duty_truth_table = 121 := by decide
+
+def acl_info_followup_request_complies_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [duty, informationOrDocumentsGiven, toRegulator, withinSpecifiedPeriod] =>
+        acl_info_followup_request_complies duty informationOrDocumentsGiven toRegulator withinSpecifiedPeriod
+    | _ => false)
+theorem acl_info_followup_request_complies_truth_table_row_count : acl_info_followup_request_complies_truth_table.length = 16 := by simp [acl_info_followup_request_complies_truth_table, booleanAssignments_length]
+theorem acl_info_followup_request_complies_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_info_followup_request_complies_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_info_followup_request_complies_truth_table_true_count : booleanTrueCount acl_info_followup_request_complies_truth_table = 9 := by decide
+theorem acl_info_followup_request_complies_truth_table_false_count : booleanFalseCount acl_info_followup_request_complies_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

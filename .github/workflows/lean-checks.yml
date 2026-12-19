@@ -574,6 +574,13 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/tax_loss_calc.json --output reports/tax_loss_calculation_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/tax_loss_calc_checkpoint.json,reports/candidates/tax_loss_calc --batch reports/tax_loss_calc_retry_checkpoint.json,reports/candidates/tax_loss_calc_retry --output reports/tax_loss_calculation_usage.json --check
           for candidate in reports/candidates/tax_loss_calc/*.lean reports/candidates/tax_loss_calc_retry/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
+      - name: Check consumer information enforcement
+        run: |
+          python3 -m tools.check_acl_info_followup --check --verify-lean
+          python3 -m tools.draft_acl_info_followup --check --verify-lean
+          python3 -m tools.compare_acl_info_followup_drafts --check --verify-lean
+          python3 -m tools.compile_reviewed_dnf --rule acl_info_followup_conduct --rule acl_info_followup_request_duty --rule acl_info_followup_request_complies --output reports/acl_info_followup_compiled_dnf.json --lean-output examples/GeneratedInformationFollowupDnf.lean --check --verify-lean
+          lake env lean examples/ConsumerInformationEnforcement.lean
       - name: Check consumer information standards
         run: |
           python3 -m tools.check_acl_information --check --verify-lean

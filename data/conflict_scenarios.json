@@ -54511,6 +54511,338 @@
       },
       "expect": "disjoint",
       "interpretation": "Deemed causation requires that the loss would not have occurred with compliance."
+    },
+    {
+      "id": "acl-info-followup-overseas-goods",
+      "variables": [
+        "standard",
+        "trade",
+        "subject",
+        "conduct",
+        "breach",
+        "goods",
+        "outside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_info_followup_conduct",
+          "inputs": {
+            "standardInForce": {
+              "var": "standard"
+            },
+            "tradePastSupplyOrOffer": {
+              "var": "trade"
+            },
+            "subjectToSpecifiedRequirement": {
+              "var": "subject"
+            },
+            "relatedConduct": {
+              "var": "conduct"
+            },
+            "contravenesRequirement": {
+              "var": "breach"
+            },
+            "goods": {
+              "var": "goods"
+            },
+            "intendedOutsideAustralia": {
+              "var": "outside"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "goods"
+          },
+          {
+            "var": "outside"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 137AA excludes goods intended for use outside Australia."
+    },
+    {
+      "id": "acl-info-followup-services-outside",
+      "variables": [
+        "standard",
+        "trade",
+        "subject",
+        "conduct",
+        "breach",
+        "goods",
+        "outside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_info_followup_conduct",
+          "inputs": {
+            "standardInForce": {
+              "var": "standard"
+            },
+            "tradePastSupplyOrOffer": {
+              "var": "trade"
+            },
+            "subjectToSpecifiedRequirement": {
+              "var": "subject"
+            },
+            "relatedConduct": {
+              "var": "conduct"
+            },
+            "contravenesRequirement": {
+              "var": "breach"
+            },
+            "goods": {
+              "var": "goods"
+            },
+            "intendedOutsideAustralia": {
+              "var": "outside"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "goods"
+            }
+          },
+          {
+            "var": "outside"
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "The goods exclusion does not extend to services."
+    },
+    {
+      "id": "acl-info-followup-safe-harbour-compliance",
+      "variables": [
+        "listed",
+        "labelling",
+        "free",
+        "standard",
+        "complied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_info_followup_safe_harbour",
+          "inputs": {
+            "listedProvision": {
+              "var": "listed"
+            },
+            "labellingOrDisplaying": {
+              "var": "labelling"
+            },
+            "asFreeRange": {
+              "var": "free"
+            },
+            "standardForEggs": {
+              "var": "standard"
+            },
+            "allRelevantCompliedAtTime": {
+              "var": "complied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "complied"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The free-range safe harbour requires compliance with all relevant requirements at the time."
+    },
+    {
+      "id": "acl-info-followup-safe-harbour-provision",
+      "variables": [
+        "listed",
+        "labelling",
+        "free",
+        "standard",
+        "complied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_info_followup_safe_harbour",
+          "inputs": {
+            "listedProvision": {
+              "var": "listed"
+            },
+            "labellingOrDisplaying": {
+              "var": "labelling"
+            },
+            "asFreeRange": {
+              "var": "free"
+            },
+            "standardForEggs": {
+              "var": "standard"
+            },
+            "allRelevantCompliedAtTime": {
+              "var": "complied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "listed"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The safe harbour is limited to the specified provisions."
+    },
+    {
+      "id": "acl-info-followup-request-needs-writing",
+      "variables": [
+        "standard",
+        "trade",
+        "past",
+        "current",
+        "intended",
+        "written",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_info_followup_request_duty",
+          "inputs": {
+            "standardInForce": {
+              "var": "standard"
+            },
+            "trade": {
+              "var": "trade"
+            },
+            "pastSupplyOrOffer": {
+              "var": "past"
+            },
+            "currentSupplyOrOffer": {
+              "var": "current"
+            },
+            "intendedSupplyOrOffer": {
+              "var": "intended"
+            },
+            "regulatorWrittenRequest": {
+              "var": "written"
+            },
+            "compliancePurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "written"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A section 137B request must be written."
+    },
+    {
+      "id": "acl-info-followup-request-intended",
+      "variables": [
+        "standard",
+        "trade",
+        "past",
+        "current",
+        "intended",
+        "written",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_info_followup_request_duty",
+          "inputs": {
+            "standardInForce": {
+              "var": "standard"
+            },
+            "trade": {
+              "var": "trade"
+            },
+            "pastSupplyOrOffer": {
+              "var": "past"
+            },
+            "currentSupplyOrOffer": {
+              "var": "current"
+            },
+            "intendedSupplyOrOffer": {
+              "var": "intended"
+            },
+            "regulatorWrittenRequest": {
+              "var": "written"
+            },
+            "compliancePurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "intended"
+          },
+          {
+            "not": {
+              "var": "past"
+            }
+          },
+          {
+            "not": {
+              "var": "current"
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "Intended trade supply or offer can trigger a request."
+    },
+    {
+      "id": "acl-info-followup-request-late",
+      "variables": [
+        "duty",
+        "given",
+        "recipient",
+        "timely"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_info_followup_request_complies",
+          "inputs": {
+            "duty": {
+              "var": "duty"
+            },
+            "informationOrDocumentsGiven": {
+              "var": "given"
+            },
+            "toRegulator": {
+              "var": "recipient"
+            },
+            "withinSpecifiedPeriod": {
+              "var": "timely"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "duty"
+          },
+          {
+            "not": {
+              "var": "timely"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A required response must be given within the specified period."
     }
   ]
 }

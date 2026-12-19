@@ -1,0 +1,553 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "137AA_1": {
+        "task": "Evaluate the contravention conditions, including the overseas goods exclusion. Name conduct.",
+        "inputs": [
+          "standard_in_force",
+          "trade_supply_or_offer",
+          "subject_requirement",
+          "related_conduct",
+          "breaches_requirement",
+          "intended_overseas"
+        ]
+      },
+      "137A_1": {
+        "task": "When does the free range egg safe harbour apply to a listed provision? Name safe_harbour.",
+        "inputs": [
+          "listed_provision",
+          "labelling_or_displaying",
+          "as_free_range",
+          "egg_standard",
+          "all_relevant_complied"
+        ]
+      },
+      "137B_duty": {
+        "task": "When does a written regulator request trigger the information duty? Include past, current or intended supply. Name request_duty.",
+        "inputs": [
+          "standard_in_force",
+          "trade_supply",
+          "past_supply",
+          "current_supply",
+          "intended_supply",
+          "regulator_request",
+          "compliance_purpose"
+        ]
+      },
+      "137B_complies": {
+        "task": "When is the required information or document response compliant? Name request_complies.",
+        "inputs": [
+          "duty",
+          "information_given",
+          "to_regulator",
+          "within_period"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "137AA_1": {
+      "binding": {
+        "section": "137AA",
+        "focus": "1",
+        "start": 56,
+        "end": 661,
+        "sha256": "3ffbae5495e6bb96aab5ecab403b10125337ccd7f6b540f4acb37c555ac32c45"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2172.73,
+            "prompt_sha256": "f056ce5f1307b14ce10cd331e745762168115a3ae3c585f62b3985da36dd6ea5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 459,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 127877321,
+            "input_vocabulary": [
+              "standard_in_force",
+              "trade_supply_or_offer",
+              "subject_requirement",
+              "related_conduct",
+              "breaches_requirement",
+              "intended_overseas"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal",
+          "candidate": {
+            "name": "conduct",
+            "meaning": "true means the person's conduct in relation to the supply or offer contravenes the requirement under the standard",
+            "inputs": [
+              "standard_in_force",
+              "trade_supply_or_offer",
+              "subject_requirement",
+              "related_conduct",
+              "breaches_requirement"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "trade_supply_or_offer",
+                  "value": true
+                },
+                {
+                  "input": "subject_requirement",
+                  "value": true
+                },
+                {
+                  "input": "related_conduct",
+                  "value": true
+                },
+                {
+                  "input": "breaches_requirement",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "intended_overseas",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the overseas goods exclusion is not modeled",
+              "the note about pecuniary penalty is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2390.17,
+            "prompt_sha256": "8ea04d65544a3423763b28441837fb76fc60a7ebe566114afe66909b73ca1057",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 672,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 129852570,
+            "input_vocabulary": [
+              "standard_in_force",
+              "trade_supply_or_offer",
+              "subject_requirement",
+              "related_conduct",
+              "breaches_requirement",
+              "intended_overseas"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "conduct",
+        "meaning": "true means the person's conduct in relation to the supply or offer contravenes the requirement under the standard",
+        "inputs": [
+          "standard_in_force",
+          "trade_supply_or_offer",
+          "subject_requirement",
+          "related_conduct",
+          "breaches_requirement",
+          "intended_overseas"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "standard_in_force",
+              "value": true
+            },
+            {
+              "input": "trade_supply_or_offer",
+              "value": true
+            },
+            {
+              "input": "subject_requirement",
+              "value": true
+            },
+            {
+              "input": "related_conduct",
+              "value": true
+            },
+            {
+              "input": "breaches_requirement",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "intended_overseas",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the overseas goods exclusion is not modeled",
+          "the note about pecuniary penalty is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "standard_in_force"
+              },
+              {
+                "var": "trade_supply_or_offer"
+              },
+              {
+                "var": "subject_requirement"
+              },
+              {
+                "var": "related_conduct"
+              },
+              {
+                "var": "breaches_requirement"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "intended_overseas"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 240,
+        "sha256": "6a956069a7c304ac199e565880d5855db0b434446a5f4f8c36263518fa1c9d56",
+        "truth_table_rows": 64,
+        "true_rows": 33,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_conduct (arg_standard_in_force arg_trade_supply_or_offer arg_subject_requirement arg_related_conduct arg_breaches_requirement arg_intended_overseas : Bool) : Bool :=\n  ((arg_standard_in_force && arg_trade_supply_or_offer && arg_subject_requirement && arg_related_conduct && arg_breaches_requirement) || (!arg_intended_overseas))\ntheorem candidate_conduct_has_true_case : candidate_conduct false false false false false false = true := by decide\ntheorem candidate_conduct_has_false_case : candidate_conduct false false false false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "137A_1": {
+      "binding": {
+        "section": "137A",
+        "focus": "1",
+        "start": 81,
+        "end": 536,
+        "sha256": "41b2231fe4110995196676e2d67dd70a774aa6238cb8e2c37a92073326214ef6"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3747.37,
+            "prompt_sha256": "fe822b4429a127b252cf8f00e39624bdf740aefaebe3d43e14bb8f9f5525f518",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 429,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 224,
+            "load_duration_ns": 132018403,
+            "input_vocabulary": [
+              "listed_provision",
+              "labelling_or_displaying",
+              "as_free_range",
+              "egg_standard",
+              "all_relevant_complied"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['listed_provision']",
+          "candidate": {
+            "name": "safe_harbour",
+            "meaning": "true means the free range egg safe harbour applies to a listed provision",
+            "inputs": [
+              "listed_provision",
+              "labelling_or_displaying",
+              "as_free_range",
+              "egg_standard",
+              "all_relevant_complied"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "labelling_or_displaying",
+                  "value": true
+                },
+                {
+                  "input": "as_free_range",
+                  "value": true
+                },
+                {
+                  "input": "egg_standard",
+                  "value": true
+                },
+                {
+                  "input": "all_relevant_complied",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the safe harbour does not apply if the provision is not listed",
+              "the safe harbour does not apply if the labelling or displaying is not done in accordance with the standard",
+              "the safe harbour does not apply if the person is not complying with all relevant requirements"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2395.64,
+            "prompt_sha256": "e30c4d27ae0921cb19fc15e01d635e9347b0ca9ed5f26ee66eeda3712e92eb50",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 648,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 133538517,
+            "input_vocabulary": [
+              "listed_provision",
+              "labelling_or_displaying",
+              "as_free_range",
+              "egg_standard",
+              "all_relevant_complied"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['listed_provision']",
+          "candidate": {
+            "name": "safe_harbour",
+            "meaning": "true means the free range egg safe harbour applies to a listed provision",
+            "inputs": [
+              "listed_provision",
+              "labelling_or_displaying",
+              "as_free_range",
+              "egg_standard",
+              "all_relevant_complied"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "labelling_or_displaying",
+                  "value": true
+                },
+                {
+                  "input": "as_free_range",
+                  "value": true
+                },
+                {
+                  "input": "egg_standard",
+                  "value": true
+                },
+                {
+                  "input": "all_relevant_complied",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the safe harbour does not apply if the provision is not listed",
+              "the safe harbour does not only depend on listing but also on compliance with standards and requirements"
+            ]
+          }
+        }
+      ]
+    },
+    "137B_duty": {
+      "binding": {
+        "section": "137B",
+        "focus": "",
+        "start": 0,
+        "end": 796,
+        "sha256": "6ec42004391dee122a2e20cbc4994501242881ce0bf8503f9a2dac96cd668117"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3065.77,
+            "prompt_sha256": "18b7c14aeda589ab531d76d762798f565726a55f725501e03cecc846b924248a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 513,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 237,
+            "load_duration_ns": 142555659,
+            "input_vocabulary": [
+              "standard_in_force",
+              "trade_supply",
+              "past_supply",
+              "current_supply",
+              "intended_supply",
+              "regulator_request",
+              "compliance_purpose"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "request_duty",
+            "meaning": "true means the regulator's written request triggers the information duty",
+            "inputs": [
+              "regulator_request",
+              "standard_in_force",
+              "past_supply",
+              "current_supply",
+              "intended_supply"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "regulator_request",
+                  "value": true
+                },
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "past_supply",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "regulator_request",
+                  "value": true
+                },
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "current_supply",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "regulator_request",
+                  "value": true
+                },
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "intended_supply",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "compliance_purpose"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2476.29,
+            "prompt_sha256": "d91f2fc4b2fad4af44a058c5d5c3ea721305f67678e8c7158095e58a4cd7c608",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 727,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 136473173,
+            "input_vocabulary": [
+              "standard_in_force",
+              "trade_supply",
+              "past_supply",
+              "current_supply",
+              "intended_supply",
+              "regulator_request",
+              "compliance_purpose"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "request_duty",
+            "meaning": "true means the regulator's written request triggers the information duty",
+            "inputs": [
+              "regulator_request",
+              "standard_in_force",
+              "past_supply",
+              "current_supply",
+              "intended_supply"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "regulator_request",
+                  "value": true
+                },
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "past_supply",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "regulator_request",
+                  "value": true
+                },
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "current_supply",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "regulator_request",
+                  "value": true
+                },
+                {
+                  "input": "standard_in_force",
+                  "value": true
+                },
+                {
+                  "input": "intended_supply",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "compliance_purpose"
+            ]
+          }
+        }
+      ]
+    },
+    "137B_complies": {
+      "binding": {
+        "section": "137B",
+        "focus": "",
+        "start": 0,
+        "end": 796,
+        "sha256": "6ec42004391dee122a2e20cbc4994501242881ce0bf8503f9a2dac96cd668117"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "error": "ValueError: input vocabulary must contain distinct short lowercase identifiers"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "137A",
+  "provision_key": "v3:087721e3d3c9c889d44e7d3ccd6b127a8101728d00e6d924c630d7e798f2b667",
+  "provision_sha256": "ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "137A": {
+      "start": 0,
+      "end": 1014,
+      "sha256": "ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625"
+    },
+    "137A(1)": {
+      "start": 81,
+      "end": 535,
+      "sha256": "37f65897fd30c08de6bce21e71f21d3912cb5e877952ef4eac22ee89f0d8d8b2"
+    },
+    "137A(2)": {
+      "start": 536,
+      "end": 829,
+      "sha256": "5a46058144e2de12e565b0cc2d2ed4cc28cd033f665c7bc59722b40acb3600f2"
+    },
+    "137A(3)": {
+      "start": 830,
+      "end": 914,
+      "sha256": "97d39e6e57ade5bb251dcb2cdb3a4f2b96232c7dbfce425f84dc1add39535085"
+    },
+    "137A(4)": {
+      "start": 915,
+      "end": 1014,
+      "sha256": "ae386920d41251eb08bae2daeca9c6417ca1d9e27f9a5040b07888dfd2981149"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_info_followup_safe_harbour",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listedProvision",
+        "labellingOrDisplaying",
+        "asFreeRange",
+        "standardForEggs",
+        "allRelevantCompliedAtTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedProvision"
+          },
+          {
+            "var": "labellingOrDisplaying"
+          },
+          {
+            "var": "asFreeRange"
+          },
+          {
+            "var": "standardForEggs"
+          },
+          {
+            "var": "allRelevantCompliedAtTime"
+          }
+        ]
+      },
+      "review_note": "Only the listed provisions are excluded for free-range labelling or display while all relevant requirements in the egg information standard are met.",
+      "passage_ids": [
+        "137A(1)"
+      ]
+    },
+    {
+      "id": "acl_info_followup_listed_provision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "section18",
+        "paragraph29a",
+        "paragraph151a"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section18"
+          },
+          {
+            "var": "paragraph29a"
+          },
+          {
+            "var": "paragraph151a"
+          }
+        ]
+      },
+      "review_note": "The safe harbour concerns section 18 or paragraph 29(1)(a) or 151(1)(a).",
+      "passage_ids": [
+        "137A(1)"
+      ]
+    },
+    {
+      "id": "acl_info_followup_burden",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listedProceedings",
+        "reliesOnSafeHarbour"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedProceedings"
+          },
+          {
+            "var": "reliesOnSafeHarbour"
+          }
+        ]
+      },
+      "review_note": "A person relying on subsection (1) in the specified proceedings bears an evidential burden.",
+      "passage_ids": [
+        "137A(2)"
+      ]
+    },
+    {
+      "id": "acl_info_followup_egg",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "laidByFemaleDomesticChicken"
+      ],
+      "formula": {
+        "var": "laidByFemaleDomesticChicken"
+      },
+      "review_note": "An egg for this section is laid by a female domestic chicken of the specified species.",
+      "passage_ids": [
+        "137A(3)"
+      ]
+    },
+    {
+      "id": "acl_info_followup_free_range_meaning",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "meaningFromRelevantEggStandard"
+      ],
+      "formula": {
+        "var": "meaningFromRelevantEggStandard"
+      },
+      "review_note": "The meaning of free range egg is supplied by the relevant information standard for eggs.",
+      "passage_ids": [
+        "137A(4)"
+      ]
+    }
+  ]
+}

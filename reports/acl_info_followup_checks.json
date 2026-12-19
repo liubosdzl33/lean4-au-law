@@ -1,0 +1,24 @@
+{
+  "evidence_sha256": "3b1a546f7b444f74de73e329911c8d88a1747bfb8b0fe7522952f62295848f66",
+  "specs_sha256": {
+    "acl_info_followup_137AA.json": "535ea5b2414041c50967fc2f9b5960d380c38403988f1ff282050541bf259851",
+    "acl_info_followup_137A.json": "cab0eec911ef74f4cdfdb4b6c714a7039af6e45f34697316bd7c132d4eb87f8a",
+    "acl_info_followup_137B.json": "c74e792de9717a06cc19f79408058253fffc1edcbd2a8e3b80c9899f1623b2f5"
+  },
+  "model_sha256": "f5cf4fc3afebf38dd689c933304a8c253c679d4b87d4fd0b37965c84f0a06456",
+  "generated_sha256": "0abfcd5d6a1e96df311b67e8e43a3868c12aa122e2c011cf7909d157649bcfbc",
+  "cases": {
+    "conduct": 128,
+    "specified": 4,
+    "export_rules": 4,
+    "safe_harbour": 32,
+    "listed_provision": 8,
+    "burden": 4,
+    "egg": 2,
+    "free_range_meaning": 2,
+    "request_duty": 128,
+    "request_complies": 16
+  },
+  "assignments": 328,
+  "limits": "Selected ACL sections 137AA, 137A and 137B. Legal classifications and timing are supplied."
+}

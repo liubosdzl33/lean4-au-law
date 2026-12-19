@@ -1,0 +1,189 @@
+{
+  "rules": [
+    {
+      "id": "acl_info_followup_conduct",
+      "rule_sha256": "b1dda982b55e24d9ad323f81b4c2b9ced8cf9b8c6d19865c8b7913eca7b72f46",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137AA",
+      "provision_key": "v3:a704698045fef02656e7a0dc88865cb724f852d332e3e5c9c6852b33b2672721",
+      "inputs": [
+        "standardInForce",
+        "tradePastSupplyOrOffer",
+        "subjectToSpecifiedRequirement",
+        "relatedConduct",
+        "contravenesRequirement",
+        "goods",
+        "intendedOutsideAustralia"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "standardInForce"
+              },
+              {
+                "var": "tradePastSupplyOrOffer"
+              },
+              {
+                "var": "subjectToSpecifiedRequirement"
+              },
+              {
+                "var": "relatedConduct"
+              },
+              {
+                "var": "contravenesRequirement"
+              },
+              {
+                "not": {
+                  "var": "intendedOutsideAustralia"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "standardInForce"
+              },
+              {
+                "var": "tradePastSupplyOrOffer"
+              },
+              {
+                "var": "subjectToSpecifiedRequirement"
+              },
+              {
+                "var": "relatedConduct"
+              },
+              {
+                "var": "contravenesRequirement"
+              },
+              {
+                "not": {
+                  "var": "goods"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 128
+    },
+    {
+      "id": "acl_info_followup_request_duty",
+      "rule_sha256": "7e271de06a09a4d6eea5db915fdf4126d225bf7d69ab7117afdd889fd3c6cb66",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137B",
+      "provision_key": "v3:f33cd102515d67b60f52f577bf56f2a113f7652dc839ac98f68460055bfdfabc",
+      "inputs": [
+        "standardInForce",
+        "trade",
+        "pastSupplyOrOffer",
+        "currentSupplyOrOffer",
+        "intendedSupplyOrOffer",
+        "regulatorWrittenRequest",
+        "compliancePurpose"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "standardInForce"
+              },
+              {
+                "var": "trade"
+              },
+              {
+                "var": "intendedSupplyOrOffer"
+              },
+              {
+                "var": "regulatorWrittenRequest"
+              },
+              {
+                "var": "compliancePurpose"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "standardInForce"
+              },
+              {
+                "var": "trade"
+              },
+              {
+                "var": "currentSupplyOrOffer"
+              },
+              {
+                "var": "regulatorWrittenRequest"
+              },
+              {
+                "var": "compliancePurpose"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "standardInForce"
+              },
+              {
+                "var": "trade"
+              },
+              {
+                "var": "pastSupplyOrOffer"
+              },
+              {
+                "var": "regulatorWrittenRequest"
+              },
+              {
+                "var": "compliancePurpose"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 128
+    },
+    {
+      "id": "acl_info_followup_request_complies",
+      "rule_sha256": "87ea7a3d56a243bf9a7da422c17def6531099ea3a21c7f92d942b7ba45be476b",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137B",
+      "provision_key": "v3:f33cd102515d67b60f52f577bf56f2a113f7652dc839ac98f68460055bfdfabc",
+      "inputs": [
+        "duty",
+        "informationOrDocumentsGiven",
+        "toRegulator",
+        "withinSpecifiedPeriod"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "informationOrDocumentsGiven"
+              },
+              {
+                "var": "toRegulator"
+              },
+              {
+                "var": "withinSpecifiedPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 16
+    }
+  ],
+  "lean_sha256": "75709952627f635fea9c8a37cb117407ac1a601720ea2276186251c89dc51116",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

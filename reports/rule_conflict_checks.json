@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "af49246cfc7f803dd2c785ef4f6faed681e11910f643c65b0816de896c83d45f",
+  "scenarios_sha256": "8d7bfb6e75ae0a7accf087eaa4a4fbd574717fbbcb03cf497061c7f5c0c02112",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -33157,6 +33157,159 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "136",
           "sha256": "2b2994efa965497e0cd82ec6fda6aeaaacba1fbdf68806e3e47e3ca5cd287559"
+        }
+      ]
+    },
+    {
+      "id": "acl-info-followup-overseas-goods",
+      "interpretation": "Section 137AA excludes goods intended for use outside Australia.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 3,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_info_followup_conduct",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "137AA",
+          "sha256": "b1dda982b55e24d9ad323f81b4c2b9ced8cf9b8c6d19865c8b7913eca7b72f46"
+        }
+      ]
+    },
+    {
+      "id": "acl-info-followup-services-outside",
+      "interpretation": "The goods exclusion does not extend to services.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 3,
+      "barred": 32,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "standard": true,
+          "trade": true,
+          "subject": true,
+          "conduct": true,
+          "breach": true,
+          "goods": false,
+          "outside": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_info_followup_conduct",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "137AA",
+          "sha256": "b1dda982b55e24d9ad323f81b4c2b9ced8cf9b8c6d19865c8b7913eca7b72f46"
+        }
+      ]
+    },
+    {
+      "id": "acl-info-followup-safe-harbour-compliance",
+      "interpretation": "The free-range safe harbour requires compliance with all relevant requirements at the time.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_info_followup_safe_harbour",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "137A",
+          "sha256": "214c5b0ce9c90763843ac01c78b274f0b05dfffb9d89e0ecb487673a101ee8f5"
+        }
+      ]
+    },
+    {
+      "id": "acl-info-followup-safe-harbour-provision",
+      "interpretation": "The safe harbour is limited to the specified provisions.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_info_followup_safe_harbour",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "137A",
+          "sha256": "214c5b0ce9c90763843ac01c78b274f0b05dfffb9d89e0ecb487673a101ee8f5"
+        }
+      ]
+    },
+    {
+      "id": "acl-info-followup-request-needs-writing",
+      "interpretation": "A section 137B request must be written.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 7,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_info_followup_request_duty",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "137B",
+          "sha256": "7e271de06a09a4d6eea5db915fdf4126d225bf7d69ab7117afdd889fd3c6cb66"
+        }
+      ]
+    },
+    {
+      "id": "acl-info-followup-request-intended",
+      "interpretation": "Intended trade supply or offer can trigger a request.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "standard": true,
+          "trade": true,
+          "past": false,
+          "current": false,
+          "intended": true,
+          "written": true,
+          "purpose": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_info_followup_request_duty",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "137B",
+          "sha256": "7e271de06a09a4d6eea5db915fdf4126d225bf7d69ab7117afdd889fd3c6cb66"
+        }
+      ]
+    },
+    {
+      "id": "acl-info-followup-request-late",
+      "interpretation": "A required response must be given within the specified period.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 9,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_info_followup_request_complies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "137B",
+          "sha256": "87ea7a3d56a243bf9a7da422c17def6531099ea3a21c7f92d942b7ba45be476b"
         }
       ]
     }

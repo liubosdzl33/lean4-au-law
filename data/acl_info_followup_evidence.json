@@ -1,0 +1,19 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "137AA": {
+      "provision_key": "v3:a704698045fef02656e7a0dc88865cb724f852d332e3e5c9c6852b33b2672721",
+      "text": "137AA Other non ‑ compliance with information standards\n(1) A person contravenes this section if:\n(a) an information standard for goods or services of a particular kind is in force; and\n(b) the person, in trade or commerce, has supplied, or offered for supply, goods or services of that kind; and\n(c) the person is subject to a requirement under a provision of the standard that is specified by the standard to be a provision to which this section applies; and\n(d) the person engages in conduct in relation to the supply or offer; and\n(e) the conduct contravenes the requirement.\nNote: A pecuniary penalty may be imposed for a contravention of this subsection.\n(2) Subsection (1) does not apply to goods that are intended to be used outside Australia.\n(3) Subsections 136(6) and (7) apply for the purposes of this section in the same way those sections apply for the purposes of section 136."
+    },
+    "137A": {
+      "provision_key": "v3:087721e3d3c9c889d44e7d3ccd6b127a8101728d00e6d924c630d7e798f2b667",
+      "text": "137A Safe harbour for complying with information standards about free range eggs\n(1) Neither section 18 nor paragraph 29(1)(a) or 151(1)(a) applies to a person in relation to the labelling or displaying of eggs as free range eggs if, when doing so, the person is complying with all requirements:\n(a) specified in an information standard for eggs; and\n(b) relating to the labelling or displaying of free range eggs, including requirements about:\n(i) the use of the words “free range”; or\n(ii) representing that eggs are free range eggs.\n(2) If:\n(a) proceedings are brought against a person in respect of section 18 or paragraph 29(1)(a) or 151(1)(a); and\n(b) the person seeks to rely on subsection (1) of this section in the proceedings;\nthe person bears an evidential burden in relation to the matters set out in that subsection.\n(3) An egg is an egg laid by a female domestic chicken ( Gallus gallus domesticus ).\n(4) Free range egg has the meaning given by the information standard mentioned in paragraph (1)(a)."
+    },
+    "137B": {
+      "provision_key": "v3:f33cd102515d67b60f52f577bf56f2a113f7652dc839ac98f68460055bfdfabc",
+      "text": "137B Requirement to give information or documents\nIf:\n(a) an information standard for goods or services of a particular kind is in force; and\n(b) a person, in trade or commerce:\n(i) has supplied, or offered for supply, goods or services of that kind; or\n(ii) is supplying, or offering for supply, goods or services of that kind; or\n(iii) intends to supply, or offer for supply, goods or services of that kind; and\n(c) the regulator gives to the person a written request for information or documents to determine whether the person has complied, is complying, or will comply with the standard;\nthe person must, within the period specified in the request, give to the regulator the requested information or documents.\nNote: A pecuniary penalty may be imposed for a contravention of this subsection."
+    }
+  }
+}

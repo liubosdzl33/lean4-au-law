@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 179,
-    "counted_rows": 1363,
-    "assignments": 30459,
-    "disagreements": 9583,
-    "reports_with_disagreements": 139,
+    "reports": 180,
+    "counted_rows": 1367,
+    "assignments": 30763,
+    "disagreements": 9629,
+    "reports_with_disagreements": 140,
     "uncounted_rows": 260,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -25,6 +25,36 @@
           "label": "86_1",
           "assignments": 32,
           "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "acl_info_followup_comparisons.json",
+      "sha256": "54de9d5483c8be5ee84f911e4729f79a41cf15c02b4e393456cbf4e32f5e32e8",
+      "counted_rows": 4,
+      "assignments": 304,
+      "disagreements": 46,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "137AA_1",
+          "assignments": 128,
+          "disagreements": 32
+        },
+        {
+          "row": 3,
+          "label": "137B_duty",
+          "assignments": 128,
+          "disagreements": 6
+        },
+        {
+          "row": 4,
+          "label": "137B_complies",
+          "assignments": 16,
+          "disagreements": 8
         }
       ],
       "container": "list"

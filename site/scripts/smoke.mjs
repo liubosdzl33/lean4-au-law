@@ -559,6 +559,14 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem labelPresumptionRebuttable');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem labelPresumptionRebuttable/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  const followupLink = page.locator('.supplementary-models .text-link').filter({ hasText: /^Info follow-up →$/ });
+  assert.equal(await followupLink.innerText(), 'Info follow-up →');
+  await followupLink.click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer information enforcement/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem servicesDoNotUseGoodsExclusion');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem servicesDoNotUseGoodsExclusion/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

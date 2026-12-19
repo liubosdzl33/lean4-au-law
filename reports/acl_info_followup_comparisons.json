@@ -1,0 +1,641 @@
+{
+  "drafts_sha256": "80dc6cedd920ce7d985beb5a4e6c94254eb8ddcb8d9d14903c8fe82d2df4ef8a",
+  "model_sha256": "f5cf4fc3afebf38dd689c933304a8c253c679d4b87d4fd0b37965c84f0a06456",
+  "checks_sha256": "14274485e11b9869ee3eb1c3cfc93be8f37378bc168ff4121dc1552943c7f10d",
+  "comparisons": [
+    {
+      "section": "137AA_1",
+      "status": "compared",
+      "cases": 128,
+      "disagreements": 32,
+      "witnesses": [
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": false,
+            "subject_requirement": false,
+            "related_conduct": false,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": false,
+            "subject_requirement": false,
+            "related_conduct": false,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": false,
+            "subject_requirement": false,
+            "related_conduct": true,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": false,
+            "subject_requirement": false,
+            "related_conduct": true,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": false,
+            "subject_requirement": true,
+            "related_conduct": false,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": false,
+            "subject_requirement": true,
+            "related_conduct": false,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": false,
+            "subject_requirement": true,
+            "related_conduct": true,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": false,
+            "subject_requirement": true,
+            "related_conduct": true,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": true,
+            "subject_requirement": false,
+            "related_conduct": false,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": true,
+            "subject_requirement": false,
+            "related_conduct": false,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": true,
+            "subject_requirement": false,
+            "related_conduct": true,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": true,
+            "subject_requirement": false,
+            "related_conduct": true,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": true,
+            "subject_requirement": true,
+            "related_conduct": false,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": true,
+            "subject_requirement": true,
+            "related_conduct": false,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": true,
+            "subject_requirement": true,
+            "related_conduct": true,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": false,
+            "trade_supply_or_offer": true,
+            "subject_requirement": true,
+            "related_conduct": true,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": false,
+            "subject_requirement": false,
+            "related_conduct": false,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": false,
+            "subject_requirement": false,
+            "related_conduct": false,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": false,
+            "subject_requirement": false,
+            "related_conduct": true,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": false,
+            "subject_requirement": false,
+            "related_conduct": true,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": false,
+            "subject_requirement": true,
+            "related_conduct": false,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": false,
+            "subject_requirement": true,
+            "related_conduct": false,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": false,
+            "subject_requirement": true,
+            "related_conduct": true,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": false,
+            "subject_requirement": true,
+            "related_conduct": true,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": true,
+            "subject_requirement": false,
+            "related_conduct": false,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": true,
+            "subject_requirement": false,
+            "related_conduct": false,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": true,
+            "subject_requirement": false,
+            "related_conduct": true,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": true,
+            "subject_requirement": false,
+            "related_conduct": true,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": true,
+            "subject_requirement": true,
+            "related_conduct": false,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": true,
+            "subject_requirement": true,
+            "related_conduct": false,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": true,
+            "subject_requirement": true,
+            "related_conduct": true,
+            "breaches_requirement": false,
+            "goods": true,
+            "intended_overseas": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply_or_offer": true,
+            "subject_requirement": true,
+            "related_conduct": true,
+            "breaches_requirement": true,
+            "goods": true,
+            "intended_overseas": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1901,
+        "generated_tokens": 1072,
+        "elapsed_ms": 15483.32,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "137A_1",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 445,
+        "generated_tokens": 239,
+        "elapsed_ms": 3797.86,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "137B_duty",
+      "status": "compared",
+      "cases": 128,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply": true,
+            "past_supply": false,
+            "current_supply": false,
+            "intended_supply": true,
+            "regulator_request": true,
+            "compliance_purpose": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply": true,
+            "past_supply": false,
+            "current_supply": true,
+            "intended_supply": false,
+            "regulator_request": true,
+            "compliance_purpose": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply": true,
+            "past_supply": false,
+            "current_supply": true,
+            "intended_supply": true,
+            "regulator_request": true,
+            "compliance_purpose": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply": true,
+            "past_supply": true,
+            "current_supply": false,
+            "intended_supply": false,
+            "regulator_request": true,
+            "compliance_purpose": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply": true,
+            "past_supply": true,
+            "current_supply": false,
+            "intended_supply": true,
+            "regulator_request": true,
+            "compliance_purpose": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "standard_in_force": true,
+            "trade_supply": true,
+            "past_supply": true,
+            "current_supply": true,
+            "intended_supply": false,
+            "regulator_request": true,
+            "compliance_purpose": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 516,
+        "generated_tokens": 246,
+        "elapsed_ms": 3600.83,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "137B_complies",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 8,
+      "witnesses": [
+        {
+          "inputs": {
+            "request_duty": false,
+            "information_given": false,
+            "to_regulator": false,
+            "within_period": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "request_duty": false,
+            "information_given": false,
+            "to_regulator": false,
+            "within_period": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "request_duty": false,
+            "information_given": false,
+            "to_regulator": true,
+            "within_period": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "request_duty": false,
+            "information_given": false,
+            "to_regulator": true,
+            "within_period": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "request_duty": false,
+            "information_given": true,
+            "to_regulator": false,
+            "within_period": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "request_duty": false,
+            "information_given": true,
+            "to_regulator": false,
+            "within_period": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "request_duty": false,
+            "information_given": true,
+            "to_regulator": true,
+            "within_period": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "request_duty": false,
+            "information_given": true,
+            "to_regulator": true,
+            "within_period": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 495,
+        "generated_tokens": 188,
+        "elapsed_ms": 2337.64,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

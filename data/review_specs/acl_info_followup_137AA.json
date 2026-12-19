@@ -1,0 +1,129 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "137AA",
+  "provision_key": "v3:a704698045fef02656e7a0dc88865cb724f852d332e3e5c9c6852b33b2672721",
+  "provision_sha256": "c2ec5883d179e308188f5de5528bb266a82da850e12e1cda8f2b390f22bcfabf",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "137AA": {
+      "start": 0,
+      "end": 891,
+      "sha256": "c2ec5883d179e308188f5de5528bb266a82da850e12e1cda8f2b390f22bcfabf"
+    },
+    "137AA(1)": {
+      "start": 56,
+      "end": 660,
+      "sha256": "457661e0a3a5337588927dc4b311a4b06132b0e40367a8613cfdcf43b4d71fca"
+    },
+    "137AA(2)": {
+      "start": 661,
+      "end": 751,
+      "sha256": "656892477806a5883ff67224ecedc14c226a30f1681ccf706831c03ac1e75fd2"
+    },
+    "137AA(3)": {
+      "start": 752,
+      "end": 891,
+      "sha256": "0a7ed5d63da9086e8be2b4df592a9b2665518f5a93b1147f339519f5d15d768b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_info_followup_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "standardInForce",
+        "tradePastSupplyOrOffer",
+        "subjectToSpecifiedRequirement",
+        "relatedConduct",
+        "contravenesRequirement",
+        "goods",
+        "intendedOutsideAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "tradePastSupplyOrOffer"
+          },
+          {
+            "var": "subjectToSpecifiedRequirement"
+          },
+          {
+            "var": "relatedConduct"
+          },
+          {
+            "var": "contravenesRequirement"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "goods"
+                },
+                {
+                  "var": "intendedOutsideAustralia"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The specified requirement must be contravened by conduct related to the trade supply or offer. Goods intended for use outside Australia are excluded.",
+      "passage_ids": [
+        "137AA(1)"
+      ]
+    },
+    {
+      "id": "acl_info_followup_specified",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "requirementApplies",
+        "standardDesignates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirementApplies"
+          },
+          {
+            "var": "standardDesignates"
+          }
+        ]
+      },
+      "review_note": "The person must be subject to a requirement under a provision designated by the standard for this section.",
+      "passage_ids": [
+        "137AA(1)"
+      ]
+    },
+    {
+      "id": "acl_info_followup_export_rules",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "section137AA",
+        "goods"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section137AA"
+          },
+          {
+            "var": "goods"
+          }
+        ]
+      },
+      "review_note": "The section 136(6) and (7) rules apply with necessary changes for this section. The existing export presumption model supplies their conditions.",
+      "passage_ids": [
+        "137AA(3)"
+      ]
+    }
+  ]
+}

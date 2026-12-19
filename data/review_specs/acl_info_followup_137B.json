@@ -1,0 +1,103 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "137B",
+  "provision_key": "v3:f33cd102515d67b60f52f577bf56f2a113f7652dc839ac98f68460055bfdfabc",
+  "provision_sha256": "6ec42004391dee122a2e20cbc4994501242881ce0bf8503f9a2dac96cd668117",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "137B": {
+      "start": 0,
+      "end": 796,
+      "sha256": "6ec42004391dee122a2e20cbc4994501242881ce0bf8503f9a2dac96cd668117"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_info_followup_request_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "standardInForce",
+        "trade",
+        "pastSupplyOrOffer",
+        "currentSupplyOrOffer",
+        "intendedSupplyOrOffer",
+        "regulatorWrittenRequest",
+        "compliancePurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "trade"
+          },
+          {
+            "or": [
+              {
+                "var": "pastSupplyOrOffer"
+              },
+              {
+                "var": "currentSupplyOrOffer"
+              },
+              {
+                "var": "intendedSupplyOrOffer"
+              }
+            ]
+          },
+          {
+            "var": "regulatorWrittenRequest"
+          },
+          {
+            "var": "compliancePurpose"
+          }
+        ]
+      },
+      "review_note": "A written regulator request to determine past, current or future compliance triggers the duty for the relevant trade supply or offer.",
+      "passage_ids": [
+        "137B"
+      ]
+    },
+    {
+      "id": "acl_info_followup_request_complies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "duty",
+        "informationOrDocumentsGiven",
+        "toRegulator",
+        "withinSpecifiedPeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "informationOrDocumentsGiven"
+              },
+              {
+                "var": "toRegulator"
+              },
+              {
+                "var": "withinSpecifiedPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The requested information or documents must be given to the regulator within the period specified in the request.",
+      "passage_ids": [
+        "137B"
+      ]
+    }
+  ]
+}

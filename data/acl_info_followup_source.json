@@ -1,0 +1,8 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "model_path": "LeanAuLaw/Commonwealth/ConsumerInformationEnforcement.lean",
+  "evidence_path": "data/acl_info_followup_evidence.json",
+  "evidence_sha256": "3b1a546f7b444f74de73e329911c8d88a1747bfb8b0fe7522952f62295848f66"
+}

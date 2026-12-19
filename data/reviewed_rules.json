@@ -227245,6 +227245,330 @@
       "excerpt_sha256": "2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services / subsection (2)"
+    },
+    {
+      "id": "acl_info_followup_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified requirement must be contravened by conduct related to the trade supply or offer. Goods intended for use outside Australia are excluded.",
+      "boolean_inputs": [
+        "standardInForce",
+        "tradePastSupplyOrOffer",
+        "subjectToSpecifiedRequirement",
+        "relatedConduct",
+        "contravenesRequirement",
+        "goods",
+        "intendedOutsideAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "tradePastSupplyOrOffer"
+          },
+          {
+            "var": "subjectToSpecifiedRequirement"
+          },
+          {
+            "var": "relatedConduct"
+          },
+          {
+            "var": "contravenesRequirement"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "goods"
+                },
+                {
+                  "var": "intendedOutsideAustralia"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137AA",
+      "provision_key": "v3:a704698045fef02656e7a0dc88865cb724f852d332e3e5c9c6852b33b2672721",
+      "extractor_version": 5,
+      "excerpt_sha256": "c2ec5883d179e308188f5de5528bb266a82da850e12e1cda8f2b390f22bcfabf",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137AA Other non ‑ compliance with information standards / subsection (1)"
+    },
+    {
+      "id": "acl_info_followup_specified",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person must be subject to a requirement under a provision designated by the standard for this section.",
+      "boolean_inputs": [
+        "requirementApplies",
+        "standardDesignates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirementApplies"
+          },
+          {
+            "var": "standardDesignates"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137AA",
+      "provision_key": "v3:a704698045fef02656e7a0dc88865cb724f852d332e3e5c9c6852b33b2672721",
+      "extractor_version": 5,
+      "excerpt_sha256": "c2ec5883d179e308188f5de5528bb266a82da850e12e1cda8f2b390f22bcfabf",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137AA Other non ‑ compliance with information standards / subsection (1)"
+    },
+    {
+      "id": "acl_info_followup_export_rules",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section 136(6) and (7) rules apply with necessary changes for this section. The existing export presumption model supplies their conditions.",
+      "boolean_inputs": [
+        "section137AA",
+        "goods"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section137AA"
+          },
+          {
+            "var": "goods"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137AA",
+      "provision_key": "v3:a704698045fef02656e7a0dc88865cb724f852d332e3e5c9c6852b33b2672721",
+      "extractor_version": 5,
+      "excerpt_sha256": "c2ec5883d179e308188f5de5528bb266a82da850e12e1cda8f2b390f22bcfabf",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137AA Other non ‑ compliance with information standards / subsection (3)"
+    },
+    {
+      "id": "acl_info_followup_safe_harbour",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only the listed provisions are excluded for free-range labelling or display while all relevant requirements in the egg information standard are met.",
+      "boolean_inputs": [
+        "listedProvision",
+        "labellingOrDisplaying",
+        "asFreeRange",
+        "standardForEggs",
+        "allRelevantCompliedAtTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedProvision"
+          },
+          {
+            "var": "labellingOrDisplaying"
+          },
+          {
+            "var": "asFreeRange"
+          },
+          {
+            "var": "standardForEggs"
+          },
+          {
+            "var": "allRelevantCompliedAtTime"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137A",
+      "provision_key": "v3:087721e3d3c9c889d44e7d3ccd6b127a8101728d00e6d924c630d7e798f2b667",
+      "extractor_version": 5,
+      "excerpt_sha256": "ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs / subsection (1)"
+    },
+    {
+      "id": "acl_info_followup_listed_provision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The safe harbour concerns section 18 or paragraph 29(1)(a) or 151(1)(a).",
+      "boolean_inputs": [
+        "section18",
+        "paragraph29a",
+        "paragraph151a"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section18"
+          },
+          {
+            "var": "paragraph29a"
+          },
+          {
+            "var": "paragraph151a"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137A",
+      "provision_key": "v3:087721e3d3c9c889d44e7d3ccd6b127a8101728d00e6d924c630d7e798f2b667",
+      "extractor_version": 5,
+      "excerpt_sha256": "ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs / subsection (1)"
+    },
+    {
+      "id": "acl_info_followup_burden",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person relying on subsection (1) in the specified proceedings bears an evidential burden.",
+      "boolean_inputs": [
+        "listedProceedings",
+        "reliesOnSafeHarbour"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedProceedings"
+          },
+          {
+            "var": "reliesOnSafeHarbour"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137A",
+      "provision_key": "v3:087721e3d3c9c889d44e7d3ccd6b127a8101728d00e6d924c630d7e798f2b667",
+      "extractor_version": 5,
+      "excerpt_sha256": "ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs / subsection (2)"
+    },
+    {
+      "id": "acl_info_followup_egg",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An egg for this section is laid by a female domestic chicken of the specified species.",
+      "boolean_inputs": [
+        "laidByFemaleDomesticChicken"
+      ],
+      "formula": {
+        "var": "laidByFemaleDomesticChicken"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137A",
+      "provision_key": "v3:087721e3d3c9c889d44e7d3ccd6b127a8101728d00e6d924c630d7e798f2b667",
+      "extractor_version": 5,
+      "excerpt_sha256": "ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs / subsection (3)"
+    },
+    {
+      "id": "acl_info_followup_free_range_meaning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The meaning of free range egg is supplied by the relevant information standard for eggs.",
+      "boolean_inputs": [
+        "meaningFromRelevantEggStandard"
+      ],
+      "formula": {
+        "var": "meaningFromRelevantEggStandard"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137A",
+      "provision_key": "v3:087721e3d3c9c889d44e7d3ccd6b127a8101728d00e6d924c630d7e798f2b667",
+      "extractor_version": 5,
+      "excerpt_sha256": "ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs / subsection (4)"
+    },
+    {
+      "id": "acl_info_followup_request_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written regulator request to determine past, current or future compliance triggers the duty for the relevant trade supply or offer.",
+      "boolean_inputs": [
+        "standardInForce",
+        "trade",
+        "pastSupplyOrOffer",
+        "currentSupplyOrOffer",
+        "intendedSupplyOrOffer",
+        "regulatorWrittenRequest",
+        "compliancePurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standardInForce"
+          },
+          {
+            "var": "trade"
+          },
+          {
+            "or": [
+              {
+                "var": "pastSupplyOrOffer"
+              },
+              {
+                "var": "currentSupplyOrOffer"
+              },
+              {
+                "var": "intendedSupplyOrOffer"
+              }
+            ]
+          },
+          {
+            "var": "regulatorWrittenRequest"
+          },
+          {
+            "var": "compliancePurpose"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137B",
+      "provision_key": "v3:f33cd102515d67b60f52f577bf56f2a113f7652dc839ac98f68460055bfdfabc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6ec42004391dee122a2e20cbc4994501242881ce0bf8503f9a2dac96cd668117",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137B Requirement to give information or documents"
+    },
+    {
+      "id": "acl_info_followup_request_complies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The requested information or documents must be given to the regulator within the period specified in the request.",
+      "boolean_inputs": [
+        "duty",
+        "informationOrDocumentsGiven",
+        "toRegulator",
+        "withinSpecifiedPeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "informationOrDocumentsGiven"
+              },
+              {
+                "var": "toRegulator"
+              },
+              {
+                "var": "withinSpecifiedPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "137B",
+      "provision_key": "v3:f33cd102515d67b60f52f577bf56f2a113f7652dc839ac98f68460055bfdfabc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6ec42004391dee122a2e20cbc4994501242881ce0bf8503f9a2dac96cd668117",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137B Requirement to give information or documents"
     }
   ]
 }

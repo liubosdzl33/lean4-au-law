@@ -766,3 +766,5 @@ import LeanAuLaw.Commonwealth.ConsumerRecallDuties
 import LeanAuLaw.Commonwealth.ConsumerSafetyReporting
 
 import LeanAuLaw.Commonwealth.ConsumerInformationStandards
+
+import LeanAuLaw.Commonwealth.ConsumerInformationEnforcement

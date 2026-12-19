@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from tools import run_schedule_campaign as campaign
 from tools.propose_boolean_rule import lean_candidate, validate_candidate
-from tools.run_splash_schedule_worker import choose_model, validate_config, ASSIGNMENTS
+from tools.run_splash_schedule_worker import choose_model, validate_config, validate_assignments, ASSIGNMENTS, RESERVATIONS
 from tools.summarize_schedule_campaign import summarize
 from tools.report_schedule_coverage import coverage
 
@@ -132,6 +132,11 @@ class ScheduleCampaignTests(unittest.TestCase):
 
     def test_splash_assignments_are_disjoint_and_gated(self):
         assignments = json.loads(ASSIGNMENTS.read_text())
+        reservations = json.loads(RESERVATIONS.read_text())
+        validate_assignments(assignments, reservations)
+        duplicate = {"reservations": reservations["reservations"] + [{**assignments["jenks-m3max"]["jobs"][0], "owner": "other"}]}
+        with self.assertRaises(ValueError):
+            validate_assignments(assignments, duplicate)
         jobs = [(j["source"], j["version"], j["schedule"])
                 for a in assignments.values() for j in a["jobs"]]
         self.assertEqual(len(jobs), len(set(jobs)))

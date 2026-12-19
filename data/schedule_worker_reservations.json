@@ -1,0 +1,7 @@
+{
+  "reservations": [
+    {"owner": "pc-strata", "source": "privacy-act-1988", "version": "C2026C00555", "schedule": "1"},
+    {"owner": "pc-strata", "source": "privacy-act-1988", "version": "C2026C00555", "schedule": "2"},
+    {"owner": "local-ollama", "source": "competition-consumer-act-2010", "version": "C2026C00486", "schedule": "2"}
+  ]
+}

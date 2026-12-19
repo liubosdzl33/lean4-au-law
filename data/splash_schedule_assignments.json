@@ -2,15 +2,15 @@
   "jenks-m3max": {
     "local_port": 18383,
     "jobs": [
-      {"source": "privacy-act-1988", "version": "C2026C00555", "schedule": "1"}
+      {"source": "competition-consumer-act-2010", "version": "C2026C00486", "schedule": "1", "segmentation": "epub-clause-v2"}
     ]
   },
   "fil-m1max": {
     "local_port": 18384,
     "jobs": [
-      {"source": "goods-and-services-tax-act-1999", "version": "C2026C00081", "schedule": "1"},
-      {"source": "goods-and-services-tax-act-1999", "version": "C2026C00081", "schedule": "2"},
-      {"source": "goods-and-services-tax-act-1999", "version": "C2026C00081", "schedule": "3"}
+      {"source": "goods-and-services-tax-act-1999", "version": "C2026C00081", "schedule": "1", "segmentation": "epub-clause-v2"},
+      {"source": "goods-and-services-tax-act-1999", "version": "C2026C00081", "schedule": "2", "segmentation": "epub-clause-v2"},
+      {"source": "goods-and-services-tax-act-1999", "version": "C2026C00081", "schedule": "3", "segmentation": "fixed"}
     ]
   }
 }

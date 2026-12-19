@@ -16,6 +16,30 @@ from tools.worker_http import read_token, request_json
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = Path.home() / ".config/lean-au-law"
 ASSIGNMENTS = ROOT / "data/splash_schedule_assignments.json"
+RESERVATIONS = ROOT / "data/schedule_worker_reservations.json"
+
+
+def validate_assignments(assignments, reservations):
+    """Reject duplicate schedule ownership before opening a worker tunnel."""
+    owners = {}
+    ports = set()
+    def reserve(job, owner):
+        key = (job["source"], job["version"], job["schedule"].upper())
+        if key in owners:
+            raise ValueError(f"duplicate schedule ownership: {key}")
+        owners[key] = owner
+    for job in reservations["reservations"]:
+        reserve(job, job["owner"])
+    for name, assignment in assignments.items():
+        port = assignment["local_port"]
+        if type(port) is not int or not 1024 <= port <= 65535 or port in ports:
+            raise ValueError("invalid or duplicate worker port")
+        ports.add(port)
+        for job in assignment["jobs"]:
+            if job.get("segmentation", "fixed") not in ("fixed", "pdf-numbered", "epub-clause", "epub-clause-v2"):
+                raise ValueError("invalid schedule segmentation")
+            reserve(job, name)
+    return owners
 
 
 def choose_model(models, configured=None):
@@ -60,7 +84,7 @@ def run_jobs(name, assignment, ssh_path, token_path):
             output = ROOT / "reports" / f"splash-{name}-{job['source']}-s{job['schedule']}.jsonl"
             command = [sys.executable, "-m", "tools.run_schedule_campaign", "--source", job["source"],
                        "--version", job["version"], "--schedule", job["schedule"], "--output", str(output),
-                       "--backend", "splash", "--api-base", base, "--model", model,
+                       "--segmentation", job.get("segmentation", "fixed"), "--backend", "splash", "--api-base", base, "--model", model,
                        "--idle-worker-config", str(ssh_path), "--max-new", "20", "--retry-failed"]
             while True:
                 result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True)
@@ -86,6 +110,7 @@ def main():
     parser.add_argument("--worker", required=True)
     args = parser.parse_args()
     assignments = json.loads(ASSIGNMENTS.read_text())
+    validate_assignments(assignments, json.loads(RESERVATIONS.read_text()))
     if args.worker not in assignments:
         parser.error("unknown worker")
     ssh_path = CONFIG / "workers" / f"{args.worker}-ssh.json"

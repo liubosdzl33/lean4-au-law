@@ -121,3 +121,18 @@ python3 -m tools.run_segment_campaign --backend splash \
 Use `--status` with the same settings to inspect that worker's checkpoints.
 The SSH configuration must identify the same Mac and local port as the
 tunnel. Keep the tunnel running. Splash results remain unreviewed drafts.
+
+## Schedule ownership
+
+The [Mac assignments](../data/splash_schedule_assignments.json) reserve
+Australian Consumer Law Schedule 1 for the M3 Max and GST Act Schedules 1–3
+for the M1 Max. The [other worker reservations](../data/schedule_worker_reservations.json)
+record the PC's Privacy Act schedules and the local consumer-law schedule.
+The launcher rejects duplicate schedule ownership before opening a tunnel.
+Update the reservations whenever assigning a schedule outside the Mac launcher.
+
+These assignments are ready to run after the SSH configurations and tokens
+are installed. They do not establish that either Mac is connected. Schedule 3
+of the GST Act uses fixed segmentation because its EPUB headings do not pass
+the numbered-clause splitter. Checkpoints and resulting drafts remain separate
+for each worker.

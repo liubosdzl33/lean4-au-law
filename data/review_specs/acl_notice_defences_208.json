@@ -1,0 +1,137 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "208",
+  "provision_key": "v3:0aca29b4eb0dd9d2b5fd0181c0358465708b85c5645401511c3a265a29bb3f6e",
+  "provision_sha256": "9e1b879dce5a8a53f766c84b135d08537244c334952f18792cc77a05c2cb4f9a",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "208": {
+      "start": 0,
+      "end": 1211,
+      "sha256": "9e1b879dce5a8a53f766c84b135d08537244c334952f18792cc77a05c2cb4f9a"
+    },
+    "208(1)": {
+      "start": 42,
+      "end": 407,
+      "sha256": "cbe85462f281a30d0468a1660dac44d56296728023199c67696690c1ec1b052b"
+    },
+    "208(2)": {
+      "start": 408,
+      "end": 691,
+      "sha256": "3bdb4ef2ff1a1debadaa21f4ec31b83f2613191abb2b7e0e468be263e07dd663"
+    },
+    "208(3)": {
+      "start": 692,
+      "end": 1211,
+      "sha256": "4376fe131f361aa29c5cd0c055a2b9cc1efcf212f80f4b56002220ee6ce7cd3d"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_notice_defences_person_excluded_208",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employeeOrAgent",
+        "corporate",
+        "director"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employeeOrAgent"
+          },
+          {
+            "and": [
+              {
+                "var": "corporate"
+              },
+              {
+                "var": "director"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An act or default of an employee or agent, or a director of a corporate defendant, is excluded at the time of contravention.",
+      "passage_ids": [
+        "208(2)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_notice_208",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "courtLeave",
+        "timelyWrittenIdentifyingNotice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "courtLeave"
+          },
+          {
+            "var": "timelyWrittenIdentifyingNotice"
+          }
+        ]
+      },
+      "review_note": "Leave or a written identifying notice served on the prosecutor no later than seven days before the hearing permits reliance on another person’s act or default.",
+      "passage_ids": [
+        "208(3)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_defence_208",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonablePrecautions",
+        "dueDiligence",
+        "accidentOrOtherBeyondControl",
+        "otherActOrDefault",
+        "excludedPerson",
+        "leaveOrNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablePrecautions"
+          },
+          {
+            "var": "dueDiligence"
+          },
+          {
+            "or": [
+              {
+                "var": "accidentOrOtherBeyondControl"
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherActOrDefault"
+                  },
+                  {
+                    "not": {
+                      "var": "excludedPerson"
+                    }
+                  },
+                  {
+                    "var": "leaveOrNotice"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The defendant proves precautions and diligence and a qualifying cause. An act or default of another person is subject to subsections 2 and 3; an independently proven accident or other external cause remains separate.",
+      "passage_ids": [
+        "208(1)"
+      ]
+    }
+  ]
+}

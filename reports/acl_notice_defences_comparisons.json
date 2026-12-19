@@ -1,0 +1,74 @@
+{
+  "drafts_sha256": "dda765054d75584b7b22f72c22e8e57d899b47a4cdd819394bde52dc1b1b05b7",
+  "model_sha256": "015a44e3ff75d7df12e176020b6c7a3b0737edeae710d0cdf7ff342434727a68",
+  "checks_sha256": "dbd4c86bb6587844e8f38d6d8269d35f1cb1e86158946de524b328b347413539",
+  "comparisons": [
+    {
+      "section": "205_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 391,
+        "generated_tokens": 173,
+        "elapsed_ms": 2592.03,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "205_2",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 386,
+        "generated_tokens": 223,
+        "elapsed_ms": 3028.17,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "207_2",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "employee_or_agent": true,
+            "corporate": true,
+            "director": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 370,
+        "generated_tokens": 204,
+        "elapsed_ms": 2179.22,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "208_3",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 406,
+        "generated_tokens": 181,
+        "elapsed_ms": 2789.69,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

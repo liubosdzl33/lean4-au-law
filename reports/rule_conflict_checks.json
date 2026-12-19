@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "6f8285f3429eb9710f88a277c2d88e1ccca511ebd8e043ad499ac75bfa8bda51",
+  "scenarios_sha256": "003d3b04c8bb7a0702d3c2222193d3feb4cc971629b86f0acf88ed2939933098",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -36767,6 +36767,228 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "192",
           "sha256": "b3a6254816101fa7132fe0536643a997e542b9d81a9eba4383e72cc7e04c75d5"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-defences-incrimination",
+      "interpretation": "The section 205 exception excludes the notice offence screen.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_incrimination_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "205",
+          "sha256": "88d3cf75e08a4050c6e04317c51b4eb1e3f0d68c1445e003c06afe187711f971"
+        },
+        {
+          "id": "acl_notice_defences_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "205",
+          "sha256": "c88d5a5e6a159801386cdde4d6e5aae87cd54659dbde59543639a940195c513b"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-defences-disclosure",
+      "interpretation": "An accompanying disclosure excludes the section 206 document route.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_document",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "206",
+          "sha256": "beb2e35ff53b4e6817954b378a6d06df1b82b3b369b058004fac889d34e5e329"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-defences-information-route",
+      "interpretation": "The section 206 information route excludes information that could not have been known to be false or misleading.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_information",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "206",
+          "sha256": "d30138aa88637327cd16871faf0bfdacb99f70de554b57b12714ba1ed9542c12"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-defences-reliance",
+      "interpretation": "Reliance on an excluded supplier prevents the section 207 defence.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 41,
+      "barred": 40,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_defence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "207",
+          "sha256": "74415e6e7162ab767c1f586d049f19ea2aef81c637e3d52f4a31b410b66572b3"
+        },
+        {
+          "id": "acl_notice_defences_notice",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "207",
+          "sha256": "c9bf6177f4c0d4f5d6c2201c3ea2e6ad04ff4ff5af919df6ec24f26ec751f264"
+        },
+        {
+          "id": "acl_notice_defences_person_excluded",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "207",
+          "sha256": "c614e46156a00064745b9b98cc058c7577eb1793c0cfe63b1d4696044a32347b"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-defences-notice",
+      "interpretation": "Reliance requires leave or timely notice.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_defence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "207",
+          "sha256": "74415e6e7162ab767c1f586d049f19ea2aef81c637e3d52f4a31b410b66572b3"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-defences-diligence",
+      "interpretation": "Section 208 requires due diligence even for an independent cause.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 9,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_defence_208",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "208",
+          "sha256": "2735ae05c520888c7a2fdc9303edc10566841837a92b335fcf349dbf830e6e29"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-defences-other-person",
+      "interpretation": "The other-person route excludes an employee, agent or applicable director.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_defence_208",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "208",
+          "sha256": "2735ae05c520888c7a2fdc9303edc10566841837a92b335fcf349dbf830e6e29"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-defences-independent",
+      "interpretation": "An independently proven accident or external cause can coexist with an excluded person finding.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 9,
+      "barred": 32,
+      "overlap": 4,
+      "witnesses": [
+        {
+          "reasonablePrecautions": true,
+          "dueDiligence": true,
+          "accidentOrOtherBeyondControl": true,
+          "otherActOrDefault": false,
+          "excludedPerson": true,
+          "leaveOrNotice": false
+        },
+        {
+          "reasonablePrecautions": true,
+          "dueDiligence": true,
+          "accidentOrOtherBeyondControl": true,
+          "otherActOrDefault": false,
+          "excludedPerson": true,
+          "leaveOrNotice": true
+        },
+        {
+          "reasonablePrecautions": true,
+          "dueDiligence": true,
+          "accidentOrOtherBeyondControl": true,
+          "otherActOrDefault": true,
+          "excludedPerson": true,
+          "leaveOrNotice": false
+        },
+        {
+          "reasonablePrecautions": true,
+          "dueDiligence": true,
+          "accidentOrOtherBeyondControl": true,
+          "otherActOrDefault": true,
+          "excludedPerson": true,
+          "leaveOrNotice": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_defence_208",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "208",
+          "sha256": "2735ae05c520888c7a2fdc9303edc10566841837a92b335fcf349dbf830e6e29"
+        }
+      ]
+    },
+    {
+      "id": "acl-notice-defences-publisher",
+      "interpretation": "A reason to suspect defeats the section 209 publisher defence.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_publisher_defence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "209",
+          "sha256": "6cb704d195f91197ccad4cd23069d0b6381435aba9a55334c27ed54493849096"
         }
       ]
     }

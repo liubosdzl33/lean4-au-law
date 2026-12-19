@@ -1,0 +1,131 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "207",
+  "provision_key": "v3:a8b96edcfd46b2639113e7aa731a0d6f7e28f854630c2aab1b4d6712d37ac924",
+  "provision_sha256": "d0c4b95c45a0f4fc0fe147946f6abf913d8d9ec9603cb64f11168381d6c20794",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "207": {
+      "start": 0,
+      "end": 1186,
+      "sha256": "d0c4b95c45a0f4fc0fe147946f6abf913d8d9ec9603cb64f11168381d6c20794"
+    },
+    "207(1)": {
+      "start": 31,
+      "end": 311,
+      "sha256": "4e471178c73c00814dd3153e6ac66ac67b62983cbc1299aa122e70c66d78efdc"
+    },
+    "207(2)": {
+      "start": 312,
+      "end": 652,
+      "sha256": "8f79d67a776573f353e3a4404b9e7718c0c215e322afdd1be9f861bdd3f035a7"
+    },
+    "207(3)": {
+      "start": 653,
+      "end": 1186,
+      "sha256": "f8afb90e08c54f046e27fe8dba5767b1b374549225076c6d0ef4aed285a6fb7d"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_notice_defences_person_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employeeOrAgent",
+        "corporate",
+        "director"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employeeOrAgent"
+          },
+          {
+            "and": [
+              {
+                "var": "corporate"
+              },
+              {
+                "var": "director"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The information supplier was an employee or agent, or a director of a corporate defendant, at the time of contravention.",
+      "passage_ids": [
+        "207(2)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "courtLeave",
+        "timelyWrittenIdentifyingNotice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "courtLeave"
+          },
+          {
+            "var": "timelyWrittenIdentifyingNotice"
+          }
+        ]
+      },
+      "review_note": "Leave or a written identifying notice served on the prosecutor no later than seven days before the hearing permits reliance.",
+      "passage_ids": [
+        "207(3)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "provenReasonableCausalMistake",
+        "reliesOnInformation",
+        "excludedSupplier",
+        "leaveOrNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provenReasonableCausalMistake"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "reliesOnInformation"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "excludedSupplier"
+                    }
+                  },
+                  {
+                    "var": "leaveOrNotice"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The defendant must prove a reasonable causal mistake. Information reliance is subject to subsections 2 and 3.",
+      "passage_ids": [
+        "207(1)"
+      ]
+    }
+  ]
+}

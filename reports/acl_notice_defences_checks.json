@@ -1,0 +1,32 @@
+{
+  "evidence_sha256": "3a3e7ecba0fc6fe2c7bfd18127bbfbd15619cb45763364c32178230e54356eb0",
+  "specs_sha256": {
+    "acl_notice_defences_205.json": "ea25affc2b144d6c2ed58d110eb75851172f80aca5cabe9d4bfbda4e73865425",
+    "acl_notice_defences_206.json": "3ae1867766e0272fc16a44f1f0508c2e4ed0a5674a46b6c2cc25bb2d4ad57ce7",
+    "acl_notice_defences_207.json": "ed02ba2808d2a9383e0843bbda906ca0696278d9c597ed561f53f09fed9ae7e8",
+    "acl_notice_defences_208.json": "17b067ce4be70f34e6f5057519a2fa5de37221c2608c1d98d995742130a8b13c",
+    "acl_notice_defences_209.json": "501cfaa21f0a2aba4efa6f6e13c4034d95ed9e27eb30bd1be41b80ef2680a958"
+  },
+  "model_sha256": "015a44e3ff75d7df12e176020b6c7a3b0737edeae710d0cdf7ff342434727a68",
+  "generated_sha256": "257fee8f2a8104a85005bdd638c6f3f173ec0ebe5630de0f1fbfe010c83f1b3d",
+  "cases": {
+    "notice_failure": 8,
+    "incrimination_exception": 8,
+    "offence": 4,
+    "information": 16,
+    "document": 32,
+    "person_excluded": 8,
+    "notice": 4,
+    "defence": 16,
+    "person_excluded_208": 8,
+    "notice_208": 4,
+    "defence_208": 64,
+    "publisher_defence": 32,
+    "corporate_205": 2,
+    "individual_205": 2,
+    "corporate_206": 2,
+    "individual_206": 2
+  },
+  "assignments": 212,
+  "limits": "Selected ACL sections 205–209. Prosecution, proof and notice findings are supplied."
+}

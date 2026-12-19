@@ -1,0 +1,27 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "205": {
+      "provision_key": "v3:5f41cdaab5b66fd2c2f5362e88f790691894e8254632395fd267e247e4637787",
+      "text": "205 Compliance with substantiation notices\n(1) A person commits an offence if the person:\n(a) is given a substantiation notice; and\n(b) refuses or fails to comply with it within the substantiation notice compliance period for the notice.\nPenalty:\n(a) if the person is a body corporate—$16,500; or\n(b) if the person is not a body corporate—$3,300.\n(2) Subsection (1) does not apply if:\n(a) the person is an individual; and\n(b) the person refuses or fails to give particular information or produce a particular document in compliance with a substantiation notice; and\n(c) the information, or production of the document, might tend to incriminate the individual or to expose the individual to a penalty.\n(3) Subsection (1) is an offence of strict liability."
+    },
+    "206": {
+      "provision_key": "v3:e6a5a874bb019e5a8a0d4b93f28de0da3066e759a6fad0b6606bc120cbd1ed05",
+      "text": "206 False or misleading information etc.\n(1) A person commits an offence if the person, in compliance or purported compliance with a substantiation notice given by the regulator:\n(a) gives to the regulator false or misleading information; or\n(b) produces to the regulator documents that contain false or misleading information.\nPenalty:\n(a) if the person is a body corporate—$27,500; or\n(b) if the person is not a body corporate—$5,500.\n(2) This section does not apply to:\n(a) information that the person could not have known was false or misleading; or\n(b) the production to the regulator of a document containing false or misleading information if the document is accompanied by a statement of the person that the information is false or misleading.\n(3) Subsection (1) is an offence of strict liability."
+    },
+    "207": {
+      "provision_key": "v3:a8b96edcfd46b2639113e7aa731a0d6f7e28f854630c2aab1b4d6712d37ac924",
+      "text": "207 Reasonable mistake of fact\n(1) In a prosecution for a contravention of a provision of this Chapter, it is a defence if the defendant proves that the contravention was caused by a reasonable mistake of fact, including a mistake of fact caused by reasonable reliance on information supplied by another person.\n(2) However, subsection (1) does not apply in relation to information relied upon by the defendant that was supplied to the defendant by another person who was, at the time when the contravention occurred:\n(a) an employee or agent of the defendant; or\n(b) if the defendant is a body corporate—a director, employee or agent of the defendant.\n(3) If a defence provided by subsection (1) involves an allegation that a contravention was due to reliance on information supplied by another person, the defendant is not entitled to rely on that defence unless:\n(a) the court gives leave; or\n(b) the defendant has, not later than 7 days before the day on which the hearing of the proceeding commences, served on the person who instituted the proceeding a written notice giving such information as the defendant then had that would identify or assist in identifying the other person."
+    },
+    "208": {
+      "provision_key": "v3:0aca29b4eb0dd9d2b5fd0181c0358465708b85c5645401511c3a265a29bb3f6e",
+      "text": "208 Act or default of another person etc.\n(1) In a prosecution for a contravention of a provision of this Chapter, it is a defence if the defendant proves that:\n(a) the contravention was due to the act or default of another person, to an accident or to some other cause beyond the defendant’s control; and\n(b) the defendant took reasonable precautions and exercised due diligence to avoid the contravention.\n(2) However, subsection (1) does not apply in relation to the act or default of another person who was, at the time when the contravention occurred:\n(a) an employee or agent of the defendant; or\n(b) if the defendant is a body corporate—a director, employee or agent of the defendant.\n(3) If a defence provided by subsection (1) involves an allegation that a contravention was due to the act or default of another person, the defendant is not entitled to rely on that defence unless:\n(a) the court gives leave; or\n(b) the defendant has, not later than 7 days before the day on which the hearing of the proceeding commences, served on the person who instituted the proceeding a written notice giving such information as the defendant then had that would identify or assist in identifying the other person."
+    },
+    "209": {
+      "provision_key": "v3:b64229ff789f61d584f05890c5a6764595efae831bee5de791d279c1df16d829",
+      "text": "209 Publication of advertisements in the ordinary course of business\nIn a prosecution for a contravention of a provision of this Chapter that was committed by publication of an advertisement, it is a defence if the defendant proves that:\n(a) the defendant is a person whose business it is to publish or arrange for the publication of advertisements; and\n(b) the defendant received the advertisement for publication in the ordinary course of business; and\n(c) the defendant did not know, and had no reason to suspect, that its publication would amount to a contravention of such a provision."
+    }
+  }
+}

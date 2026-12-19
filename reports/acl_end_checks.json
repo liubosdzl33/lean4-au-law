@@ -9,7 +9,7 @@
     "acl_end_91.json": "0412b7e9142112072c56cf4072f65d0492c451379ca13883ccb54af6de0b6db1"
   },
   "model_sha256": "84fd61315ac9f9d00e8d536353418a3fadd26a1f6955076611869208ce63978b",
-  "generated_sha256": "b255ed54f1e44d20b4107a9c493119598cf502e4fe25743ee643231c5ea4a4b4",
+  "generated_sha256": "257fee8f2a8104a85005bdd638c6f3f173ec0ebe5630de0f1fbfe010c83f1b3d",
   "cases": {
     "prohibited": 32,
     "goods": 4,

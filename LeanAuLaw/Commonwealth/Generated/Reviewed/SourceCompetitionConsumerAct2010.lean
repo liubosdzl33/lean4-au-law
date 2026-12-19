@@ -20380,6 +20380,336 @@ theorem acl_warranty_offence_individual_depends_on_bodyCorporate :
 theorem acl_warranty_offence_individual_rejecting_assignment :
     acl_warranty_offence_individual true = false := rfl
 
+/- Reviewed on 2026-12-19. A person given a substantiation notice refuses or fails to comply within its compliance period. Refusal or failure and timing concern the same notice.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 5 — Offences relating to substantiation notices / section 205 Compliance with substantiation notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: bbc6f4861c7073f8ff3f083f6dcda9c7354aabced3e07a47f58b931460173976. -/
+def acl_notice_defences_notice_failure (givenNotice refusedOrFailed withinPeriod : Bool) : Bool :=
+  (givenNotice && refusedOrFailed && (!withinPeriod))
+theorem acl_notice_defences_notice_failure_satisfying_assignment :
+    acl_notice_defences_notice_failure true true false = true := rfl
+theorem acl_notice_defences_notice_failure_depends_on_givenNotice :
+    (acl_notice_defences_notice_failure false true false = false) ∧
+      acl_notice_defences_notice_failure true true false = true := by constructor <;> rfl
+theorem acl_notice_defences_notice_failure_depends_on_refusedOrFailed :
+    (acl_notice_defences_notice_failure true false false = false) ∧
+      acl_notice_defences_notice_failure true true false = true := by constructor <;> rfl
+theorem acl_notice_defences_notice_failure_depends_on_withinPeriod :
+    (acl_notice_defences_notice_failure true true false = true) ∧
+      acl_notice_defences_notice_failure true true true = false := by constructor <;> rfl
+theorem acl_notice_defences_notice_failure_rejecting_assignment :
+    acl_notice_defences_notice_failure false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The exception concerns an individual withholding particular information or a document that might tend to incriminate or expose the individual to a penalty.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 5 — Offences relating to substantiation notices / section 205 Compliance with substantiation notices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: bbc6f4861c7073f8ff3f083f6dcda9c7354aabced3e07a47f58b931460173976. -/
+def acl_notice_defences_incrimination_exception (individual particularInformationOrDocument tendsToIncriminateOrPenalty : Bool) : Bool :=
+  (individual && particularInformationOrDocument && tendsToIncriminateOrPenalty)
+theorem acl_notice_defences_incrimination_exception_satisfying_assignment :
+    acl_notice_defences_incrimination_exception true true true = true := rfl
+theorem acl_notice_defences_incrimination_exception_depends_on_individual :
+    (acl_notice_defences_incrimination_exception false true true = false) ∧
+      acl_notice_defences_incrimination_exception true true true = true := by constructor <;> rfl
+theorem acl_notice_defences_incrimination_exception_depends_on_particularInformationOrDocument :
+    (acl_notice_defences_incrimination_exception true false true = false) ∧
+      acl_notice_defences_incrimination_exception true true true = true := by constructor <;> rfl
+theorem acl_notice_defences_incrimination_exception_depends_on_tendsToIncriminateOrPenalty :
+    (acl_notice_defences_incrimination_exception true true false = false) ∧
+      acl_notice_defences_incrimination_exception true true true = true := by constructor <;> rfl
+theorem acl_notice_defences_incrimination_exception_rejecting_assignment :
+    acl_notice_defences_incrimination_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection 1 is subject to the particular-information exception in subsection 2. Subsection 3 declares strict liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 5 — Offences relating to substantiation notices / section 205 Compliance with substantiation notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: bbc6f4861c7073f8ff3f083f6dcda9c7354aabced3e07a47f58b931460173976. -/
+def acl_notice_defences_offence (noticeFailure exception : Bool) : Bool :=
+  (noticeFailure && (!exception))
+theorem acl_notice_defences_offence_satisfying_assignment :
+    acl_notice_defences_offence true false = true := rfl
+theorem acl_notice_defences_offence_depends_on_noticeFailure :
+    (acl_notice_defences_offence false false = false) ∧
+      acl_notice_defences_offence true false = true := by constructor <;> rfl
+theorem acl_notice_defences_offence_depends_on_exception :
+    (acl_notice_defences_offence true false = true) ∧
+      acl_notice_defences_offence true true = false := by constructor <;> rfl
+theorem acl_notice_defences_offence_rejecting_assignment :
+    acl_notice_defences_offence false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $16,500 for section 205 or $27,500 for section 206.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 5 — Offences relating to substantiation notices / section 205 Compliance with substantiation notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: bbc6f4861c7073f8ff3f083f6dcda9c7354aabced3e07a47f58b931460173976. -/
+def acl_notice_defences_corporate_205 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_notice_defences_corporate_205_satisfying_assignment :
+    acl_notice_defences_corporate_205 true = true := rfl
+theorem acl_notice_defences_corporate_205_depends_on_bodyCorporate :
+    (acl_notice_defences_corporate_205 false = false) ∧
+      acl_notice_defences_corporate_205 true = true := by constructor <;> rfl
+theorem acl_notice_defences_corporate_205_rejecting_assignment :
+    acl_notice_defences_corporate_205 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $3,300 for section 205 or $5,500 for section 206.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 5 — Offences relating to substantiation notices / section 205 Compliance with substantiation notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: bbc6f4861c7073f8ff3f083f6dcda9c7354aabced3e07a47f58b931460173976. -/
+def acl_notice_defences_individual_205 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_notice_defences_individual_205_satisfying_assignment :
+    acl_notice_defences_individual_205 false = true := rfl
+theorem acl_notice_defences_individual_205_depends_on_bodyCorporate :
+    (acl_notice_defences_individual_205 false = true) ∧
+      acl_notice_defences_individual_205 true = false := by constructor <;> rfl
+theorem acl_notice_defences_individual_205_rejecting_assignment :
+    acl_notice_defences_individual_205 true = false := rfl
+
+/- Reviewed on 2026-12-19. Information given in actual or purported compliance with a regulator notice is screened subject to subsection 2(a).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 5 — Offences relating to substantiation notices / section 206 False or misleading information etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc478d6077906ee3da175203935debd2c561d8c734de9af02f897bfccfc54e5b. -/
+def acl_notice_defences_information (noticeCompliance givesInformation falseOrMisleading couldNotKnow : Bool) : Bool :=
+  (noticeCompliance && givesInformation && falseOrMisleading && (!couldNotKnow))
+theorem acl_notice_defences_information_satisfying_assignment :
+    acl_notice_defences_information true true true false = true := rfl
+theorem acl_notice_defences_information_depends_on_noticeCompliance :
+    (acl_notice_defences_information false true true false = false) ∧
+      acl_notice_defences_information true true true false = true := by constructor <;> rfl
+theorem acl_notice_defences_information_depends_on_givesInformation :
+    (acl_notice_defences_information true false true false = false) ∧
+      acl_notice_defences_information true true true false = true := by constructor <;> rfl
+theorem acl_notice_defences_information_depends_on_falseOrMisleading :
+    (acl_notice_defences_information true true false false = false) ∧
+      acl_notice_defences_information true true true false = true := by constructor <;> rfl
+theorem acl_notice_defences_information_depends_on_couldNotKnow :
+    (acl_notice_defences_information true true true false = true) ∧
+      acl_notice_defences_information true true true true = false := by constructor <;> rfl
+theorem acl_notice_defences_information_rejecting_assignment :
+    acl_notice_defences_information false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Document production is screened subject to subsection 2(a) and the accompanying statement in subsection 2(b).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 5 — Offences relating to substantiation notices / section 206 False or misleading information etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc478d6077906ee3da175203935debd2c561d8c734de9af02f897bfccfc54e5b. -/
+def acl_notice_defences_document (noticeCompliance producesDocument falseOrMisleading couldNotKnow accompanyingStatement : Bool) : Bool :=
+  (noticeCompliance && producesDocument && falseOrMisleading && (!couldNotKnow) && (!accompanyingStatement))
+theorem acl_notice_defences_document_satisfying_assignment :
+    acl_notice_defences_document true true true false false = true := rfl
+theorem acl_notice_defences_document_depends_on_noticeCompliance :
+    (acl_notice_defences_document false true true false false = false) ∧
+      acl_notice_defences_document true true true false false = true := by constructor <;> rfl
+theorem acl_notice_defences_document_depends_on_producesDocument :
+    (acl_notice_defences_document true false true false false = false) ∧
+      acl_notice_defences_document true true true false false = true := by constructor <;> rfl
+theorem acl_notice_defences_document_depends_on_falseOrMisleading :
+    (acl_notice_defences_document true true false false false = false) ∧
+      acl_notice_defences_document true true true false false = true := by constructor <;> rfl
+theorem acl_notice_defences_document_depends_on_couldNotKnow :
+    (acl_notice_defences_document true true true false false = true) ∧
+      acl_notice_defences_document true true true true false = false := by constructor <;> rfl
+theorem acl_notice_defences_document_depends_on_accompanyingStatement :
+    (acl_notice_defences_document true true true false false = true) ∧
+      acl_notice_defences_document true true true false true = false := by constructor <;> rfl
+theorem acl_notice_defences_document_rejecting_assignment :
+    acl_notice_defences_document false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $16,500 for section 205 or $27,500 for section 206.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 5 — Offences relating to substantiation notices / section 206 False or misleading information etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc478d6077906ee3da175203935debd2c561d8c734de9af02f897bfccfc54e5b. -/
+def acl_notice_defences_corporate_206 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_notice_defences_corporate_206_satisfying_assignment :
+    acl_notice_defences_corporate_206 true = true := rfl
+theorem acl_notice_defences_corporate_206_depends_on_bodyCorporate :
+    (acl_notice_defences_corporate_206 false = false) ∧
+      acl_notice_defences_corporate_206 true = true := by constructor <;> rfl
+theorem acl_notice_defences_corporate_206_rejecting_assignment :
+    acl_notice_defences_corporate_206 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $3,300 for section 205 or $5,500 for section 206.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 5 — Offences relating to substantiation notices / section 206 False or misleading information etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc478d6077906ee3da175203935debd2c561d8c734de9af02f897bfccfc54e5b. -/
+def acl_notice_defences_individual_206 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_notice_defences_individual_206_satisfying_assignment :
+    acl_notice_defences_individual_206 false = true := rfl
+theorem acl_notice_defences_individual_206_depends_on_bodyCorporate :
+    (acl_notice_defences_individual_206 false = true) ∧
+      acl_notice_defences_individual_206 true = false := by constructor <;> rfl
+theorem acl_notice_defences_individual_206_rejecting_assignment :
+    acl_notice_defences_individual_206 true = false := rfl
+
+/- Reviewed on 2026-12-19. The information supplier was an employee or agent, or a director of a corporate defendant, at the time of contravention.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 6 — Defences / section 207 Reasonable mistake of fact / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d0c4b95c45a0f4fc0fe147946f6abf913d8d9ec9603cb64f11168381d6c20794. -/
+def acl_notice_defences_person_excluded (employeeOrAgent corporate director : Bool) : Bool :=
+  (employeeOrAgent || (corporate && director))
+theorem acl_notice_defences_person_excluded_satisfying_assignment :
+    acl_notice_defences_person_excluded false true true = true := rfl
+theorem acl_notice_defences_person_excluded_depends_on_employeeOrAgent :
+    (acl_notice_defences_person_excluded false false false = false) ∧
+      acl_notice_defences_person_excluded true false false = true := by constructor <;> rfl
+theorem acl_notice_defences_person_excluded_depends_on_corporate :
+    (acl_notice_defences_person_excluded false false true = false) ∧
+      acl_notice_defences_person_excluded false true true = true := by constructor <;> rfl
+theorem acl_notice_defences_person_excluded_depends_on_director :
+    (acl_notice_defences_person_excluded false true false = false) ∧
+      acl_notice_defences_person_excluded false true true = true := by constructor <;> rfl
+theorem acl_notice_defences_person_excluded_rejecting_assignment :
+    acl_notice_defences_person_excluded false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Leave or a written identifying notice served on the prosecutor no later than seven days before the hearing permits reliance.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 6 — Defences / section 207 Reasonable mistake of fact / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d0c4b95c45a0f4fc0fe147946f6abf913d8d9ec9603cb64f11168381d6c20794. -/
+def acl_notice_defences_notice (courtLeave timelyWrittenIdentifyingNotice : Bool) : Bool :=
+  (courtLeave || timelyWrittenIdentifyingNotice)
+theorem acl_notice_defences_notice_satisfying_assignment :
+    acl_notice_defences_notice false true = true := rfl
+theorem acl_notice_defences_notice_depends_on_courtLeave :
+    (acl_notice_defences_notice false false = false) ∧
+      acl_notice_defences_notice true false = true := by constructor <;> rfl
+theorem acl_notice_defences_notice_depends_on_timelyWrittenIdentifyingNotice :
+    (acl_notice_defences_notice false false = false) ∧
+      acl_notice_defences_notice false true = true := by constructor <;> rfl
+theorem acl_notice_defences_notice_rejecting_assignment :
+    acl_notice_defences_notice false false = false := rfl
+
+/- Reviewed on 2026-12-19. The defendant must prove a reasonable causal mistake. Information reliance is subject to subsections 2 and 3.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 6 — Defences / section 207 Reasonable mistake of fact / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d0c4b95c45a0f4fc0fe147946f6abf913d8d9ec9603cb64f11168381d6c20794. -/
+def acl_notice_defences_defence (provenReasonableCausalMistake reliesOnInformation excludedSupplier leaveOrNotice : Bool) : Bool :=
+  (provenReasonableCausalMistake && ((!reliesOnInformation) || ((!excludedSupplier) && leaveOrNotice)))
+theorem acl_notice_defences_defence_satisfying_assignment :
+    acl_notice_defences_defence true false false false = true := rfl
+theorem acl_notice_defences_defence_depends_on_provenReasonableCausalMistake :
+    (acl_notice_defences_defence false false false false = false) ∧
+      acl_notice_defences_defence true false false false = true := by constructor <;> rfl
+theorem acl_notice_defences_defence_depends_on_reliesOnInformation :
+    (acl_notice_defences_defence true false false false = true) ∧
+      acl_notice_defences_defence true true false false = false := by constructor <;> rfl
+theorem acl_notice_defences_defence_depends_on_excludedSupplier :
+    (acl_notice_defences_defence true true false true = true) ∧
+      acl_notice_defences_defence true true true true = false := by constructor <;> rfl
+theorem acl_notice_defences_defence_depends_on_leaveOrNotice :
+    (acl_notice_defences_defence true true false false = false) ∧
+      acl_notice_defences_defence true true false true = true := by constructor <;> rfl
+theorem acl_notice_defences_defence_rejecting_assignment :
+    acl_notice_defences_defence false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An act or default of an employee or agent, or a director of a corporate defendant, is excluded at the time of contravention.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 6 — Defences / section 208 Act or default of another person etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9e1b879dce5a8a53f766c84b135d08537244c334952f18792cc77a05c2cb4f9a. -/
+def acl_notice_defences_person_excluded_208 (employeeOrAgent corporate director : Bool) : Bool :=
+  (employeeOrAgent || (corporate && director))
+theorem acl_notice_defences_person_excluded_208_satisfying_assignment :
+    acl_notice_defences_person_excluded_208 false true true = true := rfl
+theorem acl_notice_defences_person_excluded_208_depends_on_employeeOrAgent :
+    (acl_notice_defences_person_excluded_208 false false false = false) ∧
+      acl_notice_defences_person_excluded_208 true false false = true := by constructor <;> rfl
+theorem acl_notice_defences_person_excluded_208_depends_on_corporate :
+    (acl_notice_defences_person_excluded_208 false false true = false) ∧
+      acl_notice_defences_person_excluded_208 false true true = true := by constructor <;> rfl
+theorem acl_notice_defences_person_excluded_208_depends_on_director :
+    (acl_notice_defences_person_excluded_208 false true false = false) ∧
+      acl_notice_defences_person_excluded_208 false true true = true := by constructor <;> rfl
+theorem acl_notice_defences_person_excluded_208_rejecting_assignment :
+    acl_notice_defences_person_excluded_208 false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Leave or a written identifying notice served on the prosecutor no later than seven days before the hearing permits reliance on another person’s act or default.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 6 — Defences / section 208 Act or default of another person etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9e1b879dce5a8a53f766c84b135d08537244c334952f18792cc77a05c2cb4f9a. -/
+def acl_notice_defences_notice_208 (courtLeave timelyWrittenIdentifyingNotice : Bool) : Bool :=
+  (courtLeave || timelyWrittenIdentifyingNotice)
+theorem acl_notice_defences_notice_208_satisfying_assignment :
+    acl_notice_defences_notice_208 false true = true := rfl
+theorem acl_notice_defences_notice_208_depends_on_courtLeave :
+    (acl_notice_defences_notice_208 false false = false) ∧
+      acl_notice_defences_notice_208 true false = true := by constructor <;> rfl
+theorem acl_notice_defences_notice_208_depends_on_timelyWrittenIdentifyingNotice :
+    (acl_notice_defences_notice_208 false false = false) ∧
+      acl_notice_defences_notice_208 false true = true := by constructor <;> rfl
+theorem acl_notice_defences_notice_208_rejecting_assignment :
+    acl_notice_defences_notice_208 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The defendant proves precautions and diligence and a qualifying cause. An act or default of another person is subject to subsections 2 and 3; an independently proven accident or other external cause remains separate.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 6 — Defences / section 208 Act or default of another person etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9e1b879dce5a8a53f766c84b135d08537244c334952f18792cc77a05c2cb4f9a. -/
+def acl_notice_defences_defence_208 (reasonablePrecautions dueDiligence accidentOrOtherBeyondControl otherActOrDefault excludedPerson leaveOrNotice : Bool) : Bool :=
+  (reasonablePrecautions && dueDiligence && (accidentOrOtherBeyondControl || (otherActOrDefault && (!excludedPerson) && leaveOrNotice)))
+theorem acl_notice_defences_defence_208_satisfying_assignment :
+    acl_notice_defences_defence_208 true true false true false true = true := rfl
+theorem acl_notice_defences_defence_208_depends_on_reasonablePrecautions :
+    (acl_notice_defences_defence_208 false true false true false true = false) ∧
+      acl_notice_defences_defence_208 true true false true false true = true := by constructor <;> rfl
+theorem acl_notice_defences_defence_208_depends_on_dueDiligence :
+    (acl_notice_defences_defence_208 true false false true false true = false) ∧
+      acl_notice_defences_defence_208 true true false true false true = true := by constructor <;> rfl
+theorem acl_notice_defences_defence_208_depends_on_accidentOrOtherBeyondControl :
+    (acl_notice_defences_defence_208 true true false false false false = false) ∧
+      acl_notice_defences_defence_208 true true true false false false = true := by constructor <;> rfl
+theorem acl_notice_defences_defence_208_depends_on_otherActOrDefault :
+    (acl_notice_defences_defence_208 true true false false false true = false) ∧
+      acl_notice_defences_defence_208 true true false true false true = true := by constructor <;> rfl
+theorem acl_notice_defences_defence_208_depends_on_excludedPerson :
+    (acl_notice_defences_defence_208 true true false true false true = true) ∧
+      acl_notice_defences_defence_208 true true false true true true = false := by constructor <;> rfl
+theorem acl_notice_defences_defence_208_depends_on_leaveOrNotice :
+    (acl_notice_defences_defence_208 true true false true false false = false) ∧
+      acl_notice_defences_defence_208 true true false true false true = true := by constructor <;> rfl
+theorem acl_notice_defences_defence_208_rejecting_assignment :
+    acl_notice_defences_defence_208 false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The defendant proves an advertisement-publication contravention, an advertising publication business, ordinary receipt, and no knowledge or reason to suspect contravention.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 6 — Defences / section 209 Publication of advertisements in the ordinary course of business.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9f6765a3ab241ec19fe3f6024499873aac25b3781f99ae18e44801fefdb17c8a. -/
+def acl_notice_defences_publisher_defence (publicationOffence advertisingBusiness ordinaryCourse knew reasonToSuspect : Bool) : Bool :=
+  (publicationOffence && advertisingBusiness && ordinaryCourse && (!knew) && (!reasonToSuspect))
+theorem acl_notice_defences_publisher_defence_satisfying_assignment :
+    acl_notice_defences_publisher_defence true true true false false = true := rfl
+theorem acl_notice_defences_publisher_defence_depends_on_publicationOffence :
+    (acl_notice_defences_publisher_defence false true true false false = false) ∧
+      acl_notice_defences_publisher_defence true true true false false = true := by constructor <;> rfl
+theorem acl_notice_defences_publisher_defence_depends_on_advertisingBusiness :
+    (acl_notice_defences_publisher_defence true false true false false = false) ∧
+      acl_notice_defences_publisher_defence true true true false false = true := by constructor <;> rfl
+theorem acl_notice_defences_publisher_defence_depends_on_ordinaryCourse :
+    (acl_notice_defences_publisher_defence true true false false false = false) ∧
+      acl_notice_defences_publisher_defence true true true false false = true := by constructor <;> rfl
+theorem acl_notice_defences_publisher_defence_depends_on_knew :
+    (acl_notice_defences_publisher_defence true true true false false = true) ∧
+      acl_notice_defences_publisher_defence true true true true false = false := by constructor <;> rfl
+theorem acl_notice_defences_publisher_defence_depends_on_reasonToSuspect :
+    (acl_notice_defences_publisher_defence true true true false false = true) ∧
+      acl_notice_defences_publisher_defence true true true false true = false := by constructor <;> rfl
+theorem acl_notice_defences_publisher_defence_rejecting_assignment :
+    acl_notice_defences_publisher_defence false false false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -32199,5 +32529,197 @@ theorem acl_warranty_offence_individual_input_assignments_are_distinct : (boolea
 theorem acl_warranty_offence_individual_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_warranty_offence_individual_truth_table_true_count : booleanTrueCount acl_warranty_offence_individual_truth_table = 1 := by decide
 theorem acl_warranty_offence_individual_truth_table_false_count : booleanFalseCount acl_warranty_offence_individual_truth_table = 1 := by decide
+
+def acl_notice_defences_notice_failure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [givenNotice, refusedOrFailed, withinPeriod] =>
+        acl_notice_defences_notice_failure givenNotice refusedOrFailed withinPeriod
+    | _ => false)
+theorem acl_notice_defences_notice_failure_truth_table_row_count : acl_notice_defences_notice_failure_truth_table.length = 8 := by simp [acl_notice_defences_notice_failure_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_notice_failure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_notice_defences_notice_failure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_notice_defences_notice_failure_truth_table_true_count : booleanTrueCount acl_notice_defences_notice_failure_truth_table = 1 := by decide
+theorem acl_notice_defences_notice_failure_truth_table_false_count : booleanFalseCount acl_notice_defences_notice_failure_truth_table = 7 := by decide
+
+def acl_notice_defences_incrimination_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [individual, particularInformationOrDocument, tendsToIncriminateOrPenalty] =>
+        acl_notice_defences_incrimination_exception individual particularInformationOrDocument tendsToIncriminateOrPenalty
+    | _ => false)
+theorem acl_notice_defences_incrimination_exception_truth_table_row_count : acl_notice_defences_incrimination_exception_truth_table.length = 8 := by simp [acl_notice_defences_incrimination_exception_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_incrimination_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_notice_defences_incrimination_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_notice_defences_incrimination_exception_truth_table_true_count : booleanTrueCount acl_notice_defences_incrimination_exception_truth_table = 1 := by decide
+theorem acl_notice_defences_incrimination_exception_truth_table_false_count : booleanFalseCount acl_notice_defences_incrimination_exception_truth_table = 7 := by decide
+
+def acl_notice_defences_offence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeFailure, exception] =>
+        acl_notice_defences_offence noticeFailure exception
+    | _ => false)
+theorem acl_notice_defences_offence_truth_table_row_count : acl_notice_defences_offence_truth_table.length = 4 := by simp [acl_notice_defences_offence_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_offence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_notice_defences_offence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_notice_defences_offence_truth_table_true_count : booleanTrueCount acl_notice_defences_offence_truth_table = 1 := by decide
+theorem acl_notice_defences_offence_truth_table_false_count : booleanFalseCount acl_notice_defences_offence_truth_table = 3 := by decide
+
+def acl_notice_defences_corporate_205_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_notice_defences_corporate_205 bodyCorporate
+    | _ => false)
+theorem acl_notice_defences_corporate_205_truth_table_row_count : acl_notice_defences_corporate_205_truth_table.length = 2 := by simp [acl_notice_defences_corporate_205_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_corporate_205_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_notice_defences_corporate_205_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_notice_defences_corporate_205_truth_table_true_count : booleanTrueCount acl_notice_defences_corporate_205_truth_table = 1 := by decide
+theorem acl_notice_defences_corporate_205_truth_table_false_count : booleanFalseCount acl_notice_defences_corporate_205_truth_table = 1 := by decide
+
+def acl_notice_defences_individual_205_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_notice_defences_individual_205 bodyCorporate
+    | _ => false)
+theorem acl_notice_defences_individual_205_truth_table_row_count : acl_notice_defences_individual_205_truth_table.length = 2 := by simp [acl_notice_defences_individual_205_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_individual_205_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_notice_defences_individual_205_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_notice_defences_individual_205_truth_table_true_count : booleanTrueCount acl_notice_defences_individual_205_truth_table = 1 := by decide
+theorem acl_notice_defences_individual_205_truth_table_false_count : booleanFalseCount acl_notice_defences_individual_205_truth_table = 1 := by decide
+
+def acl_notice_defences_information_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [noticeCompliance, givesInformation, falseOrMisleading, couldNotKnow] =>
+        acl_notice_defences_information noticeCompliance givesInformation falseOrMisleading couldNotKnow
+    | _ => false)
+theorem acl_notice_defences_information_truth_table_row_count : acl_notice_defences_information_truth_table.length = 16 := by simp [acl_notice_defences_information_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_information_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_notice_defences_information_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_notice_defences_information_truth_table_true_count : booleanTrueCount acl_notice_defences_information_truth_table = 1 := by decide
+theorem acl_notice_defences_information_truth_table_false_count : booleanFalseCount acl_notice_defences_information_truth_table = 15 := by decide
+
+def acl_notice_defences_document_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [noticeCompliance, producesDocument, falseOrMisleading, couldNotKnow, accompanyingStatement] =>
+        acl_notice_defences_document noticeCompliance producesDocument falseOrMisleading couldNotKnow accompanyingStatement
+    | _ => false)
+theorem acl_notice_defences_document_truth_table_row_count : acl_notice_defences_document_truth_table.length = 32 := by simp [acl_notice_defences_document_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_document_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_notice_defences_document_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_notice_defences_document_truth_table_true_count : booleanTrueCount acl_notice_defences_document_truth_table = 1 := by decide
+theorem acl_notice_defences_document_truth_table_false_count : booleanFalseCount acl_notice_defences_document_truth_table = 31 := by decide
+
+def acl_notice_defences_corporate_206_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_notice_defences_corporate_206 bodyCorporate
+    | _ => false)
+theorem acl_notice_defences_corporate_206_truth_table_row_count : acl_notice_defences_corporate_206_truth_table.length = 2 := by simp [acl_notice_defences_corporate_206_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_corporate_206_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_notice_defences_corporate_206_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_notice_defences_corporate_206_truth_table_true_count : booleanTrueCount acl_notice_defences_corporate_206_truth_table = 1 := by decide
+theorem acl_notice_defences_corporate_206_truth_table_false_count : booleanFalseCount acl_notice_defences_corporate_206_truth_table = 1 := by decide
+
+def acl_notice_defences_individual_206_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_notice_defences_individual_206 bodyCorporate
+    | _ => false)
+theorem acl_notice_defences_individual_206_truth_table_row_count : acl_notice_defences_individual_206_truth_table.length = 2 := by simp [acl_notice_defences_individual_206_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_individual_206_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_notice_defences_individual_206_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_notice_defences_individual_206_truth_table_true_count : booleanTrueCount acl_notice_defences_individual_206_truth_table = 1 := by decide
+theorem acl_notice_defences_individual_206_truth_table_false_count : booleanFalseCount acl_notice_defences_individual_206_truth_table = 1 := by decide
+
+def acl_notice_defences_person_excluded_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employeeOrAgent, corporate, director] =>
+        acl_notice_defences_person_excluded employeeOrAgent corporate director
+    | _ => false)
+theorem acl_notice_defences_person_excluded_truth_table_row_count : acl_notice_defences_person_excluded_truth_table.length = 8 := by simp [acl_notice_defences_person_excluded_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_person_excluded_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_notice_defences_person_excluded_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_notice_defences_person_excluded_truth_table_true_count : booleanTrueCount acl_notice_defences_person_excluded_truth_table = 5 := by decide
+theorem acl_notice_defences_person_excluded_truth_table_false_count : booleanFalseCount acl_notice_defences_person_excluded_truth_table = 3 := by decide
+
+def acl_notice_defences_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [courtLeave, timelyWrittenIdentifyingNotice] =>
+        acl_notice_defences_notice courtLeave timelyWrittenIdentifyingNotice
+    | _ => false)
+theorem acl_notice_defences_notice_truth_table_row_count : acl_notice_defences_notice_truth_table.length = 4 := by simp [acl_notice_defences_notice_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_notice_defences_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_notice_defences_notice_truth_table_true_count : booleanTrueCount acl_notice_defences_notice_truth_table = 3 := by decide
+theorem acl_notice_defences_notice_truth_table_false_count : booleanFalseCount acl_notice_defences_notice_truth_table = 1 := by decide
+
+def acl_notice_defences_defence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [provenReasonableCausalMistake, reliesOnInformation, excludedSupplier, leaveOrNotice] =>
+        acl_notice_defences_defence provenReasonableCausalMistake reliesOnInformation excludedSupplier leaveOrNotice
+    | _ => false)
+theorem acl_notice_defences_defence_truth_table_row_count : acl_notice_defences_defence_truth_table.length = 16 := by simp [acl_notice_defences_defence_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_defence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_notice_defences_defence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_notice_defences_defence_truth_table_true_count : booleanTrueCount acl_notice_defences_defence_truth_table = 5 := by decide
+theorem acl_notice_defences_defence_truth_table_false_count : booleanFalseCount acl_notice_defences_defence_truth_table = 11 := by decide
+
+def acl_notice_defences_person_excluded_208_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employeeOrAgent, corporate, director] =>
+        acl_notice_defences_person_excluded_208 employeeOrAgent corporate director
+    | _ => false)
+theorem acl_notice_defences_person_excluded_208_truth_table_row_count : acl_notice_defences_person_excluded_208_truth_table.length = 8 := by simp [acl_notice_defences_person_excluded_208_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_person_excluded_208_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_notice_defences_person_excluded_208_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_notice_defences_person_excluded_208_truth_table_true_count : booleanTrueCount acl_notice_defences_person_excluded_208_truth_table = 5 := by decide
+theorem acl_notice_defences_person_excluded_208_truth_table_false_count : booleanFalseCount acl_notice_defences_person_excluded_208_truth_table = 3 := by decide
+
+def acl_notice_defences_notice_208_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [courtLeave, timelyWrittenIdentifyingNotice] =>
+        acl_notice_defences_notice_208 courtLeave timelyWrittenIdentifyingNotice
+    | _ => false)
+theorem acl_notice_defences_notice_208_truth_table_row_count : acl_notice_defences_notice_208_truth_table.length = 4 := by simp [acl_notice_defences_notice_208_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_notice_208_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_notice_defences_notice_208_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_notice_defences_notice_208_truth_table_true_count : booleanTrueCount acl_notice_defences_notice_208_truth_table = 3 := by decide
+theorem acl_notice_defences_notice_208_truth_table_false_count : booleanFalseCount acl_notice_defences_notice_208_truth_table = 1 := by decide
+
+def acl_notice_defences_defence_208_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [reasonablePrecautions, dueDiligence, accidentOrOtherBeyondControl, otherActOrDefault, excludedPerson, leaveOrNotice] =>
+        acl_notice_defences_defence_208 reasonablePrecautions dueDiligence accidentOrOtherBeyondControl otherActOrDefault excludedPerson leaveOrNotice
+    | _ => false)
+theorem acl_notice_defences_defence_208_truth_table_row_count : acl_notice_defences_defence_208_truth_table.length = 64 := by simp [acl_notice_defences_defence_208_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_defence_208_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_notice_defences_defence_208_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_notice_defences_defence_208_truth_table_true_count : booleanTrueCount acl_notice_defences_defence_208_truth_table = 9 := by decide
+theorem acl_notice_defences_defence_208_truth_table_false_count : booleanFalseCount acl_notice_defences_defence_208_truth_table = 55 := by decide
+
+def acl_notice_defences_publisher_defence_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [publicationOffence, advertisingBusiness, ordinaryCourse, knew, reasonToSuspect] =>
+        acl_notice_defences_publisher_defence publicationOffence advertisingBusiness ordinaryCourse knew reasonToSuspect
+    | _ => false)
+theorem acl_notice_defences_publisher_defence_truth_table_row_count : acl_notice_defences_publisher_defence_truth_table.length = 32 := by simp [acl_notice_defences_publisher_defence_truth_table, booleanAssignments_length]
+theorem acl_notice_defences_publisher_defence_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_notice_defences_publisher_defence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_notice_defences_publisher_defence_truth_table_true_count : booleanTrueCount acl_notice_defences_publisher_defence_truth_table = 1 := by decide
+theorem acl_notice_defences_publisher_defence_truth_table_false_count : booleanFalseCount acl_notice_defences_publisher_defence_truth_table = 31 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,406 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "205_1": {
+        "task": "Screen notice failure. Name notice_failure.",
+        "inputs": [
+          "given_notice",
+          "refused_or_failed",
+          "complied_in_period"
+        ]
+      },
+      "205_2": {
+        "task": "Screen the individual exception. Name incrimination_exception.",
+        "inputs": [
+          "individual",
+          "particular_information_or_document",
+          "tends_to_incriminate_or_penalty"
+        ]
+      },
+      "207_2": {
+        "task": "Screen excluded information suppliers. Name person_excluded.",
+        "inputs": [
+          "employee_or_agent",
+          "corporate",
+          "director"
+        ]
+      },
+      "208_3": {
+        "task": "Screen leave or notice. Name notice_208.",
+        "inputs": [
+          "court_leave",
+          "timely_written_identifying_notice"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "205_1": {
+      "binding": {
+        "section": "205",
+        "focus": "1",
+        "start": 43,
+        "end": 347,
+        "sha256": "241e0e0807b019cdbd0fd3057d55cddbc17037b71978da5184d474faf32bd510"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2592.03,
+            "prompt_sha256": "6aa3beab772d563f95986f93c4c9811445808d82bb2a959f5aa5967dcd08d866",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 391,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 130483688,
+            "input_vocabulary": [
+              "given_notice",
+              "refused_or_failed",
+              "complied_in_period"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_failure",
+        "meaning": "true means the person refused or failed to comply with the substantiation notice within the compliance period",
+        "inputs": [
+          "given_notice",
+          "refused_or_failed",
+          "complied_in_period"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "given_notice",
+              "value": true
+            },
+            {
+              "input": "refused_or_failed",
+              "value": true
+            },
+            {
+              "input": "complied_in_period",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "does not model the definition of 'substantiation notice'",
+          "does not model the definition of 'compliance period'",
+          "does not model the penalty structure"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "given_notice"
+          },
+          {
+            "var": "refused_or_failed"
+          },
+          {
+            "not": {
+              "var": "complied_in_period"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 47,
+        "end": 194,
+        "sha256": "d045d5dd8cfa119cf4cdfd1c0fe65a6686acc412ba5632d683200e4363971f80",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_failure (arg_given_notice arg_refused_or_failed arg_complied_in_period : Bool) : Bool :=\n  (arg_given_notice && arg_refused_or_failed && (!arg_complied_in_period))\ntheorem candidate_notice_failure_has_true_case : candidate_notice_failure true true false = true := by decide\ntheorem candidate_notice_failure_has_false_case : candidate_notice_failure false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "205_2": {
+      "binding": {
+        "section": "205",
+        "focus": "2",
+        "start": 347,
+        "end": 701,
+        "sha256": "8a449ea29bb1c82db32aba12ddd037f98658d47d7c358b1ce344d3239fbf049c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3028.17,
+            "prompt_sha256": "22a0f1143c070c859166c9fbae815eae191546308a6da84ff2ba72e0ddf02da9",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 386,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 223,
+            "load_duration_ns": 130503446,
+            "input_vocabulary": [
+              "individual",
+              "particular_information_or_document",
+              "tends_to_incriminate_or_penalty"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "incrimination_exception",
+        "meaning": "true means the individual is exempt from the obligation to provide information or produce documents under subsection (1) due to the risk of self-incrimination or penalty.",
+        "inputs": [
+          "individual",
+          "particular_information_or_document",
+          "tends_to_incriminate_or_penalty"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "individual",
+              "value": true
+            },
+            {
+              "input": "particular_information_or_document",
+              "value": true
+            },
+            {
+              "input": "tends_to_incriminate_or_penalty",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "The legal interpretation of 'might tend to incriminate' is not modeled.",
+          "The interaction between 'individual' and 'particular_information_or_document' is not fully modeled.",
+          "The context of a 'substantiation notice' is not included in the model."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "particular_information_or_document"
+          },
+          {
+            "var": "tends_to_incriminate_or_penalty"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 218,
+        "sha256": "4710edf55f73b92131be759a38244d5b94cff558310b06e245ae7211fa261233",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_incrimination_exception (arg_individual arg_particular_information_or_document arg_tends_to_incriminate_or_penalty : Bool) : Bool :=\n  (arg_individual && arg_particular_information_or_document && arg_tends_to_incriminate_or_penalty)\ntheorem candidate_incrimination_exception_has_true_case : candidate_incrimination_exception true true true = true := by decide\ntheorem candidate_incrimination_exception_has_false_case : candidate_incrimination_exception false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "207_2": {
+      "binding": {
+        "section": "207",
+        "focus": "2",
+        "start": 312,
+        "end": 653,
+        "sha256": "08a002e1cd3f08088f9578141d96f336a721c235995cf298663b683fa43cab50"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2179.22,
+            "prompt_sha256": "5c24a0280e89c926c4320ecbd7692b2b4623d9cb86edd288a93051add4f1c19b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 370,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 130898387,
+            "input_vocabulary": [
+              "employee_or_agent",
+              "corporate",
+              "director"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "person_excluded",
+        "meaning": "true means the person is excluded from the scope of subsection (1) due to being an employee, agent, or director of the defendant.",
+        "inputs": [
+          "employee_or_agent",
+          "corporate",
+          "director"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "employee_or_agent",
+              "value": true
+            },
+            {
+              "input": "corporate",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "corporate",
+              "value": true
+            },
+            {
+              "input": "director",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the nature or content of the information supplied.",
+          "Does not model the timing of the contravention relative to the supply of information.",
+          "Does not model the legal status of the defendant."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "employee_or_agent"
+              },
+              {
+                "not": {
+                  "var": "corporate"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "corporate"
+              },
+              {
+                "var": "director"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 340,
+        "sha256": "8f79d67a776573f353e3a4404b9e7718c0c215e322afdd1be9f861bdd3f035a7",
+        "truth_table_rows": 8,
+        "true_rows": 4,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_person_excluded (arg_employee_or_agent arg_corporate arg_director : Bool) : Bool :=\n  ((arg_employee_or_agent && (!arg_corporate)) || (arg_corporate && arg_director))\ntheorem candidate_person_excluded_has_true_case : candidate_person_excluded false true true = true := by decide\ntheorem candidate_person_excluded_has_false_case : candidate_person_excluded false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "208_3": {
+      "binding": {
+        "section": "208",
+        "focus": "3",
+        "start": 692,
+        "end": 1211,
+        "sha256": "4376fe131f361aa29c5cd0c055a2b9cc1efcf212f80f4b56002220ee6ce7cd3d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2789.69,
+            "prompt_sha256": "105b19879a0ce334f1ac6c1e940450d88842ccd880a770a0f33375168e38220b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 406,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 133359558,
+            "input_vocabulary": [
+              "court_leave",
+              "timely_written_identifying_notice"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_208",
+        "meaning": "true means the defendant has served a timely written identifying notice as required by subsection (3)(b) of section 208.",
+        "inputs": [
+          "court_leave",
+          "timely_written_identifying_notice"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "court_leave",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "timely_written_identifying_notice",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "Does not model the requirement for the notice to give information that would identify or assist in identifying the other person.",
+          "Does not model the 7-day time limit for serving the notice."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "court_leave"
+          },
+          {
+            "var": "timely_written_identifying_notice"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 229,
+        "end": 519,
+        "sha256": "262a9ffd22ae0808de5c01a64216fc8961f998a4410cfb1ecbbbaa0f881b0f09",
+        "truth_table_rows": 4,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_208 (arg_court_leave arg_timely_written_identifying_notice : Bool) : Bool :=\n  (arg_court_leave || arg_timely_written_identifying_notice)\ntheorem candidate_notice_208_has_true_case : candidate_notice_208 false true = true := by decide\ntheorem candidate_notice_208_has_false_case : candidate_notice_208 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

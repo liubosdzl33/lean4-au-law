@@ -1,0 +1,58 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "209",
+  "provision_key": "v3:b64229ff789f61d584f05890c5a6764595efae831bee5de791d279c1df16d829",
+  "provision_sha256": "9f6765a3ab241ec19fe3f6024499873aac25b3781f99ae18e44801fefdb17c8a",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "209": {
+      "start": 0,
+      "end": 590,
+      "sha256": "9f6765a3ab241ec19fe3f6024499873aac25b3781f99ae18e44801fefdb17c8a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_notice_defences_publisher_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "publicationOffence",
+        "advertisingBusiness",
+        "ordinaryCourse",
+        "knew",
+        "reasonToSuspect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicationOffence"
+          },
+          {
+            "var": "advertisingBusiness"
+          },
+          {
+            "var": "ordinaryCourse"
+          },
+          {
+            "not": {
+              "var": "knew"
+            }
+          },
+          {
+            "not": {
+              "var": "reasonToSuspect"
+            }
+          }
+        ]
+      },
+      "review_note": "The defendant proves an advertisement-publication contravention, an advertising publication business, ordinary receipt, and no knowledge or reason to suspect contravention.",
+      "passage_ids": [
+        "209"
+      ]
+    }
+  ]
+}

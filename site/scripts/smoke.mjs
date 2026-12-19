@@ -671,6 +671,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem agreesWithSection102');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem agreesWithSection102/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  await modelLink(page, 'Notice defences').click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer notices and defences/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem timelyNotice_spec');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem timelyNotice_spec/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

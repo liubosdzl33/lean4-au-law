@@ -1,0 +1,143 @@
+{
+  "rules": [
+    {
+      "id": "acl_notice_defences_defence",
+      "rule_sha256": "74415e6e7162ab767c1f586d049f19ea2aef81c637e3d52f4a31b410b66572b3",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "207",
+      "provision_key": "v3:a8b96edcfd46b2639113e7aa731a0d6f7e28f854630c2aab1b4d6712d37ac924",
+      "inputs": [
+        "provenReasonableCausalMistake",
+        "reliesOnInformation",
+        "excludedSupplier",
+        "leaveOrNotice"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "provenReasonableCausalMistake"
+              },
+              {
+                "not": {
+                  "var": "reliesOnInformation"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "provenReasonableCausalMistake"
+              },
+              {
+                "not": {
+                  "var": "excludedSupplier"
+                }
+              },
+              {
+                "var": "leaveOrNotice"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 16
+    },
+    {
+      "id": "acl_notice_defences_defence_208",
+      "rule_sha256": "2735ae05c520888c7a2fdc9303edc10566841837a92b335fcf349dbf830e6e29",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "208",
+      "provision_key": "v3:0aca29b4eb0dd9d2b5fd0181c0358465708b85c5645401511c3a265a29bb3f6e",
+      "inputs": [
+        "reasonablePrecautions",
+        "dueDiligence",
+        "accidentOrOtherBeyondControl",
+        "otherActOrDefault",
+        "excludedPerson",
+        "leaveOrNotice"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "reasonablePrecautions"
+              },
+              {
+                "var": "dueDiligence"
+              },
+              {
+                "var": "accidentOrOtherBeyondControl"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "reasonablePrecautions"
+              },
+              {
+                "var": "dueDiligence"
+              },
+              {
+                "var": "otherActOrDefault"
+              },
+              {
+                "not": {
+                  "var": "excludedPerson"
+                }
+              },
+              {
+                "var": "leaveOrNotice"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 64
+    },
+    {
+      "id": "acl_notice_defences_document",
+      "rule_sha256": "beb2e35ff53b4e6817954b378a6d06df1b82b3b369b058004fac889d34e5e329",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "206",
+      "provision_key": "v3:e6a5a874bb019e5a8a0d4b93f28de0da3066e759a6fad0b6606bc120cbd1ed05",
+      "inputs": [
+        "noticeCompliance",
+        "producesDocument",
+        "falseOrMisleading",
+        "couldNotKnow",
+        "accompanyingStatement"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "noticeCompliance"
+          },
+          {
+            "var": "producesDocument"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "not": {
+              "var": "couldNotKnow"
+            }
+          },
+          {
+            "not": {
+              "var": "accompanyingStatement"
+            }
+          }
+        ]
+      },
+      "assignments": 32
+    }
+  ],
+  "lean_sha256": "d1f035fb511e33dcdbc88cd3ae34a5d1ded6411c95049eb62810ef99d76f199d",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

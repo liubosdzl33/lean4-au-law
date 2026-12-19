@@ -60324,6 +60324,409 @@
       },
       "expect": "disjoint",
       "interpretation": "Under the same supplied findings, the section 102 document screen implies the section 192 route."
+    },
+    {
+      "id": "acl-notice-defences-incrimination",
+      "variables": [
+        "noticeFailure",
+        "individual",
+        "particularInformationOrDocument",
+        "tendsToIncriminateOrPenalty"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_offence",
+          "inputs": {
+            "noticeFailure": {
+              "var": "noticeFailure"
+            },
+            "exception": {
+              "rule": {
+                "id": "acl_notice_defences_incrimination_exception",
+                "inputs": {
+                  "individual": {
+                    "var": "individual"
+                  },
+                  "particularInformationOrDocument": {
+                    "var": "particularInformationOrDocument"
+                  },
+                  "tendsToIncriminateOrPenalty": {
+                    "var": "tendsToIncriminateOrPenalty"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_notice_defences_incrimination_exception",
+          "inputs": {
+            "individual": {
+              "var": "individual"
+            },
+            "particularInformationOrDocument": {
+              "var": "particularInformationOrDocument"
+            },
+            "tendsToIncriminateOrPenalty": {
+              "var": "tendsToIncriminateOrPenalty"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 205 exception excludes the notice offence screen."
+    },
+    {
+      "id": "acl-notice-defences-disclosure",
+      "variables": [
+        "noticeCompliance",
+        "producesDocument",
+        "falseOrMisleading",
+        "couldNotKnow",
+        "accompanyingStatement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_document",
+          "inputs": {
+            "noticeCompliance": {
+              "var": "noticeCompliance"
+            },
+            "producesDocument": {
+              "var": "producesDocument"
+            },
+            "falseOrMisleading": {
+              "var": "falseOrMisleading"
+            },
+            "couldNotKnow": {
+              "var": "couldNotKnow"
+            },
+            "accompanyingStatement": {
+              "var": "accompanyingStatement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "accompanyingStatement"
+      },
+      "expect": "disjoint",
+      "interpretation": "An accompanying disclosure excludes the section 206 document route."
+    },
+    {
+      "id": "acl-notice-defences-information-route",
+      "variables": [
+        "noticeCompliance",
+        "givesInformation",
+        "falseOrMisleading",
+        "couldNotKnow"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_information",
+          "inputs": {
+            "noticeCompliance": {
+              "var": "noticeCompliance"
+            },
+            "givesInformation": {
+              "var": "givesInformation"
+            },
+            "falseOrMisleading": {
+              "var": "falseOrMisleading"
+            },
+            "couldNotKnow": {
+              "var": "couldNotKnow"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "couldNotKnow"
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 206 information route excludes information that could not have been known to be false or misleading."
+    },
+    {
+      "id": "acl-notice-defences-reliance",
+      "variables": [
+        "provenReasonableCausalMistake",
+        "reliesOnInformation",
+        "employeeOrAgent",
+        "corporate",
+        "director",
+        "courtLeave",
+        "timelyWrittenIdentifyingNotice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_defence",
+          "inputs": {
+            "provenReasonableCausalMistake": {
+              "var": "provenReasonableCausalMistake"
+            },
+            "reliesOnInformation": {
+              "var": "reliesOnInformation"
+            },
+            "excludedSupplier": {
+              "rule": {
+                "id": "acl_notice_defences_person_excluded",
+                "inputs": {
+                  "employeeOrAgent": {
+                    "var": "employeeOrAgent"
+                  },
+                  "corporate": {
+                    "var": "corporate"
+                  },
+                  "director": {
+                    "var": "director"
+                  }
+                }
+              }
+            },
+            "leaveOrNotice": {
+              "rule": {
+                "id": "acl_notice_defences_notice",
+                "inputs": {
+                  "courtLeave": {
+                    "var": "courtLeave"
+                  },
+                  "timelyWrittenIdentifyingNotice": {
+                    "var": "timelyWrittenIdentifyingNotice"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "reliesOnInformation"
+          },
+          {
+            "rule": {
+              "id": "acl_notice_defences_person_excluded",
+              "inputs": {
+                "employeeOrAgent": {
+                  "var": "employeeOrAgent"
+                },
+                "corporate": {
+                  "var": "corporate"
+                },
+                "director": {
+                  "var": "director"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Reliance on an excluded supplier prevents the section 207 defence."
+    },
+    {
+      "id": "acl-notice-defences-notice",
+      "variables": [
+        "provenReasonableCausalMistake",
+        "reliesOnInformation",
+        "excludedSupplier",
+        "leaveOrNotice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_defence",
+          "inputs": {
+            "provenReasonableCausalMistake": {
+              "var": "provenReasonableCausalMistake"
+            },
+            "reliesOnInformation": {
+              "var": "reliesOnInformation"
+            },
+            "excludedSupplier": {
+              "var": "excludedSupplier"
+            },
+            "leaveOrNotice": {
+              "var": "leaveOrNotice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "reliesOnInformation"
+          },
+          {
+            "not": {
+              "var": "leaveOrNotice"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Reliance requires leave or timely notice."
+    },
+    {
+      "id": "acl-notice-defences-diligence",
+      "variables": [
+        "reasonablePrecautions",
+        "dueDiligence",
+        "accidentOrOtherBeyondControl",
+        "otherActOrDefault",
+        "excludedPerson",
+        "leaveOrNotice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_defence_208",
+          "inputs": {
+            "reasonablePrecautions": {
+              "var": "reasonablePrecautions"
+            },
+            "dueDiligence": {
+              "var": "dueDiligence"
+            },
+            "accidentOrOtherBeyondControl": {
+              "var": "accidentOrOtherBeyondControl"
+            },
+            "otherActOrDefault": {
+              "var": "otherActOrDefault"
+            },
+            "excludedPerson": {
+              "var": "excludedPerson"
+            },
+            "leaveOrNotice": {
+              "var": "leaveOrNotice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "dueDiligence"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 208 requires due diligence even for an independent cause."
+    },
+    {
+      "id": "acl-notice-defences-other-person",
+      "variables": [
+        "reasonablePrecautions",
+        "dueDiligence",
+        "otherActOrDefault",
+        "excludedPerson",
+        "leaveOrNotice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_defence_208",
+          "inputs": {
+            "reasonablePrecautions": {
+              "var": "reasonablePrecautions"
+            },
+            "dueDiligence": {
+              "var": "dueDiligence"
+            },
+            "accidentOrOtherBeyondControl": false,
+            "otherActOrDefault": {
+              "var": "otherActOrDefault"
+            },
+            "excludedPerson": {
+              "var": "excludedPerson"
+            },
+            "leaveOrNotice": {
+              "var": "leaveOrNotice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excludedPerson"
+      },
+      "expect": "disjoint",
+      "interpretation": "The other-person route excludes an employee, agent or applicable director."
+    },
+    {
+      "id": "acl-notice-defences-independent",
+      "variables": [
+        "reasonablePrecautions",
+        "dueDiligence",
+        "accidentOrOtherBeyondControl",
+        "otherActOrDefault",
+        "excludedPerson",
+        "leaveOrNotice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_defence_208",
+          "inputs": {
+            "reasonablePrecautions": {
+              "var": "reasonablePrecautions"
+            },
+            "dueDiligence": {
+              "var": "dueDiligence"
+            },
+            "accidentOrOtherBeyondControl": {
+              "var": "accidentOrOtherBeyondControl"
+            },
+            "otherActOrDefault": {
+              "var": "otherActOrDefault"
+            },
+            "excludedPerson": {
+              "var": "excludedPerson"
+            },
+            "leaveOrNotice": {
+              "var": "leaveOrNotice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excludedPerson"
+      },
+      "expect": "overlap",
+      "interpretation": "An independently proven accident or external cause can coexist with an excluded person finding."
+    },
+    {
+      "id": "acl-notice-defences-publisher",
+      "variables": [
+        "publicationOffence",
+        "advertisingBusiness",
+        "ordinaryCourse",
+        "knew",
+        "reasonToSuspect"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_publisher_defence",
+          "inputs": {
+            "publicationOffence": {
+              "var": "publicationOffence"
+            },
+            "advertisingBusiness": {
+              "var": "advertisingBusiness"
+            },
+            "ordinaryCourse": {
+              "var": "ordinaryCourse"
+            },
+            "knew": {
+              "var": "knew"
+            },
+            "reasonToSuspect": {
+              "var": "reasonToSuspect"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "reasonToSuspect"
+      },
+      "expect": "disjoint",
+      "interpretation": "A reason to suspect defeats the section 209 publisher defence."
     }
   ]
 }

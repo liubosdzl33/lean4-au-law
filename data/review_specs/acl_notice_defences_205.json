@@ -1,0 +1,142 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "205",
+  "provision_key": "v3:5f41cdaab5b66fd2c2f5362e88f790691894e8254632395fd267e247e4637787",
+  "provision_sha256": "bbc6f4861c7073f8ff3f083f6dcda9c7354aabced3e07a47f58b931460173976",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "205": {
+      "start": 0,
+      "end": 754,
+      "sha256": "bbc6f4861c7073f8ff3f083f6dcda9c7354aabced3e07a47f58b931460173976"
+    },
+    "205(1)": {
+      "start": 43,
+      "end": 346,
+      "sha256": "f83ad04af1be9760b8b53e992a05c21a3d01376c18338742d571365f952a4557"
+    },
+    "205(2)": {
+      "start": 347,
+      "end": 700,
+      "sha256": "63f0b1f241114ad4648d27a3ff03d376804f4c1045e71c21b95214751878db1d"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_notice_defences_notice_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "givenNotice",
+        "refusedOrFailed",
+        "withinPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenNotice"
+          },
+          {
+            "var": "refusedOrFailed"
+          },
+          {
+            "not": {
+              "var": "withinPeriod"
+            }
+          }
+        ]
+      },
+      "review_note": "A person given a substantiation notice refuses or fails to comply within its compliance period. Refusal or failure and timing concern the same notice.",
+      "passage_ids": [
+        "205(1)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_incrimination_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "individual",
+        "particularInformationOrDocument",
+        "tendsToIncriminateOrPenalty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "particularInformationOrDocument"
+          },
+          {
+            "var": "tendsToIncriminateOrPenalty"
+          }
+        ]
+      },
+      "review_note": "The exception concerns an individual withholding particular information or a document that might tend to incriminate or expose the individual to a penalty.",
+      "passage_ids": [
+        "205(2)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeFailure",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeFailure"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 1 is subject to the particular-information exception in subsection 2. Subsection 3 declares strict liability.",
+      "passage_ids": [
+        "205(1)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_corporate_205",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $16,500 for section 205 or $27,500 for section 206.",
+      "passage_ids": [
+        "205(1)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_individual_205",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $3,300 for section 205 or $5,500 for section 206.",
+      "passage_ids": [
+        "205(1)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "206",
+  "provision_key": "v3:e6a5a874bb019e5a8a0d4b93f28de0da3066e759a6fad0b6606bc120cbd1ed05",
+  "provision_sha256": "fc478d6077906ee3da175203935debd2c561d8c734de9af02f897bfccfc54e5b",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "206": {
+      "start": 0,
+      "end": 805,
+      "sha256": "fc478d6077906ee3da175203935debd2c561d8c734de9af02f897bfccfc54e5b"
+    },
+    "206(1)": {
+      "start": 41,
+      "end": 436,
+      "sha256": "49fa631a63aa75ea27d8b3547a721a7811fd2ebf6aad276e53f848e84b0cc852"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_notice_defences_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeCompliance",
+        "givesInformation",
+        "falseOrMisleading",
+        "couldNotKnow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeCompliance"
+          },
+          {
+            "var": "givesInformation"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "not": {
+              "var": "couldNotKnow"
+            }
+          }
+        ]
+      },
+      "review_note": "Information given in actual or purported compliance with a regulator notice is screened subject to subsection 2(a).",
+      "passage_ids": [
+        "206(1)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeCompliance",
+        "producesDocument",
+        "falseOrMisleading",
+        "couldNotKnow",
+        "accompanyingStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeCompliance"
+          },
+          {
+            "var": "producesDocument"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "not": {
+              "var": "couldNotKnow"
+            }
+          },
+          {
+            "not": {
+              "var": "accompanyingStatement"
+            }
+          }
+        ]
+      },
+      "review_note": "Document production is screened subject to subsection 2(a) and the accompanying statement in subsection 2(b).",
+      "passage_ids": [
+        "206(1)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_corporate_206",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $16,500 for section 205 or $27,500 for section 206.",
+      "passage_ids": [
+        "206(1)"
+      ]
+    },
+    {
+      "id": "acl_notice_defences_individual_206",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $3,300 for section 205 or $5,500 for section 206.",
+      "passage_ids": [
+        "206(1)"
+      ]
+    }
+  ]
+}

@@ -794,3 +794,5 @@ import LeanAuLaw.Commonwealth.ConsumerRecoveryScope
 import LeanAuLaw.Commonwealth.ConsumerLaybyDuties
 
 import LeanAuLaw.Commonwealth.ConsumerWarrantyOffence
+
+import LeanAuLaw.Commonwealth.ConsumerNoticeDefences

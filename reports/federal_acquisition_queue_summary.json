@@ -44,7 +44,7 @@
     "data/campaign_manifests/public-governance-reporting-C2026C00499.json": "6e594ca6184643ee7ab87a47838673d208cf9f54106f99cb20aef7bda657d799",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51",
-    "data/reviewed_rules.json": "df98a7f537d87b161617c762136bb6835ca77ad07d6712a3ec72ac51ba64b42f"
+    "data/reviewed_rules.json": "028f99455d22bccd3f2dca404907ee64a1bb516ab30a5615d70179636bf8617d"
   },
   "version_validation": {
     "records": 51724,
@@ -565,7 +565,7 @@
           "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
         }
       ],
-      "reviewed_rule_count": 609
+      "reviewed_rule_count": 623
     },
     {
       "title_id": "C2004A00275",

@@ -53312,6 +53312,181 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 112 replacement applies to an original ban imposed by a non-Commonwealth responsible Minister."
+    },
+    {
+      "id": "acl-permanent-no-ban",
+      "variables": [
+        "trade",
+        "interim",
+        "permanent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_permanent_goods_bar",
+          "inputs": {
+            "tradeSupply": {
+              "var": "trade"
+            },
+            "interimInForceAtPlace": {
+              "var": "interim"
+            },
+            "permanentInForce": {
+              "var": "permanent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "or": [
+            {
+              "var": "interim"
+            },
+            {
+              "var": "permanent"
+            }
+          ]
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 118(1) requires an applicable interim ban or a permanent ban."
+    },
+    {
+      "id": "acl-permanent-export-approval",
+      "variables": [
+        "trade",
+        "prohibited",
+        "application",
+        "approval"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_permanent_export_bar",
+          "inputs": {
+            "tradeExport": {
+              "var": "trade"
+            },
+            "supplyProhibited": {
+              "var": "prohibited"
+            },
+            "approvalConditions": {
+              "rule": {
+                "id": "acl_permanent_approval",
+                "inputs": {
+                  "writtenApplication": {
+                    "var": "application"
+                  },
+                  "ministerWrittenApproval": {
+                    "var": "approval"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_permanent_approval",
+          "inputs": {
+            "writtenApplication": {
+              "var": "application"
+            },
+            "ministerWrittenApproval": {
+              "var": "approval"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 118(5) export bar excludes a valid written application and approval."
+    },
+    {
+      "id": "acl-permanent-revocation-without-power",
+      "variables": [
+        "imposed",
+        "minister",
+        "notice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_permanent_revoke",
+          "inputs": {
+            "commonwealthImposed": {
+              "var": "imposed"
+            },
+            "commonwealthMinister": {
+              "var": "minister"
+            },
+            "writtenOnlineNotice": {
+              "var": "notice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "imposed"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 117 revocation requires a Commonwealth-imposed ban."
+    },
+    {
+      "id": "acl-permanent-causation-distinct",
+      "variables": [
+        "supply",
+        "loss",
+        "defect",
+        "use",
+        "counterfactual"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_permanent_causation",
+          "inputs": {
+            "contraveningSupply": {
+              "var": "supply"
+            },
+            "loss": {
+              "var": "loss"
+            },
+            "defectOrDanger": {
+              "var": "defect"
+            },
+            "foreseeableUse": {
+              "var": "use"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_standard_goods_causation",
+            "inputs": {
+              "contraveningSupply": {
+                "var": "supply"
+              },
+              "loss": {
+                "var": "loss"
+              },
+              "defectOrDanger": {
+                "var": "defect"
+              },
+              "foreseeableUse": {
+                "var": "use"
+              },
+              "informationContraryStandard": false,
+              "noLossIfCompliant": {
+                "var": "counterfactual"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 118(7) can apply without the compliant-supply counterfactual required by section 106(7). The supplied loss is another person’s loss from the specified cause."
     }
   ]
 }

@@ -519,6 +519,14 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem initialAfterLastDay');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem initialAfterLastDay/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  const permanentLink = page.locator('.supplementary-models .text-link').filter({ hasText: 'Permanent bans' });
+  assert.equal(await permanentLink.innerText(), 'Permanent bans →');
+  await permanentLink.click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer permanent bans/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem causationDoesNotRequireCounterfactual');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem causationDoesNotRequireCounterfactual/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

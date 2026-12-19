@@ -1,0 +1,69 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "117",
+  "provision_key": "v3:afb4fe0eefee7d8f1b002b8d4a06aa5b4d63a08c240f9c7118e5348065ffa52d",
+  "provision_sha256": "1c832379d291c6d87e60fd30c072160ff55ab0f3397aeff8e9afce0696b6acd4",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "117": {
+      "start": 0,
+      "end": 297,
+      "sha256": "1c832379d291c6d87e60fd30c072160ff55ab0f3397aeff8e9afce0696b6acd4"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_permanent_revoke",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthImposed",
+        "commonwealthMinister",
+        "writtenOnlineNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthImposed"
+          },
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth Minister may revoke a Commonwealth-imposed permanent ban by written notice published online.",
+      "passage_ids": [
+        "117"
+      ]
+    },
+    {
+      "id": "acl_permanent_cessation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "validRevocation",
+        "onSpecifiedDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRevocation"
+          },
+          {
+            "var": "onSpecifiedDay"
+          }
+        ]
+      },
+      "review_note": "The ban ceases to be in force on the day specified in the revocation notice.",
+      "passage_ids": [
+        "117"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,754 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "114_1": {
+        "task": "When may the Commonwealth Minister impose a permanent goods ban? Name the rule goods_power.",
+        "inputs": [
+          "commonwealth_minister",
+          "written_online_notice",
+          "interim_kind_in_force",
+          "injury_appears",
+          "foreseeable_use_appears"
+        ]
+      },
+      "118_1": {
+        "task": "A person supplies goods. Which conditions make this prohibited, including the trade or commerce condition? Name the rule goods_bar.",
+        "inputs": [
+          "in_trade_commerce",
+          "interim_in_force_at_place",
+          "permanent_in_force"
+        ]
+      },
+      "118_4": {
+        "task": "When is the subsection 3 defence available? Name the rule defence.",
+        "inputs": [
+          "part_five_two",
+          "subsection_three",
+          "proven_not_non_export_supply_purpose"
+        ]
+      },
+      "118_7": {
+        "task": "When is loss taken to be caused by the contravening supply? Name the rule causation.",
+        "inputs": [
+          "contravening_supply",
+          "loss_suffered",
+          "defect_or_danger",
+          "foreseeable_use"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "114_1": {
+      "binding": {
+        "section": "114",
+        "focus": "1",
+        "start": 65,
+        "end": 622,
+        "sha256": "a4819ec6e2809cdf1fb5decb7186e840ca7b0e5150ebed73e3d52df61307b2de"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3654.03,
+            "prompt_sha256": "2054c6ccf59c0966249c13fcd16328d34d004ac207dca1b953e229ef4bfd7a4f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 434,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 285,
+            "load_duration_ns": 132338719,
+            "input_vocabulary": [
+              "commonwealth_minister",
+              "written_online_notice",
+              "interim_kind_in_force",
+              "injury_appears",
+              "foreseeable_use_appears"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "goods_power",
+        "meaning": "true means the Commonwealth Minister may impose a permanent goods ban",
+        "inputs": [
+          "commonwealth_minister",
+          "written_online_notice",
+          "interim_kind_in_force",
+          "injury_appears",
+          "foreseeable_use_appears"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "commonwealth_minister",
+              "value": true
+            },
+            {
+              "input": "written_online_notice",
+              "value": true
+            },
+            {
+              "input": "interim_kind_in_force",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "commonwealth_minister",
+              "value": true
+            },
+            {
+              "input": "written_online_notice",
+              "value": true
+            },
+            {
+              "input": "injury_appears",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "commonwealth_minister",
+              "value": true
+            },
+            {
+              "input": "written_online_notice",
+              "value": true
+            },
+            {
+              "input": "foreseeable_use_appears",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the ban must be permanent",
+          "the banned goods must be consumer goods",
+          "the condition must be met by the Commonwealth Minister"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "commonwealth_minister"
+              },
+              {
+                "var": "written_online_notice"
+              },
+              {
+                "var": "interim_kind_in_force"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "commonwealth_minister"
+              },
+              {
+                "var": "written_online_notice"
+              },
+              {
+                "var": "injury_appears"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "commonwealth_minister"
+              },
+              {
+                "var": "written_online_notice"
+              },
+              {
+                "var": "foreseeable_use_appears"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 355,
+        "sha256": "c577dcd177ec8cd387f9217bdbd67e9d012f89cb318f91877be73ab1285180cd",
+        "truth_table_rows": 32,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_goods_power (arg_commonwealth_minister arg_written_online_notice arg_interim_kind_in_force arg_injury_appears arg_foreseeable_use_appears : Bool) : Bool :=\n  ((arg_commonwealth_minister && arg_written_online_notice && arg_interim_kind_in_force) || (arg_commonwealth_minister && arg_written_online_notice && arg_injury_appears) || (arg_commonwealth_minister && arg_written_online_notice && arg_foreseeable_use_appears))\ntheorem candidate_goods_power_has_true_case : candidate_goods_power true true false false true = true := by decide\ntheorem candidate_goods_power_has_false_case : candidate_goods_power false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "118_1": {
+      "binding": {
+        "section": "118",
+        "focus": "1",
+        "start": 51,
+        "end": 391,
+        "sha256": "3d636d349556214d671eeada71ee09661bf665a9fd0299f1e3e447deabba483a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2072.36,
+            "prompt_sha256": "52db088556a89add70256f58fa44b83e7a8c26584053bfb6cd36151c04f25db3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 375,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 135506283,
+            "input_vocabulary": [
+              "trade_supply",
+              "interim_in_force_at_place",
+              "permanent_in_force"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_bar",
+            "meaning": "true means trade supply is prohibited",
+            "inputs": [
+              "interim_in_force_at_place",
+              "permanent_in_force"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "interim_in_force_at_place",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "permanent_in_force",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the definition of 'consumer goods of a particular kind'",
+              "does not model the definition of 'place where the supply occurs'",
+              "does not model the legal consequences beyond the prohibition"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1420.45,
+            "prompt_sha256": "f544e680daa4c6b347c5c61ad349f4808d70484534a3f36350c5b902a8740c32",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 521,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 127,
+            "load_duration_ns": 132130665,
+            "input_vocabulary": [
+              "trade_supply",
+              "interim_in_force_at_place",
+              "permanent_in_force"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_bar",
+            "meaning": "true means trade supply is prohibited",
+            "inputs": [
+              "interim_in_force_at_place",
+              "permanent_in_force"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "interim_in_force_at_place",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "permanent_in_force",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the definition of 'consumer goods of a particular kind'",
+              "does not model the definition of 'place where the supply occurs'",
+              "does not model the legal consequences beyond the prohibition"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2152.56,
+            "prompt_sha256": "6eaa44b608bd87f2b806ae1702325438e95de4ceb901ed852306cf0496e37d4b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 411,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 138408298,
+            "input_vocabulary": [
+              "trade_supply",
+              "interim_in_force_at_place",
+              "permanent_in_force"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['trade_supply']",
+          "candidate": {
+            "name": "goods_bar",
+            "meaning": "trade_supply is true when interim_in_force_at_place or permanent_in_force is true",
+            "inputs": [
+              "trade_supply",
+              "interim_in_force_at_place",
+              "permanent_in_force"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "interim_in_force_at_place",
+                  "value": true
+                },
+                {
+                  "input": "permanent_in_force",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the 'consumer goods of a particular kind' condition",
+              "Does not model the 'place where the supply occurs' condition",
+              "Does not model the 'in trade or commerce' condition"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2033.25,
+            "prompt_sha256": "e37eb41650b8557721197b1c23ca1035dfd1252b9ebfddb86547887bf150aafa",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 545,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 131319967,
+            "input_vocabulary": [
+              "trade_supply",
+              "interim_in_force_at_place",
+              "permanent_in_force"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_bar",
+            "meaning": "trade_supply is true when interim_in_force_at_place or permanent_in_force is true",
+            "inputs": [
+              "interim_in_force_at_place",
+              "permanent_in_force"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "interim_in_force_at_place",
+                  "value": true
+                },
+                {
+                  "input": "permanent_in_force",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "interim_in_force_at_place",
+                  "value": true
+                },
+                {
+                  "input": "permanent_in_force",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the 'consumer goods of a particular kind' condition",
+              "Does not model the 'place where the supply occurs' condition",
+              "Does not model the 'in trade or commerce' condition"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1935.56,
+            "prompt_sha256": "047134bcc69be02160ac67c5f73e530c0117c8e236aa8b5cd27d1acb1950c0b5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 424,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 132123218,
+            "input_vocabulary": [
+              "in_trade_commerce",
+              "interim_in_force_at_place",
+              "permanent_in_force"
+            ]
+          }
+        }
+      ],
+      "prior_configuration": {
+        "task": "When is trade supply prohibited under this subsection? Name the rule goods_bar.",
+        "inputs": [
+          "trade_supply",
+          "interim_in_force_at_place",
+          "permanent_in_force"
+        ]
+      },
+      "candidate": {
+        "name": "goods_bar",
+        "meaning": "true means the supply of goods is prohibited under the rule",
+        "inputs": [
+          "in_trade_commerce",
+          "interim_in_force_at_place",
+          "permanent_in_force"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "in_trade_commerce",
+              "value": true
+            },
+            {
+              "input": "interim_in_force_at_place",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "in_trade_commerce",
+              "value": true
+            },
+            {
+              "input": "permanent_in_force",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the rule does not model the definition of 'consumer goods', 'supply', or 'place'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "in_trade_commerce"
+              },
+              {
+                "var": "interim_in_force_at_place"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "in_trade_commerce"
+              },
+              {
+                "var": "permanent_in_force"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 258,
+        "sha256": "1e63c595032ae0b20b6853c23e5a91be9c841a9e16be4010ee4f817cf2021ecf",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_goods_bar (arg_in_trade_commerce arg_interim_in_force_at_place arg_permanent_in_force : Bool) : Bool :=\n  ((arg_in_trade_commerce && arg_interim_in_force_at_place) || (arg_in_trade_commerce && arg_permanent_in_force))\ntheorem candidate_goods_bar_has_true_case : candidate_goods_bar true false true = true := by decide\ntheorem candidate_goods_bar_has_false_case : candidate_goods_bar false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "118_4": {
+      "binding": {
+        "section": "118",
+        "focus": "4",
+        "start": 883,
+        "end": 1151,
+        "sha256": "3365e4b7ccaf801c6e60fddd55f65cdc0a4f6fcb3aead8521f28fe83bd894689"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2035.47,
+            "prompt_sha256": "388a0b8b78ed730f208510e2475b5d03a3253991836102e1ebc311a1770a2bf2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 346,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 134365931,
+            "input_vocabulary": [
+              "part_five_two",
+              "subsection_three",
+              "proven_not_non_export_supply_purpose"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "defence_subsection_three",
+            "meaning": "true means the defendant proves the goods were not for supplying (other than for export)",
+            "inputs": [
+              "proven_not_non_export_supply_purpose"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "proven_not_non_export_supply_purpose",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the requirement that the defence is available only in proceedings under Part 5-2",
+              "does not model the requirement that the defence is for a contravention of subsection (3)"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2270.61,
+            "prompt_sha256": "10702d46ee867c6a13c70031a7fde6bf0e6c9855f4b088ac70a7561c296ce200",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 487,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 132912716,
+            "input_vocabulary": [
+              "part_five_two",
+              "subsection_three",
+              "proven_not_non_export_supply_purpose"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "defence_subsection_three",
+        "meaning": "true means the defendant proves the goods were not for supplying (other than for export)",
+        "inputs": [
+          "part_five_two",
+          "proven_not_non_export_supply_purpose",
+          "subsection_three"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "part_five_two",
+              "value": true
+            },
+            {
+              "input": "subsection_three",
+              "value": true
+            },
+            {
+              "input": "proven_not_non_export_supply_purpose",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the exact legal predicate of 'contravention of subsection (3)'",
+          "does not model the requirement that the defence is available only in proceedings under Part 5-2"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "part_five_two"
+          },
+          {
+            "var": "subsection_three"
+          },
+          {
+            "var": "proven_not_non_export_supply_purpose"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 267,
+        "sha256": "d64bd4a7b8479598330f79dad47b80bac4e907bc9183b45fb3d7413306d682bb",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_defence_subsection_three (arg_part_five_two arg_proven_not_non_export_supply_purpose arg_subsection_three : Bool) : Bool :=\n  (arg_part_five_two && arg_subsection_three && arg_proven_not_non_export_supply_purpose)\ntheorem candidate_defence_subsection_three_has_true_case : candidate_defence_subsection_three true true true = true := by decide\ntheorem candidate_defence_subsection_three_has_false_case : candidate_defence_subsection_three false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "118_7": {
+      "binding": {
+        "section": "118",
+        "focus": "7",
+        "start": 1835,
+        "end": 2240,
+        "sha256": "38bae4a08f04cb0bacf1f30ee361a5aac2c217ff75ce6592537220f5075676ce"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "error": "ValueError: input vocabulary must contain distinct short lowercase identifiers"
+        },
+        {
+          "error": "ValueError: input vocabulary must contain distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2702.57,
+            "prompt_sha256": "406f505891a5bab4c9214fedc5a175a1af5534ccb25dcad2b34b455d8b86edad",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 447,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 235,
+            "load_duration_ns": 135701469,
+            "input_vocabulary": [
+              "contravening_supply",
+              "loss_suffered",
+              "defect_or_danger",
+              "foreseeable_use"
+            ]
+          }
+        }
+      ],
+      "prior_configuration": {
+        "task": "When is loss taken to be caused by the contravening supply? Name the rule causation.",
+        "inputs": [
+          "contravening_supply",
+          "loss",
+          "defect_or_danger",
+          "foreseeable_use"
+        ]
+      },
+      "candidate": {
+        "name": "causation",
+        "meaning": "true means the loss is directly attributable to the contravening supply",
+        "inputs": [
+          "contravening_supply",
+          "loss_suffered",
+          "defect_or_danger",
+          "foreseeable_use"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "contravening_supply",
+              "value": true
+            },
+            {
+              "input": "loss_suffered",
+              "value": true
+            },
+            {
+              "input": "defect_or_danger",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "contravening_supply",
+              "value": true
+            },
+            {
+              "input": "loss_suffered",
+              "value": true
+            },
+            {
+              "input": "foreseeable_use",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the temporal relationship between supply and loss",
+          "does not model the causal chain beyond the immediate conditions",
+          "does not model the intent or knowledge of the supplier"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "contravening_supply"
+              },
+              {
+                "var": "loss_suffered"
+              },
+              {
+                "var": "defect_or_danger"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "contravening_supply"
+              },
+              {
+                "var": "loss_suffered"
+              },
+              {
+                "var": "foreseeable_use"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 127,
+        "sha256": "fd46069d1fe21343dd2e965f1256ad217c0f508510fea06e75ff23581f598ff5",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_causation (arg_contravening_supply arg_loss_suffered arg_defect_or_danger arg_foreseeable_use : Bool) : Bool :=\n  ((arg_contravening_supply && arg_loss_suffered && arg_defect_or_danger) || (arg_contravening_supply && arg_loss_suffered && arg_foreseeable_use))\ntheorem candidate_causation_has_true_case : candidate_causation true true false true = true := by decide\ntheorem candidate_causation_has_false_case : candidate_causation false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

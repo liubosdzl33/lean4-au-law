@@ -1,0 +1,290 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "118",
+  "provision_key": "v3:aaf3d58c004c02eabf41112a50106a552dc16bc17a9d9665123aebfea828d1cf",
+  "provision_sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "118": {
+      "start": 0,
+      "end": 2240,
+      "sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b"
+    },
+    "118(1)": {
+      "start": 51,
+      "end": 390,
+      "sha256": "447b83d7e250f0a4251f122ce4f5038be09b711d41064b4ff100939b178bcc3d"
+    },
+    "118(2)": {
+      "start": 391,
+      "end": 625,
+      "sha256": "aca42ee738c7bc9ebad64cf0c4d98b390af53e2f0949b35ca3246ad4e23fa235"
+    },
+    "118(3)": {
+      "start": 626,
+      "end": 882,
+      "sha256": "ad87d8e2b1f3642013d9b22f7948fcb46cba37d415f98db836d2a2ce4edbaa7a"
+    },
+    "118(4)": {
+      "start": 883,
+      "end": 1150,
+      "sha256": "d64bd4a7b8479598330f79dad47b80bac4e907bc9183b45fb3d7413306d682bb"
+    },
+    "118(5)": {
+      "start": 1151,
+      "end": 1558,
+      "sha256": "a10b5458467ac007bb794a02cb267c98b7048067ad585c9d829baa90e3f90d1d"
+    },
+    "118(6)": {
+      "start": 1559,
+      "end": 1834,
+      "sha256": "2c82f937a5240deffea94de2c19889e0ac358ec45544a66f715e45f8182823e1"
+    },
+    "118(7)": {
+      "start": 1835,
+      "end": 2240,
+      "sha256": "38bae4a08f04cb0bacf1f30ee361a5aac2c217ff75ce6592537220f5075676ce"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_permanent_goods_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeSupply",
+        "interimInForceAtPlace",
+        "permanentInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "or": [
+              {
+                "var": "interimInForceAtPlace"
+              },
+              {
+                "var": "permanentInForce"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Trade supply is prohibited if an interim ban applies at the place of supply or a permanent ban is in force.",
+      "passage_ids": [
+        "118(1)"
+      ]
+    },
+    {
+      "id": "acl_permanent_offer_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tradeOffer",
+        "otherThanExport",
+        "supplyProhibited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOffer"
+          },
+          {
+            "var": "otherThanExport"
+          },
+          {
+            "var": "supplyProhibited"
+          }
+        ]
+      },
+      "review_note": "A trade offer other than for export is prohibited for goods whose supply is prohibited by subsection (1).",
+      "passage_ids": [
+        "118(2)"
+      ]
+    },
+    {
+      "id": "acl_permanent_possession_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "tradePurpose",
+        "manufacturePossessControl",
+        "supplyProhibited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradePurpose"
+          },
+          {
+            "var": "manufacturePossessControl"
+          },
+          {
+            "var": "supplyProhibited"
+          }
+        ]
+      },
+      "review_note": "Manufacture, possession or control in or for trade is prohibited for goods whose supply is prohibited by subsection (1).",
+      "passage_ids": [
+        "118(3)"
+      ]
+    },
+    {
+      "id": "acl_permanent_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "partFiveTwo",
+        "subsectionThree",
+        "provenNotNonExportSupplyPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partFiveTwo"
+          },
+          {
+            "var": "subsectionThree"
+          },
+          {
+            "var": "provenNotNonExportSupplyPurpose"
+          }
+        ]
+      },
+      "review_note": "In Part 5-2 proceedings for subsection (3), the defendant must prove the conduct was not for supply other than export.",
+      "passage_ids": [
+        "118(4)"
+      ]
+    },
+    {
+      "id": "acl_permanent_approval",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "writtenApplication",
+        "ministerWrittenApproval"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenApplication"
+          },
+          {
+            "var": "ministerWrittenApproval"
+          }
+        ]
+      },
+      "review_note": "The export exception requires written application and approval by written notice given to the person.",
+      "passage_ids": [
+        "118(5)"
+      ]
+    },
+    {
+      "id": "acl_permanent_export_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "tradeExport",
+        "supplyProhibited",
+        "approvalConditions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeExport"
+          },
+          {
+            "var": "supplyProhibited"
+          },
+          {
+            "not": {
+              "var": "approvalConditions"
+            }
+          }
+        ]
+      },
+      "review_note": "Trade export of goods prohibited from supply requires the application and written approval in subsection (5).",
+      "passage_ids": [
+        "118(5)"
+      ]
+    },
+    {
+      "id": "acl_permanent_tabling",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "approval",
+        "statementParticulars",
+        "tabledInHouse",
+        "withinSevenSittingDays"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "approval"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "statementParticulars"
+              },
+              {
+                "var": "tabledInHouse"
+              },
+              {
+                "var": "withinSevenSittingDays"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "After approval, a statement of particulars must be tabled in each House within seven sitting days of that House.",
+      "passage_ids": [
+        "118(6)"
+      ]
+    },
+    {
+      "id": "acl_permanent_causation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "contraveningSupply",
+        "loss",
+        "defectOrDanger",
+        "foreseeableUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contraveningSupply"
+          },
+          {
+            "var": "loss"
+          },
+          {
+            "or": [
+              {
+                "var": "defectOrDanger"
+              },
+              {
+                "var": "foreseeableUse"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Loss caused by the specified defect, danger or reasonably foreseeable use is deemed caused by the contravening supply for this Schedule.",
+      "passage_ids": [
+        "118(7)"
+      ]
+    }
+  ]
+}

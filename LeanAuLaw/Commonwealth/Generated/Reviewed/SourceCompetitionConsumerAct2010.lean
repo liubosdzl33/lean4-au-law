@@ -12448,6 +12448,303 @@ theorem acl_interim_revocation_depends_on_specifiedDay :
 theorem acl_interim_revocation_rejecting_assignment :
     acl_interim_revocation false false false = false := rfl
 
+/- Reviewed on 2026-12-19. The Commonwealth Minister may impose a permanent goods ban by written online notice if a qualifying interim ban is in force or the specified injury appearance exists.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 114 Permanent bans on consumer goods or product related services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 06d66588a986c33b0b9f82b51de4cff2f5f97dced655770728d057714f80e78c. -/
+def acl_permanent_goods_power (commonwealthMinister writtenOnlineNotice interimKindInForce injuryAppears foreseeableUseAppears : Bool) : Bool :=
+  (commonwealthMinister && writtenOnlineNotice && (interimKindInForce || injuryAppears || foreseeableUseAppears))
+theorem acl_permanent_goods_power_satisfying_assignment :
+    acl_permanent_goods_power true true false false true = true := rfl
+theorem acl_permanent_goods_power_depends_on_commonwealthMinister :
+    (acl_permanent_goods_power false true false false true = false) ∧
+      acl_permanent_goods_power true true false false true = true := by constructor <;> rfl
+theorem acl_permanent_goods_power_depends_on_writtenOnlineNotice :
+    (acl_permanent_goods_power true false false false true = false) ∧
+      acl_permanent_goods_power true true false false true = true := by constructor <;> rfl
+theorem acl_permanent_goods_power_depends_on_interimKindInForce :
+    (acl_permanent_goods_power true true false false false = false) ∧
+      acl_permanent_goods_power true true true false false = true := by constructor <;> rfl
+theorem acl_permanent_goods_power_depends_on_injuryAppears :
+    (acl_permanent_goods_power true true false false false = false) ∧
+      acl_permanent_goods_power true true false true false = true := by constructor <;> rfl
+theorem acl_permanent_goods_power_depends_on_foreseeableUseAppears :
+    (acl_permanent_goods_power true true false false false = false) ∧
+      acl_permanent_goods_power true true false false true = true := by constructor <;> rfl
+theorem acl_permanent_goods_power_rejecting_assignment :
+    acl_permanent_goods_power false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The services power requires a qualifying interim ban or the specified appearance of injury resulting from the services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 114 Permanent bans on consumer goods or product related services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 06d66588a986c33b0b9f82b51de4cff2f5f97dced655770728d057714f80e78c. -/
+def acl_permanent_services_power (commonwealthMinister writtenOnlineNotice interimKindInForce resultingInjuryAppears foreseeableUseAppears : Bool) : Bool :=
+  (commonwealthMinister && writtenOnlineNotice && (interimKindInForce || resultingInjuryAppears || foreseeableUseAppears))
+theorem acl_permanent_services_power_satisfying_assignment :
+    acl_permanent_services_power true true false false true = true := rfl
+theorem acl_permanent_services_power_depends_on_commonwealthMinister :
+    (acl_permanent_services_power false true false false true = false) ∧
+      acl_permanent_services_power true true false false true = true := by constructor <;> rfl
+theorem acl_permanent_services_power_depends_on_writtenOnlineNotice :
+    (acl_permanent_services_power true false false false true = false) ∧
+      acl_permanent_services_power true true false false true = true := by constructor <;> rfl
+theorem acl_permanent_services_power_depends_on_interimKindInForce :
+    (acl_permanent_services_power true true false false false = false) ∧
+      acl_permanent_services_power true true true false false = true := by constructor <;> rfl
+theorem acl_permanent_services_power_depends_on_resultingInjuryAppears :
+    (acl_permanent_services_power true true false false false = false) ∧
+      acl_permanent_services_power true true false true false = true := by constructor <;> rfl
+theorem acl_permanent_services_power_depends_on_foreseeableUseAppears :
+    (acl_permanent_services_power true true false false false = false) ∧
+      acl_permanent_services_power true true false false true = true := by constructor <;> rfl
+theorem acl_permanent_services_power_rejecting_assignment :
+    acl_permanent_services_power false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A permanent ban applies in all States and Territories.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 115 Places in which permanent bans apply.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8a37bf5407f0cab05c148c61bada6160e047aa98743fc71c3be307b22de37c56. -/
+def acl_permanent_national (permanentBan : Bool) : Bool :=
+  permanentBan
+theorem acl_permanent_national_satisfying_assignment :
+    acl_permanent_national true = true := rfl
+theorem acl_permanent_national_depends_on_permanentBan :
+    (acl_permanent_national false = false) ∧
+      acl_permanent_national true = true := by constructor <;> rfl
+theorem acl_permanent_national_rejecting_assignment :
+    acl_permanent_national false = false := rfl
+
+/- Reviewed on 2026-12-19. A permanent ban comes into force on the day specified in the instrument imposing it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 116 When permanent bans come into force.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c398947f6a5191ed2f344f493fe30d41e66bc3ed123553d267472fd44d11c273. -/
+def acl_permanent_commencement (permanentBan onSpecifiedDay : Bool) : Bool :=
+  (permanentBan && onSpecifiedDay)
+theorem acl_permanent_commencement_satisfying_assignment :
+    acl_permanent_commencement true true = true := rfl
+theorem acl_permanent_commencement_depends_on_permanentBan :
+    (acl_permanent_commencement false true = false) ∧
+      acl_permanent_commencement true true = true := by constructor <;> rfl
+theorem acl_permanent_commencement_depends_on_onSpecifiedDay :
+    (acl_permanent_commencement true false = false) ∧
+      acl_permanent_commencement true true = true := by constructor <;> rfl
+theorem acl_permanent_commencement_rejecting_assignment :
+    acl_permanent_commencement false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Commonwealth Minister may revoke a Commonwealth-imposed permanent ban by written notice published online.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 117 Revocation of permanent bans.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1c832379d291c6d87e60fd30c072160ff55ab0f3397aeff8e9afce0696b6acd4. -/
+def acl_permanent_revoke (commonwealthImposed commonwealthMinister writtenOnlineNotice : Bool) : Bool :=
+  (commonwealthImposed && commonwealthMinister && writtenOnlineNotice)
+theorem acl_permanent_revoke_satisfying_assignment :
+    acl_permanent_revoke true true true = true := rfl
+theorem acl_permanent_revoke_depends_on_commonwealthImposed :
+    (acl_permanent_revoke false true true = false) ∧
+      acl_permanent_revoke true true true = true := by constructor <;> rfl
+theorem acl_permanent_revoke_depends_on_commonwealthMinister :
+    (acl_permanent_revoke true false true = false) ∧
+      acl_permanent_revoke true true true = true := by constructor <;> rfl
+theorem acl_permanent_revoke_depends_on_writtenOnlineNotice :
+    (acl_permanent_revoke true true false = false) ∧
+      acl_permanent_revoke true true true = true := by constructor <;> rfl
+theorem acl_permanent_revoke_rejecting_assignment :
+    acl_permanent_revoke false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The ban ceases to be in force on the day specified in the revocation notice.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 117 Revocation of permanent bans.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1c832379d291c6d87e60fd30c072160ff55ab0f3397aeff8e9afce0696b6acd4. -/
+def acl_permanent_cessation (validRevocation onSpecifiedDay : Bool) : Bool :=
+  (validRevocation && onSpecifiedDay)
+theorem acl_permanent_cessation_satisfying_assignment :
+    acl_permanent_cessation true true = true := rfl
+theorem acl_permanent_cessation_depends_on_validRevocation :
+    (acl_permanent_cessation false true = false) ∧
+      acl_permanent_cessation true true = true := by constructor <;> rfl
+theorem acl_permanent_cessation_depends_on_onSpecifiedDay :
+    (acl_permanent_cessation true false = false) ∧
+      acl_permanent_cessation true true = true := by constructor <;> rfl
+theorem acl_permanent_cessation_rejecting_assignment :
+    acl_permanent_cessation false false = false := rfl
+
+/- Reviewed on 2026-12-19. Trade supply is prohibited if an interim ban applies at the place of supply or a permanent ban is in force.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b. -/
+def acl_permanent_goods_bar (tradeSupply interimInForceAtPlace permanentInForce : Bool) : Bool :=
+  (tradeSupply && (interimInForceAtPlace || permanentInForce))
+theorem acl_permanent_goods_bar_satisfying_assignment :
+    acl_permanent_goods_bar true false true = true := rfl
+theorem acl_permanent_goods_bar_depends_on_tradeSupply :
+    (acl_permanent_goods_bar false false true = false) ∧
+      acl_permanent_goods_bar true false true = true := by constructor <;> rfl
+theorem acl_permanent_goods_bar_depends_on_interimInForceAtPlace :
+    (acl_permanent_goods_bar true false false = false) ∧
+      acl_permanent_goods_bar true true false = true := by constructor <;> rfl
+theorem acl_permanent_goods_bar_depends_on_permanentInForce :
+    (acl_permanent_goods_bar true false false = false) ∧
+      acl_permanent_goods_bar true false true = true := by constructor <;> rfl
+theorem acl_permanent_goods_bar_rejecting_assignment :
+    acl_permanent_goods_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A trade offer other than for export is prohibited for goods whose supply is prohibited by subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b. -/
+def acl_permanent_offer_bar (tradeOffer otherThanExport supplyProhibited : Bool) : Bool :=
+  (tradeOffer && otherThanExport && supplyProhibited)
+theorem acl_permanent_offer_bar_satisfying_assignment :
+    acl_permanent_offer_bar true true true = true := rfl
+theorem acl_permanent_offer_bar_depends_on_tradeOffer :
+    (acl_permanent_offer_bar false true true = false) ∧
+      acl_permanent_offer_bar true true true = true := by constructor <;> rfl
+theorem acl_permanent_offer_bar_depends_on_otherThanExport :
+    (acl_permanent_offer_bar true false true = false) ∧
+      acl_permanent_offer_bar true true true = true := by constructor <;> rfl
+theorem acl_permanent_offer_bar_depends_on_supplyProhibited :
+    (acl_permanent_offer_bar true true false = false) ∧
+      acl_permanent_offer_bar true true true = true := by constructor <;> rfl
+theorem acl_permanent_offer_bar_rejecting_assignment :
+    acl_permanent_offer_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Manufacture, possession or control in or for trade is prohibited for goods whose supply is prohibited by subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b. -/
+def acl_permanent_possession_bar (tradePurpose manufacturePossessControl supplyProhibited : Bool) : Bool :=
+  (tradePurpose && manufacturePossessControl && supplyProhibited)
+theorem acl_permanent_possession_bar_satisfying_assignment :
+    acl_permanent_possession_bar true true true = true := rfl
+theorem acl_permanent_possession_bar_depends_on_tradePurpose :
+    (acl_permanent_possession_bar false true true = false) ∧
+      acl_permanent_possession_bar true true true = true := by constructor <;> rfl
+theorem acl_permanent_possession_bar_depends_on_manufacturePossessControl :
+    (acl_permanent_possession_bar true false true = false) ∧
+      acl_permanent_possession_bar true true true = true := by constructor <;> rfl
+theorem acl_permanent_possession_bar_depends_on_supplyProhibited :
+    (acl_permanent_possession_bar true true false = false) ∧
+      acl_permanent_possession_bar true true true = true := by constructor <;> rfl
+theorem acl_permanent_possession_bar_rejecting_assignment :
+    acl_permanent_possession_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. In Part 5-2 proceedings for subsection (3), the defendant must prove the conduct was not for supply other than export.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b. -/
+def acl_permanent_defence (partFiveTwo subsectionThree provenNotNonExportSupplyPurpose : Bool) : Bool :=
+  (partFiveTwo && subsectionThree && provenNotNonExportSupplyPurpose)
+theorem acl_permanent_defence_satisfying_assignment :
+    acl_permanent_defence true true true = true := rfl
+theorem acl_permanent_defence_depends_on_partFiveTwo :
+    (acl_permanent_defence false true true = false) ∧
+      acl_permanent_defence true true true = true := by constructor <;> rfl
+theorem acl_permanent_defence_depends_on_subsectionThree :
+    (acl_permanent_defence true false true = false) ∧
+      acl_permanent_defence true true true = true := by constructor <;> rfl
+theorem acl_permanent_defence_depends_on_provenNotNonExportSupplyPurpose :
+    (acl_permanent_defence true true false = false) ∧
+      acl_permanent_defence true true true = true := by constructor <;> rfl
+theorem acl_permanent_defence_rejecting_assignment :
+    acl_permanent_defence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The export exception requires written application and approval by written notice given to the person.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b. -/
+def acl_permanent_approval (writtenApplication ministerWrittenApproval : Bool) : Bool :=
+  (writtenApplication && ministerWrittenApproval)
+theorem acl_permanent_approval_satisfying_assignment :
+    acl_permanent_approval true true = true := rfl
+theorem acl_permanent_approval_depends_on_writtenApplication :
+    (acl_permanent_approval false true = false) ∧
+      acl_permanent_approval true true = true := by constructor <;> rfl
+theorem acl_permanent_approval_depends_on_ministerWrittenApproval :
+    (acl_permanent_approval true false = false) ∧
+      acl_permanent_approval true true = true := by constructor <;> rfl
+theorem acl_permanent_approval_rejecting_assignment :
+    acl_permanent_approval false false = false := rfl
+
+/- Reviewed on 2026-12-19. Trade export of goods prohibited from supply requires the application and written approval in subsection (5).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b. -/
+def acl_permanent_export_bar (tradeExport supplyProhibited approvalConditions : Bool) : Bool :=
+  (tradeExport && supplyProhibited && (!approvalConditions))
+theorem acl_permanent_export_bar_satisfying_assignment :
+    acl_permanent_export_bar true true false = true := rfl
+theorem acl_permanent_export_bar_depends_on_tradeExport :
+    (acl_permanent_export_bar false true false = false) ∧
+      acl_permanent_export_bar true true false = true := by constructor <;> rfl
+theorem acl_permanent_export_bar_depends_on_supplyProhibited :
+    (acl_permanent_export_bar true false false = false) ∧
+      acl_permanent_export_bar true true false = true := by constructor <;> rfl
+theorem acl_permanent_export_bar_depends_on_approvalConditions :
+    (acl_permanent_export_bar true true false = true) ∧
+      acl_permanent_export_bar true true true = false := by constructor <;> rfl
+theorem acl_permanent_export_bar_rejecting_assignment :
+    acl_permanent_export_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. After approval, a statement of particulars must be tabled in each House within seven sitting days of that House.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b. -/
+def acl_permanent_tabling (approval statementParticulars tabledInHouse withinSevenSittingDays : Bool) : Bool :=
+  ((!approval) || (statementParticulars && tabledInHouse && withinSevenSittingDays))
+theorem acl_permanent_tabling_satisfying_assignment :
+    acl_permanent_tabling false false false false = true := rfl
+theorem acl_permanent_tabling_depends_on_approval :
+    (acl_permanent_tabling false false false false = true) ∧
+      acl_permanent_tabling true false false false = false := by constructor <;> rfl
+theorem acl_permanent_tabling_depends_on_statementParticulars :
+    (acl_permanent_tabling true false true true = false) ∧
+      acl_permanent_tabling true true true true = true := by constructor <;> rfl
+theorem acl_permanent_tabling_depends_on_tabledInHouse :
+    (acl_permanent_tabling true true false true = false) ∧
+      acl_permanent_tabling true true true true = true := by constructor <;> rfl
+theorem acl_permanent_tabling_depends_on_withinSevenSittingDays :
+    (acl_permanent_tabling true true true false = false) ∧
+      acl_permanent_tabling true true true true = true := by constructor <;> rfl
+theorem acl_permanent_tabling_rejecting_assignment :
+    acl_permanent_tabling true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Loss caused by the specified defect, danger or reasonably foreseeable use is deemed caused by the contravening supply for this Schedule.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b. -/
+def acl_permanent_causation (contraveningSupply loss defectOrDanger foreseeableUse : Bool) : Bool :=
+  (contraveningSupply && loss && (defectOrDanger || foreseeableUse))
+theorem acl_permanent_causation_satisfying_assignment :
+    acl_permanent_causation true true false true = true := rfl
+theorem acl_permanent_causation_depends_on_contraveningSupply :
+    (acl_permanent_causation false true false true = false) ∧
+      acl_permanent_causation true true false true = true := by constructor <;> rfl
+theorem acl_permanent_causation_depends_on_loss :
+    (acl_permanent_causation true false false true = false) ∧
+      acl_permanent_causation true true false true = true := by constructor <;> rfl
+theorem acl_permanent_causation_depends_on_defectOrDanger :
+    (acl_permanent_causation true true false false = false) ∧
+      acl_permanent_causation true true true false = true := by constructor <;> rfl
+theorem acl_permanent_causation_depends_on_foreseeableUse :
+    (acl_permanent_causation true true false false = false) ∧
+      acl_permanent_causation true true false true = true := by constructor <;> rfl
+theorem acl_permanent_causation_rejecting_assignment :
+    acl_permanent_causation false false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -19683,5 +19980,173 @@ theorem acl_interim_revocation_input_assignments_are_distinct : (booleanAssignme
 theorem acl_interim_revocation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem acl_interim_revocation_truth_table_true_count : booleanTrueCount acl_interim_revocation_truth_table = 1 := by decide
 theorem acl_interim_revocation_truth_table_false_count : booleanFalseCount acl_interim_revocation_truth_table = 7 := by decide
+
+def acl_permanent_goods_power_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [commonwealthMinister, writtenOnlineNotice, interimKindInForce, injuryAppears, foreseeableUseAppears] =>
+        acl_permanent_goods_power commonwealthMinister writtenOnlineNotice interimKindInForce injuryAppears foreseeableUseAppears
+    | _ => false)
+theorem acl_permanent_goods_power_truth_table_row_count : acl_permanent_goods_power_truth_table.length = 32 := by simp [acl_permanent_goods_power_truth_table, booleanAssignments_length]
+theorem acl_permanent_goods_power_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_permanent_goods_power_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_permanent_goods_power_truth_table_true_count : booleanTrueCount acl_permanent_goods_power_truth_table = 7 := by decide
+theorem acl_permanent_goods_power_truth_table_false_count : booleanFalseCount acl_permanent_goods_power_truth_table = 25 := by decide
+
+def acl_permanent_services_power_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [commonwealthMinister, writtenOnlineNotice, interimKindInForce, resultingInjuryAppears, foreseeableUseAppears] =>
+        acl_permanent_services_power commonwealthMinister writtenOnlineNotice interimKindInForce resultingInjuryAppears foreseeableUseAppears
+    | _ => false)
+theorem acl_permanent_services_power_truth_table_row_count : acl_permanent_services_power_truth_table.length = 32 := by simp [acl_permanent_services_power_truth_table, booleanAssignments_length]
+theorem acl_permanent_services_power_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_permanent_services_power_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_permanent_services_power_truth_table_true_count : booleanTrueCount acl_permanent_services_power_truth_table = 7 := by decide
+theorem acl_permanent_services_power_truth_table_false_count : booleanFalseCount acl_permanent_services_power_truth_table = 25 := by decide
+
+def acl_permanent_national_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [permanentBan] =>
+        acl_permanent_national permanentBan
+    | _ => false)
+theorem acl_permanent_national_truth_table_row_count : acl_permanent_national_truth_table.length = 2 := by simp [acl_permanent_national_truth_table, booleanAssignments_length]
+theorem acl_permanent_national_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_permanent_national_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_permanent_national_truth_table_true_count : booleanTrueCount acl_permanent_national_truth_table = 1 := by decide
+theorem acl_permanent_national_truth_table_false_count : booleanFalseCount acl_permanent_national_truth_table = 1 := by decide
+
+def acl_permanent_commencement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [permanentBan, onSpecifiedDay] =>
+        acl_permanent_commencement permanentBan onSpecifiedDay
+    | _ => false)
+theorem acl_permanent_commencement_truth_table_row_count : acl_permanent_commencement_truth_table.length = 4 := by simp [acl_permanent_commencement_truth_table, booleanAssignments_length]
+theorem acl_permanent_commencement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_permanent_commencement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_permanent_commencement_truth_table_true_count : booleanTrueCount acl_permanent_commencement_truth_table = 1 := by decide
+theorem acl_permanent_commencement_truth_table_false_count : booleanFalseCount acl_permanent_commencement_truth_table = 3 := by decide
+
+def acl_permanent_revoke_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthImposed, commonwealthMinister, writtenOnlineNotice] =>
+        acl_permanent_revoke commonwealthImposed commonwealthMinister writtenOnlineNotice
+    | _ => false)
+theorem acl_permanent_revoke_truth_table_row_count : acl_permanent_revoke_truth_table.length = 8 := by simp [acl_permanent_revoke_truth_table, booleanAssignments_length]
+theorem acl_permanent_revoke_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_permanent_revoke_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_permanent_revoke_truth_table_true_count : booleanTrueCount acl_permanent_revoke_truth_table = 1 := by decide
+theorem acl_permanent_revoke_truth_table_false_count : booleanFalseCount acl_permanent_revoke_truth_table = 7 := by decide
+
+def acl_permanent_cessation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validRevocation, onSpecifiedDay] =>
+        acl_permanent_cessation validRevocation onSpecifiedDay
+    | _ => false)
+theorem acl_permanent_cessation_truth_table_row_count : acl_permanent_cessation_truth_table.length = 4 := by simp [acl_permanent_cessation_truth_table, booleanAssignments_length]
+theorem acl_permanent_cessation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_permanent_cessation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_permanent_cessation_truth_table_true_count : booleanTrueCount acl_permanent_cessation_truth_table = 1 := by decide
+theorem acl_permanent_cessation_truth_table_false_count : booleanFalseCount acl_permanent_cessation_truth_table = 3 := by decide
+
+def acl_permanent_goods_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeSupply, interimInForceAtPlace, permanentInForce] =>
+        acl_permanent_goods_bar tradeSupply interimInForceAtPlace permanentInForce
+    | _ => false)
+theorem acl_permanent_goods_bar_truth_table_row_count : acl_permanent_goods_bar_truth_table.length = 8 := by simp [acl_permanent_goods_bar_truth_table, booleanAssignments_length]
+theorem acl_permanent_goods_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_permanent_goods_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_permanent_goods_bar_truth_table_true_count : booleanTrueCount acl_permanent_goods_bar_truth_table = 3 := by decide
+theorem acl_permanent_goods_bar_truth_table_false_count : booleanFalseCount acl_permanent_goods_bar_truth_table = 5 := by decide
+
+def acl_permanent_offer_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeOffer, otherThanExport, supplyProhibited] =>
+        acl_permanent_offer_bar tradeOffer otherThanExport supplyProhibited
+    | _ => false)
+theorem acl_permanent_offer_bar_truth_table_row_count : acl_permanent_offer_bar_truth_table.length = 8 := by simp [acl_permanent_offer_bar_truth_table, booleanAssignments_length]
+theorem acl_permanent_offer_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_permanent_offer_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_permanent_offer_bar_truth_table_true_count : booleanTrueCount acl_permanent_offer_bar_truth_table = 1 := by decide
+theorem acl_permanent_offer_bar_truth_table_false_count : booleanFalseCount acl_permanent_offer_bar_truth_table = 7 := by decide
+
+def acl_permanent_possession_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradePurpose, manufacturePossessControl, supplyProhibited] =>
+        acl_permanent_possession_bar tradePurpose manufacturePossessControl supplyProhibited
+    | _ => false)
+theorem acl_permanent_possession_bar_truth_table_row_count : acl_permanent_possession_bar_truth_table.length = 8 := by simp [acl_permanent_possession_bar_truth_table, booleanAssignments_length]
+theorem acl_permanent_possession_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_permanent_possession_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_permanent_possession_bar_truth_table_true_count : booleanTrueCount acl_permanent_possession_bar_truth_table = 1 := by decide
+theorem acl_permanent_possession_bar_truth_table_false_count : booleanFalseCount acl_permanent_possession_bar_truth_table = 7 := by decide
+
+def acl_permanent_defence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [partFiveTwo, subsectionThree, provenNotNonExportSupplyPurpose] =>
+        acl_permanent_defence partFiveTwo subsectionThree provenNotNonExportSupplyPurpose
+    | _ => false)
+theorem acl_permanent_defence_truth_table_row_count : acl_permanent_defence_truth_table.length = 8 := by simp [acl_permanent_defence_truth_table, booleanAssignments_length]
+theorem acl_permanent_defence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_permanent_defence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_permanent_defence_truth_table_true_count : booleanTrueCount acl_permanent_defence_truth_table = 1 := by decide
+theorem acl_permanent_defence_truth_table_false_count : booleanFalseCount acl_permanent_defence_truth_table = 7 := by decide
+
+def acl_permanent_approval_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writtenApplication, ministerWrittenApproval] =>
+        acl_permanent_approval writtenApplication ministerWrittenApproval
+    | _ => false)
+theorem acl_permanent_approval_truth_table_row_count : acl_permanent_approval_truth_table.length = 4 := by simp [acl_permanent_approval_truth_table, booleanAssignments_length]
+theorem acl_permanent_approval_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_permanent_approval_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_permanent_approval_truth_table_true_count : booleanTrueCount acl_permanent_approval_truth_table = 1 := by decide
+theorem acl_permanent_approval_truth_table_false_count : booleanFalseCount acl_permanent_approval_truth_table = 3 := by decide
+
+def acl_permanent_export_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeExport, supplyProhibited, approvalConditions] =>
+        acl_permanent_export_bar tradeExport supplyProhibited approvalConditions
+    | _ => false)
+theorem acl_permanent_export_bar_truth_table_row_count : acl_permanent_export_bar_truth_table.length = 8 := by simp [acl_permanent_export_bar_truth_table, booleanAssignments_length]
+theorem acl_permanent_export_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_permanent_export_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_permanent_export_bar_truth_table_true_count : booleanTrueCount acl_permanent_export_bar_truth_table = 1 := by decide
+theorem acl_permanent_export_bar_truth_table_false_count : booleanFalseCount acl_permanent_export_bar_truth_table = 7 := by decide
+
+def acl_permanent_tabling_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [approval, statementParticulars, tabledInHouse, withinSevenSittingDays] =>
+        acl_permanent_tabling approval statementParticulars tabledInHouse withinSevenSittingDays
+    | _ => false)
+theorem acl_permanent_tabling_truth_table_row_count : acl_permanent_tabling_truth_table.length = 16 := by simp [acl_permanent_tabling_truth_table, booleanAssignments_length]
+theorem acl_permanent_tabling_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_permanent_tabling_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_permanent_tabling_truth_table_true_count : booleanTrueCount acl_permanent_tabling_truth_table = 9 := by decide
+theorem acl_permanent_tabling_truth_table_false_count : booleanFalseCount acl_permanent_tabling_truth_table = 7 := by decide
+
+def acl_permanent_causation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [contraveningSupply, loss, defectOrDanger, foreseeableUse] =>
+        acl_permanent_causation contraveningSupply loss defectOrDanger foreseeableUse
+    | _ => false)
+theorem acl_permanent_causation_truth_table_row_count : acl_permanent_causation_truth_table.length = 16 := by simp [acl_permanent_causation_truth_table, booleanAssignments_length]
+theorem acl_permanent_causation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_permanent_causation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_permanent_causation_truth_table_true_count : booleanTrueCount acl_permanent_causation_truth_table = 3 := by decide
+theorem acl_permanent_causation_truth_table_false_count : booleanFalseCount acl_permanent_causation_truth_table = 13 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

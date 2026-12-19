@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b57cff6f43da578a6d8ba019e034081c5ade2417c4d3f7ec48fb895abfac4647",
+  "scenarios_sha256": "b8dcc3155d722e5fe1920bc2447fffa83598cd08f129d6f0274e280004bc6b99",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -32568,6 +32568,116 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "112",
           "sha256": "d299657146881c82beda8377a2cd0518238a8f19f478d9cf07efacc597d389f5"
+        }
+      ]
+    },
+    {
+      "id": "acl-permanent-no-ban",
+      "interpretation": "Section 118(1) requires an applicable interim ban or a permanent ban.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_permanent_goods_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "118",
+          "sha256": "3b49ad5b0c2a0e356ac3c40f526948ef6182af5beb3ad3c5fd791c5eb62a7eff"
+        }
+      ]
+    },
+    {
+      "id": "acl-permanent-export-approval",
+      "interpretation": "The section 118(5) export bar excludes a valid written application and approval.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_permanent_approval",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "118",
+          "sha256": "fcb58caa5586e5203d5b8ab688ac5a969d37455c5e37ff3810aff2812a162818"
+        },
+        {
+          "id": "acl_permanent_export_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "118",
+          "sha256": "6d0827362357848652c5b90253ec28a9c4b71c207cb754f6f63cb64d28fc5368"
+        }
+      ]
+    },
+    {
+      "id": "acl-permanent-revocation-without-power",
+      "interpretation": "Section 117 revocation requires a Commonwealth-imposed ban.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_permanent_revoke",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "117",
+          "sha256": "ed491c9209a225b617e906515f0039acfb4e22f390aa3c16945138c458a0a032"
+        }
+      ]
+    },
+    {
+      "id": "acl-permanent-causation-distinct",
+      "interpretation": "Section 118(7) can apply without the compliant-supply counterfactual required by section 106(7). The supplied loss is another person’s loss from the specified cause.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 6,
+      "barred": 29,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "supply": true,
+          "loss": true,
+          "defect": false,
+          "use": true,
+          "counterfactual": false
+        },
+        {
+          "supply": true,
+          "loss": true,
+          "defect": true,
+          "use": false,
+          "counterfactual": false
+        },
+        {
+          "supply": true,
+          "loss": true,
+          "defect": true,
+          "use": true,
+          "counterfactual": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_permanent_causation",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "118",
+          "sha256": "a883933ecc3e7e07137cefa95066a7756648a492990123558ddef550662f7f28"
+        },
+        {
+          "id": "acl_standard_goods_causation",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "106",
+          "sha256": "48f429d79593e3cb1baf4348c48a2c2b15a897d77a560f893a95b8d6fd9815c4"
         }
       ]
     }

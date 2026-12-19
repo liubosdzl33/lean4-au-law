@@ -1,0 +1,107 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "114",
+  "provision_key": "v3:543f8f20a7aaa7798561d02f84d62d2750ca57e401b94759f182618223de9e66",
+  "provision_sha256": "06d66588a986c33b0b9f82b51de4cff2f5f97dced655770728d057714f80e78c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "114": {
+      "start": 0,
+      "end": 1359,
+      "sha256": "06d66588a986c33b0b9f82b51de4cff2f5f97dced655770728d057714f80e78c"
+    },
+    "114(1)": {
+      "start": 65,
+      "end": 621,
+      "sha256": "5a91affc3241a0fdad7a817e222055a3d9ea78ed5eb7024f9a760741ee4f1b21"
+    },
+    "114(2)": {
+      "start": 622,
+      "end": 1359,
+      "sha256": "47e0d1a5a3f7b24711478d7e5505af263f8a7dcc1a69a613a92780f1fd0d1dfe"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_permanent_goods_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealthMinister",
+        "writtenOnlineNotice",
+        "interimKindInForce",
+        "injuryAppears",
+        "foreseeableUseAppears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "or": [
+              {
+                "var": "interimKindInForce"
+              },
+              {
+                "var": "injuryAppears"
+              },
+              {
+                "var": "foreseeableUseAppears"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Commonwealth Minister may impose a permanent goods ban by written online notice if a qualifying interim ban is in force or the specified injury appearance exists.",
+      "passage_ids": [
+        "114(1)"
+      ]
+    },
+    {
+      "id": "acl_permanent_services_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "commonwealthMinister",
+        "writtenOnlineNotice",
+        "interimKindInForce",
+        "resultingInjuryAppears",
+        "foreseeableUseAppears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "or": [
+              {
+                "var": "interimKindInForce"
+              },
+              {
+                "var": "resultingInjuryAppears"
+              },
+              {
+                "var": "foreseeableUseAppears"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The services power requires a qualifying interim ban or the specified appearance of injury resulting from the services.",
+      "passage_ids": [
+        "114(2)"
+      ]
+    }
+  ]
+}

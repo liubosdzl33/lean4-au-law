@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ACL_PERMANENT_BANS.md': ['Legal models', 'Consumer permanent bans', 'Explore permanent bans and supply rules.'],
   'docs/ACL_INTERIM_BANS.md': ['Legal models', 'Consumer interim bans', 'Explore interim ban periods and revocation.'],
   'docs/ACL_SAFETY_STANDARDS.md': ['Legal models', 'Consumer safety standards', 'Explore standards, supply rules and nomination duties.'],
   'docs/ACL_RECEIPTS.md': ['Legal models', 'Consumer receipts and warranties', 'Explore proof of transaction, itemised bills and warranty notices.'],

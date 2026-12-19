@@ -1,0 +1,30 @@
+{
+  "evidence_sha256": "e74e836cf12a95893bc1c25847ca1e12d6b4a66dac8c1cfb7face0badfc3da9e",
+  "specs_sha256": {
+    "acl_permanent_114.json": "55c8857adc18d6c1a0d6ebe036d42b094682bdc937a263c27d2126bb4a52c26f",
+    "acl_permanent_115.json": "9057533f92b4ef1be0cb2d44b45da02d136aa6c63571c581982e245d360c0a9c",
+    "acl_permanent_116.json": "c8bb2377ad6d735e8e577377d90fb07ae13697c91476d8b43ac6a6af724bbbac",
+    "acl_permanent_117.json": "be15f97a886774f1b50106f9367da3d0351506d9482eccc5fc867a7903a0b236",
+    "acl_permanent_118.json": "824358e1b831dcd115ea9d7f21fcbd5a2ab84fbef69c847d083da40518aed762"
+  },
+  "model_sha256": "db5194abc8fba178bc30d10730d123408450e07dbb7d8cd9e34e0a3d8eb7a272",
+  "generated_sha256": "820dc7daf16d578659f0e76e24f033d3395b1579bc58162437e3abbff260e448",
+  "cases": {
+    "goods_power": 32,
+    "services_power": 32,
+    "national": 2,
+    "commencement": 4,
+    "revoke": 8,
+    "cessation": 4,
+    "goods_bar": 8,
+    "offer_bar": 8,
+    "possession_bar": 8,
+    "defence": 8,
+    "approval": 4,
+    "export_bar": 8,
+    "tabling": 16,
+    "causation": 16
+  },
+  "assignments": 158,
+  "limits": "Selected ACL sections 114–118. Ministerial classifications, injury findings and notice dates are supplied."
+}

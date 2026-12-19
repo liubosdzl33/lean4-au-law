@@ -223961,6 +223961,450 @@
       "excerpt_sha256": "8c1fc104ce873be7cc973681992df799052328180995be674075d4ef216fceb9",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 113 Revocation of interim bans"
+    },
+    {
+      "id": "acl_permanent_goods_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth Minister may impose a permanent goods ban by written online notice if a qualifying interim ban is in force or the specified injury appearance exists.",
+      "boolean_inputs": [
+        "commonwealthMinister",
+        "writtenOnlineNotice",
+        "interimKindInForce",
+        "injuryAppears",
+        "foreseeableUseAppears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "or": [
+              {
+                "var": "interimKindInForce"
+              },
+              {
+                "var": "injuryAppears"
+              },
+              {
+                "var": "foreseeableUseAppears"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "114",
+      "provision_key": "v3:543f8f20a7aaa7798561d02f84d62d2750ca57e401b94759f182618223de9e66",
+      "extractor_version": 5,
+      "excerpt_sha256": "06d66588a986c33b0b9f82b51de4cff2f5f97dced655770728d057714f80e78c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 114 Permanent bans on consumer goods or product related services / subsection (1)"
+    },
+    {
+      "id": "acl_permanent_services_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The services power requires a qualifying interim ban or the specified appearance of injury resulting from the services.",
+      "boolean_inputs": [
+        "commonwealthMinister",
+        "writtenOnlineNotice",
+        "interimKindInForce",
+        "resultingInjuryAppears",
+        "foreseeableUseAppears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          },
+          {
+            "or": [
+              {
+                "var": "interimKindInForce"
+              },
+              {
+                "var": "resultingInjuryAppears"
+              },
+              {
+                "var": "foreseeableUseAppears"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "114",
+      "provision_key": "v3:543f8f20a7aaa7798561d02f84d62d2750ca57e401b94759f182618223de9e66",
+      "extractor_version": 5,
+      "excerpt_sha256": "06d66588a986c33b0b9f82b51de4cff2f5f97dced655770728d057714f80e78c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 114 Permanent bans on consumer goods or product related services / subsection (2)"
+    },
+    {
+      "id": "acl_permanent_national",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A permanent ban applies in all States and Territories.",
+      "boolean_inputs": [
+        "permanentBan"
+      ],
+      "formula": {
+        "var": "permanentBan"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "115",
+      "provision_key": "v3:308ef00136b2ffe37e36decd510bf40b86efe769bd0fca3dc214f3b6f57b0ac7",
+      "extractor_version": 5,
+      "excerpt_sha256": "8a37bf5407f0cab05c148c61bada6160e047aa98743fc71c3be307b22de37c56",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 115 Places in which permanent bans apply"
+    },
+    {
+      "id": "acl_permanent_commencement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A permanent ban comes into force on the day specified in the instrument imposing it.",
+      "boolean_inputs": [
+        "permanentBan",
+        "onSpecifiedDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permanentBan"
+          },
+          {
+            "var": "onSpecifiedDay"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "116",
+      "provision_key": "v3:5c048300ff539a21c691b0f983cfa4ca9b5bda917ca470b97bbfb851bfa972d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "c398947f6a5191ed2f344f493fe30d41e66bc3ed123553d267472fd44d11c273",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 116 When permanent bans come into force"
+    },
+    {
+      "id": "acl_permanent_revoke",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth Minister may revoke a Commonwealth-imposed permanent ban by written notice published online.",
+      "boolean_inputs": [
+        "commonwealthImposed",
+        "commonwealthMinister",
+        "writtenOnlineNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthImposed"
+          },
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "writtenOnlineNotice"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "117",
+      "provision_key": "v3:afb4fe0eefee7d8f1b002b8d4a06aa5b4d63a08c240f9c7118e5348065ffa52d",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c832379d291c6d87e60fd30c072160ff55ab0f3397aeff8e9afce0696b6acd4",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 117 Revocation of permanent bans"
+    },
+    {
+      "id": "acl_permanent_cessation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ban ceases to be in force on the day specified in the revocation notice.",
+      "boolean_inputs": [
+        "validRevocation",
+        "onSpecifiedDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRevocation"
+          },
+          {
+            "var": "onSpecifiedDay"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "117",
+      "provision_key": "v3:afb4fe0eefee7d8f1b002b8d4a06aa5b4d63a08c240f9c7118e5348065ffa52d",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c832379d291c6d87e60fd30c072160ff55ab0f3397aeff8e9afce0696b6acd4",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 117 Revocation of permanent bans"
+    },
+    {
+      "id": "acl_permanent_goods_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trade supply is prohibited if an interim ban applies at the place of supply or a permanent ban is in force.",
+      "boolean_inputs": [
+        "tradeSupply",
+        "interimInForceAtPlace",
+        "permanentInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeSupply"
+          },
+          {
+            "or": [
+              {
+                "var": "interimInForceAtPlace"
+              },
+              {
+                "var": "permanentInForce"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "118",
+      "provision_key": "v3:aaf3d58c004c02eabf41112a50106a552dc16bc17a9d9665123aebfea828d1cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (1)"
+    },
+    {
+      "id": "acl_permanent_offer_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A trade offer other than for export is prohibited for goods whose supply is prohibited by subsection (1).",
+      "boolean_inputs": [
+        "tradeOffer",
+        "otherThanExport",
+        "supplyProhibited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOffer"
+          },
+          {
+            "var": "otherThanExport"
+          },
+          {
+            "var": "supplyProhibited"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "118",
+      "provision_key": "v3:aaf3d58c004c02eabf41112a50106a552dc16bc17a9d9665123aebfea828d1cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (2)"
+    },
+    {
+      "id": "acl_permanent_possession_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Manufacture, possession or control in or for trade is prohibited for goods whose supply is prohibited by subsection (1).",
+      "boolean_inputs": [
+        "tradePurpose",
+        "manufacturePossessControl",
+        "supplyProhibited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradePurpose"
+          },
+          {
+            "var": "manufacturePossessControl"
+          },
+          {
+            "var": "supplyProhibited"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "118",
+      "provision_key": "v3:aaf3d58c004c02eabf41112a50106a552dc16bc17a9d9665123aebfea828d1cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (3)"
+    },
+    {
+      "id": "acl_permanent_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In Part 5-2 proceedings for subsection (3), the defendant must prove the conduct was not for supply other than export.",
+      "boolean_inputs": [
+        "partFiveTwo",
+        "subsectionThree",
+        "provenNotNonExportSupplyPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partFiveTwo"
+          },
+          {
+            "var": "subsectionThree"
+          },
+          {
+            "var": "provenNotNonExportSupplyPurpose"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "118",
+      "provision_key": "v3:aaf3d58c004c02eabf41112a50106a552dc16bc17a9d9665123aebfea828d1cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (4)"
+    },
+    {
+      "id": "acl_permanent_approval",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The export exception requires written application and approval by written notice given to the person.",
+      "boolean_inputs": [
+        "writtenApplication",
+        "ministerWrittenApproval"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenApplication"
+          },
+          {
+            "var": "ministerWrittenApproval"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "118",
+      "provision_key": "v3:aaf3d58c004c02eabf41112a50106a552dc16bc17a9d9665123aebfea828d1cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (5)"
+    },
+    {
+      "id": "acl_permanent_export_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trade export of goods prohibited from supply requires the application and written approval in subsection (5).",
+      "boolean_inputs": [
+        "tradeExport",
+        "supplyProhibited",
+        "approvalConditions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeExport"
+          },
+          {
+            "var": "supplyProhibited"
+          },
+          {
+            "not": {
+              "var": "approvalConditions"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "118",
+      "provision_key": "v3:aaf3d58c004c02eabf41112a50106a552dc16bc17a9d9665123aebfea828d1cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (5)"
+    },
+    {
+      "id": "acl_permanent_tabling",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After approval, a statement of particulars must be tabled in each House within seven sitting days of that House.",
+      "boolean_inputs": [
+        "approval",
+        "statementParticulars",
+        "tabledInHouse",
+        "withinSevenSittingDays"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "approval"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "statementParticulars"
+              },
+              {
+                "var": "tabledInHouse"
+              },
+              {
+                "var": "withinSevenSittingDays"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "118",
+      "provision_key": "v3:aaf3d58c004c02eabf41112a50106a552dc16bc17a9d9665123aebfea828d1cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (6)"
+    },
+    {
+      "id": "acl_permanent_causation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Loss caused by the specified defect, danger or reasonably foreseeable use is deemed caused by the contravening supply for this Schedule.",
+      "boolean_inputs": [
+        "contraveningSupply",
+        "loss",
+        "defectOrDanger",
+        "foreseeableUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contraveningSupply"
+          },
+          {
+            "var": "loss"
+          },
+          {
+            "or": [
+              {
+                "var": "defectOrDanger"
+              },
+              {
+                "var": "foreseeableUse"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "118",
+      "provision_key": "v3:aaf3d58c004c02eabf41112a50106a552dc16bc17a9d9665123aebfea828d1cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "74cf7260216678885b3c1f78e18a6bd17aa529a0b09d8ed4e101273625d7b19b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision C—Compliance with interim bans and permanent bans / section 118 Supplying etc. consumer goods covered by a ban / subsection (7)"
     }
   ]
 }

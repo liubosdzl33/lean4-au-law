@@ -1,0 +1,32 @@
+{
+  "source_key": "child-support-assessment-act-1989",
+  "version_id": "C2026C00532",
+  "source_sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f",
+  "source_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+  "source": {
+    "key": "child-support-assessment-act-1989",
+    "title": "Child Support (Assessment) Act 1989",
+    "series_id": "C2004A03872",
+    "version_id": "C2026C00532",
+    "version_date": "2026-11-27",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f"
+  },
+  "sections": {
+    "42": {
+      "locator": "Part 5 — Administrative assessment of child support / Division 3 — Child support income / Subdivision B — Child support income and combined child support income / section 42 Working out parents’ combined child support income",
+      "provision_key": "v3:6f006e4b55297a826630623cf999de95cefb3c0e69c8a96201c26c0c983107e0",
+      "text_sha256": "b3db947c0b6b89a1b5868b43f60b4f2d0310cb67be18b4b8a412459b614c7949"
+    },
+    "43": {
+      "locator": "Part 5 — Administrative assessment of child support / Division 3 — Child support income / Subdivision C — Working out the components of child support income / section 43 Working out parent’s adjusted taxable income",
+      "provision_key": "v3:7bbcf876fd78bc3ecfbdb5f505a869d47f45ef3e3c2417c1fb43d8e0780305c6",
+      "text_sha256": "ab07836c255a771a5d0a42693026d2d782a6b91f9ad16e89628754c5bb60ee1a"
+    }
+  },
+  "model": "LeanAuLaw/Commonwealth/ChildSupportIncome.lean",
+  "dependencies": [
+    "data/child_support_foreign_income_source.json"
+  ]
+}

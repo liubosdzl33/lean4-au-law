@@ -1,0 +1,118 @@
+{
+  "binding": {
+    "start": 1446,
+    "end": 1910,
+    "sha256": "67499e4efa06b0caff8af21adb257fdf70b871947cc446f5f2351101c5439686"
+  },
+  "source_sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f",
+  "model": "qwen3.8-flash-next-gyro-gyro-s",
+  "status": "unreviewed",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 42179.33,
+        "prompt_sha256": "81c55d07e798df2d4c05568c508b974f8e28e8e41cb0b11a0147b2019dc83f73",
+        "prompt_variant": "boolean-strata-v2",
+        "backend": "strata",
+        "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+        "prompt_tokens": 782,
+        "prompt_cached_tokens": 0,
+        "generated_tokens": 336,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 782,
+          "prompt_ms": 8583.6,
+          "prompt_per_token_ms": 10.976,
+          "prompt_per_second": 91.1,
+          "predicted_n": 336,
+          "predicted_ms": 33539.2,
+          "predicted_per_token_ms": 99.819,
+          "predicted_per_second": 10.0,
+          "draft_n": 250,
+          "draft_n_accepted": 230
+        },
+        "input_vocabulary": [
+          "earlier_published",
+          "minister_deemed",
+          "later_substitutes"
+        ]
+      }
+    }
+  ],
+  "candidate": {
+    "name": "disregard_later_amount",
+    "meaning": "true means the later published amount must be disregarded for the purposes of the Act because it substitutes for an earlier amount that was either previously published or deemed applicable under subsection 7.",
+    "inputs": [
+      "earlier_published",
+      "minister_deemed",
+      "later_substitutes"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "later_substitutes",
+          "value": true
+        },
+        {
+          "input": "earlier_published",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "later_substitutes",
+          "value": true
+        },
+        {
+          "input": "minister_deemed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4",
+    "limitations": [
+      "The gate does not model the specific quarter or the identity of the Australian Statistician.",
+      "The gate does not model the content of subsection 7 beyond the boolean minister_deemed.",
+      "The gate does not model the definition of annualised MTAWE figure referenced in subsection 1.",
+      "The gate does not model external legal judgments or reasonableness standards.",
+      "The gate assumes the substitution condition is met if later_substitutes is true, without modeling the specific mechanism of substitution."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "later_substitutes"
+          },
+          {
+            "var": "earlier_published"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "later_substitutes"
+          },
+          {
+            "var": "minister_deemed"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "start": 8,
+    "end": 427,
+    "sha256": "4351f1781f8f5f44e05a60240c155e24144545f5b8da8adbf1a957fd2efcbbe3",
+    "truth_table_rows": 8,
+    "true_rows": 3,
+    "line_ids": [
+      "L2",
+      "L3",
+      "L4"
+    ]
+  },
+  "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_disregard_later_amount (arg_earlier_published arg_minister_deemed arg_later_substitutes : Bool) : Bool :=\n  ((arg_later_substitutes && arg_earlier_published) || (arg_later_substitutes && arg_minister_deemed))\ntheorem candidate_disregard_later_amount_has_true_case : candidate_disregard_later_amount false true true = true := by decide\ntheorem candidate_disregard_later_amount_has_false_case : candidate_disregard_later_amount false false false = false := by decide\nend LeanAuLawCandidate\n"
+}

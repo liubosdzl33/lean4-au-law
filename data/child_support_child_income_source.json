@@ -1,0 +1,40 @@
+{
+  "source_key": "child-support-assessment-act-1989",
+  "version_id": "C2026C00532",
+  "source_sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f",
+  "source_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+  "sections": {
+    "41": {
+      "locator": "Part 5 — Administrative assessment of child support / Division 3 — Child support income / Subdivision B — Child support income and combined child support income / section 41 Working out parent’s child support income",
+      "provision_key": "v3:289fa7fc1854525c7c7509f866dd50f4dd917873c447b1c3fc23b00bd966d076",
+      "text_sha256": "a236b4c458ee2261570be00b6b3f318911f198bbc44d659be3f7c1e6bced1afe"
+    }
+  },
+  "formula_images": [
+    {
+      "subsection": 1,
+      "path": "image.007.png",
+      "alt": "Start formula Parent's adjusted taxable income for the child for the day minus Parents self-supported amount for the day end formula",
+      "sha256": "d14c9c0e89bbddf36592291e471ca4690332c3f8a5e4a2ac5a360a796a016bac"
+    },
+    {
+      "subsection": 2,
+      "path": "image.008.png",
+      "alt": "Start formula Parent's adjusted taxable income for the particular child for the day minus Parent's self-supported amount for the day minus Parent's relevant dependent child amount for the day end formula",
+      "sha256": "626e24d4f1c3fda790500dd1dc20d06b76ea71c95da02290cb8baa498f9aabca"
+    },
+    {
+      "subsection": 3,
+      "path": "image.009.png",
+      "alt": "Start formula Parent's adjusted taxable income for the particular child for the day minus Parent's self-support amount for the day minus Parent's multi-case allowance for the particular child for the day end formula",
+      "sha256": "515704d5fb069cbac47cf4fab2b06e34228a9d5a19df0b2d8565860a6b10a649"
+    },
+    {
+      "subsection": 4,
+      "path": "image.010.png",
+      "alt": "Start formula Parent's adjusted taxable income for the particular child for the day minus Parent's self-support amount for the day minus Parent's relevant dependent child amount for the day minus Parent's multi-case allowance for the particular child for the day end formula",
+      "sha256": "008615264e657f174b07290623b3f46bd4d9c39a326ec2f7361330095c09aead"
+    }
+  ],
+  "model": "LeanAuLaw/Commonwealth/ChildSupportChildIncome.lean"
+}

@@ -165,7 +165,9 @@ def markdown(entries):
             if (e["key"], e["version"]) == ("income-tax-assessment-act-1997", "C2026C00558"):
                 model += " · [Current core rules](docs/INCOME_TAX_CORE_CURRENT.md) · [Core Lean](LeanAuLaw/Commonwealth/IncomeTaxCoreCurrent.lean)"
             if (e["key"], e["version"]) == ("child-support-assessment-act-1989", "C2026C00532"):
-                model += " · [Child support applications](docs/CHILD_SUPPORT_APPLICATIONS.md)"
+                model += (" · [Applications](docs/CHILD_SUPPORT_APPLICATIONS.md)"
+                          " · [Foreign income with December amendment overlay](docs/CHILD_SUPPORT_FOREIGN_INCOME.md)"
+                          " · [Earnings and child income](docs/CHILD_SUPPORT_INCOME.md)")
             if (e["key"], e["version"]) == ("bankruptcy-act-1966", "C2026C00215"):
                 model += " · [Bankruptcy discharge](docs/BANKRUPTCY_DISCHARGE.md)"
             if (e["key"], e["version"]) == ("crimes-act-1914", "C2026C00528"):

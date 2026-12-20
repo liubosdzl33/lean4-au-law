@@ -1,0 +1,14 @@
+{
+  "draft_sha256": "caaab620e9491e9b5e354914914676f161fac167d057712ec65dc92df245f339",
+  "model_sha256": "667d22ab39c01c2a0b65533216d1920b767dcfa59213ac19db6f03c4c93266d3",
+  "usage": {
+    "attempts": 1,
+    "prompt_tokens": 782,
+    "generated_tokens": 336,
+    "attempts_without_usage": 0
+  },
+  "cases": 8,
+  "disagreements": 0,
+  "witnesses": [],
+  "limits": "Unreviewed draft, same-quarter applicability supplied."
+}

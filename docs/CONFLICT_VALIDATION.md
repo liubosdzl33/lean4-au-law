@@ -1,5 +1,16 @@
 # Australian law interaction checks
 
+## Child Support income
+
+The [section 43 interaction checks](../reports/child_support_income_checks.json)
+and [section 41 checks](../reports/child_support_child_income_checks.json)
+exercise the section 5B foreign-income exclusion, section 44 precedence,
+reciprocal-case routing and the negative-result floor. Lean proves excluded
+income cannot increase the ordinary calculation and that reciprocal liability
+blocks the single-case routes. The checks found no violation of these encoded
+invariants. Other Part 5 modifications and factual classifications require
+separate review.
+
 The [configured report](../reports/rule_conflict_checks.json) evaluates
 327 Boolean scenarios against reviewed rules. All 327 match their stated
 expectations. There are 267 disjoint scenarios and 60 with expected overlap.

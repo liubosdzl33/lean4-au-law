@@ -12,7 +12,7 @@
           "start": 93,
           "end": 413,
           "sha256": "9e1adc0ec3a5b87c29091ccc433f993c72d36221f890177e6a963fae16dbd3e7",
-          "status": "unmodelled"
+          "status": "selected_predicate"
         },
         {
           "paragraph": "b",
@@ -33,7 +33,7 @@
           "start": 811,
           "end": 1163,
           "sha256": "947774452b39f2ccf09637080082be48ec48d125785954fcb9a2b89bd1aab338",
-          "status": "unmodelled"
+          "status": "selected_predicate"
         },
         {
           "paragraph": "daa",
@@ -138,7 +138,7 @@
           "start": 3709,
           "end": 3774,
           "sha256": "33acecc2ac3136210bdd68cd533fb2e651227e8bb8654e0218c813ea47b25aa7",
-          "status": "unmodelled"
+          "status": "selected_predicate"
         },
         {
           "paragraph": "ga",
@@ -201,7 +201,7 @@
           "start": 5357,
           "end": 5427,
           "sha256": "627d76b9b3638b5e70efef16586bf6f40fd4b5bc9a0018cc54e8d39c9d613b50",
-          "status": "unmodelled"
+          "status": "selected_predicate"
         },
         {
           "paragraph": "ha",
@@ -264,7 +264,7 @@
           "start": 6846,
           "end": 6918,
           "sha256": "b6f093c5671163da8da815e5401bf27f9bf6ded0f3fdb02d0112b50af9f7ac49",
-          "status": "unmodelled"
+          "status": "selected_predicate"
         },
         {
           "paragraph": "o",
@@ -306,7 +306,7 @@
           "start": 7502,
           "end": 7549,
           "sha256": "cf1f79c30426e715812142a09df6aeb72fa57c8de39b8e4e595f2e14cece7e0d",
-          "status": "unmodelled"
+          "status": "selected_predicate"
         },
         {
           "paragraph": "s",
@@ -348,7 +348,7 @@
           "start": 8080,
           "end": 8134,
           "sha256": "71ef4fa6adcf4410abbd05cf0b397ea32ebd2ea00539b2d8bc73fbb807eeeb1f",
-          "status": "unmodelled"
+          "status": "selected_predicate"
         },
         {
           "paragraph": "wa",
@@ -425,7 +425,7 @@
           "start": 9964,
           "end": 10067,
           "sha256": "65e690c5d1563907b314d95f6bdbec7e179bc8f41113638bed1e6789556f0e5a",
-          "status": "unmodelled"
+          "status": "selected_predicate"
         },
         {
           "paragraph": "ze",
@@ -453,14 +453,14 @@
           "start": 11506,
           "end": 11603,
           "sha256": "bea5fefc792a107e855ddae750f4c2c92d31e6995f6b1b21bfbfdc3c9789abd6",
-          "status": "unmodelled"
+          "status": "selected_predicate"
         },
         {
           "paragraph": "zh",
           "start": 11603,
           "end": 11704,
           "sha256": "617aa4238030ee54ae408ed23218b532284a94af1390917a5bdc490e531b1d31",
-          "status": "unmodelled"
+          "status": "selected_predicate"
         },
         {
           "paragraph": "zi",

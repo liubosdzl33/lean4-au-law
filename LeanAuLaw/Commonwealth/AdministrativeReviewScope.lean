@@ -85,6 +85,25 @@ def selectedSchedule1Class (s : Schedule1Exceptions) : Bool :=
   (s.tribunalSpecifiedSecurityReview && !s.exemptSecurityRecordReview) ||
   (s.coalIndustryAct && !s.decisionOfJointCoalBoard)
 
+-- Schedule 1(a), (d), (h), (l), (r), (w), (zg) and (zh).
+-- The enactment under which the decision is made is a supplied finding.
+inductive DirectSchedule1Basis where
+  | fairWork | fairWorkRegisteredOrganisations | fairWorkTransitional
+  | workplaceRelations | buildingConstructionImprovement | fairWorkBuildingIndustry
+  | asIo1956 | intelligenceServices | asIo1979 | inspectorGeneralIntelligence
+  | telecommunicationsInterceptionAccess | telephonicCommunicationsInterception
+  | foreignAcquisitionsTakeovers | nationalWorkplaceRelationsCouncil
+  | extradition | witnessProtection | nationalRedress | foreignRelationsArrangements
+  | other
+  deriving DecidableEq, Repr
+
+def directSchedule1Class (basis : DirectSchedule1Basis) : Bool := basis != .other
+
+def schedule1SocialSecurity (underChapter2D : Bool) : Bool := underChapter2D
+
+def schedule1SnowyHydro (decisionOfCompany decisionOfSubsidiaryOfSnowyHydro : Bool) : Bool :=
+  decisionOfCompany || decisionOfSubsidiaryOfSnowyHydro
+
 inductive TaxAct where
   | gst | luxuryCarTax | wineEqualisationTax | customs | customsTariff | excise
   | fringeBenefits | fuelTax | incomeTax1936 | incomeTax1997 | newsMediaBargaining
@@ -110,6 +129,27 @@ structure CorporationsDecision where
 
 def schedule1CorporationsHaToHba (c : CorporationsDecision) : Bool :=
   c.ministerDivision1Part74 || c.segcPart75 || c.makingOrLeadingToAfcaDetermination
+
+structure Schedule1Selection where
+  directBasis : DirectSchedule1Basis
+  exceptions : Schedule1Exceptions
+  taxBasis : TaxAct
+  specifiedTaxAdminProvision : Bool
+  taxChargeOrDuty : Bool
+  taxDecisionKind : TaxDecisionKind
+  corporations : CorporationsDecision
+  socialSecurityChapter2D : Bool
+  snowyHydroOrSubsidiary : Bool
+  deriving DecidableEq, Repr
+
+def selectedSchedule1 (s : Schedule1Selection) : Bool :=
+  directSchedule1Class s.directBasis || selectedSchedule1Class s.exceptions ||
+  schedule1E s.taxBasis s.specifiedTaxAdminProvision s.taxChargeOrDuty s.taxDecisionKind ||
+  schedule1CorporationsHaToHba s.corporations || schedule1SocialSecurity s.socialSecurityChapter2D ||
+  s.snowyHydroOrSubsidiary
+
+def withSelectedSchedule1 (d : Decision) (s : Schedule1Selection) : Decision :=
+  { d with schedule1Class := d.schedule1Class || selectedSchedule1 s }
 
 structure Schedule2Exceptions where
   migration11Q : Bool
@@ -209,6 +249,14 @@ theorem taxAdministrationNeedsListedProvision (kind : TaxDecisionKind) (tax : Bo
 
 theorem unrelatedTaxDecisionNotExcluded (act : TaxAct) (kind : TaxDecisionKind) :
     schedule1E act true false kind = false := by simp [schedule1E]
+
+theorem unrelatedEnactmentNotDirectlyExcluded :
+    directSchedule1Class .other = false := by decide
+
+theorem selectedSchedule1ExcludesDecision (d : Decision) (s : Schedule1Selection)
+    (excluded : selectedSchedule1 s = true) :
+    decisionToWhichActApplies (withSelectedSchedule1 d s) = false := by
+  simp [decisionToWhichActApplies, withSelectedSchedule1, excluded]
 
 theorem migrationOnshoreException (s : Schedule2Exceptions)
     (h : s.enteredAndInAustraliaAtDecision = true) :

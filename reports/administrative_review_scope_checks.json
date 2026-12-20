@@ -1,6 +1,6 @@
 {
   "spec_sha256": "6861325796b4d5ea9cadd95cb0d948b545cb6dedb2c145d68ea94b39049ff88c",
-  "model_sha256": "70d84d22a0638131e10b4905e8f150abaa5edcb3dd3c41b6498cc7fb947a5564",
+  "model_sha256": "33fa65f496b8920ccd49963f95301cbfa36fac27018e00f39304e12f1318e14c",
   "source_version": "C2026C00448",
   "sections": {
     "3": {
@@ -50,6 +50,6 @@
       "text_sha256": "3dd4b4bdd46563c95d1e5eace9cc905922288434ac4f4c66a6b681abf48e17ae"
     }
   },
-  "finite_examples": 3082,
+  "finite_examples": 3105,
   "limits": "Schedule classes and factual/legal classifications are supplied. Selected Schedule 1 and 2 exceptions are modelled; other entries require separate classification. Schedule 3 reflects the pinned text and may be amended by regulations."
 }

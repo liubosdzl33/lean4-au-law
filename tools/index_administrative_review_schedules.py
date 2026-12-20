@@ -20,7 +20,8 @@ LABELS = {
     "2": "a b c d da db dc e ea f g h i j k l m o p q r t u w y z zb zc zd ze".split(),
     "3": "a d daa dab da dba dbb dbc db dc e fa g h ha i j".split(),
 }
-SELECTED = {"1": {"c", "e", "ha", "hb", "hba", "hc", "hd", "y"}, "2": {"d", "p", "q"}}
+SELECTED = {"1": {"a", "c", "d", "e", "f", "h", "ha", "hb", "hba", "hc", "hd", "l",
+                  "r", "w", "y", "zb", "zg", "zh"}, "2": {"d", "p", "q"}}
 
 
 def digest(text):

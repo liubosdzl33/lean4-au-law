@@ -13,14 +13,14 @@ records headings and local citation candidates.
 The [scope and jurisdiction model](../LeanAuLaw/Commonwealth/AdministrativeReviewScope.lean)
 adds sections 3, 3A, 9A, 9B, 13, 19, 19A and 19B and the three schedules.
 It models selected Schedule 1 and 2 exceptions and the Schedule 3 classes.
-The source-bound checks cover 3,082 finite assignments. Other schedule
+The source-bound checks cover 3,105 finite assignments. Other schedule
 entries and legal classifications require separate findings. Section 19
 disapplication, sections 9A and 9B jurisdiction bars, and section 13 reasons
 are separate checks. Regulations can change Schedule 3.
 
 The [paragraph index](../reports/administrative_review_schedule_index.json)
 records source offsets and hashes for all extracted top-level entries.
-Schedule 1 includes eight selected predicates and 60 unmodelled entries.
+Schedule 1 includes 18 selected predicates and 50 unmodelled entries.
 Schedule 2 includes three selected predicates and 27 unmodelled entries.
 Schedule 3 has 17 named classes requiring supplied classifications.
 

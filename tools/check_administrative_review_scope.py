@@ -73,6 +73,16 @@ def examples():
     for b in product((False, True), repeat=3):
         cases.append("example : schedule1CorporationsHaToHba ⟨" + ", ".join(map(lit, b)) +
                      f"⟩ = {lit(any(b))} := by decide")
+    direct = ("fairWork", "fairWorkRegisteredOrganisations", "fairWorkTransitional", "workplaceRelations",
+              "buildingConstructionImprovement", "fairWorkBuildingIndustry", "asIo1956",
+              "intelligenceServices", "asIo1979", "inspectorGeneralIntelligence",
+              "telecommunicationsInterceptionAccess", "telephonicCommunicationsInterception",
+              "foreignAcquisitionsTakeovers", "nationalWorkplaceRelationsCouncil", "extradition",
+              "witnessProtection", "nationalRedress", "foreignRelationsArrangements", "other")
+    for basis in direct:
+        cases.append(f"example : directSchedule1Class .{basis} = {lit(basis != 'other')} := by decide")
+    for b in product((False, True), repeat=2):
+        cases.append(f"example : schedule1SnowyHydro {lit(b[0])} {lit(b[1])} = {lit(any(b))} := by decide")
     return cases
 
 

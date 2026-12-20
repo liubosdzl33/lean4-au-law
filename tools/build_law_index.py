@@ -168,6 +168,8 @@ def markdown(entries):
                 model += (" · [Applications](docs/CHILD_SUPPORT_APPLICATIONS.md)"
                           " · [Foreign income with December amendment overlay](docs/CHILD_SUPPORT_FOREIGN_INCOME.md)"
                           " · [Earnings and child income](docs/CHILD_SUPPORT_INCOME.md)")
+            if (e["key"], e["version"]) == ("a-new-tax-system-family-assistance-act-1999", "C2026C00559"):
+                model += " · [Capitalised maintenance income](docs/FAMILY_MAINTENANCE_CAPITALISATION.md)"
             if (e["key"], e["version"]) == ("bankruptcy-act-1966", "C2026C00215"):
                 model += " · [Bankruptcy discharge](docs/BANKRUPTCY_DISCHARGE.md)"
             if (e["key"], e["version"]) == ("crimes-act-1914", "C2026C00528"):

@@ -123,13 +123,17 @@ def review(rows):
                 continue
             tail = section["locator"].rsplit(" / ", 1)[-1]
             heading = re.sub(r"^(?:section|clause|regulation|rule)\s+", "", tail, flags=re.I)
-            locators.setdefault((key, version, label), set()).add(normalize_text(heading))
+            schedule_label = re.fullmatch(r"schedule\d+_clause(\w+)", label)
+            number = schedule_label[1] if schedule_label else label
+            locators.setdefault((key, version, number), set()).add(normalize_text(heading))
     laws = []
     for row in rows:
         source = row["source"]
         images = row["images"]
         sections = sorted({i["section"] for i in images if i["section"] is not None})
-        known = pinned.get((source["key"], source["version_id"]), set())
+        known = set(pinned.get((source["key"], source["version_id"]), set()))
+        known.update(label for key, version, label in locators
+                     if (key, version) == (source["key"], source["version_id"]))
         heading_matches = sorted({i["section"] for i in images if i["section"] in known
                                   and i["heading"] in locators.get(
                                       (source["key"], source["version_id"], i["section"]), set())})
@@ -147,11 +151,12 @@ def review(rows):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true")
+    p.add_argument("--refresh-report", action="store_true")
     p.add_argument("--check", action="store_true")
     p.add_argument("--verify-source", action="store_true")
     args = p.parse_args()
-    if args.write and args.check:
-        p.error("--write and --check cannot be combined")
+    if sum((args.write, args.refresh_report, args.check)) > 1:
+        p.error("choose one of --write, --refresh-report or --check")
     if args.write or args.verify_source:
         actual = inventory()
         if args.write:
@@ -166,7 +171,7 @@ def main():
             if not re.fullmatch(r"[0-9a-f]{64}", image["sha256"]):
                 raise ValueError("invalid formula asset hash")
     report = review(rows)
-    if args.write:
+    if args.write or args.refresh_report:
         REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     elif report != json.loads(REPORT.read_text()):
         raise ValueError("formula review report differs")

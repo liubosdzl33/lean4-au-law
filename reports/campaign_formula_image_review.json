@@ -38,7 +38,9 @@
       "source_pinned_label_overlap": [
         "24"
       ],
-      "source_pinned_heading_matches": []
+      "source_pinned_heading_matches": [
+        "24"
+      ]
     },
     {
       "source": {
@@ -595,7 +597,14 @@
         "9-80"
       ],
       "unattributed_images": 0,
-      "source_pinned_label_overlap": [],
+      "source_pinned_label_overlap": [
+        "11-30",
+        "136-10",
+        "136-5",
+        "17-5",
+        "9-75",
+        "9-80"
+      ],
       "source_pinned_heading_matches": []
     },
     {
@@ -883,7 +892,10 @@
         "995-1"
       ],
       "unattributed_images": 0,
-      "source_pinned_label_overlap": [],
+      "source_pinned_label_overlap": [
+        "115-115",
+        "115-125"
+      ],
       "source_pinned_heading_matches": []
     },
     {

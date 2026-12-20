@@ -123,6 +123,7 @@ jobs:
           python3 -m tools.check_child_support_income --check
           python3 -m tools.check_child_support_child_income --check
           python3 -m tools.inventory_formula_images --check
+          python3 -m tools.check_family_maintenance_capitalisation --check
           python3 -m tools.draft_child_support_foreign_income --check
           python3 -m tools.audit_amendment_impacts --check
           python3 -m tools.compare_child_support_applications_drafts --check

@@ -1,0 +1,25 @@
+{
+  "source_key": "a-new-tax-system-family-assistance-act-1999",
+  "version_id": "C2026C00559",
+  "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+  "source_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
+  "sections": {
+    "schedule1_clause24": {
+      "locator": "Schedule 1 / Part 2 / Division 5 / Subdivision A / clause 24 Apportionment of capitalised maintenance income",
+      "text_sha256": "1baff8fa59523def009cdd8c82f99e60d54f2b7ec2098dfd674a303b58dd6547"
+    }
+  },
+  "formula_images": [
+    {
+      "path": "image.008.png",
+      "alt": "Start formula Capitalised maintenance income times start fraction Relevant period over Capitalisation period end fraction end formula",
+      "sha256": "8a451d33bdc40266a86e14f5cdbf261464d26642ebfa9c512a4c683cb94c27da"
+    },
+    {
+      "path": "image.009.png",
+      "alt": "Start formula The amount worked out under subclause (2) in respect of the individual for the capitalisation period in the income year times start fraction Number of days in the income year over Number of days in the capitalisation period in the income year end fraction end formula",
+      "sha256": "d0616b374f64fed0c533c30fbc0730e705901feba52774544b922bab60c891b9"
+    }
+  ],
+  "model": "LeanAuLaw/Commonwealth/FamilyMaintenanceCapitalisation.lean"
+}

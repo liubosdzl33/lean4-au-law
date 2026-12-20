@@ -1,5 +1,9 @@
 # Australian law interaction checks
 
+The [Family Assistance capitalisation checks](../reports/family_maintenance_capitalisation_checks.json)
+cover the selected clause 24 period precedence, age boundaries and exact
+proration rules. The supplied Secretary findings remain subject to review.
+
 ## Child Support income
 
 The [section 43 interaction checks](../reports/child_support_income_checks.json)

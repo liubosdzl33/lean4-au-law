@@ -21,3 +21,5 @@ After adding or changing campaign source pins, regenerate with
 `--write` and review the resulting inventory and summary. Source verification
 uses the hash-pinned publisher files in the local cache or downloads them
 when absent.
+When only model source pins change, `--refresh-report` updates the summary
+without rescanning the publisher files.

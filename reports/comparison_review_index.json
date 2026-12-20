@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 229,
-    "counted_rows": 1571,
-    "assignments": 33576,
-    "disagreements": 9993,
-    "reports_with_disagreements": 177,
+    "reports": 230,
+    "counted_rows": 1573,
+    "assignments": 33624,
+    "disagreements": 10015,
+    "reports_with_disagreements": 178,
     "uncounted_rows": 283,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -2512,6 +2512,30 @@
           "label": "19-10(1)",
           "assignments": 8,
           "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "gst_charities_going_concern_comparisons.json",
+      "sha256": "66e1beff6c9005548174c2ef4bf70b44ed3250d34bc1337a835af65609db75c7",
+      "counted_rows": 2,
+      "assignments": 48,
+      "disagreements": 22,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "38-325(1)",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 2,
+          "label": "38-250(4)",
+          "assignments": 32,
+          "disagreements": 21
         }
       ],
       "container": "list"

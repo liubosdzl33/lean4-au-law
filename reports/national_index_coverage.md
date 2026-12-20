@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-71 indexed versions and 143 supplementary Lean files.
+71 indexed versions and 144 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -39,7 +39,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | --- | --- | --- | --- | ---: |
 | [A New Tax System (Family Assistance) (Administration) Act 1999](https://www.legislation.gov.au/C2004A00491/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00541 | selected model | 0 |
 | [A New Tax System (Family Assistance) Act 1999](https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub) | Commonwealth | C2026C00559 | selected model | 7 |
-| [A New Tax System (Goods and Services Tax) Act 1999](https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | C2026C00081 | selected model | 14 |
+| [A New Tax System (Goods and Services Tax) Act 1999](https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | C2026C00081 | selected model | 15 |
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2008-12-04/2008-12-04/text/original/epub) | Commonwealth | C2008C00640 | no model | 0 |
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub) | Commonwealth | C2026C00117 | source-linked | 3 |
 | [Administrative Decisions (Judicial Review) Act 1977](https://www.legislation.gov.au/C2004A01697/2026-09-29/2026-09-29/text/original/epub) | Commonwealth | C2026C00448 | selected model | 0 |

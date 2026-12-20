@@ -1,0 +1,275 @@
+{
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "drafts_sha256": "51b88a4c6aa8472a5542b15b0f85eec778b760211ac553f268aa09aceb201216",
+  "model_sha256": "5ace936cd76c50bef44232d1dcaf46aef7ff1621fcc492820f7c08920218fb7c",
+  "checks_sha256": "ed0622dbfb5ff109843af75cc0127315061ce5e1673a236af43381632e747b25",
+  "usage": {
+    "attempts": 3,
+    "prompt_tokens": 1431,
+    "generated_tokens": 647,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "38-325(1)",
+      "status": "incomplete draft compared",
+      "cases": 16,
+      "disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "going_concern": false,
+            "consideration": true,
+            "recipient_registered_or_required": true,
+            "written_agreement": true
+          },
+          "draft": true,
+          "reviewed": false
+        }
+      ],
+      "missing_inputs": [
+        "going_concern"
+      ]
+    },
+    {
+      "section": "38-250(4)",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 21,
+      "witnesses": [
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": false,
+            "government_school": false,
+            "specified_fund": false,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": false,
+            "government_school": false,
+            "specified_fund": false,
+            "each_purpose_deductible": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": false,
+            "government_school": false,
+            "specified_fund": true,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": false,
+            "government_school": false,
+            "specified_fund": true,
+            "each_purpose_deductible": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": false,
+            "government_school": true,
+            "specified_fund": false,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": false,
+            "government_school": true,
+            "specified_fund": false,
+            "each_purpose_deductible": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": false,
+            "government_school": true,
+            "specified_fund": true,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": false,
+            "government_school": true,
+            "specified_fund": true,
+            "each_purpose_deductible": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": true,
+            "government_school": false,
+            "specified_fund": false,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": true,
+            "government_school": false,
+            "specified_fund": false,
+            "each_purpose_deductible": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": true,
+            "government_school": false,
+            "specified_fund": true,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": true,
+            "government_school": false,
+            "specified_fund": true,
+            "each_purpose_deductible": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": true,
+            "government_school": true,
+            "specified_fund": false,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": false,
+            "endorsed_charity": true,
+            "government_school": true,
+            "specified_fund": false,
+            "each_purpose_deductible": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": true,
+            "endorsed_charity": false,
+            "government_school": false,
+            "specified_fund": true,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": true,
+            "endorsed_charity": false,
+            "government_school": true,
+            "specified_fund": false,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": true,
+            "endorsed_charity": false,
+            "government_school": true,
+            "specified_fund": true,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": true,
+            "endorsed_charity": true,
+            "government_school": false,
+            "specified_fund": false,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": true,
+            "endorsed_charity": true,
+            "government_school": false,
+            "specified_fund": true,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": true,
+            "endorsed_charity": true,
+            "government_school": true,
+            "specified_fund": false,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "dgr_endorsed": true,
+            "endorsed_charity": true,
+            "government_school": true,
+            "specified_fund": true,
+            "each_purpose_deductible": false
+          },
+          "draft": false,
+          "reviewed": true
+        }
+      ]
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied statutory mappings."
+}

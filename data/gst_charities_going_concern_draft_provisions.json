@@ -1,0 +1,20 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "provisions": {
+    "38-325": {
+      "label": "38-325",
+      "locator": "Chapter 3 — The exemptions / Part 3 ‑ 1 — Supplies that are not taxable supplies / Division 38 — GST ‑ free supplies / Subdivision 38 ‑ J — Supplies of going concerns / section 38-325 Supply of a going concern",
+      "provision_key": "v3:7f9b6ac16e8ee2e1cf9a8fb6e4f7af1e5f8fd3e0357cc98df668dbb24330b42a",
+      "text": "38 ‑ 325 Supply of a going concern\n(1) The * supply of a going concern is GST ‑ free if:\n(a) the supply is for * consideration; and\n(b) the * recipient is * registered or * required to be registered; and\n(c) the supplier and the recipient have agreed in writing that the supply is of a going concern.\n(2) A supply of a going concern is a supply under an arrangement under which:\n(a) the supplier supplies to the * recipient all of the things that are necessary for the continued operation of an * enterprise; and\n(b) the supplier carries on, or will carry on, the enterprise until the day of the supply (whether or not as a part of a larger enterprise carried on by the supplier)."
+    },
+    "38-250": {
+      "label": "38-250",
+      "locator": "Chapter 3 — The exemptions / Part 3 ‑ 1 — Supplies that are not taxable supplies / Division 38 — GST ‑ free supplies / Subdivision 38 ‑ G — Activities of charities etc. / section 38-250 Nominal consideration etc.",
+      "provision_key": "v3:cce274395a850e0eeba611562dcf31e743958289d1fc961b237411bd459cf051",
+      "text": "38 ‑ 250 Nominal consideration etc.\n(1) A supply is GST ‑ free if:\n(a) the supplier is an * endorsed charity, a * gift ‑ deductible entity or a * government school; and\n(b) the supply is for * consideration that:\n(i) if the supply is a supply of accommodation—is less than 75% of the * GST inclusive market value of the supply; or\n(ii) if the supply is not a supply of accommodation—is less than 50% of the GST inclusive market value of the supply.\n(2) A supply is GST ‑ free if:\n(a) the supplier is an * endorsed charity, a * gift ‑ deductible entity or a * government school; and\n(b) the supply is for * consideration that:\n(i) if the supply is a supply of accommodation—is less than 75% of the cost to the supplier of providing the accommodation; or\n(ii) if the supply is not a supply of accommodation—is less than 75% of the consideration the supplier provided, or was liable to provide, for acquiring the thing supplied.\n(4) Subsections (1) and (2) do not apply to a supply by a * gift ‑ deductible entity endorsed as a deductible gift recipient (within the meaning of the * ITAA 1997) under section 30 ‑ 120 of the ITAA 1997, unless:\n(a) the supplier is:\n(i) an * endorsed charity; or\n(ii) a * government school; or\n(iii) a fund, authority or institution of a kind referred to in paragraph 30 ‑ 125(1)(b) of the ITAA 1997; or\n(b) each purpose to which the supply relates is a * gift ‑ deductible purpose of the supplier.\nNote: This subsection denies GST ‑ free status under this section to supplies by certain (but not all) gift ‑ deductible entities that are only endorsed for the operation of a fund, authority or institution. However, supplies can be GST ‑ free under this section if they relate to the principal purpose of the fund, authority or institution."
+    }
+  }
+}

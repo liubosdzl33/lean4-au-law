@@ -1,0 +1,60 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstCharitiesGoingConcern.lean",
+  "act": {
+    "key": "goods-and-services-tax-act-1999",
+    "title": "A New Tax System (Goods and Services Tax) Act 1999",
+    "series_id": "C2004A00446",
+    "version_id": "C2026C00081",
+    "version_date": "2026-01-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+    "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+  },
+  "sections": {
+    "9-30": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 9 \u2014 Taxable supplies / Subdivision 9 \u2011 A \u2014 What are taxable supplies? / section 9-30 Supplies that are GST \u2011 free or input taxed",
+      "provision_key": "v3:4a80571b921e5581240398e0cac75f6b4f45be4247b1675cbb8c4a225e3610d4",
+      "text_sha256": "d4681258913eee5cf6f4dfd334ed8003f1a9d76e026b1b683e839b9234d8dcba"
+    },
+    "38-250": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 G \u2014 Activities of charities etc. / section 38-250 Nominal consideration etc.",
+      "provision_key": "v3:cce274395a850e0eeba611562dcf31e743958289d1fc961b237411bd459cf051",
+      "text_sha256": "e75a9476383ffb35ae58bc081d3deb8b8c39804415a2bd9d80745e655695026d"
+    },
+    "38-260": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 G \u2014 Activities of charities etc. / section 38-260 Supplies of retirement village accommodation etc.",
+      "provision_key": "v3:8e87e2cdc0d7e738b06e9e0674c8ef8440c2facecc821796b44ceaf6710ad5ec",
+      "text_sha256": "be1a5ffd6b0844d93a1b2abadf37e02dc802a844d4125e374f12c519da7d04c6"
+    },
+    "38-270": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 G \u2014 Activities of charities etc. / section 38-270 Raffles and bingo conducted by charities etc.",
+      "provision_key": "v3:bfc3a4300c830bc895c76d2c117f8ba7286044ff2ae2f66c886ced37b530c1d4",
+      "text_sha256": "ff4eff0a4aeb5dec1beb8e0180a9b7b8307bbbc40116e7d7d1021e26747c2af5"
+    },
+    "38-325": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 J \u2014 Supplies of going concerns / section 38-325 Supply of a going concern",
+      "provision_key": "v3:7f9b6ac16e8ee2e1cf9a8fb6e4f7af1e5f8fd3e0357cc98df668dbb24330b42a",
+      "text_sha256": "4dc97003cb3ad55ca25efc1f607faf91a75b7e18ac94b2215361568d188b3e90"
+    },
+    "40-5": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 40 \u2014 Input taxed supplies / Subdivision 40 \u2011 A \u2014 Financial supplies / section 40-5 Financial supplies",
+      "provision_key": "v3:a20c8c2e0bf6ead7fbabe501779af63db1ad204e76c4b26a67e3de79e45e5735",
+      "text_sha256": "c9b5991722d08e5bd1f9c15432d955841b2ec0f0190f2724ecbb27e3660c0921"
+    },
+    "195-1": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 3 \u2014 Dictionary / Division 195 \u2014 Dictionary / section 195-1 Dictionary",
+      "provision_key": "v3:8569960837a933b659b0cf5c79c3ec9e6d2c4cab5af849f38c1d39159e81c5ee",
+      "text_sha256": "373986f3fb8493c7e9777c2e0bab50b15a43ad48590a6b51a07a236899182c24"
+    }
+  },
+  "definition_heading_hashes": {
+    "endorsed charity": "c1da12531728a2038e04aecf179f33ffa57b79ce11ed8070c06ed9617712510b",
+    "gift \u2011 deductible entity": "2b24699ed8143ebbf265ce7608164243b528d1b6e196536f69e763d9de212cff",
+    "government school": "bd7ca9a4cec5479633cb41b6c0b7bcd6664639af4f130aa19aad5c25fb877cc7",
+    "retirement village": "c2d0df4f873313cd0a203d229d4f2b847180e19e61d6cb387146ac8d914e89ea"
+  }
+}

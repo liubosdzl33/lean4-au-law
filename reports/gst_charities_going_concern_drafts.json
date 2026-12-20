@@ -1,0 +1,271 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "38-325(1)": {
+        "section": "38-325",
+        "focus": "1",
+        "task": "Determine whether the supply is GST-free under subsection 1.",
+        "inputs": [
+          "going_concern",
+          "consideration",
+          "recipient_registered_or_required",
+          "written_agreement"
+        ]
+      },
+      "38-250(4)": {
+        "section": "38-250",
+        "focus": "4",
+        "task": "Determine whether subsection 4 permits subsections 1 and 2 to apply.",
+        "inputs": [
+          "dgr_endorsed",
+          "endorsed_charity",
+          "government_school",
+          "specified_fund",
+          "each_purpose_deductible"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "38-325(1)": {
+      "binding": {
+        "section": "38-325",
+        "focus": "1",
+        "start": 35,
+        "end": 301,
+        "text_sha256": "733aba746e5d3649226a2943ece5cd58cdc9a7dfa5d57b53396c56d513b3af33"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2271.92,
+            "prompt_sha256": "e16d06c63351539862e964763a4254e996ad2fd4f58c04c8bb15483d4ab396c1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 404,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 133929436,
+            "input_vocabulary": [
+              "going_concern",
+              "consideration",
+              "recipient_registered_or_required",
+              "written_agreement"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "is_gst_free",
+            "meaning": "true means the supply is GST-free under subsection 1",
+            "inputs": [
+              "consideration",
+              "recipient_registered_or_required",
+              "written_agreement"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "consideration",
+                  "value": true
+                },
+                {
+                  "input": "recipient_registered_or_required",
+                  "value": true
+                },
+                {
+                  "input": "written_agreement",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the definition of 'going concern' is not modeled",
+              "the definition of 'consideration' is not modeled",
+              "the definition of 'registered or required to be registered' is not modeled",
+              "the definition of 'written agreement' is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2389.24,
+            "prompt_sha256": "9d15922aefc5a7036d23be09a4eedf9ebb879ce593b4e81885dd8baad9910325",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 439,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 135607275,
+            "input_vocabulary": [
+              "going_concern",
+              "consideration",
+              "recipient_registered_or_required",
+              "written_agreement"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "is_gst_free",
+            "meaning": "true means the supply is GST-free under subsection 1",
+            "inputs": [
+              "consideration",
+              "recipient_registered_or_required",
+              "written_agreement"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "consideration",
+                  "value": true
+                },
+                {
+                  "input": "recipient_registered_or_required",
+                  "value": true
+                },
+                {
+                  "input": "written_agreement",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the requirement that the supply must be of a going concern",
+              "does not model the requirement that the supply must be a supply of a going concern"
+            ]
+          }
+        }
+      ]
+    },
+    "38-250(4)": {
+      "binding": {
+        "section": "38-250",
+        "focus": "4",
+        "start": 926,
+        "end": 1768,
+        "text_sha256": "bb1a510b45ca736045067792a383ebda384ca4f8fa1806ddb38e4cc21c5b96af"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3542.9,
+            "prompt_sha256": "e44b3907434c671fc4662f1a3c9f0a50948816c94dc1b8fc85b7ab07fcf41e5c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 588,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 261,
+            "load_duration_ns": 128694366,
+            "input_vocabulary": [
+              "dgr_endorsed",
+              "endorsed_charity",
+              "government_school",
+              "specified_fund",
+              "each_purpose_deductible"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "subsections_1_2_apply",
+        "meaning": "true means subsections 1 and 2 apply",
+        "inputs": [
+          "dgr_endorsed",
+          "endorsed_charity",
+          "government_school",
+          "specified_fund",
+          "each_purpose_deductible"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "dgr_endorsed",
+              "value": false
+            },
+            {
+              "input": "endorsed_charity",
+              "value": true
+            },
+            {
+              "input": "government_school",
+              "value": true
+            },
+            {
+              "input": "specified_fund",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "dgr_endorsed",
+              "value": true
+            },
+            {
+              "input": "each_purpose_deductible",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the definition of 'gift ‑ deductible entity' is not modeled",
+          "the reference to 'ITAA 1997' and its sections is not modeled",
+          "the distinction between 'operation of a fund' and 'principal purpose' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "dgr_endorsed"
+                }
+              },
+              {
+                "var": "endorsed_charity"
+              },
+              {
+                "var": "government_school"
+              },
+              {
+                "var": "specified_fund"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "dgr_endorsed"
+              },
+              {
+                "var": "each_purpose_deductible"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 264,
+        "sha256": "232dfe9a15d31902f844967a2e1969d35456c5bee30b0679524f8fa7fa26da90",
+        "truth_table_rows": 32,
+        "true_rows": 10,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_subsections_1_2_apply (arg_dgr_endorsed arg_endorsed_charity arg_government_school arg_specified_fund arg_each_purpose_deductible : Bool) : Bool :=\n  (((!arg_dgr_endorsed) && arg_endorsed_charity && arg_government_school && arg_specified_fund) || (arg_dgr_endorsed && arg_each_purpose_deductible))\ntheorem candidate_subsections_1_2_apply_has_true_case : candidate_subsections_1_2_apply false true true true false = true := by decide\ntheorem candidate_subsections_1_2_apply_has_false_case : candidate_subsections_1_2_apply false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

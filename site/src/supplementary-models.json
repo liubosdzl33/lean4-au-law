@@ -1142,5 +1142,13 @@
     "model_path": "LeanAuLaw/Commonwealth/GstResidential.lean",
     "label": "GST residential premises",
     "short_label": "GST residential"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_charities_going_concern_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstCharitiesGoingConcern.lean",
+    "label": "GST charities and going concerns",
+    "short_label": "GST charities and going concerns"
   }
 ]

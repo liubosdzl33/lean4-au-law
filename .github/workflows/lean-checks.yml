@@ -344,6 +344,9 @@ jobs:
           python3 -m tools.check_gst_land --check --verify-source --verify-lean
           python3 -m tools.check_gst_special_supplies --check --verify-source --verify-lean
           python3 -m tools.check_gst_residential --check --verify-source --verify-lean
+          python3 -m tools.check_gst_charities_going_concern --check --verify-source --verify-lean
+          python3 tools/draft_gst_charities_going_concern.py --check
+          python3 tools/compare_gst_charities_going_concern_drafts.py --check --verify-lean
           python3 tools/draft_gst_residential.py --check
           python3 tools/compare_gst_residential_drafts.py --check --verify-lean
           python3 tools/draft_gst_special_supplies.py --check

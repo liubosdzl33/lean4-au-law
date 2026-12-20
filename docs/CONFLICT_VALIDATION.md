@@ -310,3 +310,16 @@ found two disagreements on eight sale-exclusion assignments. An
 incomplete subdivision draft omitted the renovation and replacement
 conditions and differed on three of sixteen assignments. These are
 draft-to-model differences, not established statutory conflicts.
+
+## GST charities and going concerns
+
+The [charity and going-concern checks](GST_CHARITIES_GOING_CONCERN.md) cover
+8,152 comparisons, including strict valuation thresholds and the DGR
+restriction. The model proves the section 9-30 priority for a qualifying
+going concern that would otherwise be a financial input-taxed supply.
+Financial status under the regulations remains a supplied finding.
+
+The [local comparison](../reports/gst_charities_going_concern_comparisons.json)
+found 21 disagreements in 32 DGR-gate assignments. An incomplete
+going-concern draft omitted the definition and differed on one of 16
+assignments. These differences do not establish a conflict between Acts.

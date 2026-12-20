@@ -1,0 +1,20 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00558",
+  "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+  "source_url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
+  "provisions": {
+    "6-10": {
+      "label": "6-10",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-10 Other assessable income ( statutory income )",
+      "provision_key": "v3:b56ad22392c9f2b28bee4ded5fbdd0a8f4511d7631bfffe93cab3d33a9304146",
+      "text": "6 ‑ 10 Other assessable income ( statutory income )\n(1) Your assessable income also includes some amounts that are not * ordinary income.\nNote: These are included by provisions about assessable income. For a summary list of these provisions, see section 10 ‑ 5.\n(2) Amounts that are not * ordinary income, but are included in your assessable income by provisions about assessable income, are called statutory income .\nNote 1: Although an amount is statutory income because it has been included in assessable income under a provision of this Act, it may be made exempt income or non ‑ assessable non ‑ exempt income under another provision: see sections 6 ‑ 20 and 6 ‑ 23.\nNote 2: Many provisions in the summary list in section 10 ‑ 5 contain rules about ordinary income. These rules do not change its character as ordinary income.\n(3) If an amount would be * statutory income apart from the fact that you have not received it, it becomes statutory income as soon as it is applied or dealt with in any way on your behalf or as you direct.\n(4) If you are an Australian resident, your assessable income includes your * statutory income from all sources, whether in or out of Australia.\n(5) If you are a foreign resident, your assessable income includes:\n(a) your * statutory income from all * Australian sources; and\n(b) other * statutory income that a provision includes in your assessable income on some basis other than having an * Australian source."
+    },
+    "6-25": {
+      "label": "6-25",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-25 Relationships among various rules about ordinary income",
+      "provision_key": "v3:2b614c64e66bd4aeccffc3535019d5508c294fbe1bb93287a8330ec41102686f",
+      "text": "6 ‑ 25 Relationships among various rules about ordinary income\n(1) Sometimes more than one rule includes an amount in your assessable income:\nFor a summary list of the provisions about assessable income, see section 10 ‑ 5.\nHowever, the amount is included only once in your assessable income for an income year, and is then not included in your assessable income for any other income year.\n(2) Unless the contrary intention appears, the provisions of this Act (outside this Part) prevail over the rules about * ordinary income.\nNote: This Act contains some specific provisions about how far the rules about ordinary income prevail over the other provisions of this Act."
+    }
+  }
+}

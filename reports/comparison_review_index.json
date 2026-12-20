@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 234,
-    "counted_rows": 1579,
-    "assignments": 33660,
-    "disagreements": 10027,
-    "reports_with_disagreements": 180,
+    "reports": 235,
+    "counted_rows": 1581,
+    "assignments": 33668,
+    "disagreements": 10028,
+    "reports_with_disagreements": 181,
     "uncounted_rows": 285,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -2784,6 +2784,24 @@
       "uncounted_rows": 8,
       "unbound_rows": 0,
       "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "income_tax_core_comparisons.json",
+      "sha256": "1473f0cae6f0b7d40feeb8e7c7a00a4e75a73aa0305a8e9d0dcd516d592acc7a",
+      "counted_rows": 2,
+      "assignments": 8,
+      "disagreements": 1,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "6-25(1)",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
       "container": "list"
     },
     {

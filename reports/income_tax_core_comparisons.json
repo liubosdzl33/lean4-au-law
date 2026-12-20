@@ -1,0 +1,41 @@
+{
+  "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+  "drafts_sha256": "b047c889ca82e0eeb9c9aa1268daeeb8e216f0658a385d46dc32f315638238fd",
+  "model_sha256": "c40dcffdc0d773cb5d5149ff753a960a8c434a743ad292ad9d91c3b179c99e3b",
+  "checks_sha256": "e547840f1150821e65a3a8591fabdecfa73459b335aa84f86a70ffb6d160f707",
+  "usage": {
+    "attempts": 4,
+    "prompt_tokens": 1576,
+    "generated_tokens": 541,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "6-10(3)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "6-25(1)",
+      "status": "incomplete draft compared",
+      "cases": 4,
+      "disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "already_included": false,
+            "applicable_this_year": false
+          },
+          "draft": true,
+          "reviewed": false
+        }
+      ],
+      "missing_inputs": [
+        "applicable_this_year"
+      ]
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied statutory mappings."
+}

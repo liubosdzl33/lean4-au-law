@@ -365,3 +365,11 @@ cannot both apply and that the payments board cannot use the section 7D route.
 The consultation rule and the specified consequence of failing to consult
 are modeled separately. These checks do not establish that all Australian
 laws are mutually consistent.
+
+## Current income tax core
+
+The [income tax bridge](INCOME_TAX_CORE_CURRENT.md) confirms identical extracted
+text for 12 selected sections across two compilations. The [Lean model](../LeanAuLaw/Commonwealth/IncomeTaxCoreCurrent.lean)
+proves that its positive taxable income and ordinary tax loss screens cannot
+both hold for the same supplied amounts. This result depends on the modeled
+ordinary calculation and nonnegative adjusted net exempt income.

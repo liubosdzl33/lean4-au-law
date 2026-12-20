@@ -1,0 +1,210 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00558",
+  "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+  "source_url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/IncomeTaxCoreCurrent.lean",
+  "old": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "series_id": "C2004A05138",
+    "version_id": "C2026C00471",
+    "version_date": "2026-10-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "current": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "series_id": "C2004A05138",
+    "version_id": "C2026C00558",
+    "version_date": "2026-12-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2"
+  },
+  "sections": {
+    "4-10": {
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-10 How to work out how much income tax you must pay",
+      "provision_key": "v3:64331e127ba75dd8e94e976c9890000dfae148377196f1502ebac18596fc4fda",
+      "text_sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8",
+      "old": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-10 How to work out how much income tax you must pay",
+        "provision_key": "v3:cdd64e3b2e648f5254bfc3df2956914c2f70068ecd7b612db0e2bf40758e6069",
+        "text_sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8"
+      },
+      "current": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-10 How to work out how much income tax you must pay",
+        "provision_key": "v3:64331e127ba75dd8e94e976c9890000dfae148377196f1502ebac18596fc4fda",
+        "text_sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8"
+      }
+    },
+    "4-15": {
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-15 How to work out your taxable income",
+      "provision_key": "v3:8a4e967fb8e5332f3c169d2e35efddc75000cd824fad5e4da1489d824defa858",
+      "text_sha256": "c3509a73ad0e6eaac879bb32be74acdedef70df1064e5d83da23931533969dfb",
+      "old": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-15 How to work out your taxable income",
+        "provision_key": "v3:0fa191695f4b6426dcafa554c9da542ad3c7f683e778252673def790abfe8868",
+        "text_sha256": "c3509a73ad0e6eaac879bb32be74acdedef70df1064e5d83da23931533969dfb"
+      },
+      "current": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-15 How to work out your taxable income",
+        "provision_key": "v3:8a4e967fb8e5332f3c169d2e35efddc75000cd824fad5e4da1489d824defa858",
+        "text_sha256": "c3509a73ad0e6eaac879bb32be74acdedef70df1064e5d83da23931533969dfb"
+      }
+    },
+    "6-5": {
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-5 Income according to ordinary concepts ( ordinary income )",
+      "provision_key": "v3:f2501270357c9ed04078941f9b1cca67e71bf9a8b2a6f6c11c0a372a53f58a98",
+      "text_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "old": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-5 Income according to ordinary concepts ( ordinary income )",
+        "provision_key": "v3:f371d31465c9034d38fd4931350f1a463407aa42b98ac65625d8e90ef9675b7a",
+        "text_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd"
+      },
+      "current": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-5 Income according to ordinary concepts ( ordinary income )",
+        "provision_key": "v3:f2501270357c9ed04078941f9b1cca67e71bf9a8b2a6f6c11c0a372a53f58a98",
+        "text_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd"
+      }
+    },
+    "6-10": {
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-10 Other assessable income ( statutory income )",
+      "provision_key": "v3:b56ad22392c9f2b28bee4ded5fbdd0a8f4511d7631bfffe93cab3d33a9304146",
+      "text_sha256": "8b4198e746b21dda3c26aea94e9cfafcca48f76dd4b6d4448ec9d830f57b89fc",
+      "old": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-10 Other assessable income ( statutory income )",
+        "provision_key": "v3:bcfc6fee5318e1580fecda1292d3972d536884c6023f62fec72bfdc094f58e28",
+        "text_sha256": "8b4198e746b21dda3c26aea94e9cfafcca48f76dd4b6d4448ec9d830f57b89fc"
+      },
+      "current": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-10 Other assessable income ( statutory income )",
+        "provision_key": "v3:b56ad22392c9f2b28bee4ded5fbdd0a8f4511d7631bfffe93cab3d33a9304146",
+        "text_sha256": "8b4198e746b21dda3c26aea94e9cfafcca48f76dd4b6d4448ec9d830f57b89fc"
+      }
+    },
+    "6-15": {
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-15 What is not assessable income",
+      "provision_key": "v3:626308b2f4ac54a42e1ce4a246a53de9cf36d73f6e13d36c1ca55e4513ff0275",
+      "text_sha256": "44eb3d68062206bcab3154696d5c71442d2bb453fdddf5406c7bf23d861bd76c",
+      "old": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-15 What is not assessable income",
+        "provision_key": "v3:3c7f04c09d2e14605dabe8c3d7ee1739efb41f59293a679abdc70a3688699335",
+        "text_sha256": "44eb3d68062206bcab3154696d5c71442d2bb453fdddf5406c7bf23d861bd76c"
+      },
+      "current": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-15 What is not assessable income",
+        "provision_key": "v3:626308b2f4ac54a42e1ce4a246a53de9cf36d73f6e13d36c1ca55e4513ff0275",
+        "text_sha256": "44eb3d68062206bcab3154696d5c71442d2bb453fdddf5406c7bf23d861bd76c"
+      }
+    },
+    "6-20": {
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-20 Exempt income",
+      "provision_key": "v3:97b138c471a9992b62b43112e087b38b47bd045e3be0d1d768f43c25875f41e6",
+      "text_sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61",
+      "old": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-20 Exempt income",
+        "provision_key": "v3:269e4a48d132414fb43409055afc265c881c188103bc107cfdacc5a3a91120ef",
+        "text_sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61"
+      },
+      "current": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-20 Exempt income",
+        "provision_key": "v3:97b138c471a9992b62b43112e087b38b47bd045e3be0d1d768f43c25875f41e6",
+        "text_sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61"
+      }
+    },
+    "6-23": {
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-23 Non ‑ assessable non ‑ exempt income",
+      "provision_key": "v3:c8f49664b13c8dea4457321537f682a5a859d063cc477ad726effbcebd6d53ee",
+      "text_sha256": "a741c634343ef811afdb9da4d4ae37caa2ed0579d68be7e88e97dee2b2b714d6",
+      "old": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-23 Non ‑ assessable non ‑ exempt income",
+        "provision_key": "v3:93cdaf91af75c5f794da4930c90ec75d3044793bc3a14daf5cfdc36744c4b529",
+        "text_sha256": "a741c634343ef811afdb9da4d4ae37caa2ed0579d68be7e88e97dee2b2b714d6"
+      },
+      "current": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-23 Non ‑ assessable non ‑ exempt income",
+        "provision_key": "v3:c8f49664b13c8dea4457321537f682a5a859d063cc477ad726effbcebd6d53ee",
+        "text_sha256": "a741c634343ef811afdb9da4d4ae37caa2ed0579d68be7e88e97dee2b2b714d6"
+      }
+    },
+    "6-25": {
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-25 Relationships among various rules about ordinary income",
+      "provision_key": "v3:2b614c64e66bd4aeccffc3535019d5508c294fbe1bb93287a8330ec41102686f",
+      "text_sha256": "4d951bb3dd3f24e284d8b173ec1422a2f7322c8c06a24df13cf3df9fcfa87031",
+      "old": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-25 Relationships among various rules about ordinary income",
+        "provision_key": "v3:348548fcad3f095b769a859835382314bffb24407a3f7bff2bf0076246f509b0",
+        "text_sha256": "4d951bb3dd3f24e284d8b173ec1422a2f7322c8c06a24df13cf3df9fcfa87031"
+      },
+      "current": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-25 Relationships among various rules about ordinary income",
+        "provision_key": "v3:2b614c64e66bd4aeccffc3535019d5508c294fbe1bb93287a8330ec41102686f",
+        "text_sha256": "4d951bb3dd3f24e284d8b173ec1422a2f7322c8c06a24df13cf3df9fcfa87031"
+      }
+    },
+    "8-1": {
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 8 — Deductions / section 8-1 General deductions",
+      "provision_key": "v3:e2efd29eaadeae98bd3ab35d8ba81c431b538d17c6745e1f3ce87e38dd9c5dba",
+      "text_sha256": "91da35e0ade3903b5527adf96f41fd032892a55ff7ddf3512981c9321c4ed462",
+      "old": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 8 — Deductions / section 8-1 General deductions",
+        "provision_key": "v3:026a8264755800328a40371e9643888b68febf9d1f8f85dbcec6cb55d2932bef",
+        "text_sha256": "91da35e0ade3903b5527adf96f41fd032892a55ff7ddf3512981c9321c4ed462"
+      },
+      "current": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 8 — Deductions / section 8-1 General deductions",
+        "provision_key": "v3:e2efd29eaadeae98bd3ab35d8ba81c431b538d17c6745e1f3ce87e38dd9c5dba",
+        "text_sha256": "91da35e0ade3903b5527adf96f41fd032892a55ff7ddf3512981c9321c4ed462"
+      }
+    },
+    "8-10": {
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 8 — Deductions / section 8-10 No double deductions",
+      "provision_key": "v3:0638c4644436d341051db4fa439f1f4ef0565693752305c94fa5affd056a6aed",
+      "text_sha256": "cb6308da28e55938ff545a50859f2f734d3ce72d38a25be229b18826c16f3a13",
+      "old": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 8 — Deductions / section 8-10 No double deductions",
+        "provision_key": "v3:eeeb6254e3b89269e2c24cd3dc551e7c3b83f4349c48c1e659a6df4a90adf2f6",
+        "text_sha256": "cb6308da28e55938ff545a50859f2f734d3ce72d38a25be229b18826c16f3a13"
+      },
+      "current": {
+        "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 8 — Deductions / section 8-10 No double deductions",
+        "provision_key": "v3:0638c4644436d341051db4fa439f1f4ef0565693752305c94fa5affd056a6aed",
+        "text_sha256": "cb6308da28e55938ff545a50859f2f734d3ce72d38a25be229b18826c16f3a13"
+      }
+    },
+    "25-10": {
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-10 Repairs",
+      "provision_key": "v3:bd754842201fac93c0963ac3bc73bad359461cd232d8cefd0e6ed24583243297",
+      "text_sha256": "3643db071d09041b7d76af8a73898d1da478b938b0d982828a41f20546c8cff0",
+      "old": {
+        "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-10 Repairs",
+        "provision_key": "v3:4ca8e55eb48ff268f627ce41bf53652781c8af9d2a8326af0b115e0293e1a603",
+        "text_sha256": "3643db071d09041b7d76af8a73898d1da478b938b0d982828a41f20546c8cff0"
+      },
+      "current": {
+        "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-10 Repairs",
+        "provision_key": "v3:bd754842201fac93c0963ac3bc73bad359461cd232d8cefd0e6ed24583243297",
+        "text_sha256": "3643db071d09041b7d76af8a73898d1da478b938b0d982828a41f20546c8cff0"
+      }
+    },
+    "36-10": {
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year",
+      "provision_key": "v3:8482858365bef7ccdf7d2122d185f15907d0148129ce0585505bb65d415fee55",
+      "text_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+      "old": {
+        "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year",
+        "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+        "text_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072"
+      },
+      "current": {
+        "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year",
+        "provision_key": "v3:8482858365bef7ccdf7d2122d185f15907d0148129ce0585505bb65d415fee55",
+        "text_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072"
+      }
+    }
+  },
+  "scope": "Exact extracted section text only. Cross-references, modifications and external law require separate review."
+}

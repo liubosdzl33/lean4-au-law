@@ -1,0 +1,8 @@
+{
+  "pins_sha256": "183b3ae78c3c6c37d45ae4009e7a06ea93d1c7982616e751068cedcaf8cd0730",
+  "model_sha256": "c40dcffdc0d773cb5d5149ff753a960a8c434a743ad292ad9d91c3b179c99e3b",
+  "checks_sha256": "bd2be467c9d4e7450efb8fba8dfd635e8aa230bda49fcf87cd5b8bfbdbc96100",
+  "identical_sections": 12,
+  "cases": 533,
+  "limits": "Identical extracted text is evidence for selected section reuse, not whole-Act equivalence."
+}

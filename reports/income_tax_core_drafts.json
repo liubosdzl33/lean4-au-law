@@ -1,0 +1,222 @@
+{
+  "config": {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00558",
+    "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+    "model": "qwen3:8b",
+    "jobs": {
+      "6-10(3)": {
+        "section": "6-10",
+        "focus": "3",
+        "task": "Determine whether the unreceived amount becomes statutory income on application or dealing under subsection 6-10(3).",
+        "inputs": [
+          "otherwise_statutory",
+          "applied_or_dealt_with"
+        ]
+      },
+      "6-25(1)": {
+        "section": "6-25",
+        "focus": "1",
+        "task": "Under subsection 6-25(1), determine whether an otherwise applicable inclusion can be made this year. An amount already included in any income year cannot be included again.",
+        "inputs": [
+          "already_included",
+          "applicable_this_year"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "6-10(3)": {
+      "binding": {
+        "section": "6-10",
+        "focus": "3",
+        "start": 831,
+        "end": 1038,
+        "text_sha256": "2e55f9229a7fb1fbfb10613f4493aee31cc90fae0b47cf2054e9caddd40729c6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1650.51,
+            "prompt_sha256": "2285abc7a0bc26a9faed75ee20d7a3cd06184837c33370500e7f3894b4feec66",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 358,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 125,
+            "load_duration_ns": 127357727,
+            "input_vocabulary": [
+              "otherwise_statutory",
+              "applied_or_dealt_with"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "unreceived_amount_becomes_statutory_income",
+            "meaning": "true means the unreceived amount becomes statutory income as soon as it is applied or dealt with in any way on your behalf or as you direct",
+            "inputs": [
+              "applied_or_dealt_with"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "applied_or_dealt_with",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "otherwise_statutory"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2043.47,
+            "prompt_sha256": "6e500232b107080087abe3758baad74027892a74f7648450ee0f19ccf643498c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 388,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 127447201,
+            "input_vocabulary": [
+              "otherwise_statutory",
+              "applied_or_dealt_with"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "unreceived_amount_becomes_statutory_income",
+        "meaning": "true means the unreceived amount becomes statutory income on application or dealing under subsection 6-10(3).",
+        "inputs": [
+          "otherwise_statutory",
+          "applied_or_dealt_with"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "otherwise_statutory",
+              "value": true
+            },
+            {
+              "input": "applied_or_dealt_with",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "The condition does not model the specific nature of the amount or the context of its application or dealing.",
+          "It does not model the legal definition of 'applied or dealt with' in the context of subsection 6-10(3)."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_statutory"
+          },
+          {
+            "var": "applied_or_dealt_with"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 206,
+        "sha256": "dc68d5535a252b36c8503f5a47320a50fb66fd70312ad22a0398dac66d570ea2",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_unreceived_amount_becomes_statutory_income (arg_otherwise_statutory arg_applied_or_dealt_with : Bool) : Bool :=\n  (arg_otherwise_statutory && arg_applied_or_dealt_with)\ntheorem candidate_unreceived_amount_becomes_statutory_income_has_true_case : candidate_unreceived_amount_becomes_statutory_income true true = true := by decide\ntheorem candidate_unreceived_amount_becomes_statutory_income_has_false_case : candidate_unreceived_amount_becomes_statutory_income false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6-25(1)": {
+      "binding": {
+        "section": "6-25",
+        "focus": "1",
+        "start": 63,
+        "end": 390,
+        "text_sha256": "805d6efed7a40e3f2e635a9d155259f65bf03b41c0a9c1161418428db852ba1d"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1378.57,
+            "prompt_sha256": "c68f2625cdeac785b4f0e4560f53854c769a0ba3d26b5463485145aa23ecbc87",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 401,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 98,
+            "load_duration_ns": 128757190,
+            "input_vocabulary": [
+              "already_included",
+              "applicable_this_year"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "can_include_this_year",
+            "meaning": "true means the amount is not already included in any income year",
+            "inputs": [
+              "already_included"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "already_included",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L3",
+            "limitations": [
+              "applicable_this_year"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1905.5,
+            "prompt_sha256": "7becdc6a66143991d1fa4754c5a599a6f40960dd6a044340bb036148ad069230",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 429,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 126,
+            "load_duration_ns": 129225935,
+            "input_vocabulary": [
+              "already_included",
+              "applicable_this_year"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "applicable_this_year",
+            "meaning": "true means the amount is subject to inclusion in the current income year under a rule that would otherwise apply",
+            "inputs": [
+              "already_included"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "already_included",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L3",
+            "limitations": [
+              "the rule that prevents double inclusion is not explicitly modeled",
+              "the condition of 'otherwise applicable' is not fully captured"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

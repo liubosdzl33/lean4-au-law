@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-72 indexed versions and 146 supplementary Lean files.
+72 indexed versions and 147 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -57,7 +57,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Competition and Consumer Regulations 2010](https://www.legislation.gov.au/F1996B01420/2026-12-05/2026-12-05/text/original/epub) | Commonwealth | F2026C01330 | source-linked | 0 |
 | [Copyright Act 1968](https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub) | Commonwealth | C2026C00138 | selected model | 0 |
 | [Corporations Act 2001](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub) | Commonwealth | C2026C00545 | source-linked | 4 |
-| [Corporations Act 2001](https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub) | Commonwealth | C2026C00553 | version-bridged | 5 |
+| [Corporations Act 2001](https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub) | Commonwealth | C2026C00553 | version-bridged | 6 |
 | [Corporations Regulations 2001](https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub) | Commonwealth | F2026C00854 | source-linked | 0 |
 | [Crimes Act 1914](https://www.legislation.gov.au/C1914A00012/2026-12-06/2026-12-06/text/original/epub) | Commonwealth | C2026C00528 | source-linked | 0 |
 | [Criminal Code Act 1995](https://www.legislation.gov.au/C2004A04868/2026-11-26/2026-11-26/text/original/epub) | Commonwealth | C2026C00538 | structure only | 0 |

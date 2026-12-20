@@ -1,0 +1,20 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00553",
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub",
+  "provisions": {
+    "436A": {
+      "label": "436A",
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 2 — Appointment of administrator and first meeting of creditors / section 436A Company may appoint administrator if board thinks it is or will become insolvent",
+      "provision_key": "v3:ece2488cf962e322575485f9dbd2019ca3e9455bc1538d67d606f76b4ca292de",
+      "text": "436A Company may appoint administrator if board thinks it is or will become insolvent\n(1) A company may, by writing, appoint an administrator of the company if the board has resolved to the effect that:\n(a) in the opinion of the directors voting for the resolution, the company is insolvent, or is likely to become insolvent at some future time; and\n(b) an administrator of the company should be appointed.\n(2) Subsection (1) does not apply to a company if a person holds an appointment as liquidator, or provisional liquidator, of the company."
+    },
+    "437D": {
+      "label": "437D",
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 3 — Administrator assumes control of company’s affairs / section 437D Only administrator can deal with company’s property",
+      "provision_key": "v3:c3ba563161a1055b9df6e35433984ef58f8fa7cfa955e994f5fe219717569cb2",
+      "text": "437D Only administrator can deal with company’s property\n(1) This section applies where:\n(a) a company under administration purports to enter into; or\n(b) a person purports to enter into, on behalf of a company under administration;\na transaction or dealing affecting property of the company.\n(2) The transaction or dealing is void unless:\n(a) the administrator entered into it on the company’s behalf; or\n(b) the administrator consented to it in writing before it was entered into; or\n(c) it was entered into under an order of the Court.\n(3) Subsection (2) does not apply to a payment made:\n(a) by an Australian ADI out of an account kept by the company with the ADI; and\n(b) in good faith and in the ordinary course of the ADI’s banking business; and\n(c) after the administration began and on or before the day on which:\n(i) the administrator gives to the ADI (under subsection 450A(3) or otherwise) written notice of the appointment that began the administration; or\n(ii) the administrator complies with paragraph 450A(1)(b) in relation to that appointment;\nwhichever happens first.\n(4) Subsection (2) has effect subject to an order that the Court makes after the purported transaction or dealing.\n(5) If, because of subsection (2), the transaction or dealing is void, or would be void apart from subsection (4), an officer or employee of the company who:\n(a) purported to enter into the transaction or dealing on the company’s behalf; or\n(b) was in any other way, by act or omission, directly or indirectly, knowingly concerned in, or party to, the transaction or dealing;\ncontravenes this subsection."
+    }
+  }
+}

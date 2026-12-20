@@ -1,0 +1,210 @@
+{
+  "config": {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00553",
+    "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+    "model": "qwen3:8b",
+    "jobs": {
+      "436A(1)": {
+        "section": "436A",
+        "focus": "1",
+        "task": "Determine whether the stated written appointment and board resolution conditions are met. Subsection 2 is assessed separately.",
+        "inputs": [
+          "written_appointment",
+          "board_insolvency_resolution",
+          "board_appointment_resolution"
+        ]
+      },
+      "437D(2)": {
+        "section": "437D",
+        "focus": "2",
+        "task": "Determine whether one of the three exceptions to voidness in subsection 2 applies. Other subsections are assessed separately.",
+        "inputs": [
+          "administrator_entered",
+          "prior_written_consent",
+          "court_order"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "436A(1)": {
+      "binding": {
+        "section": "436A",
+        "focus": "1",
+        "start": 86,
+        "end": 407,
+        "text_sha256": "7f80c1b48d3ad3173dba3f09a37b81009ea0265dac92a97c712f47298d1972e8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2368.3,
+            "prompt_sha256": "605af577e9b448b2748f279a772a236334ecabbb083f34e3087b034d101c4c95",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 407,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 212,
+            "load_duration_ns": 137640972,
+            "input_vocabulary": [
+              "written_appointment",
+              "board_insolvency_resolution",
+              "board_appointment_resolution"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "administrator_appointment_eligibility",
+        "meaning": "true means the company may appoint an administrator under subsection 1 of section 436A",
+        "inputs": [
+          "written_appointment",
+          "board_insolvency_resolution",
+          "board_appointment_resolution"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_appointment",
+              "value": true
+            },
+            {
+              "input": "board_insolvency_resolution",
+              "value": true
+            },
+            {
+              "input": "board_appointment_resolution",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the opinion of the directors voting for the resolution is not modeled",
+          "the requirement that the board thinks it is or will become insolvent is not fully captured",
+          "the interplay between the board's opinion and the resolution is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "written_appointment"
+          },
+          {
+            "var": "board_insolvency_resolution"
+          },
+          {
+            "var": "board_appointment_resolution"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 320,
+        "sha256": "422247b892d13b9af5b74f259a28b742e5df62191fd76e8e20562ffef6d4e7b6",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_administrator_appointment_eligibility (arg_written_appointment arg_board_insolvency_resolution arg_board_appointment_resolution : Bool) : Bool :=\n  (arg_written_appointment && arg_board_insolvency_resolution && arg_board_appointment_resolution)\ntheorem candidate_administrator_appointment_eligibility_has_true_case : candidate_administrator_appointment_eligibility true true true = true := by decide\ntheorem candidate_administrator_appointment_eligibility_has_false_case : candidate_administrator_appointment_eligibility false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "437D(2)": {
+      "binding": {
+        "section": "437D",
+        "focus": "2",
+        "start": 293,
+        "end": 539,
+        "text_sha256": "1859e4fc56b39063d74a32659482a711d30f28db9153f8e42bac7991f5d9141e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1875.85,
+            "prompt_sha256": "910fbc206399dded9004bed47f0d3273580b8831c4d00919ca500648b829aa8d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 391,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 127527931,
+            "input_vocabulary": [
+              "administrator_entered",
+              "prior_written_consent",
+              "court_order"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exception_applies",
+        "meaning": "true means one of the three exceptions to voidness in subsection 2 applies",
+        "inputs": [
+          "administrator_entered",
+          "prior_written_consent",
+          "court_order"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "administrator_entered",
+              "value": true
+            },
+            {
+              "input": "prior_written_consent",
+              "value": true
+            },
+            {
+              "input": "court_order",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "does not model the timing or context of the administrator's action",
+          "does not model the legal effect of the exceptions",
+          "does not model the relationship between the exceptions"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "administrator_entered"
+          },
+          {
+            "var": "prior_written_consent"
+          },
+          {
+            "var": "court_order"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 47,
+        "end": 245,
+        "sha256": "78b6c0c328d98c91f50dc093c323fcabdf0198fbe280e71d810eca45098fda59",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exception_applies (arg_administrator_entered arg_prior_written_consent arg_court_order : Bool) : Bool :=\n  (arg_administrator_entered && arg_prior_written_consent && arg_court_order)\ntheorem candidate_exception_applies_has_true_case : candidate_exception_applies true true true = true := by decide\ntheorem candidate_exception_applies_has_false_case : candidate_exception_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

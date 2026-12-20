@@ -1,0 +1,84 @@
+{
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "drafts_sha256": "e8f59ae320d08e619c85e29d8d16fa7d0aa6f3d604a915606f740014bc633f28",
+  "model_sha256": "3532298e2a1209462fe0f7ec59ee95b32d9a9f58187b9d50997996066aa2dfab",
+  "checks_sha256": "84db49d345a3461ede7f10fefdafba4a36f9502c812cbf04a1580ed1a97571f3",
+  "usage": {
+    "attempts": 2,
+    "prompt_tokens": 798,
+    "generated_tokens": 384,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "436A(1)",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "437D(2)",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "administrator_entered": false,
+            "prior_written_consent": false,
+            "court_order": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "administrator_entered": false,
+            "prior_written_consent": true,
+            "court_order": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "administrator_entered": false,
+            "prior_written_consent": true,
+            "court_order": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "administrator_entered": true,
+            "prior_written_consent": false,
+            "court_order": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "administrator_entered": true,
+            "prior_written_consent": false,
+            "court_order": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "administrator_entered": true,
+            "prior_written_consent": true,
+            "court_order": false
+          },
+          "draft": false,
+          "reviewed": true
+        }
+      ]
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied statutory mappings."
+}

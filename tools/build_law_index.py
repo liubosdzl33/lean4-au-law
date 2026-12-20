@@ -159,6 +159,8 @@ def markdown(entries):
                 model += " · [Financial claims scheme](docs/BANKING_FINANCIAL_CLAIMS.md) · [Unclaimed moneys](docs/BANKING_UNCLAIMED_MONEYS.md)"
             if (e["key"], e["version"]) == ("banking-regulations-2026", "F2026L01684"):
                 model += " · [Financial claims scheme](docs/BANKING_FINANCIAL_CLAIMS.md) · [Unclaimed moneys](docs/BANKING_UNCLAIMED_MONEYS.md)"
+            if (e["key"], e["version"]) == ("corporations-act-2001", "C2026C00553"):
+                model += " · [Voluntary administration](docs/CORPORATE_VOLUNTARY_ADMINISTRATION.md)"
             if (e["jurisdiction"] != "Commonwealth" or e["status"] in {"Selected Lean model", "Version-bridged selected rules"}) and e["structure_path"] and e["structure_path"] != e["model_path"]:
                 model += f" · [Source structure]({e['structure_path']})"
             if (e["key"], e["version"]) in pilots:

@@ -343,3 +343,16 @@ The [Qwen comparison](../reports/banking_unclaimed_moneys_comparisons.json)
 found six disagreements in eight assignments for section 69(1A), and none in
 four assignments for section 69(5A). These are draft disagreements with the
 selected model, not findings of a conflict in the legislation.
+
+## Corporate voluntary administration
+
+The [Corporations Act checks](../reports/corporate_voluntary_administration_checks.json)
+cover 7,902 selected cases. The [model notes](CORPORATE_VOLUNTARY_ADMINISTRATION.md)
+distinguish appointment permissions, connected-person restrictions, and the
+exceptions to void dealings. A court's approval under one provision does not
+automatically satisfy a different provision's leave requirement.
+
+The [local draft comparison](../reports/corporate_voluntary_administration_comparisons.json)
+found six disagreements in eight assignments for section 437D(2). These are
+draft errors against the selected model. They do not establish a conflict in
+the Act.

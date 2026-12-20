@@ -1166,5 +1166,13 @@
     "model_path": "LeanAuLaw/Commonwealth/BankingUnclaimedMoneys.lean",
     "label": "Banking unclaimed moneys",
     "short_label": "Unclaimed moneys"
+  },
+  {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00553",
+    "source_pins": "data/corporate_voluntary_administration_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/CorporateVoluntaryAdministration.lean",
+    "label": "Corporate voluntary administration",
+    "short_label": "Voluntary administration"
   }
 ]

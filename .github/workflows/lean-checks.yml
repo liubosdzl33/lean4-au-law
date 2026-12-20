@@ -353,6 +353,9 @@ jobs:
           python3 -m tools.check_banking_unclaimed_moneys --check --verify-source --verify-lean
           python3 -m tools.draft_banking_unclaimed_moneys --check
           python3 -m tools.compare_banking_unclaimed_moneys_drafts --check --verify-lean
+          python3 -m tools.check_corporate_voluntary_administration --check --verify-source --verify-lean
+          python3 -m tools.draft_corporate_voluntary_administration --check
+          python3 -m tools.compare_corporate_voluntary_administration_drafts --check --verify-lean
           python3 tools/draft_gst_residential.py --check
           python3 tools/compare_gst_residential_drafts.py --check --verify-lean
           python3 tools/draft_gst_special_supplies.py --check

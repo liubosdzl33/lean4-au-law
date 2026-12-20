@@ -1,0 +1,84 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00553",
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/CorporateVoluntaryAdministration.lean",
+  "act": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "series_id": "C2004A00818",
+    "version_id": "C2026C00553",
+    "version_date": "2026-12-04",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub",
+    "sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942"
+  },
+  "sections": {
+    "435C": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 1 — Preliminary / section 435C When administration begins and ends",
+      "provision_key": "v3:1cc2ddc4cf3c92d5245b2568688d6abacddacbf1796c5ba8053bf91cd7b87a97",
+      "text_sha256": "effd300d6c8c2e857d604f00a9642aafbc2fc0ca054ed39195ff17276dcb9298"
+    },
+    "436A": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 2 — Appointment of administrator and first meeting of creditors / section 436A Company may appoint administrator if board thinks it is or will become insolvent",
+      "provision_key": "v3:ece2488cf962e322575485f9dbd2019ca3e9455bc1538d67d606f76b4ca292de",
+      "text_sha256": "38ccbd24da10ccdc73ff5f583f73c25a2a262207b3e515dc116802c16c88f472"
+    },
+    "436B": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 2 — Appointment of administrator and first meeting of creditors / section 436B Liquidator may appoint administrator",
+      "provision_key": "v3:c77d6325f4dcf40cac281f87ef6f5369ba10a5f2b932a59f04122f71847bad73",
+      "text_sha256": "385e2e4101e4e05d93a315e2bdd3cb55f565faa7479842f93c06f8a061293f8f"
+    },
+    "436C": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 2 — Appointment of administrator and first meeting of creditors / section 436C Secured party may appoint administrator",
+      "provision_key": "v3:57de152d3a53b9f785b66b1d62b1623f053dbc9ecca2691b6dbe0ebd40993376",
+      "text_sha256": "9c60e51880feb5ae9042e3a49e555d8911167a52ada4c1aded6bb36a7751de3c"
+    },
+    "437A": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 3 — Administrator assumes control of company’s affairs / section 437A Role of administrator",
+      "provision_key": "v3:fde2735febecc9fce9dc9d804052f81c57146f9e5fa4ff3074005484004fbdb2",
+      "text_sha256": "d215944ac1a034c5390511e3538e690fdd4698792437fb46161e2e0f87fdea13"
+    },
+    "437B": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 3 — Administrator assumes control of company’s affairs / section 437B Administrator acts as company’s agent",
+      "provision_key": "v3:37f289b8fa54eab4804bc63b1cf6d2b824af46cf243f23ee0f443c88f81673be",
+      "text_sha256": "0f2ef9658b9a2047a79f58222c3a5249470f5e8fca187d2f1a79bffd898ed0a7"
+    },
+    "437D": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 3 — Administrator assumes control of company’s affairs / section 437D Only administrator can deal with company’s property",
+      "provision_key": "v3:c3ba563161a1055b9df6e35433984ef58f8fa7cfa955e994f5fe219717569cb2",
+      "text_sha256": "1d0f306c47ef266548e73a81c97592fc2b71c412d9f0ffe4d47a0035829862bf"
+    },
+    "437F": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 3 — Administrator assumes control of company’s affairs / section 437F Effect of administration on company’s members",
+      "provision_key": "v3:32d80e0b05e1312c5cb5d2dd1255004d944017f60f918f637bc8f916acf8e912",
+      "text_sha256": "a8e3b818d104d8e06b19b507ec6dfe5ed39a121d4112657da797928b92530047"
+    },
+    "438A": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 4 — Administrator investigates company’s affairs / section 438A Administrator to investigate affairs and consider possible courses of action",
+      "provision_key": "v3:59e84c653eae736ffedd5033f04581cb43cdfc078bef81ec168f503928b8983a",
+      "text_sha256": "23f00d65f380146f523a20d4eb9d3f797a48dbbcc0a75e4ea28dcd2d11698aaa"
+    },
+    "438B": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 4 — Administrator investigates company’s affairs / section 438B Directors to help administrator",
+      "provision_key": "v3:b83f2bdbebeafd54fd5e67aae622fe53bbaa54592d14a38f023facefa5236d3d",
+      "text_sha256": "2fcdac49ef1091ab7f68be4b6f5f71d8b7329a4606e00fb5d7016aacf52b4230"
+    },
+    "448A": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 14 — Qualifications of administrators / section 448A Appointee must consent",
+      "provision_key": "v3:81baa7073bea5b94545533bd889d9e6df6e1ea98ed732c3aec410b428525aa7c",
+      "text_sha256": "55d49dbb07a595ef30dc0d026f3a782eb807f788fdae86b5177fdd112824f176"
+    },
+    "448B": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 14 — Qualifications of administrators / section 448B Administrator must be registered liquidator",
+      "provision_key": "v3:67d2d97db21d8bf64cc6033c9584f538da85e914275031696336d86330c68686",
+      "text_sha256": "ffaa26913be1efd63804b071fdc03a1986dc5bd06b56d4fe1728b5c6dc0b97c9"
+    },
+    "448C": {
+      "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 14 — Qualifications of administrators / section 448C Disqualification of person connected with company",
+      "provision_key": "v3:5ecb352512d9058f106ce8af1920bb0e95d9306fe29b39346e16b331f532cd58",
+      "text_sha256": "249edf86a7a1a16625f8bae8b0e4d3847514e64808ef55dd2005936bce795bb6"
+    }
+  }
+}

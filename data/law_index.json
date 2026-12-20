@@ -143,6 +143,19 @@
     "manifest": "data/manifest_reviewed_rules.json"
   },
   {
+    "key": "banking-regulations-2026",
+    "title": "Banking Regulations 2026",
+    "jurisdiction": "Commonwealth",
+    "version": "F2026L01684",
+    "date": "2026-12-04",
+    "official_url": "https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/BankingFinancialClaims.lean",
+    "structure_path": null,
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/banking-regulations-2026-F2026L01684.json"
+  },
+  {
     "key": "bankruptcy-act-1966",
     "title": "Bankruptcy Act 1966",
     "jurisdiction": "Commonwealth",

@@ -47,7 +47,8 @@ def build():
                  "data/disability_discrimination_source.json", "data/social_security_admin_commencement_source.json",
                  "data/marriage_commencement_source.json", "data/aged_care_delivery_source.json",
                  "data/superannuation_authority_source.json", "data/aged_care_governance_source.json",
-                 "data/bankruptcy_application_source.json"):
+                 "data/bankruptcy_application_source.json", "data/banking_financial_claims_source.json",
+                 "data/banking_regulations_2026_source.json"):
         selected = read(ROOT / path)
         selected_models[(selected["source_key"], selected["version_id"])] = selected
     bridge = read(ROOT / "reports/corporations_version_bridge.json")["newer"]
@@ -154,6 +155,10 @@ def markdown(entries):
             if (e["key"], e["version"]) == ("marriage-act-1961", "C2026C00129"):
                 model = ("[Commencement](LeanAuLaw/Commonwealth/MarriageCommencement.lean)"
                          " · [Voidness and solemnisation](docs/MARRIAGE_VOID.md)")
+            if (e["key"], e["version"]) == ("banking-act-1959", "C2026C00104"):
+                model += " · [Financial claims scheme](docs/BANKING_FINANCIAL_CLAIMS.md)"
+            if (e["key"], e["version"]) == ("banking-regulations-2026", "F2026L01684"):
+                model += " · [Financial claims scheme](docs/BANKING_FINANCIAL_CLAIMS.md)"
             if (e["jurisdiction"] != "Commonwealth" or e["status"] in {"Selected Lean model", "Version-bridged selected rules"}) and e["structure_path"] and e["structure_path"] != e["model_path"]:
                 model += f" · [Source structure]({e['structure_path']})"
             if (e["key"], e["version"]) in pilots:

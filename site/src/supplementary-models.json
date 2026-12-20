@@ -1150,5 +1150,13 @@
     "model_path": "LeanAuLaw/Commonwealth/GstCharitiesGoingConcern.lean",
     "label": "GST charities and going concerns",
     "short_label": "GST charities and going concerns"
+  },
+  {
+    "source_key": "banking-act-1959",
+    "version_id": "C2026C00104",
+    "source_pins": "data/banking_financial_claims_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/BankingFinancialClaims.lean",
+    "label": "Banking financial claims scheme",
+    "short_label": "Banking claims"
   }
 ]

@@ -1,0 +1,121 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "source_url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/BankingFinancialClaims.lean",
+  "act": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "series_id": "C1959A00006",
+    "version_id": "C2026C00104",
+    "version_date": "2026-03-31",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "sections": {
+    "5": {
+      "locator": "Part I — Preliminary / section 5 Interpretation",
+      "provision_key": "v3:a8b8aa3cfbb21f8d0667a3759f3e5e2493bd5ebcf56f8bbfdf1de46cb2ff0fed",
+      "text_sha256": "c080cebf87ea660512a12b4a55ffc0f5b72a0317e05b4933b844394ede05dd0c"
+    },
+    "11E": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1B — Provisions relating to certain ADIs / section 11E Limited application of Division 2 etc. to foreign ADIs",
+      "provision_key": "v3:853dec00eeeb78b34b816a1ae388a7118a7dceec24624afa493bfb6a784aa0d0",
+      "text_sha256": "b9f26e719894b961866da92d1214cde71cf83549be5d1ab8855b2a47b68639d1"
+    },
+    "16AD": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2AA — Financial claims scheme for account ‑ holders with insolvent ADIs / Subdivision B — Declaration of ADI / section 16AD Declaration that Subdivision C applies in relation to ADI",
+      "provision_key": "v3:c38a52a7e160be79a6abcbc4d9d9284870296004cbcbbd4957289c68547daeff",
+      "text_sha256": "c6aafea6ac8b2ab8bcfea2ab960b9632313a0ea8f62aac0930463c35da5b724f"
+    },
+    "16AE": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2AA — Financial claims scheme for account ‑ holders with insolvent ADIs / Subdivision B — Declaration of ADI / section 16AE Advice and information for decision on making declaration",
+      "provision_key": "v3:a2027a7c21a9c7491aab90442020feab28c38b759c1b3df07b065c374221c7ff",
+      "text_sha256": "b2b85a13753af34b80b68c7b5255dfb7c4c828099072a660a8080cf5ff7a96e0"
+    },
+    "16AF": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2AA — Financial claims scheme for account ‑ holders with insolvent ADIs / Subdivision C — Payment of account ‑ holders with declared ADI / section 16AF Payment of account ‑ holders with declared ADI",
+      "provision_key": "v3:5cee2f4334edd9f0e2862982a0baaec4ae16c20ad4c88332cde476c0aab92be2",
+      "text_sha256": "c60ce22e14b84d9e6235c4d608c1eb476a7bc85e08d0cd8cd2aded4f03cc733f"
+    },
+    "16AG": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2AA — Financial claims scheme for account ‑ holders with insolvent ADIs / Subdivision C — Payment of account ‑ holders with declared ADI / section 16AG Limit on payments to account ‑ holder with declared ADI",
+      "provision_key": "v3:0cfb4ff56264ec503187df71d490f6e1e991489409ba661b10a853d949b97336",
+      "text_sha256": "dc9a5fd4a6a217d756b4d5addfd0ea40cf89bd7ebb7b589ce58c5bb92378a517"
+    },
+    "16AH": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2AA — Financial claims scheme for account ‑ holders with insolvent ADIs / Subdivision C — Payment of account ‑ holders with declared ADI / section 16AH Payment",
+      "provision_key": "v3:df1c2a65a6774e06c8a8f1c1d61b0b876d73e3b92c31a35ccb4b6128de82917a",
+      "text_sha256": "34503228eaf79bd37d0b6ab14ab1872a4b5d43899b77b57ef56a4d9810db6938"
+    },
+    "16AI": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2AA — Financial claims scheme for account ‑ holders with insolvent ADIs / Subdivision C — Payment of account ‑ holders with declared ADI / section 16AI Substitution of APRA for account ‑ holder as ADI’s creditor",
+      "provision_key": "v3:f95dd80fe46bd237dde684cbef8b887a61ae67fdda4359e10a458ad348632255",
+      "text_sha256": "1bb5ddef900793dfb83022112e04cb8de8315520d07d9309a18199a14fe47bbb"
+    },
+    "16AIA": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2AA — Financial claims scheme for account ‑ holders with insolvent ADIs / Subdivision C — Payment of account ‑ holders with declared ADI / section 16AIA APRA may make transferred liabilities determination where transfer of business",
+      "provision_key": "v3:cc512934d9e9ed20fc54d4694ca824c0596e19ac7d20e651e397ae7dc78b5bc1",
+      "text_sha256": "d4a1f17e60b489787fde30344b321edccec90ad4b4551e46909cc3315e09a248"
+    },
+    "16AIB": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2AA — Financial claims scheme for account ‑ holders with insolvent ADIs / Subdivision C — Payment of account ‑ holders with declared ADI / section 16AIB Payment amounts under transferred liabilities determination",
+      "provision_key": "v3:588cdf3a96ba89d5999794c6a4e8d3ac37e35637e83138d359b6c624bcdec31d",
+      "text_sha256": "9554cd3985e0ad45ce0847e2018c3c1c64a083d915005639a050f27ba65942a3"
+    },
+    "16AIC": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2AA — Financial claims scheme for account ‑ holders with insolvent ADIs / Subdivision C — Payment of account ‑ holders with declared ADI / section 16AIC Consequences of transferred liabilities determination once certificate of transfer issued",
+      "provision_key": "v3:22edd838fd2dbdf9abbd52c873461af8104862daa51a30f510b4e62c7f0f9aa4",
+      "text_sha256": "076e9a02abadaf6ccf6db9221036411d6ef73b99521901852656f0bf3583f7f0"
+    },
+    "16AM": {
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2AA — Financial claims scheme for account ‑ holders with insolvent ADIs / Subdivision D — Administration / section 16AM Recovery of overpayments",
+      "provision_key": "v3:c78118b27aeb1e08b5812d3720fe9c022671fa428eabda504397a4045538b66c",
+      "text_sha256": "8ec669e92a3e302ced91d10576e715b79a17c2e8103e9a73a8e528b646c56c47"
+    }
+  },
+  "regulations": {
+    "key": "banking-regulations-2026",
+    "title": "Banking Regulations 2026",
+    "series_id": "F2026L01684",
+    "version_id": "F2026L01684",
+    "version_date": "2026-12-04",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub",
+    "sha256": "b73928bc30c1c9ac0e15dadaa98f6f1b9a6688edd50ccd9cbdddb6dde2917784"
+  },
+  "regulation_sections": {
+    "7": {
+      "locator": "Part 2 — Financial claims scheme / section 7 Protected accounts",
+      "provision_key": "v3:f7bb3e69e5d0ebe8377c39963e8d13b8e9177a3fabf81c6cbfbe3e768efaa5cf",
+      "text_sha256": "1e8e752f27a128a5c9d6a15f79dcb0fa49c7f4071a02692165f7f4c5f04e0da0"
+    },
+    "8": {
+      "locator": "Part 2 — Financial claims scheme / section 8 Accounts that are not protected accounts",
+      "provision_key": "v3:59266f440de126ecd089a067f53cf1df658457afe87688cb4477c3a7a8ba7b85",
+      "text_sha256": "c5958ae5c3bc1bb8b2a72fd4974e0081d53f53a6325f3101437e586bb814bda7"
+    },
+    "10": {
+      "locator": "Part 2 — Financial claims scheme / section 10 Clearance period",
+      "provision_key": "v3:53497562c202ef6c550f2c73308e09f57badb538a2ab1feb761c2ec0fd30de98",
+      "text_sha256": "f01bfb057eb1f6b0ab8b22a1ed8be278601813651c004b98f810f71fab117afa"
+    },
+    "11": {
+      "locator": "Part 2 — Financial claims scheme / section 11 Financial claims scheme—limit on payments",
+      "provision_key": "v3:0c8a0bced4df9fe25fe4ba7bc8342ae6fb26d8b8e2b71da446104166f3997ba1",
+      "text_sha256": "d1e9ae3f6cd35d7319df011f6a82e20a5287b934d474f332382f222e5964c100"
+    },
+    "12": {
+      "locator": "Part 2 — Financial claims scheme / section 12 Payment of entitlements to certain kinds of accounts by APRA",
+      "provision_key": "v3:72d990043c002e6d2c7337236210aae575de43aae993faabc9310ff3df62454f",
+      "text_sha256": "2b8e728fe918aa42ea6f59d8f72c29d150a222b6b5487709a2e5de3afe96af29"
+    },
+    "13": {
+      "locator": "Part 2 — Financial claims scheme / section 13 Recovery of overpayments",
+      "provision_key": "v3:67ea8a43f9cd9e2874ecf40617942e32b4746e78dd8dd95ea2134c2370b8affe",
+      "text_sha256": "e1d23b224efd388860a2cd2294111cbaa389220d668b18b6ca85b32a6f7c7ca0"
+    }
+  }
+}

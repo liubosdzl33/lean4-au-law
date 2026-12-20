@@ -1,0 +1,291 @@
+{
+  "config": {
+    "source_key": "banking-act-1959",
+    "version_id": "C2026C00104",
+    "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+    "model": "qwen3:8b",
+    "jobs": {
+      "16AD(1)": {
+        "section": "16AD",
+        "focus": "1",
+        "task": "Determine whether the stated winding-up or statutory-manager condition permits a declaration for a specified ADI. Foreign ADIs are excluded by section 11E, supplied separately.",
+        "inputs": [
+          "specified_adi",
+          "apra_applied",
+          "manager_controls"
+        ]
+      },
+      "16AIC(1)": {
+        "section": "16AIC",
+        "focus": "1",
+        "task": "Determine whether section 16AIC applies.",
+        "inputs": [
+          "determination_made",
+          "certificate_issued_stating_transfer"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "16AD(1)": {
+      "binding": {
+        "section": "16AD",
+        "focus": "1",
+        "start": 63,
+        "end": 514,
+        "text_sha256": "c82cfc7a8839ba753d857d51419730fc4e5c26f7f43cee5d7dc4ab76f10b8180"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1905.39,
+            "prompt_sha256": "af0c45821c7aa8adee91aac72a457f96c8af7dff803584ba6dc80820e042a289",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 447,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 135,
+            "load_duration_ns": 129103600,
+            "input_vocabulary": [
+              "specified_adi",
+              "apra_applied",
+              "manager_controls"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "declaration_permitted",
+            "meaning": "true means the Minister may declare that Subdivision C applies in relation to the specified ADI",
+            "inputs": [
+              "apra_applied",
+              "manager_controls"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "apra_applied",
+                  "value": true
+                },
+                {
+                  "input": "manager_controls",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "foreign_adi_excluded"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2067.51,
+            "prompt_sha256": "0b993f0cc2e2953dead6183d38608b591b17ee6847a143302c725e744db9fb6f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 479,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 145,
+            "load_duration_ns": 134366627,
+            "input_vocabulary": [
+              "specified_adi",
+              "apra_applied",
+              "manager_controls"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['specified_adi']",
+          "candidate": {
+            "name": "adi_declaration_eligibility",
+            "meaning": "true means the Minister may declare that Subdivision C applies in relation to the specified ADI",
+            "inputs": [
+              "specified_adi",
+              "apra_applied",
+              "manager_controls"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "apra_applied",
+                  "value": true
+                },
+                {
+                  "input": "manager_controls",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "foreign_adi_exclusion"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2537.44,
+            "prompt_sha256": "8a736e9b860f8de29ee5df2dc60604013e33961543f9194954ed7db397200148",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 488,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 131409823,
+            "input_vocabulary": [
+              "specified_adi",
+              "apra_applied",
+              "manager_controls"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['specified_adi']",
+          "candidate": {
+            "name": "adi_declaration_eligibility",
+            "meaning": "true means the Minister may declare that Subdivision C applies in relation to the specified ADI",
+            "inputs": [
+              "apra_applied",
+              "manager_controls",
+              "specified_adi"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "apra_applied",
+                  "value": true
+                },
+                {
+                  "input": "manager_controls",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "foreign ADIs are excluded by section 11E, not modeled here",
+              "specified_adi is used but not directly tested in the gate logic"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2086.32,
+            "prompt_sha256": "8a736e9b860f8de29ee5df2dc60604013e33961543f9194954ed7db397200148",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 488,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 136088244,
+            "input_vocabulary": [
+              "specified_adi",
+              "apra_applied",
+              "manager_controls"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['specified_adi']",
+          "candidate": {
+            "name": "adi_declaration_eligibility",
+            "meaning": "true means the Minister may declare that Subdivision C applies in relation to the specified ADI",
+            "inputs": [
+              "apra_applied",
+              "manager_controls",
+              "specified_adi"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "apra_applied",
+                  "value": true
+                },
+                {
+                  "input": "manager_controls",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "foreign ADIs are excluded by section 11E, not modeled here",
+              "specified_adi is used but not directly tested in the gate logic"
+            ]
+          }
+        }
+      ]
+    },
+    "16AIC(1)": {
+      "binding": {
+        "section": "16AIC",
+        "focus": "1",
+        "start": 119,
+        "end": 427,
+        "text_sha256": "041e305a12f9a29a6d41510b38ce2609f615124f1c7a8c274cddc59c1bbb5c1b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2328.28,
+            "prompt_sha256": "9bbe8938603b95c404b4088698e9dd60498be366423c617a4c58c8089c76ec7c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 397,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 129600552,
+            "input_vocabulary": [
+              "determination_made",
+              "certificate_issued_stating_transfer"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "section_16aic_applies",
+        "meaning": "true means section 16AIC applies when both a determination_made and certificate_issued_stating_transfer are true",
+        "inputs": [
+          "determination_made",
+          "certificate_issued_stating_transfer"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "determination_made",
+              "value": true
+            },
+            {
+              "input": "certificate_issued_stating_transfer",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the text does not specify the exact conditions under which a determination_made or certificate_issued_stating_transfer is made or issued",
+          "the interaction between other sections or acts (such as section 33 of the Financial Sector (Transfer and Restructure) Act 1999) is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "determination_made"
+          },
+          {
+            "var": "certificate_issued_stating_transfer"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 259,
+        "sha256": "d755e91c9738de407f16dc0309f06bff9e826fa0b4cfa841c0f8415ba5e11295",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_section_16aic_applies (arg_determination_made arg_certificate_issued_stating_transfer : Bool) : Bool :=\n  (arg_determination_made && arg_certificate_issued_stating_transfer)\ntheorem candidate_section_16aic_applies_has_true_case : candidate_section_16aic_applies true true = true := by decide\ntheorem candidate_section_16aic_applies_has_false_case : candidate_section_16aic_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

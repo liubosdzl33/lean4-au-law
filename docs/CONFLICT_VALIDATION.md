@@ -323,3 +323,12 @@ The [local comparison](../reports/gst_charities_going_concern_comparisons.json)
 found 21 disagreements in 32 DGR-gate assignments. An incomplete
 going-concern draft omitted the definition and differed on one of 16
 assignments. These differences do not establish a conflict between Acts.
+
+## Banking financial claims scheme
+
+The [Banking checks](../reports/banking_financial_claims_checks.json) cover
+1,768 finite cases. The [model and source notes](BANKING_FINANCIAL_CLAIMS.md)
+explain the per-holder cap and the section 16AIC exception to section 16AI.
+The encoded transfer case gives no substituted APRA right and no remaining
+scheme entitlement. Lean proves this override for arbitrary supplied amounts.
+These checks do not establish that all banking provisions are conflict-free.

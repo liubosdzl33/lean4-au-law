@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-20",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "banking-regulations-2026",
+      "title": "Banking Regulations 2026",
+      "series_id": "F2026L01684",
+      "version_id": "F2026L01684",
+      "version_date": "2026-12-04",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub",
+      "sha256": "b73928bc30c1c9ac0e15dadaa98f6f1b9a6688edd50ccd9cbdddb6dde2917784"
+    }
+  ],
+  "purpose": "Pin the as-made Banking Regulations 2026 for selected financial claims scheme rules."
+}

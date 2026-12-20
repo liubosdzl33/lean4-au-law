@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
-  "supplementary_sha256": "1b884c55dc8f534c25dec96734643af88bfb8a425e49b2878d199b1fdb9ac4e5",
+  "index_sha256": "68b016f472257c8202dd991c7da8339d2f0bd72be94c1cfbdf2cfea2c04a91df",
+  "supplementary_sha256": "a9af31f8e041d9dd83d2197cd705460256b07363714d2936761afc496bf4522f",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -35,16 +35,16 @@
       "status": "discovery_only"
     }
   ],
-  "indexed_versions": 71,
-  "supplementary_models": 144,
+  "indexed_versions": 72,
+  "supplementary_models": 145,
   "jurisdictions": [
     {
       "name": "Commonwealth",
-      "indexed_versions": 52,
+      "indexed_versions": 53,
       "stages": {
         "historical": 1,
         "no model": 1,
-        "selected model": 21,
+        "selected model": 22,
         "source-linked": 25,
         "structure only": 3,
         "version-bridged": 1
@@ -225,6 +225,17 @@
       "official_url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceBankingAct1959.lean",
+      "supplementary_models": 1
+    },
+    {
+      "key": "banking-regulations-2026",
+      "version": "F2026L01684",
+      "title": "Banking Regulations 2026",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub",
+      "manifest": "data/campaign_manifests/banking-regulations-2026-F2026L01684.json",
+      "model_path": "LeanAuLaw/Commonwealth/BankingFinancialClaims.lean",
       "supplementary_models": 0
     },
     {
@@ -891,8 +902,8 @@
   "federal_metadata": {
     "snapshot_date": "2026-12-17",
     "inventory_records": 51724,
-    "indexed_versions": 52,
-    "exact_register_id_matches": 40,
+    "indexed_versions": 53,
+    "exact_register_id_matches": 41,
     "versions": [
       {
         "key": "a-new-tax-system-family-assistance-administration-act-1999",
@@ -948,6 +959,11 @@
         "key": "banking-act-1959",
         "version": "C2026C00104",
         "title_id": "C1959A00006"
+      },
+      {
+        "key": "banking-regulations-2026",
+        "version": "F2026L01684",
+        "title_id": "F2026L01684"
       },
       {
         "key": "bankruptcy-act-1966",

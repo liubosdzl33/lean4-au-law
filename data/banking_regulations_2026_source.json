@@ -1,0 +1,39 @@
+{
+  "source_key": "banking-regulations-2026",
+  "version_id": "F2026L01684",
+  "source_sha256": "b73928bc30c1c9ac0e15dadaa98f6f1b9a6688edd50ccd9cbdddb6dde2917784",
+  "source_url": "https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/BankingFinancialClaims.lean",
+  "sections": {
+    "7": {
+      "locator": "Part 2 — Financial claims scheme / section 7 Protected accounts",
+      "provision_key": "v3:f7bb3e69e5d0ebe8377c39963e8d13b8e9177a3fabf81c6cbfbe3e768efaa5cf",
+      "text_sha256": "1e8e752f27a128a5c9d6a15f79dcb0fa49c7f4071a02692165f7f4c5f04e0da0"
+    },
+    "8": {
+      "locator": "Part 2 — Financial claims scheme / section 8 Accounts that are not protected accounts",
+      "provision_key": "v3:59266f440de126ecd089a067f53cf1df658457afe87688cb4477c3a7a8ba7b85",
+      "text_sha256": "c5958ae5c3bc1bb8b2a72fd4974e0081d53f53a6325f3101437e586bb814bda7"
+    },
+    "10": {
+      "locator": "Part 2 — Financial claims scheme / section 10 Clearance period",
+      "provision_key": "v3:53497562c202ef6c550f2c73308e09f57badb538a2ab1feb761c2ec0fd30de98",
+      "text_sha256": "f01bfb057eb1f6b0ab8b22a1ed8be278601813651c004b98f810f71fab117afa"
+    },
+    "11": {
+      "locator": "Part 2 — Financial claims scheme / section 11 Financial claims scheme—limit on payments",
+      "provision_key": "v3:0c8a0bced4df9fe25fe4ba7bc8342ae6fb26d8b8e2b71da446104166f3997ba1",
+      "text_sha256": "d1e9ae3f6cd35d7319df011f6a82e20a5287b934d474f332382f222e5964c100"
+    },
+    "12": {
+      "locator": "Part 2 — Financial claims scheme / section 12 Payment of entitlements to certain kinds of accounts by APRA",
+      "provision_key": "v3:72d990043c002e6d2c7337236210aae575de43aae993faabc9310ff3df62454f",
+      "text_sha256": "2b8e728fe918aa42ea6f59d8f72c29d150a222b6b5487709a2e5de3afe96af29"
+    },
+    "13": {
+      "locator": "Part 2 — Financial claims scheme / section 13 Recovery of overpayments",
+      "provision_key": "v3:67ea8a43f9cd9e2874ecf40617942e32b4746e78dd8dd95ea2134c2370b8affe",
+      "text_sha256": "e1d23b224efd388860a2cd2294111cbaa389220d668b18b6ca85b32a6f7c7ca0"
+    }
+  }
+}

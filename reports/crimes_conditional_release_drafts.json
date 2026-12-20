@@ -1,0 +1,315 @@
+{
+  "config": {
+    "source_key": "crimes-act-1914",
+    "version_id": "C2026C00528",
+    "source_sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+    "model": "qwen3:8b",
+    "jobs": {
+      "19B(1)": {
+        "section": "19B",
+        "focus": "1",
+        "task": "Determine whether the court may use section 19B(1) on the supplied findings. This is eligibility for the discretionary order, not a duty to make it.",
+        "inputs": [
+          "federal_charge",
+          "charge_proved",
+          "qualifying_opinion"
+        ]
+      },
+      "20(1B)": {
+        "section": "20",
+        "focus": "1B",
+        "task": "Determine whether the specified conditions comply with section 20(1B) when the child sex offence rule applies. All four supplied conditions must be assessed.",
+        "inputs": [
+          "supervision",
+          "reasonable_directions",
+          "travel_permission",
+          "directed_programs"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "19B(1)": {
+      "binding": {
+        "section": "19B",
+        "focus": "1",
+        "start": 60,
+        "end": 2398,
+        "text_sha256": "bb52890b844bdffffac73f0dd24eaa8a178b824a91cbe24c2e106a2a1561ba1f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2713.19,
+            "prompt_sha256": "021e5f679570815a130eb64795b8096ae9d73d5331b04984991a14e9d30eb40d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 888,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 128269027,
+            "input_vocabulary": [
+              "federal_charge",
+              "charge_proved",
+              "qualifying_opinion"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "court_may_use_section_19b1",
+            "meaning": "true means the court is satisfied that the charge is proved and that it is inexpedient to inflict any punishment, or to inflict any punishment other than a nominal punishment, or that it is expedient to release the offender on probation",
+            "inputs": [
+              "charge_proved",
+              "qualifying_opinion"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "charge_proved",
+                  "value": true
+                },
+                {
+                  "input": "qualifying_opinion",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "the court's satisfaction is not explicitly modeled",
+              "the nature of the offence and the circumstances are not modeled",
+              "the court's discretion is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2394.02,
+            "prompt_sha256": "ab3bdcbf68ed180b21c8deff40bb23f135c2cd4867823299c51c5a3b4689c01e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 919,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 127622116,
+            "input_vocabulary": [
+              "federal_charge",
+              "charge_proved",
+              "qualifying_opinion"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "court_may_use_section_19b1",
+        "meaning": "true means the court may use section 19B(1) on the supplied findings",
+        "inputs": [
+          "federal_charge",
+          "charge_proved",
+          "qualifying_opinion"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "federal_charge",
+              "value": true
+            },
+            {
+              "input": "charge_proved",
+              "value": true
+            },
+            {
+              "input": "qualifying_opinion",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the court's discretion is not modeled",
+          "the nature of the offence and its triviality are not modeled",
+          "the extenuating circumstances are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "federal_charge"
+          },
+          {
+            "var": "charge_proved"
+          },
+          {
+            "var": "qualifying_opinion"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 254,
+        "sha256": "ab8f1ef4cf51d810161b5b358766511b60076713bf74ffe66258d2d80d2784b8",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_court_may_use_section_19b1 (arg_federal_charge arg_charge_proved arg_qualifying_opinion : Bool) : Bool :=\n  (arg_federal_charge && arg_charge_proved && arg_qualifying_opinion)\ntheorem candidate_court_may_use_section_19b1_has_true_case : candidate_court_may_use_section_19b1 true true true = true := by decide\ntheorem candidate_court_may_use_section_19b1_has_false_case : candidate_court_may_use_section_19b1 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "20(1B)": {
+      "binding": {
+        "section": "20",
+        "focus": "1B",
+        "start": 3318,
+        "end": 3941,
+        "text_sha256": "79a2282379845a5c6165e900e2163f55007a65fc224864d442f21503155c28b1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3993.97,
+            "prompt_sha256": "4536cf12763703874566e7ad5e0190f7f81ffceb20eed6088c5687ef46e842de",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 460,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 237,
+            "load_duration_ns": 130043800,
+            "input_vocabulary": [
+              "supervision",
+              "reasonable_directions",
+              "travel_permission",
+              "directed_programs"
+            ]
+          },
+          "error": "name must be a short lowercase identifier",
+          "candidate": {
+            "name": "complies_with_20_1B",
+            "meaning": "true means the conditions specified in section 20(1B) are met when the child sex offence rule applies",
+            "inputs": [
+              "supervision",
+              "reasonable_directions",
+              "travel_permission",
+              "directed_programs"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "supervision",
+                  "value": true
+                },
+                {
+                  "input": "reasonable_directions",
+                  "value": true
+                },
+                {
+                  "input": "travel_permission",
+                  "value": true
+                },
+                {
+                  "input": "directed_programs",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the conditions must be specified by the court under paragraph (1)(b) as mentioned in subparagraph (1)(a)(iv)",
+              "the conditions must be directly related to the child sex offence rule",
+              "the interpretation of 'reasonable directions' and 'treatment or rehabilitation programs' may vary based on legal judgment"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3272.23,
+            "prompt_sha256": "9ff97b2df0e538bc87a450e65dc3499584538c10c25d086ba42f753eb7265b27",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 495,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 130134291,
+            "input_vocabulary": [
+              "supervision",
+              "reasonable_directions",
+              "travel_permission",
+              "directed_programs"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "complies_with_20_1b",
+        "meaning": "true means all four conditions are met under section 20(1B) when the child sex offence rule applies",
+        "inputs": [
+          "supervision",
+          "reasonable_directions",
+          "travel_permission",
+          "directed_programs"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supervision",
+              "value": true
+            },
+            {
+              "input": "reasonable_directions",
+              "value": true
+            },
+            {
+              "input": "travel_permission",
+              "value": true
+            },
+            {
+              "input": "directed_programs",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the text does not specify what constitutes 'reasonable directions' or 'written permission'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "supervision"
+          },
+          {
+            "var": "reasonable_directions"
+          },
+          {
+            "var": "travel_permission"
+          },
+          {
+            "var": "directed_programs"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 420,
+        "sha256": "2c1160547856f9e01e66b46012d3c2b8787ed0ee065ab520cc855c75da377c6d",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_complies_with_20_1b (arg_supervision arg_reasonable_directions arg_travel_permission arg_directed_programs : Bool) : Bool :=\n  (arg_supervision && arg_reasonable_directions && arg_travel_permission && arg_directed_programs)\ntheorem candidate_complies_with_20_1b_has_true_case : candidate_complies_with_20_1b true true true true = true := by decide\ntheorem candidate_complies_with_20_1b_has_false_case : candidate_complies_with_20_1b false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

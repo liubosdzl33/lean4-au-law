@@ -120,3 +120,16 @@ python3 -m tools.summarize_completion_estimate \
   --current reports/segment_campaign_snapshot_20261220_1200_aedt.json \
   --output reports/completion_estimate_20261220_1200_aedt.json --check
 ```
+
+## 20 December 2:50 pm observation
+
+The [live snapshot](../reports/segment_campaign_snapshot_20261220_1450_aedt.json)
+and [estimate](../reports/completion_estimate_20261220_1450_aedt.json) cover
+54 pinned Commonwealth sources with 46,438 expected segments. They record
+41,921 unreviewed drafts, 4,121 failed segments and 396 pending segments.
+The compatible 12 pm cohort averaged about 284 first-pass attempts per hour
+over 2.84 hours. At that rate the remaining first pass would finish around
+4:13 pm AEDT. Added sources contribute to the remaining count but not the
+measured rate. This projection excludes retries, legal review, formalisation
+and laws outside the campaign. A completion date for all Australian law remains
+unmeasured.

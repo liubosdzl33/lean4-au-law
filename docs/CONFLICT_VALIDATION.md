@@ -392,3 +392,11 @@ and shows that an arguable complaint need not establish employment
 unlawfulness under the Disability Discrimination Act model. These are
 consistency checks on supplied findings. They do not resolve factual disputes
 or establish that all provisions of either Act are consistent.
+
+## Federal discharge and conditional release
+
+The [Crimes Act release model](CRIMES_CONDITIONAL_RELEASE.md) checks 1,072
+selected assignments and boundaries. Its proofs distinguish a proved charge
+without conviction from release after conviction. They also preserve the
+minimum non-parole exclusion and the exceptional-circumstances timing rule.
+The checks rely on supplied judicial findings and classifications.

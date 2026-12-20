@@ -1,0 +1,29 @@
+{
+  "source_key": "crimes-act-1914",
+  "version_id": "C2026C00528",
+  "source_sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+  "source_url": "https://www.legislation.gov.au/C1914A00012/2026-12-06/2026-12-06/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/CrimesConditionalRelease.lean",
+  "act": {
+    "key": "crimes-act-1914",
+    "title": "Crimes Act 1914",
+    "series_id": "C1914A00012",
+    "version_id": "C2026C00528",
+    "version_date": "2026-12-06",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C1914A00012/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633"
+  },
+  "sections": {
+    "19B": {
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 5 — Conditional release on parole or licence / Subdivision D — Discharge without conviction, conditional release and sentencing alternatives / section 19B Discharge of offenders without proceeding to conviction",
+      "provision_key": "v3:424ad0c7ea69a73a0c389cf5f2d40132504959770ad43eaad11adbd56d423976",
+      "text_sha256": "6a2b06a639d2520619f28c4d2f8340c0bc36b1fb5af7f818fec0d1bc47421348"
+    },
+    "20": {
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 5 — Conditional release on parole or licence / Subdivision D — Discharge without conviction, conditional release and sentencing alternatives / section 20 Conditional release of offenders after conviction",
+      "provision_key": "v3:4ccdcce2a746a477c3d9f938c098422ad768c229b351d4ce3a88bd10609d223b",
+      "text_sha256": "a3c54f56ed98543e9c4e78acb1083e26765f9ea660a0323a413c05a074679ca5"
+    }
+  }
+}

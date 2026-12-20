@@ -73,6 +73,10 @@ jobs:
         run: python3 -m tools.check_consumer_post_ban_conference --check --verify-source --verify-lean
       - name: Check Social Security transition source and proofs
         run: python3 -m tools.check_social_security_transition_correspondence --check --verify-source --verify-lean
+      - name: Check administrative review scope source and proofs
+        run: python3 -m tools.check_administrative_review_scope --check --verify-source --verify-lean
+      - name: Check administrative review schedule index
+        run: python3 -m tools.index_administrative_review_schedules --check
       - name: Check saved Social Security review packets
         run: |
           python3 -m tools.export_schedule_review_packets \

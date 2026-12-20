@@ -10,6 +10,25 @@ records headings and local citation candidates.
 
 ## Review routes
 
+The [scope and jurisdiction model](../LeanAuLaw/Commonwealth/AdministrativeReviewScope.lean)
+adds sections 3, 3A, 9A, 9B, 13, 19, 19A and 19B and the three schedules.
+It models selected Schedule 1 and 2 exceptions and the Schedule 3 classes.
+The source-bound checks cover 3,082 finite assignments. Other schedule
+entries and legal classifications require separate findings. Section 19
+disapplication, sections 9A and 9B jurisdiction bars, and section 13 reasons
+are separate checks. Regulations can change Schedule 3.
+
+The [paragraph index](../reports/administrative_review_schedule_index.json)
+records source offsets and hashes for all extracted top-level entries.
+Schedule 1 includes eight selected predicates and 60 unmodelled entries.
+Schedule 2 includes three selected predicates and 27 unmodelled entries.
+Schedule 3 has 17 named classes requiring supplied classifications.
+
+```sh
+python3 -m tools.check_administrative_review_scope --check --verify-source --verify-lean
+python3 -m tools.index_administrative_review_schedules --check
+```
+
 Sections 5 and 6 distinguish review of a decision from review of conduct
 for making a decision. The no-evidence ground requires either the statutory
 matter and lack of material for reasonable satisfaction, or reliance on a

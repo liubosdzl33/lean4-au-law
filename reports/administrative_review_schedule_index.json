@@ -1,0 +1,831 @@
+{
+  "source_key": "administrative-decisions-judicial-review-act-1977",
+  "version_id": "C2026C00448",
+  "source_sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328",
+  "schedules": {
+    "1": {
+      "candidate_sha256": "ea340a618d817e2ada3640ebedfda6f59e914ec8a2ec5a50a0b8da4b688e7bc2",
+      "text_sha256": "c22139759eecf3d596d4b44cbd04bf78c557b76c5900ef0a9b504ba68d1932ae",
+      "paragraphs": [
+        {
+          "paragraph": "a",
+          "start": 93,
+          "end": 413,
+          "sha256": "9e1adc0ec3a5b87c29091ccc433f993c72d36221f890177e6a963fae16dbd3e7",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "b",
+          "start": 413,
+          "end": 716,
+          "sha256": "aec85ae7ec15efc7c182090dffed378730fa97ac332f9632fd0eb2722a53a95c",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "c",
+          "start": 716,
+          "end": 811,
+          "sha256": "dd9997bef555eae6ad93d65dda391a274caa0ce5f5d927e0221a0fdece329ca2",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "d",
+          "start": 811,
+          "end": 1163,
+          "sha256": "947774452b39f2ccf09637080082be48ec48d125785954fcb9a2b89bd1aab338",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "daa",
+          "start": 1163,
+          "end": 1323,
+          "sha256": "13e8e3789d73233737f394d07099bbb2cd180e11f057cc257cebc6d5bab9e5a7",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "daaa",
+          "start": 1323,
+          "end": 1505,
+          "sha256": "19ec5c7dafa5790dab0752eacb12d48059f696a38bab578561db315ba471bcd6",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "daaaa",
+          "start": 1505,
+          "end": 1574,
+          "sha256": "f26a9779eaabeba43d413553297f07ad5e09c297adf8d942de7a940eb90d7205",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "dab",
+          "start": 1574,
+          "end": 1702,
+          "sha256": "2a59ac3773bd391c39553fabb0b4ae4f90949e47a66df32b3a0f9f70680eec57",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "daba",
+          "start": 1702,
+          "end": 1864,
+          "sha256": "2c300e2105f3f70b6490289038bd09e647d830ee559020e5f09b9ea956f8a4da",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "dac",
+          "start": 1864,
+          "end": 1922,
+          "sha256": "f5d884b8f5eb63daaca4b702939d6575e4a4db0bd876bce6d63825cd1a34969c",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "dad",
+          "start": 1922,
+          "end": 2001,
+          "sha256": "b9703b114a722c7937dbc1749d63bdda86d697dd98460ac82908a3f48f7c3543",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "dada",
+          "start": 2001,
+          "end": 2088,
+          "sha256": "82992b8ff652bb7689366c935238fc3138155964ebb710f9d218b5ffafa1008c",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "dae",
+          "start": 2088,
+          "end": 2172,
+          "sha256": "927b70449de80430061e7bb97e9942bd5d7af0fe997d6971fc5730c397143e17",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "da",
+          "start": 2172,
+          "end": 2273,
+          "sha256": "b92924d9043e05e737e86f144889df1e64067f7fc16f488aa7358cf4ea60cccf",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "db",
+          "start": 2273,
+          "end": 2377,
+          "sha256": "3db7095176668fac82a6fbb7b11399d6385421c494ad7be5c184db06458ff641",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "dc",
+          "start": 2377,
+          "end": 2456,
+          "sha256": "588be3c3ae79e490c5ebdd8cacda14e4651c8b755917df19db5b650a67c85215",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "dd",
+          "start": 2456,
+          "end": 2563,
+          "sha256": "97409ed5c323125de8bdea76d71a4f21e4d9f452514c987a5f7ecf77cde44950",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "e",
+          "start": 2563,
+          "end": 3709,
+          "sha256": "603ef0c5ab42cd7b5b4241c34657916c42ffe5dd32dbab266d60c70b3ec99072",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "f",
+          "start": 3709,
+          "end": 3774,
+          "sha256": "33acecc2ac3136210bdd68cd533fb2e651227e8bb8654e0218c813ea47b25aa7",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "ga",
+          "start": 3774,
+          "end": 3926,
+          "sha256": "4dc42f1132606ec9dd8190afb89bbe25e5de2db17eac72408684a943bc9c3f1e",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "gaa",
+          "start": 3926,
+          "end": 4209,
+          "sha256": "e6d65a2cc4030bcf4bff0daf9216b433de22f9a559ceb078f36959d5c585127c",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "gaaa",
+          "start": 4209,
+          "end": 4432,
+          "sha256": "7d8933d56163e43c940bcaa920c2c94d5cbce40b9eb444f48dce0ca3148fc308",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "gab",
+          "start": 4432,
+          "end": 4563,
+          "sha256": "a61d35f98582d0a004413bf4a6c284782023fef37e78fb758d08aaeb901e9779",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "gac",
+          "start": 4563,
+          "end": 4751,
+          "sha256": "5aa22edb87c93bfc2865b549b6cbb5a65b2eb2dbb5301140de7c227427dba398",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "gad",
+          "start": 4751,
+          "end": 4931,
+          "sha256": "e5c930527107678086789be40c88b8273e6e8d34dafafbb7ece353b137a412d3",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "gae",
+          "start": 4931,
+          "end": 5057,
+          "sha256": "176f1ef3ecf04334832217fa878bedcbb65aae1699ab4bbc96ab11837931f0f6",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "gb",
+          "start": 5057,
+          "end": 5357,
+          "sha256": "31b4f1268a4bb603bfdab358e16f3d5212fc4b1945330e56ec6636c056a9afaa",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "h",
+          "start": 5357,
+          "end": 5427,
+          "sha256": "627d76b9b3638b5e70efef16586bf6f40fd4b5bc9a0018cc54e8d39c9d613b50",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "ha",
+          "start": 5427,
+          "end": 5518,
+          "sha256": "8b9fb1897ff5f8fb1f75f0134e7337d98cfd7a844b227a00f269e3c4ee5bb9e6",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "hb",
+          "start": 5518,
+          "end": 5591,
+          "sha256": "7650fa0da2a11b8c8c734b25ece3df26ed6684ae8f7e24ac0f67b16f6503cad6",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "hba",
+          "start": 5591,
+          "end": 5778,
+          "sha256": "554b04a93e551512ea86558041e8b39ba74006526900445c2bd2bc892efd0fe3",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "hc",
+          "start": 5778,
+          "end": 6055,
+          "sha256": "f6601262f1c95db1dc4da78a01a4ae7f1d4fb9948cf1f79a4e359543fef4d66f",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "hd",
+          "start": 6055,
+          "end": 6236,
+          "sha256": "af3ea4b65f4363bf0b06beb22b578fd4fc77f9a78c847363236b71fe513ba12d",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "he",
+          "start": 6236,
+          "end": 6325,
+          "sha256": "e0b24df4cf97b55a5d457d9a2cf8278216653df66ccbecb50490e165e79b1e58",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "hf",
+          "start": 6325,
+          "end": 6490,
+          "sha256": "308d2b63c29682b0dab2aa17be8c901b799a84fba6fcebee09b9745a00845e26",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "j",
+          "start": 6490,
+          "end": 6846,
+          "sha256": "693d33a44b05c19b01850e3d25d20875d8d13cf22a1a3ce253fc0acc6235fcb9",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "l",
+          "start": 6846,
+          "end": 6918,
+          "sha256": "b6f093c5671163da8da815e5401bf27f9bf6ded0f3fdb02d0112b50af9f7ac49",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "o",
+          "start": 6918,
+          "end": 7038,
+          "sha256": "f56ba02dae215d7ab5f317f4288a0ae6e8a1a68ba6ac69754245d650f8969e7b",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "p",
+          "start": 7038,
+          "end": 7216,
+          "sha256": "e53529b23768e89b7b5695e196e286328262da19c872f49a48a756c17dacde3a",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "pa",
+          "start": 7216,
+          "end": 7295,
+          "sha256": "c60048355251aea4feddab1c06f1de91d738059c70b436d8734ba70eb773c8ee",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "q",
+          "start": 7295,
+          "end": 7386,
+          "sha256": "c2fdc7df0ad793306796495b28eab017c2881a4926cbcff6356b1342b570ac2f",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "qa",
+          "start": 7386,
+          "end": 7502,
+          "sha256": "48bff83b542847776103ddc00ee808b2615ec8796edc1db4f360c8556436b5bf",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "r",
+          "start": 7502,
+          "end": 7549,
+          "sha256": "cf1f79c30426e715812142a09df6aeb72fa57c8de39b8e4e595f2e14cece7e0d",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "s",
+          "start": 7549,
+          "end": 7663,
+          "sha256": "803abe922ae06f35f5c65b6a30b8f90d3386a6b11cd3b05e35e2f5e428851c83",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "t",
+          "start": 7663,
+          "end": 7773,
+          "sha256": "6eeeece3e5665067abe82b207f4581eb7cec8ff277aae2402ee19d9b35ac901e",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "u",
+          "start": 7773,
+          "end": 7903,
+          "sha256": "21707e94b91c800ce62966290c04a55778bad81ec872cc348a9b7a55e10163f7",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "v",
+          "start": 7903,
+          "end": 7983,
+          "sha256": "d4166064b7eab284cb52381cff1f621978ad7526c378e161551828af94041777",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "va",
+          "start": 7983,
+          "end": 8080,
+          "sha256": "da672b6d55542f5c88925e7f297f7d7913529ecfd54b11ff874c6260beaa559c",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "w",
+          "start": 8080,
+          "end": 8134,
+          "sha256": "71ef4fa6adcf4410abbd05cf0b397ea32ebd2ea00539b2d8bc73fbb807eeeb1f",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "wa",
+          "start": 8134,
+          "end": 8234,
+          "sha256": "f2a9870424b4fd4ccd04f8f9b3307b6041d0a8d04036f1379703d1f137c19184",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "x",
+          "start": 8234,
+          "end": 8317,
+          "sha256": "72d7d32601537889789f0cc9d51d6c2d5e8d135123e9bdb7cdcea934e41b010e",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "xa",
+          "start": 8317,
+          "end": 8592,
+          "sha256": "a981ae2a3f89cd20e38972cfae952d3b295b412272a6d79968e55ece85ba2a8d",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "xb",
+          "start": 8592,
+          "end": 8904,
+          "sha256": "867d8b8e056504782e287d7b627ac8f415311c99fd1d1a563b7960aa19873445",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "xc",
+          "start": 8904,
+          "end": 8999,
+          "sha256": "b0eee560448cf48dc1d5fe63ab04cf56ee5da4d82f571baa65c62ff44a60299d",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "y",
+          "start": 8999,
+          "end": 9383,
+          "sha256": "1f4da97b0e42e8c6891accd896f83e2055408dccec092ea696a07c9b53a1f3ea",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "ya",
+          "start": 9383,
+          "end": 9508,
+          "sha256": "70fc9dcdf1d7a6b44b98d3bd372b71b5ae8f089cb415ee7d70f4f5c1dcada346",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "yb",
+          "start": 9508,
+          "end": 9617,
+          "sha256": "fff8ffe9aa9801b0ea8de154cba9aca46cfc14a4dacb9f43950bcb4035a9b429",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "yc",
+          "start": 9617,
+          "end": 9850,
+          "sha256": "2842ec46e4f8819a5fe3c9ac4b371869cf7a39b22621d99ad1feb206493aef22",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "za",
+          "start": 9850,
+          "end": 9964,
+          "sha256": "53b5a27fc4da546d85c50866c1de99a101f9645ef86541d027e5d849dec44c51",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zb",
+          "start": 9964,
+          "end": 10067,
+          "sha256": "65e690c5d1563907b314d95f6bdbec7e179bc8f41113638bed1e6789556f0e5a",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "ze",
+          "start": 10067,
+          "end": 10395,
+          "sha256": "5677c80204e4f4d039ff18047a3255e1c8b609963857f6ec9f789c43e7eb0218",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zf",
+          "start": 10395,
+          "end": 11360,
+          "sha256": "8c6d972ab7cd5aaa252d6c2094728eed4ba1e82381b1296f084f6ebecdafba82",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zfa",
+          "start": 11360,
+          "end": 11506,
+          "sha256": "162fc75e8f2e375782ed90e8ef0bb5385fa94f4c9a98c59a729eac498a037abb",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zg",
+          "start": 11506,
+          "end": 11603,
+          "sha256": "bea5fefc792a107e855ddae750f4c2c92d31e6995f6b1b21bfbfdc3c9789abd6",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zh",
+          "start": 11603,
+          "end": 11704,
+          "sha256": "617aa4238030ee54ae408ed23218b532284a94af1390917a5bdc490e531b1d31",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zi",
+          "start": 11704,
+          "end": 12031,
+          "sha256": "84c44b7c48fa4cb2dfc3ac55d60ad6bc66d99c83abc0e6a66df28d42419b502e",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zj",
+          "start": 12031,
+          "end": 12312,
+          "sha256": "f71bcd18f4222b2c9087d3a349275ea680dc13131c2b1bb7fb54b9e49412a2ae",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zk",
+          "start": 12312,
+          "end": 12396,
+          "sha256": "2566a076de3de4cf481f89eeb09a3b89d74166eac6b9f7888402f65d008c6653",
+          "status": "unmodelled"
+        }
+      ]
+    },
+    "2": {
+      "candidate_sha256": "ca086baa104f8c89d2de917e921f805c936db5f8874376959fde51a6b953edd9",
+      "text_sha256": "093f6404ff250fc981192f574c70123739520d756ed4d190d8ea1f79888288c7",
+      "paragraphs": [
+        {
+          "paragraph": "a",
+          "start": 96,
+          "end": 247,
+          "sha256": "bdd2e58a56f0dcc552a00be8d77888c1144a6c7b3125c883ca5d7be4cda2fb61",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "b",
+          "start": 247,
+          "end": 450,
+          "sha256": "2dcb0dc2490159513ccdd55588ddf08b6ca1cb2c0aa07e94455071d5910de396",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "c",
+          "start": 450,
+          "end": 654,
+          "sha256": "400166ff85181c98d1826741c36c7bc2dbfdc04c852a608ff89263e37dd89c1a",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "d",
+          "start": 654,
+          "end": 1694,
+          "sha256": "4e6f6857cca7fff74f70e116a60e60e906e66fcb41a215decac608cc7446e798",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "da",
+          "start": 1694,
+          "end": 1921,
+          "sha256": "adec91f6fb9a052e27ba2c94140d8c67bb9b7236f0076021c3fa35ad29323c45",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "db",
+          "start": 1921,
+          "end": 2194,
+          "sha256": "3bf9db145a5858ebdb93e7eaf1a5ee1eadb5359f04b64016247323b5f341721a",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "dc",
+          "start": 2194,
+          "end": 2306,
+          "sha256": "b856e39b67184b684a23faeef0fe25c8a3cd608946c99258d47a729982654b99",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "e",
+          "start": 2306,
+          "end": 3317,
+          "sha256": "df3a0f1b58c72b3fe58a29adadc9d1d9946345ec3b98465e2fb044506f0fb109",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "ea",
+          "start": 3317,
+          "end": 3542,
+          "sha256": "fa2de774a1bcbc3daa1d2999a6654e17acb43ed75c976ef32bc4be24146ea957",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "f",
+          "start": 3542,
+          "end": 4339,
+          "sha256": "5ce98b1cfbd83607c0bd9fb36c051af01e550206274a7c9fa6ac3faa9c599f85",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "g",
+          "start": 4339,
+          "end": 4544,
+          "sha256": "e5e72496a7ced457258b451162625d0308c1e319c3f769890cd2ca62f1ec57bf",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "h",
+          "start": 4544,
+          "end": 4643,
+          "sha256": "791ec75af00a25079dac4fb098db0e16adb0be6fc7f986ea1a6b44ae4656372c",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "i",
+          "start": 4643,
+          "end": 4732,
+          "sha256": "a71f7600637677cd6db3990df264cc70085731e30a92ff26077aee6f83c718db",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "j",
+          "start": 4732,
+          "end": 4900,
+          "sha256": "c5cb9e306bb66c7d41f560dfedcbd1524100fdb4b6d90042f43418779a464c7a",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "k",
+          "start": 4900,
+          "end": 5104,
+          "sha256": "26c6375ed6ee1dd589ecef71fbc3b91ec85d4067f8b23f1d96fc6ce0d936c949",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "l",
+          "start": 5104,
+          "end": 5257,
+          "sha256": "03fefd78470c1a1be0cfa54da6318f38c92ef56e58de788265723be1dfefce16",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "m",
+          "start": 5257,
+          "end": 5414,
+          "sha256": "9bcbf2ecd5fe5990e60e36e74f10caf2474312d8239221d495fb6f26d237c53d",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "o",
+          "start": 5414,
+          "end": 5594,
+          "sha256": "1fd563d14894b70b875039b3450e979959ffa7101e520f2a93b2f3349b983405",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "p",
+          "start": 5594,
+          "end": 6014,
+          "sha256": "0051ceeac5b32fa85473999ac4231a4bb3e9b52e3bf15ef33f85d1d22e7e9d8f",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "q",
+          "start": 6014,
+          "end": 6415,
+          "sha256": "2ce5872fdb0fe368368180b4ded818cf3fefc821178d39fa743801b481905f22",
+          "status": "selected_predicate"
+        },
+        {
+          "paragraph": "r",
+          "start": 6415,
+          "end": 6623,
+          "sha256": "787d49de221a9c51e4374ef95cfb9107379a3ed0c5ed2523146721954693b552",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "t",
+          "start": 6623,
+          "end": 7085,
+          "sha256": "f81e85d46bf0fa1e97b0c89e9048b68682d6f4c2b606a5d5696611cae20cf288",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "u",
+          "start": 7085,
+          "end": 7273,
+          "sha256": "8bd0c1f25ffbc1a1b8230ba1d1c6ba3d54b2953c3b97429c3ec9fbcddb714fea",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "w",
+          "start": 7273,
+          "end": 7392,
+          "sha256": "7a6d609c31e2ef007b1acc2dfac58efcefd0e18f137478ed600e4e246426891c",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "y",
+          "start": 7392,
+          "end": 7568,
+          "sha256": "d6a7550b363c58df7df45492bc024e7c7aaf7a08c94584ff177918ae24af0ed6",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "z",
+          "start": 7568,
+          "end": 7655,
+          "sha256": "ef4236f75a85266b9e96af1c630f8c680ed034ae0abeae3c341058d72f141b51",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zb",
+          "start": 7655,
+          "end": 7822,
+          "sha256": "e115ae040fa0810200b996585842b7e41a0714fabe21edeab8102a0b94a29d79",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zc",
+          "start": 7822,
+          "end": 8011,
+          "sha256": "ac3d8ab508c44fd6af52e50c0fee17065bd0ebc03e02d3b008056ce5ba5788e0",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "zd",
+          "start": 8011,
+          "end": 8113,
+          "sha256": "a4e75d6009f6899ff2e34f9f870d4022ec99c2d0ec834d6eb1d6df117dbc344d",
+          "status": "unmodelled"
+        },
+        {
+          "paragraph": "ze",
+          "start": 8113,
+          "end": 8209,
+          "sha256": "3346b7a955f23f2d983a2ea212cd0e8a725add32ba51b22023870ffc43e22d81",
+          "status": "unmodelled"
+        }
+      ]
+    },
+    "3": {
+      "candidate_sha256": "f1ca3623bc624d66baa4101fb879df1b7baa6514500c816fa24f3e936c52567c",
+      "text_sha256": "3dd4b4bdd46563c95d1e5eace9cc905922288434ac4f4c66a6b681abf48e17ae",
+      "paragraphs": [
+        {
+          "paragraph": "a",
+          "start": 603,
+          "end": 848,
+          "sha256": "94f2eed5ce07106a1fe9779119da121e8c7ab38215701b9696b1458653495b3e",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "d",
+          "start": 848,
+          "end": 1043,
+          "sha256": "df5307ea8f88ee6a4143cee9b999c7c1184dbb1f50e34be0013ef677300ce16d",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "daa",
+          "start": 1043,
+          "end": 1378,
+          "sha256": "ae43fe457686b3934c277743d56fc0bde8214dfc94ad52a815d0fbf830db9d57",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "dab",
+          "start": 1378,
+          "end": 1597,
+          "sha256": "212efe26a3882d5338d121bf079ecf34ad3fe27a910359004e7e70f913b9ae32",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "da",
+          "start": 1597,
+          "end": 1872,
+          "sha256": "f02247ae08bcab2a138a39dc67d74d08b907e6c821dfb067d18427381a8a2b12",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "dba",
+          "start": 1872,
+          "end": 1960,
+          "sha256": "fca4096c499f3e40f8de16d87cf82e1366958edc70e3d1d3607a47917ac96c2a",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "dbb",
+          "start": 1960,
+          "end": 2025,
+          "sha256": "9d5d7c05e4e16b5b6948f21bb2a94499be90784660e28e497356878a26444a61",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "dbc",
+          "start": 2025,
+          "end": 2092,
+          "sha256": "6cf29db851ec21d4155783ec0c92b9c872728ec0d0814a0332477090dfa18da6",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "db",
+          "start": 2092,
+          "end": 2312,
+          "sha256": "256229332a31f752550be2344db2635b4e7cd1762032d7a1b0d5bcb43a30c5f1",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "dc",
+          "start": 2312,
+          "end": 2699,
+          "sha256": "0f46da00b3b487a83e32ea7e0f34faba82580d654a612dd2f3b9d6e65818eb1d",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "e",
+          "start": 2699,
+          "end": 3003,
+          "sha256": "bfe4d227cf4f32d786d58e94763d7fe9ba187d6311f43f996700ef1107e6c1b9",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "fa",
+          "start": 3003,
+          "end": 3187,
+          "sha256": "d9a5923f8fb50fa6680ca752bf25e18516add1f17bb2fd524e44a19038b181f8",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "g",
+          "start": 3187,
+          "end": 3245,
+          "sha256": "c46de51887bd3808e5db03c046dd44c6f1db09f0124ee433490bd294db59e5c0",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "h",
+          "start": 3245,
+          "end": 3305,
+          "sha256": "06c69e213caa670642d4df16e433ef6c1338158ea7ded16a057336b6f3a229e0",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "ha",
+          "start": 3305,
+          "end": 3373,
+          "sha256": "e7de1628a7dbd3820c6a26b1a09b38aead7e562e25e78edabd5ec458da4b1fa6",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "i",
+          "start": 3373,
+          "end": 3431,
+          "sha256": "e06a611b79c55e4e8c0cd6a5d8bdb31e76f0fca14720835c28754b36ecf08a2b",
+          "status": "named_class"
+        },
+        {
+          "paragraph": "j",
+          "start": 3431,
+          "end": 3502,
+          "sha256": "0b3ec2d13a6def914e240766481da0a20aa158e7aab360bbb3299048aaaab17d",
+          "status": "named_class"
+        }
+      ]
+    }
+  },
+  "limits": "Offsets refer to extracted schedule text. Selected predicates cover only the stated paragraph routes. Named classes require supplied legal classification. This index does not establish full semantic coverage."
+}

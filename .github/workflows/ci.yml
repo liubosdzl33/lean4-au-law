@@ -39,6 +39,8 @@ jobs:
         run: python3 -m tools.check_consumer_post_ban_conference --check --verify-lean
       - name: Check Social Security transition correspondence
         run: python3 -m tools.check_social_security_transition_correspondence --check --verify-lean
+      - name: Check administrative review scope
+        run: python3 -m tools.check_administrative_review_scope --check --verify-lean
       - name: Check linked credit defences
         run: python3 -m tools.check_linked_credit_defences --check --verify-lean
       - name: Check Consumer Law service major failure
@@ -93,6 +95,7 @@ jobs:
           python3 -m tools.check_consumer_ban_conference --check
           python3 -m tools.check_consumer_post_ban_conference --check
           python3 -m tools.check_social_security_transition_correspondence --check
+          python3 -m tools.check_administrative_review_scope --check
           python3 -m tools.compare_social_security_transition_draft --check
           python3 -m tools.summarize_completion_estimate --baseline reports/segment_campaign_snapshot_20261220_1115_aedt.json --current reports/segment_campaign_snapshot_20261220_1200_aedt.json --output reports/completion_estimate_20261220_1200_aedt.json --check
           python3 -m tools.check_consumer_multiple_failure_transition --check

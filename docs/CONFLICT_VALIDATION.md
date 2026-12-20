@@ -205,3 +205,12 @@ interactions. The saved model draft for clause 36 omits second-route
 conditions and rate exclusions.
 The [comparison report](../reports/social_security_transition_draft_comparisons.json)
 records assumptions, counts and example assignments for clauses 2A and 36.
+
+## Administrative review scope
+
+The [scope checks](../reports/administrative_review_scope_checks.json) cover
+selected schedule exclusions and the criminal-process jurisdiction bar.
+The model proves that the Schedule 2 reasons exclusion does not itself
+exclude section 5 review, and that an earlier application can avoid the
+section 9A bar while remaining eligible for a discretionary stay.
+These are scoped interactions using supplied classifications.

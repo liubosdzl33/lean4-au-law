@@ -1,0 +1,55 @@
+{
+  "source_key": "administrative-decisions-judicial-review-act-1977",
+  "version_id": "C2026C00448",
+  "source_sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328",
+  "source_url": "https://www.legislation.gov.au/C2004A01697/2026-09-29/2026-09-29/text/original/epub",
+  "sections": {
+    "3": {
+      "key": "v3:14fe5f7dfe8c8388f45eadce17968ca2347e8ed3d462d0767d8e592751521d31",
+      "sha256": "f5f6ddfb8f574dd0e75f3c308e5ec423aa3a3e0967c0b493416d701dfdd4a1d6"
+    },
+    "3A": {
+      "key": "v3:87c7fabae10fe94dd452411ace99c46eafb365691ddd100da68781a9dec34e2c",
+      "sha256": "b2f4955cc925b7d12e77233d4aa50c002f63a51e2563fc6de842f04b4126c6be"
+    },
+    "9A": {
+      "key": "v3:172fe2a5fbf5ca9a997035241345f4bb3bab0bd786be02e0048520dcdca798ae",
+      "sha256": "37581376f032da973a1b117fded6b3f26c676bca3fc48c4e3a32d30fa3356d08"
+    },
+    "9B": {
+      "key": "v3:b360abe8867a50d8b0ce29f977eff27b02cc2ee37f6f875dcea1486dfcee6896",
+      "sha256": "7e624b3ed5c19df76b026e954ccb60b524286c149fb849d6c74cfa1a8ec5fa1f"
+    },
+    "13": {
+      "key": "v3:d50f4230dfab02e08e880c6ed85f30c9effb542e4471d82a16a7e1f3921f5511",
+      "sha256": "b42158ef18a2b79779a6dd6d4f07e7941681b9ea3008fc143314be82a98857ff"
+    },
+    "19": {
+      "key": "v3:9c6912d74b2c18996c7071c43e7458b7c6ea6c46c6f15160591234f09e3966db",
+      "sha256": "8e7554f7cef7edeb4c2d83868d0ec0991fb2ed3d1e4ac6cc9a1c3ac8eee4a31c"
+    },
+    "19A": {
+      "key": "v3:d040c1d2b6cfb34324f7fa9139f9afa2945431d84c25059044b7251ed44eb804",
+      "sha256": "8caea4a2df400fb4786544d4c205d3bd13bfb45775f194884253ca8404a078c7"
+    },
+    "19B": {
+      "key": "v3:9b2ef28b6d185e38c6aad29fa317fd91b6ec1facd6664cc86e03bc73c1b8ae74",
+      "sha256": "455da41dfd2fcdf5a23a68e85c6d47ae5189cba6640a26d35dc3100911f0427e"
+    }
+  },
+  "schedules": {
+    "1": {
+      "candidate_sha256": "ea340a618d817e2ada3640ebedfda6f59e914ec8a2ec5a50a0b8da4b688e7bc2",
+      "text_sha256": "c22139759eecf3d596d4b44cbd04bf78c557b76c5900ef0a9b504ba68d1932ae"
+    },
+    "2": {
+      "candidate_sha256": "ca086baa104f8c89d2de917e921f805c936db5f8874376959fde51a6b953edd9",
+      "text_sha256": "093f6404ff250fc981192f574c70123739520d756ed4d190d8ea1f79888288c7"
+    },
+    "3": {
+      "candidate_sha256": "f1ca3623bc624d66baa4101fb879df1b7baa6514500c816fa24f3e936c52567c",
+      "text_sha256": "3dd4b4bdd46563c95d1e5eace9cc905922288434ac4f4c66a6b681abf48e17ae"
+    }
+  },
+  "limits": "Schedule classes and factual/legal classifications are supplied. Selected Schedule 1 and 2 exceptions are modelled; other entries require separate classification. Schedule 3 reflects the pinned text and may be amended by regulations."
+}

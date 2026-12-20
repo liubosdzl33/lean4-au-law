@@ -1,0 +1,92 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "source_url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/BankingUnclaimedMoneys.lean",
+  "act": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "series_id": "C1959A00006",
+    "version_id": "C2026C00104",
+    "version_date": "2026-03-31",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "sections": {
+    "69": {
+      "locator": "Part IX — Miscellaneous / section 69 Unclaimed moneys",
+      "provision_key": "v3:5fa9a61258c6db0d6ab997db5a10e16dc436a0e93df2abfcaabeed8e496bfcb1",
+      "text_sha256": "1da3563db035089977229d5eb4f74c34e6ff560a37780d9560f505319c7d3c0d"
+    },
+    "69A": {
+      "locator": "Part IX — Miscellaneous / section 69A Disclosure of information relating to unclaimed moneys",
+      "provision_key": "v3:c5307b3e7e97de5ca80d97527bd5619679bc740878d988b5ace8461eab478abe",
+      "text_sha256": "2a62c94ffb2bcd6d1b9acf26369b9f4f0c90b9d386ad95bda07e7bbb83cd24a8"
+    }
+  },
+  "regulations": {
+    "key": "banking-regulations-2026",
+    "title": "Banking Regulations 2026",
+    "series_id": "F2026L01684",
+    "version_id": "F2026L01684",
+    "version_date": "2026-12-04",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub",
+    "sha256": "b73928bc30c1c9ac0e15dadaa98f6f1b9a6688edd50ccd9cbdddb6dde2917784"
+  },
+  "regulation_sections": {
+    "18": {
+      "locator": "Part 4 — Unclaimed moneys / Division 1 — Specified accounts and conditions / section 18 Scope of Division",
+      "provision_key": "v3:5b1090c753c6439b9880b65e57a6ee6e3d1bd1c8aa1c94047f5cfcba0f6833e4",
+      "text_sha256": "0d3e66cda7ea6b2f05e870fbae773cd0e8e4b5d92614900d355cb37587f14b2c"
+    },
+    "19": {
+      "locator": "Part 4 — Unclaimed moneys / Division 1 — Specified accounts and conditions / section 19 Linked accounts",
+      "provision_key": "v3:5c282d3f96f8d99d09d1e50fb1a498ae6b1cf75eaf5f79f0b427e0f08239f0f2",
+      "text_sha256": "3b4af005ac3c014512f99c48ea69b711db5629a8229df3fc886beb3bfe57a335"
+    },
+    "20": {
+      "locator": "Part 4 — Unclaimed moneys / Division 1 — Specified accounts and conditions / section 20 Sub ‑ accounts",
+      "provision_key": "v3:cf03fdc165f7ac696e277b098b37d16324f9dd143a62a458e94313f54c79e529",
+      "text_sha256": "9b2d6e629f38e617cc682699514f996b1ec8ebf021b067e8abcdcb33ddf196e5"
+    },
+    "21": {
+      "locator": "Part 4 — Unclaimed moneys / Division 1 — Specified accounts and conditions / section 21 Frozen accounts",
+      "provision_key": "v3:208ed0e348965ff8a8b0363f8231a12e0c1cc16f4073f31d76e19da992ea3e49",
+      "text_sha256": "dfe0375790bf592cc800d26d6fc2acc8a15dc009520367af7195118cf1d1dc78"
+    },
+    "22": {
+      "locator": "Part 4 — Unclaimed moneys / Division 1 — Specified accounts and conditions / section 22 Security, set ‑ off or escrow accounts",
+      "provision_key": "v3:a9586d8b2020db1cf3f47b892f2fa7ae004177c8b494ce3fb7f67a68c1fafbed",
+      "text_sha256": "13b3a4e6ec617a200981125f97c6da76240563741eec3d1ce715aab3f2b9fc16"
+    },
+    "23": {
+      "locator": "Part 4 — Unclaimed moneys / Division 1 — Specified accounts and conditions / section 23 Controlled accounts",
+      "provision_key": "v3:6c4cda349937aa1b5127653ca0869225be7c9741e6c8e891ca2754b38329a126",
+      "text_sha256": "bf305d633b2fcc33bd4f4bb06d24357cbe402c6c9249ae2fcff08f859dc2d889"
+    },
+    "24": {
+      "locator": "Part 4 — Unclaimed moneys / Division 2 — Unclaimed moneys (other matters) / section 24 Accounts to which subsection 69(1) of the Act does not apply",
+      "provision_key": "v3:25b02dbe4c0beb21b80d36c70bb49c74d674508b0ec70eefeb52b5aa7c2f5462",
+      "text_sha256": "04307818a2916f1de71a13737bbc17ea398a3c072db5d6a23994e79ca48840df"
+    },
+    "25": {
+      "locator": "Part 4 — Unclaimed moneys / Division 2 — Unclaimed moneys (other matters) / section 25 Deposits to which subsection 69(1) of the Act does not apply",
+      "provision_key": "v3:c14ffb745eadc72cd04579ada5c321b25c497a088614f2894970530bab7c9d90",
+      "text_sha256": "a4442020414953f8721b175e6012b354b78ee363e5a4afa0625e9f8d638a1b56"
+    },
+    "26": {
+      "locator": "Part 4 — Unclaimed moneys / Division 2 — Unclaimed moneys (other matters) / section 26 Annual statement of unclaimed moneys",
+      "provision_key": "v3:3596963776129a34980b869b035fef8d1ce88f6abc549ac4a18f3608256544c3",
+      "text_sha256": "5b3455f6e8b6fd1042ceb3b1ade727295393d186fe548517f13adffa1fc084ef"
+    },
+    "27": {
+      "locator": "Part 4 — Unclaimed moneys / Division 2 — Unclaimed moneys (other matters) / section 27 Interest payable on unclaimed moneys",
+      "provision_key": "v3:46d4983f43203c6bd64b6648bc36787ea1c8d5707dba31ce794c580f00427bdb",
+      "text_sha256": "1fb3e5f0b836ca330b79721d486f6198ae49d580fad7cad3a59cc25d19cda50e"
+    }
+  },
+  "interest_formula_image_sha256": "b58d6ae5f2699bbd79c4dd9173d299e2342c11e0d7c31fb7364d58d39291510f"
+}

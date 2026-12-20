@@ -108,6 +108,8 @@ jobs:
           python3 -m tools.compare_gst_charities_going_concern_drafts --check
           python3 -m tools.check_banking_financial_claims --check
           python3 -m tools.compare_banking_financial_claims_drafts --check
+          python3 -m tools.check_banking_unclaimed_moneys --check
+          python3 -m tools.compare_banking_unclaimed_moneys_drafts --check
           python3 -m tools.compare_gst_residential_drafts --check
           python3 -m tools.compare_gst_special_supplies_drafts --check
           python3 -m tools.compare_gst_land_drafts --check

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "index_sha256": "68b016f472257c8202dd991c7da8339d2f0bd72be94c1cfbdf2cfea2c04a91df",
-  "supplementary_sha256": "a9af31f8e041d9dd83d2197cd705460256b07363714d2936761afc496bf4522f",
+  "supplementary_sha256": "d8faf18f9b7c620de4f833ba085a5487bad9a750165413cd187767cfcc79da57",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "indexed_versions": 72,
-  "supplementary_models": 145,
+  "supplementary_models": 146,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -225,7 +225,7 @@
       "official_url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceBankingAct1959.lean",
-      "supplementary_models": 1
+      "supplementary_models": 2
     },
     {
       "key": "banking-regulations-2026",

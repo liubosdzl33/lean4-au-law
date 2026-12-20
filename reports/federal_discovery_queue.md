@@ -6,9 +6,9 @@ Register metadata only. ID classes are identifier suffixes, not legal classifica
 
 | Stage | Records |
 | --- | ---: |
-| indexed_exact | 44 |
+| indexed_exact | 45 |
 | missing_registered_version | 260 |
-| not_indexed | 51,436 |
+| not_indexed | 51,435 |
 
 ## Act-form title IDs
 

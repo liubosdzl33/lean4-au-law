@@ -1,0 +1,7 @@
+{
+  "pins_sha256": "4f6f979cf9505328b2e5e5f231effad633b002a212cbfafc2c4d1ee3e95c9042",
+  "model_sha256": "bfe801941988bdf1f3429905fc09ef7c7765e9be6330092c95a4274ad951c229",
+  "checks_sha256": "54cb3e41721eeb7256db42840a9877fbe5a34be5c92277daf38f6b596514ab31",
+  "cases": 3003,
+  "limits": "Selected rules. Calendar dates, account classification, CPI and statutory judgments are supplied."
+}

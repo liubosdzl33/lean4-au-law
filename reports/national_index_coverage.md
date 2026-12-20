@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-72 indexed versions and 145 supplementary Lean files.
+72 indexed versions and 146 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -47,7 +47,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Aged Care Act 2024](https://www.legislation.gov.au/C2024A00104/2026-10-31/2026-10-31/text/original/epub) | Commonwealth | C2026C00490 | selected model | 2 |
 | [Australian Citizenship Act 2007](https://www.legislation.gov.au/C2007A00020/2026-06-04/2026-06-04/text/original/epub) | Commonwealth | C2026C00236 | selected model | 0 |
 | [Australian Securities and Investments Commission Act 2001](https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub) | Commonwealth | C2026C00504 | source-linked | 0 |
-| [Banking Act 1959](https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub) | Commonwealth | C2026C00104 | source-linked | 1 |
+| [Banking Act 1959](https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub) | Commonwealth | C2026C00104 | source-linked | 2 |
 | [Banking Regulations 2026](https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub) | Commonwealth | F2026L01684 | selected model | 0 |
 | [Bankruptcy Act 1966](https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub) | Commonwealth | C2026C00215 | selected model | 0 |
 | [Biosecurity Act 2015](https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/epub) | Commonwealth | C2026C00403 | structure only | 0 |

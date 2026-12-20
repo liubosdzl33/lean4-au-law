@@ -1,0 +1,201 @@
+{
+  "config": {
+    "source_key": "banking-act-1959",
+    "version_id": "C2026C00104",
+    "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+    "model": "qwen3:8b",
+    "jobs": {
+      "69(1A)": {
+        "section": "69",
+        "focus": "1A",
+        "task": "Determine whether subsection 69(1A) excludes the money from unclaimed moneys.",
+        "inputs": [
+          "non_aud_account",
+          "childrens_account",
+          "farm_deposit"
+        ]
+      },
+      "69(5A)": {
+        "section": "69",
+        "focus": "5A",
+        "task": "Determine whether the two stated conditions for the offence in subsection 5A are met.",
+        "inputs": [
+          "payment_not_made",
+          "section_eleven_exemption"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "69(1A)": {
+      "binding": {
+        "section": "69",
+        "focus": "1A",
+        "start": 825,
+        "end": 1094,
+        "text_sha256": "9362369e498375042d0a11c2a60beb4e265661e1b6463073ecbb8938c8dff658"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2061.67,
+            "prompt_sha256": "1fb2e17daa7c614ed3346fd967241d7c2ee2f6e4bff3d9436d09e9b78b9704d2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 350,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 138126845,
+            "input_vocabulary": [
+              "non_aud_account",
+              "childrens_account",
+              "farm_deposit"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excludes_unclaimed_moneys",
+        "meaning": "true means the money is excluded from unclaimed moneys under subsection 69(1A)",
+        "inputs": [
+          "childrens_account",
+          "farm_deposit",
+          "non_aud_account"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "childrens_account",
+              "value": true
+            },
+            {
+              "input": "farm_deposit",
+              "value": true
+            },
+            {
+              "input": "non_aud_account",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'children’s account' or 'farm management deposits' beyond the identifiers",
+          "does not model the currency denomination check beyond the identifier 'non_aud_account'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "childrens_account"
+          },
+          {
+            "var": "farm_deposit"
+          },
+          {
+            "var": "non_aud_account"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 178,
+        "sha256": "7cba4a5d8b25b6e06bec6db5c97cceafedb0547572d38b1eb20848207b9332fc",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excludes_unclaimed_moneys (arg_childrens_account arg_farm_deposit arg_non_aud_account : Bool) : Bool :=\n  (arg_childrens_account && arg_farm_deposit && arg_non_aud_account)\ntheorem candidate_excludes_unclaimed_moneys_has_true_case : candidate_excludes_unclaimed_moneys true true true = true := by decide\ntheorem candidate_excludes_unclaimed_moneys_has_false_case : candidate_excludes_unclaimed_moneys false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "69(5A)": {
+      "binding": {
+        "section": "69",
+        "focus": "5A",
+        "start": 4035,
+        "end": 4606,
+        "text_sha256": "f3c836e0bdc95ffd966434058023d4b14ede0328df234a69d19f7949e339b382"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2103.0,
+            "prompt_sha256": "cdab94c3dca990fec76cd9a40fd815e1999f9aa7577a95a5fc94d514774bb36e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 429,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 140077436,
+            "input_vocabulary": [
+              "payment_not_made",
+              "section_eleven_exemption"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "offence_committed",
+        "meaning": "true means both conditions in subsection 5A are met",
+        "inputs": [
+          "payment_not_made",
+          "section_eleven_exemption"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "payment_not_made",
+              "value": true
+            },
+            {
+              "input": "section_eleven_exemption",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the legal interpretation of 'amount required by subsection (5)' is not modeled",
+          "the definition of 'determination in force under section 11' is not modeled",
+          "the effect of 'penalty units' and 'fine' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "payment_not_made"
+          },
+          {
+            "not": {
+              "var": "section_eleven_exemption"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 249,
+        "sha256": "67758279c398531250f92fcb764fb29eb9c973ec0aee5b1d2033a77bd4d7cd8c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_offence_committed (arg_payment_not_made arg_section_eleven_exemption : Bool) : Bool :=\n  (arg_payment_not_made && (!arg_section_eleven_exemption))\ntheorem candidate_offence_committed_has_true_case : candidate_offence_committed true false = true := by decide\ntheorem candidate_offence_committed_has_false_case : candidate_offence_committed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

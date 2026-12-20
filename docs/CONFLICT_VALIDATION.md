@@ -332,3 +332,14 @@ explain the per-holder cap and the section 16AIC exception to section 16AI.
 The encoded transfer case gives no substituted APRA right and no remaining
 scheme entitlement. Lean proves this override for arbitrary supplied amounts.
 These checks do not establish that all banking provisions are conflict-free.
+
+## Banking unclaimed moneys
+
+The [unclaimed-money checks](../reports/banking_unclaimed_moneys_checks.json)
+cover 3,003 finite cases, including seven-year boundaries, reporting thresholds,
+notice exclusions and interest rounding. The [model notes](BANKING_UNCLAIMED_MONEYS.md)
+describe the review result for inconsistent overlapping classifications.
+The [Qwen comparison](../reports/banking_unclaimed_moneys_comparisons.json)
+found six disagreements in eight assignments for section 69(1A), and none in
+four assignments for section 69(5A). These are draft disagreements with the
+selected model, not findings of a conflict in the legislation.

@@ -2,10 +2,10 @@
   "snapshot_sha256": "11eefe4321b60603c8cae77b618e987ba58cb3e3252ff52f47362f6258c56b68",
   "snapshot_date": "2026-12-20",
   "inventory_records": 51741,
-  "campaign_pins": 51,
+  "campaign_pins": 52,
   "status_counts": {
     "different_version": 7,
-    "registered_version_match": 44
+    "registered_version_match": 45
   },
   "duplicate_series": {
     "C2004A00818": [
@@ -154,6 +154,19 @@
         {
           "register_id": "C2026C00104",
           "start": "2026-03-31T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "banking-regulations-2026",
+      "series_id": "F2026L01684",
+      "pinned_version": "F2026L01684",
+      "pinned_date": "2026-12-04",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "F2026L01684",
+          "start": "2026-12-04T00:00:00"
         }
       ]
     },

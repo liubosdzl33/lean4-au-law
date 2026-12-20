@@ -1158,5 +1158,13 @@
     "model_path": "LeanAuLaw/Commonwealth/BankingFinancialClaims.lean",
     "label": "Banking financial claims scheme",
     "short_label": "Banking claims"
+  },
+  {
+    "source_key": "banking-act-1959",
+    "version_id": "C2026C00104",
+    "source_pins": "data/banking_unclaimed_moneys_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/BankingUnclaimedMoneys.lean",
+    "label": "Banking unclaimed moneys",
+    "short_label": "Unclaimed moneys"
   }
 ]

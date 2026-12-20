@@ -1,0 +1,84 @@
+{
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "drafts_sha256": "0fac228e8abc6a1654d2573e7a9470258bec8dc6375ac52dd6d6a9e57433d6f4",
+  "model_sha256": "bfe801941988bdf1f3429905fc09ef7c7765e9be6330092c95a4274ad951c229",
+  "checks_sha256": "59c22d861377c9464e0ac46bc5d2d9a54d45dc5e883e488b19e452d6b7ab2f09",
+  "usage": {
+    "attempts": 2,
+    "prompt_tokens": 779,
+    "generated_tokens": 367,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "69(1A)",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "non_aud_account": false,
+            "childrens_account": false,
+            "farm_deposit": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "non_aud_account": false,
+            "childrens_account": true,
+            "farm_deposit": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "non_aud_account": false,
+            "childrens_account": true,
+            "farm_deposit": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "non_aud_account": true,
+            "childrens_account": false,
+            "farm_deposit": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "non_aud_account": true,
+            "childrens_account": false,
+            "farm_deposit": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "non_aud_account": true,
+            "childrens_account": true,
+            "farm_deposit": false
+          },
+          "draft": false,
+          "reviewed": true
+        }
+      ]
+    },
+    {
+      "section": "69(5A)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied statutory mappings."
+}

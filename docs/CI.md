@@ -53,6 +53,10 @@ When an index changes, regenerate dependent reports before committing
 python3 tools/build_law_index.py
 python3 -m tools.build_national_index_coverage
 python3 -m tools.build_federal_discovery_queue
+python3 tools/build_comparison_review_index.py
+python3 -m tools.reconcile_formalization_inventory \
+  --snapshot data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-20.json.gz \
+  --output reports/campaign_federal_version_reconciliation_20261220.json
 ```
 
 The fast checks and the full regression verify the encoded models and saved

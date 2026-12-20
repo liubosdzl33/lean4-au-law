@@ -1086,5 +1086,13 @@
     "model_path": "LeanAuLaw/Commonwealth/GstTurnover.lean",
     "label": "GST turnover calculations",
     "short_label": "GST turnover"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_cross_border_services_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstCrossBorderServices.lean",
+    "label": "GST cross-border services",
+    "short_label": "GST cross-border"
   }
 ]

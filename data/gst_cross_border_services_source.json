@@ -1,0 +1,23 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "model_path": "LeanAuLaw/Commonwealth/GstCrossBorderServices.lean",
+  "act": {
+    "key": "goods-and-services-tax-act-1999",
+    "title": "A New Tax System (Goods and Services Tax) Act 1999",
+    "series_id": "C2004A00446",
+    "version_id": "C2026C00081",
+    "version_date": "2026-01-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+    "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+  },
+  "sections": {
+    "38-190": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 E \u2014 Exports and other cross \u2011 border supplies / section 38-190 Supplies of things, other than goods or real property, for consumption outside the indirect tax zone",
+      "provision_key": "v3:2d5e48407dd9b6a9da7f73fca7cd20fa8f9737d0abdbebe4164337e8c3467e14",
+      "text_sha256": "c02c69bbab9c9b1a81fe2fc7f6f8161824dc216ada06ffe60a8fc9a4cf303bf5"
+    }
+  }
+}

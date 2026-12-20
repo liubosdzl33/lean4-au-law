@@ -238,3 +238,11 @@ No unexpected result appeared. Section 188-10's meets and does-not-exceed
 tests can both hold at the threshold. The model proves this at projected
 equality and proves the four-year cutoff when the fraud exception does not
 apply. Findings and calendar cutoffs are supplied.
+
+## GST cross-border services
+
+The [section 38-190 model](GST_CROSS_BORDER_SERVICES.md) has 7,506 finite
+comparisons covering the five table routes, the restrictions and the
+recipient deeming rule. Lean also proves selected override properties.
+The checks use supplied findings for each extent and do not determine
+residence, effective use or other GST-free routes.

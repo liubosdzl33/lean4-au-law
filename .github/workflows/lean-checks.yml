@@ -338,6 +338,7 @@ jobs:
           python3 tools/verify_gst_supplies_and_credits.py --check --verify-lean
           python3 -m tools.check_gst_food --check --verify-source --verify-lean
           python3 -m tools.check_gst_turnover --check --verify-source --verify-lean
+          python3 -m tools.check_gst_cross_border_services --check --verify-source --verify-lean
           python3 tools/draft_gst_supplies_and_credits.py --check
           python3 tools/compare_gst_supplies_and_credits_drafts.py --check --verify-lean
           lake env lean examples/GstSupplyCreditInteraction.lean

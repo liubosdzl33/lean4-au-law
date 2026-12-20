@@ -1,0 +1,42 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstTravellerExports.lean",
+  "act": {
+    "key": "goods-and-services-tax-act-1999",
+    "title": "A New Tax System (Goods and Services Tax) Act 1999",
+    "series_id": "C2004A00446",
+    "version_id": "C2026C00081",
+    "version_date": "2026-01-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+    "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+  },
+  "act_sections": {
+    "38-185": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 E \u2014 Exports and other cross \u2011 border supplies / section 38-185 Exports of goods",
+      "provision_key": "v3:bdf5119c69c0dd1d74147026c3a33f078b409fd5b96b12921bae10bf56466eff",
+      "text_sha256": "08602440b046856d8cc7011af396c22ed10a5b51ac6d2610ed236a4a6d697cac"
+    }
+  },
+  "regulations": {
+    "key": "goods-and-services-tax-regulations-2019",
+    "title": "A New Tax System (Goods and Services Tax) Regulations 2019",
+    "series_id": "F2019L00417",
+    "version_id": "F2026C01275",
+    "version_date": "2026-12-04",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/F2019L00417/2026-12-04/2026-12-04/text/original/epub",
+    "sha256": "2929ba2fbba69d4cc61407e1072e3bcf88ec6fc4ba060a66853d7f210c431195"
+  },
+  "regulation_sections": {
+    "38-185.01": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 E \u2014 Exports and other cross \u2011 border supplies / section 38-185.01 Export of goods by travellers as accompanied baggage",
+      "provision_key": "v3:8477f75f430421c1509c4377c3d44807b67210ee4a285ae3e647cecd6658c4c5",
+      "text_sha256": "7b27ec650cd29253d36b0be7fcf41c0408cd7330e76783991b0e8117d9df379f"
+    }
+  },
+  "schedule_sha256": "7d78560b6c6b7b6883f4b44d18dc0e11a6daf07f3e7d1c710f39a47f2943a43b"
+}

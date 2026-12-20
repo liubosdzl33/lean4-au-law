@@ -1,0 +1,7 @@
+{
+  "pins_sha256": "0c10292654aec8687383e929f874ffe795d21c4741f406252473ece10635848b",
+  "model_sha256": "6632018c3a03e2241f4875991d4164709580b128b6b3904c40b32c9368c7b755",
+  "checks_sha256": "f70cb50a593d6d66d921cc1df966f526e468acfb125a36d446ffdbafd68a1c31",
+  "cases": 3622,
+  "limits": "Approvals, timing and traveller classifications are supplied findings."
+}

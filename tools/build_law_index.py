@@ -150,7 +150,7 @@ def markdown(entries):
             official = f"[{e['version']}]({e['official_url']})"
             model = (f"[{e['status']}]({e['model_path']})" if e["model_path"] else "Not yet indexed")
             if (e["key"], e["version"]) == ("goods-and-services-tax-act-1999", "C2026C00081"):
-                model += " · [Food rules](docs/GST_FOOD.md) · [Turnover](docs/GST_TURNOVER.md) · [Cross-border services](docs/GST_CROSS_BORDER_SERVICES.md)"
+                model += " · [Food rules](docs/GST_FOOD.md) · [Turnover](docs/GST_TURNOVER.md) · [Cross-border services](docs/GST_CROSS_BORDER_SERVICES.md) · [Exports](docs/GST_EXPORTS.md)"
             if (e["key"], e["version"]) == ("marriage-act-1961", "C2026C00129"):
                 model = ("[Commencement](LeanAuLaw/Commonwealth/MarriageCommencement.lean)"
                          " · [Voidness and solemnisation](docs/MARRIAGE_VOID.md)")

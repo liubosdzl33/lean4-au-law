@@ -1,0 +1,221 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "38-185(2)": {
+        "section": "38-185",
+        "focus": "2",
+        "task": "Determine whether subsection 2 removes GST-free status.",
+        "inputs": [
+          "covered_by_items_1_to_6",
+          "supplier_reimports"
+        ]
+      },
+      "38-185(5)": {
+        "section": "38-185",
+        "focus": "5",
+        "task": "Determine whether the supplied ship is a new recreational boat under subsection 5.",
+        "inputs": [
+          "substantially_reconstructed",
+          "disallowed_prior_sale_lease_use",
+          "designed_fitted_private_recreation",
+          "commercial_ship"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "38-185(2)": {
+      "binding": {
+        "section": "38-185",
+        "focus": "2",
+        "start": 4499,
+        "end": 4665,
+        "text_sha256": "308defd377d6ee678d109442f3ac1bb49b52931a6115fe8c42222d8fb29c1d50"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2143.81,
+            "prompt_sha256": "0f33e1e55fc07f801120291ac7a1384863ba303072eb7c48a11cecf476e6c58e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 371,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 135338005,
+            "input_vocabulary": [
+              "covered_by_items_1_to_6",
+              "supplier_reimports"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "removes_gst_free_status",
+        "meaning": "true means the supply is no longer GST-free due to reimportation",
+        "inputs": [
+          "covered_by_items_1_to_6",
+          "supplier_reimports"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "covered_by_items_1_to_6",
+              "value": true
+            },
+            {
+              "input": "supplier_reimports",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the definition of 'reimports' or 'indirect tax zone'",
+          "Does not model the conditions of items 1 to 6 in subsection (1)",
+          "Does not model the legal effect of 'not GST-free' beyond reimportation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "covered_by_items_1_to_6"
+          },
+          {
+            "var": "supplier_reimports"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 165,
+        "sha256": "7a0282e41a113e8e17790621dfc737356a1de69bdaa6dd3ea171f1d3b7bb77b2",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_removes_gst_free_status (arg_covered_by_items_1_to_6 arg_supplier_reimports : Bool) : Bool :=\n  (arg_covered_by_items_1_to_6 && arg_supplier_reimports)\ntheorem candidate_removes_gst_free_status_has_true_case : candidate_removes_gst_free_status true true = true := by decide\ntheorem candidate_removes_gst_free_status_has_false_case : candidate_removes_gst_free_status false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "38-185(5)": {
+      "binding": {
+        "section": "38-185",
+        "focus": "5",
+        "start": 7697,
+        "end": 8374,
+        "text_sha256": "1a8e9018fadd8261e0c44f113ee090d005c505a9d78fec9eb26c0ab172d03bc2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4036.78,
+            "prompt_sha256": "c5929c60f5b361e37c0b3f97b2a69f9984a0e4b6ee0109604e8b2696e23f695f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 517,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 280,
+            "load_duration_ns": 134909684,
+            "input_vocabulary": [
+              "substantially_reconstructed",
+              "disallowed_prior_sale_lease_use",
+              "designed_fitted_private_recreation",
+              "commercial_ship"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_new_recreational_boat",
+        "meaning": "true means the ship meets all the conditions in subsection 5 to be classified as a new recreational boat",
+        "inputs": [
+          "substantially_reconstructed",
+          "disallowed_prior_sale_lease_use",
+          "designed_fitted_private_recreation",
+          "commercial_ship"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "substantially_reconstructed",
+              "value": false
+            },
+            {
+              "input": "disallowed_prior_sale_lease_use",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "designed_fitted_private_recreation",
+              "value": true
+            },
+            {
+              "input": "commercial_ship",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the conditions in subsection 5 are not exhaustive and may be subject to interpretation",
+          "the definition of 'substantially reconstructed' is not explicitly defined in the text",
+          "the definition of 'designed, and is fitted out, principally for use in activities done as private recreational pursuits or hobbies' is not explicitly defined in the text"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "substantially_reconstructed"
+                }
+              },
+              {
+                "not": {
+                  "var": "disallowed_prior_sale_lease_use"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "designed_fitted_private_recreation"
+              },
+              {
+                "not": {
+                  "var": "commercial_ship"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 271,
+        "sha256": "31a665e54b0a1af9dc08ce31d73137b3f7a6afac9601eda30f7d495f7d1deaa4",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_new_recreational_boat (arg_substantially_reconstructed arg_disallowed_prior_sale_lease_use arg_designed_fitted_private_recreation arg_commercial_ship : Bool) : Bool :=\n  (((!arg_substantially_reconstructed) && (!arg_disallowed_prior_sale_lease_use)) || (arg_designed_fitted_private_recreation && (!arg_commercial_ship)))\ntheorem candidate_is_new_recreational_boat_has_true_case : candidate_is_new_recreational_boat false false false false = true := by decide\ntheorem candidate_is_new_recreational_boat_has_false_case : candidate_is_new_recreational_boat false true false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

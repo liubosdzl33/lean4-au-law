@@ -250,3 +250,16 @@ residence, effective use or other GST-free routes.
 The [local draft comparison](../reports/gst_cross_border_services_comparisons.json)
 found no disagreements in 12 assignments for the two selected override
 gates. The drafts remain unreviewed.
+
+## GST exports of goods
+
+The [export models](GST_EXPORTS.md) record 6,515 export comparisons and
+3,622 traveller comparisons. They cover statutory routes, reimport
+restrictions, timing boundaries, boat use and the traveller regulatory
+routes. No unexpected result appeared in these finite checks. Findings
+about documentation, approvals and dates remain inputs.
+
+The [local draft comparison](../reports/gst_exports_comparisons.json)
+found six disagreements in sixteen boat-definition assignments and none in
+four reimport assignments. These are draft-to-model differences. They do not
+establish a conflict between statutes.

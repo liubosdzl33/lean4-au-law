@@ -1094,5 +1094,21 @@
     "model_path": "LeanAuLaw/Commonwealth/GstCrossBorderServices.lean",
     "label": "GST cross-border services",
     "short_label": "GST cross-border"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_exports_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstExports.lean",
+    "label": "GST exports of goods",
+    "short_label": "GST exports of goods"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_traveller_exports_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstTravellerExports.lean",
+    "label": "GST traveller exports",
+    "short_label": "GST traveller exports"
   }
 ]

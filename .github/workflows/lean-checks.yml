@@ -13,10 +13,11 @@ on:
 permissions:
   contents: read
 
-# Keep the full regression on the latest revision of each branch or PR.
+# Let the running regression finish and warm the public source cache.
+# GitHub keeps the latest pending run for each branch or PR.
 concurrency:
   group: full-regression-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   verify:
@@ -29,6 +30,13 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Restore public pinned legislation cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/lean-au-law/sources
+          key: lean-au-law-public-sources-v1-${{ runner.os }}-${{ hashFiles('data/manifest*.json', 'data/campaign_manifests/*.json', 'data/additional_truth_table_sources.json', 'tools/source_files.py') }}
+          restore-keys: |
+            lean-au-law-public-sources-v1-${{ runner.os }}-
       - name: Cache pinned Commonwealth legislation
         run: |
           python3 -m tools.cache_pinned_sources --key competition-consumer-act-2010

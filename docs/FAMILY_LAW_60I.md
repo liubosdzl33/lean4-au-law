@@ -1,5 +1,16 @@
 # Family Law Act 1975, section 60I filing bar
 
+The [extended Lean model](../LeanAuLaw/Commonwealth/FamilyDisputeResolution.lean)
+also screens the certificate categories, exemption grounds and delegated
+review routes in subsections (8)–(9) and (12)–(13). It proves agreement with
+the existing reviewed filing-bar rule. A qualifying ground does not establish
+that a certificate was issued or an exemption granted. Findings and the
+exercise of discretion remain external inputs.
+
+```sh
+python3 -m tools.check_family_dispute_resolution --check --verify-source --verify-lean
+```
+
 ## Pinned source
 
 - Compilation: C2025C00341, effective 10 June 2025

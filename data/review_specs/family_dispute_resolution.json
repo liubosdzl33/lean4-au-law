@@ -1,0 +1,15 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+  "provision": "60I",
+  "provision_key": "v3:fee638dc81f503bf8e1bda117b14626778a1dbfee704d8c16084769a3889cf35",
+  "provision_sha256": "ce647c5a2dd0152182ac73e8787b2c7a3b40f46a1dac80d6e08906e79f92f228",
+  "locators": [
+    "60I(6)–(8)",
+    "60I(8A)–(9)",
+    "60I(11)–(13)"
+  ],
+  "limits": "Selected certificate, exemption, filing and review screens. Legal classifications and court findings are supplied. No decision about merits or exercise of discretion."
+}

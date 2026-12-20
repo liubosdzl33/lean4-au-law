@@ -1,5 +1,19 @@
 # Preliminary Australian law logic conflict check
 
+## Family Law Act dispute resolution
+
+The [section 60I model](../LeanAuLaw/Commonwealth/FamilyDisputeResolution.lean)
+distinguishes certificate categories, exemption grounds, actual filing or grant,
+and review by application or on the court's initiative. It proves agreement
+with the existing reviewed filing-bar rule. A ground alone does not establish
+that an exemption was granted. Section 60I(11) preserves validity despite
+failure to comply with subsection (7) alone.
+
+The [source binding](family_dispute_resolution_checks.json) pins compilation
+C2025C00341. The checks use supplied legal findings and do not decide the
+merits or the exercise of discretion. No contradiction is established between
+the filing bar and the validity saving.
+
 ## Social Security currency amendment
 
 The [selected Lean model](../LeanAuLaw/Commonwealth/SocialSecurityCurrencyAmendment.lean)

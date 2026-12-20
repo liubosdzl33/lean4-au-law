@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 237,
-    "counted_rows": 1585,
-    "assignments": 33692,
-    "disagreements": 10032,
-    "reports_with_disagreements": 183,
+    "reports": 240,
+    "counted_rows": 1591,
+    "assignments": 33760,
+    "disagreements": 10044,
+    "reports_with_disagreements": 184,
     "uncounted_rows": 285,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -1111,6 +1111,17 @@
       "container": "list"
     },
     {
+      "file": "bankruptcy_discharge_comparisons.json",
+      "sha256": "a4abc1a7c77eb488e4ede3d56fa5998e4c7e37a46a24606f930cec2bf16e4d5f",
+      "counted_rows": 2,
+      "assignments": 8,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
       "file": "candidate_comparisons.json",
       "sha256": "55c3db9bd69792ada8999002df50a305bf330e214e8e015a4010c2d3fa656ec8",
       "counted_rows": 0,
@@ -1153,6 +1164,24 @@
           "label": "45AL(1)",
           "assignments": 8,
           "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "child_support_applications_comparisons.json",
+      "sha256": "bdfc7ef6e0000b8d5ec3fc1044d5eed3b6c669e57534e77462ac3198d1daa0ef",
+      "counted_rows": 2,
+      "assignments": 36,
+      "disagreements": 12,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "29B(1)",
+          "assignments": 32,
+          "disagreements": 12
         }
       ],
       "container": "list"
@@ -1605,6 +1634,17 @@
           "disagreements": 4
         }
       ],
+      "container": "list"
+    },
+    {
+      "file": "crimes_conditional_release_comparisons.json",
+      "sha256": "b8f4b0ad8cb9485d1aa95ddedb12b1a67b240e5ece28d360d9ac127174256595",
+      "counted_rows": 2,
+      "assignments": 24,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
       "container": "list"
     },
     {
@@ -2806,7 +2846,7 @@
     },
     {
       "file": "human_rights_complaints_comparisons.json",
-      "sha256": "5e0cb3a0b4c4954e13f1aa612e026f1a426f48f988ec17b2bbb12d456669a6c1",
+      "sha256": "7dad55082c5931c4a28b3d173d1bc92d29a44e2cf5be52832d2e4be1bc6c1780",
       "counted_rows": 2,
       "assignments": 12,
       "disagreements": 2,

@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-20",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 20 December 2026."
+  },
+  "sources": [
+    {
+      "key": "child-support-assessment-act-1989",
+      "title": "Child Support (Assessment) Act 1989",
+      "series_id": "C2004A03872",
+      "version_id": "C2026C00532",
+      "version_date": "2026-11-27",
+      "status": "inForce",
+      "status_as_at": "2026-11-27",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+      "sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f"
+    }
+  ],
+  "purpose": "Compilation C2026C00532. An unincorporated amendment commencing 18 December 2026 changes section 5B. Verify selected provisions against the amending Act before treating them as current."
+}

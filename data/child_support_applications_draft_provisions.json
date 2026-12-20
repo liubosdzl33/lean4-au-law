@@ -1,0 +1,20 @@
+{
+  "source_key": "child-support-assessment-act-1989",
+  "version_id": "C2026C00532",
+  "source_sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f",
+  "source_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+  "provisions": {
+    "29A": {
+      "label": "29A",
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 2 — Decision on application / section 29A Person by whom child support is payable must be Australian resident or resident of reciprocating jurisdiction",
+      "provision_key": "v3:18b1831888a944e17b7521f06b50381ff23eb129c92b00c9dd4e808731c3cde3",
+      "text": "29A Person by whom child support is payable must be Australian resident or resident of reciprocating jurisdiction\n(1) This section applies if:\n(a) an application is made under section 25 or 25A for a parent to be assessed in respect of the costs of the child; and\n(b) the parent is not a resident of Australia on the day on which the application is made.\n(2) The Registrar must determine whether child support is reasonably likely to be payable by the parent.\n(3) If the Registrar determines that child support is reasonably likely to be payable by the parent, the application is taken to have been properly made only if:\n(a) subsection 24(2) does not apply in relation to the child (payee of child support resident in reciprocating jurisdiction); and\n(b) the parent is a resident of a reciprocating jurisdiction on the day on which the application is made.\nNote: If an application is not properly made, the Registrar must refuse the application under section 30."
+    },
+    "29B": {
+      "label": "29B",
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 2 — Decision on application / section 29B Applications by residents of reciprocating jurisdictions",
+      "provision_key": "v3:360b972383ae746822540cb0c4f0379aeaf97fd21f56afeda7a6147918e41921",
+      "text": "29B Applications by residents of reciprocating jurisdictions\n(1) If a person applying under section 25 or 25A is a resident of a reciprocating jurisdiction, the application must be made:\n(a) by the person and given to the Registrar by an overseas authority of the reciprocating jurisdiction; or\n(b) if an overseas authority of the reciprocating jurisdiction believes that child support is reasonably likely to be payable to the person in respect of a child—by the overseas authority on behalf of the person; or\n(c) if the person believes that child support is reasonably likely to be payable by him or her to another person in respect of a child—directly to the Registrar by the person.\n(2) If an application is made by an overseas authority of a reciprocating jurisdiction on behalf of a person, the regulations may prescribe actions the overseas authority may take for the person.\n(3) If an application is made by a person and given to the Registrar by an overseas authority of a reciprocating jurisdiction, the regulations may prescribe actions the overseas authority may take for the person with the person’s consent."
+    }
+  }
+}

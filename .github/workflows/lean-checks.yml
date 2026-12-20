@@ -52,6 +52,8 @@ jobs:
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/disability-discrimination-act-1992-C2026C00456.json --key disability-discrimination-act-1992
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/privacy-act-1988-C2026C00555.json --key privacy-act-1988
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/bankruptcy-act-1966-C2026C00215.json --key bankruptcy-act-1966
+          python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/child-support-assessment-act-1989-C2026C00532.json --key child-support-assessment-act-1989
+          python3 -m tools.cache_pinned_sources --manifest data/child_support_amendment_manifest.json --key regulatory-reform-omnibus-act-2026
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/marriage-act-1961-C2026C00129.json --key marriage-act-1961
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json --key social-security-administration-act-1999
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/aged-care-act-2024-C2026C00490.json --key aged-care-act-2024
@@ -362,6 +364,9 @@ jobs:
           python3 -m tools.check_income_tax_core_bridge --check --verify-source --verify-lean
           python3 -m tools.draft_income_tax_core --check
           python3 -m tools.compare_income_tax_core_drafts --check --verify-lean
+          python3 -m tools.check_child_support_applications --check --verify-source --verify-lean
+          python3 -m tools.draft_child_support_applications --check
+          python3 -m tools.compare_child_support_applications_drafts --check --verify-lean
           python3 -m tools.check_bankruptcy_discharge --check --verify-source --verify-lean
           python3 -m tools.draft_bankruptcy_discharge --check
           python3 -m tools.compare_bankruptcy_discharge_drafts --check --verify-lean

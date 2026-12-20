@@ -195,6 +195,19 @@
     "manifest": "data/manifest_v4.json"
   },
   {
+    "key": "child-support-assessment-act-1989",
+    "title": "Child Support (Assessment) Act 1989",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00532",
+    "date": "2026-11-27",
+    "official_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/ChildSupportApplications.lean",
+    "structure_path": null,
+    "status": "Historical compilation, selected Lean model",
+    "manifest": "data/campaign_manifests/child-support-assessment-act-1989-C2026C00532.json"
+  },
+  {
     "key": "commonwealth-electoral-act-1918",
     "title": "Commonwealth Electoral Act 1918",
     "jurisdiction": "Commonwealth",

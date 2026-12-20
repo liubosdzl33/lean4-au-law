@@ -26,7 +26,7 @@ Register metadata only. ID classes are identifier suffixes, not legal classifica
 | missing_registered_version | 17 |
 | not_indexed | 1,207 |
 
-8 indexed versions lack an exact current registered-version match. The JSON report lists them.
+9 indexed versions lack an exact current registered-version match. The JSON report lists them.
 
 The queue includes other title-ID classes and records without a registered version. It does not contain the text of those laws. Resolve and pin source bytes before modeling.
 

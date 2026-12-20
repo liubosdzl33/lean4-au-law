@@ -409,3 +409,13 @@ objections, distinguishes personal release from security enforcement, and
 preserves the maintenance-order exception. The checks assume the supplied
 legal classifications and do not resolve concurrent objections or review
 proceedings.
+
+## Child support application paths
+
+The [Child Support model](CHILD_SUPPORT_APPLICATIONS.md) checks 1,361
+selected assignments. Its proofs preserve age and couple restrictions even
+when a territorial exception applies, and prevent acceptance under the
+international-arrangement exclusion. The section 29B draft differed in
+12 of 32 assignments, including cases where an alternative filing route
+was sufficient. The comparison concerns the draft and the supplied model.
+It does not establish a conflict between statutes.

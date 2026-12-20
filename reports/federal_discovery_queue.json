@@ -5,7 +5,7 @@
   "projection_sha256": "68276e94f28957c9b797c9639bc15349fc1e7985c3cae81cd7cafcf34cfff210",
   "title_catalogue_date": "2026-12-14",
   "title_catalogue_sha256": "82be3199f125af047dc5d002d152ae78ecb331ed6f64de943f4398235fabb343",
-  "index_sha256": "524cc39dabc5f52561ca4dd3bca9ff1ab7cb29b5bd026bcd642a30c54fdcf0a4",
+  "index_sha256": "db1f2a4e4a98729728023d54a3b13b87c6118d075ae743413163e9461064346b",
   "records": 51740,
   "stages": {
     "indexed_exact": 47,
@@ -52,6 +52,12 @@
       "title_id": "C2004A00818",
       "indexed_version": "C2026C00545",
       "current_registered_version": "C2026C00553",
+      "title_in_snapshot": true
+    },
+    {
+      "title_id": "C2004A03872",
+      "indexed_version": "C2026C00532",
+      "current_registered_version": null,
       "title_in_snapshot": true
     },
     {

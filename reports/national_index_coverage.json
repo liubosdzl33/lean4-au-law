@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "index_sha256": "524cc39dabc5f52561ca4dd3bca9ff1ab7cb29b5bd026bcd642a30c54fdcf0a4",
+  "index_sha256": "db1f2a4e4a98729728023d54a3b13b87c6118d075ae743413163e9461064346b",
   "supplementary_sha256": "d130b69ab3946aac3acc6e7ba82d00bcabe2e7568d02b8f5ce2017881e9e5ca9",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
@@ -35,14 +35,14 @@
       "status": "discovery_only"
     }
   ],
-  "indexed_versions": 74,
+  "indexed_versions": 75,
   "supplementary_models": 147,
   "jurisdictions": [
     {
       "name": "Commonwealth",
-      "indexed_versions": 55,
+      "indexed_versions": 56,
       "stages": {
-        "historical": 1,
+        "historical": 2,
         "no model": 1,
         "selected model": 24,
         "source-linked": 25,
@@ -269,6 +269,17 @@
       "official_url": "https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/epub",
       "manifest": "data/manifest_v4.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceBiosecurityAct2015.lean",
+      "supplementary_models": 0
+    },
+    {
+      "key": "child-support-assessment-act-1989",
+      "version": "C2026C00532",
+      "title": "Child Support (Assessment) Act 1989",
+      "jurisdiction": "Commonwealth",
+      "stage": "historical",
+      "official_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+      "manifest": "data/campaign_manifests/child-support-assessment-act-1989-C2026C00532.json",
+      "model_path": "LeanAuLaw/Commonwealth/ChildSupportApplications.lean",
       "supplementary_models": 0
     },
     {
@@ -924,8 +935,8 @@
   "federal_metadata": {
     "snapshot_date": "2026-12-17",
     "inventory_records": 51724,
-    "indexed_versions": 55,
-    "exact_register_id_matches": 43,
+    "indexed_versions": 56,
+    "exact_register_id_matches": 44,
     "versions": [
       {
         "key": "a-new-tax-system-family-assistance-administration-act-1999",
@@ -1001,6 +1012,11 @@
         "key": "biosecurity-act-2015",
         "version": "C2026C00403",
         "title_id": "C2015A00061"
+      },
+      {
+        "key": "child-support-assessment-act-1989",
+        "version": "C2026C00532",
+        "title_id": "C2004A03872"
       },
       {
         "key": "commonwealth-electoral-act-1918",

@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 237 reports, 1585 rows provide numeric counts. 183 reports record disagreements. 29 rows are explicitly unbound. 285 rows lack supported counts and 0 reports use an unsupported container.
+Across 240 reports, 1591 rows provide numeric counts. 184 reports record disagreements. 29 rows are explicitly unbound. 285 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 
@@ -45,6 +45,7 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [banking_unclaimed_moneys_comparisons.json](banking_unclaimed_moneys_comparisons.json) | 1 | 6 |
 | [capital_gains_discount_comparisons.json](capital_gains_discount_comparisons.json) | 1 | 2 |
 | [cartel_provisions_comparisons.json](cartel_provisions_comparisons.json) | 1 | 2 |
+| [child_support_applications_comparisons.json](child_support_applications_comparisons.json) | 1 | 12 |
 | [code_conduct_comparisons.json](code_conduct_comparisons.json) | 3 | 22 |
 | [code_foundations_comparisons.json](code_foundations_comparisons.json) | 5 | 19 |
 | [competition_conduct_comparisons.json](competition_conduct_comparisons.json) | 1 | 2 |

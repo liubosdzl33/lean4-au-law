@@ -2,9 +2,9 @@
   "snapshot_sha256": "11eefe4321b60603c8cae77b618e987ba58cb3e3252ff52f47362f6258c56b68",
   "snapshot_date": "2026-12-20",
   "inventory_records": 51741,
-  "campaign_pins": 54,
+  "campaign_pins": 55,
   "status_counts": {
-    "different_version": 7,
+    "different_version": 8,
     "registered_version_match": 47
   },
   "duplicate_series": {
@@ -206,6 +206,19 @@
         {
           "register_id": "C2026C00403",
           "start": "2026-09-16T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "child-support-assessment-act-1989",
+      "series_id": "C2004A03872",
+      "pinned_version": "C2026C00532",
+      "pinned_date": "2026-11-27",
+      "status": "different_version",
+      "inventory_versions": [
+        {
+          "register_id": null,
+          "start": "2026-12-18T00:00:00"
         }
       ]
     },

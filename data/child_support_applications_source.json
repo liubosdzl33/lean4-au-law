@@ -1,0 +1,112 @@
+{
+  "source_key": "child-support-assessment-act-1989",
+  "version_id": "C2026C00532",
+  "source_sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f",
+  "source_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/ChildSupportApplications.lean",
+  "version_selection": "Compilation C2026C00532. The 18 December amendment directly changes section 5B.",
+  "act": {
+    "key": "child-support-assessment-act-1989",
+    "title": "Child Support (Assessment) Act 1989",
+    "series_id": "C2004A03872",
+    "version_id": "C2026C00532",
+    "version_date": "2026-11-27",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f"
+  },
+  "sections": {
+    "24": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 1 — Application requirements / section 24 Children in relation to whom applications may be made",
+      "provision_key": "v3:cadfd66c80ce3d8206983d56ca18a88a1b613bf47fbdb762bc0a1df5c7f58660",
+      "text_sha256": "e723ea9308c3c13a487e876880cb5609165dd56fb10b5446960ad4def7f940ea"
+    },
+    "25": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 1 — Application requirements / section 25 Persons who may apply—parents",
+      "provision_key": "v3:f73708d86f74c51cb2fd39f7a53cd91aa0347bfdc74b8d0f08a6989be0464d76",
+      "text_sha256": "e9399d6b6b6436380c1b6f8cb446dc422375c14e77209ab38b788e8a32b49ef1"
+    },
+    "25A": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 1 — Application requirements / section 25A Persons who may apply—non ‑ parent carers",
+      "provision_key": "v3:325f98074868d35f8d19557bcb07139b08d277c5993fec3c9b5211d6bfd245ab",
+      "text_sha256": "0e7f370f0a0e25cc46bb363c7e0bef275817bed0c25d3daad152584d0c384bbe"
+    },
+    "26": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 1 — Application requirements / section 26 Requirements of applications where there are joint carers",
+      "provision_key": "v3:605a778488b818881fe3be7018f2f1313c181e25df65e9a49d444919ca543c50",
+      "text_sha256": "840f05cdf06a17cbd920f0f48c8ae0e0d116ce4a2cb8d7c097b8f3b6318131a7"
+    },
+    "26A": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 1 — Application requirements / section 26A Requirements of application if child is cared for under child welfare law",
+      "provision_key": "v3:f5f10c6374e6c1a17ba1393d11fde3746456118abc35c7b7e40f3d5af30b4680",
+      "text_sha256": "a7e30d12e576610bdd3779b5af4b6d5f8e2d521bb68a6cad42dc6278614db0ad"
+    },
+    "27": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 1 — Application requirements / section 27 Application for administrative assessment",
+      "provision_key": "v3:e007094bdc43a23de0b7ea977c0dc3350d45dd8a39077f7e93993e9a64d292f9",
+      "text_sha256": "71663ba4a316954a834b537f539f127bc4f5a7499dd99534d447dc29b2058dbb"
+    },
+    "28": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 1 — Application requirements / section 28 Application for child support for 2 or more children made in same form",
+      "provision_key": "v3:736ebb583a8e031187cfa07cb14bc7c3a917c774fdfd1a2297d9bb9a27cc4548",
+      "text_sha256": "a27d061c1c7010a041447668bebef5cf9292e429146e736ed76d0d4053c90635"
+    },
+    "29": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 2 — Decision on application / section 29 How decision is to be made",
+      "provision_key": "v3:516d202980c5147dea6590506e431af85810f7dcfc6fdeeff6aab078dd858617",
+      "text_sha256": "2f7605b73924d5a257774ab146be2ad8488815f8715bb206ab7dc2834e4f3d38"
+    },
+    "29A": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 2 — Decision on application / section 29A Person by whom child support is payable must be Australian resident or resident of reciprocating jurisdiction",
+      "provision_key": "v3:18b1831888a944e17b7521f06b50381ff23eb129c92b00c9dd4e808731c3cde3",
+      "text_sha256": "1ebb1b446005c742539a40be4b0e2284292dc78a207fdf17d426c984ecfe53e9"
+    },
+    "29B": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 2 — Decision on application / section 29B Applications by residents of reciprocating jurisdictions",
+      "provision_key": "v3:360b972383ae746822540cb0c4f0379aeaf97fd21f56afeda7a6147918e41921",
+      "text_sha256": "c3234ca692f6da7f627a946e215886eb6c9273171a4ab818a19dbb505bc7fa9b"
+    },
+    "30": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 2 — Decision on application / section 30 Decision on application",
+      "provision_key": "v3:b1839074568603e6cd6c5734cdd3c5648b5bb99b238a555a9197badb42f66a72",
+      "text_sha256": "afd5a4b71ff8d6e805258254dc3b021ab1eeaf30721d637611b583c358cea2e4"
+    },
+    "30A": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 2 — Decision on application / section 30A No administrative assessment or acceptance of agreement if contrary to international maintenance arrangement",
+      "provision_key": "v3:4d681213dca217fce7a1061f361a3bb0ec6d3e45a49c6d99a52fe1f42d653174",
+      "text_sha256": "bf3031b8a3abc87e73d1e6756ff9f613ae25a7ba3699a1195f89d62c99c5a3a1"
+    },
+    "30B": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 2 — Decision on application / section 30B Registrar may refuse application for administrative assessment if overseas liability already registered",
+      "provision_key": "v3:74dedbc84a9bfc217366490cfc4a2b661e0705609ab10cfe84dbc55547a8c4c1",
+      "text_sha256": "dabc12a775304a948f9e7105c36d351e56e061bdf0d8f5e829deb31b07483263"
+    },
+    "31": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 2 — Decision on application / section 31 Requirement to assess child support on acceptance of application",
+      "provision_key": "v3:e2bea2389c1517abffa7b9e22bf144a87050934146247b9cc19a92b439c84226",
+      "text_sha256": "ea60c3af51b84fdce49240eaea5182644cb620d7ae653fbee0957ecdf193bd93"
+    },
+    "32": {
+      "locator": "Part 4 — Applications to Registrar for administrative assessment of child support / Division 2 — Decision on application / section 32 Withdrawal of application by applicant",
+      "provision_key": "v3:6a48ab0504e55ab7093bc8f954ed83f3d4af8f25cb50f1e67abb7a620cd649c1",
+      "text_sha256": "858e28d2004f4e7f42ac69b872ade6b1541df922e2c41e384b268cfcb1807c1b"
+    }
+  },
+  "amendment_bridge": {
+    "source": {
+      "key": "regulatory-reform-omnibus-act-2026",
+      "version_id": "C2026A00087",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2026A00087/asmade/2026-12-18/text/original/epub",
+      "sha256": "b0747fc9c27be47e45084a0391c220ae68b79514ba74bef500dfea6c90d4673b"
+    },
+    "schedule": "2",
+    "items": [
+      27,
+      28
+    ],
+    "directly_amended_section": "5B",
+    "excerpt_sha256": "b0026dbae0789dd25d614b59d479448b95adb0c33ec19b6e977885d4f2879183",
+    "limits": "Direct textual amendments only. Other modifications and transitional rules require separate review."
+  }
+}

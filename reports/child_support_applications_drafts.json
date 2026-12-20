@@ -1,0 +1,232 @@
+{
+  "config": {
+    "source_key": "child-support-assessment-act-1989",
+    "version_id": "C2026C00532",
+    "source_sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f",
+    "model": "qwen3:8b",
+    "jobs": {
+      "29A(3)": {
+        "section": "29A",
+        "focus": "3",
+        "task": "Determine whether the two conditions for proper making under subsection 29A(3) hold, assuming the Registrar has determined support is reasonably likely to be payable.",
+        "inputs": [
+          "child_exception",
+          "parent_reciprocating"
+        ]
+      },
+      "29B(1)": {
+        "section": "29B",
+        "focus": "1",
+        "task": "Determine whether the filing route complies with subsection 29B(1), assuming the applicant is a resident of a reciprocating jurisdiction. The three routes are alternatives.",
+        "inputs": [
+          "person_via_authority",
+          "authority_believes_to_applicant",
+          "authority_on_behalf",
+          "applicant_believes_payable",
+          "direct_filing"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "29A(3)": {
+      "binding": {
+        "section": "29A",
+        "focus": "3",
+        "start": 460,
+        "end": 963,
+        "text_sha256": "c3e8fc194886836d1e3d373fa6b6063ea545be488287f4b4e178274dd4505729"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2294.81,
+            "prompt_sha256": "4cdcf4b3e263ca77767ed14f49848a961dfb319d6ed36d7f4dd6c67b5830f249",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 439,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 137078826,
+            "input_vocabulary": [
+              "child_exception",
+              "parent_reciprocating"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "proper_making",
+        "meaning": "true means the application is taken to have been properly made under subsection 29A(3) as per the Registrar's determination",
+        "inputs": [
+          "child_exception",
+          "parent_reciprocating"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "child_exception",
+              "value": false
+            },
+            {
+              "input": "parent_reciprocating",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the Registrar's determination that support is reasonably likely to be payable is assumed",
+          "the exact definition of 'reciprocating jurisdiction' is not modeled",
+          "the application date and residency status are not modeled as dynamic inputs"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "child_exception"
+            }
+          },
+          {
+            "var": "parent_reciprocating"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 397,
+        "sha256": "a2eefbfffc33290e98571b4f706d8a9d3837c39299ef03aa10874263bd63e04d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_proper_making (arg_child_exception arg_parent_reciprocating : Bool) : Bool :=\n  ((!arg_child_exception) && arg_parent_reciprocating)\ntheorem candidate_proper_making_has_true_case : candidate_proper_making false true = true := by decide\ntheorem candidate_proper_making_has_false_case : candidate_proper_making false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "29B(1)": {
+      "binding": {
+        "section": "29B",
+        "focus": "1",
+        "start": 61,
+        "end": 687,
+        "text_sha256": "e76995e2c942eb53bf0bf8b9fa9b87c0167e9f4a71de129d82a3b9e268b9fdcf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3340.65,
+            "prompt_sha256": "4daa719f42af0623ea2a96298b199b4574d11826e3faef32b460eb72ef3eae84",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 478,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 267,
+            "load_duration_ns": 131139002,
+            "input_vocabulary": [
+              "person_via_authority",
+              "authority_believes_to_applicant",
+              "authority_on_behalf",
+              "applicant_believes_payable",
+              "direct_filing"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "complies_with_route",
+        "meaning": "true means the filing route is one of the three specified in subsection 29B(1) for a resident of a reciprocating jurisdiction",
+        "inputs": [
+          "person_via_authority",
+          "authority_believes_to_applicant",
+          "authority_on_behalf",
+          "applicant_believes_payable",
+          "direct_filing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "person_via_authority",
+              "value": true
+            },
+            {
+              "input": "authority_believes_to_applicant",
+              "value": true
+            },
+            {
+              "input": "authority_on_behalf",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "applicant_believes_payable",
+              "value": true
+            },
+            {
+              "input": "direct_filing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'reciprocating jurisdiction'",
+          "does not model the requirement that the applicant must be a resident of a reciprocating jurisdiction",
+          "does not model the requirement that the application must be made under section 25 or 25A"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "person_via_authority"
+              },
+              {
+                "var": "authority_believes_to_applicant"
+              },
+              {
+                "var": "authority_on_behalf"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "applicant_believes_payable"
+              },
+              {
+                "var": "direct_filing"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 449,
+        "sha256": "acbe967ee4d014057d1a84bc511305e66ac4806be5d0d220d4e66d250eddae3e",
+        "truth_table_rows": 32,
+        "true_rows": 11,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_complies_with_route (arg_person_via_authority arg_authority_believes_to_applicant arg_authority_on_behalf arg_applicant_believes_payable arg_direct_filing : Bool) : Bool :=\n  ((arg_person_via_authority && arg_authority_believes_to_applicant && arg_authority_on_behalf) || (arg_applicant_believes_payable && arg_direct_filing))\ntheorem candidate_complies_with_route_has_true_case : candidate_complies_with_route false false false true true = true := by decide\ntheorem candidate_complies_with_route_has_false_case : candidate_complies_with_route false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "source_sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f",
+  "drafts_sha256": "3d77ee6f01e4a3408bdf67b06b1d5afb1abbdc29a64d4ce51fe58a87d6636d75",
+  "model_sha256": "f3fd2cf1be6c617c6d94dea9b6f744abdd429b5ca3c7e74d113098d23dd71a18",
+  "checks_sha256": "50b03373ecc11649dde04c87e541cfdb12ef9e8f4d73ec2eb380cfa5559d214d",
+  "usage": {
+    "attempts": 2,
+    "prompt_tokens": 917,
+    "generated_tokens": 453,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "29A(3)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "29B(1)",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 12,
+      "witnesses": [
+        {
+          "inputs": {
+            "person_via_authority": false,
+            "authority_believes_to_applicant": true,
+            "authority_on_behalf": true,
+            "applicant_believes_payable": false,
+            "direct_filing": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": false,
+            "authority_believes_to_applicant": true,
+            "authority_on_behalf": true,
+            "applicant_believes_payable": false,
+            "direct_filing": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": false,
+            "authority_believes_to_applicant": true,
+            "authority_on_behalf": true,
+            "applicant_believes_payable": true,
+            "direct_filing": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": true,
+            "authority_believes_to_applicant": false,
+            "authority_on_behalf": false,
+            "applicant_believes_payable": false,
+            "direct_filing": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": true,
+            "authority_believes_to_applicant": false,
+            "authority_on_behalf": false,
+            "applicant_believes_payable": false,
+            "direct_filing": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": true,
+            "authority_believes_to_applicant": false,
+            "authority_on_behalf": false,
+            "applicant_believes_payable": true,
+            "direct_filing": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": true,
+            "authority_believes_to_applicant": false,
+            "authority_on_behalf": true,
+            "applicant_believes_payable": false,
+            "direct_filing": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": true,
+            "authority_believes_to_applicant": false,
+            "authority_on_behalf": true,
+            "applicant_believes_payable": false,
+            "direct_filing": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": true,
+            "authority_believes_to_applicant": false,
+            "authority_on_behalf": true,
+            "applicant_believes_payable": true,
+            "direct_filing": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": true,
+            "authority_believes_to_applicant": true,
+            "authority_on_behalf": false,
+            "applicant_believes_payable": false,
+            "direct_filing": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": true,
+            "authority_believes_to_applicant": true,
+            "authority_on_behalf": false,
+            "applicant_believes_payable": false,
+            "direct_filing": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "person_via_authority": true,
+            "authority_believes_to_applicant": true,
+            "authority_on_behalf": false,
+            "applicant_believes_payable": true,
+            "direct_filing": false
+          },
+          "draft": false,
+          "reviewed": true
+        }
+      ]
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied statutory mappings."
+}

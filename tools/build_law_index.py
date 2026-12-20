@@ -49,7 +49,7 @@ def build():
                  "data/superannuation_authority_source.json", "data/aged_care_governance_source.json",
                  "data/bankruptcy_application_source.json", "data/banking_financial_claims_source.json",
                  "data/banking_regulations_2026_source.json", "data/reserve_bank_governance_source.json",
-                 "data/human_rights_complaints_source.json"):
+                 "data/human_rights_complaints_source.json", "data/child_support_applications_source.json"):
         selected = read(ROOT / path)
         selected_models[(selected["source_key"], selected["version_id"])] = selected
     bridge = read(ROOT / "reports/corporations_version_bridge.json")["newer"]
@@ -164,6 +164,8 @@ def markdown(entries):
                 model += " · [Financial claims scheme](docs/BANKING_FINANCIAL_CLAIMS.md) · [Unclaimed moneys](docs/BANKING_UNCLAIMED_MONEYS.md)"
             if (e["key"], e["version"]) == ("income-tax-assessment-act-1997", "C2026C00558"):
                 model += " · [Current core rules](docs/INCOME_TAX_CORE_CURRENT.md) · [Core Lean](LeanAuLaw/Commonwealth/IncomeTaxCoreCurrent.lean)"
+            if (e["key"], e["version"]) == ("child-support-assessment-act-1989", "C2026C00532"):
+                model += " · [Child support applications](docs/CHILD_SUPPORT_APPLICATIONS.md)"
             if (e["key"], e["version"]) == ("bankruptcy-act-1966", "C2026C00215"):
                 model += " · [Bankruptcy discharge](docs/BANKRUPTCY_DISCHARGE.md)"
             if (e["key"], e["version"]) == ("crimes-act-1914", "C2026C00528"):

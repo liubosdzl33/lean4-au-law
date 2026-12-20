@@ -1,0 +1,20 @@
+{
+  "spec_sha256": "557ca6c8b6c9fe3809771aa611739ff6f3084b876eb1f842d089f5e428a958c2",
+  "model_sha256": "1ccc58fee2f1e7ac283c2504abe6abd4046813fb658a6dc2d783c2aadfc8d8d7",
+  "source_version": "C2025C00341",
+  "provisions": {
+    "60F": {
+      "key": "v3:cd3460f002cbd735b52ae41ed4ef37990541da5849ed169ba0b05bcb23458845",
+      "sha256": "b03976b34547088effc79180acf4d06be94ce6dca181b3e0f1fc389254ece585"
+    },
+    "60G": {
+      "key": "v3:aebfa668c662660ba655aca35404b056a703240c583c972b9fed73de3f925a56",
+      "sha256": "47a112fc4f798d32c43766c2dfb2f1da2b03ae9dd7eac7736632480d8fad9eb1"
+    },
+    "60HA": {
+      "key": "v3:1dfb6874951a2e14079dd299de73b5291a1b79a0608b4fd3045e92021dd4043c",
+      "sha256": "86be710b49678d28d56ab9473d11e6f8cb9682fc0ae0b2588c120fc935261d4e"
+    }
+  },
+  "limits": "Initial child status, subsequent adoption classification, court authority and required considerations are supplied for the same child."
+}

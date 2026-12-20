@@ -62,6 +62,8 @@ jobs:
           python3 -m tools.export_schedule_lean check --bundle proposals/competition-consumer-act-2010-C2026C00486-schedule2-20261220 --verify-source --verify-lean
       - name: Compare selected Consumer Law drafts with reviewed predicates
         run: python3 -m tools.compare_schedule_consumer_drafts --check
+      - name: Check Family Law child status source and proofs
+        run: python3 -m tools.check_family_child_status --check --verify-source --verify-lean
       - name: Check Family Law parentage source and proofs
         run: python3 -m tools.check_family_parentage --check --verify-source --verify-lean
       - name: Check Family Law abuse information source and proofs

@@ -32,17 +32,25 @@ LAN clients with the firewall, and do not forward it to the internet.
 
 ## Verify from the primary workstation
 
-On 20 December the M3 name resolved to `192.168.1.63` and the M1 to
-`192.168.1.25`. Both returned HTTP 401 for `/v1/models`. Addresses can change.
+On 20 December the M3 name resolved to `192.168.1.128` and the M1 to
+`192.168.1.25`. Both returned HTTP 401 for `/v1/models`, and neither answered
+on port 8001. The M3 worker configuration was updated from its previous
+address. Addresses can change, so use the current LAN IP on each Mac.
 After restarting, run
 
 ```sh
-curl --noproxy '*' --fail http://192.168.1.63:8000/v1/models
+curl --noproxy '*' --fail http://192.168.1.128:8000/v1/models
 curl --noproxy '*' --fail http://192.168.1.25:8000/v1/models
 ```
 
 Both should return JSON with a `data` list without an Authorization header.
 A working chat page or health route alone does not verify inference access.
+Check the idle service too, using the corresponding IP on each Mac.
+
+```sh
+curl --noproxy '*' --fail http://192.168.1.128:8001/idle
+curl --noproxy '*' --fail http://192.168.1.25:8001/idle
+```
 
 ## Worker configuration
 

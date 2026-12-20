@@ -1,0 +1,48 @@
+{
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "drafts_sha256": "625f085293582b4a24e343a623c0e46bbc59fa503b1b97d57fa60fbf4bb5d1a3",
+  "model_sha256": "f3be9f03f6fae7ef6a740d4208f24a784ae1d04d8bcbe14bb9da823d7cc6ac23",
+  "checks_sha256": "b6b5483eb3cd9b02e6b3c35a850878b94090d738feafb5c05bf7ee69476a47f5",
+  "usage": {
+    "attempts": 3,
+    "prompt_tokens": 1488,
+    "generated_tokens": 575,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "45AM(1)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "45AL(1)",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "qualifying_basis": false,
+            "notice_gives_particulars": true,
+            "notice_in_force": true
+          },
+          "draft": true,
+          "reviewed": false
+        },
+        {
+          "inputs": {
+            "qualifying_basis": true,
+            "notice_gives_particulars": true,
+            "notice_in_force": true
+          },
+          "draft": false,
+          "reviewed": true
+        }
+      ]
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied statutory mappings."
+}

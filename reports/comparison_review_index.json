@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 235,
-    "counted_rows": 1581,
-    "assignments": 33668,
-    "disagreements": 10028,
-    "reports_with_disagreements": 181,
+    "reports": 236,
+    "counted_rows": 1583,
+    "assignments": 33680,
+    "disagreements": 10030,
+    "reports_with_disagreements": 182,
     "uncounted_rows": 285,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -1134,6 +1134,24 @@
           "row": 3,
           "label": "115-45(2)",
           "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "cartel_provisions_comparisons.json",
+      "sha256": "a5285097222ce171fb5a1c75c103f7fe0a52bcf3d2fb6f6ede12a02e2a288c76",
+      "counted_rows": 2,
+      "assignments": 12,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "45AL(1)",
+          "assignments": 8,
           "disagreements": 2
         }
       ],

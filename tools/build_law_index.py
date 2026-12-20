@@ -161,6 +161,8 @@ def markdown(entries):
                 model += " · [Financial claims scheme](docs/BANKING_FINANCIAL_CLAIMS.md) · [Unclaimed moneys](docs/BANKING_UNCLAIMED_MONEYS.md)"
             if (e["key"], e["version"]) == ("income-tax-assessment-act-1997", "C2026C00558"):
                 model += " · [Current core rules](docs/INCOME_TAX_CORE_CURRENT.md) · [Core Lean](LeanAuLaw/Commonwealth/IncomeTaxCoreCurrent.lean)"
+            if (e["key"], e["version"]) == ("competition-consumer-act-2010", "C2026C00486"):
+                model += " · [Cartel provisions](docs/CARTEL_PROVISIONS.md) · [Competition conduct](docs/COMPETITION_CONDUCT.md)"
             if (e["key"], e["version"]) == ("corporations-act-2001", "C2026C00553"):
                 model += " · [Voluntary administration](docs/CORPORATE_VOLUNTARY_ADMINISTRATION.md)"
             if (e["jurisdiction"] != "Commonwealth" or e["status"] in {"Selected Lean model", "Version-bridged selected rules"}) and e["structure_path"] and e["structure_path"] != e["model_path"]:

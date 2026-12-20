@@ -362,6 +362,9 @@ jobs:
           python3 -m tools.check_income_tax_core_bridge --check --verify-source --verify-lean
           python3 -m tools.draft_income_tax_core --check
           python3 -m tools.compare_income_tax_core_drafts --check --verify-lean
+          python3 -m tools.check_cartel_provisions --check --verify-source --verify-lean
+          python3 -m tools.draft_cartel_provisions --check
+          python3 -m tools.compare_cartel_provisions_drafts --check --verify-lean
           python3 tools/draft_gst_residential.py --check
           python3 tools/compare_gst_residential_drafts.py --check --verify-lean
           python3 tools/draft_gst_special_supplies.py --check

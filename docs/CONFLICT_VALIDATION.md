@@ -373,3 +373,12 @@ text for 12 selected sections across two compilations. The [Lean model](../LeanA
 proves that its positive taxable income and ordinary tax loss screens cannot
 both hold for the same supplied amounts. This result depends on the modeled
 ordinary calculation and nonnegative adjusted net exempt income.
+
+## Cartel provisions and exceptions
+
+The [cartel model](CARTEL_PROVISIONS.md) checks 2,471 selected combinations.
+The proofs distinguish the purpose and effect routes, require matching
+competition, and separate fault from the civil elements. Exceptions are
+evaluated for the relevant conduct and extent. These checks cannot resolve
+whether a real arrangement meets a statutory definition or whether an
+exception applies.

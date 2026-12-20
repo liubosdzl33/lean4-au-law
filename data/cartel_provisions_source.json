@@ -1,0 +1,89 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+  "act": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "series_id": "C2004A00109",
+    "version_id": "C2026C00486",
+    "version_date": "2026-10-27",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "model_path": "LeanAuLaw/Commonwealth/CartelProvisions.lean",
+  "sections": {
+    "45AD": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision A — Introduction / section 45AD Cartel provisions",
+      "provision_key": "v3:558528e7d69f1eb1d4584e2a5529be55ac025a5438ea3b5015619689d4861d9a",
+      "text_sha256": "5aaccec8539f7e55fb8c966ffcd02baf1f945f90b8c697714ba391005f534896"
+    },
+    "45AF": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision B — Offences etc. / section 45AF Making a contract etc. containing a cartel provision",
+      "provision_key": "v3:2ec42964d8d88355e5695e0d4445ee9c7a395d433ff181ab97a884f076ef66f4",
+      "text_sha256": "bed48dbbcfadad3985963ff4fd36cfad00aed64ec0122b1ef0ccb03f14b55178"
+    },
+    "45AG": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision B — Offences etc. / section 45AG Giving effect to a cartel provision",
+      "provision_key": "v3:387b89f10b15b851622b59fac5cc79eea88cb2366cc018d8559d7ebec6ccc010",
+      "text_sha256": "259e8e47b1a63a8277a654f46a6243f88841b629024507f38bc7fe0d1ead63f8"
+    },
+    "45AJ": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision C — Civil penalty provisions / section 45AJ Making a contract etc. containing a cartel provision",
+      "provision_key": "v3:e0bb99865601da1cfe99d2ce923a66de94c0ed986c0c1ea6d1286f6c88a75b9d",
+      "text_sha256": "b4c7549f454bc4b5c6feb6d8b2288817d55f2628383d2a170db6a4dfb0b84001"
+    },
+    "45AK": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision C — Civil penalty provisions / section 45AK Giving effect to a cartel provision",
+      "provision_key": "v3:c42608d7e50dc31454c59d07de10d5b0c069a0f54768ad1468923ad76004855b",
+      "text_sha256": "6f12155f6f46c4a9df12d2af20863d4f236ccf51e43ec349d1dd11400193e7b6"
+    },
+    "45AL": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision D — Exceptions / section 45AL Conduct notified",
+      "provision_key": "v3:b2c35596837c3c79a24fc05d393843a8116d5609caebd4cc7acd88751c94bb60",
+      "text_sha256": "d2e7eef8e4d67adf62122d5fad21fa6c5f72bd3caaee5db9ec4db809e0671d9b"
+    },
+    "45AM": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision D — Exceptions / section 45AM Cartel provision subject to grant of authorisation",
+      "provision_key": "v3:2a80629e1a667656fdf083a293dc0198c81e1d7404fbca059de218f674dfc21e",
+      "text_sha256": "ec9f06d152f7381c371c4230db8751b79345f61476d8e20631cc553ab3c777c2"
+    },
+    "45AN": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision D — Exceptions / section 45AN Contracts, arrangements or understandings between related bodies corporate",
+      "provision_key": "v3:84a2ebf357fad48f8cf3048d12775d99da3ee3292a6f88baa3f0f2077104ac0f",
+      "text_sha256": "10f0415bbd20a975369994f450dc84489a3d4284a9b15fb72d84a8d390c5355e"
+    },
+    "45AO": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision D — Exceptions / section 45AO Joint ventures—prosecution",
+      "provision_key": "v3:3224eb3c957a73badbbdc74d29ca350969fc0fb8ca54e82ff586126fdd5d7cee",
+      "text_sha256": "99fa119c9d5f06426622c57beeb21c1b047552380967d2ce61feae70e0932d1c"
+    },
+    "45AP": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision D — Exceptions / section 45AP Joint ventures—civil penalty proceedings",
+      "provision_key": "v3:74495c4788fbbd043f55be9dfbc55b04036faca370d81baced0a1aee328f9692",
+      "text_sha256": "252668632e5f59650ab2aa1f694aa82b03ce8c95424e075ab63ec03616cb4b19"
+    },
+    "45AQ": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision D — Exceptions / section 45AQ Resale price maintenance",
+      "provision_key": "v3:4cca654496d210aa546ebee7d495e03e5bd8b1c2f15fe75c8a5b3e21f58df261",
+      "text_sha256": "5d65477b0ab343bee11d136d8ab08322b83b58dd7a46912e1db2c281f8b883ce"
+    },
+    "45AR": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision D — Exceptions / section 45AR Exclusive dealing",
+      "provision_key": "v3:bc4f7207f56e86d491cd55ea87091e02315146e33a16899386c11a7ca672b269",
+      "text_sha256": "c9b2ffb7bbd998791a56c56f5943a6535e920f59aa3cfeee7989901400868aeb"
+    },
+    "45AS": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision D — Exceptions / section 45AS Dual listed company arrangement",
+      "provision_key": "v3:9e394c2793f830d38d46f33f17cd2a32fcd9070977c34ec1bea7d2041ca31da7",
+      "text_sha256": "9c1264b7c29c68bc5fcd5074b732f081096a56ad77830107304f865916948c0d"
+    },
+    "45AT": {
+      "locator": "Chapter 3 — Restrictive trade practices / Part IV — Restrictive trade practices / Division 1 — Cartel conduct / Subdivision D — Exceptions / section 45AT Acquisition of shares or assets",
+      "provision_key": "v3:674b48bf156470248b83c338e1305f46a2b2701ff7fb57965d9cc3634a6b331b",
+      "text_sha256": "125889152d3f91ca821ce95067b5abcd01f0766e6cd4435ba1d9f8f7b897a450"
+    }
+  }
+}

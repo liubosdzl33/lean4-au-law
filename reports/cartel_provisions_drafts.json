@@ -1,0 +1,238 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "45AM(1)": {
+        "section": "45AM",
+        "focus": "1",
+        "task": "Determine whether the conditional authorisation exception applies to making the contract under subsection 45AM(1).",
+        "inputs": [
+          "contract_conditional_on_authorisation",
+          "application_within_14_days"
+        ]
+      },
+      "45AL(1)": {
+        "section": "45AL",
+        "focus": "1",
+        "task": "Determine whether subsection 45AL(1) applies to the relevant extent. The qualifying basis excludes the bid purpose in 45AD(3)(c).",
+        "inputs": [
+          "qualifying_basis",
+          "notice_gives_particulars",
+          "notice_in_force"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "45AM(1)": {
+      "binding": {
+        "section": "45AM",
+        "focus": "1",
+        "start": 56,
+        "end": 639,
+        "text_sha256": "8eeade84151eb477708a4e20bd622a285dc7a8f039a2afd040ed36294fd5fb1c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2121.12,
+            "prompt_sha256": "899254a2f46e862b3842bb55214e1fd252aa94fd38107c2b4d6e8bf57974288b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 457,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 126058595,
+            "input_vocabulary": [
+              "contract_conditional_on_authorisation",
+              "application_within_14_days"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "contract_conditional_on_authorisation",
+            "meaning": "true means the contract is subject to a condition that the provision will not come into force unless and until the corporation is granted an authorisation to give effect to the provision",
+            "inputs": [
+              "contract_conditional_on_authorisation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "contract_conditional_on_authorisation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "application_within_14_days is not modeled as a separate gate",
+              "the evidential burden is not modeled as a separate gate",
+              "the interaction between the condition and the 14-day application is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2154.54,
+            "prompt_sha256": "89ef411671d3c6d4610729a13ace9fb78e82626a3acfc3795da2f75d78ef79a9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 491,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 127898985,
+            "input_vocabulary": [
+              "contract_conditional_on_authorisation",
+              "application_within_14_days"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "contract_conditional_on_authorisation",
+        "meaning": "true means the contract is subject to a condition that the provision will not come into force unless and until the corporation is granted an authorisation to give effect to the provision",
+        "inputs": [
+          "contract_conditional_on_authorisation",
+          "application_within_14_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "contract_conditional_on_authorisation",
+              "value": true
+            },
+            {
+              "input": "application_within_14_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the note in L4 about the evidential burden is not modeled",
+          "the reference to subsection 13.3(3) and subsection (2) of this section is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "contract_conditional_on_authorisation"
+          },
+          {
+            "var": "application_within_14_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 411,
+        "sha256": "ac1590d2038978f20a933b52bf4265e5062ba312727738204b467cf9e5382fbd",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_contract_conditional_on_authorisation (arg_contract_conditional_on_authorisation arg_application_within_14_days : Bool) : Bool :=\n  (arg_contract_conditional_on_authorisation && arg_application_within_14_days)\ntheorem candidate_contract_conditional_on_authorisation_has_true_case : candidate_contract_conditional_on_authorisation true true = true := by decide\ntheorem candidate_contract_conditional_on_authorisation_has_false_case : candidate_contract_conditional_on_authorisation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "45AL(1)": {
+      "binding": {
+        "section": "45AL",
+        "focus": "1",
+        "start": 22,
+        "end": 808,
+        "text_sha256": "7e407ec55222109e4ff220cc84f1c838ff03acbd5bd805598b36702961b93b1a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3181.74,
+            "prompt_sha256": "287385c360169520b8c5803db6ddba108eccab321641504863c7a6c657484029",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 540,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 129515269,
+            "input_vocabulary": [
+              "qualifying_basis",
+              "notice_gives_particulars",
+              "notice_in_force"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "subsection_45al_1_applies",
+        "meaning": "true means the subsection 45AL(1) applies to the relevant extent",
+        "inputs": [
+          "qualifying_basis",
+          "notice_gives_particulars",
+          "notice_in_force"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "qualifying_basis",
+              "value": false
+            },
+            {
+              "input": "notice_gives_particulars",
+              "value": true
+            },
+            {
+              "input": "notice_in_force",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the purpose of the cartel provision is not excluded by 45AD(3)(c)",
+          "the evidential burden is not modeled",
+          "the note about the defendant's burden is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "qualifying_basis"
+            }
+          },
+          {
+            "var": "notice_gives_particulars"
+          },
+          {
+            "var": "notice_in_force"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 292,
+        "sha256": "671fffee94ebc9c79bb9c49b578f825a576cbf94a7196dac8c23a3aece0eaea9",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_subsection_45al_1_applies (arg_qualifying_basis arg_notice_gives_particulars arg_notice_in_force : Bool) : Bool :=\n  ((!arg_qualifying_basis) && arg_notice_gives_particulars && arg_notice_in_force)\ntheorem candidate_subsection_45al_1_applies_has_true_case : candidate_subsection_45al_1_applies false true true = true := by decide\ntheorem candidate_subsection_45al_1_applies_has_false_case : candidate_subsection_45al_1_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

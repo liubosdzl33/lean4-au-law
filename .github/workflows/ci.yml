@@ -96,8 +96,8 @@ jobs:
           python3 -m tools.check_consumer_post_ban_conference --check
           python3 -m tools.check_social_security_transition_correspondence --check
           python3 -m tools.check_administrative_review_scope --check
-          python3 -m tools.check_gst_food --check --verify-lean
-          python3 -m tools.check_gst_turnover --check --verify-lean
+          python3 -m tools.check_gst_food --check
+          python3 -m tools.check_gst_turnover --check
           python3 -m tools.compare_social_security_transition_draft --check
           python3 -m tools.summarize_completion_estimate --baseline reports/segment_campaign_snapshot_20261220_1115_aedt.json --current reports/segment_campaign_snapshot_20261220_1200_aedt.json --output reports/completion_estimate_20261220_1200_aedt.json --check
           python3 -m tools.check_consumer_multiple_failure_transition --check

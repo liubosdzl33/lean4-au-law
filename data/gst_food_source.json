@@ -1,4 +1,8 @@
 {
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "model_path": "LeanAuLaw/Commonwealth/GstFood.lean",
   "act": {
     "key": "goods-and-services-tax-act-1999",
     "title": "A New Tax System (Goods and Services Tax) Act 1999",

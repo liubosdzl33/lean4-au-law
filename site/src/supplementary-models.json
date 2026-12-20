@@ -1070,5 +1070,21 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerGuaranteeLimitations.lean",
     "label": "Consumer guarantee limitations",
     "short_label": "Guarantee limits"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_food_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstFood.lean",
+    "label": "GST food exclusions",
+    "short_label": "GST food"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_turnover_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstTurnover.lean",
+    "label": "GST turnover calculations",
+    "short_label": "GST turnover"
   }
 ]

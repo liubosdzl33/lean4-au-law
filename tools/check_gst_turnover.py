@@ -26,7 +26,8 @@ def digest(data):
 
 def source_pins():
     act = act_source()
-    return dict(act=identity(act), act_sections=section_pins(act, ACT_LABELS),
+    return dict(source_key=act["key"], version_id=act["version_id"], source_sha256=act["sha256"],
+                model_path=str(MODEL.relative_to(ROOT)), act=identity(act), act_sections=section_pins(act, ACT_LABELS),
                 regulations=identity(REG), regulation_sections=section_pins(REG, REG_LABELS))
 
 

@@ -46,7 +46,8 @@ def section_pins(source, labels):
 def source_pins():
     act = act_source()
     schedules = {s["label"]: s for s in extract(fetch_payload(act))}
-    return dict(act=identity(act), act_sections=section_pins(act, LABELS),
+    return dict(source_key=act["key"], version_id=act["version_id"], source_sha256=act["sha256"],
+                model_path=str(MODEL.relative_to(ROOT)), act=identity(act), act_sections=section_pins(act, LABELS),
                 schedules={n: dict(heading=schedules[n]["heading"],
                                    candidate_sha256=canonical_digest(schedules[n])) for n in ("1", "2")},
                 regulations=identity(REG), regulation_sections=section_pins(REG, REG_LABELS))

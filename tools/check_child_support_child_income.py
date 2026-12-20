@@ -65,7 +65,7 @@ def source_pins():
     return dict(source_key=source["key"], version_id=source["version_id"],
                 source_sha256=source["sha256"], source_url=source["url"],
                 sections=source_sections(source, ["41"]), formula_images=formula_images(source),
-                model=str(MODEL.relative_to(ROOT)))
+                model_path=str(MODEL.relative_to(ROOT)))
 
 
 def checks():

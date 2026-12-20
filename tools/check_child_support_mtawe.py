@@ -30,7 +30,7 @@ def source_pins():
                 source_sha256=source["sha256"], source_url=source["url"],
                 source=identity(source), sections=source_sections(source, ["5A", "45"]),
                 section45_formula={k: v for k, v in image.items() if k != "subsection"},
-                model=str(MODEL.relative_to(ROOT)))
+                model_path=str(MODEL.relative_to(ROOT)))
 
 
 def lit(value):

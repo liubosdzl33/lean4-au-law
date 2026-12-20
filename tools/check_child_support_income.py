@@ -26,7 +26,7 @@ def source_pins():
     source = json.loads(BASE.read_text())["sources"][0]
     return dict(source_key=source["key"], version_id=source["version_id"],
                 source_sha256=source["sha256"], source_url=source["url"], source=identity(source),
-                sections=source_sections(source, ["42", "43"]), model=str(MODEL.relative_to(ROOT)),
+                sections=source_sections(source, ["42", "43"]), model_path=str(MODEL.relative_to(ROOT)),
                 dependencies=["data/child_support_foreign_income_source.json"])
 
 

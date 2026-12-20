@@ -36,5 +36,5 @@
       "sha256": "008615264e657f174b07290623b3f46bd4d9c39a326ec2f7361330095c09aead"
     }
   ],
-  "model": "LeanAuLaw/Commonwealth/ChildSupportChildIncome.lean"
+  "model_path": "LeanAuLaw/Commonwealth/ChildSupportChildIncome.lean"
 }

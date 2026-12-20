@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "index_sha256": "db1f2a4e4a98729728023d54a3b13b87c6118d075ae743413163e9461064346b",
-  "supplementary_sha256": "d130b69ab3946aac3acc6e7ba82d00bcabe2e7568d02b8f5ce2017881e9e5ca9",
+  "index_sha256": "cd62c78b76e5f7d6c3f734947d1d2e308bd2921c969fa083cd1bb1e6aae57a90",
+  "supplementary_sha256": "e64a2ebf84c51aca01654758a164cdf9ad3c07090175b54eee579525c6c5d2a5",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "indexed_versions": 75,
-  "supplementary_models": 147,
+  "supplementary_models": 152,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -126,7 +126,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
       "manifest": "data/campaign_manifests/a-new-tax-system-family-assistance-act-1999-C2026C00559.json",
       "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefit.lean",
-      "supplementary_models": 7
+      "supplementary_models": 8
     },
     {
       "key": "goods-and-services-tax-act-1999",
@@ -280,7 +280,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
       "manifest": "data/campaign_manifests/child-support-assessment-act-1989-C2026C00532.json",
       "model_path": "LeanAuLaw/Commonwealth/ChildSupportApplications.lean",
-      "supplementary_models": 0
+      "supplementary_models": 4
     },
     {
       "key": "commonwealth-electoral-act-1918",

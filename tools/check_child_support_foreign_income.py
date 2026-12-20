@@ -61,7 +61,7 @@ def source_pins():
     return dict(source_key=base["key"], version_id=base["version_id"],
                 source_sha256=base["sha256"], source_url=base["url"],
                 sections=source_sections(base, ["5B"]), base=identity(base),
-                overlay=overlay(amendment), model=str(MODEL.relative_to(ROOT)),
+                overlay=overlay(amendment), model_path=str(MODEL.relative_to(ROOT)),
                 limits="Derived overlay, not an official compilation. Commencement and legal classifications require review.")
 
 

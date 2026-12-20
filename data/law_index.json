@@ -125,7 +125,7 @@
     "official_url": "https://www.legislation.gov.au/C2004A03366/2026-09-18/2026-09-18/text/original/epub",
     "register_url": "https://www.legislation.gov.au/C2004A03366/2026-09-18/2026-09-18/text/original/epub",
     "model_path": "LeanAuLaw/Commonwealth/HumanRightsComplaints.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAustralianHumanRightsCommissionAct1986.lean",
     "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/australian-human-rights-commission-act-1986-C2026C00416.json"
   },
@@ -164,7 +164,7 @@
     "official_url": "https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub",
     "register_url": "https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub",
     "model_path": "LeanAuLaw/Commonwealth/BankingFinancialClaims.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceBankingRegulations2026.lean",
     "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/banking-regulations-2026-F2026L01684.json"
   },
@@ -203,7 +203,7 @@
     "official_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
     "register_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
     "model_path": "LeanAuLaw/Commonwealth/ChildSupportApplications.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceChildSupportAssessmentAct1989.lean",
     "status": "Historical compilation, selected Lean model",
     "manifest": "data/campaign_manifests/child-support-assessment-act-1989-C2026C00532.json"
   },
@@ -671,7 +671,7 @@
     "official_url": "https://www.legislation.gov.au/C1959A00004/2026-08-27/2026-08-27/text/original/epub",
     "register_url": "https://www.legislation.gov.au/C1959A00004/2026-08-27/2026-08-27/text/original/epub",
     "model_path": "LeanAuLaw/Commonwealth/ReserveBankGovernance.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceReserveBankAct1959.lean",
     "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/reserve-bank-act-1959-C2026C00375.json"
   },

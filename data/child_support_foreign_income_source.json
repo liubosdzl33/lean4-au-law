@@ -36,6 +36,6 @@
     "section": "5B",
     "excerpt_sha256": "4c0f409a13bb0c9b0fbb10dbaa1f6f51dbeb47bff39b25e88b10dbae10998bef"
   },
-  "model": "LeanAuLaw/Commonwealth/ChildSupportForeignIncome.lean",
+  "model_path": "LeanAuLaw/Commonwealth/ChildSupportForeignIncome.lean",
   "limits": "Derived overlay, not an official compilation. Commencement and legal classifications require review."
 }

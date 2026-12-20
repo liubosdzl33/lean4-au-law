@@ -7,9 +7,12 @@
     "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json": "6a2bca1185bcc7e233894261f0811e59ba73013c24f014cd57ed35cee9f0e8ee",
     "data/campaign_manifests/aged-care-act-2024-C2026C00490.json": "20860d5675b9870385d5046d775884367d556b683bde8b6def0d08bb8e09ed48",
     "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json": "dc906f445b07da7965322f6480137f1faa749db77ac5ea9b298a482d1344689d",
+    "data/campaign_manifests/australian-human-rights-commission-act-1986-C2026C00416.json": "ec8977f25ed8cdbd09f1ad416375fecad1ff8089d69bcc1fff6df168d7fb5b6d",
     "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
     "data/campaign_manifests/banking-act-1959-C2026C00104.json": "2b1ec1ac88baabd2329a7eefb9867538400fdf3e6d85995a70e51e1c8be3938f",
+    "data/campaign_manifests/banking-regulations-2026-F2026L01684.json": "5b0502bb6a416b9f2b9fd3c9e20d263c049fbca74b33794e68fa64b92a760e4c",
     "data/campaign_manifests/bankruptcy-act-1966-C2026C00215.json": "661791f7a1de1a8164968b698ad7b077504fc64895863a6f3250f16cd308be30",
+    "data/campaign_manifests/child-support-assessment-act-1989-C2026C00532.json": "15b87d9f86cc814ae8e3d9d3eeff952743207b607b19658aeed843b284a766b4",
     "data/campaign_manifests/commonwealth-and-biosecurity.json": "a472d01e493ee49e01d7b6a826aea0d737b1a6aeefea9b33578492ca0988bdbf",
     "data/campaign_manifests/commonwealth-electoral-act-1918-C2026C00260.json": "6caf5128987ab431713ef50dd6862e99be71ffe5aaef20ed5afced864f88e98b",
     "data/campaign_manifests/commonwealth-of-australia-constitution-act-C2013Q00005.json": "09efc460a002e38b167a6ec2167fb99e90bf558f3e335c683a7fad121f95735d",
@@ -36,6 +39,7 @@
     "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json": "feef4154cd6e946f4d7c68dc4b16fe2a988d071fc00e6733965f89eda08b8703",
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
     "data/campaign_manifests/public-governance-reporting-C2026C00499.json": "6e594ca6184643ee7ab87a47838673d208cf9f54106f99cb20aef7bda657d799",
+    "data/campaign_manifests/reserve-bank-act-1959-C2026C00375.json": "1598fbc562f1a079af5c16ee5c92cfdd6de40803d10ee4be9cb231c0057149e2",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
     "data/campaign_manifests/social-security-administration-act-1999-C2026C00442.json": "d1df23ebd770d66a18a71fc4a951ad91f3d87207ab8b6829d747d3270a2626d7",
     "data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json": "27d8a1520015431561765a004388dab26e5e6f94d1ea132f53c28c01ba79a21a",
@@ -477,6 +481,34 @@
       "module_name": "SourceAustralianCitizenshipAct2007"
     },
     {
+      "key": "australian-human-rights-commission-act-1986",
+      "title": "Australian Human Rights Commission Act 1986",
+      "series_id": "C2004A03366",
+      "version_id": "C2026C00416",
+      "version_date": "2026-09-18",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A03366/2026-09-18/2026-09-18/text/original/epub",
+      "sha256": "5fc993dab64f004a132ec65644b7aaabf3929135ccc741d1d0e11b55e8208342",
+      "origin_manifest": "data/campaign_manifests/australian-human-rights-commission-act-1986-C2026C00416.json",
+      "module_name": "SourceAustralianHumanRightsCommissionAct1986"
+    },
+    {
+      "key": "banking-regulations-2026",
+      "title": "Banking Regulations 2026",
+      "series_id": "F2026L01684",
+      "version_id": "F2026L01684",
+      "version_date": "2026-12-04",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub",
+      "sha256": "b73928bc30c1c9ac0e15dadaa98f6f1b9a6688edd50ccd9cbdddb6dde2917784",
+      "origin_manifest": "data/campaign_manifests/banking-regulations-2026-F2026L01684.json",
+      "module_name": "SourceBankingRegulations2026"
+    },
+    {
       "key": "bankruptcy-act-1966",
       "title": "Bankruptcy Act 1966",
       "series_id": "C1966A00033",
@@ -489,6 +521,20 @@
       "sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
       "origin_manifest": "data/campaign_manifests/bankruptcy-act-1966-C2026C00215.json",
       "module_name": "SourceBankruptcyAct1966"
+    },
+    {
+      "key": "child-support-assessment-act-1989",
+      "title": "Child Support (Assessment) Act 1989",
+      "series_id": "C2004A03872",
+      "version_id": "C2026C00532",
+      "version_date": "2026-11-27",
+      "status": "inForce",
+      "status_as_at": "2026-11-27",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+      "sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f",
+      "origin_manifest": "data/campaign_manifests/child-support-assessment-act-1989-C2026C00532.json",
+      "module_name": "SourceChildSupportAssessmentAct1989"
     },
     {
       "key": "biosecurity-act-2015",
@@ -732,6 +778,20 @@
       "sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d",
       "origin_manifest": "data/campaign_manifests/public-governance-reporting-C2026C00499.json",
       "module_name": "SourcePublicGovernancePerformanceAndAccountabilityRule2014"
+    },
+    {
+      "key": "reserve-bank-act-1959",
+      "title": "Reserve Bank Act 1959",
+      "series_id": "C1959A00004",
+      "version_id": "C2026C00375",
+      "version_date": "2026-08-27",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1959A00004/2026-08-27/2026-08-27/text/original/epub",
+      "sha256": "381d2fb9328a89cb20cd8f401d81537b5d47b8678557f00bfeaa270916b86f89",
+      "origin_manifest": "data/campaign_manifests/reserve-bank-act-1959-C2026C00375.json",
+      "module_name": "SourceReserveBankAct1959"
     },
     {
       "key": "social-security-administration-act-1999",

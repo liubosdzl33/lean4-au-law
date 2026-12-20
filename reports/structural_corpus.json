@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "1579c68726d5173b4d7e32d7c372906aacb73e7832eacd8f69fa69de16e8edeb",
+  "manifest_sha256": "433f8ef22b4baf5dee3ecc7ad077551621e33c85fb44f17c620585487132611e",
   "extractor_version": 5,
   "sources": [
     {
@@ -344,6 +344,28 @@
       "lean_sha256": "3cc0bd5dc60a04a1800cd040038f1a5402e7020391fb6f388e870d696cfc687d"
     },
     {
+      "source_key": "australian-human-rights-commission-act-1986",
+      "version_id": "C2026C00416",
+      "source_sha256": "5fc993dab64f004a132ec65644b7aaabf3929135ccc741d1d0e11b55e8208342",
+      "extractor_version": 5,
+      "heading_candidates": 134,
+      "local_label_candidates": 65,
+      "reference_candidates": 177,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAustralianHumanRightsCommissionAct1986.lean",
+      "lean_sha256": "8a948d3ce5a4c0121af2372d8c601c5ca6a7d1f8234bd17ffcea6a440ee087f2"
+    },
+    {
+      "source_key": "banking-regulations-2026",
+      "version_id": "F2026L01684",
+      "source_sha256": "b73928bc30c1c9ac0e15dadaa98f6f1b9a6688edd50ccd9cbdddb6dde2917784",
+      "extractor_version": 5,
+      "heading_candidates": 31,
+      "local_label_candidates": 2,
+      "reference_candidates": 47,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceBankingRegulations2026.lean",
+      "lean_sha256": "5315ef98d029d473eeca79ebd58c3dd8904fffa312fa1b90e7f6c29762a8260b"
+    },
+    {
       "source_key": "bankruptcy-act-1966",
       "version_id": "C2026C00215",
       "source_sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
@@ -353,6 +375,17 @@
       "reference_candidates": 1067,
       "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceBankruptcyAct1966.lean",
       "lean_sha256": "983aacbb1fd2b1f4142d09f0ee03e88a96a0170e667d17fdaea3885a4f307cdc"
+    },
+    {
+      "source_key": "child-support-assessment-act-1989",
+      "version_id": "C2026C00532",
+      "source_sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f",
+      "extractor_version": 5,
+      "heading_candidates": 310,
+      "local_label_candidates": 477,
+      "reference_candidates": 848,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceChildSupportAssessmentAct1989.lean",
+      "lean_sha256": "80f4c919e34780fc37d54d5e5dc3ee5f769266ca8581b4963688e6b7d464144f"
     },
     {
       "source_key": "biosecurity-act-2015",
@@ -542,6 +575,17 @@
       "lean_sha256": "ee28f221b31b7177bd1aa89d7319d8c257414bf3321639394bc96ef71531851f"
     },
     {
+      "source_key": "reserve-bank-act-1959",
+      "version_id": "C2026C00375",
+      "source_sha256": "381d2fb9328a89cb20cd8f401d81537b5d47b8678557f00bfeaa270916b86f89",
+      "extractor_version": 5,
+      "heading_candidates": 116,
+      "local_label_candidates": 27,
+      "reference_candidates": 102,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceReserveBankAct1959.lean",
+      "lean_sha256": "9a8834fdc8c0f745047190bb35fac1d623759477f7cc09b1f767f7e9f132dad4"
+    },
+    {
       "source_key": "social-security-administration-act-1999",
       "version_id": "C2026C00442",
       "source_sha256": "1fa501502e5277e287c711c46c509eee9a1e4c8be610438b5b9d7ff3426d83c1",
@@ -564,8 +608,8 @@
       "lean_sha256": "a36acab3f89e1ba05cf360fe0c8f182b59037a02a7aa333681794dc8b22342bd"
     }
   ],
-  "heading_candidates": 45067,
-  "local_label_candidates": 30427,
-  "reference_candidates": 104693,
+  "heading_candidates": 45658,
+  "local_label_candidates": 30998,
+  "reference_candidates": 105867,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

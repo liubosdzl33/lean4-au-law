@@ -71,6 +71,9 @@ jobs:
         run: python3 -m unittest discover -s tests
       - name: Check generated indexes and discovery reports
         run: |
+          python3 tools/build_structural_manifest.py --check
+          python3 tools/build_structural_corpus.py --check-artifacts
+          python3 tools/audit_structural_references.py --check-artifacts
           python3 tools/build_law_index.py --check
           python3 -m tools.build_national_index_coverage --check
           python3 -m tools.build_federal_discovery_queue --check

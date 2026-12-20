@@ -1174,5 +1174,45 @@
     "model_path": "LeanAuLaw/Commonwealth/CorporateVoluntaryAdministration.lean",
     "label": "Corporate voluntary administration",
     "short_label": "Voluntary administration"
+  },
+  {
+    "source_key": "child-support-assessment-act-1989",
+    "version_id": "C2026C00532",
+    "source_pins": "data/child_support_foreign_income_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ChildSupportForeignIncome.lean",
+    "label": "Child Support foreign income",
+    "short_label": "Foreign income"
+  },
+  {
+    "source_key": "child-support-assessment-act-1989",
+    "version_id": "C2026C00532",
+    "source_pins": "data/child_support_mtawe_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ChildSupportMtawe.lean",
+    "label": "Child Support earnings and self-support",
+    "short_label": "Earnings and self-support"
+  },
+  {
+    "source_key": "child-support-assessment-act-1989",
+    "version_id": "C2026C00532",
+    "source_pins": "data/child_support_income_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ChildSupportIncome.lean",
+    "label": "Child Support adjusted income",
+    "short_label": "Adjusted income"
+  },
+  {
+    "source_key": "child-support-assessment-act-1989",
+    "version_id": "C2026C00532",
+    "source_pins": "data/child_support_child_income_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ChildSupportChildIncome.lean",
+    "label": "Child Support child income formulas",
+    "short_label": "Child income"
+  },
+  {
+    "source_key": "a-new-tax-system-family-assistance-act-1999",
+    "version_id": "C2026C00559",
+    "source_pins": "data/family_maintenance_capitalisation_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FamilyMaintenanceCapitalisation.lean",
+    "label": "Family Assistance capitalised maintenance",
+    "short_label": "Capitalised maintenance"
   }
 ]

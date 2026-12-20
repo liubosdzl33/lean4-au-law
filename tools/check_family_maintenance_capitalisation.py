@@ -75,7 +75,7 @@ def source_pins():
                 source_sha256=source["sha256"], source_url=source["url"],
                 sections={"schedule1_clause24": dict(locator=locator, text_sha256=digest(normalized.encode()))},
                 formula_images=formula_pins,
-                model=str(MODEL.relative_to(ROOT)))
+                model_path=str(MODEL.relative_to(ROOT)))
 
 
 def checks():

@@ -21,5 +21,5 @@
       "sha256": "d0616b374f64fed0c533c30fbc0730e705901feba52774544b922bab60c891b9"
     }
   ],
-  "model": "LeanAuLaw/Commonwealth/FamilyMaintenanceCapitalisation.lean"
+  "model_path": "LeanAuLaw/Commonwealth/FamilyMaintenanceCapitalisation.lean"
 }

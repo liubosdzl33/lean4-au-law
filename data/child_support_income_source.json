@@ -25,7 +25,7 @@
       "text_sha256": "ab07836c255a771a5d0a42693026d2d782a6b91f9ad16e89628754c5bb60ee1a"
     }
   },
-  "model": "LeanAuLaw/Commonwealth/ChildSupportIncome.lean",
+  "model_path": "LeanAuLaw/Commonwealth/ChildSupportIncome.lean",
   "dependencies": [
     "data/child_support_foreign_income_source.json"
   ]

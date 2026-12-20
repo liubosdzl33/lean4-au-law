@@ -30,5 +30,5 @@
     "alt": "Start formula start fraction 1 over 3 end fraction times Annualised MTAWE figure for the relevant June quarter end formula",
     "sha256": "5d191203c2c5719087766c6b03e2f3333d233ab2b673ba4a084f14b8859ecfba"
   },
-  "model": "LeanAuLaw/Commonwealth/ChildSupportMtawe.lean"
+  "model_path": "LeanAuLaw/Commonwealth/ChildSupportMtawe.lean"
 }

@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-75 indexed versions and 147 supplementary Lean files.
+75 indexed versions and 152 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -38,7 +38,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | Law | Jurisdiction | Version | Stage | Extra files |
 | --- | --- | --- | --- | ---: |
 | [A New Tax System (Family Assistance) (Administration) Act 1999](https://www.legislation.gov.au/C2004A00491/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00541 | selected model | 0 |
-| [A New Tax System (Family Assistance) Act 1999](https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub) | Commonwealth | C2026C00559 | selected model | 7 |
+| [A New Tax System (Family Assistance) Act 1999](https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub) | Commonwealth | C2026C00559 | selected model | 8 |
 | [A New Tax System (Goods and Services Tax) Act 1999](https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | C2026C00081 | selected model | 15 |
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2008-12-04/2008-12-04/text/original/epub) | Commonwealth | C2008C00640 | no model | 0 |
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub) | Commonwealth | C2026C00117 | source-linked | 3 |
@@ -52,7 +52,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Banking Regulations 2026](https://www.legislation.gov.au/F2026L01684/asmade/2026-12-04/text/original/epub) | Commonwealth | F2026L01684 | selected model | 0 |
 | [Bankruptcy Act 1966](https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub) | Commonwealth | C2026C00215 | selected model | 0 |
 | [Biosecurity Act 2015](https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/epub) | Commonwealth | C2026C00403 | structure only | 0 |
-| [Child Support (Assessment) Act 1989](https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00532 | historical | 0 |
+| [Child Support (Assessment) Act 1989](https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00532 | historical | 4 |
 | [Commonwealth Electoral Act 1918](https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text/original/epub) | Commonwealth | C2026C00260 | selected model | 1 |
 | [Commonwealth of Australia Constitution Act](https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub) | Commonwealth | C2013Q00005 | source-linked | 2 |
 | [Competition and Consumer Act 2010](https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub) | Commonwealth | C2026C00486 | source-linked | 35 |

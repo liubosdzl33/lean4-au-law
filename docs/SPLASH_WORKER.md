@@ -45,12 +45,11 @@ LAN clients with the firewall, and do not forward it to the internet.
 
 ## Verify from the primary workstation
 
-On 20 December, from the primary workstation, the M3 name resolved to `192.168.1.128` and the M1 to
-`192.168.1.25`. Both returned HTTP 401 for `/v1/models`, and neither answered
-on port 8001. The M3 health and readiness routes returned 200. The M1
-returned 401 on both routes, suggesting a wrapper or proxy. A healthy route
-does not establish API access. The M3 worker configuration was updated from its previous
-address. Addresses can change, so use the current LAN IP on each Mac.
+The latest 20 December check reached both chat pages. The M1 at
+`192.168.1.25` returned HTTP 200 and a Qwen model ID for an uncredentialed
+`/v1/models` request. The M3 at `192.168.1.128` returned HTTP 401.
+Neither answered on port 8001, so the idle-only workers remain deferred.
+Addresses can change. Use the current LAN IP on each Mac.
 After restarting, run
 
 ```sh

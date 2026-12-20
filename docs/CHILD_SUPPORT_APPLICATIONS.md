@@ -16,6 +16,11 @@ The caller supplies eligibility, parentage findings, residence, likelihood of pa
 
 ## Validation
 
+The [amendment report](../reports/regulatory_reform_omnibus_2026_impacts.json)
+records the later Schedule 2 items 27–28 of the Regulatory Reform Omnibus Act
+2026. They amend section 5B, outside the selected application sections.
+The pinned compilation predates their commencement.
+
 The [1,361 finite checks](../reports/child_support_applications_checks.json) exercise selected application paths and boundaries. The [local Qwen3 8B proposals](../reports/child_support_applications_drafts.json) used 917 prompt tokens and 453 generated tokens across two measured attempts. The [comparison](../reports/child_support_applications_comparisons.json) agreed in four assignments for section 29A(3) and differed in 12 of 32 for section 29B(1). The latter draft missed alternative filing routes. Both proposals remain unreviewed.
 
 ```sh

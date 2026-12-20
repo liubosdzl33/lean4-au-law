@@ -1,0 +1,1057 @@
+{
+  "source": {
+    "key": "regulatory-reform-omnibus-act-2026",
+    "version_id": "C2026A00087",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2026A00087/asmade/2026-12-18/text/original/epub",
+    "sha256": "b0747fc9c27be47e45084a0391c220ae68b79514ba74bef500dfea6c90d4673b"
+  },
+  "headings_sha256": "473de8fb3e542746fa62ebfd69319e6bd7abebd1f009515353d4d79d2e1c89f8",
+  "index_sha256": "db1f2a4e4a98729728023d54a3b13b87c6118d075ae743413163e9461064346b",
+  "incorporation_sha256": "2cf0b5583a92bc77b78e0ef9edb17ba1a14f265fa624a6cf6d27c7014faa3452",
+  "titles": [
+    {
+      "title": "A New Tax System (Family Assistance) (Administration) Act 1999",
+      "items": [
+        {
+          "item": 26,
+          "heading": "Subsection 219TE(1)"
+        }
+      ],
+      "indexed_versions": [
+        {
+          "key": "a-new-tax-system-family-assistance-administration-act-1999",
+          "version": "C2026C00541",
+          "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefitClaims.lean",
+          "source_pinned_sections": [
+            "5",
+            "6",
+            "7",
+            "7A",
+            "8",
+            "8A"
+          ],
+          "direct_sections": [
+            "219TE"
+          ],
+          "overlapping_source_pinned_sections": [],
+          "incorporation": {
+            "status": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "title": "A New Tax System (Family Assistance) Act 1999",
+      "items": [
+        {
+          "item": 25,
+          "heading": "Subclause 5(2) of Schedule 3"
+        },
+        {
+          "item": 26,
+          "heading": "Subclauses 5(3) and (4) of Schedule 3"
+        }
+      ],
+      "indexed_versions": [
+        {
+          "key": "a-new-tax-system-family-assistance-act-1999",
+          "version": "C2026C00559",
+          "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefit.lean",
+          "source_pinned_sections": [
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26"
+          ],
+          "direct_sections": [],
+          "overlapping_source_pinned_sections": [],
+          "incorporation": {
+            "status": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "title": "AeroSpace Technologies of Australia Limited Sale Act 1994",
+      "items": [
+        {
+          "item": 5,
+          "heading": "Division 3 of Part 2"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Airports (Transitional) Act 1996",
+      "items": [
+        {
+          "item": 6,
+          "heading": "Part 4 of Schedule 2"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Australian Human Rights Commission Act 1986",
+      "items": [
+        {
+          "item": 20,
+          "heading": "Paragraph 46PF(7)(c)"
+        },
+        {
+          "item": 21,
+          "heading": "Subsection 46PF(8)"
+        },
+        {
+          "item": 22,
+          "heading": "Paragraph 46PF(8)(b)"
+        },
+        {
+          "item": 23,
+          "heading": "Paragraph 46PF(8)(c)"
+        },
+        {
+          "item": 24,
+          "heading": "Subsection 46PF(9)"
+        }
+      ],
+      "indexed_versions": [
+        {
+          "key": "australian-human-rights-commission-act-1986",
+          "version": "C2026C00416",
+          "model_path": "LeanAuLaw/Commonwealth/HumanRightsComplaints.lean",
+          "source_pinned_sections": [
+            "46P",
+            "46PA",
+            "46PB",
+            "46PC",
+            "46PD",
+            "46PE",
+            "46PF",
+            "46PG",
+            "46PH",
+            "46PO"
+          ],
+          "direct_sections": [
+            "46PF"
+          ],
+          "overlapping_source_pinned_sections": [
+            "46PF"
+          ],
+          "incorporation": {
+            "status": "included",
+            "items": [
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "evidence": "Compilation endnotes record Schedule 2 items 20–24 commencing 18 September 2026.",
+            "evidence_url": "https://www.legislation.gov.au/C2004A03366/2026-09-18/2026-09-18/text/original/epub"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Australian Securities and Investments Commission Act 2001",
+      "items": [
+        {
+          "item": 2,
+          "heading": "Subsection 114(3)"
+        }
+      ],
+      "indexed_versions": [
+        {
+          "key": "australian-securities-and-investments-commission-act-2001",
+          "version": "C2026C00504",
+          "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceAustralianSecuritiesAndInvestmentsCommissionAct2001.lean",
+          "source_pinned_sections": [],
+          "direct_sections": [
+            "114"
+          ],
+          "overlapping_source_pinned_sections": [],
+          "incorporation": {
+            "status": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Broadcasting Services Act 1992",
+      "items": [
+        {
+          "item": 42,
+          "heading": "Section 103A"
+        },
+        {
+          "item": 43,
+          "heading": "Section 103A"
+        },
+        {
+          "item": 44,
+          "heading": "Section 103B (definition of financial year )"
+        },
+        {
+          "item": 45,
+          "heading": "Section 103B"
+        },
+        {
+          "item": 46,
+          "heading": "Amendments of listed provisions—NEDE reporting year"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "CFM Sale Act 1996",
+      "items": [
+        {
+          "item": 16,
+          "heading": "Division 3 of Part 2"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "CSL Sale Act 1993",
+      "items": [
+        {
+          "item": 7,
+          "heading": "Subsection 3(1) (definition of Supervisory Mechanisms Act )"
+        },
+        {
+          "item": 8,
+          "heading": "Section 51"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Child Support (Assessment) Act 1989",
+      "items": [
+        {
+          "item": 27,
+          "heading": "Subsection 5B(2)"
+        },
+        {
+          "item": 28,
+          "heading": "Subsections 5B(3) and (4)"
+        }
+      ],
+      "indexed_versions": [
+        {
+          "key": "child-support-assessment-act-1989",
+          "version": "C2026C00532",
+          "model_path": "LeanAuLaw/Commonwealth/ChildSupportApplications.lean",
+          "source_pinned_sections": [
+            "24",
+            "25",
+            "25A",
+            "26",
+            "26A",
+            "27",
+            "28",
+            "29",
+            "29A",
+            "29B",
+            "30",
+            "30A",
+            "30B",
+            "31",
+            "32"
+          ],
+          "direct_sections": [
+            "5B"
+          ],
+          "overlapping_source_pinned_sections": [],
+          "incorporation": {
+            "status": "not_in_compilation",
+            "items": [
+              27,
+              28
+            ],
+            "evidence": "The register lists Schedule 2 items 27–28 as a later amendment commencing 18 December 2026, after this compilation.",
+            "evidence_url": "https://www.legislation.gov.au/C2004A03872/latest/versions"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Commonwealth Funds Management Limited Act 1990",
+      "items": [
+        {
+          "item": 15,
+          "heading": "The whole of the Act"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Corporations Act 2001",
+      "items": [
+        {
+          "item": 10,
+          "heading": "At the end of section 1069H"
+        }
+      ],
+      "indexed_versions": [
+        {
+          "key": "corporations-act-2001",
+          "version": "C2026C00545",
+          "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCorporationsAct2001.lean",
+          "source_pinned_sections": [
+            "286",
+            "287",
+            "288",
+            "289",
+            "290",
+            "292",
+            "293",
+            "294",
+            "295",
+            "296",
+            "297",
+            "301",
+            "302",
+            "303",
+            "314",
+            "315",
+            "319"
+          ],
+          "direct_sections": [
+            "1069H"
+          ],
+          "overlapping_source_pinned_sections": [],
+          "incorporation": {
+            "status": "unknown"
+          }
+        },
+        {
+          "key": "corporations-act-2001",
+          "version": "C2026C00553",
+          "model_path": "LeanAuLaw/Commonwealth/Generated/CorporationsCurrent.lean",
+          "source_pinned_sections": [
+            "286",
+            "287",
+            "288",
+            "289",
+            "290",
+            "292",
+            "293",
+            "294",
+            "295",
+            "296",
+            "297",
+            "298",
+            "299",
+            "299A",
+            "300",
+            "300A",
+            "300B",
+            "300C",
+            "301",
+            "302",
+            "303",
+            "314",
+            "315",
+            "319",
+            "435C",
+            "436A",
+            "436B",
+            "436C",
+            "437A",
+            "437B",
+            "437D",
+            "437F",
+            "438A",
+            "438B",
+            "448A",
+            "448B",
+            "448C"
+          ],
+          "direct_sections": [
+            "1069H"
+          ],
+          "overlapping_source_pinned_sections": [],
+          "incorporation": {
+            "status": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Customs Act 1901",
+      "items": [
+        {
+          "item": 32,
+          "heading": "At the end of paragraph 269X(7)(b)"
+        },
+        {
+          "item": 33,
+          "heading": "After subsection 269X(7)"
+        },
+        {
+          "item": 34,
+          "heading": "Paragraph 269X(8)(a)"
+        },
+        {
+          "item": 35,
+          "heading": "Paragraph 269X(8)(b)"
+        },
+        {
+          "item": 36,
+          "heading": "At the end of paragraph 269ZZN(c)"
+        },
+        {
+          "item": 37,
+          "heading": "Section 269ZZO (at the end of the cell at table item 4, column headed “Reviewable decision”)"
+        },
+        {
+          "item": 38,
+          "heading": "Paragraph 269ZZQ(1A)(d)"
+        },
+        {
+          "item": 39,
+          "heading": "After section 269ZZR"
+        },
+        {
+          "item": 40,
+          "heading": "Subsection 269ZZU(1)"
+        },
+        {
+          "item": 4,
+          "heading": "Subsection 269TACC(1)"
+        },
+        {
+          "item": 5,
+          "heading": "Subsection 269TACC(2)"
+        },
+        {
+          "item": 6,
+          "heading": "Paragraphs 269TACC(3)(a), (b), (c), (d) and (e)"
+        },
+        {
+          "item": 8,
+          "heading": "At the end of Part XVB"
+        },
+        {
+          "item": 9,
+          "heading": "After subsection 269T(5A)"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Customs Tariff (Anti ‑ Dumping) Act 1975",
+      "items": [
+        {
+          "item": 1,
+          "heading": "After the heading to subsection 8(7)"
+        },
+        {
+          "item": 2,
+          "heading": "At the end of paragraphs 8(7)(a) and (b)"
+        },
+        {
+          "item": 3,
+          "heading": "At the end of subparagraph 8(7)(c)(ii)"
+        },
+        {
+          "item": 4,
+          "heading": "After subsection 8(7)"
+        },
+        {
+          "item": 5,
+          "heading": "Before subsection 10(3A)"
+        },
+        {
+          "item": 6,
+          "heading": "Before subsection 10(3C)"
+        },
+        {
+          "item": 7,
+          "heading": "Before subsection 10(3E)"
+        },
+        {
+          "item": 8,
+          "heading": "Before subsection 10(5B)"
+        },
+        {
+          "item": 9,
+          "heading": "Before subsection 10(6)"
+        },
+        {
+          "item": 10,
+          "heading": "After subsection 10(6)"
+        },
+        {
+          "item": 11,
+          "heading": "At the end of paragraphs 10(8)(a) and (aa)"
+        },
+        {
+          "item": 12,
+          "heading": "At the end of subparagraph 10(8)(b)(ii)"
+        },
+        {
+          "item": 13,
+          "heading": "After subsection 10(8)"
+        },
+        {
+          "item": 14,
+          "heading": "Before subsection 10(10)"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Dairy Industry Service Reform Act 2003",
+      "items": [
+        {
+          "item": 9,
+          "heading": "Section 31"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Healthcare Identifiers Act 2010",
+      "items": [
+        {
+          "item": 16,
+          "heading": "Section 11 (paragraph beginning “The service operator may disclose”)"
+        },
+        {
+          "item": 17,
+          "heading": "Section 14 (after table item 3)"
+        },
+        {
+          "item": 18,
+          "heading": "Section 36AA (before the paragraph beginning “Certain authorisations”)"
+        },
+        {
+          "item": 19,
+          "heading": "Subparagraph 36(b)(i)"
+        },
+        {
+          "item": 20,
+          "heading": "Subparagraph 36(b)(ii)"
+        },
+        {
+          "item": 21,
+          "heading": "Subparagraph 36(b)(ii)"
+        },
+        {
+          "item": 22,
+          "heading": "Paragraph 36A(b)"
+        },
+        {
+          "item": 23,
+          "heading": "After section 36A"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Paid Parental Leave Act 2010",
+      "items": [
+        {
+          "item": 27,
+          "heading": "Subsection 283(1)"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Patents Act 1990",
+      "items": [
+        {
+          "item": 3,
+          "heading": "After subsection 198(4)"
+        },
+        {
+          "item": 4,
+          "heading": "After subsection 198(9)"
+        },
+        {
+          "item": 5,
+          "heading": "Subparagraph 228(2)(r)(i)"
+        },
+        {
+          "item": 6,
+          "heading": "Subparagraph 228(2)(r)(ia)"
+        },
+        {
+          "item": 7,
+          "heading": "After subparagraph 228(2)(r)(ii)"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Plant Breeder’s Rights Act 1994",
+      "items": [
+        {
+          "item": 13,
+          "heading": "Part 4 (heading)"
+        },
+        {
+          "item": 14,
+          "heading": "Division 2 of Part 4 (heading)"
+        },
+        {
+          "item": 15,
+          "heading": "Subsection 50(1)"
+        },
+        {
+          "item": 16,
+          "heading": "Subsection 51(1)"
+        },
+        {
+          "item": 17,
+          "heading": "Subsections 51(2) and (3)"
+        },
+        {
+          "item": 18,
+          "heading": "After section 51"
+        },
+        {
+          "item": 19,
+          "heading": "Section 52"
+        },
+        {
+          "item": 20,
+          "heading": "After subparagraph 77(1)(b)(xvi)"
+        },
+        {
+          "item": 21,
+          "heading": "Subparagraph 80(2)(a)(iii)"
+        },
+        {
+          "item": 22,
+          "heading": "After subparagraph 80(2)(a)(vi)"
+        },
+        {
+          "item": 23,
+          "heading": "After paragraph 80(2)(c)"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Qantas Sale Act 1992",
+      "items": [
+        {
+          "item": 10,
+          "heading": "Paragraph 20(1)(g)"
+        },
+        {
+          "item": 11,
+          "heading": "Paragraph 20(1)(h)"
+        },
+        {
+          "item": 12,
+          "heading": "Section 47"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Snowy Mountains Engineering Corporation Limited Sale Act 1993",
+      "items": [
+        {
+          "item": 13,
+          "heading": "Subsection 3(1) (definition of Supervisory Mechanisms Act )"
+        },
+        {
+          "item": 14,
+          "heading": "Section 43"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Social Security (Administration) Act 1999",
+      "items": [
+        {
+          "item": 28,
+          "heading": "Subsection 123E(1)"
+        },
+        {
+          "item": 30,
+          "heading": "Subsection 63(2AA)"
+        },
+        {
+          "item": 31,
+          "heading": "Subsection 63(2AC)"
+        },
+        {
+          "item": 32,
+          "heading": "Paragraph 63A(4)(a)"
+        },
+        {
+          "item": 33,
+          "heading": "Subsections 63A(6) and (7)"
+        },
+        {
+          "item": 34,
+          "heading": "Paragraphs 85AA(2)(c) and (d)"
+        }
+      ],
+      "indexed_versions": [
+        {
+          "key": "social-security-administration-act-1999",
+          "version": "C2026C00442",
+          "model_path": "LeanAuLaw/Commonwealth/SocialSecurityAdministrationCommencement.lean",
+          "source_pinned_sections": [
+            "2"
+          ],
+          "direct_sections": [
+            "123E",
+            "63",
+            "63A"
+          ],
+          "overlapping_source_pinned_sections": [],
+          "incorporation": {
+            "status": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Social Security Act 1991",
+      "items": [
+        {
+          "item": 29,
+          "heading": "Subsection 10A(2) (at the end of the definition of foreign income )"
+        },
+        {
+          "item": 30,
+          "heading": "Section 1084A"
+        },
+        {
+          "item": 31,
+          "heading": "At the end of section 1084A"
+        },
+        {
+          "item": 32,
+          "heading": "Subsection 1100(1)"
+        },
+        {
+          "item": 33,
+          "heading": "Subsections 1100(2) to (5)"
+        },
+        {
+          "item": 34,
+          "heading": "Subsection 1157V(1)"
+        },
+        {
+          "item": 35,
+          "heading": "Subsections 1157V(2) and (3)"
+        },
+        {
+          "item": 36,
+          "heading": "Subsection 4(1) (definition of member of a couple )"
+        },
+        {
+          "item": 37,
+          "heading": "Subparagraph 4(2)(b)(i)"
+        },
+        {
+          "item": 38,
+          "heading": "Subparagraphs 4(2)(b)(ii) and (iii)"
+        },
+        {
+          "item": 39,
+          "heading": "Subparagraph 4(2)(b)(iii)"
+        },
+        {
+          "item": 40,
+          "heading": "At the end of subparagraph 4(2)(b)(iii)"
+        },
+        {
+          "item": 41,
+          "heading": "Subparagraphs 4(2)(b)(iv) and (v)"
+        },
+        {
+          "item": 42,
+          "heading": "After subsection 4(2)"
+        },
+        {
+          "item": 43,
+          "heading": "Subsection 4(3A)"
+        },
+        {
+          "item": 44,
+          "heading": "Subsection 23(1) (definition of member of a couple )"
+        },
+        {
+          "item": 45,
+          "heading": "Paragraph 24(2)(a)"
+        },
+        {
+          "item": 46,
+          "heading": "Paragraphs 24(2)(b) and (c)"
+        },
+        {
+          "item": 47,
+          "heading": "Paragraph 1064(4)(b)"
+        },
+        {
+          "item": 48,
+          "heading": "Paragraph 1065(3)(b)"
+        },
+        {
+          "item": 49,
+          "heading": "Paragraph 1066A(5)(b)"
+        },
+        {
+          "item": 50,
+          "heading": "Paragraph 1066B(4)(b)"
+        },
+        {
+          "item": 51,
+          "heading": "Subparagraph 1067C(1)(b)(i)"
+        },
+        {
+          "item": 52,
+          "heading": "Subparagraph 1067C(1)(b)(ii)"
+        },
+        {
+          "item": 53,
+          "heading": "Subparagraph 1067C(1)(b)(iv)"
+        },
+        {
+          "item": 54,
+          "heading": "At the end of subparagraph 1067C(1)(b)(iv)"
+        },
+        {
+          "item": 55,
+          "heading": "Subparagraphs 1067C(1)(b)(v) to (vii)"
+        },
+        {
+          "item": 56,
+          "heading": "Subparagraph 1067C(2)(b)(i)"
+        },
+        {
+          "item": 57,
+          "heading": "Subparagraph 1067C(2)(b)(ii)"
+        },
+        {
+          "item": 58,
+          "heading": "Subparagraph 1067C(2)(b)(iv)"
+        },
+        {
+          "item": 59,
+          "heading": "At the end of subparagraph 1067C(2)(b)(iv)"
+        },
+        {
+          "item": 60,
+          "heading": "Subparagraphs 1067C(2)(b)(v) to (vii)"
+        },
+        {
+          "item": 61,
+          "heading": "After subsection 1067C(2)"
+        },
+        {
+          "item": 62,
+          "heading": "Subsection 1067C(4)"
+        },
+        {
+          "item": 63,
+          "heading": "Paragraph 1068(2)(b)"
+        },
+        {
+          "item": 64,
+          "heading": "Paragraph 1068A(3)(b)"
+        }
+      ],
+      "indexed_versions": [
+        {
+          "key": "social-security-act-1991",
+          "version": "C2026C00519",
+          "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceSocialSecurityAct1991.lean",
+          "source_pinned_sections": [],
+          "direct_sections": [
+            "1064",
+            "1065",
+            "1066A",
+            "1066B",
+            "1067C",
+            "1068",
+            "1068A",
+            "1084A",
+            "10A",
+            "1100",
+            "1157V",
+            "23",
+            "24",
+            "4"
+          ],
+          "overlapping_source_pinned_sections": [],
+          "incorporation": {
+            "status": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Superannuation (Productivity Benefit) Act 1988",
+      "items": [
+        {
+          "item": 3,
+          "heading": "Subsection 3(1) (paragraph (d) of the definition of qualified employee )"
+        },
+        {
+          "item": 4,
+          "heading": "Subsection 3(6)"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Superannuation Act 2005",
+      "items": [
+        {
+          "item": 1,
+          "heading": "Subsection 4(1)"
+        },
+        {
+          "item": 2,
+          "heading": "After paragraph 13(1)(d)"
+        },
+        {
+          "item": 3,
+          "heading": "At the end of section 18"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Superannuation Benefits (Supervisory Mechanisms) Act 1990",
+      "items": [
+        {
+          "item": 1,
+          "heading": "The whole of the Act"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Trade Marks Act 1995",
+      "items": [
+        {
+          "item": 1,
+          "heading": "Subsection 221(1)"
+        },
+        {
+          "item": 8,
+          "heading": "After subsection 228A(4)"
+        },
+        {
+          "item": 9,
+          "heading": "After subsection 228A(6A)"
+        },
+        {
+          "item": 10,
+          "heading": "Subparagraph 231(2)(ha)(i)"
+        },
+        {
+          "item": 11,
+          "heading": "Subparagraph 231(2)(ha)(ia)"
+        },
+        {
+          "item": 12,
+          "heading": "After subparagraph 231(2)(ha)(ii)"
+        },
+        {
+          "item": 26,
+          "heading": "Subsection 6(1)"
+        },
+        {
+          "item": 27,
+          "heading": "Subsection 19(3)"
+        },
+        {
+          "item": 28,
+          "heading": "Subsection 27(5)"
+        },
+        {
+          "item": 29,
+          "heading": "At the end of subsection 189A(1)"
+        },
+        {
+          "item": 30,
+          "heading": "After subsection 189A(3)"
+        },
+        {
+          "item": 31,
+          "heading": "Subsection 189A(4) (definition of Madrid Protocol )"
+        }
+      ],
+      "indexed_versions": []
+    },
+    {
+      "title": "Workplace Gender Equality Act 2012",
+      "items": [
+        {
+          "item": 48,
+          "heading": "Section 2B"
+        },
+        {
+          "item": 49,
+          "heading": "Subsection 3(1) (definition of baseline report )"
+        },
+        {
+          "item": 50,
+          "heading": "Subsection 3(1) (definition of reporting period )"
+        },
+        {
+          "item": 51,
+          "heading": "Subsection 3(1) (definition of target cycle )"
+        },
+        {
+          "item": 52,
+          "heading": "Subsection 13(3) (note)"
+        },
+        {
+          "item": 53,
+          "heading": "Subsections 13(3AA) to (3AC)"
+        },
+        {
+          "item": 54,
+          "heading": "Subsection 13A(1)"
+        },
+        {
+          "item": 55,
+          "heading": "Subsections 13A(2) to (2A)"
+        },
+        {
+          "item": 56,
+          "heading": "Section 13B"
+        },
+        {
+          "item": 57,
+          "heading": "Section 17A (heading)"
+        },
+        {
+          "item": 58,
+          "heading": "Subsection 17A(1)"
+        },
+        {
+          "item": 59,
+          "heading": "Subsection 17A(2) (note)"
+        },
+        {
+          "item": 60,
+          "heading": "Subsection 19D(1) (paragraph (e) of the note)"
+        }
+      ],
+      "indexed_versions": []
+    }
+  ],
+  "limits": "Direct heading matches only. Section overlaps are review leads. Incorporation is unknown unless recorded from the register. Other amendments, indirect effects, schedules and transitional rules require review."
+}

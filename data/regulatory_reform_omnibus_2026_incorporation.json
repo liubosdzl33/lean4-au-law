@@ -1,0 +1,21 @@
+{
+  "amending_version": "C2026A00087",
+  "records": [
+    {
+      "key": "australian-human-rights-commission-act-1986",
+      "version": "C2026C00416",
+      "status": "included",
+      "items": [20, 21, 22, 23, 24],
+      "evidence": "Compilation endnotes record Schedule 2 items 20–24 commencing 18 September 2026.",
+      "evidence_url": "https://www.legislation.gov.au/C2004A03366/2026-09-18/2026-09-18/text/original/epub"
+    },
+    {
+      "key": "child-support-assessment-act-1989",
+      "version": "C2026C00532",
+      "status": "not_in_compilation",
+      "items": [27, 28],
+      "evidence": "The register lists Schedule 2 items 27–28 as a later amendment commencing 18 December 2026, after this compilation.",
+      "evidence_url": "https://www.legislation.gov.au/C2004A03872/latest/versions"
+    }
+  ]
+}

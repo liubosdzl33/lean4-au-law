@@ -1,0 +1,12 @@
+{
+  "spec_sha256": "3a0514672ceb1c43f943696244ce274238882eb12dd1db7744229fcb54db43ee",
+  "model_sha256": "96c2f50248091a498d1661c758e33c35fe2fd7d159e7b7d010233f70a006f820",
+  "source_version": "C2026C00486",
+  "provisions": {
+    "268": {
+      "key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+      "sha256": "77b2bde83bc618c482e46063563e7e2242a6a520e14781acc252fe95ff86c742"
+    }
+  },
+  "limits": "Selected service guarantee failure routes. Section 267(1)(b) scope, reasonable consumer, purpose, result and timely remedy findings are supplied."
+}

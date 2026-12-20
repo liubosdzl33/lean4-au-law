@@ -1,0 +1,13 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+  "provisions": {
+    "268": {
+      "key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+      "sha256": "77b2bde83bc618c482e46063563e7e2242a6a520e14781acc252fe95ff86c742"
+    }
+  },
+  "limits": "Selected service guarantee failure routes. Section 267(1)(b) scope, reasonable consumer, purpose, result and timely remedy findings are supplied."
+}

@@ -1,0 +1,25 @@
+{
+  "spec_sha256": "30428d9a7808c22a6f72435e76b7b209120c928faa75dbd4f5180a962e87fcba",
+  "model_sha256": "107468ac32de8d24fc882bf1ae64c0f6c9b1eac8f15ea85849ca92849f8fdfff",
+  "source_version": "C2026C00486",
+  "provisions": {
+    "303": {
+      "key": "v3:74bfd2808157d60f9a76f5619ae24f8f48ca28ef7538d6306210b59aea6aa87e",
+      "sha256": "3aa47f9bf4be6682c3099b70650d18122c9ba48ba0f85a62c3d70b5529775ffe"
+    }
+  },
+  "commencement_source": {
+    "key": "treasury-laws-amendment-2020-measures-no-6-act-2020",
+    "version_id": "C2020A00141",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2020A00141/2020-12-17/2020-12-17/text/original/epub",
+    "sha256": "d5c21685071a20616ddc235b2c5691913b8a03b25939263714330aa5ad88960e",
+    "row": [
+      "6. Schedule 4, Part 1",
+      "The day after this Act receives the Royal Assent.",
+      "18 December 2020"
+    ],
+    "date": "2020-12-18"
+  },
+  "limits": "The section 303 application date concerns the contract date. The individual grounds shown are selected current-law screens, not a reconstruction of all historical law."
+}

@@ -22,3 +22,6 @@ The model does not decide whether a particular service failed a guarantee.
 ```sh
 python3 -m tools.check_consumer_service_major_failure --check --verify-source --verify-lean
 ```
+
+Section 303 supplies the contract-date transition for the multiple-failure
+amendments. See [the transition model](CONSUMER_MULTIPLE_FAILURE_TRANSITION.md).

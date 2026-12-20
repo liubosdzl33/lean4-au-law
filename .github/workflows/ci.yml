@@ -29,6 +29,8 @@ jobs:
         run: python3 -m tools.check_corporate_transfer_replaceable_rules --check --verify-lean
       - name: Check Social Security currency amendment
         run: python3 -m tools.check_social_security_currency_amendment --check --verify-lean
+      - name: Check consumer multiple-failure transition
+        run: python3 -m tools.check_consumer_multiple_failure_transition --check --verify-lean
       - name: Check consumer notice confidentiality
         run: python3 -m tools.check_consumer_notice_confidentiality --check --verify-lean
       - name: Check linked credit defences
@@ -82,6 +84,7 @@ jobs:
           python3 -m tools.check_consumer_service_major_failure --check
           python3 -m tools.check_linked_credit_defences --check
           python3 -m tools.check_consumer_notice_confidentiality --check
+          python3 -m tools.check_consumer_multiple_failure_transition --check
           python3 -m tools.export_schedule_lean check --bundle proposals/corporations-act-2001-C2026C00553-schedule4-20261220
           python3 -m tools.export_schedule_lean check --bundle proposals/competition-consumer-act-2010-C2026C00486-schedule2-20261220
 

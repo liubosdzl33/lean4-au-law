@@ -958,3 +958,5 @@ import LeanAuLaw.Commonwealth.ConsumerServiceMajorFailure
 import LeanAuLaw.Commonwealth.LinkedCreditDefences
 
 import LeanAuLaw.Commonwealth.ConsumerNoticeConfidentiality
+
+import LeanAuLaw.Commonwealth.ConsumerMultipleFailureTransition

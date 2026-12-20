@@ -1,0 +1,26 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+  "provisions": {
+    "303": {
+      "key": "v3:74bfd2808157d60f9a76f5619ae24f8f48ca28ef7538d6306210b59aea6aa87e",
+      "sha256": "3aa47f9bf4be6682c3099b70650d18122c9ba48ba0f85a62c3d70b5529775ffe"
+    }
+  },
+  "limits": "The section 303 application date concerns the contract date. The individual grounds shown are selected current-law screens, not a reconstruction of all historical law.",
+  "commencement_source": {
+    "key": "treasury-laws-amendment-2020-measures-no-6-act-2020",
+    "version_id": "C2020A00141",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2020A00141/2020-12-17/2020-12-17/text/original/epub",
+    "sha256": "d5c21685071a20616ddc235b2c5691913b8a03b25939263714330aa5ad88960e",
+    "row": [
+      "6. Schedule 4, Part 1",
+      "The day after this Act receives the Royal Assent.",
+      "18 December 2020"
+    ],
+    "date": "2020-12-18"
+  }
+}

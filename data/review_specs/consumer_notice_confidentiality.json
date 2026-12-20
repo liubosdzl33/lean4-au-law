@@ -1,0 +1,13 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+  "provisions": {
+    "132A": {
+      "key": "v3:c8225e810369fb6f22a79c715cb29657da2e23ced2b143aadfd2d2777559f325",
+      "sha256": "38a33695bba04b10ec5781be71dbdd6c3800b9d1e9ca3c6351025fa146001a4a"
+    }
+  },
+  "limits": "The scope, consent, roles, purposes and legal authorisation are supplied findings for the particular disclosure."
+}

@@ -180,3 +180,9 @@ exemption can remove the filing bar while the hearing bar still applies.
 
 The [section 280 review](LINKED_CREDIT_DEFENCES.md) checks the exception to
 section 278(1) and the distinct evidence windows for each transaction type.
+
+## Consumer Law notice confidentiality
+
+The [section 132A review](CONSUMER_NOTICE_CONFIDENTIALITY.md) checks the
+interaction between the confidentiality prohibition, consent and disclosure
+exceptions.

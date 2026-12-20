@@ -1,0 +1,12 @@
+{
+  "spec_sha256": "e76573c92e8d6152336024a4c0bced3cfaf1a4a208e1dac9d4d40daadee9879b",
+  "model_sha256": "62c91e67f95c8d0a0ac2b347dd543117f96cbf228f2ef35ba7dca68ea8237349",
+  "source_version": "C2026C00486",
+  "provisions": {
+    "132A": {
+      "key": "v3:c8225e810369fb6f22a79c715cb29657da2e23ced2b143aadfd2d2777559f325",
+      "sha256": "38a33695bba04b10ec5781be71dbdd6c3800b9d1e9ca3c6351025fa146001a4a"
+    }
+  },
+  "limits": "The scope, consent, roles, purposes and legal authorisation are supplied findings for the particular disclosure."
+}

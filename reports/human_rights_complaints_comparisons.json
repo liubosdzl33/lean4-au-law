@@ -1,0 +1,46 @@
+{
+  "source_sha256": "5fc993dab64f004a132ec65644b7aaabf3929135ccc741d1d0e11b55e8208342",
+  "drafts_sha256": "758d5f0d4abdac6cf235d07f61e594c581598a1656d399c72ddfee71b735a1b8",
+  "model_sha256": "df65aca6a0b5a3427ef1ebdec09de6282b8dc56ec16786134628530dfb7c58b2",
+  "checks_sha256": "9ce7c6323e77a891493fb31e3809620d267b77911cb30e989b674962844560fe",
+  "usage": {
+    "attempts": 3,
+    "prompt_tokens": 817,
+    "generated_tokens": 393,
+    "attempts_without_usage": 1
+  },
+  "comparisons": [
+    {
+      "section": "46PH(1B)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "complaint_defect": false,
+            "no_conciliation_prospect": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "complaint_defect": true,
+            "no_conciliation_prospect": false
+          },
+          "draft": false,
+          "reviewed": true
+        }
+      ]
+    },
+    {
+      "section": "46PO(3A)",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied statutory mappings."
+}

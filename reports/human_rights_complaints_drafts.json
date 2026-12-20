@@ -1,0 +1,205 @@
+{
+  "config": {
+    "source_key": "australian-human-rights-commission-act-1986",
+    "version_id": "C2026C00416",
+    "source_sha256": "5fc993dab64f004a132ec65644b7aaabf3929135ccc741d1d0e11b55e8208342",
+    "model": "qwen3:8b",
+    "jobs": {
+      "46PH(1B)": {
+        "section": "46PH",
+        "focus": "1B",
+        "task": "Determine whether mandatory termination under subsection 46PH(1B) is required. Treat the two supplied satisfaction findings as independent. Subsection 1C is separate.",
+        "inputs": [
+          "complaint_defect",
+          "no_conciliation_prospect"
+        ]
+      },
+      "46PO(3A)": {
+        "section": "46PO",
+        "focus": "3A",
+        "task": "Determine whether the application passes the leave requirement in subsection 46PO(3A), including its two exceptions. Other application requirements are separate.",
+        "inputs": [
+          "court_grants_leave",
+          "terminated_under_46ph_1h",
+          "terminated_under_46ph_1b_b"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "46PH(1B)": {
+      "binding": {
+        "section": "46PH",
+        "focus": "1B",
+        "start": 2029,
+        "end": 2274,
+        "text_sha256": "d5a12ca627f63b0f7bd1989a818d02c6d01716d9980bb80671cc64320132ea70"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "error": "ValueError: input vocabulary must contain distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2137.97,
+            "prompt_sha256": "61346c416577be19c5a1327d6f931bb5848d8425771f09227a190411a9a67723",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 403,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 128051490,
+            "input_vocabulary": [
+              "complaint_defect",
+              "no_conciliation_prospect"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "mandatory_termination_required",
+        "meaning": "true means the President must terminate the complaint under subsection 46PH(1B) based on the stated conditions",
+        "inputs": [
+          "complaint_defect",
+          "no_conciliation_prospect"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "complaint_defect",
+              "value": true
+            },
+            {
+              "input": "no_conciliation_prospect",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the conditions in subsection 46PH(1B) are not exhaustive",
+          "the interpretation of 'trivial, vexatious, misconceived or lacking in substance' is subjective",
+          "the President's discretion is not fully modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "complaint_defect"
+          },
+          {
+            "var": "no_conciliation_prospect"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 244,
+        "sha256": "fef5e1b66feecab3d45d6b9bcf19139d2897e0509a6fec314580834c32e80c18",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_mandatory_termination_required (arg_complaint_defect arg_no_conciliation_prospect : Bool) : Bool :=\n  (arg_complaint_defect && arg_no_conciliation_prospect)\ntheorem candidate_mandatory_termination_required_has_true_case : candidate_mandatory_termination_required true true = true := by decide\ntheorem candidate_mandatory_termination_required_has_false_case : candidate_mandatory_termination_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "46PO(3A)": {
+      "binding": {
+        "section": "46PO",
+        "focus": "3A",
+        "start": 1798,
+        "end": 2048,
+        "text_sha256": "a302269232226ab2b64fd9280f13f95d25e8cd951d632ff9e9d91df70b54898d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2560.19,
+            "prompt_sha256": "723bf49bfd5b3b9dfa565ccd69ee6920c307974a0afd9e740c57c79e8c8e4b26",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 414,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 138686967,
+            "input_vocabulary": [
+              "court_grants_leave",
+              "terminated_under_46ph_1h",
+              "terminated_under_46ph_1b_b"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "leave_requirement_met",
+        "meaning": "true means the application meets the leave requirement in subsection 46PO(3A), including its two exceptions",
+        "inputs": [
+          "court_grants_leave",
+          "terminated_under_46ph_1h",
+          "terminated_under_46ph_1b_b"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "court_grants_leave",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "terminated_under_46ph_1h",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "terminated_under_46ph_1b_b",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "other application requirements are not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "court_grants_leave"
+          },
+          {
+            "var": "terminated_under_46ph_1h"
+          },
+          {
+            "var": "terminated_under_46ph_1b_b"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 174,
+        "sha256": "7076f9f6af0f390bd282dc936aea9baaa8fee218f491acc29c83e04c80ca6b34",
+        "truth_table_rows": 8,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_leave_requirement_met (arg_court_grants_leave arg_terminated_under_46ph_1h arg_terminated_under_46ph_1b_b : Bool) : Bool :=\n  (arg_court_grants_leave || arg_terminated_under_46ph_1h || arg_terminated_under_46ph_1b_b)\ntheorem candidate_leave_requirement_met_has_true_case : candidate_leave_requirement_met false false true = true := by decide\ntheorem candidate_leave_requirement_met_has_false_case : candidate_leave_requirement_met false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

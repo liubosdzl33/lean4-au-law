@@ -48,7 +48,8 @@ def build():
                  "data/marriage_commencement_source.json", "data/aged_care_delivery_source.json",
                  "data/superannuation_authority_source.json", "data/aged_care_governance_source.json",
                  "data/bankruptcy_application_source.json", "data/banking_financial_claims_source.json",
-                 "data/banking_regulations_2026_source.json", "data/reserve_bank_governance_source.json"):
+                 "data/banking_regulations_2026_source.json", "data/reserve_bank_governance_source.json",
+                 "data/human_rights_complaints_source.json"):
         selected = read(ROOT / path)
         selected_models[(selected["source_key"], selected["version_id"])] = selected
     bridge = read(ROOT / "reports/corporations_version_bridge.json")["newer"]
@@ -163,6 +164,8 @@ def markdown(entries):
                 model += " · [Financial claims scheme](docs/BANKING_FINANCIAL_CLAIMS.md) · [Unclaimed moneys](docs/BANKING_UNCLAIMED_MONEYS.md)"
             if (e["key"], e["version"]) == ("income-tax-assessment-act-1997", "C2026C00558"):
                 model += " · [Current core rules](docs/INCOME_TAX_CORE_CURRENT.md) · [Core Lean](LeanAuLaw/Commonwealth/IncomeTaxCoreCurrent.lean)"
+            if (e["key"], e["version"]) == ("australian-human-rights-commission-act-1986", "C2026C00416"):
+                model += " · [Complaint pathways](docs/HUMAN_RIGHTS_COMPLAINTS.md)"
             if (e["key"], e["version"]) == ("competition-consumer-act-2010", "C2026C00486"):
                 model += " · [Cartel provisions](docs/CARTEL_PROVISIONS.md) · [Competition conduct](docs/COMPETITION_CONDUCT.md)"
             if (e["key"], e["version"]) == ("corporations-act-2001", "C2026C00553"):

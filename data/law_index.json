@@ -117,6 +117,19 @@
     "manifest": "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json"
   },
   {
+    "key": "australian-human-rights-commission-act-1986",
+    "title": "Australian Human Rights Commission Act 1986",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00416",
+    "date": "2026-09-18",
+    "official_url": "https://www.legislation.gov.au/C2004A03366/2026-09-18/2026-09-18/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A03366/2026-09-18/2026-09-18/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/HumanRightsComplaints.lean",
+    "structure_path": null,
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/australian-human-rights-commission-act-1986-C2026C00416.json"
+  },
+  {
     "key": "australian-securities-and-investments-commission-act-2001",
     "title": "Australian Securities and Investments Commission Act 2001",
     "jurisdiction": "Commonwealth",

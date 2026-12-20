@@ -3,8 +3,8 @@
 ## Current version reconciliation
 
 The [20 December version reconciliation](../reports/campaign_federal_version_reconciliation_20261220.json)
-compares 53 campaign pins with the [compressed Federal Register metadata snapshot](../data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-20.json.gz).
-It records 46 registered-version matches and seven different versions.
+compares 54 campaign pins with the [compressed Federal Register metadata snapshot](../data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-20.json.gz).
+It records 47 registered-version matches and seven different versions.
 Some older pins have a newer pin elsewhere in the campaign. A missing
 registered ID in the snapshot requires further verification. The snapshot
 contains version metadata, including instruments, and does not establish

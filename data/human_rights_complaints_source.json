@@ -1,0 +1,69 @@
+{
+  "source_key": "australian-human-rights-commission-act-1986",
+  "version_id": "C2026C00416",
+  "source_sha256": "5fc993dab64f004a132ec65644b7aaabf3929135ccc741d1d0e11b55e8208342",
+  "source_url": "https://www.legislation.gov.au/C2004A03366/2026-09-18/2026-09-18/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/HumanRightsComplaints.lean",
+  "act": {
+    "key": "australian-human-rights-commission-act-1986",
+    "title": "Australian Human Rights Commission Act 1986",
+    "series_id": "C2004A03366",
+    "version_id": "C2026C00416",
+    "version_date": "2026-09-18",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A03366/2026-09-18/2026-09-18/text/original/epub",
+    "sha256": "5fc993dab64f004a132ec65644b7aaabf3929135ccc741d1d0e11b55e8208342"
+  },
+  "sections": {
+    "46P": {
+      "locator": "Part IIB — Redress for unlawful discrimination / Division 1 — Conciliation by the President / section 46P Lodging a complaint",
+      "provision_key": "v3:f7acfc4044def51d7187ffbbe45fd661ef3d103f647ab7bced040ed12841ffb2",
+      "text_sha256": "eaf6d6869e7e2e51fb40a6937b8e769cacb92204d7fc173cb7ac822fe6d1da7d"
+    },
+    "46PA": {
+      "locator": "Part IIB — Redress for unlawful discrimination / Division 1 — Conciliation by the President / section 46PA Amendment of complaint",
+      "provision_key": "v3:6baf2b7212e15f84ceafb26eea453e1644b99ee4632603861d4f693a916093ae",
+      "text_sha256": "7f85a2be0c7676126fa13038baa268d467fd5c977ac6ed75892a0b89e72f612b"
+    },
+    "46PB": {
+      "locator": "Part IIB — Redress for unlawful discrimination / Division 1 — Conciliation by the President / section 46PB Conditions for lodging a representative complaint",
+      "provision_key": "v3:e33fa47f0495196c389e1cc9b04450d8c77a4bf9e90297b60b4f71c79e7dc36c",
+      "text_sha256": "30db7fa4607bbc257d73139bb74a586d53fb5306358d72555b06d9b4ae891505"
+    },
+    "46PC": {
+      "locator": "Part IIB — Redress for unlawful discrimination / Division 1 — Conciliation by the President / section 46PC Additional rules applying to representative complaints",
+      "provision_key": "v3:700ad13fe4ce29ab2d94be099949f9ef425e0ee0999d1a28c8fff5d8cb6df55d",
+      "text_sha256": "d98ecced69b68dbbfeafaf4a79a12eed24b3b8e311b1233ead7b0706b7962577"
+    },
+    "46PD": {
+      "locator": "Part IIB — Redress for unlawful discrimination / Division 1 — Conciliation by the President / section 46PD Referral of complaint to President",
+      "provision_key": "v3:5e36c09e6f4c4ad2303d450d19211accc0a7e5b1e06b87ca70c787afaa2c8213",
+      "text_sha256": "5dc312d69fa056b3a92f303c61c8fe7d96d36c663db69a0d059e14f74ef35314"
+    },
+    "46PE": {
+      "locator": "Part IIB — Redress for unlawful discrimination / Division 1 — Conciliation by the President / section 46PE Complaints against the President, Commission or a Commissioner",
+      "provision_key": "v3:8ccec1f722db517ddcb605447e0e5a65fc7567a6a0c6325581458734a38fef76",
+      "text_sha256": "f8a7246b060db1b0d2ce494d8ba9e05766cdf438de4c9814f9947f0dce30091b"
+    },
+    "46PF": {
+      "locator": "Part IIB — Redress for unlawful discrimination / Division 1 — Conciliation by the President / section 46PF Inquiry by President",
+      "provision_key": "v3:83c77077c1c5574ab426f37cae4be38320073e1a38e05a228bca3ff556eeda16",
+      "text_sha256": "58410a85aed46716f7a8724a73780e54400338ae5dd49c3cef1a4407050f20c0"
+    },
+    "46PG": {
+      "locator": "Part IIB — Redress for unlawful discrimination / Division 1 — Conciliation by the President / section 46PG Withdrawal of complaint",
+      "provision_key": "v3:4e0fdb59dae20302be9098dc215d39db9993aa33c94ce9f3596e270156349b29",
+      "text_sha256": "b7497cb8c8d302ad7ec081645ec56c2bd0a8821e372e330f9823a29ad3783e53"
+    },
+    "46PH": {
+      "locator": "Part IIB — Redress for unlawful discrimination / Division 1 — Conciliation by the President / section 46PH Termination of complaint",
+      "provision_key": "v3:d075aa12dcafcad5d006ac1426ccdcbb4949c2410bfa5c3da89f93d8d356228e",
+      "text_sha256": "bb4b5f106b5c01a64326dad74dd27e9b3c9e368e2e33c52889b4c7eb3de11575"
+    },
+    "46PO": {
+      "locator": "Part IIB — Redress for unlawful discrimination / Division 2 — Proceedings in the Federal Court and the Federal Circuit and Family Court of Australia (Division 2) / section 46PO Application to court if complaint is terminated",
+      "provision_key": "v3:4f87214034c68782d0bcb0b27c7ccaa4f3e55277adfae0b8e758feebf5789220",
+      "text_sha256": "351966ffdb3b69f7fa36eee92878167f31a438fb172b6432bbaea2b211ad4b6e"
+    }
+  }
+}

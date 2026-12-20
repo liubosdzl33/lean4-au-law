@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "index_sha256": "4b158a2f7f1991b96e59336f03453c28fab5caabffbd7c4af31813cb54f16ebb",
+  "index_sha256": "524cc39dabc5f52561ca4dd3bca9ff1ab7cb29b5bd026bcd642a30c54fdcf0a4",
   "supplementary_sha256": "d130b69ab3946aac3acc6e7ba82d00bcabe2e7568d02b8f5ce2017881e9e5ca9",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
@@ -35,16 +35,16 @@
       "status": "discovery_only"
     }
   ],
-  "indexed_versions": 73,
+  "indexed_versions": 74,
   "supplementary_models": 147,
   "jurisdictions": [
     {
       "name": "Commonwealth",
-      "indexed_versions": 54,
+      "indexed_versions": 55,
       "stages": {
         "historical": 1,
         "no model": 1,
-        "selected model": 23,
+        "selected model": 24,
         "source-linked": 25,
         "structure only": 3,
         "version-bridged": 1
@@ -203,6 +203,17 @@
       "official_url": "https://www.legislation.gov.au/C2007A00020/2026-06-04/2026-06-04/text/original/epub",
       "manifest": "data/campaign_manifests/australian-citizenship-act-2007-C2026C00236.json",
       "model_path": "LeanAuLaw/Commonwealth/AustralianCitizenship.lean",
+      "supplementary_models": 0
+    },
+    {
+      "key": "australian-human-rights-commission-act-1986",
+      "version": "C2026C00416",
+      "title": "Australian Human Rights Commission Act 1986",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C2004A03366/2026-09-18/2026-09-18/text/original/epub",
+      "manifest": "data/campaign_manifests/australian-human-rights-commission-act-1986-C2026C00416.json",
+      "model_path": "LeanAuLaw/Commonwealth/HumanRightsComplaints.lean",
       "supplementary_models": 0
     },
     {
@@ -913,8 +924,8 @@
   "federal_metadata": {
     "snapshot_date": "2026-12-17",
     "inventory_records": 51724,
-    "indexed_versions": 54,
-    "exact_register_id_matches": 42,
+    "indexed_versions": 55,
+    "exact_register_id_matches": 43,
     "versions": [
       {
         "key": "a-new-tax-system-family-assistance-administration-act-1999",
@@ -960,6 +971,11 @@
         "key": "australian-citizenship-act-2007",
         "version": "C2026C00236",
         "title_id": "C2007A00020"
+      },
+      {
+        "key": "australian-human-rights-commission-act-1986",
+        "version": "C2026C00416",
+        "title_id": "C2004A03366"
       },
       {
         "key": "australian-securities-and-investments-commission-act-2001",

@@ -2,10 +2,10 @@
   "snapshot_sha256": "11eefe4321b60603c8cae77b618e987ba58cb3e3252ff52f47362f6258c56b68",
   "snapshot_date": "2026-12-20",
   "inventory_records": 51741,
-  "campaign_pins": 53,
+  "campaign_pins": 54,
   "status_counts": {
     "different_version": 7,
-    "registered_version_match": 46
+    "registered_version_match": 47
   },
   "duplicate_series": {
     "C2004A00818": [
@@ -128,6 +128,19 @@
         {
           "register_id": "C2026C00236",
           "start": "2026-06-04T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "australian-human-rights-commission-act-1986",
+      "series_id": "C2004A03366",
+      "pinned_version": "C2026C00416",
+      "pinned_date": "2026-09-18",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00416",
+          "start": "2026-09-18T00:00:00"
         }
       ]
     },

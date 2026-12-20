@@ -382,3 +382,13 @@ competition, and separate fault from the civil elements. Exceptions are
 evaluated for the relevant conduct and extent. These checks cannot resolve
 whether a real arrangement meets a statutory definition or whether an
 exception applies.
+
+## Human rights complaint pathways
+
+The [complaints model](HUMAN_RIGHTS_COMPLAINTS.md) checks 577 selected
+combinations and boundaries. Lean distinguishes mandatory termination from
+discretion, preserves the court time requirement when a leave exception applies,
+and shows that an arguable complaint need not establish employment
+unlawfulness under the Disability Discrimination Act model. These are
+consistency checks on supplied findings. They do not resolve factual disputes
+or establish that all provisions of either Act are consistent.

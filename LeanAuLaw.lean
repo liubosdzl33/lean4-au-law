@@ -988,3 +988,5 @@ import LeanAuLaw.Commonwealth.IncomeTaxCoreCurrent
 import LeanAuLaw.Commonwealth.CartelProvisions
 
 import LeanAuLaw.NewSouthWales.InterpretationWords
+
+import LeanAuLaw.Commonwealth.HumanRightsComplaints

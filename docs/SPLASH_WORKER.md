@@ -21,6 +21,16 @@ On each Mac, identify the listener with
 `lsof -nP -iTCP:8000 -sTCP:LISTEN`. Stop it before starting a replacement.
 If an app or LaunchAgent starts it, update its launch settings too.
 Changing a terminal environment does not affect an already running process.
+Use `launchctl list | grep -i splash` to identify a LaunchAgent and
+`launchctl print gui/$(id -u)/LABEL` to inspect its actual configuration
+locally. Do not share output containing secrets. Remove key settings in the
+launch configuration and restart that service. If an app owns the listener,
+change its server settings or quit it before starting the CLI.
+
+For Splash, `--host` controls the listener and `--allowed-host` adds a
+permitted HTTP hostname. Neither controls client IP access. Use the LAN IP
+for tests. Keep the existing model, draft and memory options when restarting.
+See the [official server guide](https://github.com/incoai/splash/blob/main/docs/server.md#network-and-authentication).
 
 The M1 may use a separate DwarfStar wrapper. Remove its key requirement in
 the wrapper's launch settings if it supports an auth-free mode. If it does
@@ -37,8 +47,9 @@ LAN clients with the firewall, and do not forward it to the internet.
 
 On 20 December, from the primary workstation, the M3 name resolved to `192.168.1.128` and the M1 to
 `192.168.1.25`. Both returned HTTP 401 for `/v1/models`, and neither answered
-on port 8001. The M3 health route returned 200, which does not establish
-authenticated API access. The M3 worker configuration was updated from its previous
+on port 8001. The M3 health and readiness routes returned 200. The M1
+returned 401 on both routes, suggesting a wrapper or proxy. A healthy route
+does not establish API access. The M3 worker configuration was updated from its previous
 address. Addresses can change, so use the current LAN IP on each Mac.
 After restarting, run
 
@@ -48,6 +59,10 @@ curl --noproxy '*' --fail http://192.168.1.25:8000/v1/models
 ```
 
 Both should return JSON with a `data` list without an Authorization header.
+If either returns 401, the listener still requires credentials. If it returns
+403, check the hostname allowlist. A timeout indicates a network or listener
+problem. Check that the M1's actual listener is DwarfStar, Splash or a wrapper
+with `lsof`, then change that service's own launch configuration.
 A working chat page or health route alone does not verify inference access.
 Check the idle service too, using the corresponding IP on each Mac.
 

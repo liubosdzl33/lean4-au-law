@@ -116,6 +116,8 @@ jobs:
           python3 -m tools.compare_reserve_bank_governance_drafts --check
           python3 -m tools.check_income_tax_core_bridge --check
           python3 -m tools.compare_income_tax_core_drafts --check
+          python3 -m tools.check_human_rights_complaints --check
+          python3 -m tools.compare_human_rights_complaints_drafts --check
           python3 -m tools.check_cartel_provisions --check
           python3 -m tools.compare_cartel_provisions_drafts --check
           python3 -m tools.check_nsw_interpretation_words --check

@@ -194,3 +194,22 @@ covers selected Schedule 3 clauses and their date boundaries.
 
 The [enterprise transition guide](FAIR_WORK_ENTERPRISE_TRANSITIONS.md) covers
 selected Schedule 3 timing, election and regulation-saving conditions.
+
+## Consumer Law Schedule 2 first-pass result
+
+The [final snapshot](../proposals/competition-consumer-act-2010-C2026C00486-schedule2-20261220-final/manifest.json)
+records 322 unreviewed drafts and 8 failed segments out of 330, with none
+pending. All 322 exported formulas passed their Lean truth-table checks.
+The [usage report](../reports/consumer_schedule2_usage.json) includes 417
+recorded requests, including retries and failed rounds. Qwen3 8B reported
+300,953 prompt tokens and 92,990 generated tokens. Summed request time was
+1,213.51 seconds. Cached prompt tokens were unavailable.
+
+This is one predicate per segment. A successful check does not establish
+complete legal coverage. The [selected draft review](CONSUMER_SCHEDULE_REVIEW.md)
+documents encoding errors. Review the remaining drafts and eight failures
+before treating the schedule as formalised.
+
+```sh
+python3 -m tools.summarize_schedule_bundle   --bundle proposals/competition-consumer-act-2010-C2026C00486-schedule2-20261220-final   --output reports/consumer_schedule2_usage.json --check
+```

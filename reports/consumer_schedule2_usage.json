@@ -1,0 +1,50 @@
+{
+  "manifest_sha256": "cb7ed8d723adcebb423c22cb6074f2b994613f65ea7738d7bfdd197b8323320a",
+  "checkpoint_sha256": "74b24ac09141c8558ae2049292a8bfef74fd2d1e6977a8b12bae43468cb08906",
+  "source": {
+    "format": "epub",
+    "key": "competition-consumer-act-2010",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "title": "Competition and Consumer Act 2010",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "version_id": "C2026C00486"
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "segments": 330,
+  "latest_statuses": {
+    "failed": 8,
+    "unreviewed": 322
+  },
+  "pending": 0,
+  "checkpoint_rounds": 343,
+  "request_attempts": 417,
+  "measurements": {
+    "elapsed_ms": {
+      "sum": 1213510.87,
+      "measured_attempts": 417,
+      "unmeasured_attempts": 0
+    },
+    "prompt_tokens": {
+      "sum": 300953,
+      "measured_attempts": 417,
+      "unmeasured_attempts": 0
+    },
+    "prompt_cached_tokens": {
+      "sum": null,
+      "measured_attempts": 0,
+      "unmeasured_attempts": 417
+    },
+    "generated_tokens": {
+      "sum": 92990,
+      "measured_attempts": 417,
+      "unmeasured_attempts": 0
+    },
+    "load_duration_ns": {
+      "sum": 54865534070,
+      "measured_attempts": 417,
+      "unmeasured_attempts": 0
+    }
+  },
+  "limits": "Sums include all recorded attempts and retries. Elapsed request time is not wall time. Null metrics were not reported. Drafts remain unreviewed."
+}

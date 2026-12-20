@@ -60,6 +60,7 @@ jobs:
         run: |
           python3 -m tools.export_schedule_lean check --bundle proposals/corporations-act-2001-C2026C00553-schedule4-20261220 --verify-source --verify-lean
           python3 -m tools.export_schedule_lean check --bundle proposals/competition-consumer-act-2010-C2026C00486-schedule2-20261220 --verify-source --verify-lean
+          python3 -m tools.export_schedule_lean check --bundle proposals/competition-consumer-act-2010-C2026C00486-schedule2-20261220-final --verify-source --verify-lean
       - name: Compare selected Consumer Law drafts with reviewed predicates
         run: python3 -m tools.compare_schedule_consumer_drafts --check
       - name: Check Family Law child status source and proofs

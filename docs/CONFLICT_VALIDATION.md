@@ -214,3 +214,17 @@ The model proves that the Schedule 2 reasons exclusion does not itself
 exclude section 5 review, and that an earlier application can avoid the
 section 9A bar while remaining eligible for a discretionary stay.
 These are scoped interactions using supplied classifications.
+
+## GST food and taxable supplies
+
+The [GST food checks](GST_FOOD.md) compare the encoded exclusions,
+regulatory exceptions and schedule entries with 2,756 finite cases. No
+unexpected result appeared in those cases. The Lean theorem
+`foodGstFreeExcludesTaxable` also proves that a supply classified GST-free
+under section 38-2 cannot be taxable under the modeled section 9-5 rule for
+the same extent. The vending theorem proves the section 38-3 exclusion is
+removed when the supplied regulatory findings hold.
+
+This check assumes the factual classifications and any other GST-free routes
+have been established. It does not decide whether a product falls within a
+schedule description or rule out conflicts in other legislation.

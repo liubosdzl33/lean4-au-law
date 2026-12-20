@@ -1,0 +1,71 @@
+{
+  "act": {
+    "key": "goods-and-services-tax-act-1999",
+    "title": "A New Tax System (Goods and Services Tax) Act 1999",
+    "series_id": "C2004A00446",
+    "version_id": "C2026C00081",
+    "version_date": "2026-01-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+    "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+  },
+  "act_sections": {
+    "38-2": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 A \u2014 Food / section 38-2 Food",
+      "provision_key": "v3:1a09e67290f65f6dbc2f214e328081f1961f4b93e5f5c590f60429478a9fa8a1",
+      "text_sha256": "b75350822e2779c07a373058684a7da63823a8af5f4ea1542a5196e3689fca17"
+    },
+    "38-3": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 A \u2014 Food / section 38-3 Food that is not GST \u2011 free",
+      "provision_key": "v3:08d7f9fafe8edb39963483b3d7115897b1057187cce4b808eee11d5b981efc6b",
+      "text_sha256": "d9f8150d8a85078803b3f9715f6ac3c8e40bfdbce045694fdd0d5323de61bc46"
+    },
+    "38-4": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 A \u2014 Food / section 38-4 Meaning of food",
+      "provision_key": "v3:1ebd5a40072fb7e4d2d74658d5908c497fdb822cb9d2c92f33c824b49fb50162",
+      "text_sha256": "7ae46cfdfee19efe8a6746e7ed82f8f43e1530321732d5300d7cc215d711ae2e"
+    },
+    "38-5": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 A \u2014 Food / section 38-5 Premises used in supplying food",
+      "provision_key": "v3:85ae66034380b7c817afc1a9f882d7bff6f870d63b4750e7d49bad3dbe7dcbab",
+      "text_sha256": "8b87efba38707fc516538d4e1aa540cc5322ccd49639f806cfe7c33234945856"
+    },
+    "38-6": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 A \u2014 Food / section 38-6 Packaging of food",
+      "provision_key": "v3:cd24dd385fa67588aae9460000836d17cf08d70e6095b2e22140980fa76a9e77",
+      "text_sha256": "17a8d0865bb9166278938f099e329cc55c8cd803e7f8b95170d436c3bf16a0f1"
+    }
+  },
+  "schedules": {
+    "1": {
+      "heading": "Schedule 1 \u2014 Food that is not GST \u2011 free",
+      "candidate_sha256": "b987d1cc5536a8e04158b9490f36e22f20aab569dda51664f32032b571c1efa7"
+    },
+    "2": {
+      "heading": "Schedule 2 \u2014 Beverages that are GST \u2011 free",
+      "candidate_sha256": "c861a918c3cdb292122fdc73e254ccc9d4cfa7da70da5b6ec8a96a57ea2a4b7b"
+    }
+  },
+  "regulations": {
+    "key": "goods-and-services-tax-regulations-2019",
+    "title": "A New Tax System (Goods and Services Tax) Regulations 2019",
+    "series_id": "F2019L00417",
+    "version_id": "F2026C01275",
+    "version_date": "2026-12-04",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/F2019L00417/2026-12-04/2026-12-04/text/original/epub",
+    "sha256": "2929ba2fbba69d4cc61407e1072e3bcf88ec6fc4ba060a66853d7f210c431195"
+  },
+  "regulation_sections": {
+    "38-3.01": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 A \u2014 Food / section 38-3.01 Food additives",
+      "provision_key": "v3:359dd6b18d7dabb70f5e9cb5a0e881aee765c9717d5d98924a124dd47e3ceb2a",
+      "text_sha256": "924ef765cf1e2b3620cccf6e49ed74c25cbd81ca4df8d03269e1b4a27d229587"
+    },
+    "38-3.02": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 A \u2014 Food / section 38-3.02 GST \u2011 free beverages supplied from vending machines",
+      "provision_key": "v3:2903dd6472385af091d401e67ad4abe7d5a05c51790969f891a40b4d99b1a22e",
+      "text_sha256": "b07cc9ac0cd8dcfc46673c3af51066ab38017349667cc1553adbece9e7a357e8"
+    }
+  }
+}

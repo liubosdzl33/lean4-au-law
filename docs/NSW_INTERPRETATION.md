@@ -55,3 +55,39 @@ The Lean properties check, among other things, purpose preference asymmetry,
 the separate power boundaries, extrinsic-material eligibility, heading
 exceptions and calendar adjustments. They concern the encoded assumptions.
 They do not establish that NSW laws are mutually consistent.
+
+## Additional word rules
+
+The [word-rules model](../LeanAuLaw/NewSouthWales/InterpretationWords.lean)
+covers selected sections 5–11 and 34A. It distinguishes contrary intention,
+context-dependent definitions, cognate forms, gender and number, conditional
+meanings of may and shall, and meanings in amending and enabling instruments.
+Section 34A uses a counterfactual about the Australia Acts. The model accepts
+the effect and validity under that counterfactual as supplied findings.
+
+The [evidence record](../data/nsw_interpretation_words_evidence.json) links
+indexed historical publisher copies. The [117 finite checks](../reports/nsw_interpretation_words_checks.json)
+verify the encoding. The model remains provisional because current publisher
+bytes and currency have not been verified. The official site returned HTTP 403
+on local PDF and XML requests on 20 December 2026.
+
+## Binding a supplied PDF
+
+Obtain the official PDF and an independently verified SHA-256 through an
+authorised channel. Confirm the version and compare the complete section text
+with the model before promoting any rule. The following command binds local
+PDF section spans and records their hashes.
+
+```sh
+python3 -m tools.bind_nsw_pdf_sections \
+  --pdf /path/to/official.pdf \
+  --expected-sha256 YOUR_VERIFIED_SHA256 \
+  --source-url https://legislation.nsw.gov.au/view/whole/pdf/inforce/current/act-1987-015 \
+  --version-start YYYY-MM-DD \
+  --spec data/nsw_interpretation_words_evidence.json \
+  --output /path/to/binding.json
+```
+
+Repeat with `--check` to verify the binding. The tool rejects ambiguous
+headings. A local digest and URL do not authenticate the publisher or establish
+currentness. The binding has not been run against an official PDF.

@@ -1,0 +1,30 @@
+{
+  "title": "Interpretation Act 1987",
+  "jurisdiction": "New South Wales",
+  "status": "indexed_historical_evidence_only",
+  "reported_version_start": "2024-11-21",
+  "official_current_url": "https://legislation.nsw.gov.au/view/whole/pdf/inforce/current/act-1987-015",
+  "publisher": "NSW Parliamentary Counsel's Office",
+  "official_indexed_references": [
+    {
+      "sections": ["5", "6", "7", "8", "9", "10", "11"],
+      "url": "https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-08-24/act-1987-015",
+      "additional_url": "https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-07-09/act-1987-015"
+    },
+    {
+      "sections": ["34A"],
+      "url": "https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-10-10/act-1987-015"
+    }
+  ],
+  "sections": {
+    "5": {"title": "Application of Act", "next": "6", "next_title": "Definitions to be read in context"},
+    "6": {"title": "Definitions to be read in context", "next": "7", "next_title": "Cognate words"},
+    "7": {"title": "Cognate words", "next": "8", "next_title": "Gender and number"},
+    "8": {"title": "Gender and number", "next": "9", "next_title": "Meaning of may and shall"},
+    "9": {"title": "Meaning of may and shall", "next": "10", "next_title": "Construction of amending Acts and instruments"},
+    "10": {"title": "Construction of amending Acts and instruments", "next": "11", "next_title": "Words etc in instruments under an Act have same meanings as in the Act"},
+    "11": {"title": "Words etc in instruments under an Act have same meanings as in the Act", "next": "12", "next_title": "References to New South Wales to be implied"},
+    "34A": {"title": "Declaration of validity of certain laws", "next": "35", "next_title": "Headings etc"}
+  },
+  "limits": "Indexed historical publisher copies were inspected. Official PDF bytes and present currency are unverified. No source digest is asserted."
+}

@@ -1,0 +1,8 @@
+{
+  "evidence_sha256": "379ab394fbf7e391b143076fc1ebfeaad974ea583fbe48dfc36798d997ba97e7",
+  "model_sha256": "459fa453b47423d9475a469cfd33283cbd915556f8624bd52fdb2b02d0ec0b83",
+  "checks_sha256": "21cf3dd196f78f47e6220e10848d5c06670ed29ebfc4004c715fcd080784c9e6",
+  "cases": 117,
+  "status": "provisional_unverified_publisher_bytes",
+  "limits": "Finite checks establish encoded behaviour. Current source text and legal fidelity remain unverified."
+}

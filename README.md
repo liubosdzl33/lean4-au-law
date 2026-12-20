@@ -119,7 +119,7 @@ to search and filter these entries.
 
 | Law | Official version | Lean version |
 | --- | --- | --- |
-| Interpretation Act 1987 | [2025-09-15](https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-09-15/act-1987-015) | [Provisional, source bytes unverified](LeanAuLaw/NewSouthWales/InterpretationAct1987.lean) |
+| Interpretation Act 1987 | [2025-09-15](https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-09-15/act-1987-015) | [Provisional, source bytes unverified](LeanAuLaw/NewSouthWales/InterpretationAct1987.lean) · [Word rules and evidence](docs/NSW_INTERPRETATION.md) |
 
 ### Northern Territory
 

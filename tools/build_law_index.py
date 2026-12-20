@@ -150,6 +150,8 @@ def markdown(entries):
             title = e["title"].replace("|", "\\|")
             official = f"[{e['version']}]({e['official_url']})"
             model = (f"[{e['status']}]({e['model_path']})" if e["model_path"] else "Not yet indexed")
+            if e["key"] == "nsw-interpretation-act-1987":
+                model += " · [Word rules and evidence](docs/NSW_INTERPRETATION.md)"
             if (e["key"], e["version"]) == ("goods-and-services-tax-act-1999", "C2026C00081"):
                 model += " · [Food rules](docs/GST_FOOD.md) · [Turnover](docs/GST_TURNOVER.md) · [Cross-border services](docs/GST_CROSS_BORDER_SERVICES.md) · [Exports](docs/GST_EXPORTS.md) · [Transport](docs/GST_TRANSPORT.md) · [Land](docs/GST_LAND.md) · [Special supplies](docs/GST_SPECIAL_SUPPLIES.md) · [Residential](docs/GST_RESIDENTIAL.md) · [Charities and going concerns](docs/GST_CHARITIES_GOING_CONCERN.md)"
             if (e["key"], e["version"]) == ("marriage-act-1961", "C2026C00129"):

@@ -57,7 +57,9 @@ jobs:
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/aged-care-act-2024-C2026C00490.json --key aged-care-act-2024
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/superannuation-guarantee-administration-act-1992-C2026C00272.json --key superannuation-guarantee-administration-act-1992
       - name: Verify exported schedule against the pinned source
-        run: python3 -m tools.export_schedule_lean check --bundle proposals/corporations-act-2001-C2026C00553-schedule4-20261220 --verify-source --verify-lean
+        run: |
+          python3 -m tools.export_schedule_lean check --bundle proposals/corporations-act-2001-C2026C00553-schedule4-20261220 --verify-source --verify-lean
+          python3 -m tools.export_schedule_lean check --bundle proposals/competition-consumer-act-2010-C2026C00486-schedule2-20261220 --verify-source --verify-lean
       - name: Check Corporations Act related-party classification
         run: |
           python3 -m tools.check_corporate_related_party --check --verify-lean

@@ -79,7 +79,8 @@ python3 -m tools.export_schedule_lean check --bundle /tmp/new-schedule-bundle \
 ```
 
 The [Corporations Schedule 4 snapshot](../proposals/corporations-act-2001-C2026C00553-schedule4-20261220/manifest.json)
-contains partial work. Its proofs establish the generated formulas' truth
+and [Consumer Law Schedule 2 snapshot](../proposals/competition-consumer-act-2010-C2026C00486-schedule2-20261220/manifest.json)
+contain partial work. Their proofs establish the generated formulas' truth
 tables, while the legal meaning and completeness of each proposal still
 require review. A later export needs a new output directory.
 The [fixed-size pilot](../reports/ndis_schedule_campaign.jsonl) and numbered

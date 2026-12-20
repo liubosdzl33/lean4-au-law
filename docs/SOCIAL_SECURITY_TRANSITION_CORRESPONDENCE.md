@@ -22,6 +22,15 @@ retain unreviewed model outputs. They are not the source of the proofs.
 In particular, the clause 36 draft omits conditions on the second route and
 does not model the rate exclusions.
 
+The [draft comparison](../reports/social_security_transition_draft_comparisons.json)
+checks 16 representative reference-location and date combinations for clause
+2A. One is draft-only and two are statute-only under the stated date mapping.
+For clause 36, 256 hypothetical assignments give 37 draft-only and four
+statute-only results. These counts depend on independently varied historical
+facts, some of which may be infeasible. They identify differences in the draft
+encoding.
+
 ```sh
 python3 -m tools.check_social_security_transition_correspondence --check --verify-source --verify-lean
+python3 -m tools.compare_social_security_transition_draft --check
 ```

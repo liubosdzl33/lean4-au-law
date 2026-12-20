@@ -78,6 +78,7 @@ jobs:
           python3 -m tools.export_schedule_review_packets \
             reports/review_snapshots/social-security-schedule-1a-20261220.jsonl \
             --output reports/review_packets/social-security-schedule-1a-20261220.json --limit 5 --check
+          python3 -m tools.compare_social_security_transition_draft --check
       - name: Check linked credit defence source and proofs
         run: python3 -m tools.check_linked_credit_defences --check --verify-source --verify-lean
       - name: Check Consumer Law service major failure source and proofs

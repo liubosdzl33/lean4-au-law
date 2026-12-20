@@ -203,3 +203,5 @@ The [Schedule 1A model](SOCIAL_SECURITY_TRANSITION_CORRESPONDENCE.md) checks
 payment-specific correspondence, reference rewriting and incentive/rent
 interactions. The saved model draft for clause 36 omits second-route
 conditions and rate exclusions.
+The [comparison report](../reports/social_security_transition_draft_comparisons.json)
+records assumptions, counts and example assignments for clauses 2A and 36.

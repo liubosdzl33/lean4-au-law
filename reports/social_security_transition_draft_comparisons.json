@@ -1,0 +1,154 @@
+{
+  "snapshot_sha256": "20bec288fa9fccae2269a440c23c0bbafa7fbbcdcf2ff21949765dd04df4d227",
+  "spec_sha256": "98d55a2a12a8bd3c4ed7440b8cc412e65a0a8536e35aee779203969a7b24c3f8",
+  "comparisons": {
+    "2A": {
+      "assignments": 16,
+      "draft_only": 1,
+      "statute_only": 2,
+      "agreement": 13,
+      "examples": {
+        "draft_only": [
+          {
+            "location": "state",
+            "enacted": "1990-12-31",
+            "draft_inputs": {
+              "reference_in_provision": true,
+              "enacted_before_1991": true,
+              "reference_in_instrument": false
+            }
+          }
+        ],
+        "statute_only": [
+          {
+            "location": "commonwealth",
+            "enacted": "1991-03-01",
+            "draft_inputs": {
+              "reference_in_provision": true,
+              "enacted_before_1991": false,
+              "reference_in_instrument": false
+            }
+          },
+          {
+            "location": "territory",
+            "enacted": "1991-03-01",
+            "draft_inputs": {
+              "reference_in_provision": true,
+              "enacted_before_1991": false,
+              "reference_in_instrument": false
+            }
+          }
+        ]
+      }
+    },
+    "36": {
+      "assignments": 256,
+      "draft_only": 37,
+      "statute_only": 4,
+      "agreement": 215,
+      "examples": {
+        "draft_only": [
+          {
+            "qualified_before": true,
+            "disability_due_to_33": false,
+            "first_route_lost": false,
+            "received_incentive_before": false,
+            "ceased_after": true,
+            "qualifying_reason": false,
+            "activity_within_two_years": true,
+            "activity_would_qualify": true,
+            "draft_inputs": {
+              "qualified_before_1991": true,
+              "receiving_disability_pension_1991": false,
+              "ceases_incentive_allowance_1991": true,
+              "undertakes_qualifying_activity_2_years": true
+            }
+          },
+          {
+            "qualified_before": true,
+            "disability_due_to_33": false,
+            "first_route_lost": false,
+            "received_incentive_before": false,
+            "ceased_after": true,
+            "qualifying_reason": true,
+            "activity_within_two_years": true,
+            "activity_would_qualify": true,
+            "draft_inputs": {
+              "qualified_before_1991": true,
+              "receiving_disability_pension_1991": false,
+              "ceases_incentive_allowance_1991": true,
+              "undertakes_qualifying_activity_2_years": true
+            }
+          },
+          {
+            "qualified_before": true,
+            "disability_due_to_33": false,
+            "first_route_lost": false,
+            "received_incentive_before": true,
+            "ceased_after": true,
+            "qualifying_reason": false,
+            "activity_within_two_years": true,
+            "activity_would_qualify": true,
+            "draft_inputs": {
+              "qualified_before_1991": true,
+              "receiving_disability_pension_1991": false,
+              "ceases_incentive_allowance_1991": true,
+              "undertakes_qualifying_activity_2_years": true
+            }
+          }
+        ],
+        "statute_only": [
+          {
+            "qualified_before": false,
+            "disability_due_to_33": false,
+            "first_route_lost": false,
+            "received_incentive_before": true,
+            "ceased_after": true,
+            "qualifying_reason": true,
+            "activity_within_two_years": true,
+            "activity_would_qualify": true,
+            "draft_inputs": {
+              "qualified_before_1991": false,
+              "receiving_disability_pension_1991": false,
+              "ceases_incentive_allowance_1991": true,
+              "undertakes_qualifying_activity_2_years": true
+            }
+          },
+          {
+            "qualified_before": false,
+            "disability_due_to_33": false,
+            "first_route_lost": true,
+            "received_incentive_before": true,
+            "ceased_after": true,
+            "qualifying_reason": true,
+            "activity_within_two_years": true,
+            "activity_would_qualify": true,
+            "draft_inputs": {
+              "qualified_before_1991": false,
+              "receiving_disability_pension_1991": false,
+              "ceases_incentive_allowance_1991": true,
+              "undertakes_qualifying_activity_2_years": true
+            }
+          },
+          {
+            "qualified_before": false,
+            "disability_due_to_33": true,
+            "first_route_lost": false,
+            "received_incentive_before": true,
+            "ceased_after": true,
+            "qualifying_reason": true,
+            "activity_within_two_years": true,
+            "activity_would_qualify": true,
+            "draft_inputs": {
+              "qualified_before_1991": false,
+              "receiving_disability_pension_1991": true,
+              "ceases_incentive_allowance_1991": true,
+              "undertakes_qualifying_activity_2_years": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "limits": "These are hypothetical Boolean assignments, not observed cases. For 2A, references to a 1947 provision and a corresponding 1991 provision are assumed; state means a state-law provision. The draft's 'before 1991' is read as before 1 January 1991. For 36 the draft's before-1991 flag is read as immediately before 12 November 1991. Historical facts are varied independently, so some assignments may be infeasible. Rate exclusions and elections are outside the draft's continuation predicate. Differences concern draft encoding."
+}

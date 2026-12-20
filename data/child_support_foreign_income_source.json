@@ -1,0 +1,41 @@
+{
+  "source_key": "child-support-assessment-act-1989",
+  "version_id": "C2026C00532",
+  "source_sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f",
+  "source_url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+  "sections": {
+    "5B": {
+      "locator": "Part 1 — Preliminary / section 5B Definition of target foreign income",
+      "provision_key": "v3:2acf20f35f3f0d381f016376f96810f10c3045db6e06b10fab774f04140e2db1",
+      "text_sha256": "7cc2cc543ff107572ef82976b68d6a5bd3fda7cc50494438ad570f73f8f41969"
+    }
+  },
+  "base": {
+    "key": "child-support-assessment-act-1989",
+    "title": "Child Support (Assessment) Act 1989",
+    "series_id": "C2004A03872",
+    "version_id": "C2026C00532",
+    "version_date": "2026-11-27",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A03872/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "d4bf0fb02eb529a35f7547d23bb72757bf435c5ace608e91c1c6f6086018b02f"
+  },
+  "overlay": {
+    "source": {
+      "key": "regulatory-reform-omnibus-act-2026",
+      "version_id": "C2026A00087",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2026A00087/asmade/2026-12-18/text/original/epub",
+      "sha256": "b0747fc9c27be47e45084a0391c220ae68b79514ba74bef500dfea6c90d4673b"
+    },
+    "schedule": 2,
+    "items": [
+      27,
+      28
+    ],
+    "section": "5B",
+    "excerpt_sha256": "4c0f409a13bb0c9b0fbb10dbaa1f6f51dbeb47bff39b25e88b10dbae10998bef"
+  },
+  "model": "LeanAuLaw/Commonwealth/ChildSupportForeignIncome.lean",
+  "limits": "Derived overlay, not an official compilation. Commencement and legal classifications require review."
+}

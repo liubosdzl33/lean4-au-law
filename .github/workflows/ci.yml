@@ -117,6 +117,8 @@ jobs:
           python3 -m tools.check_income_tax_core_bridge --check
           python3 -m tools.compare_income_tax_core_drafts --check
           python3 -m tools.check_child_support_applications --check
+          python3 -m tools.check_child_support_foreign_income --check
+          python3 -m tools.draft_child_support_foreign_income --check
           python3 -m tools.audit_amendment_impacts --check
           python3 -m tools.compare_child_support_applications_drafts --check
           python3 -m tools.check_bankruptcy_discharge --check

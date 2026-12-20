@@ -1,0 +1,14 @@
+{
+  "source": {
+    "key": "regulatory-reform-omnibus-act-2026",
+    "version_id": "C2026A00087",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2026A00087/asmade/2026-12-18/text/original/epub",
+    "sha256": "b0747fc9c27be47e45084a0391c220ae68b79514ba74bef500dfea6c90d4673b"
+  },
+  "section": "5B(6)",
+  "schedule": 2,
+  "item": 28,
+  "text": "(6) A person performing the power under a delegation under subsection (3) must comply with any written directions of the Secretary under subsection",
+  "text_sha256": "53c7964f592a3d37f8d5d90264ba470a1c32022d72bf87fb11cd7bb829bf2b2e"
+}

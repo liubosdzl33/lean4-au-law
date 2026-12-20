@@ -1,0 +1,14 @@
+{
+  "draft_sha256": "49a966c7e7ca0b5b097f4159fd9435c34cff2dffa805f8f06ecec075db5ee451",
+  "model_sha256": "1459c7c6152dd46125393b92792b71206bfe8590cd0464a384701f5a9bea2862",
+  "usage": {
+    "attempts": 1,
+    "prompt_tokens": 609,
+    "generated_tokens": 231,
+    "attempts_without_usage": 0
+  },
+  "cases": 4,
+  "disagreements": 0,
+  "witnesses": [],
+  "limits": "Assumes delegated performance. Draft is unreviewed."
+}

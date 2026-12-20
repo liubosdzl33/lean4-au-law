@@ -12,7 +12,9 @@ version-specific incorporation evidence where checked. Other entries remain
 unknown. The [evidence records](../data/regulatory_reform_omnibus_2026_incorporation.json)
 link to the register. Schedule changes, indirect effects and transitional
 provisions need separate review. A source-pinned section may belong to any
-source record for that indexed version.
+source record for that indexed version. Derived overlays also contribute
+section pins, including Child Support section 5B. The incorporation status
+continues to describe the official compilation.
 
 Run the offline consistency check with
 

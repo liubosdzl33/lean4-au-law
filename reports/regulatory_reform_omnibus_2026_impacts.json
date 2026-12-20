@@ -262,12 +262,15 @@
             "30A",
             "30B",
             "31",
-            "32"
+            "32",
+            "5B"
           ],
           "direct_sections": [
             "5B"
           ],
-          "overlapping_source_pinned_sections": [],
+          "overlapping_source_pinned_sections": [
+            "5B"
+          ],
           "incorporation": {
             "status": "not_in_compilation",
             "items": [

@@ -365,6 +365,8 @@ jobs:
           python3 -m tools.draft_income_tax_core --check
           python3 -m tools.compare_income_tax_core_drafts --check --verify-lean
           python3 -m tools.check_child_support_applications --check --verify-source --verify-lean
+          python3 -m tools.check_child_support_foreign_income --check --verify-source --verify-lean
+          python3 -m tools.draft_child_support_foreign_income --check --verify-source --verify-lean
           python3 -m tools.audit_amendment_impacts --check --verify-source
           python3 -m tools.draft_child_support_applications --check
           python3 -m tools.compare_child_support_applications_drafts --check --verify-lean

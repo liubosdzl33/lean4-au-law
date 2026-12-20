@@ -1,0 +1,95 @@
+{
+  "binding": "53c7964f592a3d37f8d5d90264ba470a1c32022d72bf87fb11cd7bb829bf2b2e",
+  "model": "qwen3.8-flash-next-gyro-gyro-s",
+  "status": "unreviewed",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 34705.75,
+        "prompt_sha256": "9d66bbe76a3e314b34141ceddc4f790e83a0df99d42ba5cbc4ba0662a3a28a00",
+        "prompt_variant": "boolean-strata-v2",
+        "backend": "strata",
+        "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+        "prompt_tokens": 609,
+        "prompt_cached_tokens": 0,
+        "generated_tokens": 231,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 609,
+          "prompt_ms": 8380.3,
+          "prompt_per_token_ms": 13.761,
+          "prompt_per_second": 72.7,
+          "predicted_n": 231,
+          "predicted_ms": 26269.1,
+          "predicted_per_token_ms": 113.719,
+          "predicted_per_second": 8.8,
+          "draft_n": 177,
+          "draft_n_accepted": 162
+        },
+        "input_vocabulary": [
+          "written_direction_exists",
+          "complies_with_direction"
+        ]
+      }
+    }
+  ],
+  "candidate": {
+    "name": "compliance_with_written_directions",
+    "meaning": "True if the person complies with any written directions issued by the Secretary, or if no written directions exist (vacuously satisfied).",
+    "inputs": [
+      "written_direction_exists",
+      "complies_with_direction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "written_direction_exists",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "written_direction_exists",
+          "value": true
+        },
+        {
+          "input": "complies_with_direction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model whether the person is actually performing the delegated power.",
+      "Does not model the content or reasonableness of the written directions.",
+      "Does not model external legal judgments or interpretations beyond the literal text."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "not": {
+          "var": "written_direction_exists"
+        }
+      },
+      {
+        "and": [
+          {
+            "var": "written_direction_exists"
+          },
+          {
+            "var": "complies_with_direction"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "start": 0,
+    "end": 147,
+    "sha256": "53c7964f592a3d37f8d5d90264ba470a1c32022d72bf87fb11cd7bb829bf2b2e",
+    "truth_table_rows": 4,
+    "true_rows": 3
+  },
+  "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_compliance_with_written_directions (arg_written_direction_exists arg_complies_with_direction : Bool) : Bool :=\n  ((!arg_written_direction_exists) || (arg_written_direction_exists && arg_complies_with_direction))\ntheorem candidate_compliance_with_written_directions_has_true_case : candidate_compliance_with_written_directions false false = true := by decide\ntheorem candidate_compliance_with_written_directions_has_false_case : candidate_compliance_with_written_directions true false = false := by decide\nend LeanAuLawCandidate\n"
+}

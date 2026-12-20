@@ -1,0 +1,7 @@
+{
+  "pins_sha256": "d4503c5a070c15a645735def5679b68f43924c4e7a611926102aaa58eb21601c",
+  "model_sha256": "aeadefe17ec729b5cb34f1c9e7ed5aea23b02ea9bcd8dc564849b06dd6d6e15e",
+  "checks_sha256": "087b4160c153a88fd5f5d57afe4b167130818c1ac5b90ee454f0120d12a38ac0",
+  "cases": 11124,
+  "limits": "Sections 38-355, 38-360 and selected 195-1 definitions. Legal classifications and supply facts are supplied."
+}

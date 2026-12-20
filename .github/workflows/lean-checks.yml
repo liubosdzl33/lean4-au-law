@@ -340,6 +340,9 @@ jobs:
           python3 -m tools.check_gst_turnover --check --verify-source --verify-lean
           python3 -m tools.check_gst_cross_border_services --check --verify-source --verify-lean
           python3 -m tools.check_gst_exports --check --verify-source --verify-lean
+          python3 -m tools.check_gst_transport --check --verify-source --verify-lean
+          python3 tools/draft_gst_transport.py --check
+          python3 tools/compare_gst_transport_drafts.py --check --verify-lean
           python3 tools/draft_gst_exports.py --check
           python3 tools/compare_gst_exports_drafts.py --check --verify-lean
           python3 -m tools.check_gst_traveller_exports --check --verify-source --verify-lean

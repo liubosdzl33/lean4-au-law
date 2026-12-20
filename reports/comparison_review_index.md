@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 225 reports, 1563 rows provide numeric counts. 174 reports record disagreements. 29 rows are explicitly unbound. 283 rows lack supported counts and 0 reports use an unsupported container.
+Across 226 reports, 1565 rows provide numeric counts. 175 reports record disagreements. 29 rows are explicitly unbound. 283 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 
@@ -88,6 +88,7 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [gst_periods_attribution_comparisons.json](gst_periods_attribution_comparisons.json) | 2 | 20 |
 | [gst_registration_comparisons.json](gst_registration_comparisons.json) | 1 | 2 |
 | [gst_supplies_and_credits_comparisons.json](gst_supplies_and_credits_comparisons.json) | 2 | 4 |
+| [gst_transport_comparisons.json](gst_transport_comparisons.json) | 1 | 8 |
 | [judiciary_39b_comparisons.json](judiciary_39b_comparisons.json) | 2 | 12 |
 | [judiciary_application_comparisons.json](judiciary_application_comparisons.json) | 5 | 11 |
 | [judiciary_federal_comparisons.json](judiciary_federal_comparisons.json) | 6 | 8 |

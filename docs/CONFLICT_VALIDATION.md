@@ -263,3 +263,13 @@ The [local draft comparison](../reports/gst_exports_comparisons.json)
 found six disagreements in sixteen boat-definition assignments and none in
 four reimport assignments. These are draft-to-model differences. They do not
 establish a conflict between statutes.
+
+## GST international transport
+
+The [transport checks](GST_TRANSPORT.md) cover 11,124 finite comparisons
+for sections 38-355 and 38-360 and selected place definitions. No unexpected
+result appeared in these checks. The [local draft comparison](../reports/gst_transport_comparisons.json)
+found eight disagreements in sixteen subsection (2) assignments and none
+in eight subsection (3) assignments. These are differences between an
+unreviewed draft and the encoded rule. They do not establish a conflict
+between statutes.

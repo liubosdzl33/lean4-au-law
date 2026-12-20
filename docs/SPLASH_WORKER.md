@@ -20,8 +20,10 @@ splash serve --model 'EXISTING_MODEL_ID' --host 0.0.0.0 --port 8000
 Stop the existing server before starting it again. If a LaunchAgent or app
 starts it, update that launcher too and restart it. Unsetting a variable in
 a terminal does not change an already running service. The M1 may use a
-separate DwarfStar wrapper. Disable authentication in that wrapper's actual
-configuration if it owns port 8000.
+separate DwarfStar wrapper. On that Mac, run
+`lsof -nP -iTCP:8000 -sTCP:LISTEN` to identify the listener. Remove its
+authentication setting in the wrapper or launcher and restart it. Do not
+start a second server on the same port.
 
 The [Splash server guide](https://github.com/incoai/splash/blob/main/docs/server.md#network-and-authentication)
 documents the flags. An auth-free HTTP endpoint lets any reachable client
@@ -72,7 +74,10 @@ For example, on the M3
 python3 -m tools.mac_lan_idle_server --host 192.168.1.63 --port 8001
 ```
 
-Keep that process running. It only reports input idle seconds at `/idle`.
+Keep that process running on each Mac, using its own address. For the M1 use
+`192.168.1.25`. It only reports input idle seconds at `/idle`. Check from
+the primary with `curl --noproxy '*' http://192.168.1.63:8001/idle` and the
+corresponding M1 address.
 The primary's `NAME-idle.json` contains
 
 ```json

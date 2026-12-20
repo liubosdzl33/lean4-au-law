@@ -1,0 +1,237 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "38-355(2)": {
+        "section": "38-355",
+        "focus": "2",
+        "task": "Determine whether subsection 2 permits a supply within its scope.",
+        "inputs": [
+          "done_in_zone",
+          "nonresident_recipient",
+          "recipient_outside",
+          "supplier_of_transport"
+        ]
+      },
+      "38-355(3)": {
+        "section": "38-355",
+        "focus": "3",
+        "task": "Determine whether subsection 3 bars the supply.",
+        "inputs": [
+          "relates_to_international_goods",
+          "redeliverer_as_supplier",
+          "goods_supply_taxable"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "38-355(2)": {
+      "binding": {
+        "section": "38-355",
+        "focus": "2",
+        "start": 3741,
+        "end": 4219,
+        "text_sha256": "c5e66de77fa052bd85f4e935e97f2b44fdf05605aa0519d0c04d98ee5c4bf82f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3280.83,
+            "prompt_sha256": "a0dbf9753d38ba0a7657d345cd2b7b6aa72b9843d9a244c150910f1858fbdb48",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 472,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 254,
+            "load_duration_ns": 137165798,
+            "input_vocabulary": [
+              "done_in_zone",
+              "nonresident_recipient",
+              "recipient_outside",
+              "supplier_of_transport"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "permit_supply_in_scope",
+        "meaning": "true means the supply is within the scope of subsection 2",
+        "inputs": [
+          "done_in_zone",
+          "nonresident_recipient",
+          "recipient_outside",
+          "supplier_of_transport"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "done_in_zone",
+              "value": true
+            },
+            {
+              "input": "nonresident_recipient",
+              "value": true
+            },
+            {
+              "input": "recipient_outside",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "done_in_zone",
+              "value": true
+            },
+            {
+              "input": "supplier_of_transport",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the condition of 'non-resident' is not explicitly defined in the source text",
+          "the condition of 'recipient_outside' is not explicitly defined in the source text",
+          "the condition of 'supplier_of_transport' is not explicitly defined in the source text"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "done_in_zone"
+              },
+              {
+                "var": "nonresident_recipient"
+              },
+              {
+                "var": "recipient_outside"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "done_in_zone"
+              },
+              {
+                "var": "supplier_of_transport"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 252,
+        "sha256": "d71dd115a094293682c3c7d777e55ce87c3c2947ab969a5258362050f5b90416",
+        "truth_table_rows": 16,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_permit_supply_in_scope (arg_done_in_zone arg_nonresident_recipient arg_recipient_outside arg_supplier_of_transport : Bool) : Bool :=\n  ((arg_done_in_zone && arg_nonresident_recipient && arg_recipient_outside) || (arg_done_in_zone && arg_supplier_of_transport))\ntheorem candidate_permit_supply_in_scope_has_true_case : candidate_permit_supply_in_scope true false false true = true := by decide\ntheorem candidate_permit_supply_in_scope_has_false_case : candidate_permit_supply_in_scope false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "38-355(3)": {
+      "binding": {
+        "section": "38-355",
+        "focus": "3",
+        "start": 4219,
+        "end": 4628,
+        "text_sha256": "ffcfd242449ff1decdd994892359efa83ab0be40c5acbc1a60229ed9ea329df8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2490.96,
+            "prompt_sha256": "5d1810b381ca1c7debead40f50a121b41b3d8dd20bdb65dad2f34db09778c2a0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 128083300,
+            "input_vocabulary": [
+              "relates_to_international_goods",
+              "redeliverer_as_supplier",
+              "goods_supply_taxable"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "supply_is_barred",
+        "meaning": "true means the subsection 3 bars the supply",
+        "inputs": [
+          "relates_to_international_goods",
+          "redeliverer_as_supplier",
+          "goods_supply_taxable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "relates_to_international_goods",
+              "value": true
+            },
+            {
+              "input": "redeliverer_as_supplier",
+              "value": true
+            },
+            {
+              "input": "goods_supply_taxable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the exact interpretation of 'international transport of goods' is not modeled",
+          "the exact interpretation of 'redeliverer that is treated as the supplier' is not modeled",
+          "the exact interpretation of 'taxable supply' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "relates_to_international_goods"
+          },
+          {
+            "var": "redeliverer_as_supplier"
+          },
+          {
+            "var": "goods_supply_taxable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 358,
+        "sha256": "a3122b362f2853bef279929d7de21b731650ed08523aeebb31de14a9c697e83c",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_supply_is_barred (arg_relates_to_international_goods arg_redeliverer_as_supplier arg_goods_supply_taxable : Bool) : Bool :=\n  (arg_relates_to_international_goods && arg_redeliverer_as_supplier && arg_goods_supply_taxable)\ntheorem candidate_supply_is_barred_has_true_case : candidate_supply_is_barred true true true = true := by decide\ntheorem candidate_supply_is_barred_has_false_case : candidate_supply_is_barred false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

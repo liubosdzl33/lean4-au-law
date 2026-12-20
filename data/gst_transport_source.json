@@ -1,0 +1,39 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstTransport.lean",
+  "act": {
+    "key": "goods-and-services-tax-act-1999",
+    "title": "A New Tax System (Goods and Services Tax) Act 1999",
+    "series_id": "C2004A00446",
+    "version_id": "C2026C00081",
+    "version_date": "2026-01-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+    "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+  },
+  "sections": {
+    "38-355": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 K \u2014 Transport and related matters / section 38-355 Supplies of transport and related matters",
+      "provision_key": "v3:7726b28e92adbe5f9fd7d2b0648e282270f20621d735896b465b032811861674",
+      "text_sha256": "453c0d47a71905f8752670b3e98cfe5b31e14721387035c77235bb78bba7c094"
+    },
+    "38-360": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 K \u2014 Transport and related matters / section 38-360 Travel agents arranging overseas supplies",
+      "provision_key": "v3:9cdc9a6891040a76321996c1c8965a1913df6995005519f37cf2a2b745a22587",
+      "text_sha256": "b578080a5623498a70d66e7d43418fb9bbb6cd6adf7eab0e435ebf1dae419f30"
+    },
+    "195-1": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 3 \u2014 Dictionary / Division 195 \u2014 Dictionary / section 195-1 Dictionary",
+      "provision_key": "v3:8569960837a933b659b0cf5c79c3ec9e6d2c4cab5af849f38c1d39159e81c5ee",
+      "text_sha256": "373986f3fb8493c7e9777c2e0bab50b15a43ad48590a6b51a07a236899182c24"
+    }
+  },
+  "definitions": {
+    "international transport": "f6196ecbb23eeea5eb9e64e57239de958800f97a8d20bad94e0c081bdb3c059e",
+    "place of consignment of goods": "469015701e6a8c03c6ae2a084863a620c4866eb38e65654d59016d56c17a34f1",
+    "place of export of goods": "87ca3902b3eaa0c4dc9fdd23b25e809c5b785b2a4d1f7c2d02123aeef276973f"
+  }
+}

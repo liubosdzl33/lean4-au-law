@@ -1,5 +1,29 @@
 # Completion estimate and long-run operation
 
+## 20 December, 11:16 Melbourne time
+
+The [snapshot](../reports/segment_campaign_snapshot_20261220_1115_aedt.json)
+covers 46,152 segments across 51 pinned Commonwealth sources. It records
+40,853 unreviewed drafts, 3,961 failures and 1,338 pending segments.
+These are drafting outcomes, including failures, and do not count as
+legally reviewed proofs.
+
+The [recent interval](../reports/completion_estimate_20261220_1115_aedt.json)
+recorded 317 new outcomes in 1.86 hours, or 170.5 per hour. At that rate the
+remaining first pass would take about 7.85 hours from the snapshot, reaching
+approximately 21:07 Melbourne time. The [longer baseline](../reports/segment_campaign_estimate_20261220_1115_aedt.json)
+estimates 4.12 hours at its cohort rate. The recent interval better reflects
+the current mix, and both projections exclude retries and semantic review.
+
+The [heading audit](../reports/formalization_gap.json) matches 2,041 of
+25,386 extracted headings across 25 pinned sources to at least one reviewed
+rule. The remaining 23,345 headings have no matching rule. A match can cover
+only part of a heading. No nationwide completion date is supported.
+
+Both Macs returned HTTP 401 on the LAN model-list endpoint and their idle
+services were unreachable at this observation. See [Mac worker setup](SPLASH_WORKER.md)
+for the launch settings and tests. The worker services continue retrying.
+
 ## Latest queue and coverage observation — 17 December, 23:20 Melbourne
 
 The [live checkpoint estimate](../reports/segment_campaign_estimate_20261217_2320.json)

@@ -175,3 +175,8 @@ not findings of conflict between laws.
 The [section 60J interaction review](FAMILY_LAW_60J.md) checks the separate
 hearing and referral conditions alongside section 60I's filing bar. An
 exemption can remove the filing bar while the hearing bar still applies.
+
+## Consumer Law linked credit liability
+
+The [section 280 review](LINKED_CREDIT_DEFENCES.md) checks the exception to
+section 278(1) and the distinct evidence windows for each transaction type.

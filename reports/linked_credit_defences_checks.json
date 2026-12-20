@@ -1,0 +1,12 @@
+{
+  "spec_sha256": "b38e74399f35fce7681adda079d6a7260eb574a4dec5bc52965c545eafca1bd0",
+  "model_sha256": "78810aaa2b93eb84da6d6140f38489e3fc1d4b12dc5ccf1f1c3584c654cf90bd",
+  "source_version": "C2026C00486",
+  "provisions": {
+    "280": {
+      "key": "v3:c156e56b6cc5fd2f7a33df2ed6e1a2bd9d6cde073d25bc029b6ecd86d19dfe61",
+      "sha256": "af42a51f0e19732c6432158f047b03cb70509f7472e827bb9f2dd3c49c6210de"
+    }
+  },
+  "limits": "The four statutory routes use supplied findings for the same provider and transaction. Section 278 liability and other exceptions are separate."
+}

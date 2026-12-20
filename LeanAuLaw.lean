@@ -954,3 +954,5 @@ import LeanAuLaw.Commonwealth.FamilyParentage
 import LeanAuLaw.Commonwealth.FamilyChildStatus
 
 import LeanAuLaw.Commonwealth.ConsumerServiceMajorFailure
+
+import LeanAuLaw.Commonwealth.LinkedCreditDefences

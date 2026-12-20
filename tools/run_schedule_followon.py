@@ -23,6 +23,8 @@ def validate_queue(queue, mac_assignments, reservations):
             key = (job["source"], job["version"], job["schedule"].upper())
             if key in owners or job["output"] in outputs:
                 raise ValueError(f"duplicate schedule or output: {key}")
+            if "max_chars" in job and (type(job["max_chars"]) is not int or not 100 <= job["max_chars"] <= 12000):
+                raise ValueError("invalid maximum segment size")
             if job["segmentation"] not in ("fixed", "pdf-numbered", "epub-clause", "epub-clause-v2"):
                 raise ValueError("invalid segmentation")
             if not job["output"].startswith("reports/") or ".." in Path(job["output"]).parts:
@@ -37,6 +39,8 @@ def command(job, worker):
            "--segmentation", job["segmentation"], "--output", job["output"], "--model", worker["model"]]
     if worker["backend"] != "ollama":
         cmd.extend(["--backend", worker["backend"], "--api-base", worker["api_base"]])
+    if "max_chars" in job:
+        cmd.extend(["--max-chars", str(job["max_chars"])])
     if job.get("normalize_identifiers"):
         cmd.append("--normalize-identifiers")
     return cmd
@@ -54,8 +58,11 @@ def checkpoint_command(path):
 
 def finish_and_check(cmd):
     while True:
-        result = subprocess.run([*cmd, "--max-new", "20", "--retry-failed"], cwd=ROOT,
-                                check=True, text=True, capture_output=True)
+        try:
+            result = subprocess.run([*cmd, "--max-new", "20", "--retry-failed"], cwd=ROOT,
+                                    check=True, text=True, capture_output=True)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(f"Schedule worker exited {exc.returncode}: {(exc.stderr or '')[-1200:]}") from exc
         summary = json.loads(result.stdout.splitlines()[-1])
         print(json.dumps(summary), flush=True)
         if not summary["pending"] and not summary["retryable_failed"]:

@@ -7,8 +7,8 @@
       {"source": "fair-work-act-2009", "version": "C2026C00355", "schedule": "2", "segmentation": "epub-clause-v2", "output": "reports/fair_work_schedule_2_strata_v2.jsonl"},
       {"source": "social-security-administration-act-1999", "version": "C2026C00442", "schedule": "1", "segmentation": "epub-clause-v2", "output": "reports/ss_admin_schedule_1_strata_v2.jsonl"},
       {"source": "corporations-act-2001", "version": "C2026C00553", "schedule": "4", "segmentation": "epub-clause-v2", "output": "reports/corporations_schedule_4_strata_v1.jsonl"},
-      {"source": "corporations-act-2001", "version": "C2026C00553", "schedule": "3", "segmentation": "fixed", "output": "reports/corporations_schedule_3_strata_v1.jsonl"},
-      {"source": "corporations-act-2001", "version": "C2026C00553", "schedule": "2", "segmentation": "fixed", "output": "reports/corporations_schedule_2_strata_v1.jsonl"}
+      {"source": "corporations-act-2001", "version": "C2026C00553", "schedule": "3", "segmentation": "fixed", "max_chars": 1000, "output": "reports/corporations_schedule_3_strata_v2.jsonl"},
+      {"source": "corporations-act-2001", "version": "C2026C00553", "schedule": "2", "segmentation": "fixed", "max_chars": 1000, "output": "reports/corporations_schedule_2_strata_v2.jsonl"}
     ]
   },
   "local-ollama": {

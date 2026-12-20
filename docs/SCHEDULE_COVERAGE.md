@@ -213,3 +213,14 @@ before treating the schedule as formalised.
 ```sh
 python3 -m tools.summarize_schedule_bundle   --bundle proposals/competition-consumer-act-2010-C2026C00486-schedule2-20261220-final   --output reports/consumer_schedule2_usage.json --check
 ```
+
+## Dense tables and worker context
+
+The Corporations Schedule 3 table exceeded the PC worker's 8,192-token
+context after line labels and the response schema were added. Its queue
+now uses a separate checkpoint with 1,000-character chunks. Schedule 2
+uses the same cap. Old checkpoints remain bound to their original settings.
+
+The follow-on runner accepts a per-job `max_chars` value and reports
+worker errors on failure. A smaller chunk can split related conditions,
+so review must reconcile the resulting drafts with the complete provision.

@@ -34,6 +34,23 @@ class ScheduleFollowonTests(unittest.TestCase):
         self.assertIn("http://127.0.0.1:18382/v1", cmd)
         self.assertIn("--max-chars", cmd)
 
+    def test_per_job_context_limit(self):
+        job = dict(source="source", version="v1", schedule="1", segmentation="fixed",
+                   output="reports/test.jsonl", max_chars=1000)
+        worker = dict(backend="ollama", model="model")
+        cmd = command(job, worker)
+        self.assertEqual(cmd[cmd.index("--max-chars") + 1], "1000")
+        job["max_chars"] = 99
+        with self.assertRaises(ValueError):
+            validate_queue({"worker": dict(worker=worker, jobs=[job])}, {}, {"reservations": []})
+
+    @patch("tools.run_schedule_followon.subprocess.run")
+    def test_worker_failure_preserves_diagnostic(self, run):
+        import subprocess
+        run.side_effect = subprocess.CalledProcessError(1, ["runner"], stderr="context exceeded")
+        with self.assertRaisesRegex(RuntimeError, "context exceeded"):
+            finish_and_check(["runner"])
+
     @patch("tools.run_schedule_followon.subprocess.run")
     def test_finishes_retries_then_verifies(self, run):
         from types import SimpleNamespace

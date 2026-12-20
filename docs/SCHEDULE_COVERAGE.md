@@ -63,6 +63,25 @@ requests one Boolean condition. A successful compilation does not establish
 that the condition correctly represents the law or covers the whole segment.
 Drafts require human review before promotion. `--retry-failed` permits one
 additional round per failed segment, with up to three model attempts per round.
+
+## Export checked draft formulas
+
+The schedule exporter snapshots the append-only checkpoint and binds the
+selected drafts to the pinned source. It generates namespaced Lean definitions
+and truth-table proofs in shards. The bundle retains the checkpoint, including
+recorded usage and failures, and hashes each artifact.
+
+```sh
+python3 -m tools.export_schedule_lean export --checkpoint reports/NAME.jsonl \
+  --output /tmp/new-schedule-bundle
+python3 -m tools.export_schedule_lean check --bundle /tmp/new-schedule-bundle \
+  --verify-source --verify-lean
+```
+
+The [Corporations Schedule 4 snapshot](../proposals/corporations-act-2001-C2026C00553-schedule4-20261220/manifest.json)
+contains partial work. Its proofs establish the generated formulas' truth
+tables, while the legal meaning and completeness of each proposal still
+require review. A later export needs a new output directory.
 The [fixed-size pilot](../reports/ndis_schedule_campaign.jsonl) and numbered
 campaign preserve unsuccessful attempts as well as successful drafts.
 The [NDIS draft review](NDIS_SCHEDULE_DRAFT_REVIEW.md) records concrete

@@ -105,3 +105,27 @@ For a source benchmark, use the ten pinned samples in
 record measured usage and elapsed time. A schema-valid draft does not
 establish legal fidelity. The SSH-tunnel transport remains available for
 workers configured with a private token and no `transport: lan`.
+
+## Automatic ten-source benchmarks
+
+The optional user services below run the same pinned prompts as the Strata
+and Luna benchmarks. Each service waits for its Mac's LAN idle endpoint and
+an uncredentialed model listing. It checks idle time before each inference,
+shares the worker's inference lock, and resumes completed samples after a
+failure. The output records server-reported tokens and request latency in
+`reports/splash-WORKER-ten-source-benchmark.json`. Model IDs and tokenizers
+are server-reported. Token counts can differ across engines.
+
+```sh
+mkdir -p ~/.config/systemd/user
+cp systemd/lean-au-law-splash-benchmark@.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now --no-block lean-au-law-splash-benchmark@jenks-m3max.service
+systemctl --user enable --now --no-block lean-au-law-splash-benchmark@fil-m1max.service
+journalctl --user -u 'lean-au-law-splash-benchmark@*' -n 30 --no-pager
+```
+
+The worker and idle JSON files must match the configuration above. If the
+server omits token usage, the checkpoint is retained and the service reports
+the missing measurement. Archive the checkpoint before starting a fresh run
+after correcting the server. Completed benchmark services do not keep polling.

@@ -1,0 +1,17 @@
+[Unit]
+Description=Lean AU Law idle-gated ten-source Splash benchmark %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/lean-au-law
+Environment=PATH=%h/.elan/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env python3 -m tools.run_splash_benchmark --worker %i
+Restart=on-failure
+RestartSec=300
+Nice=10
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

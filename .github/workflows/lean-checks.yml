@@ -13,10 +13,10 @@ on:
 permissions:
   contents: read
 
-# Let the running regression finish and warm the public source cache.
-# GitHub keeps the latest pending run for each branch or PR.
+# Serialize duplicate runs of the same revision. Each revision gets its
+# own group so later pushes cannot replace a pending full regression.
 concurrency:
-  group: full-regression-${{ github.ref }}
+  group: full-regression-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -343,6 +343,9 @@ jobs:
           python3 -m tools.check_gst_transport --check --verify-source --verify-lean
           python3 -m tools.check_gst_land --check --verify-source --verify-lean
           python3 -m tools.check_gst_special_supplies --check --verify-source --verify-lean
+          python3 -m tools.check_gst_residential --check --verify-source --verify-lean
+          python3 tools/draft_gst_residential.py --check
+          python3 tools/compare_gst_residential_drafts.py --check --verify-lean
           python3 tools/draft_gst_special_supplies.py --check
           python3 tools/compare_gst_special_supplies_drafts.py --check --verify-lean
           python3 tools/draft_gst_land.py --check

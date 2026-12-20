@@ -1,0 +1,83 @@
+{
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "drafts_sha256": "66b8cc70f191d1b6cb81c01f6d567eb5eb60d1de3e089c7baa240bafe8fe764a",
+  "model_sha256": "182eb615d1018db4ff44126b522883df54e6e0e14832cd228cc61d4b6459baa9",
+  "checks_sha256": "d35cbd9376592124ef3d1e8cbd1c73de7d1b7e35f9091d1a1bf1da61386e9b19",
+  "usage": {
+    "attempts": 3,
+    "prompt_tokens": 1406,
+    "generated_tokens": 496,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "40-65(2)",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "commercial_residential": false,
+            "new_residential": true,
+            "used_before_cutoff": false
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "commercial_residential": false,
+            "new_residential": true,
+            "used_before_cutoff": true
+          },
+          "draft": true,
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "section": "40-75(2AA)",
+      "status": "incomplete draft compared",
+      "cases": 16,
+      "disagreements": 3,
+      "witnesses": [
+        {
+          "inputs": {
+            "created_from_subdivision": true,
+            "source_not_new": true,
+            "created_by_renovation": false,
+            "created_by_replacement": true
+          },
+          "draft": true,
+          "reviewed": false
+        },
+        {
+          "inputs": {
+            "created_from_subdivision": true,
+            "source_not_new": true,
+            "created_by_renovation": true,
+            "created_by_replacement": false
+          },
+          "draft": true,
+          "reviewed": false
+        },
+        {
+          "inputs": {
+            "created_from_subdivision": true,
+            "source_not_new": true,
+            "created_by_renovation": true,
+            "created_by_replacement": true
+          },
+          "draft": true,
+          "reviewed": false
+        }
+      ],
+      "missing_inputs": [
+        "created_by_renovation",
+        "created_by_replacement"
+      ]
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied statutory mappings."
+}

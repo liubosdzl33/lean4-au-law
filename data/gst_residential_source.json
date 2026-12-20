@@ -1,0 +1,51 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstResidential.lean",
+  "act": {
+    "key": "goods-and-services-tax-act-1999",
+    "title": "A New Tax System (Goods and Services Tax) Act 1999",
+    "series_id": "C2004A00446",
+    "version_id": "C2026C00081",
+    "version_date": "2026-01-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+    "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+  },
+  "sections": {
+    "40-35": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 40 \u2014 Input taxed supplies / Subdivision 40 \u2011 B \u2014 Residential rent / section 40-35 Residential rent",
+      "provision_key": "v3:f8abee5bee20792ab74b4293b9003ad2425231d89d62e5ee6c4277a92c9def36",
+      "text_sha256": "4ea7e14fc3ba7bd2a1e4494fb846c9ee87d3ae79d66e6224e6ba6ce231f368a2"
+    },
+    "40-65": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 40 \u2014 Input taxed supplies / Subdivision 40 \u2011 C \u2014 Residential premises / section 40-65 Sales of residential premises",
+      "provision_key": "v3:765ae5aa0677867a9606fbc7f9f834d6f08f7e0f8b18059beef74dcc9af78771",
+      "text_sha256": "ebc97287dd2f21ac07d67660170c4a153926942c423553aca72a35bcf8b67dcb"
+    },
+    "40-70": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 40 \u2014 Input taxed supplies / Subdivision 40 \u2011 C \u2014 Residential premises / section 40-70 Supplies of residential premises by way of long \u2011 term lease",
+      "provision_key": "v3:e793cf600b580c2381662d56765224428a4b42b2674bf1add59526b42d514e43",
+      "text_sha256": "9eec8f81b490e0651a91eeaa886a3c798cd1ffab8115c0f65cff4c83ab4ec295"
+    },
+    "40-75": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 40 \u2014 Input taxed supplies / Subdivision 40 \u2011 C \u2014 Residential premises / section 40-75 Meaning of new residential premises",
+      "provision_key": "v3:67287bab4517ffa9c7ad6f8f39fcb32e80b13c39ff65c9172a7022572b1a7114",
+      "text_sha256": "180a66a85152a674f7c78bd09fb91c795f215ec494e386e4b6cebfaa975508fd"
+    },
+    "195-1": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 3 \u2014 Dictionary / Division 195 \u2014 Dictionary / section 195-1 Dictionary",
+      "provision_key": "v3:8569960837a933b659b0cf5c79c3ec9e6d2c4cab5af849f38c1d39159e81c5ee",
+      "text_sha256": "373986f3fb8493c7e9777c2e0bab50b15a43ad48590a6b51a07a236899182c24"
+    }
+  },
+  "definition_heading_hashes": {
+    "residential premises": "f0b27b4df86cb9e4f2ce4189847f42bf0094e95a1e4407ef13fef180b091dc51",
+    "commercial residential premises": "cb8913405d1696d3e75ece64e35b76552b885349bc674c3c4c60b06b7e9ac0a3",
+    "long \u2011 term lease": "38b006de0108694cb4d73d4a5e3dbd030449c20afc1c1ed6d039d8baca4344a6",
+    "property subdivision plan": "19c7a39065965a824d3d199688f19e20039b19df3628440ddffb2bf78c9f142f",
+    "substantial renovations": "947ff6439b839a1e242f45615c386ec950c1de2dff9099f8890567e68c02ad33"
+  }
+}

@@ -299,3 +299,14 @@ The initial broader prompt failed input validation and its attempts are
 [recorded separately](../reports/gst_special_supplies_initial_drafts.json).
 These results concern the encoded rules and do not establish that all
 Australian laws are mutually consistent.
+
+## GST residential premises
+
+The [residential checks](GST_RESIDENTIAL.md) cover 7,064 comparisons of
+rent, sale, long-lease and new-premises rules. Historical dispositions
+and the five-year and subdivision exceptions are tested as supplied
+findings. The [local comparison](../reports/gst_residential_comparisons.json)
+found two disagreements on eight sale-exclusion assignments. An
+incomplete subdivision draft omitted the renovation and replacement
+conditions and differed on three of sixteen assignments. These are
+draft-to-model differences, not established statutory conflicts.

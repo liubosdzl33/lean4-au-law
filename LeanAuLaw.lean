@@ -721,6 +721,7 @@ import LeanAuLaw.Commonwealth.GstExports
 import LeanAuLaw.Commonwealth.GstTransport
 import LeanAuLaw.Commonwealth.GstLand
 import LeanAuLaw.Commonwealth.GstSpecialSupplies
+import LeanAuLaw.Commonwealth.GstResidential
 import LeanAuLaw.Commonwealth.GstTravellerExports
 import LeanAuLaw.Commonwealth.GstCrossBorderServices
 import LeanAuLaw.Commonwealth.GstTurnover

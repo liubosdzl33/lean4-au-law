@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 228,
-    "counted_rows": 1569,
-    "assignments": 33552,
-    "disagreements": 9988,
-    "reports_with_disagreements": 176,
+    "reports": 229,
+    "counted_rows": 1571,
+    "assignments": 33576,
+    "disagreements": 9993,
+    "reports_with_disagreements": 177,
     "uncounted_rows": 283,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -2601,6 +2601,30 @@
           "label": "25-5(1)",
           "assignments": 8,
           "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "gst_residential_comparisons.json",
+      "sha256": "a5e790c05c0bbb8f1384f6147dde42b7001852b7baf5b4f55b0fda9e79bab7fb",
+      "counted_rows": 2,
+      "assignments": 24,
+      "disagreements": 5,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "40-65(2)",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 2,
+          "label": "40-75(2AA)",
+          "assignments": 16,
+          "disagreements": 3
         }
       ],
       "container": "list"

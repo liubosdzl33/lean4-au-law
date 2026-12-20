@@ -1134,5 +1134,13 @@
     "model_path": "LeanAuLaw/Commonwealth/GstSpecialSupplies.lean",
     "label": "GST special supplies and priority",
     "short_label": "GST special supplies"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_residential_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstResidential.lean",
+    "label": "GST residential premises",
+    "short_label": "GST residential"
   }
 ]

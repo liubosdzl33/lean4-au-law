@@ -1,0 +1,226 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "40-65(2)": {
+        "section": "40-65",
+        "focus": "2",
+        "task": "Determine whether subsection 2 excludes the residential sale from input taxation.",
+        "inputs": [
+          "commercial_residential",
+          "new_residential",
+          "used_before_cutoff"
+        ]
+      },
+      "40-75(2AA)": {
+        "section": "40-75",
+        "focus": "2AA",
+        "task": "Determine whether subsection 2AA excludes new status, subject to paragraphs 1(b) and 1(c).",
+        "inputs": [
+          "created_from_subdivision",
+          "source_not_new",
+          "created_by_renovation",
+          "created_by_replacement"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "40-65(2)": {
+      "binding": {
+        "section": "40-65",
+        "focus": "2",
+        "start": 247,
+        "end": 911,
+        "text_sha256": "61e9942d66eae8d32e48dcd73a18cdfd90b8541c9bbd077ce0ac1f82a39b5aab"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2424.43,
+            "prompt_sha256": "8ee57934dac1626e7fec04447709d8e5093d8bcb9285e57b3fe97dcbb1daf9ad",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 481,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 134674843,
+            "input_vocabulary": [
+              "commercial_residential",
+              "new_residential",
+              "used_before_cutoff"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excludes_residential_sale_from_input_taxation",
+        "meaning": "true means the sale of residential premises is excluded from input taxation under subsection 2",
+        "inputs": [
+          "commercial_residential",
+          "new_residential",
+          "used_before_cutoff"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "commercial_residential",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "new_residential",
+              "value": true
+            },
+            {
+              "input": "used_before_cutoff",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the note in L4 refers to GST obligations and credits, which are not modeled here",
+          "the definition of 'residential premises' is not explicitly modeled",
+          "the distinction between 'used for residential accommodation' and other uses is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "commercial_residential"
+          },
+          {
+            "and": [
+              {
+                "var": "new_residential"
+              },
+              {
+                "var": "used_before_cutoff"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 279,
+        "sha256": "ae0290a21c922dddd5fb0942bbe444ab36ac39b5154dbd08f4cc1b7fcb79c473",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excludes_residential_sale_from_input_taxation (arg_commercial_residential arg_new_residential arg_used_before_cutoff : Bool) : Bool :=\n  (arg_commercial_residential || (arg_new_residential && arg_used_before_cutoff))\ntheorem candidate_excludes_residential_sale_from_input_taxation_has_true_case : candidate_excludes_residential_sale_from_input_taxation false true true = true := by decide\ntheorem candidate_excludes_residential_sale_from_input_taxation_has_false_case : candidate_excludes_residential_sale_from_input_taxation false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-75(2AA)": {
+      "binding": {
+        "section": "40-75",
+        "focus": "2AA",
+        "start": 1814,
+        "end": 2274,
+        "text_sha256": "d441309750aa4b6f20dff92cf38bacdd3f44d3b36ec6596996f6545ee53a4e36"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1749.15,
+            "prompt_sha256": "13c554b6bf58469d61e30c04c79ccf25c91540acb8d6d42a57d669a47376fc73",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 443,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 141,
+            "load_duration_ns": 140733417,
+            "input_vocabulary": [
+              "created_from_subdivision",
+              "source_not_new",
+              "created_by_renovation",
+              "created_by_replacement"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "excludes_new_status",
+            "meaning": "true means the residential premises are not new residential premises under subsection 2AA",
+            "inputs": [
+              "created_from_subdivision",
+              "source_not_new"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "created_from_subdivision",
+                  "value": true
+                },
+                {
+                  "input": "source_not_new",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "created_by_renovation",
+              "created_by_replacement"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1754.25,
+            "prompt_sha256": "bf1fcce40f7fb62f391ab40576514b20cb9473b6eaf82034f3c9e00844c28e6f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 482,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 142,
+            "load_duration_ns": 133671820,
+            "input_vocabulary": [
+              "created_from_subdivision",
+              "source_not_new",
+              "created_by_renovation",
+              "created_by_replacement"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "excludes_new_status",
+            "meaning": "true means the residential premises are not new residential premises under subsection 2AA",
+            "inputs": [
+              "created_from_subdivision",
+              "source_not_new"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "created_from_subdivision",
+                  "value": true
+                },
+                {
+                  "input": "source_not_new",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "created_by_renovation",
+              "created_by_replacement"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "config": {
+    "source_key": "reserve-bank-act-1959",
+    "version_id": "C2026C00375",
+    "source_sha256": "381d2fb9328a89cb20cd8f401d81537b5d47b8678557f00bfeaa270916b86f89",
+    "model": "qwen3:8b",
+    "jobs": {
+      "7D(1)": {
+        "section": "7D",
+        "focus": "1",
+        "task": "Determine whether section 7D(1) applies. Assume the person is a Monetary Policy Board member. Treat each input as an independent finding.",
+        "inputs": [
+          "at_meeting",
+          "material_interest",
+          "related_interest",
+          "monetary_policy",
+          "financial_stability_policy",
+          "written_within_year",
+          "unchanged"
+        ]
+      },
+      "11(2)": {
+        "section": "11",
+        "focus": "2",
+        "task": "Determine whether the Treasurer and relevant Board must endeavour to reach agreement under subsection 11(2).",
+        "inputs": [
+          "difference_between_government_and_board",
+          "about_greatest_advantage"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "7D(1)": {
+      "binding": {
+        "section": "7D",
+        "focus": "1",
+        "start": 70,
+        "end": 777,
+        "text_sha256": "347500b6cc0ee99148bd14734db7e3fc2ac7c1b971b9f09167f0f035d324b903"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2800.01,
+            "prompt_sha256": "43ac110ed1c356b251ba6d13efd92d4d70ef84e27ada3bdef208c7dd4fcf8b23",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 507,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 129203921,
+            "input_vocabulary": [
+              "at_meeting",
+              "material_interest",
+              "related_interest",
+              "monetary_policy",
+              "financial_stability_policy",
+              "written_within_year",
+              "unchanged"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "section_7d_1_applies",
+            "meaning": "true means the section applies when the Monetary Policy Board is considering monetary policy or financial stability policy, and the member has a material interest, has disclosed it within 12 months, and the interest has not changed.",
+            "inputs": [
+              "at_meeting",
+              "material_interest",
+              "written_within_year",
+              "unchanged"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "at_meeting",
+                  "value": true
+                },
+                {
+                  "input": "material_interest",
+                  "value": true
+                },
+                {
+                  "input": "written_within_year",
+                  "value": true
+                },
+                {
+                  "input": "unchanged",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "related_interest",
+              "monetary_policy",
+              "financial_stability_policy"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2687.99,
+            "prompt_sha256": "5c3d68aadc64fa222ba9d46607833410264171d130ca294c128d866df9ba0aea",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 551,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 126259517,
+            "input_vocabulary": [
+              "at_meeting",
+              "material_interest",
+              "related_interest",
+              "monetary_policy",
+              "financial_stability_policy",
+              "written_within_year",
+              "unchanged"
+            ]
+          },
+          "error": "literal input must be one of the declared inputs",
+          "candidate": {
+            "name": "section_7d_1_applies",
+            "meaning": "true means the section applies when the Monetary Policy Board is considering monetary policy or financial stability policy, a Board member has a material interest, the interest was disclosed in writing within the previous 12 months, and there has been no substantial change in the interest.",
+            "inputs": [
+              "at_meeting",
+              "material_interest",
+              "written_within_year",
+              "unchanged"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "monetary_policy",
+                  "value": true
+                },
+                {
+                  "input": "financial_stability_policy",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "related_interest is unmodeled",
+              "the condition of 'substantial change' is not fully captured by 'unchanged'"
+            ]
+          }
+        }
+      ]
+    },
+    "11(2)": {
+      "binding": {
+        "section": "11",
+        "focus": "2",
+        "start": 65,
+        "end": 371,
+        "text_sha256": "479de7cf1eb09b6033c863e0495554b95bc3c412136cf5827f02566118fedb05"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2269.4,
+            "prompt_sha256": "c4b39196afd5db911bdbe629a57d8a44c36e45cf8e15de0c60a20aa11bdbc977",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 370,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 128799160,
+            "input_vocabulary": [
+              "difference_between_government_and_board",
+              "about_greatest_advantage"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_endeavour_to_reach_agreement",
+        "meaning": "true means the Treasurer and relevant Board are required to attempt to resolve the disagreement",
+        "inputs": [
+          "difference_between_government_and_board",
+          "about_greatest_advantage"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "difference_between_government_and_board",
+              "value": true
+            },
+            {
+              "input": "about_greatest_advantage",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the nature of the policy in question",
+          "does not model the process of endeavouring to reach agreement",
+          "does not model the outcome of the endeavour"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "difference_between_government_and_board"
+          },
+          {
+            "var": "about_greatest_advantage"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 305,
+        "sha256": "eacd55568658a0fb123bb9e016e82e1cd7094f77be9932c6ae66a93573adf543",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_endeavour_to_reach_agreement (arg_difference_between_government_and_board arg_about_greatest_advantage : Bool) : Bool :=\n  (arg_difference_between_government_and_board && arg_about_greatest_advantage)\ntheorem candidate_must_endeavour_to_reach_agreement_has_true_case : candidate_must_endeavour_to_reach_agreement true true = true := by decide\ntheorem candidate_must_endeavour_to_reach_agreement_has_false_case : candidate_must_endeavour_to_reach_agreement false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -356,3 +356,12 @@ The [local draft comparison](../reports/corporate_voluntary_administration_compa
 found six disagreements in eight assignments for section 437D(2). These are
 draft errors against the selected model. They do not establish a conflict in
 the Act.
+
+## Reserve Bank governance
+
+The [selected governance model](RESERVE_BANK_GOVERNANCE.md) checks 1,636
+combinations and boundaries. Lean proves that the modeled sections 7D and 7E
+cannot both apply and that the payments board cannot use the section 7D route.
+The consultation rule and the specified consequence of failing to consult
+are modeled separately. These checks do not establish that all Australian
+laws are mutually consistent.

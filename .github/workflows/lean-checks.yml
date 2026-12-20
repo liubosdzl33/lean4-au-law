@@ -356,6 +356,9 @@ jobs:
           python3 -m tools.check_corporate_voluntary_administration --check --verify-source --verify-lean
           python3 -m tools.draft_corporate_voluntary_administration --check
           python3 -m tools.compare_corporate_voluntary_administration_drafts --check --verify-lean
+          python3 -m tools.check_reserve_bank_governance --check --verify-source --verify-lean
+          python3 -m tools.draft_reserve_bank_governance --check
+          python3 -m tools.compare_reserve_bank_governance_drafts --check --verify-lean
           python3 tools/draft_gst_residential.py --check
           python3 tools/compare_gst_residential_drafts.py --check --verify-lean
           python3 tools/draft_gst_special_supplies.py --check

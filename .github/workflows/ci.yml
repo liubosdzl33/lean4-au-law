@@ -112,6 +112,8 @@ jobs:
           python3 -m tools.compare_banking_unclaimed_moneys_drafts --check
           python3 -m tools.check_corporate_voluntary_administration --check
           python3 -m tools.compare_corporate_voluntary_administration_drafts --check
+          python3 -m tools.check_reserve_bank_governance --check
+          python3 -m tools.compare_reserve_bank_governance_drafts --check
           python3 -m tools.compare_gst_residential_drafts --check
           python3 -m tools.compare_gst_special_supplies_drafts --check
           python3 -m tools.compare_gst_land_drafts --check

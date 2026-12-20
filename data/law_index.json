@@ -637,6 +637,19 @@
     "manifest": "data/campaign_manifests/public-governance-reporting-C2026C00499.json"
   },
   {
+    "key": "reserve-bank-act-1959",
+    "title": "Reserve Bank Act 1959",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00375",
+    "date": "2026-08-27",
+    "official_url": "https://www.legislation.gov.au/C1959A00004/2026-08-27/2026-08-27/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C1959A00004/2026-08-27/2026-08-27/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/ReserveBankGovernance.lean",
+    "structure_path": null,
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/reserve-bank-act-1959-C2026C00375.json"
+  },
+  {
     "key": "social-security-administration-act-1999",
     "title": "Social Security (Administration) Act 1999",
     "jurisdiction": "Commonwealth",

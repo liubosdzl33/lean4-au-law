@@ -6,25 +6,25 @@ Register metadata only. ID classes are identifier suffixes, not legal classifica
 
 | Stage | Records |
 | --- | ---: |
-| indexed_exact | 45 |
+| indexed_exact | 46 |
 | missing_registered_version | 260 |
-| not_indexed | 51,435 |
+| not_indexed | 51,434 |
 
 ## Act-form title IDs
 
 | Stage | Records |
 | --- | ---: |
-| indexed_exact | 39 |
+| indexed_exact | 40 |
 | missing_registered_version | 141 |
-| not_indexed | 4,622 |
+| not_indexed | 4,621 |
 
 ## Principal flags in the older Act catalogue
 
 | Stage | Records |
 | --- | ---: |
-| indexed_exact | 38 |
+| indexed_exact | 39 |
 | missing_registered_version | 17 |
-| not_indexed | 1,209 |
+| not_indexed | 1,208 |
 
 8 indexed versions lack an exact current registered-version match. The JSON report lists them.
 

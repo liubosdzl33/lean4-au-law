@@ -17,13 +17,16 @@ unset SPLASH_API_KEY
 splash serve --model 'EXISTING_MODEL_ID' --host 0.0.0.0 --port 8000
 ```
 
-Stop the existing server before starting it again. If a LaunchAgent or app
-starts it, update that launcher too and restart it. Unsetting a variable in
-a terminal does not change an already running service. The M1 may use a
-separate DwarfStar wrapper. On that Mac, run
-`lsof -nP -iTCP:8000 -sTCP:LISTEN` to identify the listener. Remove its
-authentication setting in the wrapper or launcher and restart it. Do not
-start a second server on the same port.
+On each Mac, identify the listener with
+`lsof -nP -iTCP:8000 -sTCP:LISTEN`. Stop it before starting a replacement.
+If an app or LaunchAgent starts it, update its launch settings too.
+Changing a terminal environment does not affect an already running process.
+
+The M1 may use a separate DwarfStar wrapper. Remove its key requirement in
+the wrapper's launch settings if it supports an auth-free mode. If it does
+not, use a private LAN reverse proxy that supplies the key to the protected
+backend, and restrict access to the primary workstation. Do not put the key
+in the repository. The exact setting depends on the installed wrapper.
 
 The [Splash server guide](https://github.com/incoai/splash/blob/main/docs/server.md#network-and-authentication)
 documents the flags. An auth-free HTTP endpoint lets any reachable client
@@ -32,9 +35,10 @@ LAN clients with the firewall, and do not forward it to the internet.
 
 ## Verify from the primary workstation
 
-On 20 December the M3 name resolved to `192.168.1.128` and the M1 to
+On 20 December, from the primary workstation, the M3 name resolved to `192.168.1.128` and the M1 to
 `192.168.1.25`. Both returned HTTP 401 for `/v1/models`, and neither answered
-on port 8001. The M3 worker configuration was updated from its previous
+on port 8001. The M3 health route returned 200, which does not establish
+authenticated API access. The M3 worker configuration was updated from its previous
 address. Addresses can change, so use the current LAN IP on each Mac.
 After restarting, run
 
@@ -61,7 +65,7 @@ The primary stores private worker configuration under
 {
   "engine": "splash",
   "host_name": "Jenkss-MacBook-Pro.local",
-  "base_url": "http://192.168.1.63:8000/v1",
+  "base_url": "http://192.168.1.128:8000/v1",
   "transport": "lan",
   "authentication": "none",
   "idle_only": true
@@ -79,19 +83,22 @@ checkout of this repository on the Mac, start it with the Mac's own LAN IP.
 For example, on the M3
 
 ```sh
-python3 -m tools.mac_lan_idle_server --host 192.168.1.63 --port 8001
+python3 -m tools.mac_lan_idle_server --host 192.168.1.128 --port 8001
 ```
 
-Keep that process running on each Mac, using its own address. For the M1 use
+Keep that process running on each Mac, using its own address. The command
+requires this repository's Python files on the Mac. If no checkout exists,
+clone `https://github.com/liubosdzl33/lean4-au-law.git` and run the command
+from the checkout root. For the M1 use
 `192.168.1.25`. It only reports input idle seconds at `/idle`. Check from
-the primary with `curl --noproxy '*' http://192.168.1.63:8001/idle` and the
+the primary with `curl --noproxy '*' http://192.168.1.128:8001/idle` and the
 corresponding M1 address.
 The primary's `NAME-idle.json` contains
 
 ```json
 {
   "transport": "lan",
-  "host": "192.168.1.63",
+  "host": "192.168.1.128",
   "remote_port": 8000,
   "idle_port": 8001,
   "idle_seconds": 600

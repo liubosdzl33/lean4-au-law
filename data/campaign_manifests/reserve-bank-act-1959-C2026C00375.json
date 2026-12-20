@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-20",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "reserve-bank-act-1959",
+      "title": "Reserve Bank Act 1959",
+      "series_id": "C1959A00004",
+      "version_id": "C2026C00375",
+      "version_date": "2026-08-27",
+      "status": "inForce",
+      "status_as_at": "2026-12-20",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1959A00004/2026-08-27/2026-08-27/text/original/epub",
+      "sha256": "381d2fb9328a89cb20cd8f401d81537b5d47b8678557f00bfeaa270916b86f89"
+    }
+  ],
+  "purpose": "Pin the current Reserve Bank Act compilation for gradual formalisation."
+}

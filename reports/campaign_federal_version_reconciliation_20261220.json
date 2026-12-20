@@ -2,10 +2,10 @@
   "snapshot_sha256": "11eefe4321b60603c8cae77b618e987ba58cb3e3252ff52f47362f6258c56b68",
   "snapshot_date": "2026-12-20",
   "inventory_records": 51741,
-  "campaign_pins": 52,
+  "campaign_pins": 53,
   "status_counts": {
     "different_version": 7,
-    "registered_version_match": 45
+    "registered_version_match": 46
   },
   "duplicate_series": {
     "C2004A00818": [
@@ -661,6 +661,19 @@
         {
           "register_id": "F2026C01353",
           "start": "2026-12-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "reserve-bank-act-1959",
+      "series_id": "C1959A00004",
+      "pinned_version": "C2026C00375",
+      "pinned_date": "2026-08-27",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00375",
+          "start": "2026-08-27T00:00:00"
         }
       ]
     },

@@ -5,12 +5,12 @@
   "projection_sha256": "68276e94f28957c9b797c9639bc15349fc1e7985c3cae81cd7cafcf34cfff210",
   "title_catalogue_date": "2026-12-14",
   "title_catalogue_sha256": "82be3199f125af047dc5d002d152ae78ecb331ed6f64de943f4398235fabb343",
-  "index_sha256": "68b016f472257c8202dd991c7da8339d2f0bd72be94c1cfbdf2cfea2c04a91df",
+  "index_sha256": "4b158a2f7f1991b96e59336f03453c28fab5caabffbd7c4af31813cb54f16ebb",
   "records": 51740,
   "stages": {
-    "indexed_exact": 45,
+    "indexed_exact": 46,
     "missing_registered_version": 260,
-    "not_indexed": 51435
+    "not_indexed": 51434
   },
   "id_classes": {
     "A": 4802,
@@ -21,9 +21,9 @@
     "Q": 372
   },
   "act_id_stages": {
-    "indexed_exact": 39,
+    "indexed_exact": 40,
     "missing_registered_version": 141,
-    "not_indexed": 4622
+    "not_indexed": 4621
   },
   "act_principal_flags_from_older_catalogue": {
     "False": 3535,
@@ -31,9 +31,9 @@
     "True": 1264
   },
   "principal_act_stages_using_older_catalogue": {
-    "indexed_exact": 38,
+    "indexed_exact": 39,
     "missing_registered_version": 17,
-    "not_indexed": 1209
+    "not_indexed": 1208
   },
   "indexed_versions_without_exact_current_match": [
     {

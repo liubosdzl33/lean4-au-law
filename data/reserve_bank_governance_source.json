@@ -1,0 +1,84 @@
+{
+  "source_key": "reserve-bank-act-1959",
+  "version_id": "C2026C00375",
+  "source_sha256": "381d2fb9328a89cb20cd8f401d81537b5d47b8678557f00bfeaa270916b86f89",
+  "source_url": "https://www.legislation.gov.au/C1959A00004/2026-08-27/2026-08-27/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/ReserveBankGovernance.lean",
+  "act": {
+    "key": "reserve-bank-act-1959",
+    "title": "Reserve Bank Act 1959",
+    "series_id": "C1959A00004",
+    "version_id": "C2026C00375",
+    "version_date": "2026-08-27",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C1959A00004/2026-08-27/2026-08-27/text/original/epub",
+    "sha256": "381d2fb9328a89cb20cd8f401d81537b5d47b8678557f00bfeaa270916b86f89"
+  },
+  "sections": {
+    "7A": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 1 — Constitution of the Reserve Bank / Subdivision B — Application of the Public Governance, Performance and Accountability Act 2013 / section 7A Accountable authority of the Bank",
+      "provision_key": "v3:6938ce8294bbe91e2ac5649783325cee2e7ad2eba0ae35b5cc48618e66c56e25",
+      "text_sha256": "7bcb30d663d5aefad8d518ea397ce43a9e63dd9104fc5cede8ec8d23057c0cb0"
+    },
+    "7B": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 1 — Constitution of the Reserve Bank / Subdivision B — Application of the Public Governance, Performance and Accountability Act 2013 / section 7B Provisions of the Public Governance, Performance and Accountability Act 2013 that do not apply",
+      "provision_key": "v3:6e0346d1d56940a62b3b71bc16c5d938601ed1b6b0b14fddfd30b875445db2de",
+      "text_sha256": "e4f9f4ac58640187fdea0c097c389377d401b00501e4001d78f96b93f3897b82"
+    },
+    "7C": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 1 — Constitution of the Reserve Bank / Subdivision B — Application of the Public Governance, Performance and Accountability Act 2013 / section 7C Officials of the Bank and general duties of officials",
+      "provision_key": "v3:aaa88781146d206c1fe1768bf9a0e1865fad608ecebb1fcb83b251c47b839671",
+      "text_sha256": "ff51c3aa0ac4ce7ca3436789ca2d68de48fbae7358b3bc8ef967d0242fc0af96"
+    },
+    "7D": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 1 — Constitution of the Reserve Bank / Subdivision C — Duty of Board members to disclose interests / section 7D Disclosure of interests—key decisions of the Monetary Policy Board",
+      "provision_key": "v3:904d5bf5603af0e3617a7af10d904bfdd9b5cf5914224c1ae1608f4c4c2e8015",
+      "text_sha256": "02ae3eee6950371143998333d3260480165bb9afc4de38a87f8966386465f189"
+    },
+    "7E": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 1 — Constitution of the Reserve Bank / Subdivision C — Duty of Board members to disclose interests / section 7E Disclosure of interests—other decisions of the Monetary Policy Board and decisions of the Payments System Board",
+      "provision_key": "v3:a768f44539a35719c7170072d0633f1b389faa1cd1dadabf625907cb19be900d",
+      "text_sha256": "d141c196b4183aaa24e5fa055ecd79e23bd416fa91845919a730d00a14a56891"
+    },
+    "7F": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 1 — Constitution of the Reserve Bank / Subdivision D — Termination for contravening general duties of officials / section 7F Termination for contravening general duties of officials",
+      "provision_key": "v3:93c91685178e8f9739f98496e091fe7cbc78fe8fb8f8e6af8b7fb418ab79ca70",
+      "text_sha256": "83fbd69886af2f8621657eb3599d81a35754a436b56595e9176f745b1d5ce351"
+    },
+    "9B": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 3 — The Boards of the Bank / Subdivision B — The Monetary Policy Board / section 9B Functions of the Monetary Policy Board",
+      "provision_key": "v3:dfce2f1c5c3103c76ee872e2d047cf0a6ab34e6f131b8fa91d60ad538c2afeb0",
+      "text_sha256": "e3a92e0aa15753d7ee26014c446fddc2eed84ffc4d3159114cb5fe940b1e884b"
+    },
+    "10B": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 3 — The Boards of the Bank / Subdivision C — The Payments System Board / section 10B Functions of the Payments System Board",
+      "provision_key": "v3:b71b27eb984b4bee561a541ec5b5ac5f53236ce5f6d98b1bfbc7b25a6230e154",
+      "text_sha256": "e68f62de9ea7b78126cf46e818ad5476c395035e816fabbc7dfcf0d62119268f"
+    },
+    "10D": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 3 — The Boards of the Bank / Subdivision D — The Governance Board / section 10D Functions of the Governance Board",
+      "provision_key": "v3:b5cf51ad2c27116a7ca4c4f6a11847719e468a70fdcaba0b7484e005587c6289",
+      "text_sha256": "196431ea203fcbc8adc11e32bf7db592a8e2649ac22c4b4df2b113cb9a21dc84"
+    },
+    "11": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 3 — The Boards of the Bank / Subdivision E — Informing Government about performance of functions and exercise of powers / section 11 Differences of opinion with Government on questions of policy",
+      "provision_key": "v3:46e0328f8ae4bd1926eeb065ebd5eff1b389dea08182e2eecbb403a469ffc195",
+      "text_sha256": "6f4e6ff6b677048b658b05c2ca24dbc9cb1ae854f209ba12118f6a9f27e08714"
+    },
+    "11A": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 3 — The Boards of the Bank / Subdivision E — Informing Government about performance of functions and exercise of powers / section 11A Informing the Government about performance of functions and exercise of powers",
+      "provision_key": "v3:a8c4829ef406f7e93e769351b1a2fa0f30626b4fb413c5cab403174d053d5f8a",
+      "text_sha256": "46c3e76c5df5e4de78fcebef5896b568386df5a31f2f3d2a6042f5d371954fe3"
+    },
+    "12": {
+      "locator": "Part II — Constitution, policy and management of the Reserve Bank / Division 4 — The role of the Governor and Deputy Governor / section 12 The Governor and Deputy Governor",
+      "provision_key": "v3:f4d33673638d1780431982b22463184f8695f00ae0303202e2086fc0f28933bf",
+      "text_sha256": "e4f4c49f1d8619cd402046d59fbb2dcb0b534b47a51031551968a1b37e1bb695"
+    },
+    "87": {
+      "locator": "Part VIII — Miscellaneous / section 87 Validity of acts and transactions of Bank",
+      "provision_key": "v3:59fd83e0d1027997f75e5bbca6fe83d36bca630d15331f0b9cf35c2e86e284e1",
+      "text_sha256": "4fc434fff1e574b0e00559c35bad30934ece1ff8e840b55bf0726986397d7611"
+    }
+  }
+}

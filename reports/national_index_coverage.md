@@ -2,11 +2,11 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-72 indexed versions and 147 supplementary Lean files.
+73 indexed versions and 147 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
-| Commonwealth | 53 | historical: 1, no model: 1, selected model: 22, source-linked: 25, structure only: 3, version-bridged: 1 |
+| Commonwealth | 54 | historical: 1, no model: 1, selected model: 23, source-linked: 25, structure only: 3, version-bridged: 1 |
 | Australian Capital Territory | 0 | No indexed versions |
 | New South Wales | 1 | provisional: 1 |
 | Northern Territory | 4 | selected model: 4 |
@@ -18,7 +18,7 @@ Counts describe indexed versions and recorded status labels only. Selected model
 
 ## Federal snapshot comparison
 
-The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 41 of 53 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
+The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 42 of 54 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
 
 This comparison uses version IDs only. The snapshot includes instruments beyond Acts and does not contain law text or establish formalisation coverage.
 
@@ -86,6 +86,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Privacy Act 1988](https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub) | Commonwealth | C2026C00555 | source-linked | 4 |
 | [Public Governance, Performance and Accountability Act 2013](https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | C2026C00499 | selected model | 0 |
 | [Public Governance, Performance and Accountability Rule 2014](https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | F2026C01353 | selected model | 0 |
+| [Reserve Bank Act 1959](https://www.legislation.gov.au/C1959A00004/2026-08-27/2026-08-27/text/original/epub) | Commonwealth | C2026C00375 | selected model | 0 |
 | [Social Security (Administration) Act 1999](https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub) | Commonwealth | C2026C00442 | selected model | 1 |
 | [Social Security Act 1991](https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00519 | source-linked | 1 |
 | [Superannuation Guarantee (Administration) Act 1992](https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf) | Commonwealth | C2026C00272 | selected model | 1 |

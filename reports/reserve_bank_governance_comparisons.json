@@ -1,0 +1,28 @@
+{
+  "source_sha256": "381d2fb9328a89cb20cd8f401d81537b5d47b8678557f00bfeaa270916b86f89",
+  "drafts_sha256": "e008c2c5c255497bf8a48c36ffe68113c84d4a60a723638a8a39b45773d9cdd1",
+  "model_sha256": "8d0343ed60468977dc10710b9c6d3b6767306252f1d58db04c1a08b0a8c4e610",
+  "checks_sha256": "496f74d4541936bc93811f364aac4cea35218815c07b8ea76342dfab566de843",
+  "usage": {
+    "attempts": 3,
+    "prompt_tokens": 1428,
+    "generated_tokens": 590,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "7D(1)",
+      "status": "no valid draft",
+      "cases": 0,
+      "witnesses": []
+    },
+    {
+      "section": "11(2)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied statutory mappings."
+}

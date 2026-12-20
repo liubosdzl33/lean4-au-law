@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "index_sha256": "68b016f472257c8202dd991c7da8339d2f0bd72be94c1cfbdf2cfea2c04a91df",
+  "index_sha256": "4b158a2f7f1991b96e59336f03453c28fab5caabffbd7c4af31813cb54f16ebb",
   "supplementary_sha256": "d130b69ab3946aac3acc6e7ba82d00bcabe2e7568d02b8f5ce2017881e9e5ca9",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
@@ -35,16 +35,16 @@
       "status": "discovery_only"
     }
   ],
-  "indexed_versions": 72,
+  "indexed_versions": 73,
   "supplementary_models": 147,
   "jurisdictions": [
     {
       "name": "Commonwealth",
-      "indexed_versions": 53,
+      "indexed_versions": 54,
       "stages": {
         "historical": 1,
         "no model": 1,
-        "selected model": 22,
+        "selected model": 23,
         "source-linked": 25,
         "structure only": 3,
         "version-bridged": 1
@@ -646,6 +646,17 @@
       "supplementary_models": 0
     },
     {
+      "key": "reserve-bank-act-1959",
+      "version": "C2026C00375",
+      "title": "Reserve Bank Act 1959",
+      "jurisdiction": "Commonwealth",
+      "stage": "selected model",
+      "official_url": "https://www.legislation.gov.au/C1959A00004/2026-08-27/2026-08-27/text/original/epub",
+      "manifest": "data/campaign_manifests/reserve-bank-act-1959-C2026C00375.json",
+      "model_path": "LeanAuLaw/Commonwealth/ReserveBankGovernance.lean",
+      "supplementary_models": 0
+    },
+    {
       "key": "social-security-administration-act-1999",
       "version": "C2026C00442",
       "title": "Social Security (Administration) Act 1999",
@@ -902,8 +913,8 @@
   "federal_metadata": {
     "snapshot_date": "2026-12-17",
     "inventory_records": 51724,
-    "indexed_versions": 53,
-    "exact_register_id_matches": 41,
+    "indexed_versions": 54,
+    "exact_register_id_matches": 42,
     "versions": [
       {
         "key": "a-new-tax-system-family-assistance-administration-act-1999",
@@ -1149,6 +1160,11 @@
         "key": "public-governance-performance-and-accountability-rule-2014",
         "version": "F2026C01353",
         "title_id": null
+      },
+      {
+        "key": "reserve-bank-act-1959",
+        "version": "C2026C00375",
+        "title_id": "C1959A00004"
       },
       {
         "key": "social-security-administration-act-1999",

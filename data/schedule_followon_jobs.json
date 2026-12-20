@@ -17,7 +17,9 @@
     "worker": {"backend": "ollama", "model": "qwen3:8b"},
     "jobs": [
       {"source": "social-security-administration-act-1999", "version": "C2026C00442", "schedule": "5", "segmentation": "epub-clause-v2", "output": "reports/ss_admin_schedule_5_local_v2.jsonl"},
-      {"source": "family-law-act-1975", "version": "C2025C00341", "schedule": "1", "segmentation": "fixed", "output": "reports/family_law_schedule_1_local_v1.jsonl"}
+      {"source": "family-law-act-1975", "version": "C2025C00341", "schedule": "1", "segmentation": "fixed", "output": "reports/family_law_schedule_1_local_v1.jsonl"},
+      {"source": "a-new-tax-system-family-assistance-act-1999", "version": "C2026C00559", "schedule": "1", "segmentation": "epub-clause-v2", "output": "reports/family_assistance_schedule_1_local_v1.jsonl"},
+      {"source": "social-security-act-1991", "version": "C2026C00519", "schedule": "1A", "segmentation": "epub-clause-v2", "output": "reports/social_security_schedule_1a_local_v1.jsonl"}
     ]
   }
 }

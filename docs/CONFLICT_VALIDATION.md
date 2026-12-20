@@ -162,3 +162,10 @@ The [constitutional-route checks](../reports/privacy_constitutional_routes_check
 cover 280 combinations of selected supplied findings. An unavailable
 constitutional basis defeats the modeled tort screen. These checks do not
 determine constitutional validity.
+
+## Consumer Law schedule draft review
+
+The [selected schedule comparison](CONSUMER_SCHEDULE_REVIEW.md) records
+encoding differences for sections 2 and 26 and agreement for the limited
+section 24 predicate. These are comparisons of supplied Boolean models,
+not findings of conflict between laws.

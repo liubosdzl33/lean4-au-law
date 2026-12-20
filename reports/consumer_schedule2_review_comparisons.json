@@ -1,0 +1,104 @@
+{
+  "method": "Exhaustive Boolean comparison under the stated input mappings. Counts are assignments, not legal cases.",
+  "bundle": "proposals/competition-consumer-act-2010-C2026C00486-schedule2-20261220",
+  "manifest_sha256": "8eded1741f1c1f63bf9aab34f74a8ae7049f531851ffe4e8fbbdfb15b498e474",
+  "source": {
+    "format": "epub",
+    "key": "competition-consumer-act-2010",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "title": "Competition and Consumer Act 2010",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "version_id": "C2026C00486"
+  },
+  "comparisons": [
+    {
+      "candidate": "consumer_goods",
+      "clause": "2",
+      "segment_id": "0aaf8446f1c3e3727787ef2d55aec0dcdfe0313e3d029b71a7007feaacacc9d9",
+      "record_sha256": "0d7741f504511419f990ca6c4061190ee0b95382b790b9add55488d7f0d5712f",
+      "reviewed_formula_sha256": {
+        "acl_def_consumer_goods_ordinary": "462ac9eea11cbdf588e120b17bfec4f81eea4967cdb1d80150080f81fd65d585",
+        "acl_def_consumer_goods_fixture": "579680ccccc1d31c8ade775a04f87e3038769bf1a6fee21653765a5c5a6563da"
+      },
+      "assumptions": "Intended uses are alternatives. A fixture is assumed outside ordinary goods scope and must meet the inclusion conditions. Recall flags alone do not classify goods.",
+      "assignments": 128,
+      "mismatches": {
+        "draft_only": 4,
+        "reviewed_only": 65
+      },
+      "witnesses": {
+        "draft_only": {
+          "facts": {
+            "personal": false,
+            "domestic": false,
+            "household": false,
+            "likely": false,
+            "fixture": false,
+            "notice": true,
+            "voluntary": true
+          },
+          "draft": true,
+          "reviewed": false
+        },
+        "reviewed_only": {
+          "facts": {
+            "personal": false,
+            "domestic": false,
+            "household": false,
+            "likely": true,
+            "fixture": false,
+            "notice": false,
+            "voluntary": false
+          },
+          "draft": false,
+          "reviewed": true
+        }
+      }
+    },
+    {
+      "candidate": "unfair_term",
+      "clause": "24",
+      "segment_id": "689dd2f490174d97ef4b154f610f175aeab5834d01e7d156a595dc62e0f9ecf4",
+      "record_sha256": "fa255bbe9eedb7760f92d408fe992359301dbddb686fd309bde7487cd4e1798c",
+      "reviewed_formula_sha256": {
+        "acl_s24_unfair": "a30db1dc7f2a1662e4b91cfbdf4e6fa1f2b9bb50567f1e269eead6105d13a140"
+      },
+      "assumptions": "Necessity concerns the advantaged party's legitimate interests. Detriment is assessed if the term is applied or relied on. The burden and mandatory considerations are outside this predicate.",
+      "assignments": 8,
+      "mismatches": {
+        "draft_only": 0,
+        "reviewed_only": 0
+      },
+      "witnesses": {}
+    },
+    {
+      "candidate": "exemption_applies",
+      "clause": "26",
+      "segment_id": "cd139ca5b362f1c935853bdc57a807a9e1d596002eac77f4e1e045fc416f8ed5",
+      "record_sha256": "98c9dd8b65bf9f7273e02ef3d0e8635ea1528dc283cfba7de9132731338b95e4",
+      "reviewed_formula_sha256": {
+        "acl_s26_exempt": "559fceaf00b8f994e3eed19e8db2b72d8a22c72ec88e80227b3737da8e3caefc"
+      },
+      "assumptions": "Each flag concerns the relevant extent of the term. Price means qualifying upfront price. Required means required by regulating law. Express permission is held false.",
+      "assignments": 64,
+      "mismatches": {
+        "draft_only": 0,
+        "reviewed_only": 62
+      },
+      "witnesses": {
+        "reviewed_only": {
+          "facts": {
+            "subject": false,
+            "price": false,
+            "required": false,
+            "included": false,
+            "causes_included": false,
+            "causes_required": true
+          },
+          "draft": false,
+          "reviewed": true
+        }
+      }
+    }
+  ]
+}

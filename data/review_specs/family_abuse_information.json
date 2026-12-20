@@ -1,0 +1,13 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+  "provision": "60J",
+  "provision_key": "v3:1a9e9b1d7abd86014ca113f97ce0cf4f9a0889e95c41bb7e706014100c280f54",
+  "provision_sha256": "841b10340cb2d95b2a237006db6495832de6c9bb9bcd33358ea39e789a85003a",
+  "locators": [
+    "60J(1)\u2013(4)"
+  ],
+  "limits": "Court findings, application scope and written indications are supplied. The validity saving concerns failure to comply with subsection (1) alone."
+}

@@ -169,3 +169,9 @@ The [selected schedule comparison](CONSUMER_SCHEDULE_REVIEW.md) records
 encoding differences for sections 2 and 26 and agreement for the limited
 section 24 predicate. These are comparisons of supplied Boolean models,
 not findings of conflict between laws.
+
+## Family Law filing and hearing
+
+The [section 60J interaction review](FAMILY_LAW_60J.md) checks the separate
+hearing and referral conditions alongside section 60I's filing bar. An
+exemption can remove the filing bar while the hearing bar still applies.

@@ -948,3 +948,5 @@ import LeanAuLaw.Commonwealth.SocialSecurityCurrencyAmendment
 import LeanAuLaw.Commonwealth.FamilyDisputeResolution
 
 import LeanAuLaw.Commonwealth.FamilyAbuseInformation
+
+import LeanAuLaw.Commonwealth.FamilyParentage

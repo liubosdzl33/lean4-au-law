@@ -1,0 +1,16 @@
+{
+  "spec_sha256": "6aad15a30bc0af21916797f5dce52af0030f290c373ceabc90596a9c46ed70e8",
+  "model_sha256": "f4e636918cbe053af19c10837c4f3eeeccd895de636480d5b6b5fd27af9a11ee",
+  "source_version": "C2025C00341",
+  "provisions": {
+    "60H": {
+      "key": "v3:502616c87b3b8aa6e8f91c8355b63eb9c0f553c69bb88867dd900ccdb0212108",
+      "sha256": "9b4a5c67e620e98066c6f572c61c7707086e11c59d6e089801c74893c5ba2965"
+    },
+    "60HB": {
+      "key": "v3:af827e4393885d7699363055c342febf6d60615aa5eac3e53af817b8a1f3621c",
+      "sha256": "aff0a44fbf62a44241d2a353a651c82023e2e5ebe7f7165cc9dcd589565a545f"
+    }
+  },
+  "limits": "Sections 60H and 60HB classify supplied findings. Consent, prescribed law and orders require external evidence and legal interpretation."
+}

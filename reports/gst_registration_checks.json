@@ -1,7 +1,8 @@
 {
-  "pins_sha256": "9e8fccdc950156edb48c8d05d92570970a5098ae99d455af1fa343716d305df4",
-  "model_sha256": "1bd0934e21576c50536a0bb7fc823fc7abf0bb7b2c4be8cbfb0a406941f6b3d4",
-  "checks_sha256": "8fb802e6ab3a4d156d90d7cfdc31720bb8cf3568c77fcf3795799a639fd6e150",
-  "cases": 500,
-  "limits": "Selected registration and turnover rules use supplied factual findings and exact values. Special regimes and date-of-effect decisions remain outside scope."
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "pins_sha256": "a12db881a4498d77d7553bff404764229daef58d0c123677dc8121a8a1258049",
+  "model_sha256": "b28557afec6ee6a893689c8d5c410f3b72bcb278347348c1ca7a50754fc1d324",
+  "checks_sha256": "95cae4c7886de4bebc12ed474d8ae8476b0d2d4b4ef62fcf643f7454687aafcb",
+  "cases": 190,
+  "limits": "Selected gates with supplied findings and calendar boundaries. Other registration rules remain outside scope."
 }

@@ -1,0 +1,106 @@
+{
+  "act": {
+    "key": "goods-and-services-tax-act-1999",
+    "title": "A New Tax System (Goods and Services Tax) Act 1999",
+    "series_id": "C2004A00446",
+    "version_id": "C2026C00081",
+    "version_date": "2026-01-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+    "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+  },
+  "act_sections": {
+    "23-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-5 Who is required to be registered",
+      "provision_key": "v3:668c628aa379c60d4c13fc336dc108bd4ff60d6e6ab29c06ced236c5758213b3",
+      "text_sha256": "96ef40ad49ef28568d5d998975a41e18788b616b19ca9699dd566d3b6a868cf3"
+    },
+    "23-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-10 Who may be registered",
+      "provision_key": "v3:c49cfa3f1569f65f42b74bf1458fbd3c1cc29b93c0ff0ab4e7f758935a641c4d",
+      "text_sha256": "1083c151a47d33f643df27c58cab44f8688dd9456834c99fd33a1b9f74665ed4"
+    },
+    "23-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-15 The registration turnover threshold",
+      "provision_key": "v3:c7bf37998f3bd65fb605fd927c8941d9af3070ac2d5761c75bb45cd60bd47ce5",
+      "text_sha256": "4c73ea46673d139ceef61f73acb8d9b3b408cf9389c8f7bb7668256b02770f2c"
+    },
+    "23-20": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-20 Not registered for 4 years",
+      "provision_key": "v3:b870078153c6a24c84ac915c58a7a1fb4cea7d687e5ecb8b96529a355322609b",
+      "text_sha256": "f1921eaf8dc6a9fad555d4154b50aaa4e87a740e6fc2265bcf8053d9ddc26585"
+    },
+    "25-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 A \u2014 How you become registered / section 25-5 When the Commissioner must register you",
+      "provision_key": "v3:dac221dc8ad51014103c204b6ce0db1a2bdd83bb76f21f827c2c6858816f766f",
+      "text_sha256": "fe95c5a0f361aa0cdf11b7de38b6ad3c8b37743d6210173118e601ea3931abbe"
+    },
+    "25-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 A \u2014 How you become registered / section 25-10 The date of effect of your registration",
+      "provision_key": "v3:0ac47b0dbaa9aa9d9c74656f2477fac4fcd4f0e763359739ea4a8b35ea72109a",
+      "text_sha256": "2b6c64290249607d9407926c909ceda5cc78a08c0821d723ddda9c634e3d0075"
+    },
+    "25-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 A \u2014 How you become registered / section 25-15 Effect of backdating your registration",
+      "provision_key": "v3:f6db89cc6e42093d0479b4508de4f02e7c78b7492e664c59f1efa37221709e90",
+      "text_sha256": "556bb90ae6611e63d658b81ed9f5f464ccfa5cd0ed5926c59cbe50c435ea3cc1"
+    },
+    "188-10": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 2 \u2014 Meaning of some important concepts / Division 188 \u2014 Meaning of GST turnover / section 188-10 Whether your GST turnover meets, or does not exceed, a turnover threshold",
+      "provision_key": "v3:87941cf824e8a27f6f4d5f80cdf73a67e089ea93dda3b36959f47b5a638e92dc",
+      "text_sha256": "50b366f90c353b5ee26a5dcb64eac1c42e3b9fb0bd18b877ffa97a8399d51c9f"
+    },
+    "188-15": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 2 \u2014 Meaning of some important concepts / Division 188 \u2014 Meaning of GST turnover / section 188-15 Current GST turnover",
+      "provision_key": "v3:9f3c640910e346f5ff39bb4a5b6d676dd347e0e456ce6ec127819cfdf2e827b9",
+      "text_sha256": "e8b1966ef3b3a6309532a5e7f1f7152167c5435b1fceda2b8384232ce514a2c7"
+    },
+    "188-20": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 2 \u2014 Meaning of some important concepts / Division 188 \u2014 Meaning of GST turnover / section 188-20 Projected GST turnover",
+      "provision_key": "v3:b0c67a9f514ec8b4c997ded37993d1e4d005aab9fe3f59fa047f30b53fe5996f",
+      "text_sha256": "a427e36a38b95c2a8d20a156e867feb6ded06a400183993d43efeb4764a9180b"
+    },
+    "188-25": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 2 \u2014 Meaning of some important concepts / Division 188 \u2014 Meaning of GST turnover / section 188-25 Transfer of capital assets, and termination etc. of enterprise, to be disregarded",
+      "provision_key": "v3:21774327e8e86b5516198840108d3282ac0b8a9c72d8fe7fac89dc9d404faf4c",
+      "text_sha256": "4fd20995346c32d7e21398a3105452b37b07717729fc0403d077ef818ca0ec5f"
+    },
+    "188-30": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 2 \u2014 Meaning of some important concepts / Division 188 \u2014 Meaning of GST turnover / section 188-30 The value of non \u2011 taxable supplies",
+      "provision_key": "v3:153a6029dd3ef42a37c9c3967141b43ac570d69023d18eafe6617d02d9d58eac",
+      "text_sha256": "c81d1ab8739dc05690565056b659ad635fb02243887a8ec59ba99b1328a1f559"
+    },
+    "188-35": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 2 \u2014 Meaning of some important concepts / Division 188 \u2014 Meaning of GST turnover / section 188-35 The value of loans",
+      "provision_key": "v3:7fb12e2d72cc6e7f80b6db1bf80edb6356b35870df80089b494a34f2a39b1c4d",
+      "text_sha256": "14fb83bd6adf9e21ee7541d7870790e3be9bd1d72ddb4e2bb59ee903f531fb30"
+    },
+    "188-40": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 2 \u2014 Meaning of some important concepts / Division 188 \u2014 Meaning of GST turnover / section 188-40 Supplies of employee services by overseas entities to be disregarded for the registration turnover threshold",
+      "provision_key": "v3:291182df0b4fda4a7bf53bfe75fd06e5cb5187736b14a76d484e2e12ab729796",
+      "text_sha256": "a012d514dfd10b2048de9d7af9f1c2bf06b5e007dca593c3f2e04ef67e99872c"
+    }
+  },
+  "regulations": {
+    "key": "goods-and-services-tax-regulations-2019",
+    "title": "A New Tax System (Goods and Services Tax) Regulations 2019",
+    "series_id": "F2019L00417",
+    "version_id": "F2026C01275",
+    "version_date": "2026-12-04",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/F2019L00417/2026-12-04/2026-12-04/text/original/epub",
+    "sha256": "2929ba2fbba69d4cc61407e1072e3bcf88ec6fc4ba060a66853d7f210c431195"
+  },
+  "regulation_sections": {
+    "23-15.01": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-15.01 Registration turnover threshold (other than for non \u2011 profit bodies)",
+      "provision_key": "v3:5d68c5d8960b76959ff91272939ae18f41bb927b76195a0bdd986b01106ff624",
+      "text_sha256": "65f132fda525a63df0170f60ad78f4db4ff93609bd7b04b5ea42748a06c8947c"
+    },
+    "23-15.02": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-15.02 Registration turnover threshold for non \u2011 profit bodies",
+      "provision_key": "v3:8061802da16afe71069d49a550555430ac6f8cfa1a7bbae5b3896208fb44d98b",
+      "text_sha256": "5bd58152db5666330a60ca1dc117c4aca8530a82d43f5db4a92448f01bcc007b"
+    }
+  }
+}

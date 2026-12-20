@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify selected GST registration and turnover rules against pinned sources."""
+"""Verify selected GST turnover and turnover rules against pinned sources."""
 import argparse
 from hashlib import sha256
 from itertools import product
@@ -12,9 +12,9 @@ from tools.check_gst_food import REG, identity, section_pins
 from tools.verify_gst_supplies_and_credits import source as act_source
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = ROOT / "LeanAuLaw/Commonwealth/GstRegistration.lean"
-PINS = ROOT / "data/gst_registration_source.json"
-REPORT = ROOT / "reports/gst_registration_checks.json"
+MODEL = ROOT / "LeanAuLaw/Commonwealth/GstTurnover.lean"
+PINS = ROOT / "data/gst_turnover_source.json"
+REPORT = ROOT / "reports/gst_turnover_checks.json"
 ACT_LABELS = ("23-5", "23-10", "23-15", "23-20", "25-5", "25-10", "25-15",
               "188-10", "188-15", "188-20", "188-25", "188-30", "188-35", "188-40")
 REG_LABELS = ("23-15.01", "23-15.02")
@@ -144,17 +144,17 @@ def main():
         if args.write_pins:
             PINS.write_text(json.dumps(expected, indent=2) + "\n")
         elif json.loads(PINS.read_text()) != expected:
-            raise ValueError("GST registration source pins differ")
+            raise ValueError("GST turnover source pins differ")
     pins = json.loads(PINS.read_text())
     if pins["act"] != identity(act_source()) or pins["regulations"] != identity(REG):
-        raise ValueError("GST registration source identity differs")
+        raise ValueError("GST turnover source identity differs")
     cases = checks()
-    lean = ("import LeanAuLaw.Commonwealth.GstRegistration\n"
-            "open LeanAuLaw.Commonwealth.GstRegistration\nset_option autoImplicit false\n" +
+    lean = ("import LeanAuLaw.Commonwealth.GstTurnover\n"
+            "open LeanAuLaw.Commonwealth.GstTurnover\nset_option autoImplicit false\n" +
             "\n".join(cases) + "\n")
     if args.verify_lean:
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "GstRegistrationChecks.lean"
+            path = Path(directory) / "GstTurnoverChecks.lean"
             path.write_text(lean)
             subprocess.run(["lake", "env", "lean", str(path)], cwd=ROOT, check=True)
     report = dict(pins_sha256=digest(PINS.read_bytes()), model_sha256=digest(MODEL.read_bytes()),
@@ -162,10 +162,10 @@ def main():
                   limits="Selected registration and turnover rules use supplied factual findings and exact values. Special regimes and date-of-effect decisions remain outside scope.")
     if args.check:
         if json.loads(REPORT.read_text()) != report:
-            raise ValueError("GST registration check report differs")
+            raise ValueError("GST turnover check report differs")
     else:
         REPORT.write_text(json.dumps(report, indent=2) + "\n")
-    print(f"PASS: {len(cases)} GST registration cases")
+    print(f"PASS: {len(cases)} GST turnover cases")
 
 
 if __name__ == "__main__":

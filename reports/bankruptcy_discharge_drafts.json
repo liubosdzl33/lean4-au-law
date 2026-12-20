@@ -1,0 +1,189 @@
+{
+  "config": {
+    "source_key": "bankruptcy-act-1966",
+    "version_id": "C2026C00215",
+    "source_sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
+    "model": "qwen3:8b",
+    "jobs": {
+      "149B(2)": {
+        "section": "149B",
+        "focus": "2",
+        "task": "Determine whether the trustee must file under subsection 149B(2), assuming filing is within time and subject to all other provisions. Both supplied beliefs concern the trustee.",
+        "inputs": [
+          "filing_helps_discharge",
+          "no_other_way"
+        ]
+      },
+      "149A(3)": {
+        "section": "149A",
+        "focus": "3",
+        "task": "Determine immediate discharge under subsection 149A(3)(b), assuming the objection has been withdrawn or cancelled. Both supplied conditions must be met.",
+        "inputs": [
+          "ordinary_period_ended",
+          "no_other_effective_objection"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "149B(2)": {
+      "binding": {
+        "section": "149B",
+        "focus": "2",
+        "start": 264,
+        "end": 613,
+        "text_sha256": "d08cefa8c092a7510be91fc3af94e0863dc84c54f6057b526eac9fb050bf4dfe"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2107.62,
+            "prompt_sha256": "8fbd0b6ea853f69636a42b89626776cccbea4d32639463747e353b098edfd835",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 393,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 130841413,
+            "input_vocabulary": [
+              "filing_helps_discharge",
+              "no_other_way"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_file_under_149b2",
+        "meaning": "true means the trustee must file a notice of objection to the discharge under subsection 149B(2) of the Bankruptcy Act 1966",
+        "inputs": [
+          "filing_helps_discharge",
+          "no_other_way"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "filing_helps_discharge",
+              "value": true
+            },
+            {
+              "input": "no_other_way",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the timing of the filing",
+          "does not model the trustee's belief",
+          "does not model the legal threshold for 'duty' or 'discharge'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "filing_helps_discharge"
+          },
+          {
+            "var": "no_other_way"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 349,
+        "sha256": "d08cefa8c092a7510be91fc3af94e0863dc84c54f6057b526eac9fb050bf4dfe",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_file_under_149b2 (arg_filing_helps_discharge arg_no_other_way : Bool) : Bool :=\n  (arg_filing_helps_discharge && arg_no_other_way)\ntheorem candidate_must_file_under_149b2_has_true_case : candidate_must_file_under_149b2 true true = true := by decide\ntheorem candidate_must_file_under_149b2_has_false_case : candidate_must_file_under_149b2 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "149A(3)": {
+      "binding": {
+        "section": "149A",
+        "focus": "3",
+        "start": 965,
+        "end": 1323,
+        "text_sha256": "b69c80af04fbb491f83e19e3eb8f5144ecd4e08c6ec5aa558b0af842b9faff4e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2094.22,
+            "prompt_sha256": "17b7e96b9011f94626b4ad8cc2391ca62810949346abca992b2b5d4381ba7740",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 419,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 132358535,
+            "input_vocabulary": [
+              "ordinary_period_ended",
+              "no_other_effective_objection"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "immediate_discharge",
+        "meaning": "true means the bankrupt is discharged immediately under section 149",
+        "inputs": [
+          "ordinary_period_ended",
+          "no_other_effective_objection"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "ordinary_period_ended",
+              "value": true
+            },
+            {
+              "input": "no_other_effective_objection",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5",
+        "limitations": [
+          "the objection must have been withdrawn or cancelled",
+          "the conditions in subsection 149A(3)(a) must also be satisfied",
+          "the discharge must be under section 149, not another provision"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "ordinary_period_ended"
+          },
+          {
+            "var": "no_other_effective_objection"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 112,
+        "end": 248,
+        "sha256": "7a244634456ad2da60c9f96ff09ecddb1f3cc0e460079b37e6571657a5dd3b75",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_immediate_discharge (arg_ordinary_period_ended arg_no_other_effective_objection : Bool) : Bool :=\n  (arg_ordinary_period_ended && arg_no_other_effective_objection)\ntheorem candidate_immediate_discharge_has_true_case : candidate_immediate_discharge true true = true := by decide\ntheorem candidate_immediate_discharge_has_false_case : candidate_immediate_discharge false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

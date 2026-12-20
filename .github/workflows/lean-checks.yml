@@ -362,6 +362,9 @@ jobs:
           python3 -m tools.check_income_tax_core_bridge --check --verify-source --verify-lean
           python3 -m tools.draft_income_tax_core --check
           python3 -m tools.compare_income_tax_core_drafts --check --verify-lean
+          python3 -m tools.check_bankruptcy_discharge --check --verify-source --verify-lean
+          python3 -m tools.draft_bankruptcy_discharge --check
+          python3 -m tools.compare_bankruptcy_discharge_drafts --check --verify-lean
           python3 -m tools.check_crimes_conditional_release --check --verify-source --verify-lean
           python3 -m tools.draft_crimes_conditional_release --check
           python3 -m tools.compare_crimes_conditional_release_drafts --check --verify-lean

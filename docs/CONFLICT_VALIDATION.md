@@ -400,3 +400,12 @@ selected assignments and boundaries. Its proofs distinguish a proved charge
 without conviction from release after conviction. They also preserve the
 minimum non-parole exclusion and the exceptional-circumstances timing rule.
 The checks rely on supplied judicial findings and classifications.
+
+## Bankruptcy discharge
+
+The [bankruptcy model](BANKRUPTCY_DISCHARGE.md) checks 3,246 selected
+assignments and boundaries. It separates the ordinary period from effective
+objections, distinguishes personal release from security enforcement, and
+preserves the maintenance-order exception. The checks assume the supplied
+legal classifications and do not resolve concurrent objections or review
+proceedings.

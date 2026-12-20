@@ -1,0 +1,59 @@
+{
+  "source_key": "bankruptcy-act-1966",
+  "version_id": "C2026C00215",
+  "source_sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd",
+  "source_url": "https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/BankruptcyDischarge.lean",
+  "act": {
+    "key": "bankruptcy-act-1966",
+    "title": "Bankruptcy Act 1966",
+    "series_id": "C1966A00033",
+    "version_id": "C2026C00215",
+    "version_date": "2026-05-21",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C1966A00033/2026-05-21/2026-05-21/text/original/epub",
+    "sha256": "b1cab0b03222ea76170ad5f485f97443faba38f728630b52cb7f928652c083fd"
+  },
+  "sections": {
+    "149": {
+      "locator": "Part VII — Discharge and annulment / Division 2 — Discharge by operation of law / Subdivision A — Discharge after certain period / section 149 Automatic discharge",
+      "provision_key": "v3:b8b4aa77289ac94c9c959812900f0c1ffe2a9c97fe613ef92977de2e06b761cf",
+      "text_sha256": "2adb3f0b0e16edf37ebc71cc5d081555c0ea0b06314466017fcbd0d999559857"
+    },
+    "149A": {
+      "locator": "Part VII — Discharge and annulment / Division 2 — Discharge by operation of law / Subdivision A — Discharge after certain period / section 149A Bankruptcy extended when objection made",
+      "provision_key": "v3:c26ccffcde8cbae06941dc8742ae4f5886b49efffc9b79104a760d8a78f147af",
+      "text_sha256": "bb2301561f0737993418c8b67ae40de03dd6306e8081a87aa7798c9f0eafd38f"
+    },
+    "149B": {
+      "locator": "Part VII — Discharge and annulment / Division 2 — Discharge by operation of law / Subdivision B — Objections / section 149B Objection to discharge",
+      "provision_key": "v3:ac61bdace408ece23071ffb790d3d2c547595b4c79957d57b8599e5edd7ab1a3",
+      "text_sha256": "221638cfc7670c3728e5635ee86b0009d78e9b2c7a5ffe4e826612fc06308bcc"
+    },
+    "149C": {
+      "locator": "Part VII — Discharge and annulment / Division 2 — Discharge by operation of law / Subdivision B — Objections / section 149C Form of notice of objection",
+      "provision_key": "v3:d20d4018e77316a272b266ba15aabf0ffc34bfc53b774a994c9ccf8a02b94a69",
+      "text_sha256": "7eb3faf3ca19c6dd3f1728c1da3d185768f77bde17fc78b73bb01112030455b9"
+    },
+    "149D": {
+      "locator": "Part VII — Discharge and annulment / Division 2 — Discharge by operation of law / Subdivision B — Objections / section 149D Grounds of objection",
+      "provision_key": "v3:43a8908586c6f5ae1d4048bcc2814a7384b384d841e45b5597d8b4bf8a1bdb39",
+      "text_sha256": "f77831f2b9a13c4d47888c297e34e9e98b859bcf09e2e58e98d35afa4bba8a17"
+    },
+    "149F": {
+      "locator": "Part VII — Discharge and annulment / Division 2 — Discharge by operation of law / Subdivision B — Objections / section 149F Copy of notice of objection to be given to bankrupt",
+      "provision_key": "v3:6aa73396ebf4254b45c0f412e7b29c34d727b0e7bfb14a70b17ccbbaa3dcc2a0",
+      "text_sha256": "25f39bdfd634b5255d6ba15bdad8d30449b362682f2447c8e30338894df49e63"
+    },
+    "149G": {
+      "locator": "Part VII — Discharge and annulment / Division 2 — Discharge by operation of law / Subdivision B — Objections / section 149G Date of effect of objection",
+      "provision_key": "v3:abf24ad12609ceee3caefca4ec1eb51a808fc52fdd0736467f84a3178d57eb3d",
+      "text_sha256": "6551406391956951ec39cd1fcbfd17a17b7e17ed03edebd2269dd36d658baf5c"
+    },
+    "153": {
+      "locator": "Part VII — Discharge and annulment / Division 4 — Provisions applicable to all discharges / section 153 Effect of discharge",
+      "provision_key": "v3:be2f90c261f0d277a1e422a43c7ed9fd5789d305d23141004390d9f6a417cf1d",
+      "text_sha256": "427c0b0b87bd50953a13b04551dda5a97064d2663fedf233873892e1c016cd06"
+    }
+  }
+}

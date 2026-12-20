@@ -164,6 +164,8 @@ def markdown(entries):
                 model += " · [Financial claims scheme](docs/BANKING_FINANCIAL_CLAIMS.md) · [Unclaimed moneys](docs/BANKING_UNCLAIMED_MONEYS.md)"
             if (e["key"], e["version"]) == ("income-tax-assessment-act-1997", "C2026C00558"):
                 model += " · [Current core rules](docs/INCOME_TAX_CORE_CURRENT.md) · [Core Lean](LeanAuLaw/Commonwealth/IncomeTaxCoreCurrent.lean)"
+            if (e["key"], e["version"]) == ("bankruptcy-act-1966", "C2026C00215"):
+                model += " · [Bankruptcy discharge](docs/BANKRUPTCY_DISCHARGE.md)"
             if (e["key"], e["version"]) == ("crimes-act-1914", "C2026C00528"):
                 model += " · [Conditional release](docs/CRIMES_CONDITIONAL_RELEASE.md)"
             if (e["key"], e["version"]) == ("australian-human-rights-commission-act-1986", "C2026C00416"):

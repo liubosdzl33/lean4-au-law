@@ -116,6 +116,8 @@ jobs:
           python3 -m tools.compare_reserve_bank_governance_drafts --check
           python3 -m tools.check_income_tax_core_bridge --check
           python3 -m tools.compare_income_tax_core_drafts --check
+          python3 -m tools.check_bankruptcy_discharge --check
+          python3 -m tools.compare_bankruptcy_discharge_drafts --check
           python3 -m tools.check_crimes_conditional_release --check
           python3 -m tools.compare_crimes_conditional_release_drafts --check
           python3 -m tools.check_human_rights_complaints --check

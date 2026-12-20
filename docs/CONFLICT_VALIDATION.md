@@ -283,3 +283,19 @@ The checks found no unexpected encoded results. The
 disagreements in 128 section 38-475(1) assignments and none in 32
 section 38-450(1) assignments. These abstract assignments compare drafts
 with the encoded rules and do not establish statutory conflicts.
+
+## GST classification priority
+
+The [special supplies model](GST_SPECIAL_SUPPLIES.md) checks 3,506 cases
+for selected exemptions and section 9-30 priority. Sections 38-385 and
+40-100 can both describe a precious-metal supply before priority is
+applied. Section 9-30(3) selects GST-free treatment for the modeled
+non-elective overlap. An applicable input-taxing choice can instead
+select input-taxed treatment. Lean proves the selected priority properties.
+
+The [local comparison](../reports/gst_special_supplies_comparisons.json)
+found no disagreements on the twenty assignments of two scoped drafts.
+The initial broader prompt failed input validation and its attempts are
+[recorded separately](../reports/gst_special_supplies_initial_drafts.json).
+These results concern the encoded rules and do not establish that all
+Australian laws are mutually consistent.

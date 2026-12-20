@@ -1,0 +1,296 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "9-30(3)": {
+        "section": "9-30",
+        "focus": "3",
+        "task": "Assume both classifications apply. Determine whether the choice exception selects input taxed treatment.",
+        "inputs": [
+          "requires_choice",
+          "choice_made"
+        ]
+      },
+      "38-385": {
+        "section": "38-385",
+        "focus": "",
+        "task": "Determine whether the precious metal supply is GST-free under section 38-385.",
+        "inputs": [
+          "precious_metal",
+          "first_after_refining",
+          "refiner",
+          "dealer"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "38-385": {
+      "binding": {
+        "section": "38-385",
+        "focus": "",
+        "start": 0,
+        "end": 423,
+        "text_sha256": "863d0208087aa99d3f774a30ed019f621a9a406ff8c71d11b20fe380763ee6b3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2355.41,
+            "prompt_sha256": "b0efbf18f369e573effdcd062a57a3a23429164428be46ef8c04960f9cdf7bba",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 461,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 138103058,
+            "input_vocabulary": [
+              "precious_metal",
+              "first_after_refining",
+              "refiner",
+              "dealer"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "is_gst_free",
+            "meaning": "true means the supply of precious metal meets all conditions in subsection 38-385",
+            "inputs": [
+              "first_after_refining",
+              "refiner",
+              "dealer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "first_after_refining",
+                  "value": true
+                },
+                {
+                  "input": "refiner",
+                  "value": true
+                },
+                {
+                  "input": "dealer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "precious_metal is not modeled as an input",
+              "the definition of * precious metal is not modeled",
+              "the definition of * refiner of precious metal is not modeled",
+              "the definition of * dealer in precious metal is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3152.71,
+            "prompt_sha256": "7efe4da3da54f8c34cf6552d7f802c250882c5508258d732ca259768f62c9184",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 495,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 237,
+            "load_duration_ns": 128995770,
+            "input_vocabulary": [
+              "precious_metal",
+              "first_after_refining",
+              "refiner",
+              "dealer"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_gst_free",
+        "meaning": "true means the supply of precious metal is GST-free under section 38-385",
+        "inputs": [
+          "precious_metal",
+          "first_after_refining",
+          "refiner",
+          "dealer"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "precious_metal",
+              "value": true
+            },
+            {
+              "input": "first_after_refining",
+              "value": true
+            },
+            {
+              "input": "refiner",
+              "value": true
+            },
+            {
+              "input": "dealer",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "Does not model the definition of 'precious metal' or 'refiner' or 'dealer' as per the Act",
+          "Does not model the definition of 'first supply after refining' as per the Act",
+          "Does not model the interaction between the conditions in the subsection"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "precious_metal"
+          },
+          {
+            "var": "first_after_refining"
+          },
+          {
+            "var": "refiner"
+          },
+          {
+            "var": "dealer"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 84,
+        "end": 343,
+        "sha256": "fb8c0863edadd26a7bd4839c43bfca7094aa8a8363f92b11e8326cb8ed1076ff",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_gst_free (arg_precious_metal arg_first_after_refining arg_refiner arg_dealer : Bool) : Bool :=\n  (arg_precious_metal && arg_first_after_refining && arg_refiner && arg_dealer)\ntheorem candidate_is_gst_free_has_true_case : candidate_is_gst_free true true true true = true := by decide\ntheorem candidate_is_gst_free_has_false_case : candidate_is_gst_free false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "9-30(3)": {
+      "binding": {
+        "section": "9-30",
+        "focus": "3",
+        "start": 725,
+        "end": 1388,
+        "text_sha256": "dcc543b2b38b782f41b1644332b024c883f35acb83072c1c58af05c6818b2432"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1822.14,
+            "prompt_sha256": "682618db6e6afd98e08f83e434f7afd66f4b1d9331b2f360429208915c2b0c66",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 490,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 127886663,
+            "input_vocabulary": [
+              "requires_choice",
+              "choice_made"
+            ]
+          },
+          "error": "literal input must be one of the declared inputs",
+          "candidate": {
+            "name": "choice_made",
+            "meaning": "true means the supplier has made the required choice for its supplies of that kind to be input taxed",
+            "inputs": [
+              "requires_choice"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "requires_choice",
+                  "value": true
+                },
+                {
+                  "input": "choice_made",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3",
+            "limitations": [
+              "the specific provision requiring the choice is not modeled",
+              "the nature of the supply (GST-free and input taxed) is not modeled",
+              "the exception for school tuckshops and canteens is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2413.48,
+            "prompt_sha256": "1c85f2f3d311beb3f0dd525b2fd0c36e501fefa9ec9ace0d864d3a9001c0bcd5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 521,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 155,
+            "load_duration_ns": 134743938,
+            "input_vocabulary": [
+              "requires_choice",
+              "choice_made"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "choice_exception_applies",
+        "meaning": "true means the choice exception selects input taxed treatment",
+        "inputs": [
+          "requires_choice",
+          "choice_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "requires_choice",
+              "value": true
+            },
+            {
+              "input": "choice_made",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the interaction between multiple provisions not modeled",
+          "the note about subdivisions 40-E and 40-F not modeled",
+          "the definition of 'supply' and 'input taxed' not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "requires_choice"
+          },
+          {
+            "var": "choice_made"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 297,
+        "end": 405,
+        "sha256": "8c9cb401d5d3b1a269f048c16580995f82e2bccc901bd16215006775862c525c",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_choice_exception_applies (arg_requires_choice arg_choice_made : Bool) : Bool :=\n  (arg_requires_choice && arg_choice_made)\ntheorem candidate_choice_exception_applies_has_true_case : candidate_choice_exception_applies true true = true := by decide\ntheorem candidate_choice_exception_applies_has_false_case : candidate_choice_exception_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

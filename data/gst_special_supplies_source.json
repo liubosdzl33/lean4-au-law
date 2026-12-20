@@ -1,0 +1,83 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstSpecialSupplies.lean",
+  "act": {
+    "key": "goods-and-services-tax-act-1999",
+    "title": "A New Tax System (Goods and Services Tax) Act 1999",
+    "series_id": "C2004A00446",
+    "version_id": "C2026C00081",
+    "version_date": "2026-01-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+    "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+  },
+  "sections": {
+    "9-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 9 \u2014 Taxable supplies / Subdivision 9 \u2011 A \u2014 What are taxable supplies? / section 9-5 Taxable supplies",
+      "provision_key": "v3:5e58a9ebe02230bf1eac166241d272b60eb5f298ca279b42c5075245d88c31f9",
+      "text_sha256": "943f0396f8d769fe80adb904d0d421d32804dff455dd911b00af0ae79643f4f7"
+    },
+    "9-30": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 9 \u2014 Taxable supplies / Subdivision 9 \u2011 A \u2014 What are taxable supplies? / section 9-30 Supplies that are GST \u2011 free or input taxed",
+      "provision_key": "v3:4a80571b921e5581240398e0cac75f6b4f45be4247b1675cbb8c4a225e3610d4",
+      "text_sha256": "d4681258913eee5cf6f4dfd334ed8003f1a9d76e026b1b683e839b9234d8dcba"
+    },
+    "38-385": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 L \u2014 Precious metals / section 38-385 Supplies of precious metals",
+      "provision_key": "v3:35a2bd77ba98f6567d2cad301767f358b602ef3462798b90475fb2399724b631",
+      "text_sha256": "863d0208087aa99d3f774a30ed019f621a9a406ff8c71d11b20fe380763ee6b3"
+    },
+    "38-415": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 M \u2014 Supplies through inwards duty free shops / section 38-415 Supplies through inwards duty free shops",
+      "provision_key": "v3:a34fb8d0b4be0f22c34b98f866581a5b8baa705a2c413913944fecd1db68cb8a",
+      "text_sha256": "326da0a205fc3386e8df2d516833db1a7714a4cb41c30914b9ca06cb1345fc39"
+    },
+    "38-505": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 P \u2014 Cars for use by disabled people / section 38-505 Disabled veterans",
+      "provision_key": "v3:d48e9b2a96a16483e5fee44e8810665dd6542c07d580eba801f7b68a269d182b",
+      "text_sha256": "c36a2a8fafd4abdb827fac505438245e5f34dc008a8da2d3e4b6229076c15a70"
+    },
+    "38-510": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 P \u2014 Cars for use by disabled people / section 38-510 Other disabled people",
+      "provision_key": "v3:f83f71570133514b64838ffc1cb77b968fe17b0f5aad5ee88fbd9cc586904eff",
+      "text_sha256": "e9206781dab7e7561017ff649c980cef268301d86e116cce05c6f503e0e23f8a"
+    },
+    "38-540": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 Q \u2014 International mail / section 38-540 International mail",
+      "provision_key": "v3:016ed89d9ddc88c1a1b1ed2038575e2390b916bc8d964dd59e9e72114d055f75",
+      "text_sha256": "e6f636d1d2ac0f0d0b7d06b977fe2435d72824ffc41ff5a74e3a7f5674f5f3de"
+    },
+    "38-570": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 R \u2014 Telecommunication supplies made under arrangements for global roaming in the indirect tax zone / section 38-570 Telecommunication supplies made under arrangements for global roaming in the indirect tax zone",
+      "provision_key": "v3:2793c0a868b2cb9b1583056a026e0490bb20005be2a2453a46f35fa97d4b8fba",
+      "text_sha256": "886d292d122ea5dead2bf555747a7b461435584e7db64202bcff96640f9e04ad"
+    },
+    "38-590": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 S \u2014 Eligible emissions units / section 38-590 Eligible emissions units",
+      "provision_key": "v3:aa711a2b5f133319b41d6646e4beae4030553fe8b1aba2dcda0a7e0f46d4bd0b",
+      "text_sha256": "511f979892dc9ece6ec86b697576f0efb5c52a461d6a53ae57e067704b2cba86"
+    },
+    "40-100": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 40 \u2014 Input taxed supplies / Subdivision 40 \u2011 D \u2014 Precious metals / section 40-100 Precious metals",
+      "provision_key": "v3:1b7e1207f245b3e6c97ab61708cab3b5968372b615ddf528100eeac5f28dfd49",
+      "text_sha256": "fd7bed75b31aab715acc7712cf7da386727ab4fafa75d60e816697923a25af13"
+    },
+    "195-1": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 3 \u2014 Dictionary / Division 195 \u2014 Dictionary / section 195-1 Dictionary",
+      "provision_key": "v3:8569960837a933b659b0cf5c79c3ec9e6d2c4cab5af849f38c1d39159e81c5ee",
+      "text_sha256": "373986f3fb8493c7e9777c2e0bab50b15a43ad48590a6b51a07a236899182c24"
+    }
+  },
+  "definitions": {
+    "precious metal": "f2eec54c11e3d075e9a38d4b332bb6ad758b38841e473b361ae031a1bbcef58c",
+    "refiner of precious metal": "473366c88a24263c221aec8bfe4384a6bca141efa0a091849b6d2bd06d332a84",
+    "dealer in precious metal": "ef7fcc4e1c4537248e653386cbd9c9747285ae7ce320ac10db105b38e1a00b2c",
+    "Subdivision 38 \u2011 P period": "6aa0d156cc1d453f2bba1303f7b77ee693f7b90b3d29c8ea2ca7e0961056ecb0",
+    "eligible emissions unit": "8a0e2f8221c341f2f797bd44e937abce3cf7704ab4b780312c6050ece8897a7c",
+    "airport shop goods": "da5c8b8016a40b36708d0321bf61f89e900af61642d803aa997af63ad31e0573",
+    "inwards duty free shop": "204fb83c460c1209137934e7ad0d6cc8d509d61fc1ed59781a041a08f596341f"
+  }
+}

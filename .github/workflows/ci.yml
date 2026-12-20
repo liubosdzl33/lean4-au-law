@@ -102,6 +102,8 @@ jobs:
           python3 -m tools.check_gst_exports --check
           python3 -m tools.check_gst_transport --check
           python3 -m tools.check_gst_land --check
+          python3 -m tools.check_gst_special_supplies --check
+          python3 -m tools.compare_gst_special_supplies_drafts --check
           python3 -m tools.compare_gst_land_drafts --check
           python3 -m tools.compare_gst_transport_drafts --check
           python3 -m tools.compare_gst_exports_drafts --check

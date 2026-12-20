@@ -34,6 +34,8 @@ The [section 41 source pins](../data/child_support_child_income_source.json)
 include the four publisher formula images, their alternative text and
 individual hashes. The source checker verifies these assets because plain
 text extraction can omit the formulas.
+The [campaign formula review](FORMULA_SOURCE_REVIEW.md) inventories the same
+issue across pinned EPUB versions.
 
 ## Validation
 

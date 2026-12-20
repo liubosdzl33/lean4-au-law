@@ -26,7 +26,12 @@
       {"source": "banking-act-1959", "version": "C2026C00104", "schedule": "1", "segmentation": "fixed", "output": "reports/banking_schedule_1_local_v1.jsonl"},
       {"source": "banking-act-1959", "version": "C2026C00104", "schedule": "2", "segmentation": "epub-clause-v2", "output": "reports/banking_schedule_2_local_v1.jsonl"},
       {"source": "freedom-of-information-act-1982", "version": "C2026C00433", "schedule": "1", "segmentation": "fixed", "output": "reports/foi_schedule_1_local_v1.jsonl"},
-      {"source": "freedom-of-information-act-1982", "version": "C2026C00433", "schedule": "4", "segmentation": "fixed", "output": "reports/foi_schedule_4_local_v1.jsonl"}
+      {"source": "freedom-of-information-act-1982", "version": "C2026C00433", "schedule": "4", "segmentation": "fixed", "output": "reports/foi_schedule_4_local_v1.jsonl"},
+      {"source": "bankruptcy-act-1966", "version": "C2026C00215", "schedule": "2", "segmentation": "fixed", "output": "reports/bankruptcy_schedule_2_local_v1.jsonl"},
+      {"source": "commonwealth-electoral-act-1918", "version": "C2026C00260", "schedule": "1", "segmentation": "fixed", "output": "reports/electoral_schedule_1_local_v1.jsonl"},
+      {"source": "commonwealth-electoral-act-1918", "version": "C2026C00260", "schedule": "2", "segmentation": "fixed", "output": "reports/electoral_schedule_2_local_v1.jsonl"},
+      {"source": "commonwealth-electoral-act-1918", "version": "C2026C00260", "schedule": "3", "segmentation": "fixed", "output": "reports/electoral_schedule_3_local_v1.jsonl"},
+      {"source": "taxation-administration-act-1953", "version": "C2026C00516", "schedule": "1", "segmentation": "fixed", "output": "reports/taa_schedule_1_local_v1.jsonl"}
     ]
   }
 }

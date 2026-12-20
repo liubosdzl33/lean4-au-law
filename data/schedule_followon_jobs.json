@@ -20,14 +20,13 @@
       {"source": "family-law-act-1975", "version": "C2025C00341", "schedule": "1", "segmentation": "fixed", "output": "reports/family_law_schedule_1_local_v1.jsonl"},
       {"source": "a-new-tax-system-family-assistance-act-1999", "version": "C2026C00559", "schedule": "1", "segmentation": "epub-clause-v2", "output": "reports/family_assistance_schedule_1_local_v1.jsonl"},
       {"source": "social-security-act-1991", "version": "C2026C00519", "schedule": "1A", "segmentation": "epub-clause-v2", "output": "reports/social_security_schedule_1a_local_v1.jsonl"},
-      {"source": "goods-and-services-tax-act-1999", "version": "C2026C00081", "schedule": "1", "segmentation": "epub-clause-v2", "output": "reports/gst_schedule_1_local_v1.jsonl"},
-      {"source": "goods-and-services-tax-act-1999", "version": "C2026C00081", "schedule": "2", "segmentation": "epub-clause-v2", "output": "reports/gst_schedule_2_local_v1.jsonl"},
-      {"source": "goods-and-services-tax-act-1999", "version": "C2026C00081", "schedule": "3", "segmentation": "fixed", "output": "reports/gst_schedule_3_local_v1.jsonl"},
       {"source": "administrative-decisions-judicial-review-act-1977", "version": "C2026C00448", "schedule": "1", "segmentation": "fixed", "output": "reports/adjr_schedule_1_local_v1.jsonl"},
       {"source": "administrative-decisions-judicial-review-act-1977", "version": "C2026C00448", "schedule": "2", "segmentation": "fixed", "output": "reports/adjr_schedule_2_local_v1.jsonl"},
       {"source": "administrative-decisions-judicial-review-act-1977", "version": "C2026C00448", "schedule": "3", "segmentation": "epub-clause-v2", "output": "reports/adjr_schedule_3_local_v1.jsonl"},
       {"source": "banking-act-1959", "version": "C2026C00104", "schedule": "1", "segmentation": "fixed", "output": "reports/banking_schedule_1_local_v1.jsonl"},
-      {"source": "banking-act-1959", "version": "C2026C00104", "schedule": "2", "segmentation": "epub-clause-v2", "output": "reports/banking_schedule_2_local_v1.jsonl"}
+      {"source": "banking-act-1959", "version": "C2026C00104", "schedule": "2", "segmentation": "epub-clause-v2", "output": "reports/banking_schedule_2_local_v1.jsonl"},
+      {"source": "freedom-of-information-act-1982", "version": "C2026C00433", "schedule": "1", "segmentation": "fixed", "output": "reports/foi_schedule_1_local_v1.jsonl"},
+      {"source": "freedom-of-information-act-1982", "version": "C2026C00433", "schedule": "4", "segmentation": "fixed", "output": "reports/foi_schedule_4_local_v1.jsonl"}
     ]
   }
 }

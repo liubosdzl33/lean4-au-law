@@ -67,6 +67,8 @@ jobs:
         run: python3 -m tools.check_consumer_multiple_failure_transition --check --verify-source --verify-lean
       - name: Check consumer notice confidentiality source and proofs
         run: python3 -m tools.check_consumer_notice_confidentiality --check --verify-source --verify-lean
+      - name: Check consumer ban conference source and proofs
+        run: python3 -m tools.check_consumer_ban_conference --check --verify-source --verify-lean
       - name: Check linked credit defence source and proofs
         run: python3 -m tools.check_linked_credit_defences --check --verify-source --verify-lean
       - name: Check Consumer Law service major failure source and proofs

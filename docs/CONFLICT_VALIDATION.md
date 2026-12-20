@@ -186,3 +186,9 @@ section 278(1) and the distinct evidence windows for each transaction type.
 The [section 132A review](CONSUMER_NOTICE_CONFIDENTIALITY.md) checks the
 interaction between the confidentiality prohibition, consent and disclosure
 exceptions.
+
+## Consumer ban and recall conferences
+
+The [sections 132B–132D review](CONSUMER_BAN_CONFERENCE.md) checks mutually
+exclusive request routes, appointment windows and duties following a
+conference. The proofs cover the supplied findings and exclude urgent action.

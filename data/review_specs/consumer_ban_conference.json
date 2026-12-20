@@ -1,0 +1,21 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+  "provisions": {
+    "132B": {
+      "key": "v3:102c0d85fedc2c303abd61edbd7031119901d82dea0dd990d3c905fd1b329843",
+      "sha256": "59d63291a4f221e8c17e478f54ff81b74a711468c44b64417de3aa113b19a620"
+    },
+    "132C": {
+      "key": "v3:2d4d5c08e00a577bb10e5efc94bd2d879f42cc957208d385164a33d7dfff380c",
+      "sha256": "98d8b39d75d2ccfc67c61c22a5c5a5e8f93c592a048668438b28f6da3623a0fd"
+    },
+    "132D": {
+      "key": "v3:668e7270da3a40e1755cad0c8e34222ba726e68db878d58a7c8ba811dd0eeb53",
+      "sha256": "fa68f3ab23e91c01959d86b3f1f0c3537e58a1277900b695a7473c73c12d1a47"
+    }
+  },
+  "limits": "Subdivision A applies and section 132J urgent action is excluded. Request validity, calendar day ordinals and practicability are supplied findings."
+}

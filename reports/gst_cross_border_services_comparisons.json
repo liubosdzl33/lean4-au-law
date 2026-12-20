@@ -1,0 +1,29 @@
+{
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "drafts_sha256": "e29710bff36fa383925952deea1a686b84c3a3c203521ec8aa2a2783b08dc35e",
+  "model_sha256": "e4cf79be8d01898fc39f52f14bf11bc15c8e83ddab022053924ff8ece4fb0d43",
+  "checks_sha256": "6241ec46abf89330b0affb1b63dcb56d2b65b2adf0581b8a8e53759c239edc13",
+  "usage": {
+    "attempts": 4,
+    "prompt_tokens": 1400,
+    "generated_tokens": 552,
+    "attempts_without_usage": 1
+  },
+  "comparisons": [
+    {
+      "section": "38-190(2)",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "38-190(2A)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied override mappings."
+}

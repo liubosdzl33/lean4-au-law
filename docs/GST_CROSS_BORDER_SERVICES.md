@@ -34,3 +34,23 @@ python3 -m tools.check_gst_cross_border_services --check --verify-source --verif
 The final command needs the pinned official source or network access. The
 [check report](../reports/gst_cross_border_services_checks.json) records
 the finite comparison count and hashes.
+
+## Local model drafts
+
+The [saved drafts](../reports/gst_cross_border_services_drafts.json) use
+Qwen3 8B through the local Ollama workload lock. The
+[comparison](../reports/gst_cross_border_services_comparisons.json) records
+1,400 prompt tokens and 552 generated tokens across three measured attempts.
+One additional attempt failed vocabulary validation before inference.
+The two draft gates agree with the reviewed model on all 12 supplied Boolean
+assignments. The drafts remain unreviewed and do not establish legal fidelity.
+
+```sh
+python3 tools/draft_gst_cross_border_services.py --check
+python3 tools/compare_gst_cross_border_services_drafts.py --check --verify-lean
+```
+
+To request new drafts, run `python3 tools/draft_gst_cross_border_services.py`.
+Completed drafts are reused. Failed drafts require `--retry-failed`.
+The [bound provision snapshot](../data/gst_cross_border_services_draft_provisions.json)
+allows offline validation of the source excerpts.

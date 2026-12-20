@@ -1,0 +1,235 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "38-190(2)": {
+        "section": "38-190",
+        "focus": "2",
+        "task": "Determine whether subsection 2 removes GST-free status.",
+        "inputs": [
+          "supply_of_right_or_option",
+          "underlying_connected",
+          "underlying_not_gst_free"
+        ]
+      },
+      "38-190(2A)": {
+        "section": "38-190",
+        "focus": "2A",
+        "task": "Determine whether subsection 2A removes GST-free status.",
+        "inputs": [
+          "covered_by_items_2_to_4",
+          "input_taxed_property_link"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "38-190(2)": {
+      "binding": {
+        "section": "38-190",
+        "focus": "2",
+        "start": 2157,
+        "end": 2420,
+        "text_sha256": "ff24a81169c53455c93763e5db1a7134045b995a9ca840e1dc9866f5832e2925"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1882.04,
+            "prompt_sha256": "33d28dae53a8a063f62e644a3441a486cc5e34a60c836202cc38c0e775262ab3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 410,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 136434604,
+            "input_vocabulary": [
+              "supply_of_right_or_option",
+              "underlying_connected",
+              "underlying_not_gst_free"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "gate_subsection_2_removes_gst_free_status",
+            "meaning": "true means the supply is not GST-free under subsection 2",
+            "inputs": [
+              "underlying_connected",
+              "underlying_not_gst_free"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "underlying_connected",
+                  "value": true
+                },
+                {
+                  "input": "underlying_not_gst_free",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "supply_of_right_or_option is not modeled",
+              "the table in subsection (1) is not fully modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2334.6,
+            "prompt_sha256": "879cbbd538f2cfd9397f944e6c515647b21d1ab260d99def3356b850da0b6b02",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 445,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 137796820,
+            "input_vocabulary": [
+              "supply_of_right_or_option",
+              "underlying_connected",
+              "underlying_not_gst_free"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_subsection_2_removes_gst_free_status",
+        "meaning": "true means the supply is no longer GST-free under subsection 2",
+        "inputs": [
+          "supply_of_right_or_option",
+          "underlying_connected",
+          "underlying_not_gst_free"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supply_of_right_or_option",
+              "value": true
+            },
+            {
+              "input": "underlying_connected",
+              "value": true
+            },
+            {
+              "input": "underlying_not_gst_free",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the specific items in the table referenced in subsection (1)",
+          "Does not model the definition of 'connected with the indirect tax zone'",
+          "Does not model the full context of 'supply of something the supply of which would be GST-free'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "supply_of_right_or_option"
+          },
+          {
+            "var": "underlying_connected"
+          },
+          {
+            "var": "underlying_not_gst_free"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 262,
+        "sha256": "a630c1b30d68b72a40237729ae00dee295895b3be3106ee3ebabd3cb00feeb1f",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_subsection_2_removes_gst_free_status (arg_supply_of_right_or_option arg_underlying_connected arg_underlying_not_gst_free : Bool) : Bool :=\n  (arg_supply_of_right_or_option && arg_underlying_connected && arg_underlying_not_gst_free)\ntheorem candidate_gate_subsection_2_removes_gst_free_status_has_true_case : candidate_gate_subsection_2_removes_gst_free_status true true true = true := by decide\ntheorem candidate_gate_subsection_2_removes_gst_free_status_has_false_case : candidate_gate_subsection_2_removes_gst_free_status false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "38-190(2A)": {
+      "binding": {
+        "section": "38-190",
+        "focus": "2A",
+        "start": 2420,
+        "end": 3029,
+        "text_sha256": "365ad8a075b6afed71b0b2f75f16fe490e4120d41d945d2b746275c0ffb155e6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "error": "ValueError: input vocabulary must contain distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2336.75,
+            "prompt_sha256": "18f82b5dc9ee3e2cd8ce8dd9591c8d1ca32b339798decce7f974f02b710eec55",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 545,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 136824376,
+            "input_vocabulary": [
+              "covered_by_items_2_to_4",
+              "input_taxed_property_link"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "removes_gst_free_status",
+        "meaning": "true means the supply is no longer GST-free",
+        "inputs": [
+          "covered_by_items_2_to_4",
+          "input_taxed_property_link"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "covered_by_items_2_to_4",
+              "value": true
+            },
+            {
+              "input": "input_taxed_property_link",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the relationship between the supply and the real property is not modeled",
+          "the nature of the property (residential, premises, etc.) is not modeled",
+          "the type of supply (lease, hire, licence, sale) is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "covered_by_items_2_to_4"
+          },
+          {
+            "var": "input_taxed_property_link"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 352,
+        "sha256": "bb573cc8c13f2409f2ca198ab76bd9b23e28a0c52d5d5a3126902e0c9f7b21f1",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_removes_gst_free_status (arg_covered_by_items_2_to_4 arg_input_taxed_property_link : Bool) : Bool :=\n  (arg_covered_by_items_2_to_4 && arg_input_taxed_property_link)\ntheorem candidate_removes_gst_free_status_has_true_case : candidate_removes_gst_free_status true true = true := by decide\ntheorem candidate_removes_gst_free_status_has_false_case : candidate_removes_gst_free_status false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

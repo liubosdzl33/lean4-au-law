@@ -38,7 +38,7 @@ def digest(data):
 def source_pins():
     act = act_source()
     return dict(source_key=act["key"], version_id=act["version_id"], source_sha256=act["sha256"],
-                model_path=str(MODEL.relative_to(ROOT)), act=identity(act),
+                model_path=str(MODEL.relative_to(ROOT)), source_url=act["url"], act=identity(act),
                 sections=section_pins(act, LABELS))
 
 

@@ -246,3 +246,7 @@ comparisons covering the five table routes, the restrictions and the
 recipient deeming rule. Lean also proves selected override properties.
 The checks use supplied findings for each extent and do not determine
 residence, effective use or other GST-free routes.
+
+The [local draft comparison](../reports/gst_cross_border_services_comparisons.json)
+found no disagreements in 12 assignments for the two selected override
+gates. The drafts remain unreviewed.

@@ -192,3 +192,14 @@ exceptions.
 The [sections 132B–132D review](CONSUMER_BAN_CONFERENCE.md) checks mutually
 exclusive request routes, appointment windows and duties following a
 conference. The proofs cover the supplied findings and exclude urgent action.
+
+The [sections 132E–132K review](CONSUMER_POST_BAN_CONFERENCE.md) checks the
+post-ban route, conference conduct, urgent certification and supplier copies.
+Section 132K(3) preserves the notice despite a failure to give a copy.
+
+## Social Security transitional rules
+
+The [Schedule 1A model](SOCIAL_SECURITY_TRANSITION_CORRESPONDENCE.md) checks
+payment-specific correspondence, reference rewriting and incentive/rent
+interactions. The saved model draft for clause 36 omits second-route
+conditions and rate exclusions.

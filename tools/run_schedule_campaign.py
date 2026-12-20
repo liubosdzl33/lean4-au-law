@@ -145,41 +145,52 @@ def read_checkpoint(path, source, label, digest, chars, model, segments, segment
                     normalize_identifiers=False):
     if not path.exists():
         return None, {}, {}
+    with path.open() as handle:
+        return validate_checkpoint(handle, source, label, digest, chars, model, segments, segmentation,
+                                   worker, normalize_identifiers)
+
+
+def validate_checkpoint(lines, source, label, digest, chars, model, segments, segmentation="fixed", worker=None,
+                        normalize_identifiers=False):
+    """Validate a checkpoint stream against its reconstructed source plan."""
     expected = {s["id"]: s for s in segments}
     latest, rounds = {}, {}
-    with path.open() as handle:
-        first = handle.readline()
-        if not first.endswith("\n"):
-            raise ValueError("incomplete checkpoint header")
-        config = json.loads(first)["config"]
-        model_digest = config.get("model_digest", "")
-        valid_digest = (model_digest is None if worker else
-                        isinstance(model_digest, str) and bool(re.fullmatch(r"[0-9a-f]{64}", model_digest)))
-        if not valid_digest or config != config_for(
-                source, label, digest, chars, model, model_digest, segmentation, worker, normalize_identifiers):
-            raise ValueError("checkpoint configuration differs")
-        for line in handle:
-            if not line.endswith("\n"):
-                raise ValueError("incomplete checkpoint record")
-            row = json.loads(line)
-            segment = expected.get(row["segment"]["id"])
-            if segment is None or row["segment"] != metadata(segment):
-                raise ValueError("checkpoint segment differs")
-            sid = segment["id"]
-            if sid in latest and latest[sid] != "failed":
-                raise ValueError("duplicate completed segment")
-            if row["status"] == "unreviewed":
-                formula, evidence = validate_candidate(row["candidate"], segment["text"])
-                span = dict(start=segment["start"] + evidence["start"],
-                            end=segment["start"] + evidence["end"], sha256=evidence["sha256"])
-                if (row["formula"] != formula or row["evidence_span"] != span or
-                        row["lean"] != lean_candidate(row["candidate"]["name"], row["candidate"]["inputs"], formula)
-                        or (row.get("lean_check") or {}).get("exit_code") != 0):
-                    raise ValueError("draft evidence differs")
-            elif row["status"] != "failed":
-                raise ValueError("unknown draft status")
-            latest[sid] = row["status"]
-            rounds[sid] = rounds.get(sid, 0) + 1
+    handle = iter(lines)
+    try:
+        first = next(handle)
+    except StopIteration:
+        raise ValueError("empty checkpoint")
+    if not first.endswith("\n"):
+        raise ValueError("incomplete checkpoint header")
+    config = json.loads(first)["config"]
+    model_digest = config.get("model_digest", "")
+    valid_digest = (model_digest is None if worker else
+                    isinstance(model_digest, str) and bool(re.fullmatch(r"[0-9a-f]{64}", model_digest)))
+    if not valid_digest or config != config_for(
+            source, label, digest, chars, model, model_digest, segmentation, worker, normalize_identifiers):
+        raise ValueError("checkpoint configuration differs")
+    for line in handle:
+        if not line.endswith("\n"):
+            raise ValueError("incomplete checkpoint record")
+        row = json.loads(line)
+        segment = expected.get(row["segment"]["id"])
+        if segment is None or row["segment"] != metadata(segment):
+            raise ValueError("checkpoint segment differs")
+        sid = segment["id"]
+        if sid in latest and latest[sid] != "failed":
+            raise ValueError("duplicate completed segment")
+        if row["status"] == "unreviewed":
+            formula, evidence = validate_candidate(row["candidate"], segment["text"])
+            span = dict(start=segment["start"] + evidence["start"],
+                        end=segment["start"] + evidence["end"], sha256=evidence["sha256"])
+            if (row["formula"] != formula or row["evidence_span"] != span or
+                    row["lean"] != lean_candidate(row["candidate"]["name"], row["candidate"]["inputs"], formula)
+                    or (row.get("lean_check") or {}).get("exit_code") != 0):
+                raise ValueError("draft evidence differs")
+        elif row["status"] != "failed":
+            raise ValueError("unknown draft status")
+        latest[sid] = row["status"]
+        rounds[sid] = rounds.get(sid, 0) + 1
     return config, latest, rounds
 
 

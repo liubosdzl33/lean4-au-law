@@ -1,0 +1,550 @@
+{
+  "checkpoint": "social-security-schedule-1a-20261220.jsonl",
+  "checkpoint_prefix_sha256": "20bec288fa9fccae2269a440c23c0bbafa7fbbcdcf2ff21949765dd04df4d227",
+  "ignored_trailing_bytes": 0,
+  "total_packets": 18,
+  "offset": 0,
+  "packets": [
+    {
+      "status": "unreviewed",
+      "source_key": "social-security-act-1991",
+      "source_version": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "schedule": "1A",
+      "candidate_sha256": "d4a161afe65823e893f61a2fae48a54432379765e941d04c8b4c686d19d6fbed",
+      "segmentation": "epub-clause-v2",
+      "scope": "clause",
+      "label": "1",
+      "context": {
+        "start": 0,
+        "end": 2848,
+        "sha256": "1c7c37becbbacd607e7a058f2b6e996bfac86701194d16f5dccd0d8e78fa6f47",
+        "text": "Schedule 1A — Savings and transitional provisions\nPart 1 — General\n1 Correspondence of pensions, benefits and allowances\n(1) Subject to paragraph (2)(k), for the purposes of this Schedule, a pension, benefit or allowance under this Act and a pension, benefit or allowance under the 1947 Act that have the same name correspond to each other.\n(2) For the purposes of this Schedule:\n(a) a wife’s pension under the 1947 Act and a wife pension under this Act correspond to each other; and\n(b) a carer’s pension under the 1947 Act and a carer pension under this Act correspond to each other; and\n(c) a sole parent’s pension under the 1947 Act and a sole parent pension under this Act correspond to each other; and\n(e) a class B widow’s pension under the 1947 Act and a widow B pension under this Act correspond to each other; and\n(f) an age pension under the 1947 Act payable because of section 26 of that Act and a special needs age pension under this Act correspond to each other; and\n(g) an invalid pension under the 1947 Act payable because of section 29 of that Act and a special needs invalid pension under this Act correspond to each other; and\n(h) a wife’s pension under the 1947 Act payable because of subsection 37(2) of that Act and a special needs wife pension under this Act correspond to each other; and\n(i) a sole parent’s pension under the 1947 Act payable because of subsection 46(1) of that Act and a special needs sole parent pension under this Act correspond to each other; and\n(j) a class B widow’s pension under the 1947 Act payable because of subclause 4(1) of Schedule 1B to that Act and a special needs widow B pension under this Act correspond to each other; and\n(k) a job search allowance under the 1947 Act and a job search allowance under this Act in respect of a person who has not turned 18 correspond to each other; and\n(l) an unemployment benefit under the 1947 Act in respect of a person who has not been in receipt of an old benefit or old benefits for longer than 12 months and a job search allowance under this Act correspond to each other; and\n(m) an unemployment benefit under the 1947 Act in respect of a person who has been in receipt of an old benefit or old benefits for longer than 12 months and a newstart allowance under this Act correspond to each other; and\n(n) a widowed person allowance under the 1947 Act and a bereavement allowance under this Act correspond to each other.\n(3) In paragraphs (2)(l) and (m):\nold benefit , in relation to a person, means:\n(a) an unemployment benefit under the 1947 Act; or\n(b) a job search allowance under the 1947 Act; or\n(c) in the case of a person who, but for the abolition of the allowance formerly paid by the Department of Employment, Education and Training and known as the Formal Training Allowance, would have paid that allowance on 1 July 1991—that allowance.\n"
+      },
+      "context_is_full_clause": true,
+      "segment_count": 1,
+      "missing_or_failed": [],
+      "proposals": [
+        {
+          "segment": {
+            "id": "71dbf4da985d1c4f073d219c9891407e31a5e41c493676e5c8e66599f36cf9a6",
+            "clause": "1",
+            "start": 0,
+            "end": 2848,
+            "sha256": "1c7c37becbbacd607e7a058f2b6e996bfac86701194d16f5dccd0d8e78fa6f47"
+          },
+          "candidate": {
+            "name": "correspond_to_each_other",
+            "meaning": "true means the pension, benefit or allowance under this Act and the pension, benefit or allowance under the 1947 Act have the same name and are not excluded by paragraph (2)(k)",
+            "inputs": [
+              "same_name",
+              "not_excluded_by_k"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "same_name",
+                  "value": true
+                },
+                {
+                  "input": "not_excluded_by_k",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L4, L5, L6",
+            "limitations": [
+              "the exact conditions for exclusion under (2)(k) are not modeled",
+              "the definition of 'old benefit' in (2)(l) and (m) is not fully modeled",
+              "the reference to 'Formal Training Allowance' is not modeled"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "same_name"
+              },
+              {
+                "var": "not_excluded_by_k"
+              }
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_correspond_to_each_other (arg_same_name arg_not_excluded_by_k : Bool) : Bool :=\n  (arg_same_name && arg_not_excluded_by_k)\ntheorem candidate_correspond_to_each_other_has_true_case : candidate_correspond_to_each_other true true = true := by decide\ntheorem candidate_correspond_to_each_other_has_false_case : candidate_correspond_to_each_other false false = false := by decide\nend LeanAuLawCandidate\n",
+          "evidence_span": {
+            "start": 121,
+            "end": 483,
+            "sha256": "13db14c53876561cdf85922aa27666d1c465eb2388a629fb0705409eeb57f35d"
+          },
+          "segment_text": "Schedule 1A — Savings and transitional provisions\nPart 1 — General\n1 Correspondence of pensions, benefits and allowances\n(1) Subject to paragraph (2)(k), for the purposes of this Schedule, a pension, benefit or allowance under this Act and a pension, benefit or allowance under the 1947 Act that have the same name correspond to each other.\n(2) For the purposes of this Schedule:\n(a) a wife’s pension under the 1947 Act and a wife pension under this Act correspond to each other; and\n(b) a carer’s pension under the 1947 Act and a carer pension under this Act correspond to each other; and\n(c) a sole parent’s pension under the 1947 Act and a sole parent pension under this Act correspond to each other; and\n(e) a class B widow’s pension under the 1947 Act and a widow B pension under this Act correspond to each other; and\n(f) an age pension under the 1947 Act payable because of section 26 of that Act and a special needs age pension under this Act correspond to each other; and\n(g) an invalid pension under the 1947 Act payable because of section 29 of that Act and a special needs invalid pension under this Act correspond to each other; and\n(h) a wife’s pension under the 1947 Act payable because of subsection 37(2) of that Act and a special needs wife pension under this Act correspond to each other; and\n(i) a sole parent’s pension under the 1947 Act payable because of subsection 46(1) of that Act and a special needs sole parent pension under this Act correspond to each other; and\n(j) a class B widow’s pension under the 1947 Act payable because of subclause 4(1) of Schedule 1B to that Act and a special needs widow B pension under this Act correspond to each other; and\n(k) a job search allowance under the 1947 Act and a job search allowance under this Act in respect of a person who has not turned 18 correspond to each other; and\n(l) an unemployment benefit under the 1947 Act in respect of a person who has not been in receipt of an old benefit or old benefits for longer than 12 months and a job search allowance under this Act correspond to each other; and\n(m) an unemployment benefit under the 1947 Act in respect of a person who has been in receipt of an old benefit or old benefits for longer than 12 months and a newstart allowance under this Act correspond to each other; and\n(n) a widowed person allowance under the 1947 Act and a bereavement allowance under this Act correspond to each other.\n(3) In paragraphs (2)(l) and (m):\nold benefit , in relation to a person, means:\n(a) an unemployment benefit under the 1947 Act; or\n(b) a job search allowance under the 1947 Act; or\n(c) in the case of a person who, but for the abolition of the allowance formerly paid by the Department of Employment, Education and Training and known as the Formal Training Allowance, would have paid that allowance on 1 July 1991—that allowance.\n"
+        }
+      ]
+    },
+    {
+      "status": "unreviewed",
+      "source_key": "social-security-act-1991",
+      "source_version": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "schedule": "1A",
+      "candidate_sha256": "d4a161afe65823e893f61a2fae48a54432379765e941d04c8b4c686d19d6fbed",
+      "segmentation": "epub-clause-v2",
+      "scope": "clause",
+      "label": "2",
+      "context": {
+        "start": 2848,
+        "end": 3477,
+        "sha256": "46220fc76f7466fd3d2ea846d1b0c080ac078f983e88ab7d6f8b175792b0d80a",
+        "text": "2 Correspondence of provisions\n(1) If one provision of the 1947 Act and one provision of this Act have the same legal effect, the 2 provisions correspond to each other.\n(2) If:\n(a) one provision of the 1947 Act has a particular legal effect in relation to a number of payment types; and\n(b) a provision of this Act has that legal effect in relation to only one of those payment types;\nthe provisions correspond to each other for the purposes of applying this Schedule to that payment type.\n(3) In this clause:\nlegal effect includes conferring the power to issue an instrument.\npayment type means a pension, benefit or allowance.\n"
+      },
+      "context_is_full_clause": true,
+      "segment_count": 1,
+      "missing_or_failed": [],
+      "proposals": [
+        {
+          "segment": {
+            "id": "04ff11c99a4106eab930c74ab793f0c5210a2d7c18286af416d6ed3188cf77fc",
+            "clause": "2",
+            "start": 2848,
+            "end": 3477,
+            "sha256": "46220fc76f7466fd3d2ea846d1b0c080ac078f983e88ab7d6f8b175792b0d80a"
+          },
+          "candidate": {
+            "name": "provisions_correspond",
+            "meaning": "true means the provisions correspond to each other for the purposes of applying this Schedule to that payment type",
+            "inputs": [
+              "provision_1947_act_has_legal_effect",
+              "provision_this_act_has_legal_effect",
+              "payment_type_match"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "provision_1947_act_has_legal_effect",
+                  "value": true
+                },
+                {
+                  "input": "provision_this_act_has_legal_effect",
+                  "value": true
+                },
+                {
+                  "input": "payment_type_match",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L4, L5, L6",
+            "limitations": [
+              "missing context on what constitutes 'legal effect'",
+              "missing context on what defines 'payment type' in specific cases",
+              "missing context on how 'correspond' is determined beyond the stated conditions"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "provision_1947_act_has_legal_effect"
+              },
+              {
+                "var": "provision_this_act_has_legal_effect"
+              },
+              {
+                "var": "payment_type_match"
+              }
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provisions_correspond (arg_provision_1947_act_has_legal_effect arg_provision_this_act_has_legal_effect arg_payment_type_match : Bool) : Bool :=\n  (arg_provision_1947_act_has_legal_effect && arg_provision_this_act_has_legal_effect && arg_payment_type_match)\ntheorem candidate_provisions_correspond_has_true_case : candidate_provisions_correspond true true true = true := by decide\ntheorem candidate_provisions_correspond_has_false_case : candidate_provisions_correspond false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "evidence_span": {
+            "start": 3025,
+            "end": 3337,
+            "sha256": "a560d3a01ed8e22fe493f0a166039b3a8604c87d89d323725eb83da8b53f399b"
+          },
+          "segment_text": "2 Correspondence of provisions\n(1) If one provision of the 1947 Act and one provision of this Act have the same legal effect, the 2 provisions correspond to each other.\n(2) If:\n(a) one provision of the 1947 Act has a particular legal effect in relation to a number of payment types; and\n(b) a provision of this Act has that legal effect in relation to only one of those payment types;\nthe provisions correspond to each other for the purposes of applying this Schedule to that payment type.\n(3) In this clause:\nlegal effect includes conferring the power to issue an instrument.\npayment type means a pension, benefit or allowance.\n"
+        }
+      ]
+    },
+    {
+      "status": "unreviewed",
+      "source_key": "social-security-act-1991",
+      "source_version": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "schedule": "1A",
+      "candidate_sha256": "d4a161afe65823e893f61a2fae48a54432379765e941d04c8b4c686d19d6fbed",
+      "segmentation": "epub-clause-v2",
+      "scope": "clause",
+      "label": "2A",
+      "context": {
+        "start": 3477,
+        "end": 3857,
+        "sha256": "47abd626273babba55b20107e5ea59c3209a23d2cb0a9f495761629469d249ea",
+        "text": "2A References in other Acts and instruments to provisions of the 1947 Act\nA reference in:\n(a) a provision of a law of the Commonwealth or a Territory enacted before 1 July 1991 (whether or not the provision has come into operation); or\n(b) an instrument or document;\nto a provision of the 1947 Act is to be construed as a reference to the corresponding provision of the 1991 Act.\n"
+      },
+      "context_is_full_clause": true,
+      "segment_count": 1,
+      "missing_or_failed": [],
+      "proposals": [
+        {
+          "segment": {
+            "id": "336c41a3db78f8e2f97c661a5860aea8bdcfccf78bc3af96c933c900ccbed881",
+            "clause": "2A",
+            "start": 3477,
+            "end": 3857,
+            "sha256": "47abd626273babba55b20107e5ea59c3209a23d2cb0a9f495761629469d249ea"
+          },
+          "candidate": {
+            "name": "reference_to_1947_act",
+            "meaning": "true means a reference to the 1947 Act is interpreted as a reference to the 1991 Act",
+            "inputs": [
+              "reference_in_provision",
+              "enacted_before_1991",
+              "reference_in_instrument"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reference_in_provision",
+                  "value": true
+                },
+                {
+                  "input": "enacted_before_1991",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "reference_in_instrument",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "missing context on what constitutes a 'corresponding provision'",
+              "missing context on how to determine if a provision is 'corresponding'",
+              "missing context on how to handle provisions that have not come into operation"
+            ]
+          },
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "reference_in_provision"
+                  },
+                  {
+                    "var": "enacted_before_1991"
+                  }
+                ]
+              },
+              {
+                "var": "reference_in_instrument"
+              }
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reference_to_1947_act (arg_reference_in_provision arg_enacted_before_1991 arg_reference_in_instrument : Bool) : Bool :=\n  ((arg_reference_in_provision && arg_enacted_before_1991) || arg_reference_in_instrument)\ntheorem candidate_reference_to_1947_act_has_true_case : candidate_reference_to_1947_act false false true = true := by decide\ntheorem candidate_reference_to_1947_act_has_false_case : candidate_reference_to_1947_act false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "evidence_span": {
+            "start": 3477,
+            "end": 3712,
+            "sha256": "25193675bcae24de1ad92fee735094ef1008cd82f2ee6da6fae189308c9b4c7a"
+          },
+          "segment_text": "2A References in other Acts and instruments to provisions of the 1947 Act\nA reference in:\n(a) a provision of a law of the Commonwealth or a Territory enacted before 1 July 1991 (whether or not the provision has come into operation); or\n(b) an instrument or document;\nto a provision of the 1947 Act is to be construed as a reference to the corresponding provision of the 1991 Act.\n"
+        }
+      ]
+    },
+    {
+      "status": "unreviewed",
+      "source_key": "social-security-act-1991",
+      "source_version": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "schedule": "1A",
+      "candidate_sha256": "d4a161afe65823e893f61a2fae48a54432379765e941d04c8b4c686d19d6fbed",
+      "segmentation": "epub-clause-v2",
+      "scope": "clause",
+      "label": "28",
+      "context": {
+        "start": 3857,
+        "end": 7325,
+        "sha256": "8e6b749ad39b341c5411cd288dc583e5bb0f7d2a7131bf4feb2d5f634af7af6b",
+        "text": "Part 2 — Savings and Transitional Provisions Applicable on the Transition from the 1947 Act to this Act\nDivision 4 — Continuation of earlier savings provisions\n28 Rent assistance—retirement village residents (changes introduced on 13 June 1989)\n(1) If:\n(a) immediately before 3 November 1988:\n(i) a person was receiving a social security pension, social security benefit or family allowance supplement; and\n(ii) the person’s pension, benefit or allowance rate included an amount by way of rent assistance under the 1947 Act; and\n(b) at all times since 3 November 1988:\n(i) the person has been entitled to a social security pension, social security benefit or family allowance supplement; and\n(ii) the person’s principal home has been in a retirement village;\nthe person is to be taken not to be an ineligible homeowner or excluded homeowner for the purposes of this Act.\n(2) If:\n(a) immediately after 13 June 1989:\n(i) a person was receiving a service pension; and\n(ii) the person’s pension rate included an amount by way of rent assistance because of the operation of subsection 31(1) of the Social Security and Veterans’ Affairs Legislation Amendment Act 1988 ; and\n(b) after 13 June 1989, the person began to receive a social security pension, social security benefit or family allowance supplement under the 1947 Act or this Act; and\n(c) subsection 31(1) of the Social Security and Veterans’ Affairs Legislation Amendment Act 1988 applied to the person at all times between 13 June 1989 and the person’s commencing to receive the social security pension, social security benefit or family allowance supplement or would have applied to the person at all those times if the subsection had not been repealed; and\n(d) at all times since the person commenced to receive the social security pension, social security benefit or family allowance supplement:\n(i) the person has continued to receive a social security pension, social security benefit or family allowance supplement; and\n(ii) the person’s principal home has continued to be in the retirement village;\nthe person is to be taken not to be an ineligible homeowner or excluded homeowner for the purposes of this Act.\n(3) If subclause (1) or (2) ceases to apply to the person, that subclause does not apply to the person again.\n(4) If a person is entitled to rent assistance because of subclause (1) or (2), any amount that would (apart from this subclause) be payable to the person by way of rent assistance is to be reduced by the sum of the increases in the amount of the maximum fortnightly rate of any of the following payments to the person after 19 March 1996 (whether or not the type or amount of payment payable to the person varies after that day because the person’s circumstances change):\n(a) a social security benefit;\n(b) a social security pension;\n(c) family payment under this Act as previously in force;\n(ca) family allowance;\n(d) non ‑ benefit parenting allowance;\n(e) child disability allowance;\n(ea) carer allowance;\n(f) double orphan pension;\n(g) mobility allowance;\n(h) youth training allowance.\n(5) Subclause (4) does not apply if:\n(a) the person is entitled to rent assistance because of subclause (1) or (2); and\n(b) the amount of rent assistance payable is worked out under clause 63.\n(6) This clause ceases to apply (and cannot re ‑ apply later) to a person if, as a result of the reduction required by subclause (4), no amount would be payable to the person by way of rent assistance.\n"
+      },
+      "context_is_full_clause": true,
+      "segment_count": 1,
+      "missing_or_failed": [],
+      "proposals": [
+        {
+          "segment": {
+            "id": "4650f89f58db141a013a97157172068b10151f6ae2ea265dff1c0d90de25d47c",
+            "clause": "28",
+            "start": 3857,
+            "end": 7325,
+            "sha256": "8e6b749ad39b341c5411cd288dc583e5bb0f7d2a7131bf4feb2d5f634af7af6b"
+          },
+          "candidate": {
+            "name": "is_eligible_for_rent_assistance",
+            "meaning": "true means the person is not an ineligible homeowner or excluded homeowner for the purposes of this Act due to meeting the conditions in subclause (1) or (2).",
+            "inputs": [
+              "notice_given",
+              "rent_assistance_eligible",
+              "pension_received_before",
+              "pension_rate_included_rent_assistance",
+              "pension_received_after",
+              "pension_rate_included_rent_assistance_after",
+              "subsection_31_applied",
+              "pension_continued_after_1989"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "rent_assistance_eligible",
+                  "value": true
+                },
+                {
+                  "input": "pension_received_before",
+                  "value": true
+                },
+                {
+                  "input": "pension_rate_included_rent_assistance",
+                  "value": true
+                },
+                {
+                  "input": "pension_received_after",
+                  "value": true
+                },
+                {
+                  "input": "pension_rate_included_rent_assistance_after",
+                  "value": true
+                },
+                {
+                  "input": "subsection_31_applied",
+                  "value": true
+                },
+                {
+                  "input": "pension_continued_after_1989",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "rent_assistance_eligible",
+                  "value": true
+                },
+                {
+                  "input": "pension_received_before",
+                  "value": true
+                },
+                {
+                  "input": "pension_rate_included_rent_assistance",
+                  "value": true
+                },
+                {
+                  "input": "pension_received_after",
+                  "value": true
+                },
+                {
+                  "input": "pension_rate_included_rent_assistance_after",
+                  "value": true
+                },
+                {
+                  "input": "subsection_31_applied",
+                  "value": true
+                },
+                {
+                  "input": "pension_continued_after_1989",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L11, L12, L13",
+            "limitations": [
+              "The exact date of the transition from the 1947 Act to this Act is not modeled.",
+              "The definition of 'retirement village' is not modeled.",
+              "The operation of subsection 31(1) of the Social Security and Veterans’ Affairs Legislation Amendment Act 1988 is not modeled.",
+              "The effect of the repeal of subsection 31(1) is not modeled.",
+              "The calculation of rent assistance reductions is not modeled."
+            ]
+          },
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "notice_given"
+                  },
+                  {
+                    "var": "rent_assistance_eligible"
+                  },
+                  {
+                    "var": "pension_received_before"
+                  },
+                  {
+                    "var": "pension_rate_included_rent_assistance"
+                  },
+                  {
+                    "var": "pension_received_after"
+                  },
+                  {
+                    "var": "pension_rate_included_rent_assistance_after"
+                  },
+                  {
+                    "var": "subsection_31_applied"
+                  },
+                  {
+                    "var": "pension_continued_after_1989"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "notice_given"
+                  },
+                  {
+                    "var": "rent_assistance_eligible"
+                  },
+                  {
+                    "var": "pension_received_before"
+                  },
+                  {
+                    "var": "pension_rate_included_rent_assistance"
+                  },
+                  {
+                    "var": "pension_received_after"
+                  },
+                  {
+                    "var": "pension_rate_included_rent_assistance_after"
+                  },
+                  {
+                    "var": "subsection_31_applied"
+                  },
+                  {
+                    "var": "pension_continued_after_1989"
+                  }
+                ]
+              }
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_eligible_for_rent_assistance (arg_notice_given arg_rent_assistance_eligible arg_pension_received_before arg_pension_rate_included_rent_assistance arg_pension_received_after arg_pension_rate_included_rent_assistance_after arg_subsection_31_applied arg_pension_continued_after_1989 : Bool) : Bool :=\n  ((arg_notice_given && arg_rent_assistance_eligible && arg_pension_received_before && arg_pension_rate_included_rent_assistance && arg_pension_received_after && arg_pension_rate_included_rent_assistance_after && arg_subsection_31_applied && arg_pension_continued_after_1989) || (arg_notice_given && arg_rent_assistance_eligible && arg_pension_received_before && arg_pension_rate_included_rent_assistance && arg_pension_received_after && arg_pension_rate_included_rent_assistance_after && arg_subsection_31_applied && arg_pension_continued_after_1989))\ntheorem candidate_is_eligible_for_rent_assistance_has_true_case : candidate_is_eligible_for_rent_assistance true true true true true true true true = true := by decide\ntheorem candidate_is_eligible_for_rent_assistance_has_false_case : candidate_is_eligible_for_rent_assistance false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "evidence_span": {
+            "start": 4616,
+            "end": 4771,
+            "sha256": "215cf4add745273be5a2c0c184d6ca79de10a262679d0f373a4e5007f73502a5"
+          },
+          "segment_text": "Part 2 — Savings and Transitional Provisions Applicable on the Transition from the 1947 Act to this Act\nDivision 4 — Continuation of earlier savings provisions\n28 Rent assistance—retirement village residents (changes introduced on 13 June 1989)\n(1) If:\n(a) immediately before 3 November 1988:\n(i) a person was receiving a social security pension, social security benefit or family allowance supplement; and\n(ii) the person’s pension, benefit or allowance rate included an amount by way of rent assistance under the 1947 Act; and\n(b) at all times since 3 November 1988:\n(i) the person has been entitled to a social security pension, social security benefit or family allowance supplement; and\n(ii) the person’s principal home has been in a retirement village;\nthe person is to be taken not to be an ineligible homeowner or excluded homeowner for the purposes of this Act.\n(2) If:\n(a) immediately after 13 June 1989:\n(i) a person was receiving a service pension; and\n(ii) the person’s pension rate included an amount by way of rent assistance because of the operation of subsection 31(1) of the Social Security and Veterans’ Affairs Legislation Amendment Act 1988 ; and\n(b) after 13 June 1989, the person began to receive a social security pension, social security benefit or family allowance supplement under the 1947 Act or this Act; and\n(c) subsection 31(1) of the Social Security and Veterans’ Affairs Legislation Amendment Act 1988 applied to the person at all times between 13 June 1989 and the person’s commencing to receive the social security pension, social security benefit or family allowance supplement or would have applied to the person at all those times if the subsection had not been repealed; and\n(d) at all times since the person commenced to receive the social security pension, social security benefit or family allowance supplement:\n(i) the person has continued to receive a social security pension, social security benefit or family allowance supplement; and\n(ii) the person’s principal home has continued to be in the retirement village;\nthe person is to be taken not to be an ineligible homeowner or excluded homeowner for the purposes of this Act.\n(3) If subclause (1) or (2) ceases to apply to the person, that subclause does not apply to the person again.\n(4) If a person is entitled to rent assistance because of subclause (1) or (2), any amount that would (apart from this subclause) be payable to the person by way of rent assistance is to be reduced by the sum of the increases in the amount of the maximum fortnightly rate of any of the following payments to the person after 19 March 1996 (whether or not the type or amount of payment payable to the person varies after that day because the person’s circumstances change):\n(a) a social security benefit;\n(b) a social security pension;\n(c) family payment under this Act as previously in force;\n(ca) family allowance;\n(d) non ‑ benefit parenting allowance;\n(e) child disability allowance;\n(ea) carer allowance;\n(f) double orphan pension;\n(g) mobility allowance;\n(h) youth training allowance.\n(5) Subclause (4) does not apply if:\n(a) the person is entitled to rent assistance because of subclause (1) or (2); and\n(b) the amount of rent assistance payable is worked out under clause 63.\n(6) This clause ceases to apply (and cannot re ‑ apply later) to a person if, as a result of the reduction required by subclause (4), no amount would be payable to the person by way of rent assistance.\n"
+        }
+      ]
+    },
+    {
+      "status": "unreviewed",
+      "source_key": "social-security-act-1991",
+      "source_version": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "schedule": "1A",
+      "candidate_sha256": "d4a161afe65823e893f61a2fae48a54432379765e941d04c8b4c686d19d6fbed",
+      "segmentation": "epub-clause-v2",
+      "scope": "clause",
+      "label": "36",
+      "context": {
+        "start": 7325,
+        "end": 9691,
+        "sha256": "29329f055d93de951269d6bc512d1d004b3a8f081c57174228bcdba11d38d30f",
+        "text": "Part 3 — Saving and Transitional Provisions Applicable after the Commencement of this Act\n36 Incentive allowance (changes introduced on 12 November 1991)\n(1) If:\n(a) a person is qualified for incentive allowance immediately before 12 November 1991; and\n(b) the person is receiving disability support pension on 12 November 1991 because of a determination referred to in clause 33;\nthe following provisions as in force immediately before 12 November 1991 continue to apply to the person:\n(c) points 1064 ‑ J1 to 1064 ‑ J3 (Pension Rate Calculator A); and\n(d) points 1065 ‑ F1 to 1065 ‑ F3 (Pension Rate Calculator B).\n(2) If:\n(a) a person was receiving incentive allowance immediately before 12 November 1991; and\n(b) on or after 12 November 1991 the person ceases to be qualified for incentive allowance because the person undertakes vocational training or a rehabilitation program or obtains work; and\n(c) within 2 years after so ceasing to be qualified, the person undertakes an activity that would have qualified him or her for incentive allowance had it been undertaken immediately before 12 November 1991;\nthe following provisions as in force immediately before 12 November 1991 apply to the person:\n(d) points 1064 ‑ J1 to 1064 ‑ J3 (Pension Rate Calculator A); and\n(e) points 1065 ‑ F1 to 1065 ‑ F3 (Pension Rate Calculator B).\n(3) If a person’s rate of disability support pension includes an amount for incentive allowance because of subclause (1) or (2) the person’s rate of disability support pension cannot include an amount for rent assistance.\n(4) A person whose rate of disability support pension includes an amount for incentive allowance because of subclause (1) or (2) may elect, by written notice to the Secretary, to have the amount for incentive allowance excluded from the person’s rate.\n(4A) If:\n(a) a person is a member of a couple; and\n(b) the person’s partner is living with the person in their home; and\n(c) the person’s partner’s rate of disability support pension includes an amount for incentive allowance because of subclause (1) or (2);\nthe person’s rate of disability support pension cannot include an amount for rent assistance.\n(5) If a person referred to in subclause (1) ceases to be qualified for incentive allowance on or after 12 November 1991, subclause (1) ceases to apply to the person and cannot apply to the person again.\n"
+      },
+      "context_is_full_clause": true,
+      "segment_count": 1,
+      "missing_or_failed": [],
+      "proposals": [
+        {
+          "segment": {
+            "id": "90f395e6d2d31c690c136af33cd3ac6230b8c2be1ee28d245ba9cc3055208d65",
+            "clause": "36",
+            "start": 7325,
+            "end": 9691,
+            "sha256": "29329f055d93de951269d6bc512d1d004b3a8f081c57174228bcdba11d38d30f"
+          },
+          "candidate": {
+            "name": "gate_incentive_allowance_continues",
+            "meaning": "true means the incentive allowance provisions continue to apply to the person",
+            "inputs": [
+              "qualified_before_1991",
+              "receiving_disability_pension_1991",
+              "ceases_incentive_allowance_1991",
+              "undertakes_qualifying_activity_2_years"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "qualified_before_1991",
+                  "value": true
+                },
+                {
+                  "input": "receiving_disability_pension_1991",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "qualified_before_1991",
+                  "value": true
+                },
+                {
+                  "input": "ceases_incentive_allowance_1991",
+                  "value": true
+                },
+                {
+                  "input": "undertakes_qualifying_activity_2_years",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "missing context on what qualifies as vocational training or rehabilitation program",
+              "missing context on what qualifies as an activity that would have qualified for incentive allowance"
+            ]
+          },
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "qualified_before_1991"
+                  },
+                  {
+                    "var": "receiving_disability_pension_1991"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "qualified_before_1991"
+                  },
+                  {
+                    "var": "ceases_incentive_allowance_1991"
+                  },
+                  {
+                    "var": "undertakes_qualifying_activity_2_years"
+                  }
+                ]
+              }
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_incentive_allowance_continues (arg_qualified_before_1991 arg_receiving_disability_pension_1991 arg_ceases_incentive_allowance_1991 arg_undertakes_qualifying_activity_2_years : Bool) : Bool :=\n  ((arg_qualified_before_1991 && arg_receiving_disability_pension_1991) || (arg_qualified_before_1991 && arg_ceases_incentive_allowance_1991 && arg_undertakes_qualifying_activity_2_years))\ntheorem candidate_gate_incentive_allowance_continues_has_true_case : candidate_gate_incentive_allowance_continues true false true true = true := by decide\ntheorem candidate_gate_incentive_allowance_continues_has_false_case : candidate_gate_incentive_allowance_continues false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "evidence_span": {
+            "start": 7479,
+            "end": 7705,
+            "sha256": "16d0d2e716eccf93b99882a92247836291fa6c5d3be720e4a5933c1c31ff13c9"
+          },
+          "segment_text": "Part 3 — Saving and Transitional Provisions Applicable after the Commencement of this Act\n36 Incentive allowance (changes introduced on 12 November 1991)\n(1) If:\n(a) a person is qualified for incentive allowance immediately before 12 November 1991; and\n(b) the person is receiving disability support pension on 12 November 1991 because of a determination referred to in clause 33;\nthe following provisions as in force immediately before 12 November 1991 continue to apply to the person:\n(c) points 1064 ‑ J1 to 1064 ‑ J3 (Pension Rate Calculator A); and\n(d) points 1065 ‑ F1 to 1065 ‑ F3 (Pension Rate Calculator B).\n(2) If:\n(a) a person was receiving incentive allowance immediately before 12 November 1991; and\n(b) on or after 12 November 1991 the person ceases to be qualified for incentive allowance because the person undertakes vocational training or a rehabilitation program or obtains work; and\n(c) within 2 years after so ceasing to be qualified, the person undertakes an activity that would have qualified him or her for incentive allowance had it been undertaken immediately before 12 November 1991;\nthe following provisions as in force immediately before 12 November 1991 apply to the person:\n(d) points 1064 ‑ J1 to 1064 ‑ J3 (Pension Rate Calculator A); and\n(e) points 1065 ‑ F1 to 1065 ‑ F3 (Pension Rate Calculator B).\n(3) If a person’s rate of disability support pension includes an amount for incentive allowance because of subclause (1) or (2) the person’s rate of disability support pension cannot include an amount for rent assistance.\n(4) A person whose rate of disability support pension includes an amount for incentive allowance because of subclause (1) or (2) may elect, by written notice to the Secretary, to have the amount for incentive allowance excluded from the person’s rate.\n(4A) If:\n(a) a person is a member of a couple; and\n(b) the person’s partner is living with the person in their home; and\n(c) the person’s partner’s rate of disability support pension includes an amount for incentive allowance because of subclause (1) or (2);\nthe person’s rate of disability support pension cannot include an amount for rent assistance.\n(5) If a person referred to in subclause (1) ceases to be qualified for incentive allowance on or after 12 November 1991, subclause (1) ceases to apply to the person and cannot apply to the person again.\n"
+        }
+      ]
+    }
+  ],
+  "limits": "Drafts are unreviewed. Clause boundaries depend on extraction; fixed chunks include bounded context only. Review definitions, exceptions and cross-references."
+}

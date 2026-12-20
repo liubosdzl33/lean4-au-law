@@ -69,6 +69,15 @@ jobs:
         run: python3 -m tools.check_consumer_notice_confidentiality --check --verify-source --verify-lean
       - name: Check consumer ban conference source and proofs
         run: python3 -m tools.check_consumer_ban_conference --check --verify-source --verify-lean
+      - name: Check consumer post-ban conference source and proofs
+        run: python3 -m tools.check_consumer_post_ban_conference --check --verify-source --verify-lean
+      - name: Check Social Security transition source and proofs
+        run: python3 -m tools.check_social_security_transition_correspondence --check --verify-source --verify-lean
+      - name: Check saved Social Security review packets
+        run: |
+          python3 -m tools.export_schedule_review_packets \
+            reports/review_snapshots/social-security-schedule-1a-20261220.jsonl \
+            --output reports/review_packets/social-security-schedule-1a-20261220.json --limit 5 --check
       - name: Check linked credit defence source and proofs
         run: python3 -m tools.check_linked_credit_defences --check --verify-source --verify-lean
       - name: Check Consumer Law service major failure source and proofs

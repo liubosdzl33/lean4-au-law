@@ -1,0 +1,23 @@
+{
+  "spec_sha256": "98d55a2a12a8bd3c4ed7440b8cc412e65a0a8536e35aee779203969a7b24c3f8",
+  "model_sha256": "0ee4f27b33337cb8d74b6bcc017bbb9bedf3fcfa82749ab720e959b7da263cf5",
+  "source_version": "C2026C00519",
+  "clauses": {
+    "2": {
+      "start": 2848,
+      "end": 3477,
+      "sha256": "46220fc76f7466fd3d2ea846d1b0c080ac078f983e88ab7d6f8b175792b0d80a"
+    },
+    "2A": {
+      "start": 3477,
+      "end": 3857,
+      "sha256": "47abd626273babba55b20107e5ea59c3209a23d2cb0a9f495761629469d249ea"
+    },
+    "36": {
+      "start": 7325,
+      "end": 9691,
+      "sha256": "29329f055d93de951269d6bc512d1d004b3a8f081c57174228bcdba11d38d30f"
+    }
+  },
+  "limits": "Historical facts, legal effect and payment-rate findings are supplied. Only clauses 2, 2A and 36 are modelled."
+}

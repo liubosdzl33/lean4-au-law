@@ -1,0 +1,32 @@
+{
+  "spec_sha256": "7f46e6a39df7750b959516723985dff2d92325334d35a0174d10bbb97689949b",
+  "model_sha256": "fe50a278450668e24e534c7422872477368a7448a2278610bca1aff7fdbbd03e",
+  "source_version": "C2026C00486",
+  "provisions": {
+    "132E": {
+      "key": "v3:f063a7b2ac880513eb59ae49996614e8a2862076f88c750fcbc9cb35abf6a648",
+      "sha256": "23d2e2009fb9b6f8c0b52e953e7101c1671f34aa8200401f7aa3c12f4859d811"
+    },
+    "132F": {
+      "key": "v3:bce8c5feb37267a93ac718857da1d6506bb7ea2f5e1d9573c4cbef7a3cec5c88",
+      "sha256": "22c4813918126209d1a833b7435ef3a763ece9f26926b213c92fe6a5a24744de"
+    },
+    "132G": {
+      "key": "v3:1f317fb8a3ca226cf90c59fd8febb3da9835136956a0b91bba412e714bf84f29",
+      "sha256": "87cd214394f0f65b1a7fbb92c91949795cfc04dc427a9091f1ac107858c3117c"
+    },
+    "132H": {
+      "key": "v3:985cb5bba351f0f610bd6e935ca5a909b69dcf056721f5865955f21da0de507d",
+      "sha256": "65e6982ccd4df538004851b29d2ed4af546cf22d53c35fe9fbe5dc5938d0740a"
+    },
+    "132J": {
+      "key": "v3:0cddb7eccbeb95d359b80dcc68ada110a4a59f0ec3dfa18fbbd8f37a04046568",
+      "sha256": "c787945e3ae17534ce3379faa247524d6e0998232d9142c4868f93e6355125d3"
+    },
+    "132K": {
+      "key": "v3:3550423c4d64bc1a7b1fd2963d4f496b8266dc62fcb54d46047a42b29d8898ca",
+      "sha256": "16a9f0d50816ed4414a1542b523356c741ccdb10f6bbff5a691031c571673683"
+    }
+  },
+  "limits": "Supplied findings about notice content, Minister knowledge and assessment, participation and practicability. Covers the specified conference and notice routes, not all ban or recall powers."
+}

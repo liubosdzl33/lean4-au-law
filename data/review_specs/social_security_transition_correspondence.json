@@ -1,0 +1,28 @@
+{
+  "source_key": "social-security-act-1991",
+  "source_version": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+  "schedule": "1A",
+  "candidate_sha256": "d4a161afe65823e893f61a2fae48a54432379765e941d04c8b4c686d19d6fbed",
+  "segmentation": "epub-clause-v2",
+  "max_chars": 6000,
+  "clauses": {
+    "2": {
+      "start": 2848,
+      "end": 3477,
+      "sha256": "46220fc76f7466fd3d2ea846d1b0c080ac078f983e88ab7d6f8b175792b0d80a"
+    },
+    "2A": {
+      "start": 3477,
+      "end": 3857,
+      "sha256": "47abd626273babba55b20107e5ea59c3209a23d2cb0a9f495761629469d249ea"
+    },
+    "36": {
+      "start": 7325,
+      "end": 9691,
+      "sha256": "29329f055d93de951269d6bc512d1d004b3a8f081c57174228bcdba11d38d30f"
+    }
+  },
+  "limits": "Historical facts, legal effect and payment-rate findings are supplied. Only clauses 2, 2A and 36 are modelled."
+}

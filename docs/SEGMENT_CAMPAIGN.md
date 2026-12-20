@@ -103,3 +103,20 @@ python3 -m tools.estimate_segment_campaign \
   --current-snapshot reports/segment_campaign_snapshot_20261220_063722_aedt.json \
   --exclude-reassigned
 ```
+
+## 20 December noon observation
+
+The [saved estimate](../reports/completion_estimate_20261220_1200_aedt.json)
+observed 41,129 unreviewed drafts, 3,993 failed segments and 1,030 pending
+segments across 46,152 expected segments. The preceding 43 minutes yielded
+308 net first-pass attempts, about 427 per hour. At that short-window rate,
+the pending first pass was projected to finish around 2:24 pm Melbourne time.
+The estimate includes failed attempts and excludes retries, legal review and
+formalisation. It gives no completion date for all Australian law.
+
+```sh
+python3 -m tools.summarize_completion_estimate \
+  --baseline reports/segment_campaign_snapshot_20261220_1115_aedt.json \
+  --current reports/segment_campaign_snapshot_20261220_1200_aedt.json \
+  --output reports/completion_estimate_20261220_1200_aedt.json --check
+```

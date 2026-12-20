@@ -273,3 +273,13 @@ found eight disagreements in sixteen subsection (2) assignments and none
 in eight subsection (3) assignments. These are differences between an
 unreviewed draft and the encoded rule. They do not establish a conflict
 between statutes.
+
+## GST land and farming
+
+The [land checks](GST_LAND.md) cover 1,268 comparisons for grants,
+conditional leases, surrenders, subdivided farm land and farm supplies.
+The checks found no unexpected encoded results. The
+[local draft comparison](../reports/gst_land_comparisons.json) found two
+disagreements in 128 section 38-475(1) assignments and none in 32
+section 38-450(1) assignments. These abstract assignments compare drafts
+with the encoded rules and do not establish statutory conflicts.

@@ -1,0 +1,56 @@
+{
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "drafts_sha256": "75def3556e2e21844d843103c73cc2e656459da22400939384b9dae0aadab755",
+  "model_sha256": "46854d5ea2ba9fc94bb3f8f864c2378a1ad9a3843b0cbd13a9a7bbe3ca84cae2",
+  "checks_sha256": "e689429137dcdce1feb84332363dc7cf88e42ff33bc2e57fdc15eac5e48e68b0",
+  "usage": {
+    "attempts": 4,
+    "prompt_tokens": 1903,
+    "generated_tokens": 974,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "38-450(1)",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "38-475(1)",
+      "status": "compared",
+      "cases": 128,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "qualifying_interest": true,
+            "potential_residential": true,
+            "subdivided_from_farming_land": true,
+            "farming_at_least_five_years": true,
+            "recipient_associate": true,
+            "no_consideration": false,
+            "below_gst_inclusive_market_value": true
+          },
+          "draft": false,
+          "reviewed": true
+        },
+        {
+          "inputs": {
+            "qualifying_interest": true,
+            "potential_residential": true,
+            "subdivided_from_farming_land": true,
+            "farming_at_least_five_years": true,
+            "recipient_associate": true,
+            "no_consideration": true,
+            "below_gst_inclusive_market_value": false
+          },
+          "draft": false,
+          "reviewed": true
+        }
+      ]
+    }
+  ],
+  "limits": "Drafts are unreviewed. Comparisons cover only the two supplied statutory mappings."
+}

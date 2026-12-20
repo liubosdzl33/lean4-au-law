@@ -1118,5 +1118,13 @@
     "model_path": "LeanAuLaw/Commonwealth/GstTransport.lean",
     "label": "GST international transport",
     "short_label": "GST transport"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_land_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstLand.lean",
+    "label": "GST land and farming",
+    "short_label": "GST land"
   }
 ]

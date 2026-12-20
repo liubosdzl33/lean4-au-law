@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 226,
-    "counted_rows": 1565,
-    "assignments": 33372,
-    "disagreements": 9986,
-    "reports_with_disagreements": 175,
+    "reports": 227,
+    "counted_rows": 1567,
+    "assignments": 33532,
+    "disagreements": 9988,
+    "reports_with_disagreements": 176,
     "uncounted_rows": 283,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -2541,6 +2541,24 @@
           "label": "38-185(5)",
           "assignments": 16,
           "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "gst_land_comparisons.json",
+      "sha256": "cc4d659a6a22bbbd8c15a186ac98f30b00a2d898867870f4d0b573af587c31ea",
+      "counted_rows": 2,
+      "assignments": 160,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "38-475(1)",
+          "assignments": 128,
+          "disagreements": 2
         }
       ],
       "container": "list"

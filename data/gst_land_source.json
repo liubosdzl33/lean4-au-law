@@ -1,0 +1,49 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstLand.lean",
+  "act": {
+    "key": "goods-and-services-tax-act-1999",
+    "title": "A New Tax System (Goods and Services Tax) Act 1999",
+    "series_id": "C2004A00446",
+    "version_id": "C2026C00081",
+    "version_date": "2026-01-01",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+    "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+  },
+  "sections": {
+    "38-445": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 N \u2014 Grants of land by governments / section 38-445 Grants of freehold and similar interests by governments",
+      "provision_key": "v3:c0cac0e20ea0edab915cae24bf37989cfa0f86022946220519479402f91482fe",
+      "text_sha256": "8f924f32d0903c48db086dfcbdeb0ca9b1a32eb1104373f75a8422e29e5f628e"
+    },
+    "38-450": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 N \u2014 Grants of land by governments / section 38-450 Leases preceding grants of freehold and similar interests by governments",
+      "provision_key": "v3:93ed72111533c6550d5545778bf69e8efdde3e711a04b5c59414afbdf6a8a14d",
+      "text_sha256": "99613ae64d2388deeb46b2694e2255159c7cc210292a72f1d531d6e4341aac8a"
+    },
+    "38-475": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 O \u2014 Farm land / section 38-475 Subdivided farm land",
+      "provision_key": "v3:54be4291f0f810c7c355b45e6e5302be6f0d7c3a44c00c97fb080f8f8236315c",
+      "text_sha256": "84e822a2bc5173a2ac8883d43210853bf73ea84007121c776ecbb691543dcc8e"
+    },
+    "38-480": {
+      "locator": "Chapter 3 \u2014 The exemptions / Part 3 \u2011 1 \u2014 Supplies that are not taxable supplies / Division 38 \u2014 GST \u2011 free supplies / Subdivision 38 \u2011 O \u2014 Farm land / section 38-480 Farm land supplied for farming",
+      "provision_key": "v3:a469a7af46eb9a66d559e48404375b381b50d427eea3e47591a3dad1b8d6bd36",
+      "text_sha256": "d5dcd9992a30c5d27c64adc776eb0d210ed897b5721091b3f6965796596630ab"
+    },
+    "195-1": {
+      "locator": "Chapter 6 \u2014 Interpreting this Act / Part 6 \u2011 3 \u2014 Dictionary / Division 195 \u2014 Dictionary / section 195-1 Dictionary",
+      "provision_key": "v3:8569960837a933b659b0cf5c79c3ec9e6d2c4cab5af849f38c1d39159e81c5ee",
+      "text_sha256": "373986f3fb8493c7e9777c2e0bab50b15a43ad48590a6b51a07a236899182c24"
+    }
+  },
+  "definitions": {
+    "long \u2011 term lease": "801f67e31753c5be14388f0657284d6356136f78347dfb918c6df5b074d8d439",
+    "potential residential land": "f49212ce6a2dceb79d712a9a3d57ec211cda1c9954b42f8cd1f05ac4fd024e12",
+    "farming business": "c2324a3d1ebd082ac0e08406c8295e16e978acdef42d3ce13a943e9231347312"
+  }
+}

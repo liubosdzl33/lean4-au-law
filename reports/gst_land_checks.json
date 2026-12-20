@@ -1,0 +1,7 @@
+{
+  "pins_sha256": "7ad5ec557c9a33233cf881b3a9dc9648d3a8008a4b41e64701c24e521c3e7710",
+  "model_sha256": "46854d5ea2ba9fc94bb3f8f864c2378a1ad9a3843b0cbd13a9a7bbe3ca84cae2",
+  "checks_sha256": "12a04b92b1db5e6521cb14f28e51377481db8e6b14b51354e78a2a42d70b05a1",
+  "cases": 1268,
+  "limits": "Sections 38-445, 38-450, 38-475, 38-480 and selected 195-1 definitions. Findings and calendar periods are supplied."
+}

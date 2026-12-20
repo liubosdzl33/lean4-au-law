@@ -1,0 +1,20 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "provisions": {
+    "38-450": {
+      "label": "38-450",
+      "locator": "Chapter 3 — The exemptions / Part 3 ‑ 1 — Supplies that are not taxable supplies / Division 38 — GST ‑ free supplies / Subdivision 38 ‑ N — Grants of land by governments / section 38-450 Leases preceding grants of freehold and similar interests by governments",
+      "provision_key": "v3:93ed72111533c6550d5545778bf69e8efdde3e711a04b5c59414afbdf6a8a14d",
+      "text": "38 ‑ 450 Leases preceding grants of freehold and similar interests by governments\n(1) A supply by the Commonwealth, a State or a Territory of land on which there are no improvements is GST ‑ free if:\n(a) the supply is by way of lease (other than * long ‑ term lease); and\n(b) the lease is subject to conditions the satisfaction of which will entitle the * recipient of the supply to the grant of a freehold interest in the land or a long ‑ term lease of the land.\n(2) A supply consisting of the surrender, to the Commonwealth, a State or Territory, of a lease over land is GST ‑ free if:\n(a) the supplier acquired the land under a supply that:\n(i) was GST ‑ free under subsection (1); or\n(ii) if the supply was made before 1 July 2000—would have been GST ‑ free under subsection (1) if it had been made on or after that day; and\n(b) solely or partly in return for the surrender of the lease, the Commonwealth, State or Territory makes a supply of the land to the supplier that is GST ‑ free under section 38 ‑ 445."
+    },
+    "38-475": {
+      "label": "38-475",
+      "locator": "Chapter 3 — The exemptions / Part 3 ‑ 1 — Supplies that are not taxable supplies / Division 38 — GST ‑ free supplies / Subdivision 38 ‑ O — Farm land / section 38-475 Subdivided farm land",
+      "provision_key": "v3:54be4291f0f810c7c355b45e6e5302be6f0d7c3a44c00c97fb080f8f8236315c",
+      "text": "38 ‑ 475 Subdivided farm land\n(1) The supply of a freehold interest in, or the lease by an * Australian government agency of or the * long term lease of, * potential residential land is GST ‑ free if:\n(a) the land is subdivided from land on which a * farming business has been * carried on for at least 5 years; and\n(b) the supply is made to an * associate of the supplier of the land without * consideration or for consideration that is less than the * GST inclusive market value of the supply.\n(2) An entity * carries on a farming business if it carries on a * business of:\n(a) cultivating or propagating plants, fungi or their products or parts (including seeds, spores, bulbs and similar things), in any physical environment; or\n(b) maintaining animals for the purpose of selling them or their bodily produce (including natural increase); or\n(c) manufacturing dairy produce from raw material that the entity produced; or\n(d) planting or tending trees in a plantation or forest that are intended to be felled."
+    }
+  }
+}

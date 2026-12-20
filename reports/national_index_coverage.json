@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
-  "supplementary_sha256": "3fefa1f810bd9e56d167388d93a54f92e08c587ce93cfd24f95ad102d1d2f082",
+  "supplementary_sha256": "8cdeca5cb0f45b5930f70d0262d92d3b67f78f15f4b73523763a3d87b60e836b",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "indexed_versions": 71,
-  "supplementary_models": 140,
+  "supplementary_models": 141,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -137,7 +137,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html",
       "manifest": "data/campaign_manifests/gst-act-1999-C2026C00081.json",
       "model_path": "LeanAuLaw/Commonwealth/GstSuppliesAndCredits.lean",
-      "supplementary_models": 11
+      "supplementary_models": 12
     },
     {
       "key": "acts-interpretation-act-1901-2008",

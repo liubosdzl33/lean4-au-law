@@ -1,0 +1,386 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "38-450(1)": {
+        "section": "38-450",
+        "focus": "1",
+        "task": "Determine whether the conditional lease is GST-free under subsection 1.",
+        "inputs": [
+          "government_supplier",
+          "unimproved",
+          "lease",
+          "long_term_lease",
+          "conditional_entitlement"
+        ]
+      },
+      "38-475(1)": {
+        "section": "38-475",
+        "focus": "1",
+        "task": "Determine whether the subdivided land supply is GST-free under subsection 1.",
+        "inputs": [
+          "qualifying_interest",
+          "potential_residential",
+          "subdivided_from_farming_land",
+          "farming_at_least_five_years",
+          "recipient_associate",
+          "no_consideration",
+          "below_gst_inclusive_market_value"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "38-450(1)": {
+      "binding": {
+        "section": "38-450",
+        "focus": "1",
+        "start": 82,
+        "end": 464,
+        "text_sha256": "b8cd43c9c19e7306490a6dbf12b31e8c212a56098cc599bb3ee07ab05afcfbe9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2956.39,
+            "prompt_sha256": "8392561373f35476f8ea562739ff33288e22fb388a49b2c91cdd5752d97d1a0b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 440,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 134997288,
+            "input_vocabulary": [
+              "government_supplier",
+              "unimproved",
+              "lease",
+              "long_term_lease",
+              "conditional_entitlement"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "conditional_lease_gst_free",
+            "meaning": "true means the lease is GST-free under subsection 1",
+            "inputs": [
+              "government_supplier",
+              "unimproved",
+              "lease",
+              "conditional_entitlement"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "government_supplier",
+                  "value": true
+                },
+                {
+                  "input": "unimproved",
+                  "value": true
+                },
+                {
+                  "input": "lease",
+                  "value": true
+                },
+                {
+                  "input": "conditional_entitlement",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "long_term_lease is not modeled as a literal input",
+              "the phrase 'other than long-term lease' is not directly modeled as a negation",
+              "the phrase 'satisfaction of which will entitle' is not directly modeled as a condition"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3311.64,
+            "prompt_sha256": "95ee4426ed97b5cd827e7b5c4f1b23613a97d1ca7bf540921ad2776ac9b7a6ae",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 478,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 141503859,
+            "input_vocabulary": [
+              "government_supplier",
+              "unimproved",
+              "lease",
+              "long_term_lease",
+              "conditional_entitlement"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "conditional_lease_gst_free",
+        "meaning": "true means the lease is subject to conditions that will entitle the recipient to a freehold interest or long_term_lease",
+        "inputs": [
+          "government_supplier",
+          "unimproved",
+          "lease",
+          "long_term_lease",
+          "conditional_entitlement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "government_supplier",
+              "value": true
+            },
+            {
+              "input": "unimproved",
+              "value": true
+            },
+            {
+              "input": "lease",
+              "value": true
+            },
+            {
+              "input": "conditional_entitlement",
+              "value": true
+            },
+            {
+              "input": "long_term_lease",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the nature of the conditions",
+          "does not model the satisfaction of conditions",
+          "does not model the grant of freehold interest"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "government_supplier"
+          },
+          {
+            "var": "unimproved"
+          },
+          {
+            "var": "lease"
+          },
+          {
+            "var": "conditional_entitlement"
+          },
+          {
+            "not": {
+              "var": "long_term_lease"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 381,
+        "sha256": "c438a6bf7e8173bb8211924965f227cb1f14a4213833e85e37c25b2ea0df98da",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_conditional_lease_gst_free (arg_government_supplier arg_unimproved arg_lease arg_long_term_lease arg_conditional_entitlement : Bool) : Bool :=\n  (arg_government_supplier && arg_unimproved && arg_lease && arg_conditional_entitlement && (!arg_long_term_lease))\ntheorem candidate_conditional_lease_gst_free_has_true_case : candidate_conditional_lease_gst_free true true true false true = true := by decide\ntheorem candidate_conditional_lease_gst_free_has_false_case : candidate_conditional_lease_gst_free false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "38-475(1)": {
+      "binding": {
+        "section": "38-475",
+        "focus": "1",
+        "start": 30,
+        "end": 496,
+        "text_sha256": "1c7c9c4dd59b1339263beca87e9a7e21c83b61d7eaff423a098bcb1d299f01dd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2580.14,
+            "prompt_sha256": "5065df89bfc2faf6cd0fce6daa8481b644f764e01107c0b6dec256eaa8579e37",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 231,
+            "load_duration_ns": 135805438,
+            "input_vocabulary": [
+              "qualifying_interest",
+              "potential_residential",
+              "subdivided_from_farming_land",
+              "farming_at_least_five_years",
+              "recipient_associate",
+              "no_consideration",
+              "below_gst_inclusive_market_value"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "is_gst_free_subdivided_land_supply",
+            "meaning": "true means the supply of subdivided land is GST-free under subsection 1",
+            "inputs": [
+              "subdivided_from_farming_land",
+              "recipient_associate",
+              "no_consideration",
+              "below_gst_inclusive_market_value"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "subdivided_from_farming_land",
+                  "value": true
+                },
+                {
+                  "input": "recipient_associate",
+                  "value": true
+                },
+                {
+                  "input": "no_consideration",
+                  "value": true
+                },
+                {
+                  "input": "below_gst_inclusive_market_value",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "farming_at_least_five_years is unmodeled",
+              "qualifying_interest is unmodeled",
+              "potential_residential is unmodeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4274.65,
+            "prompt_sha256": "0b0fb07693f23ad6f0cce423240f72740b418c8cadca492d9bf58ab31de20aa8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 521,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 306,
+            "load_duration_ns": 137007155,
+            "input_vocabulary": [
+              "qualifying_interest",
+              "potential_residential",
+              "subdivided_from_farming_land",
+              "farming_at_least_five_years",
+              "recipient_associate",
+              "no_consideration",
+              "below_gst_inclusive_market_value"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "subdivided_land_supply_gst_free",
+        "meaning": "true means the supply of subdivided land is GST-free under subsection 1",
+        "inputs": [
+          "subdivided_from_farming_land",
+          "farming_at_least_five_years",
+          "recipient_associate",
+          "no_consideration",
+          "below_gst_inclusive_market_value",
+          "potential_residential",
+          "qualifying_interest"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "subdivided_from_farming_land",
+              "value": true
+            },
+            {
+              "input": "farming_at_least_five_years",
+              "value": true
+            },
+            {
+              "input": "recipient_associate",
+              "value": true
+            },
+            {
+              "input": "no_consideration",
+              "value": true
+            },
+            {
+              "input": "below_gst_inclusive_market_value",
+              "value": true
+            },
+            {
+              "input": "potential_residential",
+              "value": true
+            },
+            {
+              "input": "qualifying_interest",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'potential residential land'",
+          "does not model the definition of 'qualifying interest'",
+          "does not model the definition of 'associate'",
+          "does not model the definition of 'consideration'",
+          "does not model the definition of 'GST inclusive market value'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "subdivided_from_farming_land"
+          },
+          {
+            "var": "farming_at_least_five_years"
+          },
+          {
+            "var": "recipient_associate"
+          },
+          {
+            "var": "no_consideration"
+          },
+          {
+            "var": "below_gst_inclusive_market_value"
+          },
+          {
+            "var": "potential_residential"
+          },
+          {
+            "var": "qualifying_interest"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 465,
+        "sha256": "49566ce816b31de9769bf76f66db76fc5912b5a26750c120c92a157edccdb6bf",
+        "truth_table_rows": 128,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_subdivided_land_supply_gst_free (arg_subdivided_from_farming_land arg_farming_at_least_five_years arg_recipient_associate arg_no_consideration arg_below_gst_inclusive_market_value arg_potential_residential arg_qualifying_interest : Bool) : Bool :=\n  (arg_subdivided_from_farming_land && arg_farming_at_least_five_years && arg_recipient_associate && arg_no_consideration && arg_below_gst_inclusive_market_value && arg_potential_residential && arg_qualifying_interest)\ntheorem candidate_subdivided_land_supply_gst_free_has_true_case : candidate_subdivided_land_supply_gst_free true true true true true true true = true := by decide\ntheorem candidate_subdivided_land_supply_gst_free_has_false_case : candidate_subdivided_land_supply_gst_free false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

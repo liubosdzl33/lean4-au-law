@@ -1,88 +1,173 @@
-/-! Selected registration and cancellation rules in compilation C2026C00081.
-Dates are ordered integer day numbers. Calendar-derived boundaries and
-Commissioner findings are supplied by the caller. -/
+import LeanAuLaw.Commonwealth.GstSuppliesAndCredits
+
+/-! Selected GST registration and turnover rules. Values are exact rationals.
+    Timing, factual classifications and Commissioner satisfaction are supplied. -/
 namespace LeanAuLaw.Commonwealth.GstRegistration
+
+def registrationThreshold (nonProfit : Bool) : Rat :=
+  if nonProfit then 150000 else 75000
+
+def meets188Ten (current projected threshold : Rat) (satisfiedProjectedBelow : Bool) : Bool :=
+  (decide (current ≥ threshold) && !satisfiedProjectedBelow) || decide (projected ≥ threshold)
+
+def doesNotExceed188Ten (current projected threshold : Rat) (satisfiedProjectedAbove : Bool) : Bool :=
+  (decide (current ≤ threshold) && !satisfiedProjectedAbove) || decide (projected ≤ threshold)
+
+def required235 (carryingEnterprise : Bool) (current projected : Rat)
+    (nonProfit satisfiedProjectedBelow : Bool) : Bool :=
+  GstSuppliesAndCredits.requiredRegistration235 carryingEnterprise
+    (meets188Ten current projected (registrationThreshold nonProfit) satisfiedProjectedBelow)
+
+def requiredOnDay2320 (required moreThanFourYearsBeforeDecision fraudOrEvasionOpinion : Bool) : Bool :=
+  required && !(moreThanFourYearsBeforeDecision && !fraudOrEvasionOpinion)
 
 def mayRegister2310 (carryingEnterprise intendsFromParticularDate : Bool) : Bool :=
   carryingEnterprise || intendsFromParticularDate
 
-/-- Section 23-15 specifies a base amount or a higher amount in regulations.
-The applicable regulatory amount is supplied in dollars. -/
-def registrationThreshold2315 (nonProfit : Bool) (regulatoryAmount : Option Nat) : Nat :=
-  let base := if nonProfit then 100000 else 50000
-  max base (regulatoryAmount.getD base)
+def commissionerMustRegister255 (approvedApplication satisfiedCarryingEnterprise
+    satisfiedIntendsFromSpecifiedDate satisfiedRequired : Bool) : Bool :=
+  (approvedApplication && (satisfiedCarryingEnterprise || satisfiedIntendsFromSpecifiedDate)) || satisfiedRequired
 
-/-- Section 23-20 overrides section 23-5 for the particular day. -/
-def requiredOnDay2320 (otherwiseRequired couldTakeEffectUnder2510 : Bool) : Bool :=
-  otherwiseRequired && couldTakeEffectUnder2510
+def backdatedTreatment2515 (decisionBackdated onOrAfterRegistrationDay : Bool) : Bool :=
+  decisionBackdated && onOrAfterRegistrationDay
 
-/-- The application duty and its ordinary 21-day deadline, sections 25-1 and 25-50. -/
-def mustApply251 (registered required : Bool) : Bool :=
-  !registered && required
+-- Section 25-10. Dates are supplied as ordered day indices. The four-year
+-- cutoff is calculated using calendar dates by the caller.
+def effectPermitted2510 (effect fourYearCutoff : Nat) (fraudOrEvasion applied
+    satisfiedRequired : Bool) (requiredDay applicationDay : Nat)
+    (earlierRequiredDay intentOnlyDay : Option Nat) : Bool :=
+  (fraudOrEvasion || decide (fourYearCutoff ≤ effect)) &&
+    (if applied then
+      decide ((earlierRequiredDay.map (min applicationDay)).getD applicationDay ≤ effect)
+     else (!satisfiedRequired || decide (requiredDay ≤ effect))) &&
+    (match intentOnlyDay with
+     | none => true
+     | some day => decide (day ≤ effect))
 
-def mustApplyCancellation2550 (registered carryingAnyEnterprise : Bool) : Bool :=
-  registered && !carryingAnyEnterprise
+structure SupplyFindings where
+  supplyMonth : Nat
+  madeOrLikely : Bool
+  byEntity : Bool
+  byOtherGroupMember : Bool
+  entityInGstGroup : Bool
+  intraGroup : Bool
+  inputTaxed : Bool
+  forConsideration : Bool
+  taxableUnder725 : Bool
+  enterpriseConnection : Bool
+  connectedIndirectTaxZone : Bool
+  connectedBecause925c : Bool
+  australianConsumer : Bool
+  gstFree : Bool
+  rightToGoodsOrRealProperty : Bool
+  nonResidentWithoutAustralianEnterprise : Bool
+  capitalAssetOwnershipTransfer : Bool
+  solelyConsequentOnCessationOrPermanentSubstantialReduction : Bool
+  valueIfTaxableExcludingLoanPrincipal : Rat
+  deriving DecidableEq, Repr
 
-def within21Days (trigger application : Int) : Bool :=
-  decide (trigger ≤ application ∧ application ≤ trigger + 21)
+def included188Fifteen (s : SupplyFindings) : Bool :=
+  s.madeOrLikely && (s.byEntity || (s.entityInGstGroup && s.byOtherGroupMember)) &&
+    !(s.entityInGstGroup && s.intraGroup) && !s.inputTaxed &&
+    (s.forConsideration || s.taxableUnder725) && s.enterpriseConnection &&
+    s.connectedIndirectTaxZone &&
+    (!s.connectedBecause925c ||
+      (s.australianConsumer && !s.gstFree && !s.rightToGoodsOrRealProperty)) &&
+    !(s.gstFree && s.nonResidentWithoutAustralianEnterprise)
 
-/-- Section 25-5(1) and (2) are independent mandatory routes. The
-enterprise and intention findings are both findings of the Commissioner. -/
-def registerOnApplication255 (approvedApplication satisfiedEnterprise intendsFromSpecifiedDate : Bool) : Bool :=
-  approvedApplication && (satisfiedEnterprise || intendsFromSpecifiedDate)
+-- Months use a consecutive index, for example year * 12 + month - 1.
+def currentWindow (assessmentMonth supplyMonth : Nat) : Bool :=
+  decide (supplyMonth ≤ assessmentMonth ∧ assessmentMonth < supplyMonth + 12)
 
-def mustRegister255 (approvedApplication satisfiedEnterprise intendsFromSpecifiedDate satisfiedRequired : Bool) : Bool :=
-  registerOnApplication255 approvedApplication satisfiedEnterprise intendsFromSpecifiedDate || satisfiedRequired
+def projectedWindow (assessmentMonth supplyMonth : Nat) : Bool :=
+  decide (assessmentMonth ≤ supplyMonth ∧ supplyMonth < assessmentMonth + 12)
 
-def registrationNoticeContents255 (registeredDecision : Bool) : List String :=
-  if registeredDecision then ["date of effect", "registration number", "tax periods"] else []
+def includedCurrent (assessmentMonth : Nat) (s : SupplyFindings) : Bool :=
+  currentWindow assessmentMonth s.supplyMonth && included188Fifteen s
 
-/-- Section 25-10(1). An earlier required day is supplied only when the
-Commissioner is satisfied of that earlier day. The intention-only limit
-also applies when relevant. -/
-def registrationLowerBound2510 (applicationDay : Option Int) (earlierRequiredDay : Option Int)
-    (noApplicationRequiredDay : Int) (intentionOnlyDay : Option Int) : Int :=
-  let ordinary := match applicationDay with
-    | none => noApplicationRequiredDay
-    | some day => earlierRequiredDay.getD day
-  match intentionOnlyDay with
-  | none => ordinary
-  | some day => max ordinary day
+def includedProjected (assessmentMonth : Nat) (s : SupplyFindings) : Bool :=
+  projectedWindow assessmentMonth s.supplyMonth && included188Fifteen s &&
+    !s.capitalAssetOwnershipTransfer && !s.solelyConsequentOnCessationOrPermanentSubstantialReduction
 
-/-- Section 25-10(1A) supplies a further limit unless fraud or evasion is found.
-The four-year boundary is calculated in calendar years outside this model. -/
-def registrationDateAllowed2510 (effectDay lowerBound fourYearBoundary : Int)
-    (fraudOrEvasion : Bool) : Bool :=
-  decide (lowerBound ≤ effectDay) && (fraudOrEvasion || decide (fourYearBoundary ≤ effectDay))
+-- Section 188-30 converts non-taxable supplies to the statutory value.
+def turnoverValue188Thirty (taxable : Bool) (valueIfTaxable : Rat) : Rat :=
+  if taxable then valueIfTaxable else (11 / 10) * valueIfTaxable
 
-/-- Sections 25-15 and 25-65 concern only the specified GST classification purposes. -/
-def backdatedRegistration2515 (effectDay decisionDay transactionDay : Int) : Bool :=
-  decide (effectDay < decisionDay ∧ effectDay ≤ transactionDay)
+-- Section 188-40 applies only when testing the registration threshold.
+def employeeDisregard188Forty (nonResident employeeServices recipientWhollyOwned
+    servicesPerformedInZone registrationThresholdTest : Bool) : Bool :=
+  nonResident && employeeServices && recipientWhollyOwned && servicesPerformedInZone &&
+    registrationThresholdTest
 
-def backdatedCancellation2565 (effectDay decisionDay transactionDay : Int) : Bool :=
-  decide (effectDay < decisionDay ∧ effectDay ≤ transactionDay)
+structure EmployeeFindings where
+  nonResident : Bool
+  employeeServices : Bool
+  recipientWhollyOwned : Bool
+  servicesPerformedInZone : Bool
+  withholdingEquivalentStatutoryValue : Rat
+  deriving DecidableEq, Repr
 
-def mustCancelOnApplication2555 (approvedApplication registeredAtLeast12Months satisfiedNotRequired : Bool) : Bool :=
-  approvedApplication && registeredAtLeast12Months && satisfiedNotRequired
+structure TurnoverSupply where
+  findings : SupplyFindings
+  taxable : Bool
+  employee : EmployeeFindings
+  deriving DecidableEq, Repr
 
-def mustCancelWithoutApplication2555 (satisfiedNoEnterprise reasonablyBelievesNoEnterpriseFor12Months : Bool) : Bool :=
-  satisfiedNoEnterprise && reasonablyBelievesNoEnterpriseFor12Months
+def supplyTurnoverValue (registrationTest : Bool) (s : TurnoverSupply) : Rat :=
+  let value := turnoverValue188Thirty s.taxable s.findings.valueIfTaxableExcludingLoanPrincipal
+  let e := s.employee
+  if employeeDisregard188Forty e.nonResident e.employeeServices e.recipientWhollyOwned
+      e.servicesPerformedInZone registrationTest then
+    value - e.withholdingEquivalentStatutoryValue
+  else value
 
-def mayCancel2557 (appliedBefore12Months approvedApplication satisfiedNotRequired : Bool) : Bool :=
-  appliedBefore12Months && approvedApplication && satisfiedNotRequired
+def currentTurnover (assessmentMonth : Nat) (registrationTest : Bool)
+    (supplies : List TurnoverSupply) : Rat :=
+  supplies.foldl (fun total s => total +
+    (if includedCurrent assessmentMonth s.findings then supplyTurnoverValue registrationTest s else 0)) 0
 
-/-- Sections 25-55(3) and 25-57(3) require a notice of the decision.
-If cancellation is decided, the notice specifies the effective date. -/
-def cancellationNoticeContents (cancelledDecision : Bool) : List String :=
-  if cancelledDecision then ["date of effect"] else []
+def projectedTurnover (assessmentMonth : Nat) (registrationTest : Bool)
+    (supplies : List TurnoverSupply) : Rat :=
+  supplies.foldl (fun total s => total +
+    (if includedProjected assessmentMonth s.findings then supplyTurnoverValue registrationTest s else 0)) 0
 
-theorem cancellationApplicationRoutesExclusive (approved under12 notRequired : Bool) :
-    mustCancelOnApplication2555 approved (!under12) notRequired = true →
-      mayCancel2557 under12 approved notRequired = false := by
-  cases under12 <;> simp [mustCancelOnApplication2555, mayCancel2557]
+def requiredFromSupplies (carryingEnterprise nonProfit satisfiedProjectedBelow : Bool)
+    (assessmentMonth : Nat) (supplies : List TurnoverSupply) : Bool :=
+  required235 carryingEnterprise (currentTurnover assessmentMonth true supplies)
+    (projectedTurnover assessmentMonth true supplies) nonProfit satisfiedProjectedBelow
 
-theorem requiredRegistrationOverride (required couldTakeEffect : Bool) :
-    requiredOnDay2320 required couldTakeEffect = true → required = true := by
-  cases required <;> simp [requiredOnDay2320]
+theorem effectRespectsFourYearCutoff (effect cutoff : Nat) (applied satisfied : Bool)
+    (requiredDay applicationDay : Nat) (earlier intent : Option Nat)
+    (h : effectPermitted2510 effect cutoff false applied satisfied requiredDay applicationDay earlier intent = true) :
+    cutoff ≤ effect := by
+  simp [effectPermitted2510] at h
+  exact h.1.1
+
+theorem projectedAtThresholdMeets (c t : Rat) (b : Bool) : meets188Ten c t t b = true := by
+  simp [meets188Ten]
+
+theorem projectedAtThresholdDoesNotExceed (c t : Rat) (b : Bool) : doesNotExceed188Ten c t t b = true := by
+  simp [doesNotExceed188Ten]
+
+theorem registrationThresholdEquality (c : Rat) (below above : Bool) :
+    meets188Ten c 75000 75000 below = true ∧
+      doesNotExceed188Ten c 75000 75000 above = true := by
+  exact ⟨projectedAtThresholdMeets _ _ _, projectedAtThresholdDoesNotExceed _ _ _⟩
+
+theorem projectedExcludesCapital (s : SupplyFindings) (month : Nat) (h : s.capitalAssetOwnershipTransfer = true) :
+    includedProjected month s = false := by simp [includedProjected, h]
+
+theorem projectedExcludesCessation (s : SupplyFindings)
+    (month : Nat) (h : s.solelyConsequentOnCessationOrPermanentSubstantialReduction = true) :
+    includedProjected month s = false := by simp [includedProjected, h]
+
+theorem currentInclusionRequiredForProjectedFacts (s : SupplyFindings)
+    (month : Nat) (h : included188Fifteen s = false) : includedProjected month s = false := by
+  simp [includedProjected, h]
+
+theorem fourYearBarUnlessFraud (required : Bool) :
+    requiredOnDay2320 required true false = false ∧
+      requiredOnDay2320 required true true = required := by
+  cases required <;> decide
 
 end LeanAuLaw.Commonwealth.GstRegistration

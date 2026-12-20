@@ -228,3 +228,13 @@ removed when the supplied regulatory findings hold.
 This check assumes the factual classifications and any other GST-free routes
 have been established. It does not decide whether a product falls within a
 schedule description or rule out conflicts in other legislation.
+
+## GST registration and turnover
+
+The [registration checks](GST_REGISTRATION.md) include 500 finite comparisons
+covering threshold equality, Commissioner satisfaction, supply exclusions,
+12-month windows, date bounds and selected combined turnover calculations.
+No unexpected result appeared. Section 188-10's meets and does-not-exceed
+tests can both hold at the threshold. The model proves this at projected
+equality and proves the four-year cutoff when the fraud exception does not
+apply. Findings and calendar cutoffs are supplied.
